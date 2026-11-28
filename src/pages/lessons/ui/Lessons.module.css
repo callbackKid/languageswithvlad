@@ -63,7 +63,6 @@ nav.lessons {
   overflow-x: auto;
 }
 .lessons-as-row .lesson-link {
-  text-decoration: none;
   color: inherit;
   width: auto;
   flex: none;
@@ -99,7 +98,9 @@ nav.lessons {
   border-radius: 8px;
   padding: 8px 10px;
   cursor: pointer;
+  text-decoration: none;
 }
+
 .lesson-link .n {
   font-family: var(--serif);
   font-size: 22px;
