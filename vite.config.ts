@@ -4,11 +4,12 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 import { interfaceCatalogs } from './build-tools/interfaceCatalogs';
+import { zoomRuntime } from './build-tools/zoomRuntime';
 
 const EXCALIDRAW_PRODUCTION_PATH = '/node_modules/@excalidraw/excalidraw/dist/prod/';
 
 export default defineConfig({
-  plugins: [interfaceCatalogs(), react()],
+  plugins: [interfaceCatalogs(), zoomRuntime(), react()],
   build: {
     rollupOptions: {
       output: {

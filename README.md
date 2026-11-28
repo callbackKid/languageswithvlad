@@ -174,6 +174,7 @@ Limits to know:
 - The app joins as a **participant**. Start the meeting as host from the Zoom app, or turn on **Allow participants to join before host** for the meeting. Hosting from the app would need a Zoom sign-in (OAuth), which isn’t built yet.
 - Zoom only lets an unpublished developer app join meetings of its **own account**. For students joining your meetings that’s fine; joining other people’s meetings needs Zoom’s app review.
 - The SDK is large (about 1 MB compressed), so it downloads only when someone presses **Join here**.
+- Embedded Zoom and its renderer use a dedicated, pinned React 18 runtime. The app's React version can be upgraded independently.
 
 ## Optional: video calls on Jitsi inside the app
 
