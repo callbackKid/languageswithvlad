@@ -171,7 +171,7 @@ const LessonView = ({
   // why the reading failed, in the interface language (a lesson too long, no access…)
   const [extrasError, setExtrasError] = useState('');
   const [extrasAttempt, setExtrasAttempt] = useState(0);
-  const pendingRefresh = useRef<{ key: string }>();
+  const pendingRefresh = useRef<{ key: string }>(undefined);
   const refreshExtras = () => {
     pendingRefresh.current = { key: extrasKey };
     setExtrasAttempt((previous) => previous + 1);

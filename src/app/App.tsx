@@ -11,15 +11,12 @@ import {
 } from '@/entities/lesson';
 import { hasUnseenNews } from '@/entities/news';
 import { setProgressDoc, useProgressValue } from '@/entities/word';
-import { LessonMode } from '@/pages/call';
 import { CodeGate } from '@/pages/code-gate';
 import { Connect } from '@/pages/connect';
 import { LessonDocument } from '@/pages/document';
 import { Home } from '@/pages/home';
 import { Lessons } from '@/pages/lessons';
-import { Mistakes } from '@/pages/mistakes';
 import { MyWords } from '@/pages/my-words';
-import { Settings } from '@/pages/settings';
 import { api, type BoardServer } from '@/shared/api';
 import {
   applyTeacherHealth,
@@ -74,6 +71,28 @@ const Tutorial = lazy(() =>
   )
 );
 
+const loadLessonMode = () => import('@/pages/call');
+const LessonMode = lazy(() =>
+  loadLessonMode().then(
+    ({ LessonMode }) => ({ default: LessonMode }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
+const Mistakes = lazy(() =>
+  import('@/pages/mistakes').then(
+    ({ Mistakes }) => ({ default: Mistakes }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
+const Settings = lazy(() =>
+  import('@/pages/settings').then(
+    ({ Settings }) => ({ default: Settings }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
 const loadPhotoSection = () => import('@/pages/photo');
 const PhotoSection = lazy(() =>
   loadPhotoSection().then(
@@ -102,13 +121,15 @@ const Reader = lazy(() =>
 export const preloadSecondaryPage = (path: string) => {
   const section = parsePath(path)?.section;
   const load =
-    section === 'photo'
-      ? loadPhotoSection
-      : section === 'stats'
-        ? loadStats
-        : section === 'text'
-          ? loadReader
-          : undefined;
+    section === 'call'
+      ? loadLessonMode
+      : section === 'photo'
+        ? loadPhotoSection
+        : section === 'stats'
+          ? loadStats
+          : section === 'text'
+            ? loadReader
+            : undefined;
   if (load) void load().catch(() => undefined);
 };
 
@@ -447,17 +468,19 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
             <LessonDocument url={docUrl} isNotion={notion} />
           ) : section === 'call' ? (
             <main className="page wide">
-              <LessonMode
-                docText={doc?.text ?? ''}
-                docId={docId}
-                bank={bank}
-                lessons={lessons}
-                target={docTarget}
-                zoomReady={zoomReady}
-                jitsiAppId={jitsiAppId}
-                boardServer={boardServer}
-                hasClaude={hasClaude}
-              />
+              <Suspense fallback={<PageLoading title={t('section.call')} />}>
+                <LessonMode
+                  docText={doc?.text ?? ''}
+                  docId={docId}
+                  bank={bank}
+                  lessons={lessons}
+                  target={docTarget}
+                  zoomReady={zoomReady}
+                  jitsiAppId={jitsiAppId}
+                  boardServer={boardServer}
+                  hasClaude={hasClaude}
+                />
+              </Suspense>
             </main>
           ) : section === 'lessons' || section === 'practice' ? (
             <Lessons
@@ -487,7 +510,11 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
                 />
               )}
               {section === 'mine' && <MyWords hasClaude={hasClaude} />}
-              {section === 'mistakes' && <Mistakes bank={bank} />}
+              {section === 'mistakes' && (
+                <Suspense fallback={<PageLoading title={t('section.mistakes')} />}>
+                  <Mistakes bank={bank} />
+                </Suspense>
+              )}
               {section === 'stats' && (
                 <Suspense fallback={<PageLoading title={t('section.stats')} />}>
                   <Stats
@@ -504,14 +531,16 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
                 </Suspense>
               )}
               {section === 'settings' && (
-                <Settings
-                  lessonDocument={{
-                    title: doc?.title || t('lessonNotes'),
-                    url: docUrl,
-                    studentLink: `${window.location.origin}/?doc=${encodeURIComponent(docId)}`,
-                    onChange: () => setChanging(true),
-                  }}
-                />
+                <Suspense fallback={<PageLoading title={t('section.settings')} />}>
+                  <Settings
+                    lessonDocument={{
+                      title: doc?.title || t('lessonNotes'),
+                      url: docUrl,
+                      studentLink: `${window.location.origin}/?doc=${encodeURIComponent(docId)}`,
+                      onChange: () => setChanging(true),
+                    }}
+                  />
+                </Suspense>
               )}
               {section === 'discuss' && <Discuss bank={bank} hasClaude={hasClaude} />}
               {section === 'photo' && (

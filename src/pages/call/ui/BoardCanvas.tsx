@@ -95,18 +95,18 @@ const BoardCanvas = ({
   const api = useRef<ExcalidrawImperativeAPI | null>(null);
   // opened and closed by the effect below, so React's double mount in development is harmless
   const connectionRef = useRef<BoardConnection | null>(null);
-  const timer = useRef<number>();
+  const timer = useRef<number>(undefined);
   const initial = useRef(loadChecked(storageKey, asSavedBoard));
   // the newest drawing not written to storage yet (saving waits for a pause in drawing)
   const unsaved = useRef<Saved | null>(null);
   // the version of each shape the others already have, so only real changes are sent
   const shared = useRef(new Map<string, number>());
   const sentFiles = useRef(new Set<string>());
-  const sendTimer = useRef<number>();
+  const sendTimer = useRef<number>(undefined);
   const lastPointer = useRef(0);
   const collaborators = useRef(new Map<SocketId, Collaborator>());
 
-  const lastSavedScene = useRef<string>();
+  const lastSavedScene = useRef<string>(undefined);
   const flush = useCallback(() => {
     window.clearTimeout(timer.current);
     const pending = unsaved.current;

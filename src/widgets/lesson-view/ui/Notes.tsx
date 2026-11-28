@@ -11,7 +11,7 @@ const Notes = ({ storageKey }: { storageKey: string }) => {
   const { t } = useTranslation(common);
   const [text, setText] = useState(() => loadText(storageKey) || '');
   const [status, setStatus] = useState<'' | 'saving' | 'saved'>('');
-  const timer = useRef<number>();
+  const timer = useRef<number>(undefined);
   const pending = useRef<string | null>(null);
 
   // Save anything still pending when the student switches lesson or tab.
