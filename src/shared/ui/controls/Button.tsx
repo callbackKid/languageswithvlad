@@ -2,12 +2,13 @@ import {
   type AriaAttributes,
   type AriaRole,
   type FocusEventHandler,
-  forwardRef,
   type MouseEventHandler,
   type ReactNode,
+  type Ref,
 } from 'react';
 
 export interface ButtonProps {
+  ref?: Ref<HTMLButtonElement>;
   type?: 'button' | 'submit';
   variant?: 'primary' | 'ghost' | 'unstyled';
   children?: ReactNode;
@@ -30,30 +31,28 @@ export interface ButtonProps {
 }
 
 // Forward the ref to the native button so callers can move keyboard focus to it.
-export default forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  {
-    type = 'button',
-    variant,
-    children,
-    className,
-    id,
-    lang,
-    role,
-    tabIndex,
-    autoFocus,
-    disabled,
-    onClick,
-    onFocus,
-    'aria-controls': ariaControls,
-    'aria-expanded': ariaExpanded,
-    'aria-haspopup': ariaHasPopup,
-    'aria-label': ariaLabel,
-    'aria-pressed': ariaPressed,
-    'aria-selected': ariaSelected,
-    'data-tooltip': tooltip,
-  },
-  ref
-) {
+const Button = ({
+  ref,
+  type = 'button',
+  variant,
+  children,
+  className,
+  id,
+  lang,
+  role,
+  tabIndex,
+  autoFocus,
+  disabled,
+  onClick,
+  onFocus,
+  'aria-controls': ariaControls,
+  'aria-expanded': ariaExpanded,
+  'aria-haspopup': ariaHasPopup,
+  'aria-label': ariaLabel,
+  'aria-pressed': ariaPressed,
+  'aria-selected': ariaSelected,
+  'data-tooltip': tooltip,
+}: ButtonProps) => {
   return (
     <button
       ref={ref}
@@ -80,4 +79,6 @@ export default forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       {children}
     </button>
   );
-});
+};
+
+export default Button;

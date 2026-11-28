@@ -5,11 +5,12 @@ import {
   type AriaRole,
   type ChangeEventHandler,
   type FocusEventHandler,
-  forwardRef,
   type ReactNode,
+  type Ref,
 } from 'react';
 
 export interface SelectProps {
+  ref?: Ref<HTMLSelectElement>;
   children?: ReactNode;
   className?: string;
   id?: string;
@@ -38,36 +39,34 @@ export interface SelectProps {
 }
 
 // Forward the ref to the native select so callers can focus or inspect the field.
-export default forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  {
-    children,
-    className,
-    id,
-    name,
-    value,
-    defaultValue,
-    disabled,
-    required,
-    autoFocus,
-    form,
-    multiple,
-    size,
-    role,
-    tabIndex,
-    lang,
-    onChange,
-    onFocus,
-    onBlur,
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledby,
-    'aria-describedby': ariaDescribedby,
-    'aria-invalid': ariaInvalid,
-    'data-tooltip': tooltip,
-    'aria-live': ariaLive,
-    'aria-errormessage': ariaErrorMessage,
-  },
-  ref
-) {
+const Select = ({
+  ref,
+  children,
+  className,
+  id,
+  name,
+  value,
+  defaultValue,
+  disabled,
+  required,
+  autoFocus,
+  form,
+  multiple,
+  size,
+  role,
+  tabIndex,
+  lang,
+  onChange,
+  onFocus,
+  onBlur,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
+  'aria-invalid': ariaInvalid,
+  'data-tooltip': tooltip,
+  'aria-live': ariaLive,
+  'aria-errormessage': ariaErrorMessage,
+}: SelectProps) => {
   return (
     <select
       ref={ref}
@@ -99,4 +98,6 @@ export default forwardRef<HTMLSelectElement, SelectProps>(function Select(
       {children}
     </select>
   );
-});
+};
+
+export default Select;

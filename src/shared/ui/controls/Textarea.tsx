@@ -1,8 +1,9 @@
 import './Textarea.css';
 
-import { type ChangeEventHandler, forwardRef } from 'react';
+import { type ChangeEventHandler, type Ref } from 'react';
 
 export interface TextareaProps {
+  ref?: Ref<HTMLTextAreaElement>;
   className?: string;
   id?: string;
   name?: string;
@@ -28,33 +29,31 @@ export interface TextareaProps {
 }
 
 // Forward the ref so callers can focus the native textarea.
-export default forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  {
-    className,
-    id,
-    name,
-    lang,
-    value,
-    defaultValue,
-    placeholder,
-    rows,
-    cols,
-    maxLength,
-    minLength,
-    required,
-    disabled,
-    readOnly,
-    autoFocus,
-    autoComplete,
-    autoCapitalize,
-    autoCorrect,
-    spellCheck,
-    onChange,
-    'aria-label': ariaLabel,
-    'aria-describedby': ariaDescribedBy,
-  },
-  ref
-) {
+const Textarea = ({
+  ref,
+  className,
+  id,
+  name,
+  lang,
+  value,
+  defaultValue,
+  placeholder,
+  rows,
+  cols,
+  maxLength,
+  minLength,
+  required,
+  disabled,
+  readOnly,
+  autoFocus,
+  autoComplete,
+  autoCapitalize,
+  autoCorrect,
+  spellCheck,
+  onChange,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
+}: TextareaProps) => {
   return (
     <textarea
       ref={ref}
@@ -82,4 +81,6 @@ export default forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
       aria-describedby={ariaDescribedBy}
     />
   );
-});
+};
+
+export default Textarea;

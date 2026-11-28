@@ -1,4 +1,4 @@
-import { forwardRef, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 
 import Button, { type ButtonProps } from './Button';
 
@@ -7,6 +7,7 @@ type IconButtonProps = Pick<
   | 'className'
   | 'disabled'
   | 'onClick'
+  | 'ref'
   | 'aria-controls'
   | 'aria-expanded'
   | 'aria-haspopup'
@@ -18,21 +19,19 @@ type IconButtonProps = Pick<
 };
 
 // Keeps icon-only actions named. A caller can supply its own style for compact controls.
-export default forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  {
-    className = 'icon-button',
-    label,
-    tooltip = label,
-    children,
-    disabled,
-    onClick,
-    'aria-controls': ariaControls,
-    'aria-expanded': ariaExpanded,
-    'aria-haspopup': ariaHasPopup,
-    'aria-pressed': ariaPressed,
-  },
-  ref
-) {
+const IconButton = ({
+  ref,
+  className = 'icon-button',
+  label,
+  tooltip = label,
+  children,
+  disabled,
+  onClick,
+  'aria-controls': ariaControls,
+  'aria-expanded': ariaExpanded,
+  'aria-haspopup': ariaHasPopup,
+  'aria-pressed': ariaPressed,
+}: IconButtonProps) => {
   return (
     <Button
       ref={ref}
@@ -50,4 +49,6 @@ export default forwardRef<HTMLButtonElement, IconButtonProps>(function IconButto
       {children}
     </Button>
   );
-});
+};
+
+export default IconButton;

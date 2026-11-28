@@ -2,13 +2,14 @@ import './Input.css';
 
 import {
   type ChangeEventHandler,
-  forwardRef,
   type HTMLAttributes,
   type HTMLInputTypeAttribute,
   type KeyboardEventHandler,
+  type Ref,
 } from 'react';
 
 export interface InputProps {
+  ref?: Ref<HTMLInputElement>;
   type?: HTMLInputTypeAttribute;
   className?: string;
   id?: string;
@@ -43,42 +44,40 @@ export interface InputProps {
 }
 
 // Forward the ref so callers can focus the native input or open its file picker.
-export default forwardRef<HTMLInputElement, InputProps>(function Input(
-  {
-    type,
-    className,
-    id,
-    name,
-    lang,
-    value,
-    defaultValue,
-    checked,
-    defaultChecked,
-    placeholder,
-    disabled,
-    readOnly,
-    required,
-    hidden,
-    autoFocus,
-    autoComplete,
-    autoCapitalize,
-    autoCorrect,
-    spellCheck,
-    inputMode,
-    accept,
-    multiple,
-    min,
-    max,
-    step,
-    maxLength,
-    minLength,
-    onChange,
-    onKeyDown,
-    'aria-label': ariaLabel,
-    'aria-describedby': ariaDescribedBy,
-  },
-  ref
-) {
+const Input = ({
+  ref,
+  type,
+  className,
+  id,
+  name,
+  lang,
+  value,
+  defaultValue,
+  checked,
+  defaultChecked,
+  placeholder,
+  disabled,
+  readOnly,
+  required,
+  hidden,
+  autoFocus,
+  autoComplete,
+  autoCapitalize,
+  autoCorrect,
+  spellCheck,
+  inputMode,
+  accept,
+  multiple,
+  min,
+  max,
+  step,
+  maxLength,
+  minLength,
+  onChange,
+  onKeyDown,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
+}: InputProps) => {
   return (
     <input
       ref={ref}
@@ -115,4 +114,6 @@ export default forwardRef<HTMLInputElement, InputProps>(function Input(
       aria-describedby={ariaDescribedBy}
     />
   );
-});
+};
+
+export default Input;
