@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { startTransition, useActionState, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import {
@@ -61,19 +61,14 @@ const MakeExercise = ({
   const [useWords, setUseWords] = useState(words.length > 0);
   const [level, setLevel] = useState<Level>(() => getSettings().levels[language]);
   const [count, setCount] = useState(DEFAULT_COUNT);
-  const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
-  const [error, setError] = useState('');
   const [exercise, setExercise] = useState<MadeExercise | null>(readLast);
   const [isRunning, setRunning] = useState(false);
 
   const practised = useWords ? words : [];
   const canMake = !!grammar.trim() || practised.length > 0;
 
-  const make = async (event?: FormEvent) => {
-    event?.preventDefault();
-    if (!canMake) return;
-    setState('loading');
-    setError('');
+  const [error, make, isMaking] = useActionState(async (previousError: string | null) => {
+    if (!canMake) return previousError;
     try {
       const made = normalizeExercise(
         await api.exercise({ language, level, grammar: grammar.trim(), words: practised, count }),
@@ -82,16 +77,15 @@ const MakeExercise = ({
       );
       save(LAST_KEY, made);
       setExercise(made);
-      setState('idle');
       setRunning(true);
+      return null;
     } catch (failure) {
-      setState('error');
       // read at the moment of failure, so a new interface language is used
-      setError(
-        failure instanceof ApiError ? failure.message : translator(makeExerciseText).t('failed')
-      );
+      return failure instanceof ApiError
+        ? failure.message
+        : translator(makeExerciseText).t('failed');
     }
-  };
+  }, null);
 
   if (exercise && isRunning)
     return <ExerciseRound exercise={exercise} onClose={() => setRunning(false)} />;
@@ -99,7 +93,7 @@ const MakeExercise = ({
   return (
     <>
       <p className="hint">{t('hint')}</p>
-      <form className={styles['make-exercise']} onSubmit={(event) => void make(event)}>
+      <form className={styles['make-exercise']} action={make}>
         <fieldset className={styles['make-exercise-what']}>
           <legend>{t('practise')}</legend>
           <label className="form-field">
@@ -151,23 +145,23 @@ const MakeExercise = ({
         </div>
         {!canMake && <p className="hint">{t('pickSomething')}</p>}
         <div className="row-actions">
-          <Button type="submit" variant="primary" disabled={!canMake || state === 'loading'}>
+          <Button type="submit" variant="primary" disabled={!canMake || isMaking}>
             {t('make')}
           </Button>
-          {exercise && state !== 'loading' && (
+          {exercise && !isMaking && (
             <Button onClick={() => setRunning(true)}>
               {t('openLast', { title: exercise.title || '…' })}
             </Button>
           )}
         </div>
       </form>
-      {state === 'loading' && (
-        <WaitingFact language={language}>{t('making', { count })}</WaitingFact>
-      )}
-      {state === 'error' && (
+      {isMaking && <WaitingFact language={language}>{t('making', { count })}</WaitingFact>}
+      {error !== null && !isMaking && (
         <div className="note err" role="alert">
           <p>{error}</p>
-          <Button onClick={() => void make()}>{commonText.t('tryAgain')}</Button>
+          <Button disabled={!canMake} onClick={() => startTransition(() => make())}>
+            {commonText.t('tryAgain')}
+          </Button>
         </div>
       )}
     </>
