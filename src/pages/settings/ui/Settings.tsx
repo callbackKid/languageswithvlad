@@ -27,12 +27,8 @@ import PictureMenu from './PictureMenu';
 import styles from './Settings.module.css';
 import TeacherCard from './TeacherCard';
 
-// each lesson tab under the name it has on the lesson page
-// the student's name, in reports to the teacher and in Zoom calls
 const MAX_NAME_LENGTH = 60;
-// how long “Copied” stays on the button, in milliseconds
-const COPIED_SHOWN = 2500;
-// the picture is kept this many pixels wide: enough for the top bar and Zoom, small to store
+const COPIED_SHOWN_TIME = 2500;
 const AVATAR_SIDE = 256;
 
 const TAB_NAMES = {
@@ -46,8 +42,7 @@ const TAB_NAMES = {
   source: 'original',
 } as const satisfies Record<LessonTab, string>;
 
-// a sentence to try the voice with
-const SAMPLES: Record<Language, string> = {
+const VOICE_SAMPLES: Record<Language, string> = {
   fr: 'Bonjour, comment ça va ?',
   en: 'Hello, how are you today?',
   de: 'Hallo, wie geht es dir?',
@@ -55,17 +50,13 @@ const SAMPLES: Record<Language, string> = {
   pt: 'Olá, como estás?',
   it: 'Ciao, come stai?',
 };
-
-// The lesson document this app reads, and what can be done with it.
 export interface DocumentInfo {
   title: string;
   url: string;
-  // the app's address with this document, for the student
   studentLink: string;
   onChange: () => void;
 }
 
-// The student's settings: profile, document, interface, learning and the menu.
 const Settings = ({ lessonDocument }: { lessonDocument: DocumentInfo }) => {
   const { t } = useTranslation(settingsText);
   const sectionNames = useTranslation(app);
@@ -81,7 +72,7 @@ const Settings = ({ lessonDocument }: { lessonDocument: DocumentInfo }) => {
     try {
       await navigator.clipboard.writeText(lessonDocument.studentLink);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), COPIED_SHOWN);
+      window.setTimeout(() => setCopied(false), COPIED_SHOWN_TIME);
     } catch {
       window.prompt(sectionNames.t('copyPrompt'), lessonDocument.studentLink);
     }
@@ -90,7 +81,6 @@ const Settings = ({ lessonDocument }: { lessonDocument: DocumentInfo }) => {
   const choosePicture = async (file: File) => {
     setHasPictureError(false);
     try {
-      // small and square-ish: it sits in a circle in the top bar
       const { mediaType, data } = await shrinkImage(file, AVATAR_SIDE);
       updateSettings({ avatar: `data:${mediaType};base64,${data}` });
     } catch {
@@ -186,7 +176,7 @@ const Settings = ({ lessonDocument }: { lessonDocument: DocumentInfo }) => {
                 variant="ghost"
                 onClick={() => {
                   const language = settings.studying[0] ?? 'fr';
-                  speak(SAMPLES[language], language);
+                  speak(VOICE_SAMPLES[language], language);
                 }}
               >
                 🔊 {t('tryIt')}
