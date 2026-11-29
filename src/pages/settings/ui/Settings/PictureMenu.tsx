@@ -3,7 +3,7 @@ import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 
 import { useTranslation } from '@/shared/i18n';
 import { Button, IconButton, Input } from '@/shared/ui/controls';
 
-import { settingsText } from '../i18n/settings';
+import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
 /** The profile picture with a pencil on its corner. With a picture, the pencil opens a menu

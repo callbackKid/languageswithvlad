@@ -17,7 +17,7 @@ import {
 import { common, learning, useTranslation } from '@/shared/i18n';
 import { Button, IconButton, Input, Select } from '@/shared/ui/controls';
 
-import { settingsText } from '../i18n/settings';
+import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
 // The language's tenses when its verbs have tables (not English); null otherwise.

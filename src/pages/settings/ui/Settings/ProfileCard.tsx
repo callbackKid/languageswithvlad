@@ -1,0 +1,116 @@
+import { useState } from 'react';
+
+import { DAILY_GOALS, SPEECH_SPEEDS, updateSettings, useSettings } from '@/shared/config';
+import { useTranslation } from '@/shared/i18n';
+import { shrinkImage } from '@/shared/lib/image';
+import { canSpeak, speak } from '@/shared/lib/speech';
+import Avatar from '@/shared/ui/Avatar';
+import { Button, Input } from '@/shared/ui/controls';
+
+import { settingsText } from '../../i18n/settings';
+import PictureMenu from './PictureMenu';
+import styles from './Settings.module.css';
+
+const MAX_NAME_LENGTH = 60;
+const AVATAR_SIDE = 256;
+
+const VOICE_SAMPLES = {
+  fr: 'Bonjour, comment ça va ?',
+  en: 'Hello, how are you today?',
+  de: 'Hallo, wie geht es dir?',
+  es: 'Hola, ¿qué tal?',
+  pt: 'Olá, como estás?',
+  it: 'Ciao, come stai?',
+} as const;
+
+const ProfileCard = () => {
+  const { t } = useTranslation(settingsText);
+  const settings = useSettings();
+  const [hasPictureError, setHasPictureError] = useState(false);
+
+  const choosePicture = async (file: File) => {
+    setHasPictureError(false);
+    try {
+      const { mediaType, data } = await shrinkImage(file, AVATAR_SIDE);
+      updateSettings({ avatar: `data:${mediaType};base64,${data}` });
+    } catch {
+      setHasPictureError(true);
+    }
+  };
+
+  return (
+    <section className={styles.card}>
+      <h2>{t('profile')}</h2>
+      <div className={styles.profile}>
+        <PictureMenu
+          hasPicture={!!settings.avatar}
+          onFile={(file) => void choosePicture(file)}
+          onRemove={() => updateSettings({ avatar: '' })}
+        >
+          <Avatar size={96} />
+        </PictureMenu>
+        <div className={styles['profile-fields']}>
+          {hasPictureError && (
+            <p className="field-error" role="alert">
+              {t('pictureFailed')}
+            </p>
+          )}
+          <label className="form-field">
+            <span>{t('name')}</span>
+            <Input
+              type="text"
+              maxLength={MAX_NAME_LENGTH}
+              value={settings.name}
+              placeholder={t('namePlaceholder')}
+              onChange={(event) => updateSettings({ name: event.target.value })}
+            />
+          </label>
+          <small className="hint">{t('nameHint')}</small>
+        </div>
+      </div>
+      <div className={styles.row}>
+        <span className={styles.label}>{t('dailyGoal')}</span>
+        <div className={`seg ${styles['goal-choice']}`} role="group" aria-label={t('dailyGoal')}>
+          {DAILY_GOALS.map((goal) => (
+            <Button
+              variant="unstyled"
+              key={goal}
+              aria-pressed={settings.dailyGoal === goal}
+              onClick={() => updateSettings({ dailyGoal: goal })}
+            >
+              {t('goalValue', { count: goal })}
+            </Button>
+          ))}
+        </div>
+      </div>
+      {canSpeak && (
+        <div className={styles.row}>
+          <span className={styles.label}>{t('speechSpeed')}</span>
+          <div className="seg" role="group" aria-label={t('speechSpeed')}>
+            {SPEECH_SPEEDS.map((speed) => (
+              <Button
+                variant="unstyled"
+                key={speed}
+                aria-pressed={settings.speechSpeed === speed}
+                onClick={() => updateSettings({ speechSpeed: speed })}
+              >
+                {t(`speed.${speed}`)}
+              </Button>
+            ))}
+          </div>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              const language = settings.studying[0] ?? 'fr';
+              speak(VOICE_SAMPLES[language], language);
+            }}
+          >
+            🔊 {t('tryIt')}
+          </Button>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default ProfileCard;
