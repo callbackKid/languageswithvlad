@@ -13,6 +13,7 @@ import { isStudied, useSettings } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
 import PageHead from '@/shared/ui/PageHead';
 
+import { CrosswordWidget, getCachedCrossword } from './Crossword';
 import styles from './Home.module.css';
 import HomeworkCard from './HomeworkCard';
 import LessonSummary from './LessonSummary';
@@ -47,6 +48,18 @@ const Home = ({
   const { today, streak } = dailyStats(progress);
   const homework = findHomework(lessons);
   const newest = lessons[lessons.length - 1];
+
+  // Get words from newest and previous lesson for crossword
+  const crosswordWords = newest
+    ? [
+        ...bank.words.filter((word) => word.lesson === newest.key),
+        ...(lessons[lessons.length - 2]
+          ? bank.words.filter((word) => word.lesson === lessons[lessons.length - 2]?.key)
+          : []),
+      ]
+    : [];
+  const crosswordGrid =
+    newest && crosswordWords.length > 0 ? getCachedCrossword(newest.key, crosswordWords) : null;
 
   const make = () => {
     const currentProgress = getProgress();
@@ -103,6 +116,7 @@ const Home = ({
           docId={docId}
         />
       )}
+      {crosswordGrid && crosswordGrid.grid.length > 0 && <CrosswordWidget grid={crosswordGrid} />}
       {homework && (
         // the summary and the homework are often of the same lesson: their keys must differ
         <HomeworkCard
