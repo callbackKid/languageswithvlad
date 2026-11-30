@@ -1,4 +1,11 @@
-import { type ClipboardEvent, type DragEvent, useEffect, useRef, useState } from 'react';
+import {
+  type ClipboardEvent,
+  type DragEvent,
+  useEffect,
+  useRef,
+  useState,
+  useTransition,
+} from 'react';
 
 import { api, ApiError, type FeedbackKind } from '@/shared/api';
 import { getSettings, isDark } from '@/shared/config';
@@ -60,8 +67,10 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
     ...asDraft(load<unknown>(DRAFT_KEY)),
   }));
   const [pictures, setPictures] = useState<Picture[]>([]);
-  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [state, setState] = useState<'sent' | 'error'>('error');
+  const [showResult, setShowResult] = useState(false);
   const [error, setError] = useState('');
+  const [isPending, startTransition] = useTransition();
 
   const update = (changes: Partial<Draft>) => {
     const next = { ...draft, ...changes };
@@ -83,17 +92,19 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
       return;
     }
     setError('');
-    try {
-      const added = await Promise.all(
-        images.slice(0, room).map(async (file) => ({
-          ...(await shrinkImage(file, MAX_SIDE)),
-          preview: URL.createObjectURL(file),
-        }))
-      );
-      setPictures((previous) => [...previous, ...added].slice(0, MAX_PICTURES));
-    } catch {
-      setError(t('pictureFailed'));
-    }
+    startTransition(async () => {
+      try {
+        const added = await Promise.all(
+          images.slice(0, room).map(async (file) => ({
+            ...(await shrinkImage(file, MAX_SIDE)),
+            preview: URL.createObjectURL(file),
+          }))
+        );
+        setPictures((previous) => [...previous, ...added].slice(0, MAX_PICTURES));
+      } catch {
+        setError(t('pictureFailed'));
+      }
+    });
   };
 
   const removePicture = (index: number) => {
@@ -103,34 +114,37 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
   };
 
   const open = () => {
-    if (state === 'sent') setState('idle');
+    if (showResult) setShowResult(false);
     dialog.current?.showModal();
   };
   const close = () => dialog.current?.close();
 
   const send = async () => {
-    setState('sending');
     setError('');
-    try {
-      await api.feedback({
-        kind: draft.kind,
-        message: draft.message,
-        contact: draft.contact,
-        images: pictures.map(({ mediaType, data }) => ({ mediaType, data })),
-        page: window.location.pathname,
-        docTitle,
-        browser: browserLine(),
-        sentAt: new Date().toLocaleString('en-GB', { timeZoneName: 'short' }),
-      });
-      pictures.forEach((picture) => URL.revokeObjectURL(picture.preview));
-      setPictures([]);
-      // the contact stays for next time; the message is done
-      update({ message: '' });
-      setState('sent');
-    } catch (failure) {
-      setState('error');
-      setError(failure instanceof ApiError ? failure.message : t('sendFailed'));
-    }
+    startTransition(async () => {
+      try {
+        await api.feedback({
+          kind: draft.kind,
+          message: draft.message,
+          contact: draft.contact,
+          images: pictures.map(({ mediaType, data }) => ({ mediaType, data })),
+          page: window.location.pathname,
+          docTitle,
+          browser: browserLine(),
+          sentAt: new Date().toLocaleString('en-GB', { timeZoneName: 'short' }),
+        });
+        pictures.forEach((picture) => URL.revokeObjectURL(picture.preview));
+        setPictures([]);
+        // the contact stays for next time; the message is done
+        update({ message: '' });
+        setState('sent');
+        setShowResult(true);
+      } catch (failure) {
+        setState('error');
+        setError(failure instanceof ApiError ? failure.message : t('sendFailed'));
+        setShowResult(true);
+      }
+    });
   };
 
   // a screenshot copied to the clipboard can be pasted straight into the form
@@ -163,7 +177,7 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
           if (event.target === dialog.current) close();
         }}
       >
-        {state === 'sent' ? (
+        {showResult && state === 'sent' ? (
           <div className={styles.body}>
             <h2 id="report-title">{t('thanks')}</h2>
             <p>{t('sent')}</p>
@@ -171,7 +185,7 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
               <Button variant="primary" onClick={close}>
                 {tc('close')}
               </Button>
-              <Button variant="ghost" onClick={() => setState('idle')}>
+              <Button variant="ghost" onClick={() => setShowResult(false)}>
                 {t('writeAnother')}
               </Button>
             </div>
@@ -266,12 +280,8 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
             )}
 
             <div className="row-actions">
-              <Button
-                type="submit"
-                variant="primary"
-                disabled={state === 'sending' || !draft.message.trim()}
-              >
-                {state === 'sending' ? t('sending') : t('send')}
+              <Button type="submit" variant="primary" disabled={isPending || !draft.message.trim()}>
+                {isPending ? t('sending') : t('send')}
               </Button>
               <Button variant="ghost" onClick={close}>
                 {tc('cancel')}

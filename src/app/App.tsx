@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   findCall,
@@ -191,7 +191,7 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
   const { docId, doc, sync, selectDocument, syncDocument } = useDocumentSync(initialDocId);
   const [changing, setChanging] = useState(false);
   const [unseenNews, setUnseenNews] = useState(hasUnseenNews);
-  const newsSeen = useCallback(() => setUnseenNews(false), []);
+  const newsSeen = () => setUnseenNews(false);
   const [menuOpen, setMenuOpen] = useState(
     () => !onPhone() && load<boolean>('menu-open') !== false
   );

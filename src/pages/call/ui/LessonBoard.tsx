@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 import { type BoardPeer, type BoardServer, loadBoardSharing } from '@/shared/api';
 import { isDark, useSettings } from '@/shared/config';
@@ -33,7 +33,7 @@ const LessonBoard = ({
   // the theme chosen in Settings, or the system's
   const dark = isDark(settings);
   const [peers, setPeers] = useState<BoardPeer[]>([]);
-  const onPeers = useCallback((next: BoardPeer[]) => setPeers(next), []);
+  const onPeers = (next: BoardPeer[]) => setPeers(next);
   // without Supabase, development builds still share between tabs of one browser
   const shared = !!server || import.meta.env.DEV;
   const others = peers.length > 1;
