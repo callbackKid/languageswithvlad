@@ -20,13 +20,17 @@ const readCachedDocument = (id: string): CachedDocument | null =>
   );
 
 // A student link selects its document before the app renders.
+// Default document ID when no document is configured
+const DEFAULT_DOC_ID = '1WhNbUiYJQzibaUa7W6tdpeCJZCEhjbfv4YNLvrMqouk';
+
 export const initializeDocumentId = (): string | null => {
   const fromUrl = docIdFrom(new URLSearchParams(window.location.search).get('doc') || '');
   if (fromUrl) {
     save('doc', fromUrl);
     return fromUrl;
   }
-  return loadText('doc');
+  const stored = loadText('doc');
+  return stored || DEFAULT_DOC_ID;
 };
 
 /** Keeps the document cache and the visible sync status together. A quiet refresh waits for any
