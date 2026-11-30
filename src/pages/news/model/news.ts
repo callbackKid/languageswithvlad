@@ -51,6 +51,23 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        text: {
+          en: 'A crossword on Home, built from the words of your last two lessons. The clues are the translations: type the letters, press Check to see which ones are wrong, or show the answers.',
+          ru: 'На Главной появился кроссворд из слов двух последних уроков. Подсказки — переводы: вводите буквы, нажмите «Проверить», чтобы увидеть, какие из них неверны, или покажите ответы.',
+          fr: 'Des mots croisés sur l’Accueil, composés des mots de vos deux derniers cours. Les définitions sont les traductions : saisissez les lettres, appuyez sur « Vérifier » pour voir lesquelles sont fausses, ou affichez les réponses.',
+          de: 'Ein Kreuzworträtsel auf der Startseite, gebaut aus den Wörtern deiner letzten beiden Lektionen. Die Hinweise sind die Übersetzungen: Tippe die Buchstaben ein, drücke auf „Prüfen“, um die falschen zu sehen, oder lass dir die Antworten zeigen.',
+          es: 'Un crucigrama en Inicio, hecho con las palabras de tus dos últimas lecciones. Las pistas son las traducciones: escribe las letras, pulsa «Comprobar» para ver cuáles son incorrectas o muestra las respuestas.',
+          pt: 'Umas palavras cruzadas no Início, feitas com as palavras das suas duas últimas lições. As pistas são as traduções: escreva as letras, carregue em «Verificar» para ver quais estão erradas ou mostre as respostas.',
+          it: 'Un cruciverba nella Home, composto dalle parole delle tue ultime due lezioni. Gli indizi sono le traduzioni: scrivi le lettere, premi «Controlla» per vedere quali sono sbagliate, oppure mostra le risposte.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-11-28',
+    items: [
+      {
         kind: 'fixed',
         text: {
           en: 'Text lookups stay with the text they came from. Portuguese answers recognise missing accents in subject pronouns, French negative imperatives put their pronouns in the right place, and dictation uses only words with an available voice.',

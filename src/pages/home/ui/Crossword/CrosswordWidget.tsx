@@ -1,105 +1,235 @@
-import { useState } from 'react';
+import { type CSSProperties, type KeyboardEvent, useRef, useState } from 'react';
 
+import type { Word } from '@/entities/word';
+import { type Language, useTranslationLanguage } from '@/shared/config';
+import { useTranslation } from '@/shared/i18n';
+import { Button } from '@/shared/ui/controls';
+
+import { crossword as crosswordMessages } from '../../i18n/crossword';
 import styles from './Crossword.module.css';
-import type { CrosswordGrid } from './generator';
+import { type CrosswordEntry, type Direction, generateCrossword } from './generator';
 
-const CrosswordWidget = ({ grid }: { grid: CrosswordGrid }) => {
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+const cellKey = (row: number, col: number) => `${row},${col}`;
 
-  if (!grid.grid.length || !grid.words.length) {
-    return <p className="empty">Not enough words for a crossword</p>;
-  }
+// One typed letter without its accent, or '' when the key is not a letter.
+const asLetter = (text: string): string => {
+  const letter = text
+    .slice(-1)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase();
+  return /^[A-Z]$/.test(letter) ? letter : '';
+};
 
-  const handleCellChange = (row: number, col: number, value: string) => {
-    const key = `${row},${col}`;
-    setAnswers((prev) => ({
-      ...prev,
-      [key]: value.toUpperCase(),
-    }));
+// A crossword of the lesson's words: the clues are translations, the answers are typed into the grid.
+const CrosswordWidget = ({ words, language }: { words: Word[]; language: Language }) => {
+  const { t } = useTranslation(crosswordMessages);
+  const getTranslationLanguage = useTranslationLanguage();
+  // generated once: the same words always give the same grid, and typing must not rebuild it
+  const [puzzle] = useState(() => generateCrossword(words));
+  const [typed, setTyped] = useState<Record<string, string>>({});
+  const direction = useRef<Direction>('across');
+  const [isChecked, setIsChecked] = useState(false);
+  const [isRevealed, setIsRevealed] = useState(false);
+  const inputs = useRef<Record<string, HTMLInputElement | null>>({});
+
+  if (!puzzle) return null;
+
+  const hasLetter = (row: number, col: number) => puzzle.cells[row]?.[col] != null;
+  const getStep = () => (direction.current === 'down' ? { row: 1, col: 0 } : { row: 0, col: 1 });
+
+  const focusCell = (row: number, col: number) => inputs.current[cellKey(row, col)]?.focus();
+
+  const edit = (row: number, col: number, letter: string) => {
+    setTyped({ ...typed, [cellKey(row, col)]: letter });
+    setIsChecked(false);
+    setIsRevealed(false);
   };
 
-  const getCellContent = (row: number, col: number): string => {
-    if (grid.grid[row]?.[col] === null) return '';
-    return answers[`${row},${col}`] ?? '';
+  const handleChange = (row: number, col: number, value: string) => {
+    const letter = asLetter(value);
+    if (value && !letter) return;
+    edit(row, col, letter);
+    const step = getStep();
+    if (letter && hasLetter(row + step.row, col + step.col)) {
+      focusCell(row + step.row, col + step.col);
+    }
   };
 
-  const getCellNumber = (row: number, col: number): number | null => {
-    const word = grid.words.find(
-      (foundWord) => foundWord.startRow === row && foundWord.startCol === col
+  const handleKeyDown = (event: KeyboardEvent, row: number, col: number) => {
+    const arrows: Record<string, [number, number]> = {
+      ArrowRight: [0, 1],
+      ArrowLeft: [0, -1],
+      ArrowDown: [1, 0],
+      ArrowUp: [-1, 0],
+    };
+    const arrow = arrows[event.key];
+    if (arrow) {
+      event.preventDefault();
+      direction.current = arrow[0] === 0 ? 'across' : 'down';
+      if (hasLetter(row + arrow[0], col + arrow[1])) focusCell(row + arrow[0], col + arrow[1]);
+    } else if (event.key === 'Backspace' && !typed[cellKey(row, col)]) {
+      const step = getStep();
+      if (hasLetter(row - step.row, col - step.col)) {
+        event.preventDefault();
+        edit(row - step.row, col - step.col, '');
+        focusCell(row - step.row, col - step.col);
+      }
+    }
+  };
+
+  // A cell with a word only one way along makes that way the current one.
+  const handleFocus = (row: number, col: number) => {
+    const canAcross = hasLetter(row, col - 1) || hasLetter(row, col + 1);
+    const canDown = hasLetter(row - 1, col) || hasLetter(row + 1, col);
+    if (direction.current === 'across' && !canAcross) direction.current = 'down';
+    else if (direction.current === 'down' && !canDown) direction.current = 'across';
+  };
+
+  const goToEntry = (entry: CrosswordEntry) => {
+    direction.current = entry.direction;
+    focusCell(entry.row, entry.col);
+  };
+
+  const showAnswers = () => {
+    const answers: Record<string, string> = {};
+    puzzle.cells.forEach((cells, row) =>
+      cells.forEach((letter, col) => {
+        if (letter) answers[cellKey(row, col)] = letter;
+      })
     );
-    return word?.number ?? null;
+    setTyped(answers);
+    setIsChecked(false);
+    setIsRevealed(true);
   };
 
-  const isBlack = (row: number, col: number): boolean => {
-    return grid.grid[row]?.[col] === null;
+  const startOver = () => {
+    setTyped({});
+    setIsChecked(false);
+    setIsRevealed(false);
   };
+
+  let wrongCount = 0;
+  let isSolved = true;
+  puzzle.cells.forEach((cells, row) =>
+    cells.forEach((letter, col) => {
+      if (letter == null) return;
+      const entered = typed[cellKey(row, col)] ?? '';
+      if (entered !== letter) isSolved = false;
+      if (entered && entered !== letter) wrongCount += 1;
+    })
+  );
+
+  const numberAt = (row: number, col: number) =>
+    puzzle.entries.find((entry) => entry.row === row && entry.col === col)?.number;
+
+  const clueLists: { direction: Direction; title: string }[] = [
+    { direction: 'across', title: t('across') },
+    { direction: 'down', title: t('down') },
+  ];
 
   return (
-    <div className={styles.crossword}>
-      <h3>Crossword</h3>
-      <div className={styles.container}>
-        <div className={styles['grid-and-clues']}>
-          <div className={styles.grid}>
-            {grid.grid.map((row, rowIdx) => (
-              <div key={rowIdx} className={styles['grid-row']}>
-                {Array.from(row.entries()).map(([colIdx]) => {
-                  const number = getCellNumber(rowIdx, colIdx);
-                  const black = isBlack(rowIdx, colIdx);
-                  return (
-                    <div
-                      key={`${rowIdx}-${colIdx}`}
-                      className={`${styles.cell} ${black ? styles.black : ''}`}
-                    >
-                      {!black && (
-                        <>
-                          {number && <span className={styles.number}>{number}</span>}
-                          <input
-                            type="text"
-                            maxLength={1}
-                            value={getCellContent(rowIdx, colIdx)}
-                            onChange={(event) =>
-                              handleCellChange(rowIdx, colIdx, event.target.value)
-                            }
-                            className={styles.input}
-                          />
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-
-          <div className={styles.clues}>
-            {grid.clues.across.length > 0 && (
-              <div className={styles['clue-section']}>
-                <h4>Across</h4>
+    <section className={styles.crossword} aria-labelledby="crossword-title">
+      <h2 id="crossword-title">{t('title')}</h2>
+      <p className={styles.hint}>{t('hint')}</p>
+      <div className={styles.layout}>
+        <div
+          className={styles.grid}
+          lang={language}
+          style={{ '--columns': puzzle.columns } as CSSProperties}
+        >
+          {puzzle.cells.flatMap((cells, row) =>
+            cells.map((letter, col) => {
+              const key = cellKey(row, col);
+              if (letter == null) return <span key={key} className={styles.blank} />;
+              const entered = typed[key] ?? '';
+              const number = numberAt(row, col);
+              const state =
+                isChecked && entered ? (entered === letter ? styles.ok : styles.bad) : '';
+              return (
+                <div key={key} className={[styles.cell, state].join(' ')}>
+                  {number != null && (
+                    <span className={styles.number} aria-hidden="true">
+                      {number}
+                    </span>
+                  )}
+                  <input
+                    ref={(element) => {
+                      inputs.current[key] = element;
+                    }}
+                    className={styles.letter}
+                    value={entered}
+                    maxLength={2}
+                    autoCapitalize="characters"
+                    autoComplete="off"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    aria-label={
+                      t('cell', { row: row + 1, column: col + 1 }) +
+                      (number != null ? ` (${number})` : '')
+                    }
+                    onChange={(event) => handleChange(row, col, event.target.value)}
+                    onKeyDown={(event) => handleKeyDown(event, row, col)}
+                    onFocus={() => handleFocus(row, col)}
+                    onClick={(event) => event.currentTarget.select()}
+                  />
+                </div>
+              );
+            })
+          )}
+        </div>
+        <div className={styles.clues}>
+          {clueLists.map((list) => {
+            const entries = puzzle.entries.filter((entry) => entry.direction === list.direction);
+            return entries.length > 0 ? (
+              <div key={list.direction}>
+                <h3>{list.title}</h3>
                 <ul>
-                  {grid.clues.across.map((clue) => (
-                    <li key={clue.number}>
-                      <strong>{clue.number}</strong> {clue.text}
+                  {entries.map((entry) => (
+                    <li key={entry.number + list.direction}>
+                      <Button
+                        variant="unstyled"
+                        className={styles.clue}
+                        onClick={() => goToEntry(entry)}
+                      >
+                        <b>{entry.number}</b>
+                        <span lang={getTranslationLanguage(language)}>{entry.clue}</span>
+                        <span className={styles.length}>
+                          {t('letters', { count: entry.answer.length })}
+                        </span>
+                      </Button>
                     </li>
                   ))}
                 </ul>
               </div>
-            )}
-            {grid.clues.down.length > 0 && (
-              <div className={styles['clue-section']}>
-                <h4>Down</h4>
-                <ul>
-                  {grid.clues.down.map((clue) => (
-                    <li key={clue.number}>
-                      <strong>{clue.number}</strong> {clue.text}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+            ) : null;
+          })}
         </div>
       </div>
-    </div>
+      <div className={styles.actions}>
+        <Button variant="primary" onClick={() => setIsChecked(true)}>
+          {t('check')}
+        </Button>
+        <Button variant="ghost" onClick={showAnswers}>
+          {t('showAnswers')}
+        </Button>
+        <Button variant="ghost" onClick={startOver}>
+          {t('startOver')}
+        </Button>
+        {isSolved && !isRevealed ? (
+          <span className={styles.solved} role="status">
+            {t('solved')}
+          </span>
+        ) : (
+          isChecked &&
+          wrongCount > 0 && (
+            <span className={styles.mistakes} role="status">
+              {t('wrong', { count: wrongCount })}
+            </span>
+          )
+        )}
+      </div>
+    </section>
   );
 };
 

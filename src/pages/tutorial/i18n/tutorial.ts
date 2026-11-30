@@ -68,6 +68,8 @@ export const tutorial = defineMessages({
       'On the day of a lesson and the day after, Home sums it up: “Today, lesson 7: 12 new words, 2 verbs”, its words (key words first) and grammar, with <pbtn>Start revising</pbtn>. ✕ hides it.',
     'home.tip5':
       'In the 24 hours before a lesson (when the document gives its time), Home offers <pbtn>Revise before the lesson</pbtn>: a round on the last lesson’s words and your hard words.',
+    'home.tip6':
+      'The <b>Crossword</b> on Home is built from the words of your last two lessons. A clue is the translation of a word: press it to jump to the word, then type the letters; articles and accents are not needed, and the cursor moves on by itself. <btn>Check</btn> marks the wrong letters, <btn>Show answers</btn> fills the grid.',
     'home.mock': 'the streak and daily goal on Home',
 
     'lessons.title': 'Lesson history',
@@ -334,6 +336,8 @@ export const tutorial = defineMessages({
       'В день урока и на следующий день Главная подводит его итог: «Сегодня, урок 7: 12 новых слов, 2 глагола», его слова (сначала ключевые) и грамматика, с кнопкой <pbtn>Начать повторение</pbtn>. ✕ скрывает карточку.',
     'home.tip5':
       'За сутки до урока (если в документе указано его время) Главная предлагает <pbtn>Повторить перед уроком</pbtn>: раунд по словам прошлого урока и вашим сложным словам.',
+    'home.tip6':
+      '<b>Кроссворд</b> на Главной собран из слов двух последних уроков. Подсказка — это перевод слова: нажмите на неё, чтобы перейти к слову, и вводите буквы; артикли и акценты не нужны, курсор переходит дальше сам. <btn>Проверить</btn> отмечает неверные буквы, <btn>Показать ответы</btn> заполняет сетку.',
     'home.mock': 'серия и цель дня на Главной',
 
     'lessons.title': 'История уроков',
@@ -600,6 +604,8 @@ export const tutorial = defineMessages({
       'Le jour d’une leçon et le lendemain, l’accueil la résume : « Aujourd’hui, leçon 7 : 12 nouveaux mots, 2 verbes », ses mots (les mots clés d’abord) et sa grammaire, avec <pbtn>Commencer la révision</pbtn>. ✕ la masque.',
     'home.tip5':
       'Dans les 24 heures avant un cours (quand le document donne son heure), l’accueil propose <pbtn>Réviser avant le cours</pbtn> : un tour sur les mots de la dernière leçon et vos mots difficiles.',
+    'home.tip6':
+      'Les <b>Mots croisés</b> de l’Accueil sont composés des mots de vos deux derniers cours. Une définition est la traduction d’un mot : appuyez dessus pour aller au mot, puis saisissez les lettres ; les articles et les accents ne sont pas nécessaires, et le curseur avance tout seul. <btn>Vérifier</btn> signale les lettres fausses, <btn>Afficher les réponses</btn> remplit la grille.',
     'home.mock': 'la série et l’objectif du jour sur l’Accueil',
 
     'lessons.title': 'Historique des leçons',
@@ -872,6 +878,8 @@ export const tutorial = defineMessages({
       'Am Tag einer Lektion und am Tag danach fasst die Startseite sie zusammen: „Heute, Lektion 7: 12 neue Wörter, 2 Verben“, ihre Wörter (Schlüsselwörter zuerst) und Grammatik, mit <pbtn>Wiederholung starten</pbtn>. ✕ blendet sie aus.',
     'home.tip5':
       'In den 24 Stunden vor einer Stunde (wenn das Dokument die Uhrzeit nennt) bietet die Startseite <pbtn>Vor der Stunde wiederholen</pbtn> an: eine Runde mit den Wörtern der letzten Lektion und deinen schweren Wörtern.',
+    'home.tip6':
+      'Das <b>Kreuzworträtsel</b> auf der Startseite entsteht aus den Wörtern deiner letzten beiden Lektionen. Ein Hinweis ist die Übersetzung eines Wortes: Tippe darauf, um zum Wort zu springen, und gib dann die Buchstaben ein; Artikel und Akzente brauchst du nicht, und der Cursor springt von allein weiter. <btn>Prüfen</btn> markiert die falschen Buchstaben, <btn>Antworten zeigen</btn> füllt das Gitter aus.',
     'home.mock': 'Serie und Tagesziel auf der Startseite',
 
     'lessons.title': 'Lektionsverlauf',
@@ -1139,6 +1147,8 @@ export const tutorial = defineMessages({
       'El día de una lección y el siguiente, Inicio la resume: «Hoy, lección 7: 12 palabras nuevas, 2 verbos», sus palabras (primero las clave) y su gramática, con <pbtn>Empezar el repaso</pbtn>. ✕ la oculta.',
     'home.tip5':
       'En las 24 horas antes de una clase (si el documento indica la hora), Inicio ofrece <pbtn>Repasar antes de la clase</pbtn>: una ronda con las palabras de la última lección y tus palabras difíciles.',
+    'home.tip6':
+      'El <b>Crucigrama</b> de Inicio se hace con las palabras de tus dos últimas lecciones. Una pista es la traducción de una palabra: púlsala para saltar a la palabra y escribe las letras; no hacen falta artículos ni acentos, y el cursor avanza solo. <btn>Comprobar</btn> marca las letras incorrectas, <btn>Mostrar respuestas</btn> rellena la cuadrícula.',
     'home.mock': 'la racha y el objetivo diario en Inicio',
 
     'lessons.title': 'Historial de lecciones',
@@ -1409,6 +1419,8 @@ export const tutorial = defineMessages({
       'No dia de uma lição e no dia seguinte, o Início resume-a: «Hoje, lição 7: 12 palavras novas, 2 verbos», as palavras (primeiro as palavras-chave) e a gramática, com <pbtn>Começar a revisão</pbtn>. ✕ oculta-a.',
     'home.tip5':
       'Nas 24 horas antes de uma aula (quando o documento indica a hora), o Início propõe <pbtn>Rever antes da aula</pbtn>: uma ronda com as palavras da última lição e as suas palavras difíceis.',
+    'home.tip6':
+      'As <b>Palavras cruzadas</b> do Início são feitas com as palavras das suas duas últimas lições. Uma pista é a tradução de uma palavra: carregue nela para saltar para a palavra e escreva as letras; os artigos e os acentos não são necessários, e o cursor avança sozinho. <btn>Verificar</btn> marca as letras erradas, <btn>Mostrar respostas</btn> preenche a grelha.',
     'home.mock': 'a série e o objetivo diário no Início',
 
     'lessons.title': 'Histórico de lições',
@@ -1678,6 +1690,8 @@ export const tutorial = defineMessages({
       'Il giorno di una lezione e quello dopo, la Home la riassume: «Oggi, lezione 7: 12 parole nuove, 2 verbi», le sue parole (prima quelle chiave) e la grammatica, con <pbtn>Inizia il ripasso</pbtn>. ✕ la nasconde.',
     'home.tip5':
       'Nelle 24 ore prima di una lezione (se il documento ne indica l’ora), la Home propone <pbtn>Ripassa prima della lezione</pbtn>: un giro sulle parole dell’ultima lezione e sulle tue parole difficili.',
+    'home.tip6':
+      'Il <b>Cruciverba</b> nella Home è composto dalle parole delle tue ultime due lezioni. Un indizio è la traduzione di una parola: premilo per saltare alla parola, poi scrivi le lettere; gli articoli e gli accenti non servono, e il cursore avanza da solo. <btn>Controlla</btn> segna le lettere sbagliate, <btn>Mostra le risposte</btn> riempie la griglia.',
     'home.mock': 'la serie e l’obiettivo giornaliero in Home',
 
     'lessons.title': 'Cronologia lezioni',

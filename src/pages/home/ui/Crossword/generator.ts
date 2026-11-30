@@ -1,198 +1,227 @@
+/* The crossword's logic without UI: turns lesson words into answers and lays them out on a grid
+   so that every word crosses another one and no two words touch side by side. */
 import type { Word } from '@/entities/word';
 
-export interface CrosswordGrid {
-  size: number;
-  grid: (string | null)[][];
-  words: CrosswordWord[];
-  clues: { across: Clue[]; down: Clue[] };
-}
+export type Direction = 'across' | 'down';
 
-export interface CrosswordWord {
-  word: string;
-  startRow: number;
-  startCol: number;
-  direction: 'across' | 'down';
+export interface CrosswordEntry {
+  // shared by an across and a down entry that start in the same cell
   number: number;
-  fr: string;
+  direction: Direction;
+  row: number;
+  col: number;
+  // capital letters without accents: what the student types
+  answer: string;
+  // the translation of the word
+  clue: string;
 }
 
-export interface Clue {
-  number: number;
-  text: string;
+export interface Crossword {
+  rows: number;
+  columns: number;
+  // the letter of a cell, or null where there is none
+  cells: (string | null)[][];
+  entries: CrosswordEntry[];
 }
 
-const SIZE = 10;
-const MAX_ATTEMPTS = 100;
+const MIN_LENGTH = 3;
+const MAX_LENGTH = 12;
+// Enough for a lesson's words; more would make the grid too big for a phone.
+const MAX_WORDS = 14;
+const MIN_WORDS = 3;
+// Room for a word of MAX_LENGTH to cross the first one in either direction.
+const BOARD_SIZE = MAX_LENGTH * 2 + 1;
 
-export const generateCrossword = (words: Word[]): CrosswordGrid => {
-  if (words.length < 3) {
-    return { size: SIZE, grid: [], words: [], clues: { across: [], down: [] } };
-  }
+// Articles and the reflexive pronoun are no part of the answer: "la boulangerie" → BOULANGERIE.
+const LEADING_PARTICLE =
+  /^(?:l['’]|s['’]|se\s+|le\s+|la\s+|les\s+|un\s+|une\s+|der\s+|die\s+|das\s+|ein\s+|eine\s+|el\s+|los\s+|las\s+|il\s+|lo\s+|gli\s+|os\s+|as\s+)/i;
 
-  const sorted = [...words].sort((wordA, wordB) => wordB.fr.length - wordA.fr.length).slice(0, 15);
+// The letters to type for a word, or null when it doesn't fit a crossword (a phrase, a short word).
+export const toAnswer = (text: string): string | null => {
+  const answer = text
+    .trim()
+    .replace(LEADING_PARTICLE, '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/œ/gi, 'oe')
+    .replace(/æ/gi, 'ae')
+    .replace(/ß/g, 'ss')
+    .toUpperCase();
+  return /^[A-Z]+$/.test(answer) && answer.length >= MIN_LENGTH && answer.length <= MAX_LENGTH
+    ? answer
+    : null;
+};
 
-  const grid: (string | null)[][] = Array.from({ length: SIZE }, () =>
-    Array.from({ length: SIZE }, () => null)
-  );
-  const placedWords: CrosswordWord[] = [];
-  let number = 1;
+interface Board {
+  letters: (string | null)[][];
+  // which directions a cell already belongs to: a word may only cross, never run along another
+  across: boolean[][];
+  down: boolean[][];
+}
 
-  if (sorted.length > 0) {
-    const firstWordData = sorted[0];
-    if (firstWordData) {
-      const firstWord = firstWordData.fr.toUpperCase();
-      const startCol = Math.max(0, Math.floor((SIZE - firstWord.length) / 2));
-      const startRow = Math.floor(SIZE / 2);
+const emptyGrid = <Value>(value: Value): Value[][] =>
+  Array.from({ length: BOARD_SIZE }, () => Array.from({ length: BOARD_SIZE }, () => value));
 
-      placeWord(grid, firstWord, startRow, startCol, 'across');
-      placedWords.push({
-        word: firstWord,
-        startRow,
-        startCol,
-        direction: 'across',
-        number,
-        fr: firstWordData.fr,
-      });
-      number += 1;
+const letterAt = (board: Board, row: number, col: number): string | null =>
+  board.letters[row]?.[col] ?? null;
+
+// How many letters the word shares with the board if it can go here, or -1 when it can't.
+const crossings = (
+  board: Board,
+  answer: string,
+  row: number,
+  col: number,
+  direction: Direction
+): number => {
+  const stepRow = direction === 'down' ? 1 : 0;
+  const stepCol = 1 - stepRow;
+  const endRow = row + (answer.length - 1) * stepRow;
+  const endCol = col + (answer.length - 1) * stepCol;
+  if (row < 0 || col < 0 || endRow >= BOARD_SIZE || endCol >= BOARD_SIZE) return -1;
+  // a word must not run into another one at either end
+  if (letterAt(board, row - stepRow, col - stepCol) !== null) return -1;
+  if (letterAt(board, endRow + stepRow, endCol + stepCol) !== null) return -1;
+
+  const owners = direction === 'across' ? board.across : board.down;
+  let shared = 0;
+  for (let index = 0; index < answer.length; index += 1) {
+    const cellRow = row + index * stepRow;
+    const cellCol = col + index * stepCol;
+    const existing = letterAt(board, cellRow, cellCol);
+    if (existing === null) {
+      // a new letter must not touch a letter of another word from the side
+      if (letterAt(board, cellRow + stepCol, cellCol + stepRow) !== null) return -1;
+      if (letterAt(board, cellRow - stepCol, cellCol - stepRow) !== null) return -1;
+    } else {
+      if (existing !== answer[index] || owners[cellRow]?.[cellCol]) return -1;
+      shared += 1;
     }
   }
+  return shared;
+};
 
-  for (let wordIdx = 1; wordIdx < sorted.length; wordIdx += 1) {
-    const wordData = sorted[wordIdx];
-    if (!wordData) continue;
-    const word = wordData.fr.toUpperCase();
-    let placed = false;
-    let attempts = 0;
+interface Placement {
+  answer: string;
+  clue: string;
+  row: number;
+  col: number;
+  direction: Direction;
+}
 
-    while (!placed && attempts < MAX_ATTEMPTS) {
-      for (const placedWord of placedWords) {
-        if (placed) break;
+const place = (board: Board, { answer, row, col, direction }: Placement): void => {
+  const owners = direction === 'across' ? board.across : board.down;
+  for (let index = 0; index < answer.length; index += 1) {
+    const cellRow = row + (direction === 'down' ? index : 0);
+    const cellCol = col + (direction === 'across' ? index : 0);
+    const letterRow = board.letters[cellRow];
+    const ownerRow = owners[cellRow];
+    if (!letterRow || !ownerRow) continue;
+    letterRow[cellCol] = answer[index] ?? null;
+    ownerRow[cellCol] = true;
+  }
+};
 
-        for (let charIdx = 0; charIdx < word.length; charIdx += 1) {
-          if (placed) break;
-          for (let placeIdx = 0; placeIdx < placedWord.word.length; placeIdx += 1) {
-            if (word[charIdx] === placedWord.word[placeIdx]) {
-              const newRow = placedWord.startRow - charIdx;
-              const newCol = placedWord.startCol + placeIdx;
-
-              if (canPlaceWord(grid, word, newRow, newCol, 'down')) {
-                placeWord(grid, word, newRow, newCol, 'down');
-                placedWords.push({
-                  word,
-                  startRow: newRow,
-                  startCol: newCol,
-                  direction: 'down',
-                  number,
-                  fr: wordData.fr,
-                });
-                number += 1;
-                placed = true;
-              }
-            }
-          }
-        }
-
-        for (let charIdx = 0; charIdx < word.length; charIdx += 1) {
-          if (placed) break;
-          for (let placeIdx = 0; placeIdx < placedWord.word.length; placeIdx += 1) {
-            if (word[charIdx] === placedWord.word[placeIdx]) {
-              const newRow = placedWord.startRow + placeIdx;
-              const newCol = placedWord.startCol - charIdx;
-
-              if (canPlaceWord(grid, word, newRow, newCol, 'across')) {
-                placeWord(grid, word, newRow, newCol, 'across');
-                placedWords.push({
-                  word,
-                  startRow: newRow,
-                  startCol: newCol,
-                  direction: 'across',
-                  number,
-                  fr: wordData.fr,
-                });
-                number += 1;
-                placed = true;
-              }
-            }
-          }
+// The best crossing of a word with the words already placed: the one sharing the most letters.
+const bestPlacement = (
+  board: Board,
+  placed: Placement[],
+  { answer, clue }: { answer: string; clue: string }
+): Placement | null => {
+  let best: Placement | null = null;
+  let bestShared = 0;
+  for (const other of placed) {
+    const direction: Direction = other.direction === 'across' ? 'down' : 'across';
+    for (let index = 0; index < answer.length; index += 1) {
+      for (let otherIndex = 0; otherIndex < other.answer.length; otherIndex += 1) {
+        if (answer[index] !== other.answer[otherIndex]) continue;
+        const row = direction === 'down' ? other.row - index : other.row + otherIndex;
+        const col = direction === 'down' ? other.col + otherIndex : other.col - index;
+        const shared = crossings(board, answer, row, col, direction);
+        if (shared > bestShared) {
+          best = { answer, clue, row, col, direction };
+          bestShared = shared;
         }
       }
-
-      attempts += 1;
     }
   }
+  return best;
+};
 
-  const across: Clue[] = [];
-  const down: Clue[] = [];
-
-  for (const placedWord of placedWords.sort((wordA, wordB) => wordA.number - wordB.number)) {
-    const clue = { number: placedWord.number, text: placedWord.fr };
-    if (placedWord.direction === 'across') {
-      across.push(clue);
-    } else {
-      down.push(clue);
-    }
+// Lays out the words of a lesson; null when fewer than a few of them can be crossed.
+export const generateCrossword = (words: Word[]): Crossword | null => {
+  const seen = new Set<string>();
+  const candidates: { answer: string; clue: string }[] = [];
+  for (const word of words) {
+    const answer = toAnswer(word.fr);
+    const clue = word.ru.trim();
+    if (!answer || !clue || seen.has(answer)) continue;
+    seen.add(answer);
+    candidates.push({ answer, clue });
   }
+  // longer words first: they have more letters for the others to cross
+  candidates.sort((a, b) => b.answer.length - a.answer.length);
+  const [first, ...rest] = candidates.slice(0, MAX_WORDS);
+  if (!first) return null;
 
-  return {
-    size: SIZE,
-    grid,
-    words: placedWords,
-    clues: { across, down },
+  const board: Board = {
+    letters: emptyGrid<string | null>(null),
+    across: emptyGrid(false),
+    down: emptyGrid(false),
   };
-};
+  const start: Placement = {
+    ...first,
+    row: Math.floor(BOARD_SIZE / 2),
+    col: Math.floor((BOARD_SIZE - first.answer.length) / 2),
+    direction: 'across',
+  };
+  const placed = [start];
+  place(board, start);
 
-const canPlaceWord = (
-  grid: (string | null)[][],
-  word: string,
-  row: number,
-  col: number,
-  direction: 'across' | 'down'
-): boolean => {
-  if (row < 0 || col < 0 || row >= grid.length) return false;
-
-  const gridRow = grid[row];
-  if (!gridRow) return false;
-
-  if (direction === 'across') {
-    if (col + word.length > gridRow.length) return false;
-    for (let idx = 0; idx < word.length; idx += 1) {
-      const cell = gridRow[col + idx];
-      if (cell !== null && cell !== word[idx]) return false;
-    }
-  } else {
-    if (row + word.length > grid.length) return false;
-    for (let idx = 0; idx < word.length; idx += 1) {
-      const nextRow = grid[row + idx];
-      if (!nextRow) return false;
-      const cell = nextRow[col];
-      if (cell !== null && cell !== word[idx]) return false;
-    }
-  }
-
-  return true;
-};
-
-const placeWord = (
-  grid: (string | null)[][],
-  word: string,
-  row: number,
-  col: number,
-  direction: 'across' | 'down'
-): void => {
-  for (let idx = 0; idx < word.length; idx += 1) {
-    const char = word[idx];
-    if (char == null) continue;
-
-    if (direction === 'across') {
-      const gridRow = grid[row];
-      if (gridRow) {
-        gridRow[col + idx] = char;
-      }
-    } else {
-      const gridRow = grid[row + idx];
-      if (gridRow) {
-        gridRow[col] = char;
+  // A word that fits nowhere yet may fit once later words are on the board: repeat while it helps.
+  let pending = rest;
+  let progress = true;
+  while (progress && pending.length > 0) {
+    progress = false;
+    const unplaced: typeof pending = [];
+    for (const candidate of pending) {
+      const placement = bestPlacement(board, placed, candidate);
+      if (placement) {
+        place(board, placement);
+        placed.push(placement);
+        progress = true;
+      } else {
+        unplaced.push(candidate);
       }
     }
+    pending = unplaced;
   }
+  if (placed.length < MIN_WORDS) return null;
+
+  const rowsUsed = placed.flatMap((item) =>
+    item.direction === 'down' ? [item.row, item.row + item.answer.length - 1] : [item.row]
+  );
+  const colsUsed = placed.flatMap((item) =>
+    item.direction === 'across' ? [item.col, item.col + item.answer.length - 1] : [item.col]
+  );
+  const top = Math.min(...rowsUsed);
+  const leftmost = Math.min(...colsUsed);
+  const rows = Math.max(...rowsUsed) - top + 1;
+  const columns = Math.max(...colsUsed) - leftmost + 1;
+  const cells = Array.from({ length: rows }, (_row, row) =>
+    Array.from({ length: columns }, (_column, col) => letterAt(board, top + row, leftmost + col))
+  );
+
+  // Numbers go by the reading order of the start cells, as in a printed crossword.
+  const ordered = placed
+    .map((item) => ({ ...item, row: item.row - top, col: item.col - leftmost }))
+    .sort((a, b) => a.row - b.row || a.col - b.col || (a.direction === 'across' ? -1 : 1));
+  const numbers = new Map<string, number>();
+  const entries = ordered.map(({ answer, clue, row, col, direction }): CrosswordEntry => {
+    const key = `${row},${col}`;
+    const number = numbers.get(key) ?? numbers.size + 1;
+    numbers.set(key, number);
+    return { number, direction, row, col, answer, clue };
+  });
+
+  return { rows, columns, cells, entries };
 };

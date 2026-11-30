@@ -20,7 +20,7 @@ export interface Guide {
 // written out "as const" only so the ids become a type; pages use GUIDES below
 const GUIDE_LIST = [
   { section: null, id: 'header', icon: '🧭', steps: 6, tips: 1, mock: true },
-  { section: 'home', id: 'home', icon: '🏠', steps: 3, tips: 5, mock: true },
+  { section: 'home', id: 'home', icon: '🏠', steps: 3, tips: 6, mock: true },
   {
     section: 'lessons',
     id: 'lessons',

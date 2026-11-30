@@ -13,7 +13,7 @@ import { isStudied, useSettings } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
 import PageHead from '@/shared/ui/PageHead';
 
-import { CrosswordWidget, getCachedCrossword } from './Crossword';
+import { CrosswordWidget } from './Crossword';
 import styles from './Home.module.css';
 import HomeworkCard from './HomeworkCard';
 import LessonSummary from './LessonSummary';
@@ -49,18 +49,17 @@ const Home = ({
   const homework = findHomework(lessons);
   const newest = lessons[lessons.length - 1];
 
-  // Get words from newest and previous lesson for crossword
-  const crosswordWords = newest
-    ? [
-        ...bank.words.filter((word) => word.lesson === newest.key),
-        ...(lessons[lessons.length - 2]
-          ? bank.words.filter((word) => word.lesson === lessons[lessons.length - 2]?.key)
-          : []),
-      ]
-    : [];
-  const crosswordGrid =
-    newest && crosswordWords.length > 0 ? getCachedCrossword(newest.key, crosswordWords) : null;
-
+  // The crossword takes the words of the last two lessons, in the language of the last one
+  const previous = lessons[lessons.length - 2];
+  const crosswordLessons = new Set([newest?.key, previous?.key]);
+  const crosswordLanguage =
+    bank.words.find((word) => word.lesson === newest?.key)?.language ?? 'fr';
+  const crosswordWords = bank.words.filter(
+    (word) =>
+      word.lesson !== undefined &&
+      crosswordLessons.has(word.lesson) &&
+      (word.language ?? 'fr') === crosswordLanguage
+  );
   const make = () => {
     const currentProgress = getProgress();
     const forms = pickForms(bank.verbs, currentProgress, FORMS);
@@ -116,7 +115,13 @@ const Home = ({
           docId={docId}
         />
       )}
-      {crosswordGrid && crosswordGrid.grid.length > 0 && <CrosswordWidget grid={crosswordGrid} />}
+      {crosswordWords.length > 0 && (
+        <CrosswordWidget
+          key={crosswordWords.map((word) => `${word.fr}:${word.ru}`).join('|')}
+          words={crosswordWords}
+          language={crosswordLanguage}
+        />
+      )}
       {homework && (
         // the summary and the homework are often of the same lesson: their keys must differ
         <HomeworkCard
