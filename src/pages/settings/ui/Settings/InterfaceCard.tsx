@@ -6,7 +6,8 @@ import { Button, Select } from '@/shared/ui/controls';
 import LanguagePicker from '@/shared/ui/LanguagePicker';
 
 import { settingsText } from '../../i18n/settings';
-import styles from './Settings.module.css';
+import styles from './InterfaceCard.module.css';
+import settingsStyles from './Settings.module.css';
 
 const InterfaceCard = () => {
   const { t } = useTranslation(settingsText);
@@ -14,7 +15,7 @@ const InterfaceCard = () => {
   const [openedTranslateTo] = useState(settings.translateTo);
 
   return (
-    <section className={styles.card}>
+    <section className={settingsStyles.card}>
       <h2>{t('interface')}</h2>
       <div className={styles.row}>
         <label className={styles.label} htmlFor="settings-ui-language">

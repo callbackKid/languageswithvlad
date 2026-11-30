@@ -21,53 +21,6 @@
   margin: 0 0 12px;
 }
 
-.row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-}
-
-.card h2 + .row {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.label {
-  min-width: 180px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.row :global(.seg) {
-  flex-wrap: wrap;
-}
-
-.select {
-  max-width: 100%;
-  width: 100%;
-  padding: 6px 30px 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background-color: var(--paper);
-  color: var(--text);
-}
-
-/* a hint under a row's control, on a line of its own */
-.row-note {
-  flex-basis: 100%;
-}
-
-/* a note that appears under a row; it takes no room while empty */
-.card > small.status {
-  margin: 0 0 10px;
-}
-.card > small.status:empty {
-  margin: 0;
-}
-
 .profile {
   display: flex;
   gap: 18px;
