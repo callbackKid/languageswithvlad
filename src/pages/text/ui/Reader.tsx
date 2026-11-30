@@ -124,10 +124,7 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
     [current]
   );
   // single words the student already asked about are underlined in the text
-  const asked = useMemo(
-    () => new Set((current?.notes ?? []).map((note) => note.fr.toLowerCase())),
-    [current]
-  );
+  const asked = new Set((current?.notes ?? []).map((note) => note.fr.toLowerCase()));
 
   // saved whenever the list changes, so answers that arrive together never overwrite each other
   useEffect(() => save(STORAGE_KEY, texts), [texts]);

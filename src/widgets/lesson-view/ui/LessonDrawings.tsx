@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo } from 'react';
+import { lazy, Suspense } from 'react';
 
 import { asSavedBoard } from '@/entities/board';
 import { isDark, useSettings } from '@/shared/config';
@@ -17,8 +17,8 @@ const LessonDrawings = ({ docId, date }: { docId: string; date: Date }) => {
   const settings = useSettings();
   const day = dayKey(date);
   const boardKey = `board:${docId}:${day}`;
-  const board = useMemo(() => loadChecked(boardKey, asSavedBoard), [boardKey]);
-  const callNotes = useMemo(() => loadText(`call-notes:${docId}:${day}`) ?? '', [docId, day]);
+  const board = loadChecked(boardKey, asSavedBoard);
+  const callNotes = loadText(`call-notes:${docId}:${day}`) ?? '';
   const hasBoard = !!board?.elements.length;
   if (!hasBoard && !callNotes.trim()) return null;
   return (
