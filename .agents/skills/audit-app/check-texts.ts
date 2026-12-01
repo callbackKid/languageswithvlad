@@ -5,8 +5,21 @@
 //
 // npx tsx .agents/skills/audit-app/check-texts.ts [--only <file>]
 import { readdirSync } from 'node:fs';
+import { registerHooks } from 'node:module';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+// Stub Vite's virtual catalog module so message files can be imported directly under tsx.
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier === 'virtual:interface-catalogs')
+      return {
+        url: 'data:text/javascript,export const getInterfaceCatalogUrl = () => ""; export const startupErrors = {};',
+        shortCircuit: true,
+      };
+    return nextResolve(specifier, context);
+  },
+});
 
 type Message = string | Record<string, string>;
 type Dictionary = Record<string, Record<string, Message>>;
@@ -133,7 +146,7 @@ for (const file of files) {
 
 if (!only || only.includes('news')) {
   const { NEWS } = (await import(
-    pathToFileURL(join(ROOT, 'src/entities/news/model/news.ts')).href
+    pathToFileURL(join(ROOT, 'src/pages/news/model/news.ts')).href
   )) as {
     NEWS: { date: string; items: { text: Record<string, string> }[] }[];
   };
