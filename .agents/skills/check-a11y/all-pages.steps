@@ -1,5 +1,6 @@
 # Every page in the menu and every lesson tab, for: node …/driver.mjs < this file
 # /document (Google's editor) and /call (Zoom, the board) load third-party frames and are checked by hand.
+# The pages loaded on demand (lazy in App.tsx) first show a spinner; wait-for h1 lets them finish.
 nav /
 a11y home
 nav /lessons
@@ -26,16 +27,23 @@ a11y discuss
 nav /my-words
 a11y my-words
 nav /mistakes
+wait-for h1
 a11y mistakes
 nav /stats
+wait-for h1
 a11y stats
 nav /text
+wait-for h1
 a11y text
 nav /photo
+wait-for h1
 a11y photo
 nav /tutorial
+wait-for h1
 a11y tutorial
 nav /news
+wait-for h1
 a11y news
 nav /settings
+wait-for h1
 a11y settings

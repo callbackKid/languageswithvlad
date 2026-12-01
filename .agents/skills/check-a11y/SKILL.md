@@ -44,9 +44,9 @@ Check a changed page at desktop width too: `--width 1280`.
 Read the changed components against CODE_STYLE.md, section Accessibility, and also:
 
 - **Labels say what the control does**, in every interface language, not just exist. An icon button (🔈, ☆, ↻) has both `aria-label` and `data-tooltip` (never `title`: CODE_STYLE.md, Accessibility).
-- **Toggle groups**: `role="group"` with `aria-label`, `aria-pressed` on each button. This finds groups without a label (expect 0):
+- **Toggle groups**: `role="group"` with `aria-label`, `aria-pressed` on each button. This prints the files with a group tag that has no label, even when the tag spans several lines (expect no output):
   ```bash
-  grep -rn 'role="group"' src --include='*.tsx' | grep -vc 'aria-label'
+  find src -name '*.tsx' -exec perl -0ne 'while (/<\w+[^>]*?role="group"[^>]*>/g) { print "$ARGV\n" unless $& =~ /aria-label/ }' {} +
   ```
 - **Keyboard**: everything clickable is a `<button>` or `<a>`, not a `div` with `onClick`; focus moves sensibly when a dialog, quiz question or drill opens (`autoFocus`, refs); Enter submits forms.
 - **Messages that appear by themselves** use `role="status"`, errors `role="alert"`.
@@ -59,7 +59,7 @@ Group findings by rule, most severe first, with the page, theme and selector; sa
 
 ## Known findings
 
-None: the full sweep on 17.11.2026 found 0 violations in both themes, after the text colours were darkened and `--accent-text` was added. Any violation a new sweep reports is new.
+None: the full sweep on 01.12.2026 found 0 violations in both themes. Any violation a new sweep reports is new.
 
 List here any violation that is left on purpose, with the reason, so later sweeps don't chase it.
 
