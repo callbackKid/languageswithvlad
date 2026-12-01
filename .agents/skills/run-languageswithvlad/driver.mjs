@@ -2,7 +2,7 @@
 // Steps come on stdin, one per line (see SKILL.md). After the run: console errors and pages that
 // scroll sideways are reported, and the exit code is 1 if there were any.
 //
-// node .claude/skills/run-languageswithvlad/driver.mjs [--width 390] [--themes light,dark] [--out dir] < steps
+// node .agents/skills/run-languageswithvlad/driver.mjs [--width 390] [--themes light,dark] [--out dir] < steps
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir, tmpdir } from 'node:os';

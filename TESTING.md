@@ -30,14 +30,14 @@ Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on i
 
 - **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint with fixes and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck` and `yarn fsd` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
 - **On save in VS Code** (`.vscode/settings.json`): Prettier formats the file and ESLint fixes what it can.
-- **In Claude Code sessions** (`.claude/hooks/`): ESLint and Prettier after every edit Claude makes (`format.sh`), `yarn typecheck` at the end of every turn (`typecheck.sh`).
+- **In Antigravity sessions** (`.agents/hooks.json`, `.agents/hooks/`): ESLint and Prettier after every edit the agent makes (`format.sh`), `yarn typecheck` at the end of every turn (`typecheck.sh`).
 
 ### Checks in a real browser
 
-Two Claude Code skills drive the app in headless Google Chrome. They are not tests: nothing runs them on its own, and they report what they see instead of passing or failing. Both use `.claude/skills/run-languageswithvlad/driver.mjs` (Playwright) against `yarn dev`, with every `/api/*` call answered by a test lesson from `fixtures.mjs`, so no keys, no document and no Claude calls are needed.
+Two agent skills drive the app in headless Google Chrome. They are not tests: nothing runs them on its own, and they report what they see instead of passing or failing. Both use `.agents/skills/run-languageswithvlad/driver.mjs` (Playwright) against `yarn dev`, with every `/api/*` call answered by a test lesson from `fixtures.mjs`, so no keys, no document and no Claude calls are needed.
 
-- **`run-languageswithvlad`**: runs steps (`nav`, `click`, `fill`, `shot`…) at 390 px in light and then dark theme, takes screenshots and reports console errors and sideways scroll. Ask Claude to “check it in the browser”, or see `.claude/skills/run-languageswithvlad/SKILL.md` for running the driver by hand.
-- **`check-a11y`**: runs axe-core (WCAG 2.1 A and AA) on every page and lesson tab (`.claude/skills/check-a11y/all-pages.steps`), in both themes. Ask Claude to “check accessibility”, or see its `SKILL.md`.
+- **`run-languageswithvlad`**: runs steps (`nav`, `click`, `fill`, `shot`…) at 390 px in light and then dark theme, takes screenshots and reports console errors and sideways scroll. Ask the agent to “check it in the browser”, or see `.agents/skills/run-languageswithvlad/SKILL.md` for running the driver by hand.
+- **`check-a11y`**: runs axe-core (WCAG 2.1 A and AA) on every page and lesson tab (`.agents/skills/check-a11y/all-pages.steps`), in both themes. Ask the agent to “check accessibility”, or see its `SKILL.md`.
 
 One-time setup for both, outside the repo so the project gets no new dependency:
 

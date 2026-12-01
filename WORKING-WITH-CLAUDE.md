@@ -16,7 +16,7 @@ Every message Claude answers re-reads the whole conversation so far: every file 
 1. **One task, one session.** Type `/clear` (or start a new session) when you move on to an unrelated task. This project carries what matters from one session to the next:
 
    - `CLAUDE.md` and `CODE_STYLE.md`: the rules;
-   - the session-start hook (`.claude/hooks/session-start.sh`): the branch, recent commits, uncommitted changes and open TODO items;
+   - the session-start hook (`.agents/hooks/session-start.sh`): the branch, recent commits, uncommitted changes and open TODO items;
    - `TODO.md` and Claude's memory: decisions and open work.
 
    A fresh session starts informed but not cluttered.

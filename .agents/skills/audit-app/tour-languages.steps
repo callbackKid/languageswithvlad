@@ -1,6 +1,6 @@
 # The main pages in the two interface languages with the longest words (German, Russian), light
 # theme: texts that overflow or wrap badly. The driver reports any page that scrolls sideways.
-#   node .claude/skills/run-languageswithvlad/driver.mjs --themes light --out "$TMPDIR/audit-shots" < .claude/skills/audit-app/tour-languages.steps
+#   node .agents/skills/run-languageswithvlad/driver.mjs --themes light --out "$TMPDIR/audit-shots" < .agents/skills/audit-app/tour-languages.steps
 nav /settings
 # the interface language is a dropdown in Settings
 eval (()=>{const select=document.querySelector('#settings-ui-language');select.value='de';select.dispatchEvent(new Event('change',{bubbles:true}));return 1})()

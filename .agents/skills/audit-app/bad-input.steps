@@ -1,6 +1,6 @@
 # Bad input in the form fields (REVIEW.md, Forms): only spaces, a very long text, emojis, a link
 # instead of a word. Light theme is enough:
-#   node .claude/skills/run-languageswithvlad/driver.mjs --themes light --out "$TMPDIR/audit-shots" < .claude/skills/audit-app/bad-input.steps
+#   node .agents/skills/run-languageswithvlad/driver.mjs --themes light --out "$TMPDIR/audit-shots" < .agents/skills/audit-app/bad-input.steps
 # Look at each screenshot: does the page say what is wrong, keep its layout, and avoid a request
 # for nothing (a Claude call for an empty text costs money)?
 nav /settings

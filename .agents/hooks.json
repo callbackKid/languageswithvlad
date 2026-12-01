@@ -1,0 +1,27 @@
+{
+  "guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [{ "type": "command", "command": "./hooks/guard.sh", "timeout": 10 }]
+      }
+    ]
+  },
+  "format": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [{ "type": "command", "command": "./hooks/format.sh", "timeout": 60 }]
+      }
+    ]
+  },
+  "session-start": {
+    "SessionStart": [{ "type": "command", "command": "./hooks/session-start.sh", "timeout": 15 }]
+  },
+  "typecheck": {
+    "Stop": [{ "type": "command", "command": "./hooks/typecheck.sh", "timeout": 120 }]
+  },
+  "news-reminder": {
+    "Stop": [{ "type": "command", "command": "./hooks/news-reminder.sh", "timeout": 10 }]
+  }
+}

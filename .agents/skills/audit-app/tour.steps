@@ -1,5 +1,5 @@
 # Every page, lesson tab and main exercise, one screenshot each, for:
-#   node .claude/skills/run-languageswithvlad/driver.mjs --out "$TMPDIR/audit-shots" < .claude/skills/audit-app/tour.steps
+#   node .agents/skills/run-languageswithvlad/driver.mjs --out "$TMPDIR/audit-shots" < .agents/skills/audit-app/tour.steps
 # A line "---" ends a block: a failed step skips only the rest of its block.
 nav /
 shot home

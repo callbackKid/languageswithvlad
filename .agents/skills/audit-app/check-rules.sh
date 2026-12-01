@@ -3,7 +3,7 @@
 # prints its title and its matches (file:line: code); an empty block passed. The matches are
 # candidates to read, not verdicts: SKILL.md, step 4, says how to judge each one.
 #
-# bash .claude/skills/audit-app/check-rules.sh
+# bash .agents/skills/audit-app/check-rules.sh
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
 CODE='src api'

@@ -3,7 +3,7 @@
 // a language needs, quotes and apostrophes of the wrong kind, "..." instead of "…", texts left in
 // English, stray spaces. Prints one line per finding; the exit code is 1 when there are any.
 //
-// npx tsx .claude/skills/audit-app/check-texts.ts [--only <file>]
+// npx tsx .agents/skills/audit-app/check-texts.ts [--only <file>]
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
