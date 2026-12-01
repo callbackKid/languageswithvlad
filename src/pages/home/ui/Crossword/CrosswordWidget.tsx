@@ -1,4 +1,4 @@
-import { type CSSProperties, type KeyboardEvent, useRef, useState } from 'react';
+import { type CSSProperties, type KeyboardEvent, useId, useRef, useState } from 'react';
 
 import type { Word } from '@/entities/word';
 import { type Language, useTranslationLanguage } from '@/shared/config';
@@ -7,24 +7,20 @@ import { Button } from '@/shared/ui/controls';
 
 import { crossword as crosswordMessages } from '../../i18n/crossword';
 import styles from './Crossword.module.css';
-import { type CrosswordEntry, type Direction, generateCrossword } from './generator';
+import {
+  type CrosswordEntry,
+  type Direction,
+  generateCrossword,
+  toCrosswordLetters,
+} from './generator';
 
 const cellKey = (row: number, col: number) => `${row},${col}`;
-
-// One typed letter without its accent, or '' when the key is not a letter.
-const asLetter = (text: string): string => {
-  const letter = text
-    .slice(-1)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toUpperCase();
-  return /^[A-Z]$/.test(letter) ? letter : '';
-};
 
 // A crossword of the lesson's words: the clues are translations, the answers are typed into the grid.
 const CrosswordWidget = ({ words, language }: { words: Word[]; language: Language }) => {
   const { t } = useTranslation(crosswordMessages);
   const getTranslationLanguage = useTranslationLanguage();
+  const titleId = useId();
   // generated once: the same words always give the same grid, and typing must not rebuild it
   const [puzzle] = useState(() => generateCrossword(words));
   const [typed, setTyped] = useState<Record<string, string>>({});
@@ -47,13 +43,26 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
   };
 
   const handleChange = (row: number, col: number, value: string) => {
-    const letter = asLetter(value);
-    if (value && !letter) return;
-    edit(row, col, letter);
+    const letters = toCrosswordLetters(value);
+    if (value && !letters) return;
     const step = getStep();
-    if (letter && hasLetter(row + step.row, col + step.col)) {
-      focusCell(row + step.row, col + step.col);
+    if (!letters) {
+      edit(row, col, '');
+      return;
     }
+    const nextTyped = { ...typed };
+    let targetRow = row;
+    let targetCol = col;
+    for (const letter of letters) {
+      if (!hasLetter(targetRow, targetCol)) break;
+      nextTyped[cellKey(targetRow, targetCol)] = letter;
+      targetRow += step.row;
+      targetCol += step.col;
+    }
+    setTyped(nextTyped);
+    setIsChecked(false);
+    setIsRevealed(false);
+    if (hasLetter(targetRow, targetCol)) focusCell(targetRow, targetCol);
   };
 
   const handleKeyDown = (event: KeyboardEvent, row: number, col: number) => {
@@ -129,23 +138,22 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
   ];
 
   return (
-    <section className={styles.crossword} aria-labelledby="crossword-title">
-      <h2 id="crossword-title">{t('title')}</h2>
+    <section className={styles.crossword} aria-labelledby={titleId}>
+      <h2 id={titleId}>{t('title')}</h2>
       <p className={styles.hint}>{t('hint')}</p>
       <div className={styles.layout}>
-        <div
-          className={styles.grid}
-          lang={language}
-          style={{ '--columns': puzzle.columns } as CSSProperties}
-        >
+        <div className={styles.grid} style={{ '--columns': puzzle.columns } as CSSProperties}>
           {puzzle.cells.flatMap((cells, row) =>
             cells.map((letter, col) => {
               const key = cellKey(row, col);
               if (letter == null) return <span key={key} className={styles.blank} />;
               const entered = typed[key] ?? '';
               const number = numberAt(row, col);
-              const state =
-                isChecked && entered ? (entered === letter ? styles.ok : styles.bad) : '';
+              const isRight = isChecked && entered !== '' && entered === letter;
+              const isWrong = isChecked && entered !== '' && entered !== letter;
+              let state = '';
+              if (isRight) state = styles.ok ?? '';
+              else if (isWrong) state = styles.bad ?? '';
               return (
                 <div key={key} className={[styles.cell, state].join(' ')}>
                   {number != null && (
@@ -164,6 +172,7 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
                     autoComplete="off"
                     autoCorrect="off"
                     spellCheck={false}
+                    aria-invalid={isWrong || undefined}
                     aria-label={
                       t('cell', { row: row + 1, column: col + 1 }) +
                       (number != null ? ` (${number})` : '')
