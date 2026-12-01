@@ -64,6 +64,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - `Button` renders a native button with `type="button"` by default. Pass `type="submit"` for form submission.
 - A promise that is deliberately not awaited is marked: `void runSync(docId)`.
 - External links: `target="_blank" rel="noopener noreferrer"`.
+- Load secondary pages and heavy widgets on demand with `lazy()` and wrap them in `<Suspense fallback={<PageLoading title={…} />}>` (with a `PageUnavailable` fallback when the chunk fails to load), so the startup bundle stays within `yarn perf:budget`.
 - A component that asks Claude shows `WaitingFact` while it waits and an error with a "Try again" button when it fails.
 
 ## State and storage
