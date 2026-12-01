@@ -27,14 +27,30 @@ const sameSecret = (given: string, expected: string): boolean => {
   return givenBytes.length === expectedBytes.length && timingSafeEqual(givenBytes, expectedBytes);
 };
 
-// Rejects requests without the shared access code (when one is configured).
-export const checkAccess = (request: VercelRequest, response: VercelResponse): boolean => {
+// True when no class access code is set or the request carries the right one.
+export const hasAccess = (request: VercelRequest): boolean => {
   const code = process.env.APP_ACCESS_CODE;
   if (!code) return true;
   const given = request.headers['x-access-code'];
-  if (typeof given === 'string' && sameSecret(given, code)) return true;
+  return typeof given === 'string' && sameSecret(given, code);
+};
+
+// Rejects requests without the shared access code (when one is configured).
+export const checkAccess = (request: VercelRequest, response: VercelResponse): boolean => {
+  if (hasAccess(request)) return true;
   response.status(401).json({ error: 'access_code' });
   return false;
+};
+
+// Best-effort client IP for rate limiting, preferring Vercel's trusted headers over x-forwarded-for.
+export const clientIp = (request: VercelRequest): string => {
+  const direct = request.headers['x-real-ip'] ?? request.headers['x-vercel-forwarded-for'];
+  if (typeof direct === 'string' && direct.trim()) return direct.split(',')[0]?.trim() || 'unknown';
+  const forwarded = String(request.headers['x-forwarded-for'] ?? '')
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return forwarded[forwarded.length - 1] || 'unknown';
 };
 
 /** True when the request carries the teacher code (APP_TEACHER_CODE), which unlocks the teacher's

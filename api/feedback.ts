@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { checkAccess, fail, HttpError, onlyPost, text } from './_lib/http.js';
+import { checkAccess, clientIp, fail, HttpError, onlyPost, text } from './_lib/http.js';
 import { sendWithPhotos, telegramConfigured, type TelegramPhoto } from './_lib/telegram.js';
 
 const KINDS: Record<string, string> = {
@@ -69,11 +69,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
   const photos = readPhotos(body.images);
   if (photos instanceof HttpError) return fail(response, photos);
 
-  const visitor =
-    String(request.headers['x-forwarded-for'] ?? '')
-      .split(',')[0]
-      ?.trim() || 'unknown';
-  if (tooMany(visitor)) return response.status(429).json({ error: 'too_many' });
+  if (tooMany(clientIp(request))) return response.status(429).json({ error: 'too_many' });
 
   const details = [
     ['From', text(body.contact, MAX_DETAIL_LENGTH) || 'not given'],

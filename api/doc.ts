@@ -4,6 +4,9 @@ import { GOOGLE_DOC_ID } from './_lib/google.js';
 import { checkAccess, fail } from './_lib/http.js';
 import { NOTION_ID, readNotion } from './_lib/notion.js';
 
+// Longest wait for Google's plain-text export before failing with 502.
+const GOOGLE_EXPORT_TIMEOUT_MS = 15_000;
+
 // Reads a Google Doc shared as "Anyone with the link can view", or a Notion page, as plain text.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
   // the class code guards the lessons too: with Notion connected, this reads private pages
@@ -24,7 +27,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
   try {
     const googleResponse = await fetch(
       `https://docs.google.com/document/d/${encodeURIComponent(id)}/export?format=txt`,
-      { redirect: 'follow' }
+      { redirect: 'follow', signal: AbortSignal.timeout(GOOGLE_EXPORT_TIMEOUT_MS) }
     );
     const type = googleResponse.headers.get('content-type') || '';
     if (googleResponse.status === 404) return response.status(404).json({ error: 'not_found' });

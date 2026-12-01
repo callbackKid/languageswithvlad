@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import { HttpError } from './http.js';
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
@@ -5,6 +7,8 @@ export const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
 export const FAST_MODEL = process.env.CLAUDE_FAST_MODEL || 'claude-haiku-5-5';
 // the longest answer, in tokens, when a request doesn't set its own (each endpoint names its limits)
 const DEFAULT_MAX_TOKENS = 4000;
+// long enough for thinking + 16k-token answers, short enough to avoid hanging serverless invocations
+const CLAUDE_TIMEOUT_MS = 120_000;
 
 /* Small in-memory cache: warm instances skip repeated identical prompts
    (many students opening the same lesson or the same verb). */
@@ -85,7 +89,9 @@ export const claudeJSON = async (
   ];
   // photos and PDFs are never cached: the key would be the whole file
   const useCache = options.cache !== false && !attachments.length;
-  const key = JSON.stringify([model, maxTokens, prompt]);
+  const key = createHash('sha256')
+    .update(JSON.stringify([model, maxTokens, prompt]))
+    .digest('hex');
   if (useCache && cache.has(key)) {
     report('cache_hit');
     return cache.get(key);
@@ -96,6 +102,7 @@ export const claudeJSON = async (
 
   const apiResponse = await fetch(API_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(CLAUDE_TIMEOUT_MS),
     headers: {
       'content-type': 'application/json',
       'x-api-key': apiKey,

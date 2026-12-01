@@ -17,6 +17,7 @@ export const GOOGLE_DOC_ID = /^[a-zA-Z0-9_-]{20,100}$/;
 
 const SCOPE = 'https://www.googleapis.com/auth/documents';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
+const GOOGLE_API_TIMEOUT_MS = 15_000;
 // characters of Google's error answer written to the log: enough to see what went wrong
 const LOGGED_DETAIL = 300;
 
@@ -60,6 +61,7 @@ const accessToken = async (account: ServiceAccount): Promise<string> => {
 
   const tokenResponse = await fetch(TOKEN_URL, {
     method: 'POST',
+    signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
@@ -97,6 +99,7 @@ export const insertIntoLesson = async (
   const url = `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}`;
   const documentResponse = await fetch(`${url}?fields=body.content(startIndex,paragraph)`, {
     headers: { authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
   });
   if (!documentResponse.ok) {
     if (documentResponse.status === 403 || documentResponse.status === 404)
@@ -117,6 +120,7 @@ export const insertIntoLesson = async (
     nextStart === undefined ? { endOfSegmentLocation: {} } : { location: { index: nextStart - 1 } };
   const docsResponse = await fetch(`${url}:batchUpdate`, {
     method: 'POST',
+    signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
     headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
     body: JSON.stringify({
       requests: [{ insertText: { ...location, text: `\n${text.trim()}\n` } }],
@@ -135,6 +139,7 @@ export const appendToDoc = async (documentId: string, text: string): Promise<voi
     `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}:batchUpdate`,
     {
       method: 'POST',
+      signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
       headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
       body: JSON.stringify({ requests: [{ insertText: { endOfSegmentLocation: {}, text } }] }),
     }

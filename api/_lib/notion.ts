@@ -31,6 +31,7 @@ export const notionConfigured = (): boolean => {
 };
 
 const pause = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+const NOTION_TIMEOUT_MS = 15_000;
 
 const notion = async <T>(
   path: string,
@@ -41,6 +42,7 @@ const notion = async <T>(
   for (let attempt = 0; ; attempt++) {
     const response = await fetch(API_URL + path, {
       method: init.method ?? 'GET',
+      signal: AbortSignal.timeout(NOTION_TIMEOUT_MS),
       headers: {
         authorization: `Bearer ${token}`,
         'notion-version': NOTION_VERSION,
