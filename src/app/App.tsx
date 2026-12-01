@@ -13,7 +13,6 @@ import { hasUnseenNews } from '@/entities/news';
 import { setProgressDoc, useProgressValue } from '@/entities/word';
 import { CodeGate } from '@/pages/code-gate';
 import { Connect } from '@/pages/connect';
-import { LessonDocument } from '@/pages/document';
 import { Home } from '@/pages/home';
 import { Lessons } from '@/pages/lessons';
 import { MyWords } from '@/pages/my-words';
@@ -33,7 +32,6 @@ import { load, loadText, remove, save } from '@/shared/lib/storage';
 import Avatar from '@/shared/ui/Avatar';
 import { Button, IconButton } from '@/shared/ui/controls';
 import SpeechNote from '@/shared/ui/SpeechNote';
-import { Discuss } from '@/widgets/discussion';
 import { Feedback } from '@/widgets/feedback';
 import { NextLessonBadge } from '@/widgets/next-lesson-badge';
 import { WordActions } from '@/widgets/word-menu';
@@ -113,6 +111,20 @@ const loadReader = () => import('@/pages/text');
 const Reader = lazy(() =>
   loadReader().then(
     ({ Reader }) => ({ default: Reader }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
+const Discuss = lazy(() =>
+  import('@/widgets/discussion').then(
+    ({ Discuss }) => ({ default: Discuss }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
+const LessonDocument = lazy(() =>
+  import('@/pages/document').then(
+    ({ LessonDocument }) => ({ default: LessonDocument }),
     () => ({ default: PageUnavailable })
   )
 );
@@ -221,9 +233,18 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
   }, [unknownPath, path]);
 
   useEffect(() => {
+    const onCode = () => setNeedsCode(true);
+    window.addEventListener('cahier:need-code', onCode);
+    return () => window.removeEventListener('cahier:need-code', onCode);
+  }, []);
+
+  useEffect(() => {
+    if (needsCode) return;
+    let alive = true;
     api
       .health()
       .then((health) => {
+        if (!alive) return;
         setHasClaude(health.ai);
         setDocWriter(health.docWriter ?? null);
         setHasFeedback(!!health.feedback);
@@ -237,10 +258,10 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
       .catch(() => {
         // keep defaults
       });
-    const onCode = () => setNeedsCode(true);
-    window.addEventListener('cahier:need-code', onCode);
-    return () => window.removeEventListener('cahier:need-code', onCode);
-  }, []);
+    return () => {
+      alive = false;
+    };
+  }, [needsCode]);
 
   // leaving the editor pulls in whatever was just written there
   const previousSection = useRef(section);
@@ -469,7 +490,9 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
               </p>
             </main>
           ) : section === 'document' ? (
-            <LessonDocument url={docUrl} isNotion={notion} />
+            <Suspense fallback={<PageLoading title={t('section.document')} />}>
+              <LessonDocument url={docUrl} isNotion={notion} />
+            </Suspense>
           ) : section === 'call' ? (
             <main className="page wide">
               <Suspense fallback={<PageLoading title={t('section.call')} />}>
@@ -546,7 +569,11 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
                   />
                 </Suspense>
               )}
-              {section === 'discuss' && <Discuss bank={bank} hasClaude={hasClaude} />}
+              {section === 'discuss' && (
+                <Suspense fallback={<PageLoading title={t('section.discuss')} />}>
+                  <Discuss bank={bank} hasClaude={hasClaude} />
+                </Suspense>
+              )}
               {section === 'photo' && (
                 <Suspense fallback={<PageLoading title={t('section.photo')} />}>
                   <PhotoSection hasClaude={hasClaude} target={docTarget} lessons={lessons} />

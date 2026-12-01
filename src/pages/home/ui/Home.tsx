@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react';
+
 import { findHomework } from '@/entities/homework';
 import {
   type Bank,
@@ -13,11 +15,14 @@ import { isStudied, useSettings } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
 import PageHead from '@/shared/ui/PageHead';
 
-import { CrosswordWidget } from './Crossword';
 import styles from './Home.module.css';
 import HomeworkCard from './HomeworkCard';
 import LessonSummary from './LessonSummary';
 import PrepareCard from './PrepareCard';
+
+const CrosswordWidget = lazy(() =>
+  import('./Crossword').then(({ CrosswordWidget }) => ({ default: CrosswordWidget }))
+);
 
 const ROUND = 10;
 const FORMS = 2;
@@ -116,11 +121,13 @@ const Home = ({
         />
       )}
       {crosswordWords.length > 0 && (
-        <CrosswordWidget
-          key={crosswordWords.map((word) => `${word.fr}:${word.ru}`).join('|')}
-          words={crosswordWords}
-          language={crosswordLanguage}
-        />
+        <Suspense fallback={null}>
+          <CrosswordWidget
+            key={crosswordWords.map((word) => `${word.fr}:${word.ru}`).join('|')}
+            words={crosswordWords}
+            language={crosswordLanguage}
+          />
+        </Suspense>
       )}
       {homework && (
         // the summary and the homework are often of the same lesson: their keys must differ
