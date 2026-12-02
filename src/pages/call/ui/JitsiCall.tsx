@@ -22,7 +22,9 @@ declare global {
 
 // Loads the IFrame API for this AppID, once: only when someone joins a call.
 const loadJitsi = (appId: string): Promise<void> => {
-  if (window.JitsiMeetExternalAPI) return Promise.resolve();
+  if (window.JitsiMeetExternalAPI) {
+    return Promise.resolve();
+  }
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = `https://${JAAS_DOMAIN}/${encodeURIComponent(appId)}/external_api.js`;
@@ -66,7 +68,9 @@ const JitsiCall = ({
     Promise.all([loadJitsi(appId), api.jitsiToken(room, userName)])
       .then(([, { token, roomName }]) => {
         const Meeting = window.JitsiMeetExternalAPI;
-        if (cancelled || !Meeting || !root.current) return;
+        if (cancelled || !Meeting || !root.current) {
+          return;
+        }
         meeting = new Meeting(JAAS_DOMAIN, {
           roomName,
           jwt: token,
@@ -81,7 +85,9 @@ const JitsiCall = ({
         setState('in');
       })
       .catch((failure: unknown) => {
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
         setState('error');
         setError(failure instanceof ApiError ? failure.message : translator(call).t('jitsiFailed'));
       });

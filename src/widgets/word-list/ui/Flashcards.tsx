@@ -34,13 +34,17 @@ const Flashcards = ({
 
   const currentCard = deck[0];
   const know = useCallback(() => {
-    if (currentCard) recordWord(currentCard, true);
+    if (currentCard) {
+      recordWord(currentCard, true);
+    }
     setDeck((previous) => previous.slice(1));
     setDone((previous) => previous + 1);
     setFlipped(false);
   }, [currentCard]);
   const again = useCallback(() => {
-    if (currentCard) recordWord(currentCard, false);
+    if (currentCard) {
+      recordWord(currentCard, false);
+    }
     setDeck((previous) => {
       const [first, ...others] = previous;
       return first ? [...others, first] : previous;
@@ -49,15 +53,24 @@ const Flashcards = ({
   }, [currentCard]);
 
   useEffect(() => {
-    if (!deck.length) return;
+    if (!deck.length) {
+      return;
+    }
     const onKey = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      if ((event.target as HTMLElement).matches('input, textarea')) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
+      if ((event.target as HTMLElement).matches('input, textarea')) {
+        return;
+      }
       if (event.key === ' ') {
         event.preventDefault();
         setFlipped((previous) => !previous);
-      } else if (event.key === 'ArrowRight') know();
-      else if (event.key === 'ArrowLeft') again();
+      } else if (event.key === 'ArrowRight') {
+        know();
+      } else if (event.key === 'ArrowLeft') {
+        again();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -89,7 +102,7 @@ const Flashcards = ({
   );
 
   const card = deck[0];
-  if (!card)
+  if (!card) {
     return (
       <div className="ex">
         <ExerciseHead title={t('flashcards')} onClose={onClose}>
@@ -103,6 +116,7 @@ const Flashcards = ({
         </div>
       </div>
     );
+  }
 
   const [front, back] = direction === 'fr' ? [card.fr, card.ru] : [card.ru, card.fr];
   return (

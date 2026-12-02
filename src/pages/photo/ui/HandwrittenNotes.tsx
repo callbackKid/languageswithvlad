@@ -99,7 +99,9 @@ const HandwrittenNotes = ({
   // Adds the notes Claude wrote as a new saved lesson and opens them for checking.
   const addEntry = (answer: unknown, nothingFound: string) => {
     const { title, text } = asObjectText(answer, ['title', 'text']);
-    if (!text) throw new ApiError(0, 'empty', nothingFound);
+    if (!text) {
+      throw new ApiError(0, 'empty', nothingFound);
+    }
     const entry: HandwrittenLesson = { id: Date.now().toString(36), title, text, at: Date.now() };
     store([entry, ...entries]);
     setCurrentId(entry.id);
@@ -123,12 +125,16 @@ const HandwrittenNotes = ({
   };
 
   const readPdf = async () => {
-    if (!pdf) return;
+    if (!pdf) {
+      return;
+    }
     setState('loading');
     setError('');
     try {
       const pages = await extractPages(pdf.file, firstPage, lastPage);
-      if ('error' in pages) throw new ApiError(0, 'pages', pages.error);
+      if ('error' in pages) {
+        throw new ApiError(0, 'pages', pages.error);
+      }
       addEntry(await api.textbook(pages.data), t('noTextbookContent'));
       setPdf(null);
       setState('idle');
@@ -150,8 +156,9 @@ const HandwrittenNotes = ({
       const parts: { title: string; text: string }[] = [];
       for (let start = 0; start < files.length; start += PAGES_PER_REQUEST) {
         const batch = files.slice(start, start + PAGES_PER_REQUEST);
-        if (files.length > PAGES_PER_REQUEST)
+        if (files.length > PAGES_PER_REQUEST) {
           setProgress({ from: start + 1, to: start + batch.length, total: files.length });
+        }
         const images = await Promise.all(batch.map((file) => shrinkImage(file, MAX_SIDE)));
         parts.push(asObjectText(await api.transcribe(images), ['title', 'text']));
       }
@@ -171,22 +178,30 @@ const HandwrittenNotes = ({
   };
 
   const saveDraft = () => {
-    if (!current || draft === null) return;
+    if (!current || draft === null) {
+      return;
+    }
     const text = draft.trim();
-    if (text) store(entries.map((entry) => (entry.id === current.id ? { ...entry, text } : entry)));
+    if (text) {
+      store(entries.map((entry) => (entry.id === current.id ? { ...entry, text } : entry)));
+    }
     setDraft(null);
   };
 
   const remove = () => {
     setDeleting(null);
-    if (!current) return;
+    if (!current) {
+      return;
+    }
     const next = entries.filter((entry) => entry.id !== current.id);
     store(next);
     setCurrentId(next[0]?.id ?? null);
     setDraft(null);
   };
 
-  if (!hasClaude) return <p className="empty">{commonText.t('needsClaude')}</p>;
+  if (!hasClaude) {
+    return <p className="empty">{commonText.t('needsClaude')}</p>;
+  }
 
   return (
     <>
@@ -217,7 +232,9 @@ const HandwrittenNotes = ({
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 event.target.value = '';
-                if (file) void openPdf(file);
+                if (file) {
+                  void openPdf(file);
+                }
               }}
             />
           ) : (
@@ -230,7 +247,9 @@ const HandwrittenNotes = ({
               onChange={(event) => {
                 const files = Array.from(event.target.files || []);
                 event.target.value = '';
-                if (files.length) void read(files);
+                if (files.length) {
+                  void read(files);
+                }
               }}
             />
           )}

@@ -68,7 +68,9 @@ const LearningCard = () => {
 
   const stopLearning = (language: Language) => {
     const studying = settings.studying.filter((studied) => studied !== language);
-    if (studying.length) updateSettings({ studying });
+    if (studying.length) {
+      updateSettings({ studying });
+    }
   };
 
   return (
@@ -90,8 +92,9 @@ const LearningCard = () => {
                     value={level}
                     onChange={(event) => {
                       const chosen = LEVELS.find((option) => option === event.target.value);
-                      if (chosen)
+                      if (chosen) {
                         updateSettings({ levels: { ...settings.levels, [language]: chosen } });
+                      }
                     }}
                   >
                     {LEVELS.map((option) => (
@@ -183,7 +186,9 @@ const TenseChoice = ({
                   disabled={isLastOne}
                   onChange={() => {
                     const next = withToggled(language, ticked, tense);
-                    if (next) onChange(next);
+                    if (next) {
+                      onChange(next);
+                    }
                   }}
                 />
                 <span lang={language}>{tense}</span>
@@ -235,7 +240,9 @@ const AddLanguage = ({ choices, onDone }: { choices: Language[]; onDone: () => v
             value={language}
             onChange={(event) => {
               const chosen = choices.find((option) => option === event.target.value);
-              if (!chosen) return;
+              if (!chosen) {
+                return;
+              }
               setLanguage(chosen);
               setLevel(settings.levels[chosen]);
               setTenses(null);
@@ -254,7 +261,9 @@ const AddLanguage = ({ choices, onDone }: { choices: Language[]; onDone: () => v
             value={level}
             onChange={(event) => {
               const chosen = LEVELS.find((option) => option === event.target.value);
-              if (chosen) setLevel(chosen);
+              if (chosen) {
+                setLevel(chosen);
+              }
             }}
           >
             {LEVELS.map((option) => (

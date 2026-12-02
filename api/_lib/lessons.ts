@@ -17,7 +17,9 @@ export interface LessonTarget {
 // The lesson a key names, or null when it isn't a lesson key.
 export const lessonTarget = (key: unknown): LessonTarget | null => {
   const match = typeof key === 'string' ? key.match(KEY) : null;
-  if (!match) return null;
+  if (!match) {
+    return null;
+  }
   const [, year, month, day, number, repeat] = match;
   return { base: `${year}-${month}-${day}_${Number(number)}`, occurrence: Number(repeat ?? 1) };
 };
@@ -25,7 +27,9 @@ export const lessonTarget = (key: unknown): LessonTarget | null => {
 // The key part of a heading line ("2026-11-12_7"), or null when the line doesn't start a lesson.
 export const headingKey = (line: string): string | null => {
   const match = line.match(HEADING);
-  if (!match) return null;
+  if (!match) {
+    return null;
+  }
   const [, day, month, year, number] = match;
   const pad = (value: string | undefined) => String(Number(value)).padStart(2, '0');
   return `${year}-${pad(month)}-${pad(day)}_${Number(number)}`;
@@ -38,7 +42,9 @@ export const findLesson = (
 ): { start: number; next: number | null } | null => {
   let seen = 0;
   for (const [index, line] of lines.entries()) {
-    if (headingKey(line) !== target.base || ++seen !== target.occurrence) continue;
+    if (headingKey(line) !== target.base || ++seen !== target.occurrence) {
+      continue;
+    }
     const next = lines.findIndex((other, position) => position > index && headingKey(other));
     return { start: index, next: next === -1 ? null : next };
   }

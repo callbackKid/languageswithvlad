@@ -53,10 +53,14 @@ export const readRecords = (docId: string): GameRecord[] =>
     has too few to tell apart (a lesson that has only just started). */
 export const gameWords = (lessons: Lesson[], bank: Bank, hasClaude: boolean): Word[] => {
   const newest = lessons[lessons.length - 1];
-  if (!newest) return [];
+  if (!newest) {
+    return [];
+  }
   const words = lessonWords(newest, bank, hasClaude).filter((word) => word.ru);
   const before = lessons[lessons.length - 2];
-  if (words.length >= GAME_QUESTIONS || !before) return words;
+  if (words.length >= GAME_QUESTIONS || !before) {
+    return words;
+  }
   const seen = new Set(words.map((word) => word.fr.toLowerCase()));
   return [
     ...words,
@@ -75,7 +79,9 @@ export const RecordsTable = ({
   highlight?: number;
 }) => {
   const { t, locale } = useTranslation(game);
-  if (!records.length) return <p className="hint">{t('noRecords')}</p>;
+  if (!records.length) {
+    return <p className="hint">{t('noRecords')}</p>;
+  }
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
   return (
     <table className={styles['game-records']}>
@@ -143,7 +149,9 @@ const QuizGame = ({
   const question = questions[index];
   const answer = answers[index];
   const choose = (picked: string | null) => {
-    if (!isChoice(question) || answers[index]) return;
+    if (!isChoice(question) || answers[index]) {
+      return;
+    }
     const right = question.kind === 'pick-ru' ? question.word.ru : question.word.fr;
     const correct = picked === right;
     const secondsLeft = Math.ceil(left / 1000);
@@ -159,7 +167,9 @@ const QuizGame = ({
 
   // the clock runs until the question is answered; time's up counts as a wrong answer
   useEffect(() => {
-    if (!question || answer) return;
+    if (!question || answer) {
+      return;
+    }
     startedAt.current = Date.now();
     setLeft(GAME_SECONDS * 1000);
     const timer = window.setInterval(() => {
@@ -173,7 +183,9 @@ const QuizGame = ({
     return () => window.clearInterval(timer);
   }, [question, answer]);
   useEffect(() => {
-    if (answer) nextButton.current?.focus();
+    if (answer) {
+      nextButton.current?.focus();
+    }
   }, [answer]);
 
   const finish = () => {
@@ -199,13 +211,14 @@ const QuizGame = ({
   };
   const title = t('round', { n: lessonNumber });
 
-  if (!questions.length)
+  if (!questions.length) {
     return (
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} closeLabel={t('backToLesson')} />
         <p className="empty">{t('notEnough')}</p>
       </div>
     );
+  }
 
   if (finished) {
     const best = records[0]?.at === finished.at && records.length > 1;
@@ -225,7 +238,9 @@ const QuizGame = ({
     );
   }
 
-  if (!isChoice(question)) return null;
+  if (!isChoice(question)) {
+    return null;
+  }
   const language = question.word.language ?? 'fr';
   const right = question.kind === 'pick-ru' ? question.word.ru : question.word.fr;
   const total = answers.reduce((sum, item) => sum + item.points, 0);

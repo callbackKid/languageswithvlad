@@ -89,8 +89,9 @@ const supabaseConnection = (
         if (status === 'SUBSCRIBED') {
           void channel.track({ name });
           statusHandler('live');
-        } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT')
+        } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
           statusHandler('offline');
+        }
       }),
     close: () => {
       void client.removeChannel(channel);
@@ -114,11 +115,15 @@ const localConnection = (room: string, name: string): BoardConnection => {
     const { event, payload } = message.data;
     if (event === 'presence') {
       const known = peers.has(String(payload.from));
-      if (payload.leaving) peers.delete(String(payload.from));
-      else peers.set(String(payload.from), String(payload.name ?? ''));
+      if (payload.leaving) {
+        peers.delete(String(payload.from));
+      } else {
+        peers.set(String(payload.from), String(payload.name ?? ''));
+      }
       // answer a newcomer, so both sides know about each other
-      if (!known && !payload.leaving)
+      if (!known && !payload.leaving) {
         channel.postMessage({ event: 'presence', payload: { from: id, name } });
+      }
       announcePeers();
       return;
     }
@@ -164,7 +169,8 @@ export const connectBoard = async (
     const { createClient } = await loadBoardSharing();
     return signal.aborted ? null : supabaseConnection(createClient, server, room, name);
   }
-  if (import.meta.env.DEV && typeof BroadcastChannel !== 'undefined')
+  if (import.meta.env.DEV && typeof BroadcastChannel !== 'undefined') {
     return localConnection(room, name);
+  }
   return null;
 };

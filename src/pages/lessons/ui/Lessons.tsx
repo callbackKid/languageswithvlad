@@ -79,9 +79,13 @@ const Lessons = ({
   useHomeworkDone();
   // a downloaded lesson's homework tasks not ticked yet, for its red badge
   const homeworkBadge = (listed: Lesson): { left: number; label: string } | null => {
-    if (!downloaded.has(listed.key)) return null;
+    if (!downloaded.has(listed.key)) {
+      return null;
+    }
     const homework = homeworkLeft(listed.body, loadDone(homeworkKey(docId, listed.key)));
-    if (!homework || homework.left === 0) return null;
+    if (!homework || homework.left === 0) {
+      return null;
+    }
     const label = listText.t('homeworkLeft', { count: homework.left, total: homework.total });
     return { left: homework.left, label };
   };
@@ -91,7 +95,9 @@ const Lessons = ({
   useEffect(() => {
     const list = lessonList.current;
     const link = list?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!list || !link) return;
+    if (!list || !link) {
+      return;
+    }
     const box = list.getBoundingClientRect();
     const own = link.getBoundingClientRect();
     list.scrollLeft += own.left - box.left - (box.width - own.width) / 2;

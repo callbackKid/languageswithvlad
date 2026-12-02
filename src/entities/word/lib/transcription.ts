@@ -3,7 +3,9 @@ import { type Word } from '../model/types';
 // Pulls a "[bɔ̃ʒuʁ]" or "[бонжур]" transcription out of a string.
 export const splitTranscription = (source: string): { text: string; tr: string } => {
   const match = source.match(/\[([^\]]+)\]/);
-  if (!match || match.index === undefined) return { text: source, tr: '' };
+  if (!match || match.index === undefined) {
+    return { text: source, tr: '' };
+  }
   const text = (source.slice(0, match.index) + ' ' + source.slice(match.index + match[0].length))
     .replace(/\s+/g, ' ')
     .replace(/^[\s,;:–—-]+|[\s,;:–—-]+$/g, '');

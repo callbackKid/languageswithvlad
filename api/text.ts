@@ -43,13 +43,16 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     !onlyPost(request, response) ||
     !checkAccess(request, response) ||
     !checkRateLimit(request, response, 'ai')
-  )
+  ) {
     return;
+  }
   const body = (request.body ?? {}) as Record<string, unknown>;
   try {
     if (body.action === 'word') {
       const selection = text(body.selection, MAX_SELECTION_LENGTH);
-      if (!selection) return response.status(400).json({ error: 'nothing_sent' });
+      if (!selection) {
+        return response.status(400).json({ error: 'nothing_sent' });
+      }
       const prompt = wordPrompt(
         selection,
         text(body.context, MAX_CONTEXT_LENGTH),
@@ -62,8 +65,12 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
 
     const whole = typeof body.text === 'string' ? body.text.trim() : '';
-    if (!whole) return response.status(400).json({ error: 'nothing_sent' });
-    if (whole.length > MAX_TEXT_LENGTH) return response.status(413).json({ error: 'too_long' });
+    if (!whole) {
+      return response.status(400).json({ error: 'nothing_sent' });
+    }
+    if (whole.length > MAX_TEXT_LENGTH) {
+      return response.status(413).json({ error: 'too_long' });
+    }
 
     if (body.action === 'translate') {
       const paragraphs = whole.split(/\n+/).filter((paragraph) => paragraph.trim());
@@ -76,7 +83,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
     if (body.action === 'correct') {
       const task = text(body.task, MAX_TASK_LENGTH);
-      if (!task) return response.status(400).json({ error: 'nothing_sent' });
+      if (!task) {
+        return response.status(400).json({ error: 'nothing_sent' });
+      }
       const prompt = writingCheckPrompt({
         task,
         text: whole,

@@ -40,7 +40,9 @@ export const normalizeExercise = (
       };
     })
     .filter((question) => question.prompt && question.answer && (!question.heard || question.say));
-  if (!questions.length) throw new Error('empty');
+  if (!questions.length) {
+    throw new Error('empty');
+  }
   return {
     title: asText(data.title),
     language,

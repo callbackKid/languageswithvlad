@@ -88,9 +88,13 @@ const PhotoWords = ({
         found.push(normalizePhoto(await api.photo(await shrinkImage(file, MAX_SIDE))));
       } catch (failure) {
         missed.push(file);
-        if (failure instanceof ApiError) reason = failure.message;
+        if (failure instanceof ApiError) {
+          reason = failure.message;
+        }
       }
-      if (current !== reading.current) return;
+      if (current !== reading.current) {
+        return;
+      }
     }
     setProgress(null);
     const items = mergePhotoItems(found);
@@ -101,8 +105,9 @@ const PhotoWords = ({
     }
     setFailed(missed);
     // read at the moment of failure, so a new interface language is used
-    if (missed.length)
+    if (missed.length) {
       setError(reason || translator(paper).t('somePhotosFailed', { count: missed.length }));
+    }
   };
 
   return (
@@ -128,7 +133,9 @@ const PhotoWords = ({
                     setError(t('tooManyPhotos', { count: MAX_PHOTOS }));
                     return;
                   }
-                  if (!files.length) return;
+                  if (!files.length) {
+                    return;
+                  }
                   showPreviews(files);
                   void read(files, []);
                 }}

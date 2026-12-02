@@ -29,7 +29,9 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
   const [isRevealed, setIsRevealed] = useState(false);
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
 
-  if (!puzzle) return null;
+  if (!puzzle) {
+    return null;
+  }
 
   const hasLetter = (row: number, col: number) => puzzle.cells[row]?.[col] != null;
   const getStep = () => (direction.current === 'down' ? { row: 1, col: 0 } : { row: 0, col: 1 });
@@ -44,7 +46,9 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
 
   const handleChange = (row: number, col: number, value: string) => {
     const letters = toCrosswordLetters(value);
-    if (value && !letters) return;
+    if (value && !letters) {
+      return;
+    }
     const step = getStep();
     if (!letters) {
       edit(row, col, '');
@@ -54,7 +58,9 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
     let targetRow = row;
     let targetCol = col;
     for (const letter of letters) {
-      if (!hasLetter(targetRow, targetCol)) break;
+      if (!hasLetter(targetRow, targetCol)) {
+        break;
+      }
       nextTyped[cellKey(targetRow, targetCol)] = letter;
       targetRow += step.row;
       targetCol += step.col;
@@ -62,7 +68,9 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
     setTyped(nextTyped);
     setIsChecked(false);
     setIsRevealed(false);
-    if (hasLetter(targetRow, targetCol)) focusCell(targetRow, targetCol);
+    if (hasLetter(targetRow, targetCol)) {
+      focusCell(targetRow, targetCol);
+    }
   };
 
   const handleKeyDown = (event: KeyboardEvent, row: number, col: number) => {
@@ -76,7 +84,9 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
     if (arrow) {
       event.preventDefault();
       direction.current = arrow[0] === 0 ? 'across' : 'down';
-      if (hasLetter(row + arrow[0], col + arrow[1])) focusCell(row + arrow[0], col + arrow[1]);
+      if (hasLetter(row + arrow[0], col + arrow[1])) {
+        focusCell(row + arrow[0], col + arrow[1]);
+      }
     } else if (event.key === 'Backspace' && !typed[cellKey(row, col)]) {
       const step = getStep();
       if (hasLetter(row - step.row, col - step.col)) {
@@ -91,8 +101,11 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
   const handleFocus = (row: number, col: number) => {
     const canAcross = hasLetter(row, col - 1) || hasLetter(row, col + 1);
     const canDown = hasLetter(row - 1, col) || hasLetter(row + 1, col);
-    if (direction.current === 'across' && !canAcross) direction.current = 'down';
-    else if (direction.current === 'down' && !canDown) direction.current = 'across';
+    if (direction.current === 'across' && !canAcross) {
+      direction.current = 'down';
+    } else if (direction.current === 'down' && !canDown) {
+      direction.current = 'across';
+    }
   };
 
   const goToEntry = (entry: CrosswordEntry) => {
@@ -104,7 +117,9 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
     const answers: Record<string, string> = {};
     puzzle.cells.forEach((cells, row) =>
       cells.forEach((letter, col) => {
-        if (letter) answers[cellKey(row, col)] = letter;
+        if (letter) {
+          answers[cellKey(row, col)] = letter;
+        }
       })
     );
     setTyped(answers);
@@ -122,10 +137,16 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
   let isSolved = true;
   puzzle.cells.forEach((cells, row) =>
     cells.forEach((letter, col) => {
-      if (letter == null) return;
+      if (letter == null) {
+        return;
+      }
       const entered = typed[cellKey(row, col)] ?? '';
-      if (entered !== letter) isSolved = false;
-      if (entered && entered !== letter) wrongCount += 1;
+      if (entered !== letter) {
+        isSolved = false;
+      }
+      if (entered && entered !== letter) {
+        wrongCount += 1;
+      }
     })
   );
 
@@ -146,14 +167,19 @@ const CrosswordWidget = ({ words, language }: { words: Word[]; language: Languag
           {puzzle.cells.flatMap((cells, row) =>
             cells.map((letter, col) => {
               const key = cellKey(row, col);
-              if (letter == null) return <span key={key} className={styles.blank} />;
+              if (letter == null) {
+                return <span key={key} className={styles.blank} />;
+              }
               const entered = typed[key] ?? '';
               const number = numberAt(row, col);
               const isRight = isChecked && entered !== '' && entered === letter;
               const isWrong = isChecked && entered !== '' && entered !== letter;
               let state = '';
-              if (isRight) state = styles.ok ?? '';
-              else if (isWrong) state = styles.bad ?? '';
+              if (isRight) {
+                state = styles.ok ?? '';
+              } else if (isWrong) {
+                state = styles.bad ?? '';
+              }
               return (
                 <div key={key} className={[styles.cell, state].join(' ')}>
                   {number != null && (

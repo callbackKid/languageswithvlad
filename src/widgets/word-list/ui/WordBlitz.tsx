@@ -53,22 +53,27 @@ const WordBlitz = ({
     ])
       .then(([gaps, definitions]) => {
         const items = buildBlitz(gaps, definitions, chosen);
-        if (!items.length) throw new Error('empty');
-        if (alive) setRound(items);
+        if (!items.length) {
+          throw new Error('empty');
+        }
+        if (alive) {
+          setRound(items);
+        }
       })
       .catch((failure) => {
         // read at the moment of failure, so the effect doesn't depend on the language
-        if (alive)
+        if (alive) {
           setError(
             failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
           );
+        }
       });
     return () => {
       alive = false;
     };
   }, [startingWords, language]);
 
-  if (error)
+  if (error) {
     return (
       <div className="ex">
         <ExerciseHead title={t('blitz')} onClose={onClose} />
@@ -78,13 +83,15 @@ const WordBlitz = ({
         </div>
       </div>
     );
-  if (!round)
+  }
+  if (!round) {
     return (
       <div className="ex">
         <ExerciseHead title={t('blitz')} onClose={onClose} />
         <WaitingFact language={language}>{t('writingBlitz')}</WaitingFact>
       </div>
     );
+  }
   return (
     <WordQuiz title={t('blitz')} make={() => round} onClose={onClose} onNextRound={onRestart} />
   );

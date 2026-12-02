@@ -33,7 +33,9 @@ export const futurProche = (infinitive: string): Form[] => {
     if (elided) {
       const [, apostrophe = "'", stem = ''] = elided;
       rest = (beforeVowel.endsWith(' ') ? beforeVowel : beforeVowel + apostrophe) + stem;
-    } else if (reflexive) rest = pronoun + (reflexive[1] ?? '');
+    } else if (reflexive) {
+      rest = pronoun + (reflexive[1] ?? '');
+    }
     return { p: person, f: `${aller} ${rest}` };
   });
 };

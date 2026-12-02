@@ -38,7 +38,9 @@ const notion = async <T>(
   init: { method?: string; body?: unknown } = {}
 ): Promise<T> => {
   const token = process.env.NOTION_TOKEN;
-  if (!token) throw new NotionError(501, 'notion_off');
+  if (!token) {
+    throw new NotionError(501, 'notion_off');
+  }
   for (let attempt = 0; ; attempt++) {
     const response = await fetch(API_URL + path, {
       method: init.method ?? 'GET',
@@ -56,15 +58,23 @@ const notion = async <T>(
       continue;
     }
     const data = (await response.json().catch(() => null)) as { code?: string } | null;
-    if (response.ok) return data as T;
+    if (response.ok) {
+      return data as T;
+    }
     const code = data?.code ?? '';
-    if (response.status === 401) throw new NotionError(401, 'notion_token');
-    if (response.status === 404 || code === 'object_not_found')
+    if (response.status === 401) {
+      throw new NotionError(401, 'notion_token');
+    }
+    if (response.status === 404 || code === 'object_not_found') {
       throw new NotionError(404, 'notion_not_shared');
-    if (response.status === 403 || code === 'restricted_resource')
+    }
+    if (response.status === 403 || code === 'restricted_resource') {
       throw new NotionError(403, 'notion_no_write');
+    }
     // "is a database, not a page" and similar: the caller may try the other kind
-    if (code === 'validation_error') throw new NotionError(400, 'notion_validation');
+    if (code === 'validation_error') {
+      throw new NotionError(400, 'notion_validation');
+    }
     console.error('Notion', path, response.status, code);
     throw new NotionError(502, 'notion_unreachable');
   }
@@ -130,14 +140,20 @@ const HEADING = /^\s*\d{1,2}\.\d{1,2}\.\d{4}\s+\d+/;
 const rowTitle = (row: Page, position: number): string => {
   const properties = Object.values(row.properties);
   const title = plain(properties.find((property) => property.type === 'title')?.title);
-  if (HEADING.test(title)) return title;
+  if (HEADING.test(title)) {
+    return title;
+  }
   const start = properties.find((property) => property.type === 'date' && property.date?.start)
     ?.date?.start;
-  if (!start) return title;
+  if (!start) {
+    return title;
+  }
   // Notion gives "2026-11-22", or "2026-11-22T10:00:00.000+02:00" when the date has a time
   const [date = ''] = start.split('T');
   const [year, month, day] = date.split('-').map(Number);
-  if (!year || !month || !day) return title;
+  if (!year || !month || !day) {
+    return title;
+  }
   return `${pad(day)}.${pad(month)}.${year} ${position + 1} Leçon${title ? `\n${title}` : ''}`;
 };
 
@@ -148,7 +164,9 @@ class Reader {
   async lines(blocks: Block[], depth: number): Promise<string[]> {
     const out: string[] = [];
     for (const block of blocks) {
-      if (++this.count > MAX_BLOCKS) break;
+      if (++this.count > MAX_BLOCKS) {
+        break;
+      }
       const content = (block[block.type] ?? {}) as {
         rich_text?: RichText[];
         title?: string;
@@ -172,16 +190,21 @@ class Reader {
         case 'embed':
         case 'link_preview':
         case 'video':
-          if (content.url) out.push(content.url);
+          if (content.url) {
+            out.push(content.url);
+          }
           break;
         case 'divider':
           out.push('');
           break;
         default:
-          if (content.rich_text) out.push(plain(content.rich_text));
+          if (content.rich_text) {
+            out.push(plain(content.rich_text));
+          }
       }
-      if (block.has_children && depth < MAX_DEPTH)
+      if (block.has_children && depth < MAX_DEPTH) {
         out.push(...(await this.lines(await children(block.id), depth + 1)));
+      }
     }
     return out;
   }
@@ -206,7 +229,9 @@ class Reader {
     const out: string[] = [];
     for (const [position, row] of rows.entries()) {
       out.push('', rowTitle(row, position));
-      if (depth < MAX_DEPTH) out.push(...(await this.lines(await children(row.id), depth + 1)));
+      if (depth < MAX_DEPTH) {
+        out.push(...(await this.lines(await children(row.id), depth + 1)));
+      }
     }
     return out;
   }
@@ -233,7 +258,9 @@ export const readNotion = async (id: string): Promise<{ title: string; text: str
     // A link to a full-page database, whose rows are the lessons. Notion answers "validation
     // error" for a database id on the pages endpoint; "not found" is tried too, in case a
     // database the integration can see is reported that way.
-    if (!(error instanceof NotionError) || !NOT_A_PAGE.has(error.message)) throw error;
+    if (!(error instanceof NotionError) || !NOT_A_PAGE.has(error.message)) {
+      throw error;
+    }
     try {
       const database: Database = await notion(`/databases/${id}`);
       return { title: plain(database.title), text: tidy(await reader.database(id, 0)) };
@@ -254,7 +281,9 @@ const paragraph = (text: string, type = 'paragraph') => ({
 // Adds a lesson: under the page's last block, or as a new row when the link is a database of lessons.
 // The one line a top-level block shows: a sub-page's title, or its text.
 const blockLine = (block: Block): string => {
-  if (block.type === 'child_page') return (block.child_page as { title?: string }).title ?? '';
+  if (block.type === 'child_page') {
+    return (block.child_page as { title?: string }).title ?? '';
+  }
   const content = (block[block.type] ?? {}) as { rich_text?: RichText[] };
   return plain(content.rich_text);
 };
@@ -281,7 +310,9 @@ export const insertIntoNotionLesson = async (
           ...(previous ? { after: previous } : {}),
         },
       });
-      if (previous) previous = added.results[added.results.length - 1]?.id ?? previous;
+      if (previous) {
+        previous = added.results[added.results.length - 1]?.id ?? previous;
+      }
     }
   };
 
@@ -289,7 +320,9 @@ export const insertIntoNotionLesson = async (
   try {
     topLevel = await children(id);
   } catch (error) {
-    if (!(error instanceof NotionError) || error.message !== 'notion_validation') throw error;
+    if (!(error instanceof NotionError) || error.message !== 'notion_validation') {
+      throw error;
+    }
     // a database: every row is a lesson
     const rows: List<Page> = await notion(`/databases/${id}/query`, {
       method: 'POST',
@@ -303,15 +336,20 @@ export const insertIntoNotionLesson = async (
     );
     const lesson = findLesson(titles, target);
     const row = lesson && rows.results[lesson.start];
-    if (!row) return false;
+    if (!row) {
+      return false;
+    }
     await add(row.id);
     return true;
   }
   const lesson = findLesson(topLevel.map(blockLine), target);
   const heading = lesson && topLevel[lesson.start];
-  if (!lesson || !heading) return false;
-  if (heading.type === 'child_page') await add(heading.id);
-  else {
+  if (!lesson || !heading) {
+    return false;
+  }
+  if (heading.type === 'child_page') {
+    await add(heading.id);
+  } else {
     const last = lesson.next === null ? undefined : topLevel[lesson.next - 1]?.id;
     await add(id, last);
   }
@@ -327,18 +365,23 @@ export const appendToNotion = async (id: string, text: string): Promise<void> =>
   try {
     // Notion adds at most BLOCKS_PER_REQUEST blocks per request
     const blocks = [paragraph(heading, 'heading_2'), ...body.map((line) => paragraph(line))];
-    for (let start = 0; start < blocks.length; start += BLOCKS_PER_REQUEST)
+    for (let start = 0; start < blocks.length; start += BLOCKS_PER_REQUEST) {
       await notion(`/blocks/${id}/children`, {
         method: 'PATCH',
         body: { children: blocks.slice(start, start + BLOCKS_PER_REQUEST) },
       });
+    }
   } catch (error) {
-    if (!(error instanceof NotionError) || error.message !== 'notion_validation') throw error;
+    if (!(error instanceof NotionError) || error.message !== 'notion_validation') {
+      throw error;
+    }
     const database: Database = await notion(`/databases/${id}`);
     const titleName = Object.entries(database.properties).find(
       ([, property]) => property.type === 'title'
     )?.[0];
-    if (!titleName) throw error;
+    if (!titleName) {
+      throw error;
+    }
     await notion('/pages', {
       method: 'POST',
       body: {

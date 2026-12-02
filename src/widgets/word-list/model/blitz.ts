@@ -17,7 +17,7 @@ export const buildBlitz = (
   const gapItems: QuizItem[] = [];
   for (const gap of gaps) {
     const word = byText.get(gap.word.toLowerCase());
-    if (word)
+    if (word) {
       gapItems.push({
         kind: 'gap',
         word,
@@ -27,6 +27,7 @@ export const buildBlitz = (
         choices: gap.choices,
         ru: gap.ru,
       });
+    }
   }
   const defineItems: QuizItem[] = definitions.map(({ word, definition }) => ({
     kind: 'define',
@@ -37,8 +38,12 @@ export const buildBlitz = (
   for (let index = 0; index < Math.max(gapItems.length, defineItems.length); index++) {
     const gap = gapItems[index];
     const define = defineItems[index];
-    if (gap) round.push(gap);
-    if (define) round.push(define);
+    if (gap) {
+      round.push(gap);
+    }
+    if (define) {
+      round.push(define);
+    }
   }
   return round;
 };

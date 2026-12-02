@@ -20,8 +20,12 @@ const ARTICLE =
 
 const gradeWord = (typed: string, answer: string): Result | null => {
   const result = grade(typed, answer);
-  if (result === 'empty') return null;
-  if (result !== 'bad') return result;
+  if (result === 'empty') {
+    return null;
+  }
+  if (result !== 'bad') {
+    return result;
+  }
   const bare = answer.replace(ARTICLE, '');
   return bare !== answer && grade(typed, bare) !== 'bad' ? 'article' : 'bad';
 };
@@ -77,7 +81,9 @@ const WordQuiz = ({
     input.current?.focus();
   }, [index]);
   useEffect(() => {
-    if (result) nextButton.current?.focus();
+    if (result) {
+      nextButton.current?.focus();
+    }
   }, [result]);
   // dictation reads each word as it appears
   const current = questions[index];
@@ -87,13 +93,16 @@ const WordQuiz = ({
     latestRoundEnd.current = onRoundEnd;
   }, [onRoundEnd]);
   useEffect(() => {
-    if (over) latestRoundEnd.current?.();
+    if (over) {
+      latestRoundEnd.current?.();
+    }
   }, [over]);
   // turned on by the student's own steps (Next, a new round, Listen), never by the quiz appearing
   const [autoSpeak, setAutoSpeak] = useState(speakAtOnce);
   useEffect(() => {
-    if (current?.kind === 'listen' && autoSpeak)
+    if (current?.kind === 'listen' && autoSpeak) {
       speak(current.word.fr, current.word.language ?? 'fr');
+    }
   }, [current, autoSpeak]);
 
   const restart = () => {
@@ -137,9 +146,11 @@ const WordQuiz = ({
     </div>
   );
 
-  if (!questions.length) return shell(<p className="empty">{empty || tx('nothingToPractise')}</p>);
+  if (!questions.length) {
+    return shell(<p className="empty">{empty || tx('nothingToPractise')}</p>);
+  }
   // past the last question: the round is over
-  if (!current)
+  if (!current) {
     return shell(
       <>
         <p className="score">{t('scoreLine', { score, total: questions.length })}</p>
@@ -168,12 +179,15 @@ const WordQuiz = ({
         </div>
       </>
     );
+  }
 
   const question = current;
   const finish = (outcome: Result) => {
     setResult(outcome);
-    if (outcome === 'ok') setScore((previous) => previous + 1);
-    if (outcome === 'bad')
+    if (outcome === 'ok') {
+      setScore((previous) => previous + 1);
+    }
+    if (outcome === 'bad') {
       setMissed((previous) => [
         ...previous,
         question.kind === 'form'
@@ -188,9 +202,10 @@ const WordQuiz = ({
               language: question.word.language ?? 'fr',
             },
       ]);
+    }
     // near misses show the right form without counting against the student
     if (outcome === 'ok' || outcome === 'bad') {
-      if (question.kind === 'form')
+      if (question.kind === 'form') {
         recordForm(
           question.form.inf,
           question.form.t,
@@ -199,7 +214,9 @@ const WordQuiz = ({
           outcome === 'ok',
           question.form.negative
         );
-      else recordWord(question.word, outcome === 'ok');
+      } else {
+        recordWord(question.word, outcome === 'ok');
+      }
     }
   };
   // a verb form's tense names its language; words carry the language of their lesson
@@ -353,12 +370,16 @@ const WordQuiz = ({
 
   const check = (event: FormEvent) => {
     event.preventDefault();
-    if (result) return next();
+    if (result) {
+      return next();
+    }
     const grading =
       question.kind === 'form'
         ? grade(typed, question.form.f, question.form.p)
         : gradeWord(typed, question.word.fr);
-    if (grading && grading !== 'empty') finish(grading);
+    if (grading && grading !== 'empty') {
+      finish(grading);
+    }
   };
   return shell(
     <>

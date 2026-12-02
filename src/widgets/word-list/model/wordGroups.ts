@@ -21,7 +21,9 @@ type GroupStore = Record<string, string>;
 const storageKey = (uiLanguage: UiLanguage) => 'word-groups:' + uiLanguage;
 
 const asGroupStore = (raw: unknown): GroupStore | null => {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return null;
+  }
   return Object.fromEntries(
     Object.entries(raw).filter((entry): entry is [string, string] => typeof entry[1] === 'string')
   );
@@ -79,7 +81,9 @@ export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLan
   const requestKey = missing.map(groupKey).join('\n');
 
   useEffect(() => {
-    if (!requestKey) return;
+    if (!requestKey) {
+      return;
+    }
     const wanted = new Set(requestKey.split('\n'));
     const batch = latestWords.current.filter((word) => wanted.has(groupKey(word)));
     // the names already in use, so the same topic keeps one name across lessons
@@ -97,13 +101,19 @@ export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLan
           batch.map((word) => word.fr)
         );
         const updated = { ...loadGroups(uiLanguage) };
-        for (const word of batch) updated[groupKey(word)] = found.get(word.fr) ?? '';
+        for (const word of batch) {
+          updated[groupKey(word)] = found.get(word.fr) ?? '';
+        }
         // kept even if the page has changed meanwhile: the answer is paid for
         save(storageKey(uiLanguage), updated);
-        if (alive) setStored({ uiLanguage, groups: updated });
+        if (alive) {
+          setStored({ uiLanguage, groups: updated });
+        }
       })
       .catch(() => {
-        if (alive) setFailed(requestKey);
+        if (alive) {
+          setFailed(requestKey);
+        }
       });
     return () => {
       alive = false;
@@ -111,7 +121,9 @@ export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLan
   }, [requestKey, uiLanguage, attempt]);
 
   let state: GroupingState = 'ready';
-  if (requestKey) state = failed === requestKey ? 'error' : 'loading';
+  if (requestKey) {
+    state = failed === requestKey ? 'error' : 'loading';
+  }
   return {
     groupOf: (word: Word) => groups[groupKey(word)] ?? '',
     state,

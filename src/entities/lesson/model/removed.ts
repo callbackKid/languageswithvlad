@@ -23,13 +23,16 @@ export type RemovedKind = keyof Removed;
 // Only lists of texts under each lesson are kept: anything else saved there is dropped.
 const asLists = (stored: unknown): Record<string, string[]> => {
   const lists: Record<string, string[]> = {};
-  if (stored && typeof stored === 'object')
+  if (stored && typeof stored === 'object') {
     for (const [lessonKey, list] of Object.entries(stored)) {
       const texts = Array.isArray(list)
         ? list.filter((item): item is string => typeof item === 'string')
         : [];
-      if (texts.length) lists[lessonKey] = texts;
+      if (texts.length) {
+        lists[lessonKey] = texts;
+      }
     }
+  }
   return lists;
 };
 const asRemoved = (raw: unknown): Removed => {
@@ -52,7 +55,9 @@ const verbKey = (infinitive: string) => infinitive.trim().toLowerCase();
 
 const removeFrom = (kind: RemovedKind, lessonKey: string, key: string) => {
   const list = current[kind][lessonKey] ?? [];
-  if (list.includes(key)) return;
+  if (list.includes(key)) {
+    return;
+  }
   publish({ ...current, [kind]: { ...current[kind], [lessonKey]: [...list, key] } });
 };
 
@@ -66,7 +71,9 @@ export const removeVerb = (lessonKey: string, infinitive: string) =>
 // Puts every word, or every verb, taken out of these lessons back.
 export const restore = (kind: RemovedKind, lessonKeys: string[]) => {
   const lists = { ...current[kind] };
-  for (const lessonKey of lessonKeys) delete lists[lessonKey];
+  for (const lessonKey of lessonKeys) {
+    delete lists[lessonKey];
+  }
   publish({ ...current, [kind]: lists });
 };
 
@@ -82,7 +89,9 @@ export const withoutRemoved = (
 ): Analysis => {
   const words = removed.words[lessonKey] ?? [];
   const verbs = removed.verbs[lessonKey] ?? [];
-  if (!words.length && !verbs.length) return analysis;
+  if (!words.length && !verbs.length) {
+    return analysis;
+  }
   return {
     ...analysis,
     words: analysis.words.filter((word) => !words.includes(wordKey(word.fr))),

@@ -86,7 +86,9 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
   const addFiles = async (files: File[]) => {
     const images = files.filter((file) => file.type.startsWith('image/'));
     const room = MAX_PICTURES - pictures.length;
-    if (!images.length) return;
+    if (!images.length) {
+      return;
+    }
     if (room <= 0) {
       setError(t('tooManyPictures', { count: MAX_PICTURES }));
       return;
@@ -109,12 +111,16 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
 
   const removePicture = (index: number) => {
     const removed = pictures[index];
-    if (removed) URL.revokeObjectURL(removed.preview);
+    if (removed) {
+      URL.revokeObjectURL(removed.preview);
+    }
     setPictures((previous) => previous.filter((_picture, position) => position !== index));
   };
 
   const open = () => {
-    if (showResult) setShowResult(false);
+    if (showResult) {
+      setShowResult(false);
+    }
     dialog.current?.showModal();
   };
   const close = () => dialog.current?.close();
@@ -174,7 +180,9 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
         onDrop={onDrop}
         // a click on the dimmed area around the form closes it
         onClick={(event) => {
-          if (event.target === dialog.current) close();
+          if (event.target === dialog.current) {
+            close();
+          }
         }}
       >
         {showResult && state === 'sent' ? (

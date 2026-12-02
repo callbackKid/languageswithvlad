@@ -27,9 +27,13 @@ export const useLiveSync = (on: boolean, sync: () => void) => {
     latestSync.current = sync;
   }, [sync]);
   useEffect(() => {
-    if (!on) return;
+    if (!on) {
+      return;
+    }
     const syncIfShown = () => {
-      if (document.visibilityState === 'visible') latestSync.current();
+      if (document.visibilityState === 'visible') {
+        latestSync.current();
+      }
     };
     const timer = window.setInterval(syncIfShown, LIVE_SYNC_INTERVAL);
     document.addEventListener('visibilitychange', syncIfShown);

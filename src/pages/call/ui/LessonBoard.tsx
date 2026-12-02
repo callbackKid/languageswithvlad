@@ -54,7 +54,9 @@ const LessonBoard = ({
 
   const savePicture = async () => {
     const blob = await handle.current?.picture();
-    if (!blob) return;
+    if (!blob) {
+      return;
+    }
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -147,7 +149,9 @@ const LessonBoard = ({
             variant="primary"
             onClick={() => {
               // Start the SDK and canvas downloads together on shared boards.
-              if (server?.url) void loadBoardSharing().catch(() => undefined);
+              if (server?.url) {
+                void loadBoardSharing().catch(() => undefined);
+              }
               setIsOpen(true);
             }}
           >

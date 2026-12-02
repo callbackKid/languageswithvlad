@@ -18,14 +18,20 @@ const MAX_NAME_LENGTH = 60;
 
 // A signature or token for joining one call inside the app.
 const handler = (request: VercelRequest, response: VercelResponse) => {
-  if (!onlyPost(request, response) || !checkAccess(request, response)) return;
+  if (!onlyPost(request, response) || !checkAccess(request, response)) {
+    return;
+  }
   const body = (request.body ?? {}) as Record<string, unknown>;
 
   if (body.kind === 'jitsi') {
     const appId = jitsiAppId();
-    if (!appId) return response.status(501).json({ error: 'jitsi_off' });
+    if (!appId) {
+      return response.status(501).json({ error: 'jitsi_off' });
+    }
     const room = typeof body.room === 'string' ? body.room : '';
-    if (!JITSI_ROOM.test(room)) return response.status(400).json({ error: 'bad_room' });
+    if (!JITSI_ROOM.test(room)) {
+      return response.status(400).json({ error: 'bad_room' });
+    }
     const name = text(body.name, MAX_NAME_LENGTH) || 'Guest';
     const token = jitsiToken({ room, name, moderator: isTeacher(request) });
     return response.status(200).json({ token, roomName: `${appId}/${room}` });
@@ -33,13 +39,16 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
 
   const sdkKey = process.env.ZOOM_SDK_KEY;
   const secret = process.env.ZOOM_SDK_SECRET;
-  if (!sdkKey || !secret) return response.status(501).json({ error: 'zoom_off' });
+  if (!sdkKey || !secret) {
+    return response.status(501).json({ error: 'zoom_off' });
+  }
   const meetingNumber = String(body.meetingNumber ?? '').replace(/\D/g, '');
   if (
     meetingNumber.length < MEETING_NUMBER_DIGITS.min ||
     meetingNumber.length > MEETING_NUMBER_DIGITS.max
-  )
+  ) {
     return response.status(400).json({ error: 'bad_meeting_number' });
+  }
   return response.status(200).json({ signature: zoomSignature(meetingNumber, sdkKey, secret) });
 };
 

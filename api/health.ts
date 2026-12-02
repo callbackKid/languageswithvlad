@@ -29,8 +29,9 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
   if (typeof givenTeacherCode === 'string' && givenTeacherCode && !teacher) {
     if (
       isRateLimited('teacher-guess', clientIp(request), MAX_TEACHER_GUESSES, RATE_LIMIT_WINDOW_MS)
-    )
+    ) {
       return response.status(429).json({ error: 'too_many' });
+    }
   }
 
   return response.status(200).json({

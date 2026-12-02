@@ -27,7 +27,7 @@ export const GrammarTab = ({ extras }: { extras: LessonExtras }) => {
   const [round, setRound] = useState(0);
   const language = extras.language;
 
-  if (practising)
+  if (practising) {
     return (
       <GapRound
         key={round}
@@ -47,7 +47,10 @@ export const GrammarTab = ({ extras }: { extras: LessonExtras }) => {
         onRestart={() => setRound((previous) => previous + 1)}
       />
     );
-  if (!extras.grammar.length) return <p className="empty">{t('noGrammar')}</p>;
+  }
+  if (!extras.grammar.length) {
+    return <p className="empty">{t('noGrammar')}</p>;
+  }
   return (
     <div className="grammar-rules">
       {extras.grammar.map((rule, index) => (
@@ -95,7 +98,9 @@ export const HomeworkTab = ({
   // read on every render, since the store re-renders the tab when ticks are saved (on Home too)
   useHomeworkDone();
   const done = loadDone(storageKey);
-  if (!tasks.length) return <p className="empty">{t('noHomework')}</p>;
+  if (!tasks.length) {
+    return <p className="empty">{t('noHomework')}</p>;
+  }
   const toggle = (task: string) => {
     saveDone(
       storageKey,

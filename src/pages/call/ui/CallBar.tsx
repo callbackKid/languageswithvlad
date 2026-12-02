@@ -44,7 +44,7 @@ const CallBar = ({
   const [passcode, setPasscode] = useState(link?.kind === 'zoom' ? link.passcode : '');
   const [isBlocked, setBlocked] = useState(false);
 
-  if (joined)
+  if (joined) {
     return (
       <div className={styles['call-bar']} role="status">
         <span className={styles['call-live']}>
@@ -53,6 +53,7 @@ const CallBar = ({
         <Button onClick={onLeave}>{t('leaveCall')}</Button>
       </div>
     );
+  }
 
   // Zoom in the page needs the server's signature and a meeting number in the link
   const zoomHere =
@@ -81,7 +82,9 @@ const CallBar = ({
           onSubmit={(event) => {
             event.preventDefault();
             const trimmed = name.trim();
-            if (!trimmed) return;
+            if (!trimmed) {
+              return;
+            }
             save(NAME_KEY, trimmed);
             onJoin(
               inPage === 'jitsi' || !zoomHere

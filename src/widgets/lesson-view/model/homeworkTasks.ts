@@ -11,7 +11,9 @@ export const homeworkTasks = (
   claudeTasks: HomeworkTask[] | null
 ): HomeworkTask[] | null => {
   const items = homeworkItems(body);
-  if (!items.length) return claudeTasks;
+  if (!items.length) {
+    return claudeTasks;
+  }
   return items.map((task) => ({
     task,
     meaning: claudeTasks?.find((candidate) => sameTask(candidate.task, task))?.meaning ?? '',

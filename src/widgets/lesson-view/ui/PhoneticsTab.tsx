@@ -59,7 +59,9 @@ const PhoneticsTab = ({
     const cached = readPhonetics(storageKey);
     setPhonetics(cached);
     setState('idle');
-    if (cached || !hasClaude) return;
+    if (cached || !hasClaude) {
+      return;
+    }
     let alive = true;
     setState('loading');
     requestOnce(storageKey, () => api.lessonPhonetics(body, getUiLanguage()))
@@ -75,7 +77,9 @@ const PhoneticsTab = ({
         }
       })
       .catch((failure: unknown) => {
-        if (!alive) return;
+        if (!alive) {
+          return;
+        }
         setState('error');
         setError(
           failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
@@ -87,7 +91,7 @@ const PhoneticsTab = ({
   }, [storageKey, body, hasClaude, attempt]);
 
   const lessonLanguage = phonetics?.language ?? language;
-  if (practising)
+  if (practising) {
     return (
       <RoundLoader
         key={round}
@@ -113,18 +117,24 @@ const PhoneticsTab = ({
           const questions = made.questions.filter(
             (question) => question.type === 'choice' && (canHear || !question.heard)
           );
-          if (!questions.length) throw new Error('empty');
+          if (!questions.length) {
+            throw new Error('empty');
+          }
           // the questions are asked in the interface language, the options are in the lesson's
           return { ...made, questions, promptIn: explainIn };
         }}
         onClose={() => setPractising(null)}
       />
     );
+  }
 
-  if (!phonetics && !hasClaude) return <p className="empty">{commonText.t('needsClaude')}</p>;
-  if (state === 'loading')
+  if (!phonetics && !hasClaude) {
+    return <p className="empty">{commonText.t('needsClaude')}</p>;
+  }
+  if (state === 'loading') {
     return <WaitingFact language={lessonLanguage}>{t('readingPhonetics')}</WaitingFact>;
-  if (state === 'error')
+  }
+  if (state === 'error') {
     return (
       <div className="note err" role="alert">
         <p>{error}</p>
@@ -133,8 +143,13 @@ const PhoneticsTab = ({
         </Button>
       </div>
     );
-  if (!phonetics) return null;
-  if (!phonetics.topics.length) return <p className="empty">{t('noPhonetics')}</p>;
+  }
+  if (!phonetics) {
+    return null;
+  }
+  if (!phonetics.topics.length) {
+    return <p className="empty">{t('noPhonetics')}</p>;
+  }
   return (
     <div className="grammar-rules">
       {phonetics.topics.map((topic, index) => (

@@ -129,7 +129,9 @@ export const asLookUp = (raw: unknown): LookUp | null => {
   });
   const language = learnedLanguage(fields?.language);
   const text = cleanSelection(fields?.text ?? '');
-  if (!fields || !language || !text) return null;
+  if (!fields || !language || !text) {
+    return null;
+  }
   const source = (raw as { source?: unknown }).source;
   return { ...fields, text, language, source: typeof source === 'string' ? source : null };
 };

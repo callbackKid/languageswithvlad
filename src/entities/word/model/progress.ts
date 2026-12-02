@@ -64,7 +64,9 @@ const asProgress = (raw: unknown): Progress => {
       streak: 'number',
       last: 'number',
     });
-    if (!fields) continue;
+    if (!fields) {
+      continue;
+    }
     const stat = value as Record<string, unknown>;
     words[key] = {
       ...fields,
@@ -86,10 +88,16 @@ const asProgress = (raw: unknown): Progress => {
       wrong: 'number',
       last: 'number',
     });
-    if (fields) forms[key] = { ...fields, negative: (value as FormStat).negative === true };
+    if (fields) {
+      forms[key] = { ...fields, negative: (value as FormStat).negative === true };
+    }
   }
   const days: Record<string, number> = {};
-  for (const [day, count] of entries(data.days)) if (typeof count === 'number') days[day] = count;
+  for (const [day, count] of entries(data.days)) {
+    if (typeof count === 'number') {
+      days[day] = count;
+    }
+  }
   return { words, forms, days };
 };
 let docId: string | null = null;
@@ -121,7 +129,9 @@ export const isLearned = (stat: WordStat | undefined) => !!stat && stat.streak >
 
 // Select the progress snapshot before the first render or when the user changes documents.
 export const setProgressDoc = (id: string | null) => {
-  if (id === docId) return;
+  if (id === docId) {
+    return;
+  }
   stopWatching?.();
   docId = id;
   state = id ? readWithPending(id) : EMPTY;
@@ -146,7 +156,9 @@ export const dailyStats = (progress: Progress = state): { today: number; streak:
   const days = progress.days || {};
   const cursor = new Date();
   const today = days[dayKey(cursor)] || 0;
-  if (!today) cursor.setDate(cursor.getDate() - 1);
+  if (!today) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
   let streak = 0;
   while (days[dayKey(cursor)]) {
     streak++;
@@ -156,9 +168,13 @@ export const dailyStats = (progress: Progress = state): { today: number; streak:
 };
 
 const flush = (id: string) => {
-  if (!scheduled.delete(id)) return;
+  if (!scheduled.delete(id)) {
+    return;
+  }
   const next = readWithPending(id);
-  if (trySave(progressKey(id), next)) pending.delete(id);
+  if (trySave(progressKey(id), next)) {
+    pending.delete(id);
+  }
   if (docId === id) {
     state = next;
     notifyProgress();
@@ -174,10 +190,15 @@ const commit = (update: ProgressUpdate) => {
     return;
   }
   const updates = pending.get(id);
-  if (updates) updates.push(update);
-  else pending.set(id, [update]);
+  if (updates) {
+    updates.push(update);
+  } else {
+    pending.set(id, [update]);
+  }
   notifyProgress();
-  if (scheduled.has(id)) return;
+  if (scheduled.has(id)) {
+    return;
+  }
   scheduled.add(id);
   // Re-read inside the lock. A snapshot that was current when the answer was entered can be stale.
   if (navigator.locks) {
@@ -215,7 +236,9 @@ export const recordWord = (word: Word, ok: boolean) => {
     if (ok) {
       stat.right++;
       stat.streak++;
-      if (stat.streak >= LEARNED_STREAK) stat.hard = false;
+      if (stat.streak >= LEARNED_STREAK) {
+        stat.hard = false;
+      }
     } else {
       stat.wrong++;
       stat.streak = 0;
@@ -233,7 +256,9 @@ export const setHard = (word: Word, hard: boolean) => {
     const stat = baseStat(word, current.words[identity]);
     stat.hard = hard;
     // starring a learned word means the student wants to review it again
-    if (hard && stat.streak >= LEARNED_STREAK) stat.streak = 0;
+    if (hard && stat.streak >= LEARNED_STREAK) {
+      stat.streak = 0;
+    }
     return { ...current, words: { ...current.words, [identity]: stat } };
   });
 };

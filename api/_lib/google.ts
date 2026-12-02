@@ -26,7 +26,9 @@ export class GoogleError extends HttpError {}
 // The service account in GOOGLE_SERVICE_ACCOUNT; null when it isn't set or can't be read.
 export const serviceAccount = (): ServiceAccount | null => {
   const raw = process.env.GOOGLE_SERVICE_ACCOUNT;
-  if (!raw) return null;
+  if (!raw) {
+    return null;
+  }
   try {
     const parsed = JSON.parse(raw) as Partial<ServiceAccount>;
     return parsed.client_email && parsed.private_key
@@ -43,7 +45,9 @@ let cachedToken: { value: string; expiresAt: number } | null = null;
 
 // A short-lived access token, reused while it is valid.
 const accessToken = async (account: ServiceAccount): Promise<string> => {
-  if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) return cachedToken.value;
+  if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) {
+    return cachedToken.value;
+  }
   const now = Math.floor(Date.now() / 1000);
   const header = base64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const claims = base64Url(
@@ -94,7 +98,9 @@ export const insertIntoLesson = async (
   text: string
 ): Promise<boolean> => {
   const account = serviceAccount();
-  if (!account) throw new GoogleError(501, 'google_off');
+  if (!account) {
+    throw new GoogleError(501, 'google_off');
+  }
   const token = await accessToken(account);
   const url = `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}`;
   const documentResponse = await fetch(`${url}?fields=body.content(startIndex,paragraph)`, {
@@ -102,8 +108,9 @@ export const insertIntoLesson = async (
     signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
   });
   if (!documentResponse.ok) {
-    if (documentResponse.status === 403 || documentResponse.status === 404)
+    if (documentResponse.status === 403 || documentResponse.status === 404) {
       throw new GoogleError(403, 'google_no_edit', { email: account.client_email });
+    }
     throw new GoogleError(502, 'google_unreachable');
   }
   const { body } = (await documentResponse.json()) as { body?: { content?: DocParagraph[] } };
@@ -112,7 +119,9 @@ export const insertIntoLesson = async (
     (element.paragraph?.elements ?? []).map((part) => part.textRun?.content ?? '').join('')
   );
   const lesson = findLesson(lines, target);
-  if (!lesson) return false;
+  if (!lesson) {
+    return false;
+  }
   const nextStart = lesson.next === null ? undefined : paragraphs[lesson.next]?.startIndex;
   // Just before the newline that ends the lesson's last line: the new lines take that line's
   // plain style instead of the next heading's.
@@ -126,14 +135,18 @@ export const insertIntoLesson = async (
       requests: [{ insertText: { ...location, text: `\n${text.trim()}\n` } }],
     }),
   });
-  if (!docsResponse.ok) throw new GoogleError(502, 'google_rejected');
+  if (!docsResponse.ok) {
+    throw new GoogleError(502, 'google_rejected');
+  }
   return true;
 };
 
 // Adds text at the very end of a Google Doc.
 export const appendToDoc = async (documentId: string, text: string): Promise<void> => {
   const account = serviceAccount();
-  if (!account) throw new GoogleError(501, 'google_off');
+  if (!account) {
+    throw new GoogleError(501, 'google_off');
+  }
   const token = await accessToken(account);
   const docsResponse = await fetch(
     `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}:batchUpdate`,
@@ -144,7 +157,9 @@ export const appendToDoc = async (documentId: string, text: string): Promise<voi
       body: JSON.stringify({ requests: [{ insertText: { endOfSegmentLocation: {}, text } }] }),
     }
   );
-  if (docsResponse.ok) return;
+  if (docsResponse.ok) {
+    return;
+  }
   console.error(
     'Google Docs error',
     docsResponse.status,

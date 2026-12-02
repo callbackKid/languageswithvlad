@@ -45,26 +45,36 @@ export const useDocumentSync = (initialId: string | null) => {
 
   const syncDocument = useCallback(async (quiet = false) => {
     const id = selectedId.current;
-    if (!id || (quiet && pending.current)) return;
+    if (!id || (quiet && pending.current)) {
+      return;
+    }
     pending.current?.abort();
     const controller = new AbortController();
     pending.current = controller;
-    if (!quiet) setSync({ state: 'loading' });
+    if (!quiet) {
+      setSync({ state: 'loading' });
+    }
     try {
       const fetched = await api.doc(id, controller.signal);
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted) {
+        return;
+      }
       const next = { title: fetched.title, text: fetched.text, fetchedAt: Date.now() };
       save('doc:' + id, next);
       setDoc(next);
       setSync({ state: 'ok' });
     } catch (error) {
-      if (controller.signal.aborted || quiet) return;
+      if (controller.signal.aborted || quiet) {
+        return;
+      }
       setSync({
         state: 'error',
         message: error instanceof ApiError ? error.message : translator(app).t('readFailed'),
       });
     } finally {
-      if (pending.current === controller) pending.current = null;
+      if (pending.current === controller) {
+        pending.current = null;
+      }
     }
   }, []);
 

@@ -16,13 +16,17 @@ type Catalog = Record<string, Dictionary>;
 const sourceFiles = (folder: string): string[] =>
   readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     const path = join(folder, entry.name);
-    if (entry.isDirectory()) return sourceFiles(path);
+    if (entry.isDirectory()) {
+      return sourceFiles(path);
+    }
     return entry.isFile() && entry.name.endsWith('.ts') ? [path] : [];
   });
 
 const propertyName = (property: ts.PropertyAssignment) => {
   const { name } = property;
-  if (ts.isIdentifier(name) || ts.isStringLiteral(name)) return name.text;
+  if (ts.isIdentifier(name) || ts.isStringLiteral(name)) {
+    return name.text;
+  }
   throw new Error('Interface catalog keys must be literal names.');
 };
 
@@ -35,12 +39,16 @@ const entriesOf = (object: ts.ObjectLiteralExpression) =>
   });
 
 const textOf = (node: ts.Expression) => {
-  if (ts.isStringLiteralLike(node)) return node.text;
+  if (ts.isStringLiteralLike(node)) {
+    return node.text;
+  }
   throw new Error('Interface catalog text must be a string literal.');
 };
 
 const readDictionary = (node: ts.Expression): Dictionary => {
-  if (!ts.isObjectLiteralExpression(node)) throw new Error('Expected an interface dictionary.');
+  if (!ts.isObjectLiteralExpression(node)) {
+    throw new Error('Expected an interface dictionary.');
+  }
   return Object.fromEntries(
     entriesOf(node).map(([key, value]) => [
       key,
@@ -66,13 +74,17 @@ export const interfaceCatalogs = (): Plugin => {
       const sourceRoot = resolve(config.root, 'src');
       for (const file of sourceFiles(sourceRoot)) {
         const path = relative(sourceRoot, file).split(sep).join('/');
-        if (!path.includes('/i18n/') || DEFERRED_CATALOGS.has(path)) continue;
+        if (!path.includes('/i18n/') || DEFERRED_CATALOGS.has(path)) {
+          continue;
+        }
 
         const code = readFileSync(file, 'utf8');
         const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true);
         const edits: { start: number; end: number; replacement: string }[] = [];
         for (const statement of source.statements) {
-          if (!ts.isVariableStatement(statement)) continue;
+          if (!ts.isVariableStatement(statement)) {
+            continue;
+          }
           for (const declaration of statement.declarationList.declarations) {
             const { name, initializer } = declaration;
             if (
@@ -80,8 +92,9 @@ export const interfaceCatalogs = (): Plugin => {
               !initializer ||
               !ts.isCallExpression(initializer) ||
               initializer.expression.getText(source) !== 'defineMessages'
-            )
+            ) {
               continue;
+            }
 
             const argument = initializer.arguments[0];
             if (!argument || !ts.isObjectLiteralExpression(argument)) {
@@ -91,7 +104,9 @@ export const interfaceCatalogs = (): Plugin => {
             const key = path + ':' + name.text;
             for (const [language, catalog] of catalogs) {
               const dictionary = dictionaries.get(language);
-              if (!dictionary) throw new Error(`Missing ${language} in ${key}.`);
+              if (!dictionary) {
+                throw new Error(`Missing ${language} in ${key}.`);
+              }
               catalog[key] = readDictionary(dictionary);
             }
             edits.push({
@@ -101,7 +116,9 @@ export const interfaceCatalogs = (): Plugin => {
             });
           }
         }
-        if (config.command !== 'build' || !edits.length) continue;
+        if (config.command !== 'build' || !edits.length) {
+          continue;
+        }
         const transformed = edits
           .reverse()
           .reduce(
@@ -116,7 +133,9 @@ export const interfaceCatalogs = (): Plugin => {
       }
     },
     buildStart() {
-      if (!transforms.size) return;
+      if (!transforms.size) {
+        return;
+      }
       for (const [language, catalog] of catalogs) {
         const reference = this.emitFile({
           type: 'asset',
@@ -127,10 +146,14 @@ export const interfaceCatalogs = (): Plugin => {
       }
     },
     resolveId(id) {
-      if (id === VIRTUAL_MODULE) return RESOLVED_MODULE;
+      if (id === VIRTUAL_MODULE) {
+        return RESOLVED_MODULE;
+      }
     },
     load(id) {
-      if (id !== RESOLVED_MODULE) return null;
+      if (id !== RESOLVED_MODULE) {
+        return null;
+      }
       const errors = Object.fromEntries(
         [...catalogs].map(([language, catalog]) => {
           const { somethingWrong, tryAgain } =

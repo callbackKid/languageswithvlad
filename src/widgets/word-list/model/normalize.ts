@@ -18,15 +18,21 @@ const comparable = (word: string) => word.toLowerCase().replace(/[’‘ʼ`]/g, 
     only when the answer has no list of groups at all. */
 export const normalizeWordGroups = (raw: unknown, sent: string[]): Map<string, string> => {
   const { groups } = asObject(raw);
-  if (!Array.isArray(groups)) throw new Error('no_groups');
+  if (!Array.isArray(groups)) {
+    throw new Error('no_groups');
+  }
   const wanted = new Map(sent.map((word) => [comparable(word), word]));
   const found = new Map<string, string>();
   for (const group of asArray(groups).map(asObject)) {
     const name = asText(group.name).slice(0, MAX_GROUP_NAME_LENGTH);
-    if (!name) continue;
+    if (!name) {
+      continue;
+    }
     for (const listed of asArray(group.words).map(asText)) {
       const word = wanted.get(comparable(listed));
-      if (word && !found.has(word)) found.set(word, name);
+      if (word && !found.has(word)) {
+        found.set(word, name);
+      }
     }
   }
   return found;
@@ -47,11 +53,17 @@ export const normalizeDefinitions = (
   for (const item of asArray(raw).map(asObject)) {
     const word = wanted.get(asText(item.word).toLowerCase());
     const definition = asText(item.definition).slice(0, MAX_DEFINITION_LENGTH);
-    if (!word || !definition || found.has(word)) continue;
-    if (definition.toLowerCase().includes(bareWord(word.fr).toLowerCase())) continue;
+    if (!word || !definition || found.has(word)) {
+      continue;
+    }
+    if (definition.toLowerCase().includes(bareWord(word.fr).toLowerCase())) {
+      continue;
+    }
     found.set(word, definition);
   }
-  if (!found.size) throw new Error('empty');
+  if (!found.size) {
+    throw new Error('empty');
+  }
   return [...found].map(([word, definition]) => ({ word, definition }));
 };
 

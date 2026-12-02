@@ -30,18 +30,26 @@ export const hrefFor = (path: string) => {
     A path with a #part keeps it, and the page it opens scrolls to that part itself. */
 export const navigate = (path: string, { replace = false } = {}) => {
   const part = path.split('#')[1];
-  if (path === window.location.pathname) return;
+  if (path === window.location.pathname) {
+    return;
+  }
   const url = hrefFor(path);
-  if (replace) window.history.replaceState(null, '', url);
-  else window.history.pushState(null, '', url);
-  if (!part) window.scrollTo(0, 0);
+  if (replace) {
+    window.history.replaceState(null, '', url);
+  } else {
+    window.history.pushState(null, '', url);
+  }
+  if (!part) {
+    window.scrollTo(0, 0);
+  }
   window.dispatchEvent(new Event(CHANGE_EVENT));
 };
 
 // Click handler for app links: plain clicks navigate in place, Cmd/Ctrl/Shift/middle clicks open a new tab as usual.
 export const followLink = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
     return;
+  }
   event.preventDefault();
   navigate(path);
 };

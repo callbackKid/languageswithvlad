@@ -16,10 +16,13 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     !onlyPost(request, response) ||
     !checkAccess(request, response) ||
     !checkRateLimit(request, response, 'ai')
-  )
+  ) {
     return;
+  }
   const level = asLevel(request.body?.level);
-  if (!level) return response.status(400).json({ error: 'bad_request' });
+  if (!level) {
+    return response.status(400).json({ error: 'bad_request' });
+  }
   try {
     const prompt = discussionPrompt({
       language: asLanguage(request.body?.language),

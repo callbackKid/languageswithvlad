@@ -14,12 +14,13 @@ const LessonDocument = ({ url, isNotion }: { url: string; isNotion: boolean }) =
     </a>
   );
 
-  if (isNotion)
+  if (isNotion) {
     return (
       <main className="page">
         <p className="empty">{rich('notionDocument', { link })}</p>
       </main>
     );
+  }
   return (
     <main className={styles['doc-editor']}>
       <p className="hint">{rich('editorHint', { link })}</p>

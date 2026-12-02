@@ -10,7 +10,9 @@ export const normalizeReaderText = (raw: unknown): ReaderText | null => {
   const data = asObject(raw);
   const id = asText(data.id);
   const text = typeof data.text === 'string' ? data.text : '';
-  if (!id || !text.trim()) return null;
+  if (!id || !text.trim()) {
+    return null;
+  }
   let study: TextStudy | undefined;
   try {
     study =
@@ -46,7 +48,9 @@ export const normalizeTranslation = (
 } => {
   const data = asObject(raw);
   const paragraphs = asTexts(data.paragraphs);
-  if (!paragraphs.length) throw new Error('empty');
+  if (!paragraphs.length) {
+    throw new Error('empty');
+  }
   return { paragraphs, language: LANGUAGES.find((code) => code === data.language) ?? null };
 };
 
@@ -86,6 +90,8 @@ export const normalizeStudy = (
       why: asText(item.why),
     }))
     .filter((item) => item.text);
-  if (!words.length && !questions.length && !statements.length) throw new Error('empty');
+  if (!words.length && !questions.length && !statements.length) {
+    throw new Error('empty');
+  }
   return { language, study: { title: asText(data.title), words, questions, statements } };
 };

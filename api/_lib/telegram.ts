@@ -25,7 +25,9 @@ export const telegramConfigured = (): boolean => {
 const call = async (method: string, body: FormData): Promise<void> => {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) throw new TelegramError(501, 'feedback_off');
+  if (!token || !chatId) {
+    throw new TelegramError(501, 'feedback_off');
+  }
   body.set('chat_id', chatId);
   const response = await fetch(`${API_URL}${token}/${method}`, {
     method: 'POST',
@@ -54,15 +56,21 @@ export const sendText = async (text: string): Promise<void> => {
 
 // The text with the photos under it: as a caption when it fits, otherwise as its own message first.
 export const sendWithPhotos = async (text: string, photos: TelegramPhoto[]): Promise<void> => {
-  if (!photos.length) return sendText(text);
+  if (!photos.length) {
+    return sendText(text);
+  }
   const fitsCaption = text.length <= MAX_CAPTION;
-  if (!fitsCaption) await sendText(text);
+  if (!fitsCaption) {
+    await sendText(text);
+  }
   const caption = fitsCaption ? text : 'Screenshots for the report above';
 
   const body = new FormData();
   if (photos.length === 1) {
     const [photo] = photos;
-    if (photo) body.set('photo', photoFile(photo), fileName(0));
+    if (photo) {
+      body.set('photo', photoFile(photo), fileName(0));
+    }
     body.set('caption', caption);
     return call('sendPhoto', body);
   }

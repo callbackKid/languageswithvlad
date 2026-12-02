@@ -242,14 +242,18 @@ const LessonWords = ({ bank, lesson }: { bank: Bank; lesson: Lesson | null }) =>
     the teacher to go over on the shared screen. Kept on the student's device, so shown there. */
 const WrittenHomework = ({ lesson, docId }: { lesson: Lesson | null; docId: string }) => {
   const { t } = useTranslation(homeworkText);
-  if (!lesson) return null;
+  if (!lesson) {
+    return null;
+  }
   const language = readLessonLanguage(lesson.hash) ?? 'fr';
   const written = homeworkItems(lesson.body)
     .map(readItem)
     .filter((item) => item.kind === 'writing')
     .map((item) => loadChecked(writingKey(docId, lesson.key, item.text), normalizeWriting))
     .filter((writing): writing is Writing => !!writing?.text.trim());
-  if (!written.length) return null;
+  if (!written.length) {
+    return null;
+  }
   return (
     <CallCard id="written" title={t('writtenTitle')} className={styles['written-homework']}>
       <p className="hint">{t('writtenHint', { n: lesson.n })}</p>

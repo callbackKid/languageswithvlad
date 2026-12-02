@@ -93,9 +93,13 @@ const VerbsTab = ({
     const key = currentReference
       ? `${verbIdentity(currentReference)}:${translationOf(verbLanguageOf(currentReference))}`
       : null;
-    if (key === requestedTable.current) return;
+    if (key === requestedTable.current) {
+      return;
+    }
     requestedTable.current = key;
-    if (currentReference) void loadTable(currentReference);
+    if (currentReference) {
+      void loadTable(currentReference);
+    }
   }, [currentReference, loadTable, translationOf]);
 
   const open = (verb: VerbRef) => {
@@ -111,16 +115,19 @@ const VerbsTab = ({
       </Button>
     </p>
   );
-  if (!verbs.length)
+  if (!verbs.length) {
     return waiting ? null : (
       <>
         <p className="empty">{hasClaude ? t('noVerbs') : commonText.t('needsClaude')}</p>
         {restoreLink}
       </>
     );
+  }
   const loaded = verbs.flatMap((verb) => lookup(verb).table ?? []);
 
-  if (mode === 'quiz') return <Quiz conjugations={loaded} onClose={() => setMode('table')} />;
+  if (mode === 'quiz') {
+    return <Quiz conjugations={loaded} onClose={() => setMode('table')} />;
+  }
 
   const language =
     shownConjugation?.language ?? (currentReference ? verbLanguageOf(currentReference) : 'fr');
@@ -210,7 +217,9 @@ const VerbsTab = ({
                       yesLabel={t('removeWord')}
                       onYes={() => {
                         removeVerb(lessonKey, verb.inf);
-                        if (currentVerb === verbIdentity(verb)) setCurrentVerb(null);
+                        if (currentVerb === verbIdentity(verb)) {
+                          setCurrentVerb(null);
+                        }
                         setRemoving(null);
                       }}
                       onNo={() => setRemoving(null)}
@@ -254,7 +263,9 @@ const VerbsTab = ({
           </p>
           <Button
             onClick={() => {
-              if (currentReference) void loadTable(currentReference, request.fresh);
+              if (currentReference) {
+                void loadTable(currentReference, request.fresh);
+              }
             }}
           >
             {commonText.t('tryAgain')}
@@ -293,7 +304,9 @@ const VerbsTab = ({
                   className="inline"
                   data-tooltip={t('conjugateAgainTitle')}
                   onClick={() => {
-                    if (currentReference) void loadTable(currentReference, true);
+                    if (currentReference) {
+                      void loadTable(currentReference, true);
+                    }
                   }}
                 >
                   {t('conjugateAgain')}
@@ -400,8 +413,9 @@ const Drill = ({
         // blank rows and accent slips don't count either way
         rows.forEach((row, index) => {
           const result = grade(values[index] ?? '', row.f, row.p);
-          if (result === 'ok' || result === 'bad')
+          if (result === 'ok' || result === 'bad') {
             recordForm(inf, tense, row.p, row.f, result === 'ok', isNegative);
+          }
         });
       }}
     >
@@ -512,7 +526,7 @@ const Quiz = ({ conjugations, onClose }: { conjugations: Conjugation[]; onClose:
   );
   const question = questions[index];
   // past the last question: the round is over
-  if (!question)
+  if (!question) {
     return (
       <div className="ex">
         {head}
@@ -533,6 +547,7 @@ const Quiz = ({ conjugations, onClose }: { conjugations: Conjugation[]; onClose:
         </div>
       </div>
     );
+  }
   const next = () => {
     setIndex((previous) => previous + 1);
     setTyped('');
@@ -550,12 +565,18 @@ const Quiz = ({ conjugations, onClose }: { conjugations: Conjugation[]; onClose:
         className="quiz-input"
         onSubmit={(event) => {
           event.preventDefault();
-          if (result) return next();
+          if (result) {
+            return next();
+          }
           const grading = grade(typed, question.f, question.p);
-          if (grading === 'empty') return;
+          if (grading === 'empty') {
+            return;
+          }
           setResult(grading);
-          if (grading === 'ok') setScore((previous) => previous + 1);
-          if (grading === 'ok' || grading === 'bad')
+          if (grading === 'ok') {
+            setScore((previous) => previous + 1);
+          }
+          if (grading === 'ok' || grading === 'bad') {
             recordForm(
               question.inf,
               question.t,
@@ -564,6 +585,7 @@ const Quiz = ({ conjugations, onClose }: { conjugations: Conjugation[]; onClose:
               grading === 'ok',
               question.negative
             );
+          }
         }}
       >
         <span className="p" lang={questionLanguage}>

@@ -23,8 +23,9 @@ export const shuffle = <T>(items: readonly T[]): T[] => {
 // A short hash of a text (djb2): the key of a lesson's cached analysis.
 export const hash = (text: string): string => {
   let digest = 5381;
-  for (let index = 0; index < text.length; index++)
+  for (let index = 0; index < text.length; index++) {
     digest = ((digest << 5) + digest + text.charCodeAt(index)) | 0;
+  }
   return (digest >>> 0).toString(36);
 };
 // A string from outside data, trimmed; "" for anything else.

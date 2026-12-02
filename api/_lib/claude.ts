@@ -30,9 +30,12 @@ const MAX_TOTAL_BASE64 = 4_000_000;
 export const readImages = (body: unknown, maxCount: number): ImageInput[] | HttpError => {
   const raw = (body as { images?: unknown } | null)?.images;
   const list = Array.isArray(raw) ? raw : [];
-  if (!list.length) return new HttpError(400, 'nothing_sent');
-  if (list.length > maxCount)
+  if (!list.length) {
+    return new HttpError(400, 'nothing_sent');
+  }
+  if (list.length > maxCount) {
     return new HttpError(400, 'too_many_pictures', { count: String(maxCount) });
+  }
   const images: ImageInput[] = [];
   let total = 0;
   for (const entry of list) {
@@ -42,12 +45,15 @@ export const readImages = (body: unknown, maxCount: number): ImageInput[] | Http
       !data ||
       typeof mediaType !== 'string' ||
       !MEDIA_TYPES.has(mediaType)
-    )
+    ) {
       return new HttpError(400, 'picture_type');
+    }
     total += data.length;
     images.push({ mediaType: mediaType as ImageInput['mediaType'], data });
   }
-  if (total > MAX_TOTAL_BASE64) return new HttpError(413, 'pictures_too_large');
+  if (total > MAX_TOTAL_BASE64) {
+    return new HttpError(413, 'pictures_too_large');
+  }
   return images;
 };
 
@@ -69,7 +75,9 @@ export const claudeJSON = async (
     outcome: 'cache_hit' | 'ok' | 'transport_error' | 'http_error' | 'unreadable',
     details?: { status?: number; inputTokens?: number; outputTokens?: number }
   ) => {
-    if (process.env.CLAUDE_METRICS !== '1') return;
+    if (process.env.CLAUDE_METRICS !== '1') {
+      return;
+    }
     process.stdout.write(
       `${JSON.stringify({ event: 'claude_request', outcome, model, ms: Math.round(performance.now() - started), ...details })}\n`
     );
@@ -98,7 +106,9 @@ export const claudeJSON = async (
   }
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new ClaudeError(500, 'claude_off');
+  if (!apiKey) {
+    throw new ClaudeError(500, 'claude_off');
+  }
 
   const apiResponse = await fetch(API_URL, {
     method: 'POST',
@@ -125,8 +135,9 @@ export const claudeJSON = async (
   if (!apiResponse.ok) {
     report('http_error', { status: apiResponse.status });
     console.error('Claude API error', apiResponse.status);
-    if (apiResponse.status === 429 || apiResponse.status === 529)
+    if (apiResponse.status === 429 || apiResponse.status === 529) {
       throw new ClaudeError(503, 'claude_busy');
+    }
     throw new ClaudeError(502, 'claude_failed');
   }
   const data = (await apiResponse.json().catch((error: unknown) => {
@@ -151,7 +162,9 @@ export const claudeJSON = async (
   }
 
   if (useCache) {
-    if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value as string);
+    if (cache.size >= MAX_CACHE) {
+      cache.delete(cache.keys().next().value as string);
+    }
     cache.set(key, value);
   }
   report('ok', usage);
@@ -163,10 +176,14 @@ export const extractJSON = (text: string): unknown => {
   const trimmed = text.trim();
   const tries = [trimmed];
   const fence = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/);
-  if (fence?.[1]) tries.push(fence[1]);
+  if (fence?.[1]) {
+    tries.push(fence[1]);
+  }
   const first = trimmed.search(/[[{]/);
   const last = Math.max(trimmed.lastIndexOf('}'), trimmed.lastIndexOf(']'));
-  if (first >= 0 && last > first) tries.push(trimmed.slice(first, last + 1));
+  if (first >= 0 && last > first) {
+    tries.push(trimmed.slice(first, last + 1));
+  }
   for (const candidate of tries) {
     try {
       return JSON.parse(candidate);

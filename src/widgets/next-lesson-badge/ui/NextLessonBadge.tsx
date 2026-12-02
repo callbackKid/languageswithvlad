@@ -29,8 +29,10 @@ const NextLessonBadge = ({ text, action }: { text: string; action?: ReactNode })
     </div>
   );
   // no date in the document: the button alone, when there is a call to enter
-  if (!lesson) return action ? widget('', null, {}) : null;
-  if (lesson === 'unconfirmed' || lesson.state === 'past')
+  if (!lesson) {
+    return action ? widget('', null, {}) : null;
+  }
+  if (lesson === 'unconfirmed' || lesson.state === 'past') {
     return widget(
       'muted',
       <>
@@ -39,10 +41,11 @@ const NextLessonBadge = ({ text, action }: { text: string; action?: ReactNode })
       </>,
       { title: t('nextUnconfirmedHint') }
     );
+  }
   const timeFormat = (timeZone?: string) =>
     new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone });
   const localTime = timeFormat().format(lesson.start);
-  if (lesson.state === 'finished')
+  if (lesson.state === 'finished') {
     return widget(
       'muted',
       <>
@@ -51,7 +54,8 @@ const NextLessonBadge = ({ text, action }: { text: string; action?: ReactNode })
       </>,
       { role: 'status' }
     );
-  if (lesson.state === 'now')
+  }
+  if (lesson.state === 'now') {
     return widget(
       'now',
       <>
@@ -61,6 +65,7 @@ const NextLessonBadge = ({ text, action }: { text: string; action?: ReactNode })
       // the app reads the document every minute meanwhile (useLiveSync)
       { role: 'status', title: t('liveSync') }
     );
+  }
   // "today", "tomorrow" or "Sun 22 Nov", in the viewer's own calendar
   const days = daysBetween(now, lesson.start);
   const day =

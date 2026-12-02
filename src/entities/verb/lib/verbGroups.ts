@@ -40,12 +40,22 @@ const FRENCH_THIRD_GROUP_IR = [
 // The infinitive without its reflexive pronoun: "se lever", "alzarsi", "sich waschen" → its verb.
 const bareInfinitive = (infinitive: string, language: VerbLanguage): string => {
   const lower = infinitive.trim().toLowerCase();
-  if (language === 'fr') return lower.replace(/^(se |s['’])/, '');
+  if (language === 'fr') {
+    return lower.replace(/^(se |s['’])/, '');
+  }
   // levantarse, alzarsi, levantar-se
-  if (language === 'es') return lower.replace(/se$/, '');
-  if (language === 'it') return lower.replace(/si$/, 'e');
-  if (language === 'pt') return lower.replace(/-se$/, '');
-  if (language === 'de') return lower.replace(/^sich /, '');
+  if (language === 'es') {
+    return lower.replace(/se$/, '');
+  }
+  if (language === 'it') {
+    return lower.replace(/si$/, 'e');
+  }
+  if (language === 'pt') {
+    return lower.replace(/-se$/, '');
+  }
+  if (language === 'de') {
+    return lower.replace(/^sich /, '');
+  }
   return lower;
 };
 
@@ -57,26 +67,46 @@ export const verbGroup = (
 ): VerbGroup | null => {
   const verb = bareInfinitive(infinitive, language);
   if (language === 'fr') {
-    if (verb === 'aller') return 3;
-    if (verb.endsWith('er')) return 1;
+    if (verb === 'aller') {
+      return 3;
+    }
+    if (verb.endsWith('er')) {
+      return 1;
+    }
     // -oir verbs (pouvoir, s'asseoir) end in -ir too but are all 3rd group
-    if (!verb.endsWith('ir') || verb.endsWith('oir')) return 3;
+    if (!verb.endsWith('ir') || verb.endsWith('oir')) {
+      return 3;
+    }
     const nous = conjugation?.tenses.présent?.find((form) => form.p.trim() === 'nous')?.f;
-    if (nous) return /issons$/.test(nous.trim()) ? 2 : 3;
+    if (nous) {
+      return /issons$/.test(nous.trim()) ? 2 : 3;
+    }
     return FRENCH_THIRD_GROUP_IR.some((ending) => verb.endsWith(ending)) ? 3 : 2;
   }
   if (language === 'es' || language === 'pt') {
-    if (verb.endsWith('ar')) return 1;
+    if (verb.endsWith('ar')) {
+      return 1;
+    }
     // pôr and its compounds (compor, propor) belong with the -er verbs
-    if (verb.endsWith('er') || /[oô]r$/.test(verb)) return 2;
-    if (verb.endsWith('ir')) return 3;
+    if (verb.endsWith('er') || /[oô]r$/.test(verb)) {
+      return 2;
+    }
+    if (verb.endsWith('ir')) {
+      return 3;
+    }
     return null;
   }
   if (language === 'it') {
-    if (verb.endsWith('are')) return 1;
+    if (verb.endsWith('are')) {
+      return 1;
+    }
     // porre, tradurre, trarre came from -ere verbs
-    if (verb.endsWith('ere') || verb.endsWith('rre')) return 2;
-    if (verb.endsWith('ire')) return 3;
+    if (verb.endsWith('ere') || verb.endsWith('rre')) {
+      return 2;
+    }
+    if (verb.endsWith('ire')) {
+      return 3;
+    }
     return null;
   }
   return null;
@@ -95,7 +125,9 @@ export const sortVerbs = <T extends { inf: string; language?: Language }>(
   const nameOf = (verb: T) =>
     bareInfinitive(verb.inf, isVerbLanguage(verb.language) ? verb.language : 'fr');
   const sorted = [...verbs].sort((a, b) => collator.compare(nameOf(a), nameOf(b)));
-  if (sort === 'alphabet') return [{ group: null, verbs: sorted }];
+  if (sort === 'alphabet') {
+    return [{ group: null, verbs: sorted }];
+  }
   const groups: (VerbGroup | null)[] = [1, 2, 3, null];
   return groups
     .map((group) => ({ group, verbs: sorted.filter((verb) => groupOf(verb) === group) }))

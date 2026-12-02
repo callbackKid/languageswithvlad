@@ -50,12 +50,14 @@ const LessonSummary = ({
   const [revising, setRevising] = useState(false);
   const days = daysSince(lesson);
   const analysis = readAnalysis(lesson.hash);
-  if (hidden || days < 0 || days > 1 || !analysis) return null;
+  if (hidden || days < 0 || days > 1 || !analysis) {
+    return null;
+  }
 
   const words = keyWordsFirst(lessonWords(lesson, bank, hasClaude));
   // without the verbs the student took out of the lesson, as lessonWords does for words
   const verbCount = withoutRemoved(analysis, lesson.key, getRemoved()).verbs.length;
-  if (revising)
+  if (revising) {
     return (
       <section className={`${styles['home-card']} exercise`}>
         <WordQuiz
@@ -71,6 +73,7 @@ const LessonSummary = ({
         />
       </section>
     );
+  }
 
   const counts = [
     t('newWords', { count: words.length }),

@@ -36,7 +36,9 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
       const language = verbLanguageOf(verb);
       const translation = translationOf(language);
       const table = readConjugation(verb.inf, language, translation);
-      if (table) tables.set(tableIdentity(verb, translation), table);
+      if (table) {
+        tables.set(tableIdentity(verb, translation), table);
+      }
     }
     return tables;
   }, [verbs, translationOf]);
@@ -61,11 +63,14 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
       const language = verbLanguageOf(verb);
       const translation = translationOf(language);
       const key = tableIdentity(verb, translation);
-      if (pending.current.has(key)) return;
+      if (pending.current.has(key)) {
+        return;
+      }
       const cached = entries[key]?.table ?? readConjugation(verb.inf, language, translation);
       if (!fresh && cached) {
-        if (!entries[key]?.table || entries[key]?.request)
+        if (!entries[key]?.table || entries[key]?.request) {
           setEntries((previous) => ({ ...previous, [key]: { table: cached } }));
+        }
         return;
       }
       if (!hasClaude) {
@@ -82,13 +87,16 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
       }));
       try {
         const table = await fetchConjugation(verb, fresh, translation);
-        if (isMounted.current) setEntries((previous) => ({ ...previous, [key]: { table } }));
+        if (isMounted.current) {
+          setEntries((previous) => ({ ...previous, [key]: { table } }));
+        }
       } catch (error) {
-        if (isMounted.current)
+        if (isMounted.current) {
           setEntries((previous) => ({
             ...previous,
             [key]: { table: cached ?? undefined, request: { state: 'error', error, fresh } },
           }));
+        }
       } finally {
         pending.current.delete(key);
       }

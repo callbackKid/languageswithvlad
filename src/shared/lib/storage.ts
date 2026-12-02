@@ -26,8 +26,9 @@ export const save = (key: string, value: unknown): void => {
 // Listen for other tabs writing this key or clearing local storage.
 export const watchStorage = (key: string, notify: () => void): (() => void) => {
   const onStorage = (event: StorageEvent) => {
-    if ((event.key === PREFIX + key || event.key === null) && event.storageArea === localStorage)
+    if ((event.key === PREFIX + key || event.key === null) && event.storageArea === localStorage) {
       notify();
+    }
   };
   window.addEventListener('storage', onStorage);
   return () => window.removeEventListener('storage', onStorage);
@@ -45,7 +46,9 @@ export const remove = (key: string): void => {
 export const hasSavedKey = (prefix: string): boolean => {
   try {
     for (let index = 0; index < localStorage.length; index++) {
-      if (localStorage.key(index)?.startsWith(PREFIX + prefix)) return true;
+      if (localStorage.key(index)?.startsWith(PREFIX + prefix)) {
+        return true;
+      }
     }
     return false;
   } catch {
@@ -71,7 +74,9 @@ export const loadTexts = (key: string): string[] => {
     saved, or when what is saved can't be used (an older shape, a value edited by hand). */
 export const loadChecked = <T>(key: string, check: (raw: unknown) => T | null): T | null => {
   const stored = load<unknown>(key);
-  if (stored == null) return null;
+  if (stored == null) {
+    return null;
+  }
   try {
     return check(stored);
   } catch {
@@ -89,11 +94,15 @@ export const asFields = <Shape extends Record<string, FieldKind>>(
   raw: unknown,
   shape: Shape
 ): Fields<Shape> | null => {
-  if (!raw || typeof raw !== 'object') return null;
+  if (!raw || typeof raw !== 'object') {
+    return null;
+  }
   const source = raw as Record<string, unknown>;
   const out: Record<string, unknown> = {};
   for (const [field, kind] of Object.entries(shape)) {
-    if (typeof source[field] !== kind) return null;
+    if (typeof source[field] !== kind) {
+      return null;
+    }
     out[field] = source[field];
   }
   // every field of the shape was checked to be of its kind just above

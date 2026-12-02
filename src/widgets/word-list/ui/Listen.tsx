@@ -31,7 +31,9 @@ const Listen = ({ words, onClose }: { words: Word[]; onClose: () => void }) => {
 
   // reads what is due, waits the pause, then moves on; stopped by Pause, Next, ✕ or a new pause
   useEffect(() => {
-    if (!word || isPaused) return;
+    if (!word || isPaused) {
+      return;
+    }
     let alive = true;
     let timer = 0;
     const read =
@@ -44,9 +46,12 @@ const Listen = ({ words, onClose }: { words: Word[]; onClose: () => void }) => {
           })
       )
       .then(() => {
-        if (!alive) return;
-        if (phase === 'word' && word.ru) setPhase('translation');
-        else {
+        if (!alive) {
+          return;
+        }
+        if (phase === 'word' && word.ru) {
+          setPhase('translation');
+        } else {
           setPhase('word');
           setIndex((previous) => previous + 1);
         }
@@ -103,7 +108,7 @@ const Listen = ({ words, onClose }: { words: Word[]; onClose: () => void }) => {
   );
 
   const head = <ExerciseHead title={t('listen')} onClose={onClose} />;
-  if (!word)
+  if (!word) {
     return (
       <div className="ex listen">
         {head}
@@ -116,6 +121,7 @@ const Listen = ({ words, onClose }: { words: Word[]; onClose: () => void }) => {
         </div>
       </div>
     );
+  }
 
   return (
     <div className="ex listen">
@@ -133,7 +139,9 @@ const Listen = ({ words, onClose }: { words: Word[]; onClose: () => void }) => {
         <Button
           variant="primary"
           onClick={() => {
-            if (isPaused) unlockSpeech();
+            if (isPaused) {
+              unlockSpeech();
+            }
             setPaused((previous) => !previous);
           }}
         >

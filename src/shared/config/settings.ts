@@ -91,7 +91,9 @@ const sanitizeTenses = (raw: unknown): Settings['tenses'] => {
     const list = stored[language];
     const all: readonly Tense[] = TENSES_BY_LANGUAGE[language];
     const kept = Array.isArray(list) ? all.filter((tense) => list.includes(tense)) : [];
-    if (kept.length) tenses[language] = kept;
+    if (kept.length) {
+      tenses[language] = kept;
+    }
   }
   return tenses;
 };
@@ -110,7 +112,9 @@ const sanitize = (raw: Partial<Settings> | null, missingTranslateTo: UiLanguage)
   const levels = { ...DEFAULTS.levels };
   for (const language of LANGUAGES) {
     const level = storedLevels[language];
-    if (LEVELS.includes(level as Level)) levels[language] = level as Level;
+    if (LEVELS.includes(level as Level)) {
+      levels[language] = level as Level;
+    }
   }
   return {
     studying: studying.length ? studying : DEFAULTS.studying,
@@ -136,7 +140,9 @@ let current = sanitize(
 );
 // decided once: a new student's first lesson saves an an2: key, which must not make them "existing"
 // on the next visit
-if (stored?.translateTo !== current.translateTo) save(KEY, current);
+if (stored?.translateTo !== current.translateTo) {
+  save(KEY, current);
+}
 const listeners = new Set<() => void>();
 
 const prefersDark = () =>
@@ -151,13 +157,15 @@ const THEME_COLOR = { light: '#ffffff', dark: '#191919' } as const;
 
 // The page reads data-theme ("light" or "dark"): the chosen theme, or the system's.
 const applyTheme = (settings: Settings) => {
-  if (typeof document === 'undefined') return;
+  if (typeof document === 'undefined') {
+    return;
+  }
   const theme = isDark(settings) ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
 };
 applyTheme(current);
-if (typeof window !== 'undefined')
+if (typeof window !== 'undefined') {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     applyTheme(current);
     // a new object, or subscribers would see the same snapshot and skip the re-render
@@ -165,6 +173,7 @@ if (typeof window !== 'undefined')
     current = { ...current };
     listeners.forEach((listener) => listener());
   });
+}
 
 // The settings, for code outside React.
 export const getSettings = () => current;

@@ -25,7 +25,9 @@ const OpenLink = ({ section, children }: { section: Section; children?: ReactNod
   const { t } = useTranslation(tutorial);
   const sectionName = useTranslation(app).t(`section.${section}`);
   const entry = SECTIONS.find((candidate) => candidate.id === section);
-  if (!entry) return null;
+  if (!entry) {
+    return null;
+  }
   return (
     <a
       className="open-link"
@@ -185,7 +187,9 @@ const Tutorial = () => {
   // opened from a page's "?" (/tutorial#guide-verbs): go straight to that card
   useEffect(() => {
     const part = window.location.hash.slice(1);
-    if (part) document.getElementById(part)?.scrollIntoView();
+    if (part) {
+      document.getElementById(part)?.scrollIntoView();
+    }
   }, []);
   return (
     <>

@@ -16,26 +16,38 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     !onlyPost(request, response) ||
     !checkAccess(request, response) ||
     !checkRateLimit(request, response, 'append', APPEND_RATE_LIMIT)
-  )
+  ) {
     return;
+  }
   const documentId = typeof request.body?.docId === 'string' ? request.body.docId : '';
   const text = typeof request.body?.text === 'string' ? request.body.text : '';
   const notionId = documentId.match(NOTION_ID)?.[1];
-  if (!notionId && !GOOGLE_DOC_ID.test(documentId))
+  if (!notionId && !GOOGLE_DOC_ID.test(documentId)) {
     return response.status(400).json({ error: 'bad_id' });
-  if (!text.trim()) return response.status(400).json({ error: 'nothing_sent' });
-  if (text.length > MAX_TEXT_LENGTH) return response.status(413).json({ error: 'too_long' });
+  }
+  if (!text.trim()) {
+    return response.status(400).json({ error: 'nothing_sent' });
+  }
+  if (text.length > MAX_TEXT_LENGTH) {
+    return response.status(413).json({ error: 'too_long' });
+  }
   const lesson = request.body?.lesson === undefined ? null : lessonTarget(request.body.lesson);
-  if (request.body?.lesson !== undefined && !lesson)
+  if (request.body?.lesson !== undefined && !lesson) {
     return response.status(400).json({ error: 'bad_request' });
+  }
   try {
     if (lesson) {
       const found = notionId
         ? await insertIntoNotionLesson(notionId, lesson, text)
         : await insertIntoLesson(documentId, lesson, text);
-      if (!found) return response.status(404).json({ error: 'lesson_not_found' });
-    } else if (notionId) await appendToNotion(notionId, text);
-    else await appendToDoc(documentId, text);
+      if (!found) {
+        return response.status(404).json({ error: 'lesson_not_found' });
+      }
+    } else if (notionId) {
+      await appendToNotion(notionId, text);
+    } else {
+      await appendToDoc(documentId, text);
+    }
     return response.status(200).json({ ok: true });
   } catch (error) {
     return fail(response, error);

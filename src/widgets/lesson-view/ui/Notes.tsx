@@ -18,7 +18,9 @@ const Notes = ({ storageKey }: { storageKey: string }) => {
   useEffect(
     () => () => {
       window.clearTimeout(timer.current);
-      if (pending.current !== null) save(storageKey, pending.current);
+      if (pending.current !== null) {
+        save(storageKey, pending.current);
+      }
     },
     [storageKey]
   );

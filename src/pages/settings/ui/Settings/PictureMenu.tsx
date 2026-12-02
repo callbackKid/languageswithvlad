@@ -34,10 +34,14 @@ const PictureMenu = ({
 
   // while open: focus its first item, and close on a click anywhere outside
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
     menu.current?.querySelector('button')?.focus();
     const onPointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !wrapper.current?.contains(event.target)) setOpen(false);
+      if (event.target instanceof Node && !wrapper.current?.contains(event.target)) {
+        setOpen(false);
+      }
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
@@ -50,7 +54,9 @@ const PictureMenu = ({
       close();
       return;
     }
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
+      return;
+    }
     event.preventDefault();
     const items = [...(menu.current?.querySelectorAll('button') ?? [])];
     const current = items.findIndex((item) => item === document.activeElement);
@@ -107,7 +113,9 @@ const PictureMenu = ({
           const file = event.target.files?.[0];
           // emptied, so choosing the same file again still counts as a change
           event.target.value = '';
-          if (file) onFile(file);
+          if (file) {
+            onFile(file);
+          }
         }}
       />
     </div>

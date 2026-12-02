@@ -20,7 +20,9 @@ const LessonDrawings = ({ docId, date }: { docId: string; date: Date }) => {
   const board = loadChecked(boardKey, asSavedBoard);
   const callNotes = loadText(`call-notes:${docId}:${day}`) ?? '';
   const hasBoard = !!board?.elements.length;
-  if (!hasBoard && !callNotes.trim()) return null;
+  if (!hasBoard && !callNotes.trim()) {
+    return null;
+  }
   return (
     <section className={styles['lesson-drawings']}>
       <p className="hint">{t('drawingsHint')}</p>

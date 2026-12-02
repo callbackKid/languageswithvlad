@@ -34,7 +34,9 @@ export const normalizeExtras = (raw: unknown): LessonExtras => {
     answer has no list of points at all. */
 export const normalizePhonetics = (raw: unknown): LessonPhonetics => {
   const data = asObject(raw);
-  if (!Array.isArray(data.phonetics)) throw new Error('no_phonetics');
+  if (!Array.isArray(data.phonetics)) {
+    throw new Error('no_phonetics');
+  }
   return {
     language: asLanguage(data.language),
     topics: asArray(data.phonetics)
@@ -100,7 +102,9 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
         !!seenVerbs.add(verb.inf.toLowerCase())
     );
   // An empty list is a real answer (a lesson without vocabulary); a missing one means the reply was malformed.
-  if (!Array.isArray(data.words)) throw new Error('malformed');
+  if (!Array.isArray(data.words)) {
+    throw new Error('malformed');
+  }
   const language = asLanguage(data.language);
   return { language, topic: asText(data.topic), words, pairs, verbs, local: false };
 };
@@ -110,7 +114,9 @@ export const normalizeGrammarRule = (raw: unknown): GrammarRule | null => {
   const data = asObject(raw);
   const title = asText(data.title);
   const summary = asText(data.summary);
-  if (!title && !summary) return null;
+  if (!title && !summary) {
+    return null;
+  }
   return {
     title,
     summary,

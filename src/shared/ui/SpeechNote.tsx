@@ -16,10 +16,16 @@ import styles from './SpeechNote.module.css';
 const SpeechNote = () => {
   const { t, locale } = useTranslation(common);
   const problem = useSyncExternalStore(subscribeSpeechProblem, getSpeechProblem);
-  if (!problem) return null;
+  if (!problem) {
+    return null;
+  }
   const describe = (value: SpeechProblem): string => {
-    if (value.kind === 'noVoices') return t('speechNoVoices');
-    if (value.kind === 'failed') return t('speechFailed', { error: value.error });
+    if (value.kind === 'noVoices') {
+      return t('speechNoVoices');
+    }
+    if (value.kind === 'failed') {
+      return t('speechFailed', { error: value.error });
+    }
     const name = new Intl.DisplayNames([locale], { type: 'language' }).of(value.language);
     return t('speechNoVoice', { language: name ?? value.language });
   };

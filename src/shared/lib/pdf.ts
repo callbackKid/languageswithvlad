@@ -39,20 +39,25 @@ export const extractPages = async (
 ): Promise<{ data: string } | { error: string }> => {
   const { PDFDocument, source } = await loadPdf(file);
   const pageCount = source.getPageCount();
-  if (firstPage < 1 || lastPage > pageCount || firstPage > lastPage)
+  if (firstPage < 1 || lastPage > pageCount || firstPage > lastPage) {
     return { error: translator(paper).t('pagesRange', { count: pageCount }) };
-  if (lastPage - firstPage + 1 > MAX_PDF_PAGES)
+  }
+  if (lastPage - firstPage + 1 > MAX_PDF_PAGES) {
     return { error: translator(paper).t('tooManyPages', { count: MAX_PDF_PAGES }) };
+  }
   const chapter = await PDFDocument.create();
   const indexes = Array.from(
     { length: lastPage - firstPage + 1 },
     (_unused, offset) => firstPage - 1 + offset
   );
-  for (const page of await chapter.copyPages(source, indexes)) chapter.addPage(page);
+  for (const page of await chapter.copyPages(source, indexes)) {
+    chapter.addPage(page);
+  }
   const bytes = await chapter.save();
-  if (bytes.byteLength > MAX_PDF_BYTES)
+  if (bytes.byteLength > MAX_PDF_BYTES) {
     return {
       error: translator(paper).t('pagesTooLarge'),
     };
+  }
   return { data: toBase64(bytes) };
 };

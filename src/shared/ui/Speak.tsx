@@ -17,7 +17,9 @@ const Speak = ({
   label?: string;
 }) => {
   const { t } = useTranslation(common);
-  if (!canSpeak) return null;
+  if (!canSpeak) {
+    return null;
+  }
   return (
     <IconButton
       className={styles.speak}

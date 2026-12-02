@@ -18,7 +18,7 @@ const Mistakes = ({ bank }: { bank: Bank }) => {
   const [isPractising, setPractising] = useState(false);
   const { words, forms } = topMistakes(progress);
 
-  if (isPractising)
+  if (isPractising) {
     return (
       <WordQuiz
         title={t('practiseMistakesTitle')}
@@ -44,6 +44,7 @@ const Mistakes = ({ bank }: { bank: Bank }) => {
         }}
       />
     );
+  }
 
   return (
     <>

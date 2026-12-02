@@ -44,18 +44,28 @@ type View = (typeof VIEWS)[number];
 // The selection on the page, when it is text in a language being learned outside the skipped places.
 const pickedNow = (): LookUp | null => {
   const selection = window.getSelection();
-  if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
+  if (!selection || selection.isCollapsed || !selection.rangeCount) {
+    return null;
+  }
   const text = cleanSelection(selection.toString());
-  if (!text) return null;
+  if (!text) {
+    return null;
+  }
   const range = selection.getRangeAt(0);
   const node = range.commonAncestorContainer;
   const element = node instanceof Element ? node : node.parentElement;
-  if (!element || element.closest(SKIPPED)) return null;
+  if (!element || element.closest(SKIPPED)) {
+    return null;
+  }
   // the interface's own language sits on <html>; only text marked with its language counts
   const marked = element.closest('[lang]');
-  if (!marked || marked === document.documentElement) return null;
+  if (!marked || marked === document.documentElement) {
+    return null;
+  }
   const language = learnedLanguage(marked.getAttribute('lang'));
-  if (!language) return null;
+  if (!language) {
+    return null;
+  }
   const block = element.closest(BLOCK) ?? marked;
   const paragraph = (block.textContent ?? '').replace(/\s+/g, ' ');
   return {
@@ -103,7 +113,9 @@ const WordActions = ({
     const inMenu = (target: EventTarget | null) =>
       target instanceof Node && !!menu.current?.contains(target);
     const show = (next: LookUp | null) => {
-      if (!next) return;
+      if (!next) {
+        return;
+      }
       pickCount.current += 1;
       setPicked(next);
       setCard(readWordCard(next.text, next.context, translationLanguage(next.language)));
@@ -118,19 +130,27 @@ const WordActions = ({
       show(asLookUp(event instanceof CustomEvent ? event.detail : null));
     const onPointerDown = (event: PointerEvent) => {
       pointer = event.pointerType;
-      if (!inMenu(event.target)) setPicked(null);
+      if (!inMenu(event.target)) {
+        setPicked(null);
+      }
     };
     const onMouseUp = (event: MouseEvent) => {
       // after the browser has finished the selection
-      if (pointer === 'mouse' && !inMenu(event.target)) timer = window.setTimeout(open, 0);
+      if (pointer === 'mouse' && !inMenu(event.target)) {
+        timer = window.setTimeout(open, 0);
+      }
     };
     const onSelectionChange = () => {
-      if (pointer === 'mouse') return;
+      if (pointer === 'mouse') {
+        return;
+      }
       window.clearTimeout(timer);
       timer = window.setTimeout(open, TOUCH_PAUSE_MS);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPicked(null);
+      if (event.key === 'Escape') {
+        setPicked(null);
+      }
     };
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('mouseup', onMouseUp);
@@ -149,14 +169,18 @@ const WordActions = ({
 
   // the place on a wide screen; on a phone the stylesheet puts the menu at the bottom instead
   useLayoutEffect(() => {
-    if (!picked || !menu.current) return;
+    if (!picked || !menu.current) {
+      return;
+    }
     menu.current.style.setProperty('--word-top', `${picked.top}px`);
     menu.current.style.setProperty('--word-left', `${picked.left}px`);
   }, [picked]);
 
   // Tells the part of the page the word came from that it now has a card (the Text page lists them).
   const report = (found: WordCard) => {
-    if (!picked?.source) return;
+    if (!picked?.source) {
+      return;
+    }
     const detail: CardFound = { card: found, source: picked.source };
     window.dispatchEvent(new CustomEvent(CARD_EVENT, { detail }));
   };
@@ -167,7 +191,9 @@ const WordActions = ({
       report(card);
       return card;
     }
-    if (!picked) return null;
+    if (!picked) {
+      return null;
+    }
     const pick = pickCount.current;
     setState('loading');
     setError('');
@@ -178,15 +204,21 @@ const WordActions = ({
         await api.word(picked.text, picked.context, translation),
         picked.text
       );
-      if (!answer) throw new Error('empty');
+      if (!answer) {
+        throw new Error('empty');
+      }
       saveWordCard(picked.text, picked.context, answer, translation);
       report(answer);
-      if (pick !== pickCount.current) return null;
+      if (pick !== pickCount.current) {
+        return null;
+      }
       setCard(answer);
       setState('idle');
       return answer;
     } catch (failure) {
-      if (pick !== pickCount.current) return null;
+      if (pick !== pickCount.current) {
+        return null;
+      }
       setState('error');
       // read at the moment of failure, so a new interface language is used
       setError(failure instanceof ApiError ? failure.message : translator(wordActions).t('failed'));
@@ -200,7 +232,9 @@ const WordActions = ({
   };
 
   const addToLesson = async () => {
-    if (!card || !lesson) return;
+    if (!card || !lesson) {
+      return;
+    }
     setAdding('saving');
     setAddError('');
     try {
@@ -216,7 +250,9 @@ const WordActions = ({
     }
   };
 
-  if (!picked) return null;
+  if (!picked) {
+    return null;
+  }
   const { language } = picked;
   const hasTables = Object.hasOwn(TENSES_BY_LANGUAGE, language);
   const shownViews = VIEWS.filter((candidate) => candidate !== 'conjugate' || hasTables);

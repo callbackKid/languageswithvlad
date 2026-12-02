@@ -143,13 +143,19 @@ export const preloadSecondaryPage = (path: string) => {
           : section === 'text'
             ? loadReader
             : undefined;
-  if (load) void load().catch(() => undefined);
+  if (load) {
+    void load().catch(() => undefined);
+  }
 };
 
 const ago = (timestamp: number, { t, locale }: Translator<keyof (typeof app)['en']>): string => {
   const minutes = Math.round((Date.now() - timestamp) / 60000);
-  if (minutes < 1) return t('justNow');
-  if (minutes < 60) return t('minutesAgo', { count: minutes });
+  if (minutes < 1) {
+    return t('justNow');
+  }
+  if (minutes < 60) {
+    return t('minutesAgo', { count: minutes });
+  }
   const hours = Math.round(minutes / 60);
   return hours < 24
     ? t('hoursAgo', { count: hours })
@@ -214,7 +220,9 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
   useEffect(() => stopSpeaking(), [path]);
   useEffect(() => {
     const onVisibility = () => {
-      if (document.hidden) stopSpeaking();
+      if (document.hidden) {
+        stopSpeaking();
+      }
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
@@ -230,7 +238,9 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
     if (unknownPath) {
       setMissedPath(path);
       navigate('/', { replace: true });
-    } else if (path !== '/') setMissedPath(null);
+    } else if (path !== '/') {
+      setMissedPath(null);
+    }
   }, [unknownPath, path]);
 
   useEffect(() => {
@@ -240,12 +250,16 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
   }, []);
 
   useEffect(() => {
-    if (needsCode) return;
+    if (needsCode) {
+      return;
+    }
     let alive = true;
     api
       .health()
       .then((health) => {
-        if (!alive) return;
+        if (!alive) {
+          return;
+        }
         setHasClaude(health.ai);
         setDocWriter(health.docWriter ?? null);
         setHasFeedback(!!health.feedback);
@@ -254,7 +268,9 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
         setNotionReady(!!health.notion);
         setBoardServer(health.board ?? null);
         applyTeacherHealth(!!health.teacherCode, !!health.teacher);
-        if (health.needsCode && !loadText('code')) setNeedsCode(true);
+        if (health.needsCode && !loadText('code')) {
+          setNeedsCode(true);
+        }
       })
       .catch(() => {
         // keep defaults
@@ -267,7 +283,9 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
   // leaving the editor pulls in whatever was just written there
   const previousSection = useRef(section);
   useEffect(() => {
-    if (previousSection.current === 'document' && section !== 'document') void syncDocument();
+    if (previousSection.current === 'document' && section !== 'document') {
+      void syncDocument();
+    }
     previousSection.current = section;
   }, [section, syncDocument]);
   // something was just written into the document (a lesson from a photo)
@@ -309,7 +327,7 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
     window.history.replaceState(null, '', url);
   };
 
-  if (needsCode)
+  if (needsCode) {
     return (
       <CodeGate
         onDone={(code) => {
@@ -321,7 +339,8 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
         onClear={() => remove('code')}
       />
     );
-  if (!docId || changing)
+  }
+  if (!docId || changing) {
     return (
       <Connect
         current={docId}
@@ -329,6 +348,7 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
         onCancel={docId ? () => setChanging(false) : undefined}
       />
     );
+  }
 
   // the newest Google Meet or Zoom link written anywhere in the document
   const callLink = doc?.text ? findCall(doc.text) : null;
@@ -341,11 +361,15 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
   };
   const docUrl = sourceUrl(docId);
   let status: string;
-  if (sync.state === 'loading') status = t('syncing');
-  else if (sync.state === 'error') status = sync.message;
-  else if (doc)
+  if (sync.state === 'loading') {
+    status = t('syncing');
+  } else if (sync.state === 'error') {
+    status = sync.message;
+  } else if (doc) {
     status = t('synced', { count: lessons.length, ago: ago(doc.fetchedAt, translation) });
-  else status = t('notSynced');
+  } else {
+    status = t('notSynced');
+  }
   // pages about the lessons have nothing to show until the document has one
   const waitingForLessons = !lessons.length && NEEDS_LESSONS.includes(section);
   const example = (text: string) => <span className="example">{text}</span>;
@@ -353,7 +377,9 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
     const open = !menuOpen;
     setMenuOpen(open);
     // the choice is kept for wide screens; on a phone the list just closes again
-    if (!onPhone()) save('menu-open', open);
+    if (!onPhone()) {
+      save('menu-open', open);
+    }
   };
 
   return (
@@ -446,7 +472,9 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
                   href={hrefFor(entry.path)}
                   aria-current={menuSection === entry.id ? 'page' : undefined}
                   onClick={(event) => {
-                    if (onPhone()) setMenuOpen(false);
+                    if (onPhone()) {
+                      setMenuOpen(false);
+                    }
                     followLink(event, entry.path);
                   }}
                 >

@@ -68,7 +68,9 @@ const MakeExercise = ({
   const canMake = !!grammar.trim() || practised.length > 0;
 
   const [error, make, isMaking] = useActionState(async (previousError: string | null) => {
-    if (!canMake) return previousError;
+    if (!canMake) {
+      return previousError;
+    }
     try {
       const made = normalizeExercise(
         await api.exercise({ language, level, grammar: grammar.trim(), words: practised, count }),
@@ -87,8 +89,9 @@ const MakeExercise = ({
     }
   }, null);
 
-  if (exercise && isRunning)
+  if (exercise && isRunning) {
     return <ExerciseRound exercise={exercise} onClose={() => setRunning(false)} />;
+  }
 
   return (
     <>

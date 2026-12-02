@@ -28,7 +28,7 @@ const GroupExercise = ({
   const [practised] = useState(() => wordsForGroupExercise(words, getProgress()));
 
   // too few words in one language (the button checks this first, so it is rare)
-  if (!practised)
+  if (!practised) {
     return (
       <div className="ex made-exercise">
         <ExerciseHead
@@ -41,6 +41,7 @@ const GroupExercise = ({
         </div>
       </div>
     );
+  }
 
   const { language } = practised;
   return (

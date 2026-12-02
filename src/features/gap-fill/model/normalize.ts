@@ -10,7 +10,9 @@ export const normalizeGaps = (raw: unknown): GapItem[] => {
     .map(asObject)
     .map((item) => {
       const answer = asText(item.answer);
-      if (!answer) return null;
+      if (!answer) {
+        return null;
+      }
       const wrongOptions = [
         ...new Set(
           asArray(item.options)
@@ -29,6 +31,8 @@ export const normalizeGaps = (raw: unknown): GapItem[] => {
       };
     })
     .filter((item): item is GapItem => !!item);
-  if (!items.length) throw new Error('empty');
+  if (!items.length) {
+    throw new Error('empty');
+  }
   return items;
 };

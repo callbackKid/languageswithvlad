@@ -117,15 +117,24 @@ export const homeworkBlock = ({
   const writing = oneTask(asText(data.writing));
 
   const tasks: string[] = [];
-  if (words.length)
+  if (words.length) {
     tasks.push(
       phrases.words(lessonNumber) +
         (keyWords.length ? ` — ${phrases.especially} ${keyWords.join(', ')}` : '')
     );
-  if (gaps && words.length) tasks.push(phrases.gaps(lessonNumber));
-  if (verbs.length && tense) tasks.push(`${phrases.verbs} ${verbs.join(', ')} — ${tense}`);
-  if (translate.length) tasks.push(`${phrases.translate} ${translate.join(' / ')}`);
-  if (writing) tasks.push(writing);
+  }
+  if (gaps && words.length) {
+    tasks.push(phrases.gaps(lessonNumber));
+  }
+  if (verbs.length && tense) {
+    tasks.push(`${phrases.verbs} ${verbs.join(', ')} — ${tense}`);
+  }
+  if (translate.length) {
+    tasks.push(`${phrases.translate} ${translate.join(' / ')}`);
+  }
+  if (writing) {
+    tasks.push(writing);
+  }
   return [`${phrases.label}:`, ...tasks.map((task) => `- ${task}`)].join('\n');
 };
 

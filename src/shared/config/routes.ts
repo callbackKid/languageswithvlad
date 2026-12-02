@@ -60,8 +60,12 @@ export const NEEDS_LESSONS: Section[] = [
 export const parsePath = (path: string): { section: Section; lessonKey: string | null } | null => {
   const [first = '', second] = path.split('/').filter(Boolean);
   const entry = SECTIONS.find((candidate) => candidate.path === '/' + first);
-  if (!entry || (second && entry.id !== 'lessons')) return null;
-  if (!second) return { section: entry.id, lessonKey: null };
+  if (!entry || (second && entry.id !== 'lessons')) {
+    return null;
+  }
+  if (!second) {
+    return { section: entry.id, lessonKey: null };
+  }
   try {
     return { section: entry.id, lessonKey: decodeURIComponent(second) };
   } catch {

@@ -10,7 +10,9 @@ import { type Discussion } from './types';
 export const normalizeDiscussion = (raw: unknown, translatedTo: UiLanguage): Discussion | null => {
   const data = asObject(raw);
   const question = asText(data.question);
-  if (!question) return null;
+  if (!question) {
+    return null;
+  }
   return {
     question,
     ru: asText(data.ru),

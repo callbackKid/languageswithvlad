@@ -27,11 +27,16 @@ const GeneratedWordRound = ({
   const [byLanguage] = useState(() => {
     const groups = new Map<Language, Word[]>();
     for (const word of words) {
-      if (kind === 'blitz' && !word.ru) continue;
+      if (kind === 'blitz' && !word.ru) {
+        continue;
+      }
       const language = word.language ?? 'fr';
       const group = groups.get(language);
-      if (group) group.push(word);
-      else groups.set(language, [word]);
+      if (group) {
+        group.push(word);
+      } else {
+        groups.set(language, [word]);
+      }
     }
     return groups;
   });
@@ -41,12 +46,13 @@ const GeneratedWordRound = ({
   const [round, setRound] = useState(0);
   const selected = language && byLanguage.get(language);
   const restart = () => setRound((previous) => previous + 1);
-  if (selected)
+  if (selected) {
     return kind === 'gap' ? (
       <GapFill key={round} words={selected} onClose={onClose} onRestart={restart} />
     ) : (
       <WordBlitz key={round} words={selected} onClose={onClose} onRestart={restart} />
     );
+  }
 
   return (
     <div className="ex">

@@ -46,12 +46,17 @@ export const findCall = (text: string): CallLink | null => {
   ] as const) {
     for (const match of text.matchAll(pattern)) {
       const position = match.index ?? 0;
-      if (!newest || position > newest.position)
+      if (!newest || position > newest.position) {
         newest = { url: match[0].replace(/[.,;]+$/, ''), kind, position };
+      }
     }
   }
-  if (!newest) return null;
-  if (newest.kind === 'meet') return { kind: 'meet', url: newest.url };
+  if (!newest) {
+    return null;
+  }
+  if (newest.kind === 'meet') {
+    return { kind: 'meet', url: newest.url };
+  }
   return { kind: 'zoom', url: newest.url, ...zoomDetails(newest.url, text, newest.position) };
 };
 

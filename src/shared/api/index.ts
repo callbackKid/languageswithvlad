@@ -42,9 +42,13 @@ export class ApiError extends Error {
 const request = async <T>(path: string, init?: RequestInit, teacherCode?: string): Promise<T> => {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
   const code = loadText('code');
-  if (code) headers['x-access-code'] = code;
+  if (code) {
+    headers['x-access-code'] = code;
+  }
   const teacher = teacherCode ?? getTeacherCode();
-  if (teacher) headers['x-teacher-code'] = teacher;
+  if (teacher) {
+    headers['x-teacher-code'] = teacher;
+  }
   let response: Response;
   try {
     response = await fetch(path, { ...init, headers });
@@ -55,8 +59,9 @@ const request = async <T>(path: string, init?: RequestInit, teacherCode?: string
   // An abandoned document read must not dispatch an access-code error for the new selection.
   init?.signal?.throwIfAborted();
   // Vite alone (yarn dev) answers /api/* with index.html and a 200.
-  if (response.ok && data === null)
+  if (response.ok && data === null) {
     throw new ApiError(response.status, 'no_api', translator(common).t('noServer'));
+  }
   if (!response.ok) {
     const fields = data && typeof data === 'object' ? (data as Record<string, unknown>) : {};
     const errorCode = typeof fields.error === 'string' ? fields.error : '';
@@ -118,15 +123,24 @@ const messageFor = (status: number, errorCode: string, fields: Record<string, un
     return t('enterCode');
   }
   const key = ERROR_TEXTS[errorCode];
-  if (key)
+  if (key) {
     return t(key, {
       email: typeof fields.email === 'string' ? fields.email : '',
       count: Number(fields.count) || 0,
     });
-  if (status === 429) return t('tooMany');
-  if (status === 503) return t('busy');
-  if (status === 502) return t('unreadable');
-  if (status >= 500) return t('somethingWrong');
+  }
+  if (status === 429) {
+    return t('tooMany');
+  }
+  if (status === 503) {
+    return t('busy');
+  }
+  if (status === 502) {
+    return t('unreadable');
+  }
+  if (status >= 500) {
+    return t('somethingWrong');
+  }
   return errorCode && errorCode.length > 3 && !/^[a-z_]+$/.test(errorCode)
     ? errorCode
     : t('somethingWrong');

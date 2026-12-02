@@ -46,7 +46,9 @@ const GapFill = ({
       }}
       onAnswer={(item, right) => {
         const word = startingWords.find((candidate) => candidate.fr === item.word);
-        if (word) recordWord(word, right);
+        if (word) {
+          recordWord(word, right);
+        }
       }}
       explain={(item) =>
         item.word &&
@@ -103,28 +105,33 @@ export const GapRound = ({
     latestRoundEnd.current = onRoundEnd;
   }, [onRoundEnd]);
   useEffect(() => {
-    if (over) latestRoundEnd.current?.();
+    if (over) {
+      latestRoundEnd.current?.();
+    }
   }, [over]);
 
   useEffect(() => {
     let alive = true;
     loadOnce()
       .then((response) => {
-        if (alive) setItems(normalizeGaps(response));
+        if (alive) {
+          setItems(normalizeGaps(response));
+        }
       })
       .catch((failure) => {
-        if (alive)
+        if (alive) {
           // read at the moment of failure, so the effect doesn't depend on the language
           setError(
             failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
           );
+        }
       });
     return () => {
       alive = false;
     };
   }, [loadOnce]);
 
-  if (error)
+  if (error) {
     return (
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} />
@@ -134,16 +141,18 @@ export const GapRound = ({
         </div>
       </div>
     );
-  if (!items)
+  }
+  if (!items) {
     return (
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} />
         <WaitingFact language={language}>{waiting}</WaitingFact>
       </div>
     );
+  }
   const item = items[index];
   // past the last sentence: the round is over
-  if (!item)
+  if (!item) {
     return (
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} />
@@ -155,6 +164,7 @@ export const GapRound = ({
         </div>
       </div>
     );
+  }
 
   const right = picked === item.answer;
   return (
@@ -194,7 +204,9 @@ export const GapRound = ({
               onClick={() => {
                 setPicked(choice);
                 setShowRu(true);
-                if (choice === item.answer) setScore((previous) => previous + 1);
+                if (choice === item.answer) {
+                  setScore((previous) => previous + 1);
+                }
                 onAnswer?.(item, choice === item.answer);
               }}
             >

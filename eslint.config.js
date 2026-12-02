@@ -80,6 +80,12 @@ export default [
   // last, so Prettier's formatting wins over any stylistic rule above
   eslintPluginPrettierRecommended,
   {
+    // re-enabled after eslint-config-prettier (curly: 'all' never conflicts with Prettier)
+    rules: {
+      curly: ['error', 'all'],
+    },
+  },
+  {
     ignores: ['dist/*', 'build/*', 'node_modules/*', '.vercel/*', '**/*.d.ts'],
   },
 ];

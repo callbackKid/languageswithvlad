@@ -80,7 +80,9 @@ export const fetchConjugation = async (
 ): Promise<Conjugation> => {
   const language = verbLanguageOf(verb);
   const cached = fresh ? null : readConjugation(verb.inf, language, translation);
-  if (cached) return cached;
+  if (cached) {
+    return cached;
+  }
   const conjugation = normalizeConjugation(
     await api.conjugate(verb.inf, verb.ru, language, translation, fresh),
     verb.inf,
@@ -112,7 +114,9 @@ const collectVocabulary = (
   const seenWords = new Set<string>();
   const seenVerbs = new Set<string>();
   for (const [lesson, { language, words: lessonWords, verbs: lessonVerbs }] of lessons) {
-    if (selected && !selected.has(lesson)) continue;
+    if (selected && !selected.has(lesson)) {
+      continue;
+    }
     // The same spelling can occur in different languages.
     for (const word of lessonWords) {
       const identity = `${language}:${wordKey(word.fr)}`;
@@ -187,10 +191,13 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
         readAnalysis(lesson.hash, translateTo) ||
         (hasClaude ? null : localParse(lesson.body, languageOfLesson(lesson)));
       const before = latestShown.current[lesson.key];
-      if (analysis) out[lesson.key] = analysis;
+      if (analysis) {
+        out[lesson.key] = analysis;
+      }
       // only lessons that are prepared again right away, in the language they were in
-      else if (hasClaude && isSameLanguage && auto.has(lesson.key) && before)
+      else if (hasClaude && isSameLanguage && auto.has(lesson.key) && before) {
         kept[lesson.key] = before;
+      }
     }
     setAnalyses(out);
     setStale(kept);
@@ -198,7 +205,9 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
   }, [lessons, hasClaude, translateTo]);
 
   useEffect(() => {
-    if (!hasClaude || busy.current) return;
+    if (!hasClaude || busy.current) {
+      return;
+    }
     // Check the cache too: on load this runs before the cached lessons reach state.
     const next = lessons
       .slice(-AUTO_PREPARE)
@@ -209,7 +218,9 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
           !failed.has(lesson.key) &&
           !readAnalysis(lesson.hash, translateTo)
       );
-    if (!next) return;
+    if (!next) {
+      return;
+    }
     busy.current = true;
     const requestGeneration = generation.current;
     api
@@ -218,15 +229,19 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
         const analysis = normalizeAnalysis(raw);
         // the language the request was made in, even if the setting changed meanwhile
         const cached = readAnalysis(next.hash, translateTo);
-        if (!cached) save(analysisKey(next.hash, translateTo), analysis);
-        if (requestGeneration === generation.current)
+        if (!cached) {
+          save(analysisKey(next.hash, translateTo), analysis);
+        }
+        if (requestGeneration === generation.current) {
           setAnalyses((previous) =>
             previous[next.key] ? previous : { ...previous, [next.key]: cached ?? analysis }
           );
+        }
       })
       .catch(() => {
-        if (requestGeneration === generation.current)
+        if (requestGeneration === generation.current) {
           setFailed((previous) => new Set(previous).add(next.key));
+        }
       })
       .finally(() => {
         busy.current = false;
@@ -236,9 +251,12 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
 
   const put = useCallback(
     ({ key, hash }: Pick<Lesson, 'key' | 'hash'>, analysis: Analysis, askedIn: UiLanguage) => {
-      if (askedIn !== getSettings().translateTo) return;
-      if (!currentLessons.current.some((lesson) => lesson.key === key && lesson.hash === hash))
+      if (askedIn !== getSettings().translateTo) {
         return;
+      }
+      if (!currentLessons.current.some((lesson) => lesson.key === key && lesson.hash === hash)) {
+        return;
+      }
       setAnalyses((previous) => ({ ...previous, [key]: analysis }));
     },
     []
@@ -254,7 +272,9 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
       // without the words the student took out of the lesson
       const analysis = prepared && withoutRemoved(prepared, lesson.key, removed);
       // lessons in languages the student doesn't learn stay out of practice (Settings)
-      if (analysis && !studying.includes(analysis.language)) continue;
+      if (analysis && !studying.includes(analysis.language)) {
+        continue;
+      }
       lessonInfos.push({
         key: lesson.key,
         n: lesson.n,
@@ -262,7 +282,9 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
         topic: analysis?.topic || '',
         ready: !!analysis,
       });
-      if (!analysis) continue;
+      if (!analysis) {
+        continue;
+      }
       vocabulary.set(lesson.key, {
         language: analysis.language,
         words: markKeyWords(analysis.words, lesson.body),
@@ -303,7 +325,9 @@ export const usePreparedLesson = (
   const [preparing, setPreparing] = useState(false);
   const { put } = bank;
   useEffect(() => {
-    if (!lesson || ready || !hasClaude) return;
+    if (!lesson || ready || !hasClaude) {
+      return;
+    }
     let alive = true;
     setPreparing(true);
     api
@@ -311,13 +335,19 @@ export const usePreparedLesson = (
       .then((raw) => {
         const analysis = normalizeAnalysis(raw);
         const cached = readAnalysis(lesson.hash, translateTo);
-        if (!cached) save(analysisKey(lesson.hash, translateTo), analysis);
-        if (alive) put(lesson, cached ?? analysis, translateTo);
+        if (!cached) {
+          save(analysisKey(lesson.hash, translateTo), analysis);
+        }
+        if (alive) {
+          put(lesson, cached ?? analysis, translateTo);
+        }
       })
       // the warm-up then asks about the mistakes alone
       .catch(() => {})
       .finally(() => {
-        if (alive) setPreparing(false);
+        if (alive) {
+          setPreparing(false);
+        }
       });
     return () => {
       alive = false;
@@ -333,7 +363,9 @@ export const lessonWords = (lesson: Lesson, bank: Bank, hasClaude: boolean): Wor
   const prepared =
     readAnalysis(lesson.hash) ??
     (hasClaude ? null : localParse(lesson.body, languageOfLesson(lesson)));
-  if (!prepared) return bank.words.filter((word) => word.lesson === lesson.key);
+  if (!prepared) {
+    return bank.words.filter((word) => word.lesson === lesson.key);
+  }
   const analysis = withoutRemoved(prepared, lesson.key, getRemoved());
   return markKeyWords(analysis.words, lesson.body).map((word) => ({
     ...word,

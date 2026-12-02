@@ -16,7 +16,9 @@ export const mergePhotoItems = (scans: PhotoItem[][]): PhotoItem[] => {
   const seen = new Set<string>();
   return scans.flat().filter((item) => {
     const key = `${item.language ?? 'fr'}:${(item.base || item.fr).toLowerCase()}`;
-    if (seen.has(key)) return false;
+    if (seen.has(key)) {
+      return false;
+    }
     seen.add(key);
     return true;
   });

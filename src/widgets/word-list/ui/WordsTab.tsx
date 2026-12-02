@@ -72,7 +72,9 @@ const GroupButton = ({
 }) => {
   const { t } = useTranslation(makeExerciseText);
   // too few: one note over the list says why (groupNote), rather than one under every group
-  if (!canMakeGroupExercise(words)) return null;
+  if (!canMakeGroupExercise(words)) {
+    return null;
+  }
   return (
     <Button
       variant="ghost"
@@ -195,7 +197,7 @@ const WordsTab = ({
   };
   const close = () => setExercise(null);
 
-  if (exercise === 'quiz')
+  if (exercise === 'quiz') {
     return (
       <WordQuiz
         key={run}
@@ -204,7 +206,8 @@ const WordsTab = ({
         make={() => buildQuiz(pickWords(picked, getProgress(), 10), analysis.words)}
       />
     );
-  if (exercise === 'dictation')
+  }
+  if (exercise === 'dictation') {
     return (
       <WordQuiz
         key={run}
@@ -213,8 +216,10 @@ const WordsTab = ({
         make={() => buildDictation(pickWords(dictationWords, getProgress(), 10))}
       />
     );
-  if (exercise === 'cards')
+  }
+  if (exercise === 'cards') {
     return <Flashcards key={run} words={picked} onClose={close} onRestart={() => start('cards')} />;
+  }
   if (exercise === 'match' || exercise === 'syn') {
     const pairs: MatchPair[] =
       exercise === 'syn'
@@ -235,19 +240,26 @@ const WordsTab = ({
       />
     );
   }
-  if (exercise === 'gap' || exercise === 'blitz')
+  if (exercise === 'gap' || exercise === 'blitz') {
     return <GeneratedWordRound key={run} kind={exercise} words={picked} onClose={close} />;
-  if (exercise === 'group' && groupRound)
+  }
+  if (exercise === 'group' && groupRound) {
     return (
       <GroupExercise key={run} words={groupRound.words} name={groupRound.name} onClose={close} />
     );
-  if (exercise === 'listen') return <Listen key={run} words={picked} onClose={close} />;
+  }
+  if (exercise === 'listen') {
+    return <Listen key={run} words={picked} onClose={close} />;
+  }
 
   const toggle = (fr: string) =>
     setUnpicked((previous) => {
       const updated = new Set(previous);
-      if (updated.has(fr)) updated.delete(fr);
-      else updated.add(fr);
+      if (updated.has(fr)) {
+        updated.delete(fr);
+      } else {
+        updated.add(fr);
+      }
       return updated;
     });
 

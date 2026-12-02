@@ -94,9 +94,13 @@ const zonedTime = (
 // Only a schedule label at the start of a line can introduce a date or an unconfirmed entry.
 const scheduleText = (line: string): string | undefined => {
   const label = LINE.exec(line);
-  if (!label) return;
+  if (!label) {
+    return;
+  }
   const afterLabel = line.slice(label[0].length);
-  if (SCHEDULE_SEPARATOR.test(afterLabel)) return afterLabel.replace(SCHEDULE_SEPARATOR, '');
+  if (SCHEDULE_SEPARATOR.test(afterLabel)) {
+    return afterLabel.replace(SCHEDULE_SEPARATOR, '');
+  }
   return DATE_TIME.test(afterLabel) ? afterLabel : undefined;
 };
 
@@ -111,20 +115,28 @@ export const parseNextLesson = (
     .reverse()
     .map(scheduleText)
     .find((entry) => entry !== undefined);
-  if (afterLabel === undefined) return null;
+  if (afterLabel === undefined) {
+    return null;
+  }
   const match = afterLabel.match(DATE_TIME);
-  if (!match) return 'unconfirmed';
+  if (!match) {
+    return 'unconfirmed';
+  }
   const [, dayText, monthText, yearText, hourText, minuteText, rest] = match;
   const month = Number(monthText),
     // "22.11.26" is 2026
     year = (yearText ?? '').length === 2 ? 2000 + Number(yearText) : Number(yearText);
-  if (month < 1 || month > 12 || Number(dayText) < 1 || Number(dayText) > 31) return 'unconfirmed';
+  if (month < 1 || month > 12 || Number(dayText) < 1 || Number(dayText) > 31) {
+    return 'unconfirmed';
+  }
   // "31.02" is a typo for the end of February, not 3 March, as with a lesson's heading
   const day = Math.min(Number(dayText), new Date(year, month, 0).getDate());
   const hasTime = hourText !== undefined;
   const hour = hasTime ? Number(hourText) : 0,
     minute = hasTime ? +(minuteText || 0) : 0;
-  if (hour > 23 || minute > 59) return 'unconfirmed';
+  if (hour > 23 || minute > 59) {
+    return 'unconfirmed';
+  }
 
   const zoneEntry = ZONES.find(([pattern]) => pattern.test(rest ?? ''));
   const viewerZone = Intl.DateTimeFormat().resolvedOptions().timeZone;

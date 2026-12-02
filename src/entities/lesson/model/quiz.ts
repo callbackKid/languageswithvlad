@@ -51,9 +51,13 @@ const weighted = <T>(items: T[], weight: (item: T) => number, count: number): T[
   while (out.length < count && pool.length) {
     let threshold = Math.random() * pool.reduce((sum, entry) => sum + entry.weight, 0);
     let index = 0;
-    while (index < pool.length - 1 && (threshold -= pool[index]?.weight ?? 0) > 0) index++;
+    while (index < pool.length - 1 && (threshold -= pool[index]?.weight ?? 0) > 0) {
+      index++;
+    }
     const [picked] = pool.splice(index, 1);
-    if (!picked) break;
+    if (!picked) {
+      break;
+    }
     out.push(picked.item);
   }
   return out;
@@ -65,9 +69,15 @@ export const pickWords = (words: Word[], progress: Progress, count: number): Wor
   const now = Date.now();
   const weight = (word: Word) => {
     const stat = progress.words[wordKey(word.fr)];
-    if (!stat) return 2;
-    if (stat.hard) return 5;
-    if (isLearned(stat)) return 0.3 + Math.min((now - stat.last) / (7 * DAY), 2);
+    if (!stat) {
+      return 2;
+    }
+    if (stat.hard) {
+      return 5;
+    }
+    if (isLearned(stat)) {
+      return 0.3 + Math.min((now - stat.last) / (7 * DAY), 2);
+    }
     return 2.5;
   };
   // a word without a translation can't be asked
@@ -86,12 +96,14 @@ export const verbForms = (
 ): FormQuestion[] => {
   const language = conjugation.language ?? 'fr';
   const all: FormQuestion[] = [];
-  for (const tense of assignedTenses ?? knownTenses(language))
+  for (const tense of assignedTenses ?? knownTenses(language)) {
     for (const form of conjugation.tenses[tense] || []) {
       all.push({ inf: conjugation.inf, t: tense, p: form.p, f: form.f });
-      if (language === 'fr')
+      if (language === 'fr') {
         all.push({ inf: conjugation.inf, t: tense, ...negate(form, tense), negative: true });
+      }
     }
+  }
   return all;
 };
 
@@ -104,7 +116,9 @@ export const pickForms = (verbs: VerbRef[], progress: Progress, count: number): 
     // opened before the setting changed still counts
     const conjugation =
       readConjugation(verb.inf, language) ?? readConjugation(verb.inf, language, 'ru');
-    if (conjugation) all.push(...verbForms(conjugation));
+    if (conjugation) {
+      all.push(...verbForms(conjugation));
+    }
   }
   return weighted(
     all,
@@ -159,7 +173,9 @@ const overlaps = (
   sense: string | undefined,
   candidate: Word
 ): boolean => {
-  if (sense && sense === candidate.sense) return true;
+  if (sense && sense === candidate.sense) {
+    return true;
+  }
   return translationWords(candidate.ru).some((part) => translation.has(part));
 };
 
@@ -185,10 +201,14 @@ const distractors = (word: Word, pool: Word[], side: 'fr' | 'ru'): string[] | nu
     other = shuffle(allowed.filter((candidate) => candidate.kind !== word.kind));
   for (const candidate of [...same, ...other]) {
     const value = candidate[side];
-    if (!value || seen.has(value.toLowerCase())) continue;
+    if (!value || seen.has(value.toLowerCase())) {
+      continue;
+    }
     seen.add(value.toLowerCase());
     out.push(value);
-    if (out.length === 3) return out;
+    if (out.length === 3) {
+      return out;
+    }
   }
   return null;
 };
@@ -203,20 +223,32 @@ export type DictationForm = 'masculine' | 'feminine';
     null when it can't be told (English, German and French don't show it, nor does a Russian
     plural or an Italian -e) or doesn't matter. */
 export const dictationForm = (word: Word, translation: UiLanguage): DictationForm | null => {
-  if ((word.language ?? 'fr') !== 'fr' || word.kind !== 'adjective') return null;
+  if ((word.language ?? 'fr') !== 'fr' || word.kind !== 'adjective') {
+    return null;
+  }
   // both forms written ("grec, grecque"): the dictation reads them both
-  if (/[,/]/.test(word.fr)) return null;
+  if (/[,/]/.test(word.fr)) {
+    return null;
+  }
   const [first = ''] = word.ru
     .trim()
     .toLowerCase()
     .split(/[\s,;(]/);
   if (translation === 'ru') {
-    if (/(ая|яя)$/.test(first)) return 'feminine';
-    if (/(ый|ий|ой)$/.test(first)) return 'masculine';
+    if (/(ая|яя)$/.test(first)) {
+      return 'feminine';
+    }
+    if (/(ый|ий|ой)$/.test(first)) {
+      return 'masculine';
+    }
   }
   if (translation === 'es' || translation === 'it' || translation === 'pt') {
-    if (first.endsWith('a')) return 'feminine';
-    if (first.endsWith('o')) return 'masculine';
+    if (first.endsWith('a')) {
+      return 'feminine';
+    }
+    if (first.endsWith('o')) {
+      return 'masculine';
+    }
   }
   return null;
 };
@@ -241,16 +273,19 @@ export const buildQuiz = (
       const roll = Math.random();
       if (roll < 0.4) {
         const wrongAnswers = distractors(word, pool, 'ru');
-        if (wrongAnswers)
+        if (wrongAnswers) {
           return { kind: 'pick-ru', word, choices: shuffle([word.ru, ...wrongAnswers]) };
+        }
       }
       if (roll < 0.7) {
         const wrongAnswers = distractors(word, pool, 'fr');
-        if (wrongAnswers)
+        if (wrongAnswers) {
           return { kind: 'pick-fr', word, choices: shuffle([word.fr, ...wrongAnswers]) };
+        }
       }
-      if (roll > 0.88 && word.fr.trim() && hasReadyVoice(word.language ?? 'fr'))
+      if (roll > 0.88 && word.fr.trim() && hasReadyVoice(word.language ?? 'fr')) {
         return { kind: 'listen', word };
+      }
       return { kind: 'type-fr', word };
     });
   return shuffle([...items, ...forms.map((form) => ({ kind: 'form' as const, form }))]);
@@ -265,7 +300,9 @@ export const buildChoiceQuiz = (targets: Word[], pool: Word[]): QuizItem[] => {
     const sides: ('ru' | 'fr')[] = Math.random() < 0.5 ? ['ru', 'fr'] : ['fr', 'ru'];
     for (const side of sides) {
       const wrongAnswers = distractors(word, pool, side);
-      if (!wrongAnswers) continue;
+      if (!wrongAnswers) {
+        continue;
+      }
       items.push(
         side === 'ru'
           ? { kind: 'pick-ru', word, choices: shuffle([word.ru, ...wrongAnswers]) }

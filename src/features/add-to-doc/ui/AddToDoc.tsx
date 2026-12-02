@@ -50,7 +50,9 @@ const AddToDoc = ({
   const dateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
   const lessonName = (lesson: Lesson) => lesson.title ?? `${lesson.word} ${lesson.n}`;
 
-  if (!target.docWriter) return <p className="hint">{t('docWriterMissing')}</p>;
+  if (!target.docWriter) {
+    return <p className="hint">{t('docWriterMissing')}</p>;
+  }
 
   const add = async () => {
     setState('saving');

@@ -30,14 +30,18 @@ const sameSecret = (given: string, expected: string): boolean => {
 // True when no class access code is set or the request carries the right one.
 export const hasAccess = (request: VercelRequest): boolean => {
   const code = process.env.APP_ACCESS_CODE;
-  if (!code) return true;
+  if (!code) {
+    return true;
+  }
   const given = request.headers['x-access-code'];
   return typeof given === 'string' && sameSecret(given, code);
 };
 
 // Rejects requests without the shared access code (when one is configured).
 export const checkAccess = (request: VercelRequest, response: VercelResponse): boolean => {
-  if (hasAccess(request)) return true;
+  if (hasAccess(request)) {
+    return true;
+  }
   response.status(401).json({ error: 'access_code' });
   return false;
 };
@@ -45,7 +49,9 @@ export const checkAccess = (request: VercelRequest, response: VercelResponse): b
 // Best-effort client IP for rate limiting, preferring Vercel's trusted headers over x-forwarded-for.
 export const clientIp = (request: VercelRequest): string => {
   const direct = request.headers['x-real-ip'] ?? request.headers['x-vercel-forwarded-for'];
-  if (typeof direct === 'string' && direct.trim()) return direct.split(',')[0]?.trim() || 'unknown';
+  if (typeof direct === 'string' && direct.trim()) {
+    return direct.split(',')[0]?.trim() || 'unknown';
+  }
   const forwarded = String(request.headers['x-forwarded-for'] ?? '')
     .split(',')
     .map((part) => part.trim())
@@ -73,7 +79,9 @@ export const isRateLimited = (
     rateLimitBuckets.set(bucket, entries);
   }
   for (const [known, times] of entries) {
-    if (times.every((time) => now - time >= windowMs)) entries.delete(known);
+    if (times.every((time) => now - time >= windowMs)) {
+      entries.delete(known);
+    }
   }
   const times = (entries.get(visitor) ?? []).filter((time) => now - time < windowMs);
   times.push(now);
@@ -89,7 +97,9 @@ export const checkRateLimit = (
   limit = AI_RATE_LIMIT,
   windowMs = RATE_LIMIT_WINDOW_MS
 ): boolean => {
-  if (!isRateLimited(bucket, clientIp(request), limit, windowMs)) return true;
+  if (!isRateLimited(bucket, clientIp(request), limit, windowMs)) {
+    return true;
+  }
   response.status(429).json({ error: 'too_many' });
   return false;
 };
@@ -104,14 +114,18 @@ export const isTeacher = (request: VercelRequest): boolean => {
 
 // Rejects a request for a teacher's tool that doesn't carry the teacher code.
 export const checkTeacher = (request: VercelRequest, response: VercelResponse): boolean => {
-  if (isTeacher(request)) return true;
+  if (isTeacher(request)) {
+    return true;
+  }
   response.status(403).json({ error: 'teacher_code' });
   return false;
 };
 
 // Rejects every method but POST, the only one the endpoints that change or cost something take.
 export const onlyPost = (request: VercelRequest, response: VercelResponse): boolean => {
-  if (request.method === 'POST') return true;
+  if (request.method === 'POST') {
+    return true;
+  }
   response.setHeader('Allow', 'POST');
   response.status(405).json({ error: 'method' });
   return false;
@@ -119,8 +133,9 @@ export const onlyPost = (request: VercelRequest, response: VercelResponse): bool
 
 // Answers with the error's own status and message when it is one of ours, 500 otherwise.
 export const fail = (response: VercelResponse, error: unknown) => {
-  if (error instanceof HttpError)
+  if (error instanceof HttpError) {
     return response.status(error.status).json({ ...error.details, error: error.message });
+  }
   console.error(error);
   return response.status(500).json({ error: 'server_error' });
 };

@@ -153,7 +153,9 @@ const MakeHomework = ({
                   value={translateTo}
                   onChange={(event) => {
                     const chosen = UI_LANGUAGES.find((option) => option.id === event.target.value);
-                    if (!chosen) return;
+                    if (!chosen) {
+                      return;
+                    }
                     setTranslateTo(chosen.id);
                     save(TRANSLATE_TO_KEY, chosen.id);
                   }}

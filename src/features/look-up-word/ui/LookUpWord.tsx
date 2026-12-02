@@ -21,7 +21,9 @@ const LookUpWord = () => {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!word || !field.current) return;
+    if (!word || !field.current) {
+      return;
+    }
     lookUp({
       text: word,
       // no sentence around it: the word itself is all Claude has to go on

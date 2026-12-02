@@ -22,7 +22,9 @@ const BoardPicture = ({
   const holder = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = holder.current;
-    if (!element) return;
+    if (!element) {
+      return;
+    }
     let alive = true;
     let imageUrl: string | undefined;
 
@@ -30,7 +32,9 @@ const BoardPicture = ({
       const scene = JSON.stringify(board);
       const revision = await getBoardRevision(scene);
       const cached = revision && (await readBoardPreview(boardKey, revision, dark));
-      if (!alive) return;
+      if (!alive) {
+        return;
+      }
       if (cached) {
         const image = new Image();
         image.alt = label;
@@ -38,22 +42,30 @@ const BoardPicture = ({
         image.src = imageUrl;
         try {
           await image.decode();
-          if (alive) element.replaceChildren(image);
+          if (alive) {
+            element.replaceChildren(image);
+          }
           return;
         } catch {
           URL.revokeObjectURL(imageUrl);
           imageUrl = undefined;
         }
       }
-      if (!alive) return;
+      if (!alive) {
+        return;
+      }
       const { exportToSvg } = await import('@excalidraw/excalidraw');
-      if (!alive) return;
+      if (!alive) {
+        return;
+      }
       const svg = await exportToSvg({
         elements: board.elements as never,
         files: board.files,
         appState: { exportBackground: true, exportWithDarkMode: dark },
       });
-      if (!alive) return;
+      if (!alive) {
+        return;
+      }
       svg.setAttribute('role', 'img');
       svg.setAttribute('aria-label', label);
       element.replaceChildren(svg);
@@ -68,7 +80,9 @@ const BoardPicture = ({
     void show().catch(() => undefined);
     return () => {
       alive = false;
-      if (imageUrl) URL.revokeObjectURL(imageUrl);
+      if (imageUrl) {
+        URL.revokeObjectURL(imageUrl);
+      }
       element.replaceChildren();
     };
   }, [boardKey, board, dark, label]);

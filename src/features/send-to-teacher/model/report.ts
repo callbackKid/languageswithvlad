@@ -58,8 +58,9 @@ export const buildReport = ({
     const done = loadDone(homeworkKey(docId, lesson.key));
     const doneCount = homework.items.filter((item) => isTaskDone(done, item.text)).length;
     lines.push(t('reportHomework', { done: doneCount, total: homework.items.length }));
-    for (const item of homework.items)
+    for (const item of homework.items) {
       lines.push(`${isTaskDone(done, item.text) ? '✅' : '⬜'} ${item.text}`);
+    }
   }
 
   // answers given since the lesson's day, and the words learned meanwhile
@@ -87,24 +88,33 @@ export const buildReport = ({
     forms.push(`${form.inf} (${form.p}${form.negative ? ', ne … pas' : ''})`);
     byTense.set(form.t, forms);
   }
-  if (missedWords.length) lines.push(t('reportWordMistakes', { words: missedWords.join(', ') }));
-  for (const [tense, forms] of byTense)
+  if (missedWords.length) {
+    lines.push(t('reportWordMistakes', { words: missedWords.join(', ') }));
+  }
+  for (const [tense, forms] of byTense) {
     lines.push(t('reportFormMistakes', { tense, forms: forms.join(', ') }));
-  if (!missedWords.length && !byTense.size) lines.push(t('reportNoMistakes'));
+  }
+  if (!missedWords.length && !byTense.size) {
+    lines.push(t('reportNoMistakes'));
+  }
 
   // the written answers, as Claude corrected them
   for (const item of homework?.items.filter((candidate) => candidate.kind === 'writing') ?? []) {
     const writing = loadChecked(writingKey(docId, lesson.key, item.text), normalizeWriting);
-    if (!writing?.text.trim()) continue;
+    if (!writing?.text.trim()) {
+      continue;
+    }
     const verdict = writing.check
       ? t('mistakesTitle', { count: writing.check.mistakes.length })
       : t('notChecked');
     lines.push(t('reportWriting', { task: item.text, verdict }));
     const text = writing.check?.corrected ?? writing.text;
-    for (const line of text.split('\n').filter((part) => part.trim()))
+    for (const line of text.split('\n').filter((part) => part.trim())) {
       lines.push(INDENT + line.trim());
-    for (const mistake of writing.check?.mistakes ?? [])
+    }
+    for (const mistake of writing.check?.mistakes ?? []) {
       lines.push(`${INDENT}✗ ${mistake.wrong} → ${mistake.right}`);
+    }
   }
   return lines.join('\n');
 };

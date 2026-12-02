@@ -51,7 +51,9 @@ const BookImport = ({
     setError('');
     try {
       const { text: copied } = asObjectText(await api.bookExercises(pages, parts), ['text']);
-      if (!copied) throw new Error('empty');
+      if (!copied) {
+        throw new Error('empty');
+      }
       setText(copied);
       setPdf(null);
       setStep('review');
@@ -84,11 +86,17 @@ const BookImport = ({
     }
   };
   const readPdf = async () => {
-    if (!pdf) return;
+    if (!pdf) {
+      return;
+    }
     const pages = await extractPages(pdf.file, firstPage, lastPage).catch(() => null);
-    if (!pages) setError(t('pdfFailed'));
-    else if ('error' in pages) setError(pages.error);
-    else await readPages({ data: pages.data });
+    if (!pages) {
+      setError(t('pdfFailed'));
+    } else if ('error' in pages) {
+      setError(pages.error);
+    } else {
+      await readPages({ data: pages.data });
+    }
   };
   const add = async () => {
     setStep('saving');
@@ -146,7 +154,9 @@ const BookImport = ({
                   onChange={(event) => {
                     const files = Array.from(event.target.files || []);
                     event.target.value = '';
-                    if (files.length) void readPhotos(files);
+                    if (files.length) {
+                      void readPhotos(files);
+                    }
                   }}
                 />
               </label>
@@ -159,7 +169,9 @@ const BookImport = ({
                   onChange={(event) => {
                     const file = event.target.files?.[0];
                     event.target.value = '';
-                    if (file) void openPdf(file);
+                    if (file) {
+                      void openPdf(file);
+                    }
                   }}
                 />
               </label>

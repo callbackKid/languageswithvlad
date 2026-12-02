@@ -29,7 +29,9 @@ const TooltipLayer = () => {
       target instanceof Element ? target.closest<HTMLElement>('[data-tooltip]') : null;
     const show = (element: HTMLElement) => {
       const text = element.dataset.tooltip;
-      if (!text) return;
+      if (!text) {
+        return;
+      }
       current = element;
       setShown({ text, anchor: element.getBoundingClientRect() });
     };
@@ -48,9 +50,13 @@ const TooltipLayer = () => {
 
     const onPointerOver = (event: PointerEvent) => {
       // a tap on a phone is a click, not a hover
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch') {
+        return;
+      }
       const element = withTooltip(event.target);
-      if (!element || element === current) return;
+      if (!element || element === current) {
+        return;
+      }
       window.clearTimeout(timer);
       timer = window.setTimeout(() => show(element), HOVER_DELAY);
     };
@@ -60,16 +66,21 @@ const TooltipLayer = () => {
       if (
         !element ||
         (event.relatedTarget instanceof Node && element.contains(event.relatedTarget))
-      )
+      ) {
         return;
+      }
       hide();
     };
     const onFocusIn = (event: FocusEvent) => {
       const element = withTooltip(event.target);
-      if (element?.matches(':focus-visible')) show(element);
+      if (element?.matches(':focus-visible')) {
+        show(element);
+      }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') hide();
+      if (event.key === 'Escape') {
+        hide();
+      }
     };
 
     document.addEventListener('pointerover', onPointerOver);
@@ -105,7 +116,9 @@ const TooltipLayer = () => {
     setPosition({ left, top: above >= GAP ? above : anchor.bottom + GAP });
   }, [shown]);
 
-  if (!shown) return null;
+  if (!shown) {
+    return null;
+  }
   return (
     <div
       ref={bubble}

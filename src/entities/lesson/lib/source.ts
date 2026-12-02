@@ -9,7 +9,9 @@ export const isNotion = (id: string) => id.startsWith(NOTION_PREFIX);
 // notion.so/…/Lessons-0123…cdef?pvs=4, xyz.notion.site/…, also with a dashed id → "notion-0123…cdef".
 export const notionIdFrom = (input: string): string | null => {
   const text = input.trim();
-  if (!/notion\.(?:so|site)\//i.test(text)) return null;
+  if (!/notion\.(?:so|site)\//i.test(text)) {
+    return null;
+  }
   // the page id ends the last part of the path: "Lessons-0123…cdef", or a dashed id
   // (a ?p= peek link opens a row of a database; the path still names the database)
   const path = text.split(/[?#]/)[0] ?? '';

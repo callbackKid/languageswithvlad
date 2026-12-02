@@ -17,7 +17,9 @@ const TeacherCard = () => {
   const [code, setCode] = useState('');
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  if (!available) return null;
+  if (!available) {
+    return null;
+  }
 
   const turnOn = async () => {
     setChecking(true);
@@ -26,7 +28,9 @@ const TeacherCard = () => {
       if (await api.checkTeacher(code.trim())) {
         saveTeacherCode(code.trim());
         setCode('');
-      } else setError(t('teacherWrong'));
+      } else {
+        setError(t('teacherWrong'));
+      }
     } catch {
       setError(commonText.t('offline'));
     } finally {

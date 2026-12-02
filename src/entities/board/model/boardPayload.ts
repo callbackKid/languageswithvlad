@@ -48,7 +48,9 @@ export const batchBoardFiles = (files: BinaryFileData[]): BinaryFileData[][] => 
   let bytes = emptyPayloadBytes;
   for (const file of files) {
     const size = encoder.encode(JSON.stringify(file)).length;
-    if (size + emptyPayloadBytes > BOARD_FILES_PAYLOAD_BYTES) continue;
+    if (size + emptyPayloadBytes > BOARD_FILES_PAYLOAD_BYTES) {
+      continue;
+    }
     if (batch.length && bytes + size + 1 > BOARD_FILES_PAYLOAD_BYTES) {
       batches.push(batch);
       batch = [];
@@ -57,14 +59,17 @@ export const batchBoardFiles = (files: BinaryFileData[]): BinaryFileData[][] => 
     bytes += size + (batch.length ? 1 : 0);
     batch.push(file);
   }
-  if (batch.length) batches.push(batch);
+  if (batch.length) {
+    batches.push(batch);
+  }
   return batches;
 };
 
 // Where someone's pointer is; undefined when the message has no usable position.
 export const asPointer = (value: unknown): Collaborator['pointer'] => {
-  if (!isObject(value) || typeof value.x !== 'number' || typeof value.y !== 'number')
+  if (!isObject(value) || typeof value.x !== 'number' || typeof value.y !== 'number') {
     return undefined;
+  }
   return { x: value.x, y: value.y, tool: value.tool === 'laser' ? 'laser' : 'pointer' };
 };
 
@@ -80,7 +85,9 @@ export interface SavedBoard {
 }
 // The board saved on this device; null when nothing usable was saved.
 export const asSavedBoard = (raw: unknown): SavedBoard | null => {
-  if (!isObject(raw)) return null;
+  if (!isObject(raw)) {
+    return null;
+  }
   const files = asSharedFiles(Object.values(isObject(raw.files) ? raw.files : {}));
   return {
     elements: asSharedElements(raw.elements),

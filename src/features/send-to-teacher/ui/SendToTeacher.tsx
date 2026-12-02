@@ -33,7 +33,9 @@ const SendToTeacher = ({
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [sentAt, setSentAt] = useState(() => (sentKey ? load<number>(sentKey) : null));
-  if (!lesson) return null;
+  if (!lesson) {
+    return null;
+  }
 
   const prepare = () => {
     setText(
@@ -43,7 +45,9 @@ const SendToTeacher = ({
     setStep('review');
   };
   const add = async () => {
-    if (!lesson) return;
+    if (!lesson) {
+      return;
+    }
     setStep('saving');
     setError('');
     try {

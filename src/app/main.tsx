@@ -16,7 +16,9 @@ import ErrorBoundary from './ErrorBoundary';
 import { initializeDocumentId } from './model/useDocumentSync';
 
 const root = document.getElementById('root');
-if (!root) throw new Error('index.html has no #root element');
+if (!root) {
+  throw new Error('index.html has no #root element');
+}
 const appRoot = createRoot(root);
 const docId = initializeDocumentId();
 setProgressDoc(docId);

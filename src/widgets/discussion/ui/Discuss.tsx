@@ -435,7 +435,9 @@ const Discuss = ({
         }),
         translationLanguage(language)
       );
-      if (!next) throw new ApiError(0, 'empty', t('noQuestion'));
+      if (!next) {
+        throw new ApiError(0, 'empty', t('noQuestion'));
+      }
       setDiscussion(next);
       save('discuss:last', next);
       setShowTranslation(false);

@@ -31,7 +31,9 @@ const InlineConfirm = ({
       role="group"
       aria-label={question}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') onNo();
+        if (event.key === 'Escape') {
+          onNo();
+        }
       }}
     >
       <p>{question}</p>

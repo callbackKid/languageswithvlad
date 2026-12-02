@@ -14,8 +14,12 @@ import styles from './MakeExercise.module.css';
 // How an answer compares with the right one and the others just as right: the best of them.
 const gradeAnswer = (input: string, question: ExerciseQuestion): Grade => {
   const grades = [question.answer, ...question.accept].map((answer) => grade(input, answer));
-  if (grades.includes('ok')) return 'ok';
-  if (grades.includes('accent')) return 'accent';
+  if (grades.includes('ok')) {
+    return 'ok';
+  }
+  if (grades.includes('accent')) {
+    return 'accent';
+  }
   return grades[0] ?? 'bad';
 };
 
@@ -47,7 +51,9 @@ const ExerciseRound = ({
   const question = questions[index];
 
   const answer = (given: string) => {
-    if (!question) return;
+    if (!question) {
+      return;
+    }
     // a picked option has no typo to forgive: [maʒe] for [mɑ̃ʒe] is wrong, not "mind the accents"
     const graded =
       question.type === 'choice'
@@ -55,10 +61,14 @@ const ExerciseRound = ({
           ? 'ok'
           : 'bad'
         : gradeAnswer(given, question);
-    if (graded === 'empty') return;
+    if (graded === 'empty') {
+      return;
+    }
     setResult(graded);
     setShowRu(true);
-    if (graded !== 'bad') setScore((previous) => previous + 1);
+    if (graded !== 'bad') {
+      setScore((previous) => previous + 1);
+    }
   };
   // to the next question, or, from the start, a new order of the same questions
   const goTo = (position: number) => {
@@ -82,7 +92,7 @@ const ExerciseRound = ({
       closeLabel={closeLabel ?? commonText.t('close')}
     />
   );
-  if (!question)
+  if (!question) {
     return (
       <div className="ex made-exercise">
         {head}
@@ -95,6 +105,7 @@ const ExerciseRound = ({
         </div>
       </div>
     );
+  }
 
   const isTranslate = question.type === 'translate';
   return (
@@ -159,8 +170,11 @@ const ExerciseRound = ({
           className="quiz-input"
           onSubmit={(event) => {
             event.preventDefault();
-            if (result) next();
-            else answer(typed);
+            if (result) {
+              next();
+            } else {
+              answer(typed);
+            }
           }}
         >
           <Input

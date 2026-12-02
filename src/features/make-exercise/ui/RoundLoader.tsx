@@ -48,14 +48,19 @@ const RoundLoader = ({
 
   useEffect(() => {
     let alive = true;
-    if (request.current?.attempt !== attempt)
+    if (request.current?.attempt !== attempt) {
       request.current = { attempt, made: latestLoad.current() };
+    }
     request.current.made
       .then((made) => {
-        if (alive) setExercise(made);
+        if (alive) {
+          setExercise(made);
+        }
       })
       .catch((failure: unknown) => {
-        if (!alive) return;
+        if (!alive) {
+          return;
+        }
         // read at the moment of failure, so a new interface language is used
         setError(
           failure instanceof ApiError ? failure.message : translator(makeExerciseText).t('failed')
@@ -72,7 +77,7 @@ const RoundLoader = ({
     setAttempt((previous) => previous + 1);
   };
 
-  if (exercise)
+  if (exercise) {
     return (
       <ExerciseRound
         exercise={exercise}
@@ -81,6 +86,7 @@ const RoundLoader = ({
         closeLabel={closeLabel}
       />
     );
+  }
   return (
     <div className="ex made-exercise">
       <ExerciseHead

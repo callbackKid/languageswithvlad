@@ -30,7 +30,9 @@ const LanguagePicker = ({
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
   const choose = async (value: string) => {
-    if (!isUiLanguage(value)) return;
+    if (!isUiLanguage(value)) {
+      return;
+    }
     setIsLoading(true);
     setHasError(false);
     setHasError(!(await setUiLanguage(value)));

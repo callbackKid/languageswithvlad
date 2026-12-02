@@ -515,14 +515,16 @@ function wordGroupsFor(words = []) {
   const groups = {};
   for (const { fr } of words) {
     const name = WORD_GROUPS[fr];
-    if (name) (groups[name] ??= []).push(fr);
+    if (name) {
+      (groups[name] ??= []).push(fr);
+    }
   }
   return { groups: Object.entries(groups).map(([name, listed]) => ({ name, words: listed })) };
 }
 
 export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
   const path = new URL(url).pathname;
-  if (path === '/api/health')
+  if (path === '/api/health') {
     return {
       needsCode: false,
       ai: true,
@@ -534,10 +536,15 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
       // Jitsi calls in lesson mode: a made-up AppID, so the card shows (8x8 refuses its token)
       jitsi: 'vpaas-magic-cookie-test',
     };
-  if (path === '/api/doc') return { title: 'Test lesson', text: lessonText(scenario) };
-  if (path === '/api/conjugate') return CONJUGATIONS[body?.inf] ?? {};
+  }
+  if (path === '/api/doc') {
+    return { title: 'Test lesson', text: lessonText(scenario) };
+  }
+  if (path === '/api/conjugate') {
+    return CONJUGATIONS[body?.inf] ?? {};
+  }
   if (path === '/api/analyze') {
-    if (!body?.action || body.action === 'words')
+    if (!body?.action || body.action === 'words') {
       return body?.body?.includes('aufstehen')
         ? GERMAN_ANALYSIS
         : body?.body?.includes('hablar')
@@ -545,38 +552,67 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
           : body?.body?.includes('falar')
             ? oneVerbAnalysis('pt', 'falar')
             : ANALYSIS;
-    if (body.action === 'extras') return EXTRAS;
-    if (body.action === 'homework') return MADE_HOMEWORK;
-    if (body.action === 'exercise') return MADE_EXERCISE;
-    if (body.action === 'phonetics') return PHONETICS;
-    if (body.action === 'phonetics-practice') return PHONETICS_PRACTICE;
-    if (body.action === 'groups') return wordGroupsFor(body.words);
+    }
+    if (body.action === 'extras') {
+      return EXTRAS;
+    }
+    if (body.action === 'homework') {
+      return MADE_HOMEWORK;
+    }
+    if (body.action === 'exercise') {
+      return MADE_EXERCISE;
+    }
+    if (body.action === 'phonetics') {
+      return PHONETICS;
+    }
+    if (body.action === 'phonetics-practice') {
+      return PHONETICS_PRACTICE;
+    }
+    if (body.action === 'groups') {
+      return wordGroupsFor(body.words);
+    }
     return {};
   }
   if (path === '/api/text') {
-    if (body?.action === 'correct') return WRITING_CHECK;
-    if (body?.action === 'word') return /l[eè]v/.test(body.selection ?? '') ? VERB_CARD : WORD_CARD;
+    if (body?.action === 'correct') {
+      return WRITING_CHECK;
+    }
+    if (body?.action === 'word') {
+      return /l[eè]v/.test(body.selection ?? '') ? VERB_CARD : WORD_CARD;
+    }
     return {};
   }
-  if (path === '/api/discussion') return DISCUSSION;
+  if (path === '/api/discussion') {
+    return DISCUSSION;
+  }
   // the blitz's definitions: one for each word sent, never containing the word
-  if (path === '/api/gaps' && body?.action === 'definitions')
+  if (path === '/api/gaps' && body?.action === 'definitions') {
     return (body.words ?? []).map((word) => ({
       word: word.fr,
       definition: 'Une chose que l’on apprend dans cette leçon de test.',
     }));
-  if (path === '/api/gaps') return GAPS;
-  if (path === '/api/append') return { ok: true };
-  if (path === '/api/call-token' && body?.kind === 'jitsi')
+  }
+  if (path === '/api/gaps') {
+    return GAPS;
+  }
+  if (path === '/api/append') {
+    return { ok: true };
+  }
+  if (path === '/api/call-token' && body?.kind === 'jitsi') {
     return { token: 'test-token', roomName: `vpaas-magic-cookie-test/${body.room}` };
-  if (path === '/api/paper' && body?.kind === 'underlined') return UNDERLINED;
+  }
+  if (path === '/api/paper' && body?.kind === 'underlined') {
+    return UNDERLINED;
+  }
   // book pages for a lesson: says which parts were asked for, so a test can see the ticks reach the server
-  if (path === '/api/paper' && body?.kind === 'exercises')
+  if (path === '/api/paper' && body?.kind === 'exercises') {
     return {
       text: `📖 Exercices du manuel\n${(body.parts ?? ['exercises']).join(', ')}\nEx. 1 — Complétez.\n1. Je ___ (être) content.`,
     };
+  }
   // handwritten notes: one line per request, so a test sees how the pages were split
-  if (path === '/api/paper' && body?.kind === 'handwritten')
+  if (path === '/api/paper' && body?.kind === 'handwritten') {
     return { title: 'Notes', text: `la page — страница (${body.images?.length ?? 0} pages)` };
+  }
   return {};
 }

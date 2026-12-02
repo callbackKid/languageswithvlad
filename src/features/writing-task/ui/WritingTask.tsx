@@ -28,7 +28,9 @@ const markFixes = (corrected: string, check: WritingCheck): ReactNode[] => {
   let position = 0;
   check.mistakes.forEach((mistake, index) => {
     const at = mistake.right ? corrected.indexOf(mistake.right, position) : -1;
-    if (at < 0) return;
+    if (at < 0) {
+      return;
+    }
     parts.push(corrected.slice(position, at), <mark key={index}>{mistake.right}</mark>);
     position = at + mistake.right.length;
   });
@@ -100,7 +102,9 @@ const WritingTask = ({
   };
   const check = async () => {
     const text = writing.text.trim();
-    if (!text) return;
+    if (!text) {
+      return;
+    }
     setChecking(true);
     setError('');
     try {
@@ -112,7 +116,9 @@ const WritingTask = ({
           explainIn: getUiLanguage(),
         })
       );
-      if (!result) throw new Error('empty');
+      if (!result) {
+        throw new Error('empty');
+      }
       // read again: the student may have typed on while Claude was reading
       const latest = loadChecked(storageKey, normalizeWriting) ?? writing;
       keep({ ...latest, check: result, checkedText: text, checkedAt: Date.now() });

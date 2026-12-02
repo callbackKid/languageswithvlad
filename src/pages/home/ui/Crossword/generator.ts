@@ -90,10 +90,16 @@ const crossings = (
   const stepCol = 1 - stepRow;
   const endRow = row + (answer.length - 1) * stepRow;
   const endCol = col + (answer.length - 1) * stepCol;
-  if (row < 0 || col < 0 || endRow >= BOARD_SIZE || endCol >= BOARD_SIZE) return -1;
+  if (row < 0 || col < 0 || endRow >= BOARD_SIZE || endCol >= BOARD_SIZE) {
+    return -1;
+  }
   // a word must not run into another one at either end
-  if (letterAt(board, row - stepRow, col - stepCol) !== null) return -1;
-  if (letterAt(board, endRow + stepRow, endCol + stepCol) !== null) return -1;
+  if (letterAt(board, row - stepRow, col - stepCol) !== null) {
+    return -1;
+  }
+  if (letterAt(board, endRow + stepRow, endCol + stepCol) !== null) {
+    return -1;
+  }
 
   const owners = direction === 'across' ? board.across : board.down;
   let shared = 0;
@@ -103,10 +109,16 @@ const crossings = (
     const existing = letterAt(board, cellRow, cellCol);
     if (existing === null) {
       // a new letter must not touch a letter of another word from the side
-      if (letterAt(board, cellRow + stepCol, cellCol + stepRow) !== null) return -1;
-      if (letterAt(board, cellRow - stepCol, cellCol - stepRow) !== null) return -1;
+      if (letterAt(board, cellRow + stepCol, cellCol + stepRow) !== null) {
+        return -1;
+      }
+      if (letterAt(board, cellRow - stepCol, cellCol - stepRow) !== null) {
+        return -1;
+      }
     } else {
-      if (existing !== answer[index] || owners[cellRow]?.[cellCol]) return -1;
+      if (existing !== answer[index] || owners[cellRow]?.[cellCol]) {
+        return -1;
+      }
       shared += 1;
     }
   }
@@ -128,7 +140,9 @@ const place = (board: Board, { answer, row, col, direction }: Placement): void =
     const cellCol = col + (direction === 'across' ? index : 0);
     const letterRow = board.letters[cellRow];
     const ownerRow = owners[cellRow];
-    if (!letterRow || !ownerRow) continue;
+    if (!letterRow || !ownerRow) {
+      continue;
+    }
     letterRow[cellCol] = answer[index] ?? null;
     ownerRow[cellCol] = true;
   }
@@ -146,7 +160,9 @@ const bestPlacement = (
     const direction: Direction = other.direction === 'across' ? 'down' : 'across';
     for (let index = 0; index < answer.length; index += 1) {
       for (let otherIndex = 0; otherIndex < other.answer.length; otherIndex += 1) {
-        if (answer[index] !== other.answer[otherIndex]) continue;
+        if (answer[index] !== other.answer[otherIndex]) {
+          continue;
+        }
         const row = direction === 'down' ? other.row - index : other.row + otherIndex;
         const col = direction === 'down' ? other.col + otherIndex : other.col - index;
         const shared = crossings(board, answer, row, col, direction);
@@ -167,14 +183,18 @@ export const generateCrossword = (words: Word[]): Crossword | null => {
   for (const word of words) {
     const answer = toAnswer(word.fr);
     const clue = word.ru.trim();
-    if (!answer || !clue || seen.has(answer)) continue;
+    if (!answer || !clue || seen.has(answer)) {
+      continue;
+    }
     seen.add(answer);
     candidates.push({ answer, clue });
   }
   // longer words first: they have more letters for the others to cross
   candidates.sort((a, b) => b.answer.length - a.answer.length);
   const [first, ...rest] = candidates.slice(0, MAX_WORDS);
-  if (!first) return null;
+  if (!first) {
+    return null;
+  }
 
   const board: Board = {
     letters: emptyGrid<string | null>(null),
@@ -208,7 +228,9 @@ export const generateCrossword = (words: Word[]): Crossword | null => {
     }
     pending = unplaced;
   }
-  if (placed.length < MIN_WORDS) return null;
+  if (placed.length < MIN_WORDS) {
+    return null;
+  }
 
   const rowsUsed = placed.flatMap((item) =>
     item.direction === 'down' ? [item.row, item.row + item.answer.length - 1] : [item.row]

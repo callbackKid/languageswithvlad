@@ -25,8 +25,9 @@ const options = {
   out: join(tmpdir(), 'languageswithvlad-shots'),
 };
 const argumentList = process.argv.slice(2);
-for (let index = 0; index < argumentList.length; index += 2)
+for (let index = 0; index < argumentList.length; index += 2) {
   options[argumentList[index].replace(/^--/, '')] = argumentList[index + 1];
+}
 mkdirSync(options.out, { recursive: true });
 
 const steps = readFileSync(0, 'utf8')
@@ -74,7 +75,9 @@ async function checkAccessibility(page, theme, name) {
     const line = `[${theme}] a11y ${name}: ${violation.impact} ${violation.id} (${violation.count}×) ${violation.help} → ${violation.targets.join(', ')}`;
     report(line);
     problems.push(line);
-    for (const colour of violation.colours) report(`    ${colour}`);
+    for (const colour of violation.colours) {
+      report(`    ${colour}`);
+    }
   }
 }
 
@@ -91,7 +94,9 @@ for (const theme of options.themes.split(',')) {
   const page = await context.newPage();
   page.setDefaultTimeout(STEP_TIMEOUT);
   page.on('console', (message) => {
-    if (message.type() === 'error') problems.push(`[${theme}] console: ${message.text()}`);
+    if (message.type() === 'error') {
+      problems.push(`[${theme}] console: ${message.text()}`);
+    }
   });
   page.on('pageerror', (error) => problems.push(`[${theme}] page error: ${error.message}`));
   // only the site's own /api/, not Vite's /src/shared/api/… modules
@@ -118,49 +123,60 @@ for (const theme of options.themes.split(',')) {
       skipping = false;
       continue;
     }
-    if (skipping) continue;
+    if (skipping) {
+      continue;
+    }
     const [command, ...words] = step.split(' ');
     const rest = words.join(' ');
     try {
-      if (command === 'nav') await page.goto(BASE_URL + rest);
-      else if (command === 'scenario') {
-        if (!SCENARIOS.includes(rest))
+      if (command === 'nav') {
+        await page.goto(BASE_URL + rest);
+      } else if (command === 'scenario') {
+        if (!SCENARIOS.includes(rest)) {
           throw new Error(`scenario is one of ${SCENARIOS.join(', ')}`);
+        }
         scenario = rest;
       } else if (command === 'click' || command === 'hover') {
         const [role, ...nameWords] = words;
         const element = page
           .getByRole(role, { name: nameMatcher(nameWords.join(' ')), exact: true })
           .first();
-        if (command === 'click') await element.click();
-        else {
+        if (command === 'click') {
+          await element.click();
+        } else {
           await element.hover();
           // the tooltip appears after a short rest (HOVER_DELAY in TooltipLayer)
           await page.waitForTimeout(600);
         }
-      } else if (command === 'press') await page.keyboard.press(rest);
-      else if (command === 'eval')
+      } else if (command === 'press') {
+        await page.keyboard.press(rest);
+      } else if (command === 'eval') {
         report(`[${theme}] eval: ${JSON.stringify(await page.evaluate(rest))}`);
-      else if (command === 'click-text')
+      } else if (command === 'click-text') {
         await page.getByText(rest, { exact: true }).first().click();
-      else if (command === 'fill') {
+      } else if (command === 'fill') {
         // fill table.conj input @0 je n’aime pas: the selector may contain spaces, @ marks the index
         const marker = words.findIndex((word) => /^@\d+$/.test(word));
-        if (marker < 1) throw new Error('fill needs: fill <selector> @<index> <text>');
+        if (marker < 1) {
+          throw new Error('fill needs: fill <selector> @<index> <text>');
+        }
         await page
           .locator(words.slice(0, marker).join(' '))
           .nth(Number(words[marker].slice(1)))
           .fill(words.slice(marker + 1).join(' '));
-      } else if (command === 'wait-text') await page.getByText(rest).first().waitFor();
-      else if (command === 'wait-for') await page.locator(rest).first().waitFor();
-      else if (command === 'shot') {
+      } else if (command === 'wait-text') {
+        await page.getByText(rest).first().waitFor();
+      } else if (command === 'wait-for') {
+        await page.locator(rest).first().waitFor();
+      } else if (command === 'shot') {
         const path = join(options.out, `${rest}-${theme}.png`);
         await page.screenshot({ path, fullPage: true });
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - window.innerWidth
         );
-        if (overflow > 0)
+        if (overflow > 0) {
           problems.push(`[${theme}] ${rest}: page scrolls sideways by ${overflow}px`);
+        }
         report(`[${theme}] screenshot ${path}`);
       } else if (command === 'shot-element') {
         // shot-element .home-card.lesson-summary news-summary: the last word is the name
@@ -176,8 +192,11 @@ for (const theme of options.themes.split(',')) {
           .locator(rest)
           .evaluateAll((elements) => elements.map((element) => element.className));
         report(`[${theme}] ${rest}: ${classes.join(' | ')}`);
-      } else if (command === 'a11y') await checkAccessibility(page, theme, rest);
-      else throw new Error(`unknown command "${command}"`);
+      } else if (command === 'a11y') {
+        await checkAccessibility(page, theme, rest);
+      } else {
+        throw new Error(`unknown command "${command}"`);
+      }
     } catch (error) {
       problems.push(`[${theme}] step "${step}" failed: ${error.message.split('\n')[0]}`);
       skipping = true;

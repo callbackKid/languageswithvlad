@@ -63,7 +63,9 @@ const weakest = (rowsById: Map<string, Row>) =>
 
 const RankList = ({ title, rows }: { title: string; rows: Row[] }) => {
   const { t } = useTranslation(pages);
-  if (!rows.length) return null;
+  if (!rows.length) {
+    return null;
+  }
   return (
     <div className={styles.rank}>
       <h3>{title}</h3>
@@ -121,7 +123,9 @@ const Stats = ({
     for (const word of bank.words) {
       const learnedWord = Number(isLearned(progress.words[wordKey(word.fr)]));
       learned += learnedWord;
-      if (word.lesson === undefined) continue;
+      if (word.lesson === undefined) {
+        continue;
+      }
       const counts = countsByLesson.get(word.lesson);
       if (counts) {
         counts.total++;
@@ -163,7 +167,9 @@ const Stats = ({
     );
     for (const stat of stats) {
       const name = lessonName.get(stat.lesson);
-      if (name) addTo(byLesson, stat.lesson, name, stat.right, stat.wrong);
+      if (name) {
+        addTo(byLesson, stat.lesson, name, stat.right, stat.wrong);
+      }
       addTo(byKind, asKind(stat.kind), t(`kind.${asKind(stat.kind)}`), stat.right, stat.wrong);
     }
     // verb forms of the languages studied: each language names its tenses its own way, so a
@@ -171,9 +177,11 @@ const Stats = ({
     const studiedTenses = new Set<string>(
       settings.studying.filter(isVerbLanguage).flatMap((language) => TENSES_BY_LANGUAGE[language])
     );
-    for (const formStat of Object.values(progress.forms))
-      if (studiedTenses.has(formStat.t))
+    for (const formStat of Object.values(progress.forms)) {
+      if (studiedTenses.has(formStat.t)) {
         addTo(byTense, formStat.t, formStat.t, formStat.right, formStat.wrong);
+      }
+    }
     const tenses = weakest(byTense);
     const weakLessons = weakest(byLesson).slice(0, 5),
       weakKinds = weakest(byKind);

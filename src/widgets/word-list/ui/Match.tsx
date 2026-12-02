@@ -35,7 +35,9 @@ const makeRound = (pool: MatchPair[]) => {
       seenLeft.add(leftText);
       seenRight.add(rightText);
       round.push(pair);
-    } else rest.push(pair);
+    } else {
+      rest.push(pair);
+    }
   }
   return {
     round,
@@ -80,7 +82,9 @@ const Match = ({
   const title = mode === 'syn' ? t('synonyms') : t('matchTranslations');
 
   const choose = (side: Side, id: string) => {
-    if (done.has(id)) return;
+    if (done.has(id)) {
+      return;
+    }
     const next = { ...pick, [side]: pick[side] === id ? null : id };
     setWrong(null);
     const { left: leftId, right: rightId } = next;
@@ -93,11 +97,15 @@ const Match = ({
     if (leftId === rightId) {
       setDone((previous) => new Set(previous).add(leftId));
       setCleared((previous) => previous + 1);
-      if (word) recordWord(word, true);
+      if (word) {
+        recordWord(word, true);
+      }
     } else {
       setWrong([leftId, rightId]);
       setMistakes((previous) => previous + 1);
-      if (word) recordWord(word, false);
+      if (word) {
+        recordWord(word, false);
+      }
     }
     setPick({ left: null, right: null });
   };
@@ -110,7 +118,9 @@ const Match = ({
 
   const tile = (side: Side, id: string) => {
     const pair = byId[id];
-    if (!pair) return null;
+    if (!pair) {
+      return null;
+    }
     const isDone = done.has(id);
     const tileClass = [
       styles.tile,
@@ -146,7 +156,7 @@ const Match = ({
     </div>
   );
 
-  if (roundDone && !rest.length)
+  if (roundDone && !rest.length) {
     return (
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} />
@@ -159,6 +169,7 @@ const Match = ({
         </div>
       </div>
     );
+  }
 
   return (
     <div className="ex">

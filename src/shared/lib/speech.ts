@@ -27,8 +27,9 @@ declare global {
     other apps still play: "playback" makes Safari treat the page as media, like those apps. It is
     set on the tap that asks for speech, as Safari wants. Other browsers don't have it. */
 const playEvenWhenSilenced = () => {
-  if (navigator.audioSession && navigator.audioSession.type !== 'playback')
+  if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
     navigator.audioSession.type = 'playback';
+  }
 };
 
 // Settings → speech speed. Far apart on purpose: the browsers' voices change speed less than the
@@ -64,9 +65,13 @@ const problemKey = (value: SpeechProblem) =>
   value.kind === 'noVoice' ? `noVoice:${value.language}` : value.kind;
 
 const setProblem = (next: SpeechProblem | null) => {
-  if (next && dismissed.has(problemKey(next))) return;
+  if (next && dismissed.has(problemKey(next))) {
+    return;
+  }
   // the same problem again (another tap on 🔊) keeps the note as it is
-  if (JSON.stringify(next) === JSON.stringify(problem)) return;
+  if (JSON.stringify(next) === JSON.stringify(problem)) {
+    return;
+  }
   problem = next;
   problemListeners.forEach((listener) => listener());
 };
@@ -82,14 +87,17 @@ export const subscribeSpeechProblem = (listener: () => void) => {
 
 // The student closed the note: this problem stays quiet until the page is reloaded.
 export const dismissSpeechProblem = () => {
-  if (problem) dismissed.add(problemKey(problem));
+  if (problem) {
+    dismissed.add(problemKey(problem));
+  }
   setProblem(null);
 };
 
 // Says so when the voices are known and none reads the language (Chrome fills the list late).
 const checkVoice = (language: UiLanguage) => {
-  if (window.speechSynthesis.getVoices().length && !voiceFor(language))
+  if (window.speechSynthesis.getVoices().length && !voiceFor(language)) {
     setProblem({ kind: 'noVoice', language });
+  }
 };
 
 // Errors that only mean the read was stopped on purpose: by a new read, a page change or Stop.
@@ -115,7 +123,9 @@ const watch = (utterance: SpeechSynthesisUtterance, language: UiLanguage) => {
   stopWatching();
   watched = utterance;
   startTimer = window.setTimeout(() => {
-    if (watched !== utterance) return;
+    if (watched !== utterance) {
+      return;
+    }
     watched = null;
     setProblem(
       window.speechSynthesis.getVoices().length
@@ -124,16 +134,22 @@ const watch = (utterance: SpeechSynthesisUtterance, language: UiLanguage) => {
     );
   }, START_TIMEOUT_MS);
   const settle = () => {
-    if (watched === utterance) stopWatching();
+    if (watched === utterance) {
+      stopWatching();
+    }
   };
   utterance.addEventListener('start', () => {
     settle();
-    if (problem && problem.kind !== 'noVoice') setProblem(null);
+    if (problem && problem.kind !== 'noVoice') {
+      setProblem(null);
+    }
   });
   utterance.addEventListener('end', settle);
   utterance.addEventListener('error', (event) => {
     settle();
-    if (STOPPED_ERRORS.includes(event.error)) return;
+    if (STOPPED_ERRORS.includes(event.error)) {
+      return;
+    }
     setProblem(
       NO_VOICE_ERRORS.includes(event.error)
         ? { kind: 'noVoice', language }
@@ -144,21 +160,29 @@ const watch = (utterance: SpeechSynthesisUtterance, language: UiLanguage) => {
 
 // The text as an utterance in the language's voice at the speed from Settings; null when empty.
 const utteranceFor = (text: string, language: UiLanguage): SpeechSynthesisUtterance | null => {
-  if (!canSpeak) return null;
+  if (!canSpeak) {
+    return null;
+  }
   const spoken = forSpeech(text);
-  if (!spoken) return null;
+  if (!spoken) {
+    return null;
+  }
   const utterance = new SpeechSynthesisUtterance(spoken);
   utterance.lang = LOCALES[language];
   utterance.rate = RATES[getSettings().speechSpeed];
   const voice = voiceFor(language);
-  if (voice) utterance.voice = voice;
+  if (voice) {
+    utterance.voice = voice;
+  }
   return utterance;
 };
 
 // Reads text aloud in the browser's own voice for the language; nothing is sent to a server.
 export const speak = (text: string, language: UiLanguage = 'fr') => {
   const utterance = utteranceFor(text, language);
-  if (!utterance) return;
+  if (!utterance) {
+    return;
+  }
   checkVoice(language);
   playEvenWhenSilenced();
   window.speechSynthesis.cancel();
@@ -169,7 +193,9 @@ export const speak = (text: string, language: UiLanguage = 'fr') => {
 /** Whether the browser can read the language. True while its list of voices is still empty
     (Chrome fills it a moment after the page opens): it is then worth trying. */
 export const hasVoice = (language: UiLanguage): boolean => {
-  if (!canSpeak) return false;
+  if (!canSpeak) {
+    return false;
+  }
   return !window.speechSynthesis.getVoices().length || voiceFor(language) !== undefined;
 };
 
@@ -178,7 +204,9 @@ export const hasReadyVoice = (language: UiLanguage): boolean =>
   canSpeak && voiceFor(language) !== undefined;
 
 const subscribeToVoices = (notify: () => void) => {
-  if (!canSpeak) return () => undefined;
+  if (!canSpeak) {
+    return () => undefined;
+  }
   window.speechSynthesis.addEventListener('voiceschanged', notify);
   return () => window.speechSynthesis.removeEventListener('voiceschanged', notify);
 };
@@ -207,7 +235,9 @@ const MIN_READ_MS = 1500;
     when there is nothing to read or no voice for the language (the text is then only shown). */
 export const speakAndWait = (text: string, language: UiLanguage): Promise<void> => {
   const utterance = utteranceFor(text, language);
-  if (!utterance) return Promise.resolve();
+  if (!utterance) {
+    return Promise.resolve();
+  }
   if (!hasVoice(language)) {
     checkVoice(language);
     return Promise.resolve();
@@ -218,7 +248,9 @@ export const speakAndWait = (text: string, language: UiLanguage): Promise<void> 
       window.clearTimeout(timer);
       utterance.onend = null;
       utterance.onerror = null;
-      if (reading === utterance) reading = null;
+      if (reading === utterance) {
+        reading = null;
+      }
       resolve();
     };
     utterance.onend = finish;
@@ -238,7 +270,9 @@ export const speakAndWait = (text: string, language: UiLanguage): Promise<void> 
 /** A silent utterance on the tap that starts a read-through: iPhone Safari speaks from a timer
     only after the page has spoken once in answer to a tap. */
 export const unlockSpeech = () => {
-  if (!canSpeak) return;
+  if (!canSpeak) {
+    return;
+  }
   playEvenWhenSilenced();
   const silent = new SpeechSynthesisUtterance(' ');
   silent.volume = 0;
@@ -248,7 +282,9 @@ export const unlockSpeech = () => {
 /** Stops whatever is being read aloud: on leaving a page and when the tab is hidden, so no word
     goes on playing over a page that has nothing to do with it. */
 export const stopSpeaking = () => {
-  if (!canSpeak) return;
+  if (!canSpeak) {
+    return;
+  }
   stopWatching();
   window.speechSynthesis.cancel();
 };

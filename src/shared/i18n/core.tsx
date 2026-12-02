@@ -51,7 +51,9 @@ const browserLanguage = (): UiLanguage => {
   const preferred = typeof navigator === 'undefined' ? [] : navigator.languages || [];
   for (const tag of preferred) {
     const code = tag.slice(0, 2).toLowerCase();
-    if (isUiLanguage(code)) return code;
+    if (isUiLanguage(code)) {
+      return code;
+    }
   }
   return 'en';
 };
@@ -61,7 +63,9 @@ let current: UiLanguage = (() => {
   return isUiLanguage(saved) ? saved : browserLanguage();
 })();
 const listeners = new Set<() => void>();
-if (typeof document !== 'undefined') document.documentElement.lang = current;
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = current;
+}
 
 export const prepareUiLanguage = () => loadInterfaceCatalog(current);
 export const getUiStartupError = () => startupErrors[current];
@@ -75,7 +79,9 @@ export const setUiLanguage = async (language: UiLanguage): Promise<boolean> => {
   } catch {
     return request !== languageRequest;
   }
-  if (request !== languageRequest) return true;
+  if (request !== languageRequest) {
+    return true;
+  }
   current = language;
   save(STORAGE_KEY, language);
   document.documentElement.lang = language;
@@ -106,8 +112,12 @@ type Messages<Keys extends string> = Record<UiLanguage, Record<Keys, Message>>;
 const pluralRules = new Map<UiLanguage, Intl.PluralRules>();
 const pickForm = (message: Message | undefined, language: UiLanguage, params?: Params): string => {
   // a key missing from the dictionaries shows as nothing rather than breaking the page
-  if (message === undefined) return '';
-  if (typeof message === 'string') return message;
+  if (message === undefined) {
+    return '';
+  }
+  if (typeof message === 'string') {
+    return message;
+  }
   const count = Number(params?.count ?? 0);
   let rules = pluralRules.get(language);
   if (!rules) {
@@ -134,7 +144,9 @@ const richText = (
   let last = 0;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(text))) {
-    if (match.index > last) parts.push(text.slice(last, match.index));
+    if (match.index > last) {
+      parts.push(text.slice(last, match.index));
+    }
     const [whole, tag, inner = '', selfClosing, name] = match;
     if (tag) {
       const render = tags[tag];
@@ -147,7 +159,9 @@ const richText = (
     }
     last = match.index + whole.length;
   }
-  if (last < text.length) parts.push(text.slice(last));
+  if (last < text.length) {
+    parts.push(text.slice(last));
+  }
   return parts.map((part, index) => <Fragment key={index}>{part}</Fragment>);
 };
 
@@ -179,7 +193,9 @@ export const translator = <Keys extends string>(
     translators.set(messages, byLanguage);
   }
   const cached = byLanguage[language];
-  if (cached) return cached as Translator<Keys>;
+  if (cached) {
+    return cached as Translator<Keys>;
+  }
 
   const text = (key: Keys, params?: Params) =>
     pickForm(messages[language]?.[key] ?? messages.en?.[key], language, params);

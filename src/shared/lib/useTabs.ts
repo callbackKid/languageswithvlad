@@ -6,12 +6,16 @@ export const useTabs = (selected: string) => {
   const [focused, setFocused] = useState<string | null>(null);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
     const tabs = Array.from(
       event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')
     );
     const index = tabs.findIndex((tab) => tab === event.target);
-    if (index === -1) return;
+    if (index === -1) {
+      return;
+    }
 
     let target: HTMLButtonElement | undefined;
     switch (event.key) {
@@ -28,7 +32,9 @@ export const useTabs = (selected: string) => {
         target = tabs.at(-1);
         break;
     }
-    if (!target) return;
+    if (!target) {
+      return;
+    }
     event.preventDefault();
     target.focus();
   };
@@ -38,7 +44,9 @@ export const useTabs = (selected: string) => {
       role: 'tablist',
       onKeyDown,
       onBlur: (event: FocusEvent<HTMLDivElement>) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null);
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(null);
+        }
       },
     },
     tabProps: (key: string) => ({

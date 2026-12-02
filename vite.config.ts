@@ -15,10 +15,14 @@ export default defineConfig({
       output: {
         manualChunks(id, { getModuleInfo }) {
           const directoryIndex = id.indexOf(EXCALIDRAW_PRODUCTION_PATH);
-          if (directoryIndex === -1) return;
+          if (directoryIndex === -1) {
+            return;
+          }
           const directory = id.slice(0, directoryIndex + EXCALIDRAW_PRODUCTION_PATH.length);
           const worker = getModuleInfo(directory + 'subset-worker.chunk.js');
-          if (!worker?.importedIds.includes(id)) return;
+          if (!worker?.importedIds.includes(id)) {
+            return;
+          }
 
           // Excalidraw 0.18.1 shares helpers between the SVG font worker and renderer.
           // Keep them separate so the worker never pulls in the browser entry, which uses document.
@@ -26,7 +30,9 @@ export default defineConfig({
             (importer) =>
               importer.startsWith(directory) && !importer.startsWith(directory + 'subset-')
           );
-          if (usedByRenderer) return 'excalidraw-worker-runtime';
+          if (usedByRenderer) {
+            return 'excalidraw-worker-runtime';
+          }
         },
       },
     },

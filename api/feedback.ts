@@ -25,8 +25,9 @@ const RECENT_LIMIT = 5;
 
 const readPhotos = (raw: unknown): TelegramPhoto[] | HttpError => {
   const list = Array.isArray(raw) ? raw : [];
-  if (list.length > MAX_PHOTOS)
+  if (list.length > MAX_PHOTOS) {
     return new HttpError(400, 'too_many_pictures', { count: String(MAX_PHOTOS) });
+  }
   const photos: TelegramPhoto[] = [];
   let total = 0;
   for (const entry of list) {
@@ -36,27 +37,40 @@ const readPhotos = (raw: unknown): TelegramPhoto[] | HttpError => {
       !data ||
       typeof mediaType !== 'string' ||
       !PHOTO_TYPES.has(mediaType)
-    )
+    ) {
       return new HttpError(400, 'picture_type');
+    }
     total += data.length;
     photos.push({ mediaType, data });
   }
-  if (total > MAX_PHOTOS_BASE64) return new HttpError(413, 'pictures_too_large');
+  if (total > MAX_PHOTOS_BASE64) {
+    return new HttpError(413, 'pictures_too_large');
+  }
   return photos;
 };
 
 // A bug report, suggestion or any message from a student, with optional screenshots, sent to the teacher's Telegram.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (!onlyPost(request, response) || !checkAccess(request, response)) return;
-  if (!telegramConfigured()) return response.status(501).json({ error: 'feedback_off' });
+  if (!onlyPost(request, response) || !checkAccess(request, response)) {
+    return;
+  }
+  if (!telegramConfigured()) {
+    return response.status(501).json({ error: 'feedback_off' });
+  }
 
   const body = (request.body ?? {}) as Record<string, unknown>;
   const message = text(body.message, MAX_MESSAGE_LENGTH);
-  if (!message) return response.status(400).json({ error: 'nothing_sent' });
+  if (!message) {
+    return response.status(400).json({ error: 'nothing_sent' });
+  }
   const photos = readPhotos(body.images);
-  if (photos instanceof HttpError) return fail(response, photos);
+  if (photos instanceof HttpError) {
+    return fail(response, photos);
+  }
 
-  if (!checkRateLimit(request, response, 'feedback', RECENT_LIMIT)) return;
+  if (!checkRateLimit(request, response, 'feedback', RECENT_LIMIT)) {
+    return;
+  }
 
   const details = [
     ['From', text(body.contact, MAX_DETAIL_LENGTH) || 'not given'],

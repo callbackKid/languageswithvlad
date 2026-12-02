@@ -12,11 +12,12 @@ import { pathToFileURL } from 'node:url';
 // Stub Vite's virtual catalog module so message files can be imported directly under tsx.
 registerHooks({
   resolve(specifier, context, nextResolve) {
-    if (specifier === 'virtual:interface-catalogs')
+    if (specifier === 'virtual:interface-catalogs') {
       return {
         url: 'data:text/javascript,export const getInterfaceCatalogUrl = () => ""; export const startupErrors = {};',
         shortCircuit: true,
       };
+    }
     return nextResolve(specifier, context);
   },
 });
@@ -72,21 +73,35 @@ const forms = (message: Message): string[] =>
   typeof message === 'string' ? [message] : Object.values(message);
 
 function checkText(where: string, language: string, text: string) {
-  if (/"/.test(text)) report(where, 'straight " quote', text);
-  if (/\p{L}'\p{L}|\s'|'\s|^'|'$/u.test(text))
+  if (/"/.test(text)) {
+    report(where, 'straight " quote', text);
+  }
+  if (/\p{L}'\p{L}|\s'|'\s|^'|'$/u.test(text)) {
     report(where, "straight ' apostrophe or quote", text);
-  if (/\.\.\./.test(text)) report(where, '"..." instead of "…"', text);
-  if (WRONG_QUOTES[language]?.test(text)) report(where, `quotes of another language`, text);
-  if (/ {2,}/.test(text)) report(where, 'double space', text);
-  if (/^\s|\s$/.test(text)) report(where, 'leading or trailing space', text);
-  if (/ [,.;:!?)](?!\S*\})/.test(text) && language !== 'fr')
+  }
+  if (/\.\.\./.test(text)) {
+    report(where, '"..." instead of "…"', text);
+  }
+  if (WRONG_QUOTES[language]?.test(text)) {
+    report(where, `quotes of another language`, text);
+  }
+  if (/ {2,}/.test(text)) {
+    report(where, 'double space', text);
+  }
+  if (/^\s|\s$/.test(text)) {
+    report(where, 'leading or trailing space', text);
+  }
+  if (/ [,.;:!?)](?!\S*\})/.test(text) && language !== 'fr') {
     report(where, 'space before punctuation', text);
-  if (language === 'fr' && /\p{L}[;:!?](\s|$)/u.test(text))
+  }
+  if (language === 'fr' && /\p{L}[;:!?](\s|$)/u.test(text)) {
     report(where, 'French needs a (no-break) space before ; : ! ?', text);
+  }
   // German relative clauses repeat articles on purpose: "die Notizen, die die App liest"
   const repeated = /(?<![\p{L}])(\p{L}+) \1(?![\p{L}])/iu.exec(text)?.[1];
-  if (repeated && !(language === 'de' && /^(die|der|das|den|dem)$/i.test(repeated)))
+  if (repeated && !(language === 'de' && /^(die|der|das|den|dem)$/i.test(repeated))) {
     report(where, `repeated word “${repeated}”`, text);
+  }
 }
 
 function checkDictionary(file: string, name: string, dictionary: Dictionary) {
@@ -104,7 +119,9 @@ function checkDictionary(file: string, name: string, dictionary: Dictionary) {
       }
       if (typeof message !== 'string') {
         const missing = PLURAL_FORMS[language]?.filter((form) => !(form in message)) ?? [];
-        if (missing.length) report(where, `plural forms missing: ${missing.join(', ')}`);
+        if (missing.length) {
+          report(where, `plural forms missing: ${missing.join(', ')}`);
+        }
       } else if (typeof englishMessage !== 'string' && /\{count\}/.test(englishForms[0] ?? '')) {
         report(where, 'English has plural forms, this language a single text', message);
       }
@@ -114,17 +131,21 @@ function checkDictionary(file: string, name: string, dictionary: Dictionary) {
         if (
           !englishPlaceholders.has(own) &&
           ![...englishPlaceholders].some((set) => set.includes(own))
-        )
+        ) {
           report(where, `placeholders {${own}} ≠ English {${[...englishPlaceholders][0]}}`, text);
-        if (!englishTags.has(tags(text))) report(where, `tags differ from English`, text);
+        }
+        if (!englishTags.has(tags(text))) {
+          report(where, `tags differ from English`, text);
+        }
         checkText(where, language, text);
         if (
           language !== 'en' &&
           text.length >= MIN_UNTRANSLATED_LENGTH &&
           englishForms.includes(text) &&
           !SAME_EVERYWHERE.test(text)
-        )
+        ) {
           report(where, 'same as English (untranslated?)', text);
+        }
       }
     }
   }
@@ -134,14 +155,18 @@ const files = readdirSync(join(ROOT, 'src'), { recursive: true, encoding: 'utf8'
   TEXT_FILE.test(file)
 );
 for (const file of files) {
-  if (only && !file.includes(only)) continue;
+  if (only && !file.includes(only)) {
+    continue;
+  }
   const module = (await import(pathToFileURL(join(ROOT, 'src', file)).href)) as Record<
     string,
     unknown
   >;
-  for (const [name, value] of Object.entries(module))
-    if (value && typeof value === 'object' && 'en' in value)
+  for (const [name, value] of Object.entries(module)) {
+    if (value && typeof value === 'object' && 'en' in value) {
       checkDictionary(file, name, value as Dictionary);
+    }
+  }
 }
 
 if (!only || only.includes('news')) {
@@ -152,16 +177,21 @@ if (!only || only.includes('news')) {
   };
   let previous = '9999-99-99';
   for (const day of NEWS) {
-    if (day.date >= previous) report(`news.ts ${day.date}`, `not newest first (after ${previous})`);
+    if (day.date >= previous) {
+      report(`news.ts ${day.date}`, `not newest first (after ${previous})`);
+    }
     previous = day.date;
     day.items.forEach((item, index) => {
       for (const language of LANGUAGES) {
         const text = item.text[language];
         const where = `news.ts ${day.date}#${index}.${language}`;
-        if (!text) report(where, 'missing');
-        else {
+        if (!text) {
+          report(where, 'missing');
+        } else {
           checkText(where, language, text);
-          if (language !== 'en' && text === item.text.en) report(where, 'same as English', text);
+          if (language !== 'en' && text === item.text.en) {
+            report(where, 'same as English', text);
+          }
         }
       }
     });

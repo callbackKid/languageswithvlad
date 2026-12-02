@@ -47,7 +47,9 @@ const VERB_FORMS = 12;
 const DueLine = ({ docText }: { docText: string }) => {
   const { t } = useTranslation(homeworkText);
   const next = parseNextLesson(docText);
-  if (!next || next === 'unconfirmed' || next.state !== 'upcoming') return null;
+  if (!next || next === 'unconfirmed' || next.state !== 'upcoming') {
+    return null;
+  }
   const days = daysBetween(new Date(), next.start);
   return (
     <span className={styles['homework-due']}>
@@ -78,11 +80,12 @@ const WordsExercise = ({
   const [round, setRound] = useState(0);
   const words = lessonWords(lesson, bank, hasClaude);
   const title = gaps ? t('gapsTitle', { n: lesson.n }) : t('wordsTitle', { n: lesson.n });
-  if (preparing)
+  if (preparing) {
     return (
       <WaitingFact language={words[0]?.language}>{t('preparing', { n: lesson.n })}</WaitingFact>
     );
-  if (gaps && words.length)
+  }
+  if (gaps && words.length) {
     return (
       <GapFill
         key={round}
@@ -92,6 +95,7 @@ const WordsExercise = ({
         onRoundEnd={onDone}
       />
     );
+  }
   return (
     <WordQuiz
       title={title}
@@ -139,7 +143,9 @@ const VerbsExercise = ({
     void Promise.all(
       verbList.split('\n').map(async (verb) => {
         // without Claude only a saved table can be used
-        if (!hasClaude) return readConjugation(verb, language) ?? verb;
+        if (!hasClaude) {
+          return readConjugation(verb, language) ?? verb;
+        }
         try {
           return await fetchConjugation({ inf: verb, ru: '', language });
         } catch {
@@ -147,7 +153,9 @@ const VerbsExercise = ({
         }
       })
     ).then((results) => {
-      if (!alive) return;
+      if (!alive) {
+        return;
+      }
       setTables(results.filter((result): result is Conjugation => typeof result !== 'string'));
       setFailed(results.filter((result): result is string => typeof result === 'string'));
     });
@@ -156,7 +164,9 @@ const VerbsExercise = ({
     };
   }, [verbList, hasClaude, language]);
 
-  if (!tables) return <WaitingFact language={language}>{t('loadingVerbs')}</WaitingFact>;
+  if (!tables) {
+    return <WaitingFact language={language}>{t('loadingVerbs')}</WaitingFact>;
+  }
 
   return (
     <>
@@ -220,7 +230,9 @@ const HomeworkCard = ({
   // read from the device, not from state: an exercise that finishes calls this from an older render
   const mark = (task: string, value: boolean) => {
     const saved = loadDone(storageKey);
-    if (isTaskDone(saved, task) === value) return;
+    if (isTaskDone(saved, task) === value) {
+      return;
+    }
     saveDone(storageKey, value ? [...saved, task] : saved.filter((item) => !sameTask(item, task)));
   };
   // "mots de la leçon 5": the newest lesson with that number; otherwise the homework's own
@@ -232,10 +244,18 @@ const HomeworkCard = ({
   const lessonLanguage = readLessonLanguage(homework.lesson.hash) ?? 'fr';
   const verbLanguage = isVerbLanguage(lessonLanguage) ? lessonLanguage : null;
   const action = (item: HomeworkItem): string | null => {
-    if (item.kind === 'words') return t('practiseWords');
-    if (item.kind === 'writing') return t('write');
-    if (item.kind === 'gaps' && hasClaude) return t('fillGaps');
-    if (item.kind === 'verbs' && verbLanguage) return t('conjugate');
+    if (item.kind === 'words') {
+      return t('practiseWords');
+    }
+    if (item.kind === 'writing') {
+      return t('write');
+    }
+    if (item.kind === 'gaps' && hasClaude) {
+      return t('fillGaps');
+    }
+    if (item.kind === 'verbs' && verbLanguage) {
+      return t('conjugate');
+    }
     return null;
   };
 

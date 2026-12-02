@@ -46,7 +46,9 @@ const ZoomCall = ({
         import('@zoom/meetingsdk/embedded'),
         api.zoomSignature(meetingNumber),
       ]);
-      if (cancelled) return;
+      if (cancelled) {
+        return;
+      }
       const client = ZoomMtgEmbedded.createClient();
       leave = () => {
         void client.leaveMeeting().catch(() => undefined);
@@ -63,9 +65,13 @@ const ZoomCall = ({
         },
       });
       await client.join({ signature, meetingNumber, password: passcode, userName });
-      if (!cancelled) setState('in');
+      if (!cancelled) {
+        setState('in');
+      }
     })().catch((failure: unknown) => {
-      if (cancelled) return;
+      if (cancelled) {
+        return;
+      }
       setState('error');
       // the SDK rejects with { reason, errorCode }; our API with ApiError
       const reason =

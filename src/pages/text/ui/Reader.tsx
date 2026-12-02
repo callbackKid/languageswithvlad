@@ -134,7 +134,9 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
       const detail: unknown = event instanceof CustomEvent ? event.detail : null;
       const source = (detail as { source?: unknown } | null)?.source;
       const card = normalizeWordCard((detail as { card?: unknown } | null)?.card, '');
-      if (typeof source !== 'string' || !source.startsWith(WORD_SOURCE) || !card) return;
+      if (typeof source !== 'string' || !source.startsWith(WORD_SOURCE) || !card) {
+        return;
+      }
       const textId = source.slice(WORD_SOURCE.length);
       setTexts((previous) =>
         previous.map((entry) =>
@@ -171,7 +173,9 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
 
   const addText = () => {
     const text = draft.trim();
-    if (!text) return;
+    if (!text) {
+      return;
+    }
     if (text.length > MAX_TEXT_LENGTH) {
       setError(t('tooLong', { count: MAX_TEXT_LENGTH }));
       return;
@@ -190,7 +194,9 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
 
   const removeCurrent = () => {
     setDeleting(null);
-    if (!current) return;
+    if (!current) {
+      return;
+    }
     const next = texts.filter((entry) => entry.id !== current.id);
     setTexts(next);
     open(next[0]?.id ?? null);
@@ -202,7 +208,9 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
     if (!(target instanceof HTMLElement) || !target.hasAttribute('data-reader-word')) {
       return;
     }
-    if (!window.getSelection()?.isCollapsed) return;
+    if (!window.getSelection()?.isCollapsed) {
+      return;
+    }
     const word = target.textContent ?? '';
     lookUp({
       text: word,
@@ -214,7 +222,9 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
   };
 
   const translate = async () => {
-    if (!current) return;
+    if (!current) {
+      return;
+    }
     const version = viewVersion.current;
     setTranslating('loading');
     setError('');
@@ -225,18 +235,24 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
         translation: translated.paragraphs,
         ...(!entry.language && translated.language && { language: translated.language }),
       }));
-      if (version !== viewVersion.current) return;
+      if (version !== viewVersion.current) {
+        return;
+      }
       setShowTranslation(true);
       setTranslating('idle');
     } catch (problem) {
-      if (version !== viewVersion.current) return;
+      if (version !== viewVersion.current) {
+        return;
+      }
       setTranslating('error');
       failure(problem, 'translateFailed');
     }
   };
 
   const study = async () => {
-    if (!current) return;
+    if (!current) {
+      return;
+    }
     const version = viewVersion.current;
     setStudying('loading');
     setError('');
@@ -247,16 +263,20 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
         language: result.language,
         title: result.study.title || entry.title,
       }));
-      if (version !== viewVersion.current) return;
+      if (version !== viewVersion.current) {
+        return;
+      }
       setStudying('idle');
     } catch (problem) {
-      if (version !== viewVersion.current) return;
+      if (version !== viewVersion.current) {
+        return;
+      }
       setStudying('error');
       failure(problem, 'studyFailed');
     }
   };
 
-  if (!hasClaude)
+  if (!hasClaude) {
     return (
       <>
         <PageHead guide="text" title={t('title')}>
@@ -265,6 +285,7 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
         <p className="empty">{commonText.t('needsClaude')}</p>
       </>
     );
+  }
 
   // the translation sits under each paragraph when Claude kept the paragraphs apart
   const translation = current?.translation;

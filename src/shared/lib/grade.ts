@@ -24,7 +24,9 @@ const normalize = (text: string) =>
 const variants = (answer: string): string[] => {
   const normalized = normalize(answer);
   const match = normalized.match(/\(([^)]*)\)/);
-  if (!match || match.index === undefined) return [normalized];
+  if (!match || match.index === undefined) {
+    return [normalized];
+  }
   const before = normalized.slice(0, match.index),
     after = normalized.slice(match.index + match[0].length);
   return [...variants(before + after), ...variants(before + match[1] + after)];
@@ -35,7 +37,9 @@ export const grade = (input: string, answer: string, pronoun = ''): Grade => {
   const typed = normalize(input);
   // only a blank field is empty; an answer of only punctuation ("?" for "I don't know") is wrong,
   // so the right answer is shown instead of Check doing nothing
-  if (!typed) return /[^\s\p{Cf}]/u.test(input) ? 'bad' : 'empty';
+  if (!typed) {
+    return /[^\s\p{Cf}]/u.test(input) ? 'bad' : 'empty';
+  }
   // The answer may be typed with or without the subject pronoun. Both readings are tried,
   // since in "nous nous levons" the reflexive pronoun looks like the subject one. A person like
   // "il/elle/on" is split before normalize, which turns "/" into a space: any one of them counts,
@@ -43,15 +47,21 @@ export const grade = (input: string, answer: string, pronoun = ''): Grade => {
   const withoutSubject = (value: string, persons: string[]) => {
     for (const part of new Set(persons)) {
       const prefix = part.endsWith("'") ? part : part + ' ';
-      if (value.startsWith(prefix)) return value.slice(prefix.length).trim();
+      if (value.startsWith(prefix)) {
+        return value.slice(prefix.length).trim();
+      }
     }
     return value;
   };
   const persons = [pronoun, ...pronoun.split('/')].map(normalize).filter(Boolean);
   const accepted = variants(answer).map((variant) => variant.replace(/\s+/g, ' ').trim());
-  if (accepted.includes(typed) || accepted.includes(withoutSubject(typed, persons))) return 'ok';
+  if (accepted.includes(typed) || accepted.includes(withoutSubject(typed, persons))) {
+    return 'ok';
+  }
   const stripped = strip(typed);
   const accentReadings = [stripped, withoutSubject(stripped, persons.map(strip))];
-  if (accepted.some((variant) => accentReadings.includes(strip(variant)))) return 'accent';
+  if (accepted.some((variant) => accentReadings.includes(strip(variant)))) {
+    return 'accent';
+  }
   return 'bad';
 };

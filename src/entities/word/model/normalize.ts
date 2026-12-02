@@ -31,7 +31,9 @@ export const normalizeWordCard = (raw: unknown, selection: string): WordCard | n
   const data = asObject(raw);
   const language = asLanguage(data.language);
   const item = photoItem(raw, language);
-  if (!item.ru) return null;
+  if (!item.ru) {
+    return null;
+  }
   return {
     ...item,
     fr: item.fr || selection,

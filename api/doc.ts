@@ -10,7 +10,9 @@ const GOOGLE_EXPORT_TIMEOUT_MS = 15_000;
 // Reads a Google Doc shared as "Anyone with the link can view", or a Notion page, as plain text.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
   // the class code guards the lessons too: with Notion connected, this reads private pages
-  if (!checkAccess(request, response)) return;
+  if (!checkAccess(request, response)) {
+    return;
+  }
   const id = String(request.query.id || '');
   response.setHeader('Cache-Control', 'no-store');
   const notionId = id.match(NOTION_ID)?.[1];
@@ -22,7 +24,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
   }
   // Only real Docs ids reach the outgoing URL.
-  if (!GOOGLE_DOC_ID.test(id)) return response.status(400).json({ error: 'bad_id' });
+  if (!GOOGLE_DOC_ID.test(id)) {
+    return response.status(400).json({ error: 'bad_id' });
+  }
 
   try {
     const googleResponse = await fetch(
@@ -30,7 +34,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       { redirect: 'follow', signal: AbortSignal.timeout(GOOGLE_EXPORT_TIMEOUT_MS) }
     );
     const type = googleResponse.headers.get('content-type') || '';
-    if (googleResponse.status === 404) return response.status(404).json({ error: 'not_found' });
+    if (googleResponse.status === 404) {
+      return response.status(404).json({ error: 'not_found' });
+    }
     // A private doc redirects to Google's sign-in page instead of returning text.
     if (
       !googleResponse.ok ||

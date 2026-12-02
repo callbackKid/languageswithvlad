@@ -21,8 +21,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     !onlyPost(request, response) ||
     !checkAccess(request, response) ||
     !checkRateLimit(request, response, 'ai')
-  )
+  ) {
     return;
+  }
   const raw: unknown[] = Array.isArray(request.body?.words) ? request.body.words : [];
   const words = raw
     .slice(0, MAX_WORDS)
@@ -32,7 +33,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       ru: text(word.ru, MAX_TRANSLATION_LENGTH),
     }))
     .filter((word) => word.fr);
-  if (!words.length) return response.status(400).json({ error: 'nothing_sent' });
+  if (!words.length) {
+    return response.status(400).json({ error: 'nothing_sent' });
+  }
   const count = Math.min(MAX_SENTENCES, Math.max(MIN_SENTENCES, words.length));
   const language = asLanguage(request.body?.language);
   const level = asLevel(request.body?.level) ?? 'A1';

@@ -94,11 +94,14 @@ const LessonView = ({
   useEffect(() => {
     const list = tabList.current;
     const open = list?.querySelector<HTMLElement>('[aria-selected="true"]');
-    if (!list || !open) return;
+    if (!list || !open) {
+      return;
+    }
     const box = list.getBoundingClientRect();
     const own = open.getBoundingClientRect();
-    if (own.left < box.left || own.right > box.right)
+    if (own.left < box.left || own.right > box.right) {
       list.scrollLeft += own.left - box.left - (box.width - own.width) / 2;
+    }
   }, [tab]);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -130,8 +133,9 @@ const LessonView = ({
       .analyze(lesson.body, fresh > 0)
       .then((raw) => {
         const prepared = normalizeAnalysis(raw);
-        if (alive || !readAnalysis(lesson.hash, translateTo))
+        if (alive || !readAnalysis(lesson.hash, translateTo)) {
           save(analysisKey(lesson.hash, translateTo), prepared);
+        }
         if (alive) {
           onAnalysis?.({ key: lesson.key, hash: lesson.hash }, prepared, translateTo);
           setAnalysis(prepared);
@@ -185,7 +189,9 @@ const LessonView = ({
     const cached = refresh ? null : loadChecked(extrasKey, normalizeExtras);
     setExtras(cached);
     setExtrasState('idle');
-    if (cached || !wantsExtras || !hasClaude) return;
+    if (cached || !wantsExtras || !hasClaude) {
+      return;
+    }
     let alive = true;
     setExtrasState('loading');
     // a reading already on its way (the tab left and opened again) is waited for, not paid twice
@@ -199,14 +205,18 @@ const LessonView = ({
         }
       })
       .catch((failure: unknown) => {
-        if (!alive) return;
+        if (!alive) {
+          return;
+        }
         setExtrasState('error');
         setExtrasError(
           failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
         );
       })
       .finally(() => {
-        if (pendingRefresh.current === refresh) pendingRefresh.current = undefined;
+        if (pendingRefresh.current === refresh) {
+          pendingRefresh.current = undefined;
+        }
       });
     return () => {
       alive = false;
@@ -225,7 +235,9 @@ const LessonView = ({
   // Words and verbs carry their lesson (progress and stats group by it, ✕ takes them out of it);
   // the ones the student took out of the lesson are left out.
   const tagged = useMemo(() => {
-    if (!analysis) return null;
+    if (!analysis) {
+      return null;
+    }
     const kept = withoutRemoved(analysis, lesson.key, removed);
     return {
       ...kept,
@@ -251,9 +263,9 @@ const LessonView = ({
     );
 
   let note = null;
-  if (state === 'loading')
+  if (state === 'loading') {
     note = <WaitingFact language={analysis?.language}>{t('preparing')}</WaitingFact>;
-  else if (state === 'error')
+  } else if (state === 'error') {
     note = (
       <div className="note err">
         <p>{error}</p>
@@ -262,12 +274,13 @@ const LessonView = ({
         </Button>
       </div>
     );
-  else if (analysis?.local)
+  } else if (analysis?.local) {
     note = (
       <div className="note info">
         <p>{t('localOnly')}</p>
       </div>
     );
+  }
 
   return (
     <>

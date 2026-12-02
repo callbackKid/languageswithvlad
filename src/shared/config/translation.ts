@@ -17,7 +17,9 @@ export const translationFallback = (
   translateTo: UiLanguage,
   uiLanguage: UiLanguage
 ): UiLanguage => {
-  if (uiLanguage !== translateTo) return uiLanguage;
+  if (uiLanguage !== translateTo) {
+    return uiLanguage;
+  }
   return translateTo === 'en' ? 'ru' : 'en';
 };
 

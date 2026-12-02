@@ -9,11 +9,17 @@ import { notionIdFrom } from './source';
 export const docIdFrom = (input: string): string | null => {
   const text = input.trim();
   const notion = notionIdFrom(text);
-  if (notion) return notion;
-  if (/^notion-[0-9a-f]{32}$/.test(text)) return text;
+  if (notion) {
+    return notion;
+  }
+  if (/^notion-[0-9a-f]{32}$/.test(text)) {
+    return text;
+  }
   // same bounds as the server, which rejects anything longer
   const match = text.match(/\/d\/([a-zA-Z0-9_-]{20,100})(?![a-zA-Z0-9_-])/);
-  if (match?.[1]) return match[1];
+  if (match?.[1]) {
+    return match[1];
+  }
   return /^[a-zA-Z0-9_-]{20,100}$/.test(text) ? text : null;
 };
 
@@ -104,9 +110,14 @@ export const withoutReport = (body: string): string => {
   const kept: string[] = [];
   let inReport = false;
   for (const line of body.split('\n')) {
-    if (line.startsWith('📝') || line.startsWith('❓')) inReport = true;
-    else if (inReport && !(line.trim() && REPORT_LINE.test(line))) inReport = false;
-    if (!inReport) kept.push(line);
+    if (line.startsWith('📝') || line.startsWith('❓')) {
+      inReport = true;
+    } else if (inReport && !(line.trim() && REPORT_LINE.test(line))) {
+      inReport = false;
+    }
+    if (!inReport) {
+      kept.push(line);
+    }
   }
   return kept.join('\n');
 };
@@ -132,13 +143,17 @@ const comparable = (text: string) =>
 const starredWords = (body: string): Set<string> => {
   const starred = new Set<string>();
   for (const line of body.split('\n')) {
-    if (!KEY_MARK.test(line)) continue;
+    if (!KEY_MARK.test(line)) {
+      continue;
+    }
     const text = line
       .replace(KEY_MARKS, '')
       .replace(/^\s*[-*•]\s*/, '')
       .trim();
     const head = comparable(text.split(/\s+[-—–=]\s+|\s*\[/)[0] ?? '');
-    if (head) starred.add(head);
+    if (head) {
+      starred.add(head);
+    }
   }
   return starred;
 };
@@ -147,7 +162,9 @@ const starredWords = (body: string): Set<string> => {
     analysis kept from before the star was added, or one with a corrected spelling, may miss it. */
 export const markKeyWords = (words: Word[], body: string): Word[] => {
   const starred = starredWords(body);
-  if (!starred.size) return words;
+  if (!starred.size) {
+    return words;
+  }
   return words.map((word) =>
     word.key || !starred.has(comparable(word.fr)) ? word : { ...word, key: true }
   );
@@ -181,7 +198,9 @@ export const localParse = (body: string, language: Language = 'fr'): Analysis =>
       .trim();
     const { text, tr } = splitTranscription(line);
     line = text;
-    if (!line) continue;
+    if (!line) {
+      continue;
+    }
     let fr = '',
       ru = '';
     const [, left = '', right = ''] = line.match(/^(.+?)\s+[-—–=]\s+(.+)$/) ?? [];
@@ -194,9 +213,13 @@ export const localParse = (body: string, language: Language = 'fr'): Analysis =>
       ru = russian;
     }
     fr = fr.replace(/[-—–=\s]+$/, '').trim();
-    if (!fr || fr.length > 40 || /\d/.test(fr)) continue;
+    if (!fr || fr.length > 40 || /\d/.test(fr)) {
+      continue;
+    }
     const identity = fr.toLowerCase();
-    if (seen.has(identity)) continue;
+    if (seen.has(identity)) {
+      continue;
+    }
     seen.add(identity);
     words.push({
       fr,

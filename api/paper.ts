@@ -34,17 +34,23 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     !onlyPost(request, response) ||
     !checkAccess(request, response) ||
     !checkRateLimit(request, response, 'ai')
-  )
+  ) {
     return;
+  }
   const kind: unknown = request.body?.kind;
   try {
     const data = typeof request.body?.data === 'string' ? request.body.data : '';
     if (kind === 'textbook' || (kind === 'exercises' && data)) {
-      if (!data) return response.status(400).json({ error: 'nothing_sent' });
-      if (data.length > MAX_PDF_BASE64_LENGTH)
+      if (!data) {
+        return response.status(400).json({ error: 'nothing_sent' });
+      }
+      if (data.length > MAX_PDF_BASE64_LENGTH) {
         return response.status(413).json({ error: 'too_long' });
+      }
       // a real PDF starts with "%PDF", which is "JVBERi" in base64
-      if (!data.startsWith('JVBERi')) return response.status(400).json({ error: 'not_pdf' });
+      if (!data.startsWith('JVBERi')) {
+        return response.status(400).json({ error: 'not_pdf' });
+      }
       const prompt =
         kind === 'textbook'
           ? textbookPrompt(asLevels(request.body?.levels), asTranslationRequest(request.body))
@@ -55,11 +61,14 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
           await claudeJSON(prompt, { model: MODEL, maxTokens: LONG_PAPER_TOKENS, pdfs: [data] })
         );
     }
-    if (kind !== 'underlined' && kind !== 'handwritten' && kind !== 'exercises')
+    if (kind !== 'underlined' && kind !== 'handwritten' && kind !== 'exercises') {
       return response.status(400).json({ error: 'bad_request' });
+    }
 
     const images = readImages(request.body, kind === 'underlined' ? 1 : MAX_HANDWRITTEN_PAGES);
-    if (images instanceof HttpError) return fail(response, images);
+    if (images instanceof HttpError) {
+      return fail(response, images);
+    }
     const prompt =
       kind === 'handwritten'
         ? transcribePrompt(images.length)

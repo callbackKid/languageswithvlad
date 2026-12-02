@@ -42,12 +42,16 @@ const PrepareCard = ({
   // one mark per lesson time, so the next lesson starts unmarked
   const doneKey = upcoming ? `prepared:${docId}:${upcoming.start.getTime()}` : '';
   const [done, setDone] = useState(() => !!doneKey && !!load<boolean>(doneKey));
-  if (!upcoming || !upcoming.hasTime) return null;
+  if (!upcoming || !upcoming.hasTime) {
+    return null;
+  }
   const until = upcoming.start.getTime() - Date.now();
-  if (until <= 0 || until > AHEAD) return null;
+  if (until <= 0 || until > AHEAD) {
+    return null;
+  }
 
   const words = lessonWords(lesson, bank, hasClaude);
-  if (revising)
+  if (revising) {
     return (
       <section className={`${styles['home-card']} exercise`}>
         <WordQuiz
@@ -62,6 +66,7 @@ const PrepareCard = ({
         />
       </section>
     );
+  }
 
   const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(
     upcoming.start

@@ -142,7 +142,9 @@ const findTenses = (text: string): { tenses: Tense[]; rest: string } => {
       const pattern = new RegExp(`(?<!\\p{L})${fold(name)}(?!\\p{L})`, 'u');
       const match = pattern.exec(free);
       const tense = names[name];
-      if (!match || !tense) continue;
+      if (!match || !tense) {
+        continue;
+      }
       found.add(tense);
       spans.push([match.index, match.index + match[0].length]);
       free =
@@ -152,8 +154,9 @@ const findTenses = (text: string): { tenses: Tense[]; rest: string } => {
     }
   }
   let rest = source;
-  for (const [start, end] of spans)
+  for (const [start, end] of spans) {
     rest = rest.slice(0, start) + ' '.repeat(end - start) + rest.slice(end);
+  }
   return { tenses: [...found], rest };
 };
 const WRITING =
@@ -206,17 +209,28 @@ const readVerbs = (text: string): { verbs: string[]; tenses: Tense[] } => {
 export const readItem = (text: string): HomeworkItem => {
   const reference = LESSON_REFERENCE.exec(text.normalize('NFC'));
   const lessonNumber = Number(reference?.[1] ?? reference?.[2]) || undefined;
-  if (GAPS.test(text)) return { text, kind: 'gaps', lessonNumber };
-  if (TRANSLATION_FIRST.test(text) || VOCABULARY_TO_TRANSLATE.test(text))
+  if (GAPS.test(text)) {
+    return { text, kind: 'gaps', lessonNumber };
+  }
+  if (TRANSLATION_FIRST.test(text) || VOCABULARY_TO_TRANSLATE.test(text)) {
     return { text, kind: 'writing' };
+  }
   if (VERBS.test(text)) {
     const { verbs, tenses } = readVerbs(text);
-    if (verbs.length) return { text, kind: 'verbs', verbs, tenses };
+    if (verbs.length) {
+      return { text, kind: 'verbs', verbs, tenses };
+    }
   }
   // "mots de la leçon 6 — surtout : la phrase": a words task, whatever its words are
-  if (WORDS_FIRST.test(text)) return { text, kind: 'words', lessonNumber };
-  if (WRITING.test(text)) return { text, kind: 'writing' };
-  if (WORDS.test(text)) return { text, kind: 'words', lessonNumber };
+  if (WORDS_FIRST.test(text)) {
+    return { text, kind: 'words', lessonNumber };
+  }
+  if (WRITING.test(text)) {
+    return { text, kind: 'writing' };
+  }
+  if (WORDS.test(text)) {
+    return { text, kind: 'words', lessonNumber };
+  }
   return { text, kind: 'other' };
 };
 
@@ -226,15 +240,23 @@ export const homeworkItems = (body: string): string[] => {
   let items: string[] = [];
   lines.forEach((line, index) => {
     const isHeading = LABEL_HEADING.test(line);
-    if (!isHeading && !LABEL.test(line)) return;
+    if (!isHeading && !LABEL.test(line)) {
+      return;
+    }
     const listed: string[] = [];
     for (const next of lines.slice(index + 1)) {
-      if (!LIST_ITEM.test(next)) break;
+      if (!LIST_ITEM.test(next)) {
+        break;
+      }
       const item = next.replace(LIST_ITEM, '').trim();
-      if (item) listed.push(item);
+      if (item) {
+        listed.push(item);
+      }
     }
     // a heading counts only with a list under it: a line that just says "Devoirs" is no block
-    if (isHeading && !listed.length) return;
+    if (isHeading && !listed.length) {
+      return;
+    }
     // a newer block in the same lesson replaces an older one
     const inline = isHeading
       ? []
@@ -275,7 +297,9 @@ export const homeworkLeft = (
   done: string[]
 ): { left: number; total: number } | null => {
   const items = homeworkItems(body);
-  if (!items.length) return null;
+  if (!items.length) {
+    return null;
+  }
   return { left: items.filter((item) => !isTaskDone(done, item)).length, total: items.length };
 };
 
@@ -283,7 +307,9 @@ export const homeworkLeft = (
     older lesson is left out, since that lesson has happened since. */
 export const findHomework = (lessons: Lesson[]): Homework | null => {
   const lesson = lessons[lessons.length - 1];
-  if (!lesson) return null;
+  if (!lesson) {
+    return null;
+  }
   const items = homeworkItems(lesson.body);
   return items.length ? { lesson, items: items.map(readItem) } : null;
 };

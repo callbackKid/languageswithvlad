@@ -50,8 +50,11 @@ const Practice = ({ bank, hasClaude }: { bank: Bank; hasClaude: boolean }) => {
   const toggle = (key: string) =>
     setSelectedLessons((previous) => {
       const updated = new Set(previous ?? ready.map((lesson) => lesson.key));
-      if (updated.has(key)) updated.delete(key);
-      else updated.add(key);
+      if (updated.has(key)) {
+        updated.delete(key);
+      } else {
+        updated.add(key);
+      }
       return updated.size === ready.length ? null : updated;
     });
   // a new selection starts the word list and verb list afresh
