@@ -19,7 +19,6 @@ export {
   readLessonLanguage,
   useBank,
   usePreparedLesson,
-  verbLanguageOf,
 } from './model/bank';
 export { useLessonOn, useLiveSync } from './model/liveSync';
 export {

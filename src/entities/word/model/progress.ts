@@ -121,6 +121,9 @@ const readWithPending = (id: string): Progress => {
 // A word's key in saved progress. Saved in students' browsers: never change it.
 export const wordKey = (fr: string) =>
   fr.toLowerCase().replace(/[’`ʼ]/g, "'").replace(/\s+/g, ' ').trim();
+// Language-scoped word identity so identically spelled words in different languages stay distinct.
+export const wordIdentity = (word: Pick<Word, 'fr' | 'language'>) =>
+  `${word.language ?? 'fr'}:${wordKey(word.fr)}`;
 // A verb form's key in saved progress. Saved in students' browsers: never change it.
 export const formKey = (infinitive: string, tense: string, person: string, negative = false) =>
   `${infinitive.toLowerCase()}|${tense}|${person}${negative ? '|ne' : ''}`;

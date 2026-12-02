@@ -1,5 +1,3 @@
-import './Discuss.css';
-
 import { useState } from 'react';
 
 import { type Bank, GrammarRuleBox } from '@/entities/lesson';
@@ -22,6 +20,7 @@ import WaitingFact from '@/shared/ui/WaitingFact';
 
 import { normalizeDiscussion } from '../model/normalize';
 import { type Discussion } from '../model/types';
+import styles from './Discuss.module.css';
 
 const CUSTOM = '__custom';
 // the student's own topic; the server cuts it at the same length (api/discussion.ts)
@@ -314,7 +313,7 @@ const TopicSelect = ({
 }) => {
   const { t } = useTranslation(talk);
   return (
-    <label className={'discuss-field' + (dimmed ? ' dimmed' : '')}>
+    <label className={styles['discuss-field'] + (dimmed ? ` ${styles.dimmed}` : '')}>
       <span>{label}</span>
       <Select value={value} onChange={(event) => onChange(event.target.value)}>
         {noneLabel !== undefined && <option value="">{noneLabel}</option>}
@@ -460,13 +459,13 @@ const Discuss = ({
       ) : (
         <>
           <form
-            className="discuss-form"
+            className={styles['discuss-form'] + (embedded ? ` ${styles.embedded}` : '')}
             onSubmit={(event) => {
               event.preventDefault();
               void generate();
             }}
           >
-            <label className="discuss-field">
+            <label className={styles['discuss-field']}>
               <span>{t('language')}</span>
               <Select
                 value={language}
@@ -488,7 +487,7 @@ const Discuss = ({
                 ))}
               </Select>
             </label>
-            <div className="discuss-field">
+            <div className={styles['discuss-field']}>
               <span>{t('level')}</span>
               <Segmented label={t('level')}>
                 {LEVELS.map((level) => (
@@ -523,11 +522,11 @@ const Discuss = ({
               onChange={(value) => update({ grammar: value })}
               onCustom={(value) => update({ customGrammar: value })}
             />
-            <div className="discuss-field discuss-own">
+            <div className={`${styles['discuss-field']} ${styles['discuss-own']}`}>
               <label htmlFor="discuss-own-topic">
                 <span>{t('ownTopic')}</span>
               </label>
-              <div className="discuss-own-input">
+              <div className={styles['discuss-own-input']}>
                 <Input
                   id="discuss-own-topic"
                   type="text"
@@ -565,13 +564,17 @@ const Discuss = ({
           )}
 
           {discussion && state !== 'loading' && (
-            <article className="discussion">
-              <p className="discussion-question" lang={language}>
+            <article className={styles.discussion}>
+              <p className={styles['discussion-question']} lang={language}>
                 {discussion.question} <Speak text={discussion.question} language={language} />
               </p>
               {discussion.ru &&
                 (showTranslation ? (
-                  <p className="discussion-ru" data-no-word-actions lang={discussion.translatedTo}>
+                  <p
+                    className={styles['discussion-ru']}
+                    data-no-word-actions
+                    lang={discussion.translatedTo}
+                  >
                     {discussion.ru}
                   </p>
                 ) : (
@@ -580,10 +583,10 @@ const Discuss = ({
                   </Button>
                 ))}
 
-              <div className="discussion-grid">
+              <div className={styles['discussion-grid']}>
                 {discussion.followUps.length > 0 && (
                   <section>
-                    <SectionTitle className="discussion-section-title">
+                    <SectionTitle className={styles['discussion-section-title']}>
                       {t('keepGoing')}
                     </SectionTitle>
                     <ul lang={language}>
@@ -595,16 +598,16 @@ const Discuss = ({
                 )}
                 {discussion.starters.length > 0 && (
                   <section>
-                    <SectionTitle className="discussion-section-title">
+                    <SectionTitle className={styles['discussion-section-title']}>
                       {t('startWith')}
                     </SectionTitle>
-                    <ul className="starters" lang={language}>
+                    <ul className={styles.starters} lang={language}>
                       {discussion.starters.map((starter) => (
                         <li key={starter}>{starter}</li>
                       ))}
                     </ul>
                     {discussion.grammarTip && (
-                      <p className="grammar-tip" lang={uiLanguage}>
+                      <p className={styles['grammar-tip']} lang={uiLanguage}>
                         {discussion.grammarTip}
                       </p>
                     )}
@@ -624,10 +627,10 @@ const Discuss = ({
 
               {discussion.vocabulary.length > 0 && (
                 <section>
-                  <SectionTitle className="discussion-section-title">
+                  <SectionTitle className={styles['discussion-section-title']}>
                     {t('usefulWords')}
                   </SectionTitle>
-                  <ul className="discussion-words">
+                  <ul className={styles['discussion-words']}>
                     {discussion.vocabulary.map((item) => (
                       <li key={item.word}>
                         <span className="fr" lang={language}>

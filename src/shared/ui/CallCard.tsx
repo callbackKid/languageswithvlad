@@ -1,9 +1,8 @@
-import './CallCard.css';
-
 import { type ReactNode, useId, useState } from 'react';
 
 import { loadTexts, save } from '@/shared/lib/storage';
 
+import styles from './CallCard.module.css';
 import { Button } from './controls';
 
 // the ids of the folded cards, kept on this device for every lesson
@@ -38,17 +37,19 @@ const CallCard = ({
   };
 
   return (
-    <section className={`call-card ${className}${isFolded ? ' folded' : ''}`.trim()}>
-      <div className="call-card-head">
+    <section
+      className={`${styles['call-card']} ${className}${isFolded ? ` ${styles.folded}` : ''}`.trim()}
+    >
+      <div className={styles['call-card-head']}>
         <h2>
           <Button
             variant="unstyled"
-            className="fold-button"
+            className={styles['fold-button']}
             aria-expanded={!isFolded}
             aria-controls={bodyId}
             onClick={toggle}
           >
-            <span className="fold-mark" aria-hidden="true">
+            <span className={styles['fold-mark']} aria-hidden="true">
               ▾
             </span>
             {title}
@@ -56,7 +57,7 @@ const CallCard = ({
         </h2>
         {!isFolded && actions}
       </div>
-      <div id={bodyId} className="call-card-body" hidden={isFolded}>
+      <div id={bodyId} className={styles['call-card-body']} hidden={isFolded}>
         {children}
       </div>
     </section>

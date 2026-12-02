@@ -1,13 +1,19 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { type Conjugation, type VerbRef, normalizeConjugation } from '@/entities/verb/@x/lesson';
-import { type Pair, type Word, wordKey } from '@/entities/word/@x/lesson';
+import {
+  type Conjugation,
+  type VerbRef,
+  normalizeConjugation,
+  verbIdentity,
+  verbKey,
+  verbLanguageOf,
+} from '@/entities/verb/@x/lesson';
+import { type Pair, type Word, wordIdentity } from '@/entities/word/@x/lesson';
 import { api } from '@/shared/api';
 import {
   type Language,
   type VerbLanguage,
   getSettings,
-  isVerbLanguage,
   resolveTranslationLanguage,
   translationFallback,
   translationLanguage,
@@ -38,12 +44,8 @@ export const conjugationKey = (
   translation: UiLanguage
 ) =>
   (language === 'fr' ? 'conj:' : `conj:${language}:`) +
-  infinitive.toLowerCase() +
+  verbKey(infinitive) +
   (translation === 'ru' ? '' : ':' + translation);
-
-// The language of a verb's tables: its lesson's, French for a verb saved before others had any.
-export const verbLanguageOf = (verb: VerbRef): VerbLanguage =>
-  isVerbLanguage(verb.language) ? verb.language : 'fr';
 
 /** Cached analysis for translateTo (falling back to uiLanguage when the lesson is in translateTo),
     with transcriptions moved out of older entries. */
@@ -128,14 +130,14 @@ const collectVocabulary = (
     }
     // The same spelling can occur in different languages.
     for (const word of lessonWords) {
-      const identity = `${language}:${wordKey(word.fr)}`;
+      const identity = wordIdentity({ fr: word.fr, language });
       if (!seenWords.has(identity)) {
         seenWords.add(identity);
         words.push({ ...word, lesson, language });
       }
     }
     for (const verb of lessonVerbs) {
-      const identity = `${language}:${verb.inf.toLowerCase()}`;
+      const identity = verbIdentity({ inf: verb.inf, language });
       if (!seenVerbs.has(identity)) {
         seenVerbs.add(identity);
         verbs.push({ ...verb, lesson, language });

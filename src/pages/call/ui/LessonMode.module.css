@@ -26,16 +26,6 @@
   display: none;
 }
 
-/* the discussion question in lesson mode: the card already frames it, so the form has no frame */
-.discuss-card :global(.discuss-form) {
-  margin-top: 12px;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-.discuss-card :global(.discuss-form):last-child {
-  margin-bottom: 0;
-}
 .call-notes textarea:global(.notes) {
   min-height: 420px;
   margin-top: 4px;
@@ -98,6 +88,13 @@
 .written-homework summary :global(.count) {
   font-size: 14px;
   color: var(--muted);
+}
+.written-answer {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 @media (max-width: 860px) {

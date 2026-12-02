@@ -1,5 +1,3 @@
-import './WritingTask.css';
-
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import {
@@ -22,6 +20,8 @@ import { Button, Textarea } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
+import styles from './WritingTask.module.css';
+
 // The corrected text with every fix marked, in order.
 const markFixes = (corrected: string, check: WritingCheck): ReactNode[] => {
   const parts: ReactNode[] = [];
@@ -42,15 +42,15 @@ const markFixes = (corrected: string, check: WritingCheck): ReactNode[] => {
 export const WritingResult = ({ check, language }: { check: WritingCheck; language: Language }) => {
   const { t } = useTranslation(homeworkText);
   return (
-    <div className="writing-result">
+    <div className={styles['writing-result']}>
       <h3>{t('corrected')}</h3>
-      <p className="writing-corrected" lang={language}>
+      <p className={styles['writing-corrected']} lang={language}>
         {markFixes(check.corrected, check)}
       </p>
       {check.mistakes.length ? (
         <>
           <h3>{t('mistakesTitle', { count: check.mistakes.length })}</h3>
-          <ul className="writing-mistakes">
+          <ul className={styles['writing-mistakes']}>
             {check.mistakes.map((mistake, index) => (
               <li key={index}>
                 <span lang={language}>
@@ -58,7 +58,7 @@ export const WritingResult = ({ check, language }: { check: WritingCheck; langua
                   {mistake.wrong && mistake.right && ' → '}
                   {mistake.right && <ins>{mistake.right}</ins>}
                 </span>
-                {mistake.why && <span className="why">{mistake.why}</span>}
+                {mistake.why && <span className={styles.why}>{mistake.why}</span>}
               </li>
             ))}
           </ul>
@@ -66,7 +66,7 @@ export const WritingResult = ({ check, language }: { check: WritingCheck; langua
       ) : (
         <p className="feedback ok">{t('noMistakes')}</p>
       )}
-      {check.comment && <p className="writing-comment">{check.comment}</p>}
+      {check.comment && <p className={styles['writing-comment']}>{check.comment}</p>}
     </div>
   );
 };
@@ -167,7 +167,7 @@ const WritingTask = ({
       <ExerciseHead title={task} onClose={onClose} closeLabel={t('backToHomework')} />
       <p className="hint">{t('writeHint')}</p>
       <Textarea
-        className="notes writing-text"
+        className={`notes ${styles['writing-text']}`}
         lang={language}
         value={writing.text}
         aria-label={t('yourAnswer')}

@@ -5,7 +5,7 @@
   align-items: center;
   margin-bottom: 18px;
 }
-.ex-bar .hint {
+.ex-bar :global(.hint) {
   font-size: 13px;
   color: var(--muted);
   margin-left: 4px;
@@ -67,7 +67,7 @@
   overflow-wrap: anywhere;
 }
 /* two classes, so it wins over .btn.ghost's colour; --accent-text is the blue meant for text */
-.btn.word-group-exercise {
+.word-group-exercise:global(.btn) {
   font-size: 13px;
   font-weight: 600;
   color: var(--accent-text);
@@ -80,7 +80,7 @@
   content: '▶ ';
   font-size: 10px;
 }
-.word-group-name .count {
+.word-group-name :global(.count) {
   margin-left: 6px;
   font-weight: 500;
 }
@@ -115,17 +115,17 @@
   transform: translateY(2px);
   flex: none;
 }
-.word .fr {
+.word :global(.fr) {
   font-family: var(--serif);
   font-size: 17px;
 }
-.word .ru {
+.word :global(.ru) {
   color: var(--muted);
   font-size: 14px;
   margin-left: auto;
   text-align: right;
 }
-.word .added {
+.word :global(.added) {
   color: var(--margin);
   font-size: 12px;
   margin-left: 2px;

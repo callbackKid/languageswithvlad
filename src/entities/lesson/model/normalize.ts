@@ -1,5 +1,5 @@
-import { type VerbRef } from '@/entities/verb/@x/lesson';
-import { type Pair, type Word, withTranscription } from '@/entities/word/@x/lesson';
+import { type VerbRef, verbKey } from '@/entities/verb/@x/lesson';
+import { type Pair, type Word, withTranscription, wordKey } from '@/entities/word/@x/lesson';
 import { asLanguage } from '@/shared/config';
 import { asArray, asObject, asTexts } from '@/shared/lib/json';
 import { asText } from '@/shared/lib/util';
@@ -80,9 +80,10 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
         ...(word.key === true && { key: true }),
       })
     )
-    .filter(
-      (word) => word.fr && !seen.has(word.fr.toLowerCase()) && !!seen.add(word.fr.toLowerCase())
-    );
+    .filter((word) => {
+      const key = wordKey(word.fr);
+      return word.fr && !seen.has(key) && !!seen.add(key);
+    });
   const pairs: Pair[] = asArray(data.pairs)
     .map(asObject)
     .map((pair) => ({
@@ -95,12 +96,10 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
   const verbs: VerbRef[] = asArray(data.verbs)
     .map(asObject)
     .map((verb) => ({ inf: asText(verb.inf), ru: asText(verb.ru) }))
-    .filter(
-      (verb) =>
-        verb.inf &&
-        !seenVerbs.has(verb.inf.toLowerCase()) &&
-        !!seenVerbs.add(verb.inf.toLowerCase())
-    );
+    .filter((verb) => {
+      const key = verbKey(verb.inf);
+      return verb.inf && !seenVerbs.has(key) && !!seenVerbs.add(key);
+    });
   // An empty list is a real answer (a lesson without vocabulary); a missing one means the reply was malformed.
   if (!Array.isArray(data.words)) {
     throw new Error('malformed');

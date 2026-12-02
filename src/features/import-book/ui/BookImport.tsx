@@ -1,5 +1,3 @@
-import './BookImport.css';
-
 import { useState } from 'react';
 
 import { type BookPart, BOOK_PARTS, api, ApiError } from '@/shared/api';
@@ -9,6 +7,8 @@ import { asObjectText } from '@/shared/lib/json';
 import { extractPages, pdfPageCount } from '@/shared/lib/pdf';
 import { Button, Input, Textarea } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
+
+import styles from './BookImport.module.css';
 
 // keep in step with MAX_HANDWRITTEN_PAGES in api/paper.ts
 const MAX_PHOTOS = 4;
@@ -113,7 +113,7 @@ const BookImport = ({
   };
 
   return (
-    <section className="book-import">
+    <section className={styles['book-import'] + (embedded ? ` ${styles.embedded}` : '')}>
       {!embedded && <h2>{t('importBook')}</h2>}
       {!docWriter ? (
         <p className="hint">{commonText.t('docWriterMissing')}</p>
@@ -121,7 +121,7 @@ const BookImport = ({
         <>
           <p className="hint">{t('importBookHint', { count: MAX_PHOTOS })}</p>
           {(step === 'idle' || step === 'done') && (
-            <fieldset className="book-parts">
+            <fieldset className={styles['book-parts']}>
               <legend>{t('takeFromPage')}</legend>
               {BOOK_PARTS.map((part) => (
                 <label key={part} className="check">
@@ -218,7 +218,7 @@ const BookImport = ({
             <>
               <p className="hint">{t('checkBook')}</p>
               <Textarea
-                className="notes book-text"
+                className={`notes ${styles['book-text']}`}
                 value={text}
                 aria-label={t('importBook')}
                 onChange={(event) => setText(event.target.value)}

@@ -270,7 +270,7 @@ const WrittenHomework = ({ lesson, docId }: { lesson: Lesson | null; docId: stri
           {writing.check ? (
             <WritingResult check={writing.check} language={language} />
           ) : (
-            <p className="writing-corrected" lang={language}>
+            <p className={styles['written-answer']} lang={language}>
               {writing.text}
             </p>
           )}
@@ -337,7 +337,7 @@ const BookCard = ({
 const DiscussCard = ({ bank, hasClaude }: { bank: Bank; hasClaude: boolean }) => {
   const { t } = useTranslation(talk);
   return (
-    <CallCard id="discuss" title={t('discussTitle')} className={styles['discuss-card']}>
+    <CallCard id="discuss" title={t('discussTitle')}>
       <Discuss bank={bank} hasClaude={hasClaude} embedded />
     </CallCard>
   );

@@ -9,7 +9,17 @@
   background: var(--surface);
   margin-bottom: 20px;
 }
-.discuss-form .row-actions {
+/* In lesson mode the surrounding card already frames the form. */
+.discuss-form.embedded {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.discuss-form.embedded:last-child {
+  margin-bottom: 0;
+}
+.discuss-form :global(.row-actions) {
   grid-column: 1 / -1;
   margin: 0;
 }
@@ -37,9 +47,34 @@
   color: var(--text);
   max-width: 100%;
 }
-.discuss-field .seg {
+.discuss-field select {
+  padding-right: 30px;
+}
+.discuss-field.dimmed select {
+  opacity: 0.5;
+}
+.discuss-field :global(.seg) {
   align-self: flex-start;
   flex-wrap: wrap;
+}
+
+.discuss-own {
+  grid-column: 1 / -1;
+}
+.discuss-own label > span {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.discuss-own-input {
+  display: flex;
+  gap: 6px;
+}
+.discuss-own-input input {
+  flex: 1;
+  min-width: 0;
 }
 
 .discussion {
@@ -111,43 +146,15 @@
   border-bottom: 1px solid var(--line);
   padding: 4px 0;
 }
-.discussion-words .fr {
+.discussion-words :global(.fr) {
   flex: none;
   max-width: 60%;
   font-family: var(--serif);
   font-size: 16px;
   color: var(--ink);
 }
-.discussion-words .ru {
+.discussion-words :global(.ru) {
   flex: 1;
   color: var(--muted);
   font-size: 14px;
-}
-
-.discuss-own label > span {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-}
-
-.discuss-own-input {
-  display: flex;
-  gap: 6px;
-}
-.discuss-own-input input {
-  flex: 1;
-  min-width: 0;
-}
-
-.discuss-own {
-  grid-column: 1 / -1;
-}
-
-.discuss-field select {
-  padding-right: 30px;
-}
-.discuss-field.dimmed select {
-  opacity: 0.5;
 }

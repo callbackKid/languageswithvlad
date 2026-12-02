@@ -3,6 +3,12 @@
   padding-top: 18px;
   border-top: 1px solid var(--line);
 }
+/* In lesson mode the surrounding card already provides the frame. */
+.book-import.embedded {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 /* what to take from the book's pages: exercises, the text, the grammar */
 .book-parts {
   display: flex;
@@ -19,7 +25,7 @@
   padding: 0;
   font-weight: 600;
 }
-.book-parts .check {
+.book-parts :global(.check) {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -31,13 +37,7 @@
   font-size: 16px;
 }
 
-/* In lesson mode the call card provides the frame. */
-.call-card .book-import {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 0;
-}
-textarea.notes.book-text {
+.book-text:global(.notes) {
   min-height: 260px;
   margin-top: 8px;
 }

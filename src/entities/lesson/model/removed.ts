@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
+import { verbKey } from '@/entities/verb/@x/lesson';
 import { wordKey } from '@/entities/word/@x/lesson';
 import { load, save } from '@/shared/lib/storage';
 
@@ -49,9 +50,6 @@ const publish = (next: Removed) => {
   save(KEY, next);
   listeners.forEach((listener) => listener());
 };
-
-// How a verb is kept in the list: its infinitive in lower case.
-const verbKey = (infinitive: string) => infinitive.trim().toLowerCase();
 
 const removeFrom = (kind: RemovedKind, lessonKey: string, key: string) => {
   const list = current[kind][lessonKey] ?? [];

@@ -1,0 +1,113 @@
+import {
+  type Word,
+  LEARNED_STREAK,
+  Transcription,
+  useProgressValue,
+  wordKey,
+} from '@/entities/word';
+import { Star } from '@/features/star-word';
+import { type UiLanguage, exercises, useTranslation } from '@/shared/i18n';
+import { IconButton, Input } from '@/shared/ui/controls';
+import InlineConfirm from '@/shared/ui/InlineConfirm';
+import Speak from '@/shared/ui/Speak';
+
+import KeyBadge from './KeyBadge';
+import styles from './WordsTab.module.css';
+
+// How close a word on Words to learn is to leaving it: ●●○ for 2 right answers in a row of the 3 needed.
+const LearnProgress = ({ word }: { word: Word }) => {
+  const { t } = useTranslation(exercises);
+  const identity = wordKey(word.fr);
+  const streak = useProgressValue(({ words }) =>
+    Math.min(words[identity]?.streak ?? 0, LEARNED_STREAK)
+  );
+  const label = t('learnProgress', { count: streak, total: LEARNED_STREAK });
+  return (
+    <span className={styles['learn-progress']} role="img" aria-label={label} data-tooltip={label}>
+      {'●'.repeat(streak) + '○'.repeat(LEARNED_STREAK - streak)}
+    </span>
+  );
+};
+
+// One selectable vocabulary row with speech, star, optional progress dots, and optional removal.
+const WordRow = ({
+  word,
+  picked,
+  translationLanguage,
+  showProgress,
+  canRemove,
+  isRemoving,
+  onToggle,
+  onToggleRemove,
+  onConfirmRemove,
+  onCancelRemove,
+}: {
+  word: Word;
+  picked: boolean;
+  translationLanguage: UiLanguage;
+  showProgress: boolean;
+  canRemove: boolean;
+  isRemoving: boolean;
+  onToggle: () => void;
+  onToggleRemove: () => void;
+  onConfirmRemove: () => void;
+  onCancelRemove: () => void;
+}) => {
+  const { t } = useTranslation(exercises);
+
+  return (
+    <li className={styles['word-row']}>
+      <label className={styles.word}>
+        <Input type="checkbox" checked={picked} onChange={onToggle} />
+        <span className="fr" lang={word.language ?? 'fr'}>
+          {word.fr}
+          {word.key && (
+            <>
+              {' '}
+              <KeyBadge />
+            </>
+          )}
+          {word.tr && (
+            <>
+              {' '}
+              <Transcription tr={word.tr} />
+            </>
+          )}
+        </span>
+        <span className="ru" data-no-word-actions lang={translationLanguage}>
+          {word.ru || '—'}
+          {word.added && (
+            <span className="added" data-tooltip={t('addedByClaude')}>
+              {' '}
+              ✱
+            </span>
+          )}
+        </span>
+      </label>
+      {showProgress && <LearnProgress word={word} />}
+      <Speak text={word.fr} language={word.language ?? 'fr'} />
+      <Star word={word} />
+      {canRemove && (
+        <IconButton
+          className="row-remove"
+          tooltip={t('removeWord')}
+          label={t('removeWordLabel', { word: word.fr })}
+          aria-expanded={isRemoving}
+          onClick={onToggleRemove}
+        >
+          ✕
+        </IconButton>
+      )}
+      {canRemove && isRemoving && (
+        <InlineConfirm
+          question={t('removeWordConfirm', { word: word.fr })}
+          yesLabel={t('removeWord')}
+          onYes={onConfirmRemove}
+          onNo={onCancelRemove}
+        />
+      )}
+    </li>
+  );
+};
+
+export default WordRow;

@@ -9,10 +9,10 @@
   margin: 0 0 6px;
   font-size: 17px;
 }
-.call-card .row-actions {
+.call-card :global(.row-actions) {
   margin-top: 12px;
 }
-.call-card .legend {
+.call-card :global(.legend) {
   margin-bottom: 0;
 }
 

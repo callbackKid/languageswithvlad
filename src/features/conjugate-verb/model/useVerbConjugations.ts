@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { fetchConjugation, readConjugation, verbLanguageOf } from '@/entities/lesson';
-import { type Conjugation, type VerbRef } from '@/entities/verb';
+import { fetchConjugation, readConjugation } from '@/entities/lesson';
+import { type Conjugation, type VerbRef, verbIdentity, verbLanguageOf } from '@/entities/verb';
 import { resolveTranslationLanguage, useSettings } from '@/shared/config';
 import { type UiLanguage, useUiLanguage } from '@/shared/i18n';
 
@@ -14,9 +14,6 @@ interface Entry {
   table?: Conjugation;
   request?: RequestState;
 }
-
-// Identically spelled verbs can appear side by side in mixed-language practice.
-export const verbIdentity = (verb: VerbRef) => `${verbLanguageOf(verb)}:${verb.inf.toLowerCase()}`;
 
 const tableIdentity = (verb: VerbRef, translation: UiLanguage) =>
   `${verbIdentity(verb)}:${translation}`;

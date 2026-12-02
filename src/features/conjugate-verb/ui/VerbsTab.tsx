@@ -1,17 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { removedCount, removeVerb, restore, useRemoved } from '@/entities/lesson';
 import {
-  type FormQuestion,
-  removedCount,
-  removeVerb,
-  restore,
-  useRemoved,
-  verbForms,
-  verbLanguageOf,
-} from '@/entities/lesson';
-import {
-  type Conjugation,
-  type Form,
   type VerbRef,
   type VerbSort,
   VERB_SORTS,
@@ -19,26 +9,20 @@ import {
   negate,
   sortVerbs,
   verbGroup,
+  verbIdentity,
+  verbLanguageOf,
 } from '@/entities/verb';
-import { recordForm } from '@/entities/word';
 import { ApiError } from '@/shared/api';
-import {
-  type Tense,
-  type VerbLanguage,
-  COMPOUND_PAST,
-  TENSES_BY_LANGUAGE,
-  languageOfTense,
-} from '@/shared/config';
+import { type Tense, COMPOUND_PAST, TENSES_BY_LANGUAGE } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
-import { type Grade, grade } from '@/shared/lib/grade';
 import { load, save } from '@/shared/lib/storage';
-import { keepBracketsTogether, shuffle } from '@/shared/lib/util';
-import { Button, IconButton, Input } from '@/shared/ui/controls';
-import ExerciseHead from '@/shared/ui/ExerciseHead';
-import InlineConfirm from '@/shared/ui/InlineConfirm';
+import { Button } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
-import { useVerbConjugations, verbIdentity } from '../model/useVerbConjugations';
+import { useVerbConjugations } from '../model/useVerbConjugations';
+import VerbDrill from './VerbDrill';
+import VerbList from './VerbList';
+import VerbQuiz from './VerbQuiz';
 import styles from './VerbsTab.module.css';
 
 // the order of the verb list, kept on the device for every lesson
@@ -69,8 +53,6 @@ const VerbsTab = ({
   const commonText = useTranslation(common);
   const { lookup, load: loadTable, translationOf } = useVerbConjugations(verbs, hasClaude);
   const [currentVerb, setCurrentVerb] = useState<string | null>(null);
-  // the verb whose ✕ was pressed: its row asks before taking it out
-  const [removing, setRemoving] = useState<string | null>(null);
   const [tense, setTense] = useState<Tense>('présent');
   const [isNegative, setIsNegative] = useState(false);
   const [mode, setMode] = useState<'table' | 'drill' | 'quiz'>('table');
@@ -126,7 +108,7 @@ const VerbsTab = ({
   const loaded = verbs.flatMap((verb) => lookup(verb).table ?? []);
 
   if (mode === 'quiz') {
-    return <Quiz conjugations={loaded} onClose={() => setMode('table')} />;
+    return <VerbQuiz conjugations={loaded} onClose={() => setMode('table')} />;
   }
 
   const language =
@@ -152,85 +134,29 @@ const VerbsTab = ({
 
   return (
     <>
-      {hasGroups && verbs.length > 1 && (
-        <div className={`seg ${styles['verb-sort']}`} role="group" aria-label={t('sortVerbs')}>
-          {VERB_SORTS.map((option) => (
-            <Button
-              variant="unstyled"
-              key={option}
-              aria-pressed={shownSort === option}
-              onClick={() => {
-                setSort(option);
-                save(SORT_KEY, option);
-              }}
-            >
-              {t(option === 'alphabet' ? 'sortAlphabet' : 'sortByGroup')}
-            </Button>
-          ))}
-        </div>
-      )}
-      {sections.map((section) => {
-        const name = section.group ? t('verbGroup', { n: section.group }) : t('noVerbGroup');
-        return (
-          <section
-            key={section.group ?? 'none'}
-            className={styles['verb-group']}
-            aria-label={shownSort === 'group' ? name : undefined}
-          >
-            {shownSort === 'group' && <h3 className={styles['verb-group-name']}>{name}</h3>}
-            <ul className={styles.verbs}>
-              {section.verbs.map((verb) => (
-                <li key={verbIdentity(verb)} className={styles['verb-row']}>
-                  <Button
-                    variant="unstyled"
-                    className={styles.verb}
-                    aria-pressed={currentVerb === verbIdentity(verb)}
-                    onClick={() => void open(verb)}
-                  >
-                    <span className="fr" lang={verbLanguageOf(verb)}>
-                      {verb.inf}
-                    </span>
-                    <span
-                      className="ru"
-                      data-no-word-actions
-                      lang={translationOf(verbLanguageOf(verb))}
-                    >
-                      {verb.ru}
-                    </span>
-                  </Button>
-                  {lessonKey && (
-                    <IconButton
-                      className="row-remove"
-                      tooltip={t('removeWord')}
-                      label={t('removeWordLabel', { word: verb.inf })}
-                      aria-expanded={removing === verbIdentity(verb)}
-                      onClick={() =>
-                        setRemoving(removing === verbIdentity(verb) ? null : verbIdentity(verb))
-                      }
-                    >
-                      ✕
-                    </IconButton>
-                  )}
-                  {lessonKey && removing === verbIdentity(verb) && (
-                    <InlineConfirm
-                      question={t('removeWordConfirm', { word: verb.inf })}
-                      yesLabel={t('removeWord')}
-                      onYes={() => {
-                        removeVerb(lessonKey, verb.inf);
-                        if (currentVerb === verbIdentity(verb)) {
-                          setCurrentVerb(null);
-                        }
-                        setRemoving(null);
-                      }}
-                      onNo={() => setRemoving(null)}
-                    />
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+      <VerbList
+        sections={sections}
+        hasGroups={hasGroups}
+        showSort={verbs.length > 1}
+        sort={shownSort}
+        onSort={(option) => {
+          setSort(option);
+          save(SORT_KEY, option);
+        }}
+        currentVerb={currentVerb}
+        canRemove={!!lessonKey}
+        translationOf={translationOf}
+        onOpen={open}
+        onRemove={(verb) => {
+          if (!lessonKey) {
+            return;
+          }
+          removeVerb(lessonKey, verb.inf);
+          if (currentVerb === verbIdentity(verb)) {
+            setCurrentVerb(null);
+          }
+        }}
+      />
       {restoreLink}
       <div className={`row-actions ${styles['quiz-bar']}`}>
         <Button disabled={!loaded.length} onClick={() => setMode('quiz')}>
@@ -347,7 +273,7 @@ const VerbsTab = ({
           )}
           {!rows.length && <p className="empty">{t('noTense', { tense: shownTense })}</p>}
           {rows.length > 0 && mode === 'drill' && (
-            <Drill
+            <VerbDrill
               key={shownConjugation.inf + shownTense + showNegative}
               inf={shownConjugation.inf}
               tense={shownTense}
@@ -374,258 +300,3 @@ const VerbsTab = ({
 };
 
 export default VerbsTab;
-
-const Drill = ({
-  inf,
-  tense,
-  language,
-  isNegative,
-  rows,
-  onStop,
-}: {
-  inf: string;
-  tense: Tense;
-  language: VerbLanguage;
-  isNegative: boolean;
-  rows: Form[];
-  onStop: () => void;
-}) => {
-  const { t } = useTranslation(exercises);
-  const commonText = useTranslation(common);
-  const [values, setValues] = useState<string[]>(() => rows.map(() => ''));
-  const [checked, setChecked] = useState(false);
-  const [round, setRound] = useState(0);
-  const first = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    first.current?.focus();
-  }, [round]);
-
-  const results: Grade[] = checked
-    ? rows.map((row, index) => grade(values[index] ?? '', row.f, row.p))
-    : [];
-  const score = results.filter((result) => result === 'ok').length;
-
-  return (
-    <form
-      onSubmit={(event) => {
-        event.preventDefault();
-        setChecked(true);
-        // blank rows and accent slips don't count either way
-        rows.forEach((row, index) => {
-          const result = grade(values[index] ?? '', row.f, row.p);
-          if (result === 'ok' || result === 'bad') {
-            recordForm(inf, tense, row.p, row.f, result === 'ok', isNegative);
-          }
-        });
-      }}
-    >
-      <table className="conj" lang={language}>
-        <tbody>
-          {rows.map((row, index) => {
-            const result = results[index];
-            const inputClass = result === 'empty' ? 'bad' : result || '';
-            return (
-              <tr key={index}>
-                <td className="p">{row.p}</td>
-                <td>
-                  <Input
-                    ref={index === 0 ? first : undefined}
-                    className={inputClass}
-                    value={values[index]}
-                    aria-label={row.p}
-                    autoComplete="off"
-                    autoCapitalize="off"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    readOnly={checked}
-                    onChange={(event) =>
-                      setValues((previous) =>
-                        previous.map((value, position) =>
-                          position === index ? event.target.value : value
-                        )
-                      )
-                    }
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' && index < rows.length - 1) {
-                        event.preventDefault();
-                        (
-                          event.currentTarget.closest('tbody')?.querySelectorAll('input')[
-                            index + 1
-                          ] as HTMLInputElement | undefined
-                        )?.focus();
-                      }
-                    }}
-                  />
-                  {(result === 'bad' || result === 'empty') && (
-                    <div className={`${styles.fix} bad`}>{keepBracketsTogether(row.f)}</div>
-                  )}
-                  {result === 'accent' && (
-                    <div className={`${styles.fix} accent`}>
-                      {t('mindAccents', { form: row.f })}
-                    </div>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <div className="row-actions">
-        {checked ? (
-          <>
-            <span className="score">
-              {commonText.t('scoreLine', { score, total: rows.length })}
-            </span>
-            <Button
-              variant="primary"
-              onClick={() => {
-                setValues(rows.map(() => ''));
-                setChecked(false);
-                setRound((previous) => previous + 1);
-              }}
-            >
-              {commonText.t('tryAgain')}
-            </Button>
-          </>
-        ) : (
-          <Button type="submit" variant="primary">
-            {t('checkAnswers')}
-          </Button>
-        )}
-        <Button variant="ghost" onClick={onStop}>
-          {t('showTable')}
-        </Button>
-      </div>
-    </form>
-  );
-};
-
-const makeQuiz = (conjugations: Conjugation[]): FormQuestion[] => {
-  return shuffle(conjugations.flatMap((conjugation) => verbForms(conjugation))).slice(0, 10);
-};
-
-const Quiz = ({ conjugations, onClose }: { conjugations: Conjugation[]; onClose: () => void }) => {
-  const { t } = useTranslation(exercises);
-  const commonText = useTranslation(common);
-  const [questions, setQuestions] = useState(() => makeQuiz(conjugations));
-  const [index, setIndex] = useState(0);
-  const [typed, setTyped] = useState('');
-  const [result, setResult] = useState<Grade | null>(null);
-  const [score, setScore] = useState(0);
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    input.current?.focus();
-  }, [index]);
-
-  const head = (
-    <ExerciseHead title={t('quickQuiz')} onClose={onClose} closeLabel={t('backToVerbs')}>
-      <span className="progress">
-        {Math.min(index + 1, questions.length)} / {questions.length}
-      </span>
-    </ExerciseHead>
-  );
-  const question = questions[index];
-  // past the last question: the round is over
-  if (!question) {
-    return (
-      <div className="ex">
-        {head}
-        <p className="score">{commonText.t('scoreLine', { score, total: questions.length })}</p>
-        <div className="row-actions">
-          <Button
-            variant="primary"
-            onClick={() => {
-              setQuestions(makeQuiz(conjugations));
-              setIndex(0);
-              setScore(0);
-              setTyped('');
-              setResult(null);
-            }}
-          >
-            {t('newQuiz')}
-          </Button>
-        </div>
-      </div>
-    );
-  }
-  const next = () => {
-    setIndex((previous) => previous + 1);
-    setTyped('');
-    setResult(null);
-  };
-  const questionLanguage = languageOfTense(question.t);
-  return (
-    <div className="ex">
-      {head}
-      <p className="quiz-q">
-        <b lang={questionLanguage}>{question.inf}</b>, {question.t}
-        {question.negative && `, ${commonText.t('negative')}`}
-      </p>
-      <form
-        className="quiz-input"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (result) {
-            return next();
-          }
-          const grading = grade(typed, question.f, question.p);
-          if (grading === 'empty') {
-            return;
-          }
-          setResult(grading);
-          if (grading === 'ok') {
-            setScore((previous) => previous + 1);
-          }
-          if (grading === 'ok' || grading === 'bad') {
-            recordForm(
-              question.inf,
-              question.t,
-              question.p,
-              question.f,
-              grading === 'ok',
-              question.negative
-            );
-          }
-        }}
-      >
-        <span className="p" lang={questionLanguage}>
-          {question.p}
-        </span>
-        <Input
-          ref={input}
-          lang={questionLanguage}
-          value={typed}
-          onChange={(event) => setTyped(event.target.value)}
-          readOnly={!!result}
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          aria-label={commonText.t('yourAnswer')}
-        />
-        <Button variant="primary" type="submit">
-          {result ? commonText.t('next') : commonText.t('check')}
-        </Button>
-      </form>
-      {result === 'ok' && <p className="feedback ok">{commonText.t('right')}</p>}
-      {result === 'accent' && (
-        <p className="feedback warn">
-          {commonText.rich(
-            'almostAccents',
-            { b: (chunk) => <b lang={questionLanguage}>{chunk}</b> },
-            { answer: `${question.p} ${question.f}` }
-          )}
-        </p>
-      )}
-      {result === 'bad' && (
-        <p className="feedback bad">
-          {commonText.rich(
-            'answerIs',
-            { b: (chunk) => <b lang={questionLanguage}>{chunk}</b> },
-            { answer: `${question.p} ${question.f}` }
-          )}
-        </p>
-      )}
-    </div>
-  );
-};

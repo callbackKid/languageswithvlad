@@ -14,6 +14,7 @@ export {
   topMistakes,
   useProgress,
   useProgressValue,
+  wordIdentity,
   wordKey,
 } from './model/progress';
 export { type Word } from './model/types';
