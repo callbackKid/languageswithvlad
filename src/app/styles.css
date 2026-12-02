@@ -130,6 +130,7 @@ a {
 }
 
 [hidden] {
+  /* stylelint-disable-next-line declaration-no-important -- hidden must beat flex/grid display */
   display: none !important;
 }
 

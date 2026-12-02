@@ -13,11 +13,22 @@
     "alpha-value-notation": null,
     "color-hex-length": null,
     "no-descending-specificity": null,
+    "color-named": "never",
+    "color-no-hex": true,
+    "declaration-no-important": true,
     "value-keyword-case": [
       "lower",
       {
         "ignoreProperties": ["/^--(sans|serif|display|mono)/"]
       }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/app/styles.css"],
+      "rules": {
+        "color-no-hex": null
+      }
+    }
+  ]
 }

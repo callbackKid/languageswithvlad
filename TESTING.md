@@ -19,14 +19,14 @@ Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on i
 
 ### Static checks
 
-| Check                                             | What it finds                                                                                                  | Command                                     |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| TypeScript (`strict`, `noUncheckedIndexedAccess`) | Type errors in the app and in `api/`; a text missing in one of the seven interface languages                   | `yarn typecheck`                            |
-| ESLint (`eslint.config.js`)                       | `any`, non-null `!`, `jsx-a11y`, hooks, import order, unused code, `<button>` without `type`, one-letter names | `yarn lint`, fixes: `yarn lint:fix`         |
-| Stylelint (`.stylelintrc.json`)                   | CSS and CSS Modules syntax, invalid values, duplicate selectors, redundant shorthands                          | `yarn lint:css`, fixes: `yarn lint:css:fix` |
-| Prettier (`.prettierrc.js`)                       | Formatting                                                                                                     | `yarn format:check`, fixes: `yarn format`   |
-| Steiger (`steiger.config.js`)                     | The Feature-Sliced Design layer rules: which layer and slice may import which                                  | `yarn fsd`                                  |
-| All of the above                                  |                                                                                                                | `yarn verify`                               |
+| Check                                             | What it finds                                                                                                                                                                                        | Command                                     |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| TypeScript (`strict`, `noUncheckedIndexedAccess`) | Type errors in the app and in `api/`; a text missing in one of the seven interface languages                                                                                                         | `yarn typecheck`                            |
+| ESLint (`eslint.config.js`)                       | `any`, non-null `!`, floating/misused promises, exhaustive `switch`, `jsx-a11y`, hooks, import order, unused code, `enum`, `localStorage`, HTML `title`, `<button>` without `type`, one-letter names | `yarn lint`, fixes: `yarn lint:fix`         |
+| Stylelint (`.stylelintrc.json`)                   | CSS and CSS Modules syntax, invalid values, duplicate selectors, redundant shorthands, hardcoded hex/named colours, `!important`                                                                     | `yarn lint:css`, fixes: `yarn lint:css:fix` |
+| Prettier (`.prettierrc.js`)                       | Formatting                                                                                                                                                                                           | `yarn format:check`, fixes: `yarn format`   |
+| Steiger (`steiger.config.js`)                     | The Feature-Sliced Design layer rules: which layer and slice may import which                                                                                                                        | `yarn fsd`                                  |
+| All of the above                                  |                                                                                                                                                                                                      | `yarn verify`                               |
 
 ### When they run without being asked
 

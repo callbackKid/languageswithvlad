@@ -32,11 +32,12 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 - Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`. Use named functions where a callback needs its own name, as with `forwardRef` components.
 - `strict` and `noUncheckedIndexedAccess` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`) or destructuring defaults.
-- No `any` 🤖. Data from outside (Claude, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
+- No `any` 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
 - No non-null `!` 🤖. Handle the missing case, or narrow with a check.
 - `as` only where a check on the same line or the line above proves it (`LEVELS.includes(level as Level) ? (level as Level) : …`).
 - Types are imported as types: `import type { Word }` or `import { type Word, LANGUAGES }` 🤖.
-- Unions of string literals instead of enums (`type Theme = 'system' | 'light' | 'dark'`). When the values are also needed at runtime, derive the type from an `as const` array.
+- Unions of string literals instead of enums (`type Theme = 'system' | 'light' | 'dark'`) 🤖. When the values are also needed at runtime, derive the type from an `as const` array.
+- Exhaustive `switch` statements over union types (`@typescript-eslint/switch-exhaustiveness-check`) 🤖.
 - `===` and `!==`; `== null` is allowed for "null or undefined" 🤖.
 - Always use `{ … }` braces on `if`, `else`, `for`, and `while` blocks (`curly: ['error', 'all']`) 🤖.
 - No nested ternary expressions (`no-nested-ternary`) 🤖 — use `if`/`else`, a lookup map, or a small helper.
@@ -64,14 +65,15 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - Put reusable controls such as buttons and selects in `src/shared/ui/controls/`. Import them from the folder's public API at `@/shared/ui/controls`.
 - Use `Button` for text actions and `IconButton` for icon-only actions with a localized label. Use `variant="unstyled"` for controls with their own styles, such as tabs, menu items and answer choices. Keep their ARIA attributes and keyboard handlers.
 - `Button` renders a native button with `type="button"` by default. Pass `type="submit"` for form submission.
-- A promise that is deliberately not awaited is marked: `void runSync(docId)`.
-- External links: `target="_blank" rel="noopener noreferrer"`.
+- A promise that is deliberately not awaited is marked: `void runSync(docId)` (`@typescript-eslint/no-floating-promises`, `no-misused-promises`, `await-thenable`) 🤖.
+- External links: `target="_blank" rel="noopener noreferrer"` 🤖.
+- No `dangerouslySetInnerHTML` and no components declared inside render (`react/no-danger`, `react/no-unstable-nested-components`) 🤖.
 - Load secondary pages and heavy widgets on demand with `lazy()` and wrap them in `<Suspense fallback={<PageLoading title={…} />}>` (with a `PageUnavailable` fallback when the chunk fails to load), so the startup bundle stays within `yarn perf:budget`.
-- A component that asks Claude shows `WaitingFact` while it waits and an error with a "Try again" button when it fails.
+- A component that asks Codex shows `WaitingFact` while it waits and an error with a "Try again" button when it fails.
 
 ## State and storage
 
-- `localStorage` only through `load` / `save` / `remove` in `src/shared/lib/storage.ts`. Anything read back is checked before use (see `sanitize` in `settings.ts`).
+- `localStorage` only through `load` / `save` / `remove` in `src/shared/lib/storage.ts` 🤖. Anything read back is checked before use (see `sanitize` in `settings.ts`).
 - Stores shared between pages (`settings.ts`, `entities/word/model/progress.ts`, `shared/i18n/core.tsx`) expose a hook built on `useSyncExternalStore` and plain getters for code outside React. Their snapshot is a new object whenever something changed.
 - Logic without UI is plain functions in the `lib/` and `model/` segments of a slice (`src/entities/verb/lib/negation.ts`), so it can be tested without a browser. Components call it; they don't contain parsing, grading or date arithmetic.
 
@@ -101,7 +103,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - Exported functions, components and non-obvious constants get a comment above them.
 - **A comment that fits on one line is `//`**, wherever it is: above a function, a type, a field or a line of code. `/** … */` only for a comment of several lines; a file's purpose goes in a `/* … */` block at its top. Two exceptions, where `//` doesn't work: JSX keeps `{/* … */}`, and CSS keeps `/* … */`.
 - Comments are in English and stay true: when the code changes, change or delete the comment.
-- An `eslint-disable` needs a reason on the same line, and is the last resort.
+- An `eslint-disable` needs a reason on the same line, and is the last resort; unused disable directives are errors 🤖.
 
 ## Styles
 
@@ -110,7 +112,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - When extracting or moving a UI component during a refactor, move the styles it owns beside the component in the same change. Keep styles that arrange it within a page or feature with that page or feature. Shared select styles live in `src/shared/ui/controls/Select.css`.
 - Keep styles owned by a page or feature in a `.module.css` file beside its UI, as in `src/pages/settings/ui/Settings.module.css`. Use `:global(...)` for an existing shared class only under a local selector. Keep rules for the same element together and define each selector once.
 - Rules for narrow screens and for reduced motion sit at the end of the section or module they affect. There is one phone breakpoint, `max-width: 760px`. Three others are allowed, each for one layout: lesson mode folds its two columns at 860px, the top bar gives the next lesson a row of its own at 920px, and narrow phones stretch the top bar's lesson button at 440px.
-- Colours, fonts and radii only through the CSS variables at the top (`var(--accent)`, `var(--line)`…), so both themes work. The dark values are defined once, under `:root[data-theme='dark']`; `settings.ts` and the small script in `index.html` set `data-theme`.
+- Colours, fonts and radii only through the CSS variables at the top (`var(--accent)`, `var(--line)`…), so both themes work; hardcoded hex/named colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖. The dark values are defined once, under `:root[data-theme='dark']`; `settings.ts` and the small script in `index.html` set `data-theme`.
 - Check every change in light and dark, and at phone width (390 px): nothing may scroll sideways.
 - Class names are lowercase with hyphens, named after what the element is (`lesson-link`, `next-lesson-widget`), not how it looks. A class shared by several pages has a general name (`form-field`), not the name of the first page that used it.
 - Motion respects `prefers-reduced-motion`.
@@ -120,7 +122,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 - Static JSX accessibility checks run via `eslint-plugin-jsx-a11y` 🤖 (with `jsx-a11y/no-autofocus` off for quiz/dialog focus).
 - Every input has a visible label or an `aria-label`; icon-only buttons have an `aria-label` and a `data-tooltip` (the short visible hint).
-- Tooltips use `data-tooltip`, never `title`: `TooltipLayer` shows them styled, on hover and on keyboard focus, in both themes. `title` stays only where it names something for screen readers, such as an `<iframe>`.
+- Tooltips use `data-tooltip`, never `title` on HTML elements 🤖: `TooltipLayer` shows them styled, on hover and on keyboard focus, in both themes. `title` stays only where it names something for screen readers, such as an `<iframe>`.
 - Groups of toggle buttons use `role="group"` with a label and `aria-pressed`; the current page link has `aria-current="page"`.
 - Status messages that appear on their own use `role="status"`; errors use `role="alert"`.
 

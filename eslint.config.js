@@ -10,6 +10,11 @@ import typescript from 'typescript-eslint';
 
 // The rules below are the checkable part of CODE_STYLE.md; the pre-commit hook runs them.
 export default [
+  {
+    linterOptions: {
+      reportUnusedDisableDirectives: 'error',
+    },
+  },
   javascript.configs.recommended,
   ...typescript.configs.recommended,
   react.configs.flat.recommended,
@@ -35,6 +40,40 @@ export default [
       globals: {
         ...globals.browser,
       },
+    },
+    rules: {
+      // localStorage goes only through src/shared/lib/storage.ts (CODE_STYLE.md)
+      'no-restricted-globals': [
+        'error',
+        {
+          name: 'localStorage',
+          message: 'Use load/save/remove from @/shared/lib/storage instead.',
+        },
+        {
+          name: 'sessionStorage',
+          message: 'Use @/shared/lib/storage instead of sessionStorage.',
+        },
+      ],
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'window',
+          property: 'localStorage',
+          message: 'Use load/save/remove from @/shared/lib/storage instead.',
+        },
+        {
+          object: 'window',
+          property: 'sessionStorage',
+          message: 'Use @/shared/lib/storage instead of sessionStorage.',
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/shared/lib/storage.ts'],
+    rules: {
+      'no-restricted-globals': 'off',
+      'no-restricted-properties': 'off',
     },
   },
   {
@@ -80,12 +119,48 @@ export default [
       'id-length': ['error', { min: 2, exceptions: ['t', 'a', 'b'], properties: 'never' }],
       // a <button> inside a form submits it unless it says type="button"
       'react/button-has-type': 'error',
+      'react/jsx-no-target-blank': [
+        'error',
+        { enforceDynamicLinks: 'always', allowReferrer: false },
+      ],
+      'react/no-danger': 'error',
+      'react/no-unstable-nested-components': ['error', { allowAsProps: true }],
       'react/self-closing-comp': 'error',
       'react/jsx-no-useless-fragment': ['error', { allowExpressions: true }],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'TSEnumDeclaration',
+          message: 'Use a union of string literals (or an as const array) instead of enum.',
+        },
+        {
+          selector:
+            "JSXOpeningElement[name.name=/^[a-z]/][name.name!='iframe'] > JSXAttribute[name.name='title']",
+          message: 'Use data-tooltip instead of title on HTML elements.',
+        },
+      ],
       'no-else-return': 'error',
       'no-nested-ternary': 'error',
       'object-shorthand': 'error',
       'prefer-const': 'error',
+    },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}', 'api/**/*.ts'],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      '@typescript-eslint/await-thenable': 'error',
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': [
+        'error',
+        { checksVoidReturn: { attributes: false } },
+      ],
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
     },
   },
   // last, so Prettier's formatting wins over any stylistic rule above

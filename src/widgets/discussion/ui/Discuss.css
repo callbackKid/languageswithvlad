@@ -97,9 +97,9 @@
   line-height: 1.5;
 }
 
-.discussion-words {
+.discussion .discussion-words {
   list-style: none;
-  padding: 0 !important;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 2px 24px;

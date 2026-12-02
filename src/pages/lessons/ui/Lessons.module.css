@@ -128,6 +128,7 @@ nav.lessons {
   padding: 0 4px;
   margin-left: auto;
   border-radius: 8px;
+  /* stylelint-disable-next-line color-named -- darkens --bad in both themes */
   background: color-mix(in srgb, var(--bad) 85%, black);
   color: var(--on-bad);
   font-family: var(--sans);
