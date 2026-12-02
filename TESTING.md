@@ -18,13 +18,14 @@ Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on i
 
 ### Static checks
 
-| Check                                             | What it finds                                                                                                     | Command                                   |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| TypeScript (`strict`, `noUncheckedIndexedAccess`) | Type errors in the app and in `api/`; a text missing in one of the seven interface languages                      | `yarn typecheck`                          |
-| ESLint (`eslint.config.js`)                       | `any`, non-null `!`, the rules of hooks, import order, unused code, a `<button>` without `type`, one-letter names | `yarn lint`, fixes: `yarn lint:fix`       |
-| Prettier (`.prettierrc.js`)                       | Formatting                                                                                                        | `yarn format:check`, fixes: `yarn format` |
-| Steiger (`steiger.config.js`)                     | The Feature-Sliced Design layer rules: which layer and slice may import which                                     | `yarn fsd`                                |
-| All of the above                                  |                                                                                                                   | `yarn verify`                             |
+| Check                                             | What it finds                                                                                                  | Command                                     |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| TypeScript (`strict`, `noUncheckedIndexedAccess`) | Type errors in the app and in `api/`; a text missing in one of the seven interface languages                   | `yarn typecheck`                            |
+| ESLint (`eslint.config.js`)                       | `any`, non-null `!`, `jsx-a11y`, hooks, import order, unused code, `<button>` without `type`, one-letter names | `yarn lint`, fixes: `yarn lint:fix`         |
+| Stylelint (`.stylelintrc.json`)                   | CSS and CSS Modules syntax, invalid values, duplicate selectors, redundant shorthands                          | `yarn lint:css`, fixes: `yarn lint:css:fix` |
+| Prettier (`.prettierrc.js`)                       | Formatting                                                                                                     | `yarn format:check`, fixes: `yarn format`   |
+| Steiger (`steiger.config.js`)                     | The Feature-Sliced Design layer rules: which layer and slice may import which                                  | `yarn fsd`                                  |
+| All of the above                                  |                                                                                                                | `yarn verify`                               |
 
 ### When they run without being asked
 
@@ -57,7 +58,7 @@ Vitest reuses `vite.config.ts`, so the `@/` alias and the TypeScript setup work 
 - [x] Add `yarn test` for a single run and `yarn test:watch` for watch mode.
 - [x] Put `grade.test.ts` next to `grade.ts` and import test functions from `vitest`.
 - [ ] Functions that read `localStorage` (`loadText`, `readListView`…) need a browser-like environment: add `jsdom` or `happy-dom` and put `// @vitest-environment jsdom` at the top of just those test files.
-- [ ] Check that `yarn verify` still passes with test files in `src/` (ESLint, the typecheck and Steiger all see them).
+- [x] Check that `yarn verify` still passes with test files in `src/` (ESLint, the typecheck and Steiger all see them).
 - [ ] Add `yarn test` to `yarn verify` and to `.husky/pre-commit`, so a broken test stops a commit.
 - [ ] Update `README.md` (the commands table) and `CODE_STYLE.md` (where tests live and what they are called).
 
@@ -126,8 +127,8 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 
 ### 5. CI on GitHub Actions
 
-There is no `.github/` folder yet. A workflow runs the checks on every push, so they still run when a commit was made on another machine or without the hook.
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request (`yarn verify`, `yarn test`, `yarn build`, and `yarn perf:budget`).
 
-- [ ] `.github/workflows/ci.yml`: on `push` to `main`, Node and `yarn install --frozen-lockfile`, then `yarn verify` and `yarn test`.
-- [ ] Later in the same workflow: the Playwright tests (install Chrome with `npx playwright install --with-deps chromium`), `yarn build` and `yarn perf:budget`.
-- [ ] No secrets are needed: the tests use fixtures, never the real API.
+- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `yarn test`, `yarn build`, and `yarn perf:budget`.
+- [ ] Later in the same workflow: the Playwright tests (install Chrome with `npx playwright install --with-deps chromium`).
+- [x] No secrets are needed: the tests use fixtures, never the real API.
