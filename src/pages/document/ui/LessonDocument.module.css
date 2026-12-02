@@ -21,7 +21,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   /* stylelint-disable-next-line color-no-hex -- Google Docs iframe is always white */
-  background: #fff;
+  background: var(--bg);
 }
 
 @media (max-width: 760px) {
