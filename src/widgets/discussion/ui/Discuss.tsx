@@ -514,6 +514,15 @@ const Discuss = ({
               onChange={(value) => update({ topic: value })}
               onCustom={(value) => update({ customTopic: value })}
             />
+            <TopicSelect
+              label={t('grammarTopic')}
+              options={GRAMMAR[language]}
+              noneLabel={t('any')}
+              value={listGrammar}
+              custom={choice.customGrammar}
+              onChange={(value) => update({ grammar: value })}
+              onCustom={(value) => update({ customGrammar: value })}
+            />
             <div className="discuss-field discuss-own">
               <label htmlFor="discuss-own-topic">
                 <span>{t('ownTopic')}</span>
@@ -539,15 +548,6 @@ const Discuss = ({
               </div>
               <small className="hint">{t('ownTopicHint')}</small>
             </div>
-            <TopicSelect
-              label={t('grammarTopic')}
-              options={GRAMMAR[language]}
-              noneLabel={t('any')}
-              value={listGrammar}
-              custom={choice.customGrammar}
-              onChange={(value) => update({ grammar: value })}
-              onCustom={(value) => update({ customGrammar: value })}
-            />
             <div className="row-actions">
               <Button variant="primary" type="submit" disabled={state === 'loading'}>
                 {discussion ? t('askQuestion') : t('writeQuestion')}

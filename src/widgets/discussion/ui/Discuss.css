@@ -1,6 +1,6 @@
 .discuss-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 14px 18px;
   align-items: start;
   padding: 16px;
@@ -79,7 +79,7 @@
 
 .discussion-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 0 28px;
 }
 
@@ -101,7 +101,7 @@
   list-style: none;
   padding: 0 !important;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: 2px 24px;
 }
 .discussion-words li {

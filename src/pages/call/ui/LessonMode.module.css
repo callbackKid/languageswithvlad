@@ -28,6 +28,7 @@
 
 /* the discussion question in lesson mode: the card already frames it, so the form has no frame */
 .discuss-card :global(.discuss-form) {
+  margin-top: 12px;
   padding: 0;
   border: 0;
   background: none;
