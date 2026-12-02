@@ -1,7 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { serviceAccount } from './_lib/google.js';
-import { clientIp, hasAccess, isTeacher } from './_lib/http.js';
+import {
+  clientIp,
+  hasAccess,
+  isRateLimited,
+  isTeacher,
+  RATE_LIMIT_WINDOW_MS,
+} from './_lib/http.js';
 import { jitsiAppId } from './_lib/jitsi.js';
 import { notionConfigured } from './_lib/notion.js';
 import { telegramConfigured } from './_lib/telegram.js';
@@ -9,18 +15,6 @@ import { zoomConfigured } from './_lib/zoom.js';
 
 // Limit failed teacher-code guesses per visitor (in memory per instance).
 const MAX_TEACHER_GUESSES = 5;
-const GUESS_WINDOW_MS = 10 * 60 * 1000;
-const teacherGuesses = new Map<string, number[]>();
-
-const recordFailedTeacherGuess = (visitor: string): boolean => {
-  const now = Date.now();
-  for (const [known, times] of teacherGuesses)
-    if (times.every((time) => now - time >= GUESS_WINDOW_MS)) teacherGuesses.delete(known);
-  const times = (teacherGuesses.get(visitor) ?? []).filter((time) => now - time < GUESS_WINDOW_MS);
-  times.push(now);
-  teacherGuesses.set(visitor, times);
-  return times.length > MAX_TEACHER_GUESSES;
-};
 
 // Lets the app know whether it should ask students for an access code, and what the server can do.
 const handler = (request: VercelRequest, response: VercelResponse) => {
@@ -33,7 +27,9 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
   const givenTeacherCode = request.headers['x-teacher-code'];
   const teacher = authorized && isTeacher(request);
   if (typeof givenTeacherCode === 'string' && givenTeacherCode && !teacher) {
-    if (recordFailedTeacherGuess(clientIp(request)))
+    if (
+      isRateLimited('teacher-guess', clientIp(request), MAX_TEACHER_GUESSES, RATE_LIMIT_WINDOW_MS)
+    )
       return response.status(429).json({ error: 'too_many' });
   }
 

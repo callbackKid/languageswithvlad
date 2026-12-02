@@ -53,6 +53,47 @@ export const clientIp = (request: VercelRequest): string => {
   return forwarded[forwarded.length - 1] || 'unknown';
 };
 
+// Sliding-window in-memory rate limits per serverless instance (bucket -> visitor -> timestamps).
+const rateLimitBuckets = new Map<string, Map<string, number[]>>();
+// Default rate limit for paid AI endpoints (generous for real lessons, caps runaway loops).
+export const AI_RATE_LIMIT = 40;
+export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+
+// Records one hit for a visitor in a bucket and returns true once the limit is exceeded.
+export const isRateLimited = (
+  bucket: string,
+  visitor: string,
+  limit: number,
+  windowMs: number
+): boolean => {
+  const now = Date.now();
+  let entries = rateLimitBuckets.get(bucket);
+  if (!entries) {
+    entries = new Map();
+    rateLimitBuckets.set(bucket, entries);
+  }
+  for (const [known, times] of entries) {
+    if (times.every((time) => now - time >= windowMs)) entries.delete(known);
+  }
+  const times = (entries.get(visitor) ?? []).filter((time) => now - time < windowMs);
+  times.push(now);
+  entries.set(visitor, times);
+  return times.length > limit;
+};
+
+// Rejects requests that exceed the per-IP sliding window limit with 429 too_many.
+export const checkRateLimit = (
+  request: VercelRequest,
+  response: VercelResponse,
+  bucket: string,
+  limit = AI_RATE_LIMIT,
+  windowMs = RATE_LIMIT_WINDOW_MS
+): boolean => {
+  if (!isRateLimited(bucket, clientIp(request), limit, windowMs)) return true;
+  response.status(429).json({ error: 'too_many' });
+  return false;
+};
+
 /** True when the request carries the teacher code (APP_TEACHER_CODE), which unlocks the teacher's
     tools; without the variable nobody is a teacher. */
 export const isTeacher = (request: VercelRequest): boolean => {

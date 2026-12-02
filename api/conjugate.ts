@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { claudeJSON, MODEL } from './_lib/claude.js';
-import { checkAccess, fail, onlyPost, text } from './_lib/http.js';
+import { checkAccess, checkRateLimit, fail, onlyPost, text } from './_lib/http.js';
 import { asExplainLanguage, asVerbLanguage, conjugationPrompt } from './_lib/prompts.js';
 
 // an infinitive is a word or two ("se lever", "sich waschen"); its translation a few words
@@ -12,7 +12,12 @@ const MAX_TRANSLATION_LENGTH = 100;
 
 // A verb's conjugation tables, in any language that has them (French, German, Spanish, Italian, Portuguese).
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (!onlyPost(request, response) || !checkAccess(request, response)) return;
+  if (
+    !onlyPost(request, response) ||
+    !checkAccess(request, response) ||
+    !checkRateLimit(request, response, 'ai')
+  )
+    return;
   const infinitive = typeof request.body?.inf === 'string' ? request.body.inf.trim() : '';
   const ru = text(request.body?.ru, MAX_TRANSLATION_LENGTH);
   if (!infinitive || infinitive.length > MAX_INFINITIVE_LENGTH)
@@ -23,7 +28,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
   if (!language) return response.status(400).json({ error: 'bad_request' });
   try {
     const fresh = request.body?.fresh === true;
-    response.status(200).json(
+    return response.status(200).json(
       await claudeJSON(
         conjugationPrompt(infinitive, ru, language, asExplainLanguage(request.body?.translateTo)),
         {
@@ -34,7 +39,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       )
     );
   } catch (error) {
-    fail(response, error);
+    return fail(response, error);
   }
 };
 

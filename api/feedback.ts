@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { checkAccess, clientIp, fail, HttpError, onlyPost, text } from './_lib/http.js';
+import { checkAccess, checkRateLimit, fail, HttpError, onlyPost, text } from './_lib/http.js';
 import { sendWithPhotos, telegramConfigured, type TelegramPhoto } from './_lib/telegram.js';
 
 const KINDS: Record<string, string> = {
@@ -21,20 +21,7 @@ const MAX_PHOTOS_BASE64 = 4_000_000;
 const PHOTO_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 // a few reports per visitor in a short time, so a stuck button or a script can't flood the chat
-// (in memory, so per server instance: enough for a small app)
 const RECENT_LIMIT = 5;
-const RECENT_WINDOW = 10 * 60 * 1000;
-const recent = new Map<string, number[]>();
-const tooMany = (visitor: string): boolean => {
-  const now = Date.now();
-  // forget visitors whose reports are all old, so the list doesn't grow for ever
-  for (const [known, times] of recent)
-    if (times.every((time) => now - time >= RECENT_WINDOW)) recent.delete(known);
-  const times = (recent.get(visitor) ?? []).filter((time) => now - time < RECENT_WINDOW);
-  times.push(now);
-  recent.set(visitor, times);
-  return times.length > RECENT_LIMIT;
-};
 
 const readPhotos = (raw: unknown): TelegramPhoto[] | HttpError => {
   const list = Array.isArray(raw) ? raw : [];
@@ -69,7 +56,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
   const photos = readPhotos(body.images);
   if (photos instanceof HttpError) return fail(response, photos);
 
-  if (tooMany(clientIp(request))) return response.status(429).json({ error: 'too_many' });
+  if (!checkRateLimit(request, response, 'feedback', RECENT_LIMIT)) return;
 
   const details = [
     ['From', text(body.contact, MAX_DETAIL_LENGTH) || 'not given'],
@@ -90,9 +77,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
 
   try {
     await sendWithPhotos(report, photos);
-    response.status(200).json({ ok: true });
+    return response.status(200).json({ ok: true });
   } catch (error) {
-    fail(response, error);
+    return fail(response, error);
   }
 };
 

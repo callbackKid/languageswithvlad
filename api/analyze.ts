@@ -1,7 +1,16 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { claudeJSON, FAST_MODEL, MODEL } from './_lib/claude.js';
-import { asLevel, asLevels, checkAccess, checkTeacher, fail, onlyPost, text } from './_lib/http.js';
+import {
+  asLevel,
+  asLevels,
+  checkAccess,
+  checkRateLimit,
+  checkTeacher,
+  fail,
+  onlyPost,
+  text,
+} from './_lib/http.js';
 import {
   analysisPrompt,
   asExplainLanguage,
@@ -67,7 +76,12 @@ const MAX_GROUP_NAME_LENGTH = 60;
    - "exercise": a mixed exercise made in lesson mode, on a grammar point and/or words;
    - "groups": a lesson's or the student's words sorted into groups by meaning. */
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (!onlyPost(request, response) || !checkAccess(request, response)) return;
+  if (
+    !onlyPost(request, response) ||
+    !checkAccess(request, response) ||
+    !checkRateLimit(request, response, 'ai')
+  )
+    return;
   const action: unknown = request.body?.action ?? 'words';
   try {
     if (action === 'practice') {

@@ -40,7 +40,7 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
     meetingNumber.length > MEETING_NUMBER_DIGITS.max
   )
     return response.status(400).json({ error: 'bad_meeting_number' });
-  response.status(200).json({ signature: zoomSignature(meetingNumber, sdkKey, secret) });
+  return response.status(200).json({ signature: zoomSignature(meetingNumber, sdkKey, secret) });
 };
 
 export default handler;

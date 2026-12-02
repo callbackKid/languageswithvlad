@@ -163,7 +163,7 @@ export const extractJSON = (text: string): unknown => {
   const trimmed = text.trim();
   const tries = [trimmed];
   const fence = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/);
-  if (fence) tries.push(fence[1]);
+  if (fence?.[1]) tries.push(fence[1]);
   const first = trimmed.search(/[[{]/);
   const last = Math.max(trimmed.lastIndexOf('}'), trimmed.lastIndexOf(']'));
   if (first >= 0 && last > first) tries.push(trimmed.slice(first, last + 1));

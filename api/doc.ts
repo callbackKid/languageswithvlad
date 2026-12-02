@@ -44,7 +44,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     const match =
       disposition.match(/filename\*=UTF-8''([^;]+)/i) || disposition.match(/filename="([^"]+)"/i);
     let title = '';
-    if (match) {
+    if (match?.[1]) {
       try {
         title = decodeURIComponent(match[1]);
       } catch {

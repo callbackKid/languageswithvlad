@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { claudeJSON, MODEL, readImages } from './_lib/claude.js';
-import { asLevels, checkAccess, fail, HttpError, onlyPost } from './_lib/http.js';
+import { asLevels, checkAccess, checkRateLimit, fail, HttpError, onlyPost } from './_lib/http.js';
 import {
   asTranslationRequest,
   BOOK_PARTS,
@@ -30,7 +30,12 @@ const MAX_PDF_BASE64_LENGTH = 4_000_000;
 
 // From paper: underlined words on a photo, handwritten notes, textbook pages or exercises from the book (body.kind).
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (!onlyPost(request, response) || !checkAccess(request, response)) return;
+  if (
+    !onlyPost(request, response) ||
+    !checkAccess(request, response) ||
+    !checkRateLimit(request, response, 'ai')
+  )
+    return;
   const kind: unknown = request.body?.kind;
   try {
     const data = typeof request.body?.data === 'string' ? request.body.data : '';

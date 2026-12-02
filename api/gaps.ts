@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { claudeJSON, FAST_MODEL } from './_lib/claude.js';
-import { asLevel, checkAccess, fail, onlyPost, text } from './_lib/http.js';
+import { asLevel, checkAccess, checkRateLimit, fail, onlyPost, text } from './_lib/http.js';
 import { asExplainLanguage, asLanguage, definitionPrompt, gapPrompt } from './_lib/prompts.js';
 
 // at most this many words get sentences in one request, each word and translation this long
@@ -17,7 +17,12 @@ const MAX_SENTENCES = 8;
 /** Sentences with a gap for some of the lesson's words, at the student's level; with
     action "definitions", a definition of each word in its own language instead (the blitz). */
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (!onlyPost(request, response) || !checkAccess(request, response)) return;
+  if (
+    !onlyPost(request, response) ||
+    !checkAccess(request, response) ||
+    !checkRateLimit(request, response, 'ai')
+  )
+    return;
   const raw: unknown[] = Array.isArray(request.body?.words) ? request.body.words : [];
   const words = raw
     .slice(0, MAX_WORDS)
@@ -39,7 +44,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       : gapPrompt(words, count, language, level, translateTo);
   try {
     // Fresh sentences every time, so no caching.
-    response.status(200).json(
+    return response.status(200).json(
       await claudeJSON(prompt, {
         model: FAST_MODEL,
         maxTokens: GAPS_TOKENS,
@@ -47,7 +52,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       })
     );
   } catch (error) {
-    fail(response, error);
+    return fail(response, error);
   }
 };
 
