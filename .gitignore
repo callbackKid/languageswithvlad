@@ -7,5 +7,6 @@ dist/
 *.tsbuildinfo
 
 # local notes, kept out of git
+DEVEL/
 TODO*.md
 ENGLISH.md
