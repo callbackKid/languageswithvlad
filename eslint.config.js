@@ -20,10 +20,32 @@ export default [
     settings: { react: { version: 'detect' } },
   },
   {
+    files: ['src/**/*.{ts,tsx,js}'],
     languageOptions: {
       globals: {
         ...globals.browser,
+      },
+    },
+  },
+  {
+    files: [
+      'api/**/*.{ts,js}',
+      'build-tools/**/*.{ts,js,mjs}',
+      '*.config.{ts,js}',
+      '.prettierrc.js',
+    ],
+    languageOptions: {
+      globals: {
         ...globals.node,
+      },
+    },
+  },
+  {
+    files: ['.agents/**/*.{ts,js,mjs}', '.codex/**/*.{ts,js,mjs}'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.browser,
       },
     },
   },
