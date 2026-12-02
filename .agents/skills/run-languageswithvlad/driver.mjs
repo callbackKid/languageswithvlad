@@ -131,6 +131,8 @@ for (const theme of options.themes.split(',')) {
     try {
       if (command === 'nav') {
         await page.goto(BASE_URL + rest);
+        // Wait for lazy-loaded route chunks (<Suspense fallback={<PageLoading />}>) to settle.
+        await page.waitForFunction(() => !document.querySelector('p.hint[role="status"] .spinner'));
       } else if (command === 'scenario') {
         if (!SCENARIOS.includes(rest)) {
           throw new Error(`scenario is one of ${SCENARIOS.join(', ')}`);

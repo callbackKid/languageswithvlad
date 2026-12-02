@@ -31,7 +31,7 @@ shot lesson-original
 ---
 # the German lesson is dated yesterday in the test data: the second newest link, not a fixed date
 nav /lessons
-eval (()=>{const links=[...document.querySelectorAll('a.lesson-link')];links[links.length-2].click();return 1})()
+eval (()=>{const links=[...document.querySelectorAll('a[class*="lesson-link"]')];links[links.length-2].click();return 1})()
 wait-text aufstehen
 shot lesson-german
 # its three words make the one group with 3 words: the Exercise button works there
@@ -41,7 +41,7 @@ shot group-exercise
 ---
 # groups with fewer than 3 words: one note over the list, and no button on them
 nav /lessons
-wait-text An exercise on a group needs at least 3 ticked words
+wait-text To start a group exercise, tick at least 3 words from one language
 shot group-note
 ---
 nav /lessons

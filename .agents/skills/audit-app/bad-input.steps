@@ -15,7 +15,7 @@ fill input[placeholder="Filter words"] @0 🙂 <b>x</b> ' "
 shot bad-filter
 ---
 nav /text
-fill textarea @0
+fill main textarea @0
 shot bad-text-spaces
 ---
 nav /discuss
