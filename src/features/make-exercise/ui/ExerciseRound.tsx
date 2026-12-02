@@ -55,12 +55,12 @@ const ExerciseRound = ({
       return;
     }
     // a picked option has no typo to forgive: [maʒe] for [mɑ̃ʒe] is wrong, not "mind the accents"
-    const graded =
-      question.type === 'choice'
-        ? given === question.answer
-          ? 'ok'
-          : 'bad'
-        : gradeAnswer(given, question);
+    let graded: Grade;
+    if (question.type === 'choice') {
+      graded = given === question.answer ? 'ok' : 'bad';
+    } else {
+      graded = gradeAnswer(given, question);
+    }
     if (graded === 'empty') {
       return;
     }
@@ -140,14 +140,14 @@ const ExerciseRound = ({
       {question.type === 'choice' ? (
         <div className="choices">
           {question.options.map((option) => {
-            const stateClass =
-              picked === null
-                ? ''
-                : option === question.answer
-                  ? ' ok'
-                  : option === picked
-                    ? ' bad'
-                    : '';
+            let stateClass = '';
+            if (picked !== null) {
+              if (option === question.answer) {
+                stateClass = ' ok';
+              } else if (option === picked) {
+                stateClass = ' bad';
+              }
+            }
             return (
               <Button
                 variant="unstyled"

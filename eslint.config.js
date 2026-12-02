@@ -73,6 +73,7 @@ export default [
       'react/self-closing-comp': 'error',
       'react/jsx-no-useless-fragment': ['error', { allowExpressions: true }],
       'no-else-return': 'error',
+      'no-nested-ternary': 'error',
       'object-shorthand': 'error',
       'prefer-const': 'error',
     },

@@ -345,9 +345,8 @@ const VerbsTab = ({
               </Button>
             </div>
           )}
-          {!rows.length ? (
-            <p className="empty">{t('noTense', { tense: shownTense })}</p>
-          ) : mode === 'drill' ? (
+          {!rows.length && <p className="empty">{t('noTense', { tense: shownTense })}</p>}
+          {rows.length > 0 && mode === 'drill' && (
             <Drill
               key={shownConjugation.inf + shownTense + showNegative}
               inf={shownConjugation.inf}
@@ -357,7 +356,8 @@ const VerbsTab = ({
               rows={rows}
               onStop={() => setMode('table')}
             />
-          ) : (
+          )}
+          {rows.length > 0 && mode !== 'drill' && (
             <>
               <ConjugationTable rows={rows} language={language} />
               <div className="row-actions">

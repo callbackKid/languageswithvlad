@@ -210,12 +210,14 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
     const fresh = request.body?.fresh === true;
     const levels = asLevels(request.body?.levels);
-    const prompt =
-      action === 'extras'
-        ? lessonExtrasPrompt(body, asExplainLanguage(request.body?.explainIn), levels)
-        : action === 'phonetics'
-          ? phoneticsPrompt(body, asExplainLanguage(request.body?.explainIn), levels)
-          : analysisPrompt(body, levels, asTranslationRequest(request.body));
+    let prompt: string;
+    if (action === 'extras') {
+      prompt = lessonExtrasPrompt(body, asExplainLanguage(request.body?.explainIn), levels);
+    } else if (action === 'phonetics') {
+      prompt = phoneticsPrompt(body, asExplainLanguage(request.body?.explainIn), levels);
+    } else {
+      prompt = analysisPrompt(body, levels, asTranslationRequest(request.body));
+    }
     return response
       .status(200)
       .json(await claudeJSON(prompt, { model: MODEL, maxTokens: LESSON_TOKENS, cache: !fresh }));

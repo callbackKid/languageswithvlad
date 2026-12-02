@@ -69,12 +69,14 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (images instanceof HttpError) {
       return fail(response, images);
     }
-    const prompt =
-      kind === 'handwritten'
-        ? transcribePrompt(images.length)
-        : kind === 'exercises'
-          ? bookExercisesPrompt(bookParts(request.body?.parts))
-          : photoPrompt(asLevels(request.body?.levels), asTranslationRequest(request.body));
+    let prompt: string;
+    if (kind === 'handwritten') {
+      prompt = transcribePrompt(images.length);
+    } else if (kind === 'exercises') {
+      prompt = bookExercisesPrompt(bookParts(request.body?.parts));
+    } else {
+      prompt = photoPrompt(asLevels(request.body?.levels), asTranslationRequest(request.body));
+    }
     return response.status(200).json(
       await claudeJSON(prompt, {
         model: MODEL,

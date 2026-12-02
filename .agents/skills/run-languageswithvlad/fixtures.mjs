@@ -545,13 +545,16 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
   }
   if (path === '/api/analyze') {
     if (!body?.action || body.action === 'words') {
-      return body?.body?.includes('aufstehen')
-        ? GERMAN_ANALYSIS
-        : body?.body?.includes('hablar')
-          ? oneVerbAnalysis('es', 'hablar')
-          : body?.body?.includes('falar')
-            ? oneVerbAnalysis('pt', 'falar')
-            : ANALYSIS;
+      if (body?.body?.includes('aufstehen')) {
+        return GERMAN_ANALYSIS;
+      }
+      if (body?.body?.includes('hablar')) {
+        return oneVerbAnalysis('es', 'hablar');
+      }
+      if (body?.body?.includes('falar')) {
+        return oneVerbAnalysis('pt', 'falar');
+      }
+      return ANALYSIS;
     }
     if (body.action === 'extras') {
       return EXTRAS;

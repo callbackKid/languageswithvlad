@@ -46,7 +46,8 @@ const Notes = ({ storageKey }: { storageKey: string }) => {
         }}
       />
       <div className={styles['notes-status']} role="status">
-        {status === 'saving' ? t('saving') : status === 'saved' ? t('savedHere') : ''}
+        {status === 'saving' && t('saving')}
+        {status === 'saved' && t('savedHere')}
       </div>
     </>
   );

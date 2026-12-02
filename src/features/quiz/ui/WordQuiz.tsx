@@ -227,14 +227,16 @@ const WordQuiz = ({
     question.kind === 'listen'
       ? dictationForm(question.word, translationOf(question.word.language))
       : null;
-  const answer =
-    question.kind === 'form'
-      ? `${question.form.p} ${question.form.f}`
-      : question.kind === 'pick-ru'
-        ? question.word.ru
-        : question.kind === 'gap'
-          ? question.answer
-          : question.word.fr;
+  let answer: string;
+  if (question.kind === 'form') {
+    answer = `${question.form.p} ${question.form.f}`;
+  } else if (question.kind === 'pick-ru') {
+    answer = question.word.ru;
+  } else if (question.kind === 'gap') {
+    answer = question.answer;
+  } else {
+    answer = question.word.fr;
+  }
   const listen = question.kind !== 'pick-ru' && (
     <>
       {' '}
@@ -312,38 +314,50 @@ const WordQuiz = ({
 
   if (question.kind === 'pick-ru' || question.kind === 'pick-fr' || question.kind === 'gap') {
     const right = answer;
+    let gapState = '';
+    if (result != null) {
+      gapState = result === 'ok' ? ' ok' : ' bad';
+    }
+    let promptLabel: string;
+    if (question.kind === 'pick-ru') {
+      promptLabel = tx('pickTranslation');
+    } else if (question.kind === 'gap') {
+      promptLabel = tx('pickForGap');
+    } else {
+      promptLabel = names.t(`pickWord.${language}`);
+    }
     return shell(
       <>
-        {question.kind === 'gap' ? (
+        {question.kind === 'gap' && (
           <p className="sentence" lang={language}>
             {question.before}{' '}
-            <span className={'gap' + (result == null ? '' : result === 'ok' ? ' ok' : ' bad')}>
-              {result == null ? '\u00a0' : question.answer}
-            </span>{' '}
+            <span className={'gap' + gapState}>{result == null ? '\u00a0' : question.answer}</span>{' '}
             {question.after}
           </p>
-        ) : question.kind === 'pick-ru' ? (
+        )}
+        {question.kind === 'pick-ru' && (
           <p className="quiz-word">
             <span lang={language}>{question.word.fr}</span>
             {question.word.tr && <Transcription tr={question.word.tr} />}
             <Speak text={question.word.fr} language={language} />
           </p>
-        ) : (
+        )}
+        {question.kind === 'pick-fr' && (
           <p className="quiz-word ru" lang={translationOf(question.word.language)}>
             {question.word.ru}
           </p>
         )}
-        <p className="ru-line">
-          {question.kind === 'pick-ru'
-            ? tx('pickTranslation')
-            : question.kind === 'gap'
-              ? tx('pickForGap')
-              : names.t(`pickWord.${language}`)}
-        </p>
+        <p className="ru-line">{promptLabel}</p>
         <div className="choices">
           {question.choices.map((choice) => {
-            const stateClass =
-              picked == null ? '' : choice === right ? ' ok' : choice === picked ? ' bad' : '';
+            let stateClass = '';
+            if (picked != null) {
+              if (choice === right) {
+                stateClass = ' ok';
+              } else if (choice === picked) {
+                stateClass = ' bad';
+              }
+            }
             return (
               <Button
                 variant="unstyled"
@@ -383,12 +397,13 @@ const WordQuiz = ({
   };
   return shell(
     <>
-      {question.kind === 'form' ? (
+      {question.kind === 'form' && (
         <p className="quiz-q">
           <b lang="fr">{question.form.inf}</b>, {question.form.t}
           {question.form.negative && `, ${t('negative')}`}
         </p>
-      ) : question.kind === 'listen' ? (
+      )}
+      {question.kind === 'listen' && (
         <>
           <p className="quiz-word">
             {/* nothing has played yet only on Home's quiz, before the student's first step:
@@ -404,14 +419,16 @@ const WordQuiz = ({
             {form ? tx(`writeWhatYouHearForm.${form}`) : tx('writeWhatYouHear')}
           </p>
         </>
-      ) : question.kind === 'define' ? (
+      )}
+      {question.kind === 'define' && (
         <>
           <p className="quiz-definition" lang={language}>
             {question.definition}
           </p>
           <p className="ru-line">{tx('guessFromDefinition')}</p>
         </>
-      ) : (
+      )}
+      {question.kind !== 'form' && question.kind !== 'listen' && question.kind !== 'define' && (
         <>
           <p className="quiz-word ru" lang={translationOf(question.word.language)}>
             {question.word.ru}

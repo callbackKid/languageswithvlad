@@ -149,14 +149,12 @@ export const parseNextLesson = (
   // after it ends, the lesson reads as finished until that day is over
   const endOfDay = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1).getTime();
   const moment = now.getTime();
-  const state =
-    moment >= end
-      ? hasTime && moment < endOfDay
-        ? 'finished'
-        : 'past'
-      : hasTime && moment >= start.getTime()
-        ? 'now'
-        : 'upcoming';
+  let state: NextLesson['state'] = 'upcoming';
+  if (moment >= end) {
+    state = hasTime && moment < endOfDay ? 'finished' : 'past';
+  } else if (hasTime && moment >= start.getTime()) {
+    state = 'now';
+  }
   const sameZone =
     !zone ||
     zoneOffsetMinutes(start.getTime(), zone) === zoneOffsetMinutes(start.getTime(), viewerZone);

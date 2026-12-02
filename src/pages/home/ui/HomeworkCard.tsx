@@ -51,11 +51,15 @@ const DueLine = ({ docText }: { docText: string }) => {
     return null;
   }
   const days = daysBetween(new Date(), next.start);
-  return (
-    <span className={styles['homework-due']}>
-      {days <= 0 ? t('dueToday') : days === 1 ? t('dueTomorrow') : t('dueIn', { count: days })}
-    </span>
-  );
+  let label: string;
+  if (days <= 0) {
+    label = t('dueToday');
+  } else if (days === 1) {
+    label = t('dueTomorrow');
+  } else {
+    label = t('dueIn', { count: days });
+  }
+  return <span className={styles['homework-due']}>{label}</span>;
 };
 
 /** A round on one lesson's words: a quiz, or gap sentences. The lesson is prepared first if this
@@ -262,39 +266,41 @@ const HomeworkCard = ({
   if (open) {
     const close = () => setOpen(null);
     const finished = () => mark(open.text, true);
-    return (
-      <section className={`${styles['homework-card']} exercise`}>
-        {open.kind === 'writing' ? (
-          <WritingTask
-            task={open.text}
-            language={lessonLanguage}
-            storageKey={writingKey(docId, homework.lesson.key, open.text)}
-            hasClaude={hasClaude}
-            onClose={close}
-            onChecked={finished}
-          />
-        ) : open.kind === 'verbs' && verbLanguage ? (
-          <VerbsExercise
-            item={open}
-            // the lesson's language: a tense name alone can mislead ("condicional" is Spanish
-            // and Portuguese)
-            language={verbLanguage}
-            hasClaude={hasClaude}
-            onClose={close}
-            onDone={finished}
-          />
-        ) : (
-          <WordsExercise
-            lesson={lessonOf(open)}
-            gaps={open.kind === 'gaps'}
-            bank={bank}
-            hasClaude={hasClaude}
-            onClose={close}
-            onDone={finished}
-          />
-        )}
-      </section>
+    let content = (
+      <WordsExercise
+        lesson={lessonOf(open)}
+        gaps={open.kind === 'gaps'}
+        bank={bank}
+        hasClaude={hasClaude}
+        onClose={close}
+        onDone={finished}
+      />
     );
+    if (open.kind === 'writing') {
+      content = (
+        <WritingTask
+          task={open.text}
+          language={lessonLanguage}
+          storageKey={writingKey(docId, homework.lesson.key, open.text)}
+          hasClaude={hasClaude}
+          onClose={close}
+          onChecked={finished}
+        />
+      );
+    } else if (open.kind === 'verbs' && verbLanguage) {
+      content = (
+        <VerbsExercise
+          item={open}
+          // the lesson's language: a tense name alone can mislead ("condicional" is Spanish
+          // and Portuguese)
+          language={verbLanguage}
+          hasClaude={hasClaude}
+          onClose={close}
+          onDone={finished}
+        />
+      );
+    }
+    return <section className={`${styles['homework-card']} exercise`}>{content}</section>;
   }
 
   const doneCount = homework.items.filter((item) => isTaskDone(done, item.text)).length;

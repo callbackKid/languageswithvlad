@@ -377,11 +377,15 @@ const WordActions = ({
                 disabled={adding === 'saving' || adding === 'done'}
                 onClick={() => void addToLesson()}
               >
-                {adding === 'saving'
-                  ? commonText.t('adding')
-                  : adding === 'done'
-                    ? commonText.t('added')
-                    : t('addToLesson', { n: lesson.n })}
+                {(() => {
+                  if (adding === 'saving') {
+                    return commonText.t('adding');
+                  }
+                  if (adding === 'done') {
+                    return commonText.t('added');
+                  }
+                  return t('addToLesson', { n: lesson.n });
+                })()}
               </Button>
               {adding === 'done' && (
                 <span className="hint" role="status">

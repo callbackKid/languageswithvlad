@@ -358,11 +358,12 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
                 translation ? setShowTranslation(!showTranslation) : void translate()
               }
             >
-              {!translation
-                ? t('translate')
-                : showTranslation
-                  ? t('hideTranslation')
-                  : t('showTranslation')}
+              {(() => {
+                if (!translation) {
+                  return t('translate');
+                }
+                return showTranslation ? t('hideTranslation') : t('showTranslation');
+              })()}
             </Button>
             <Button
               variant="ghost"

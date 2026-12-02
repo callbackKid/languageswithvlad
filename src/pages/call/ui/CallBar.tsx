@@ -59,7 +59,20 @@ const CallBar = ({
   const zoomHere =
     link?.kind === 'zoom' && zoomReady && link.meetingNumber ? link.meetingNumber : null;
   // a call that runs in the page: the app's own (Jitsi) first, else Zoom when it can
-  const inPage = hasJitsi ? 'jitsi' : zoomHere ? 'zoom' : null;
+  let inPage: 'jitsi' | 'zoom' | null = null;
+  if (hasJitsi) {
+    inPage = 'jitsi';
+  } else if (zoomHere) {
+    inPage = 'zoom';
+  }
+  let zoomTooltip: string | undefined;
+  if (link?.kind === 'zoom') {
+    if (!link.meetingNumber) {
+      zoomTooltip = t('zoomNoNumber');
+    } else if (!zoomReady) {
+      zoomTooltip = t('zoomNotSetUp');
+    }
+  }
 
   const newTab = (label: string, tooltip?: string) =>
     link && (
@@ -139,11 +152,7 @@ const CallBar = ({
           </div>
         </details>
       )}
-      {link?.kind === 'zoom' &&
-        newTab(
-          t('openInZoom'),
-          !link.meetingNumber ? t('zoomNoNumber') : !zoomReady ? t('zoomNotSetUp') : undefined
-        )}
+      {link?.kind === 'zoom' && newTab(t('openInZoom'), zoomTooltip)}
       {!link && !hasJitsi && <p className="hint">{t('noCall')}</p>}
       {isBlocked && (
         <div className={`note warn ${styles['call-bar-note']}`} role="alert">

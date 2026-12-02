@@ -216,13 +216,12 @@ const HandwrittenNotes = ({
       )}
       <div className={pickerStyles['photo-pick']}>
         <label className="btn primary">
-          {source === 'textbook'
-            ? pdf
-              ? t('anotherPdf')
-              : t('choosePdf')
-            : entries.length
-              ? t('newNotes')
-              : t('choosePhotos')}
+          {(() => {
+            if (source === 'textbook') {
+              return pdf ? t('anotherPdf') : t('choosePdf');
+            }
+            return entries.length ? t('newNotes') : t('choosePhotos');
+          })()}
           {source === 'textbook' ? (
             <Input
               type="file"
@@ -309,13 +308,15 @@ const HandwrittenNotes = ({
       )}
       {state === 'loading' && (
         <WaitingFact>
-          {progress
-            ? t('readingPages', progress)
-            : pdf
-              ? reading
-              : source === 'textbook'
-                ? t('openingPdf')
-                : reading}
+          {(() => {
+            if (progress) {
+              return t('readingPages', progress);
+            }
+            if (!pdf && source === 'textbook') {
+              return t('openingPdf');
+            }
+            return reading;
+          })()}
         </WaitingFact>
       )}
       {state === 'error' && (

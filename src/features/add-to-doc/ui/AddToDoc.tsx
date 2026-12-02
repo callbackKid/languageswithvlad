@@ -72,6 +72,18 @@ const AddToDoc = ({
     }
   };
 
+  const buttonLabel = (() => {
+    if (state === 'saving') {
+      return t('adding');
+    }
+    if (state === 'done') {
+      return t('added');
+    }
+    return chosen
+      ? t('addUnder', { lesson: lessonName(chosen) })
+      : t('addAsLesson', { number: target.nextLessonNumber });
+  })();
+
   return (
     <div className={`row-actions ${styles['add-to-doc']}`}>
       {lessons.length > 0 && (
@@ -95,13 +107,7 @@ const AddToDoc = ({
         </label>
       )}
       <Button disabled={state === 'saving' || state === 'done' || !lines.length} onClick={add}>
-        {state === 'saving'
-          ? t('adding')
-          : state === 'done'
-            ? t('added')
-            : chosen
-              ? t('addUnder', { lesson: lessonName(chosen) })
-              : t('addAsLesson', { number: target.nextLessonNumber })}
+        {buttonLabel}
       </Button>
       {message && (
         <span className={'hint' + (state === 'error' ? ' err' : '')} role="status">

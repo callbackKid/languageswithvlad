@@ -271,13 +271,14 @@ const QuizGame = ({
       )}
       <div className="choices">
         {question.choices.map((choice) => {
-          const state = !answer
-            ? ''
-            : choice === right
-              ? ' ok'
-              : choice === answer.picked
-                ? ' bad'
-                : '';
+          let state = '';
+          if (answer) {
+            if (choice === right) {
+              state = ' ok';
+            } else if (choice === answer.picked) {
+              state = ' bad';
+            }
+          }
           return (
             <Button
               variant="unstyled"
@@ -295,11 +296,14 @@ const QuizGame = ({
       {answer && (
         <>
           <p className={'feedback ' + (answer.points ? 'ok' : 'bad')}>
-            {answer.points
-              ? t('right', { points: answer.points })
-              : answer.picked === null
+            {(() => {
+              if (answer.points) {
+                return t('right', { points: answer.points });
+              }
+              return answer.picked === null
                 ? t('timeUp', { answer: right })
-                : t('wrong', { answer: right })}
+                : t('wrong', { answer: right });
+            })()}
           </p>
           <div className="row-actions">
             <Button

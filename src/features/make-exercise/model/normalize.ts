@@ -21,12 +21,12 @@ export const normalizeExercise = (
       const answer = asText(item.answer);
       const options = asTexts(item.options);
       const kind = asText(item.type);
-      const type =
-        kind === 'translate'
-          ? 'translate'
-          : kind === 'choice' && options.length > 1 && options.includes(answer)
-            ? 'choice'
-            : 'gap';
+      let type: ExerciseQuestion['type'] = 'gap';
+      if (kind === 'translate') {
+        type = 'translate';
+      } else if (kind === 'choice' && options.length > 1 && options.includes(answer)) {
+        type = 'choice';
+      }
       return {
         type,
         prompt: asText(item.prompt),

@@ -41,7 +41,15 @@ export const negate = (form: Form, tense: Tense): Form => {
         .replace(/t['’](en|y)/g, 'te-$1')
         .slice(1)
         .split('-')
-        .map((pronoun) => (pronoun === 'moi' ? 'me' : pronoun === 'toi' ? 'te' : pronoun))
+        .map((pronoun) => {
+          if (pronoun === 'moi') {
+            return 'me';
+          }
+          if (pronoun === 'toi') {
+            return 'te';
+          }
+          return pronoun;
+        })
         .sort((first, second) => CLITIC_ORDER.indexOf(first) - CLITIC_ORDER.indexOf(second));
       text = [...pronouns, verb]
         .join(' ')

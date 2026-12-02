@@ -68,16 +68,18 @@ const NextLessonBadge = ({ text, action }: { text: string; action?: ReactNode })
   }
   // "today", "tomorrow" or "Sun 22 Nov", in the viewer's own calendar
   const days = daysBetween(now, lesson.start);
-  const day =
-    days === 0
-      ? t('today')
-      : days === 1
-        ? t('tomorrow')
-        : new Intl.DateTimeFormat(locale, {
-            weekday: 'short',
-            day: 'numeric',
-            month: 'short',
-          }).format(lesson.start);
+  let day: string;
+  if (days === 0) {
+    day = t('today');
+  } else if (days === 1) {
+    day = t('tomorrow');
+  } else {
+    day = new Intl.DateTimeFormat(locale, {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+    }).format(lesson.start);
+  }
   // the time as written, in the city it was given in
   const writtenTime =
     lesson.zone && lesson.zoneLabel

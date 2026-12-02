@@ -167,6 +167,10 @@ export const GapRound = ({
   }
 
   const right = picked === item.answer;
+  let gapState = '';
+  if (picked != null) {
+    gapState = right ? ' ok' : ' bad';
+  }
   return (
     <div className="ex">
       <ExerciseHead title={title} onClose={onClose}>
@@ -176,9 +180,7 @@ export const GapRound = ({
       </ExerciseHead>
       <p className="sentence" lang={language}>
         {item.before}{' '}
-        <span className={styles.gap + (picked == null ? '' : right ? ' ok' : ' bad')}>
-          {picked == null ? ' ' : item.answer}
-        </span>{' '}
+        <span className={styles.gap + gapState}>{picked == null ? ' ' : item.answer}</span>{' '}
         {item.after}
       </p>
       {/* folded so it doesn't give the answer away; it opens by itself once the student answers */}
@@ -192,8 +194,14 @@ export const GapRound = ({
       </details>
       <div className="choices">
         {item.choices.map((choice) => {
-          const stateClass =
-            picked == null ? '' : choice === item.answer ? ' ok' : choice === picked ? ' bad' : '';
+          let stateClass = '';
+          if (picked != null) {
+            if (choice === item.answer) {
+              stateClass = ' ok';
+            } else if (choice === picked) {
+              stateClass = ' bad';
+            }
+          }
           return (
             <Button
               variant="unstyled"
