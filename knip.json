@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["api/*.ts", "steiger.config.js"],
+  "project": ["src/**/*.{ts,tsx}", "api/**/*.ts", "build-tools/**/*.{ts,mjs}"],
+  "ignoreDependencies": ["zoom-react", "zoom-react-dom"],
+  "ignoreExportsUsedInFile": true,
+  "tags": ["-knipignore"]
+}

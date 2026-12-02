@@ -55,8 +55,6 @@ export const COMPOUND_PAST: Partial<Record<VerbLanguage, Tense>> = {
   es: 'pretérito perfecto compuesto',
   it: 'passato prossimo',
 };
-// Every tense of every language.
-export const TENSES: readonly Tense[] = Object.values(TENSES_BY_LANGUAGE).flat();
 export const VERB_LANGUAGES = Object.keys(TENSES_BY_LANGUAGE) as VerbLanguage[];
 // Whether a language has verb tables (every one but English).
 export const isVerbLanguage = (language: Language | undefined): language is VerbLanguage =>

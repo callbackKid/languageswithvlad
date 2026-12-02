@@ -4,15 +4,15 @@ The rules for all code in this repository. Rules marked 🤖 are checked by tool
 
 ## How the rules are enforced
 
-| When               | What runs                                                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                 |
-| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck and Steiger. |
-| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck and Steiger (FSD layers) for the whole project.          |
+| When               | What runs                                                                                                                               |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                          |
+| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck and Steiger.          |
+| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck, Steiger (FSD layers) and Knip (dead code) for the whole project. |
 
 A commit that breaks a 🤖 rule is refused; fix the problem and commit again. `yarn lint:fix` and `yarn format` fix everything fixable at once. Don't skip the hook with `--no-verify`.
 
-The hook is installed by `yarn install` (the `prepare` script). The checkable rules live in `eslint.config.js`, `.prettierrc.js`, `steiger.config.js` and the two `tsconfig.json` files; when a rule here changes, change it there too.
+The hook is installed by `yarn install` (the `prepare` script). The checkable rules live in `eslint.config.js`, `.stylelintrc.json`, `.prettierrc.js`, `steiger.config.js`, `knip.json` and the two `tsconfig.json` files; when a rule here changes, change it there too.
 
 ## Formatting 🤖
 
@@ -31,7 +31,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 ## TypeScript
 
 - Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`. Use named functions where a callback needs its own name, as with `forwardRef` components.
-- `strict` and `noUncheckedIndexedAccess` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`) or destructuring defaults.
+- `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`) or destructuring defaults.
 - No `any` 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
 - No non-null `!` 🤖. Handle the missing case, or narrow with a check.
 - `as` only where a check on the same line or the line above proves it (`LEVELS.includes(level as Level) ? (level as Level) : …`).
@@ -41,7 +41,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - `===` and `!==`; `== null` is allowed for "null or undefined" 🤖.
 - Always use `{ … }` braces on `if`, `else`, `for`, and `while` blocks (`curly: ['error', 'all']`) 🤖.
 - No nested ternary expressions (`no-nested-ternary`) 🤖 — use `if`/`else`, a lookup map, or a small helper.
-- No unused variables, parameters or imports 🤖. Delete dead code instead of commenting it out.
+- No unused variables, parameters, imports, files, exports or dependencies 🤖 (ESLint + Knip). Delete dead code instead of commenting it out.
 - Numbers with a meaning are named constants with a comment: `const MAX_LESSON_LENGTH = 20_000`.
 
 ## Imports 🤖

@@ -9,7 +9,8 @@ const dictionaries = new Map<string, LocalizedDictionary>();
 const loadedCatalogs = new Map<UiLanguage, Map<string, Dictionary>>();
 const loads = new Map<UiLanguage, Promise<void>>();
 
-// The build replaces startup dictionaries with these stable objects before emitting the bundle.
+/** @knipignore The build replaces startup dictionaries with these stable objects via
+    build-tools/interfaceCatalogs.ts before emitting the bundle. */
 export const getInterfaceDictionary = (key: string): LocalizedDictionary => {
   const existing = dictionaries.get(key);
   if (existing) {

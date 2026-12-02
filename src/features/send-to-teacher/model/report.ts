@@ -18,7 +18,6 @@ import { loadChecked } from '@/shared/lib/storage';
    first one with 📝: the lesson's analysis skips such a block (analysisPrompt, localParse), so
    the student's sentences don't become new vocabulary. */
 
-export const REPORT_MARK = '📝';
 const MAX_WORDS = 12;
 const MAX_FORMS = 8;
 const INDENT = '   ';

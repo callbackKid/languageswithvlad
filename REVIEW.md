@@ -1,6 +1,6 @@
 # Code review checklist
 
-Self-review and PR checklist tailored to this project (React + TypeScript + Vite + FSD in `src/`, Vercel serverless functions in `api/`). Automated rules (`eslint`, `stylelint`, `prettier`, `tsc`, `steiger`) are covered by `yarn verify`; this checklist covers what linters cannot judge.
+Self-review and PR checklist tailored to this project (React + TypeScript + Vite + FSD in `src/`, Vercel serverless functions in `api/`). Automated rules (`eslint`, `stylelint`, `prettier`, `tsc`, `steiger`, `knip`) are covered by `yarn verify`; this checklist covers what linters cannot judge.
 
 ## Code & architecture
 
@@ -35,6 +35,6 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 ## Final verification
 
-- [ ] Run `yarn verify` (`eslint`, `stylelint`, `prettier --check`, `typecheck`, `fsd`) and `yarn test`; add or update unit tests (or note them in `TESTING.md`) for new pure logic or bug fixes.
+- [ ] Run `yarn verify` (`eslint`, `stylelint`, `prettier --check`, `typecheck`, `fsd`, `knip`) and `yarn test`; add or update unit tests (or note them in `TESTING.md`) for new pure logic or bug fixes.
 - [ ] Run `yarn build` and `yarn perf:budget` when touching startup code, routes, or dependencies.
 - [ ] Check the change in the running app (and run `check-a11y` for UI changes).

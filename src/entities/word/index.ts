@@ -2,7 +2,6 @@
 export { normalizePhotoItems, normalizeWordCard, photoItem } from './model/normalize';
 export {
   dailyStats,
-  type FormStat,
   getProgress,
   isLearned,
   LEARNED_STREAK,
@@ -16,7 +15,6 @@ export {
   useProgress,
   useProgressValue,
   wordKey,
-  type WordStat,
 } from './model/progress';
 export { type Word } from './model/types';
 export { type PhotoItem, type WordCard } from './model/wordCard';
