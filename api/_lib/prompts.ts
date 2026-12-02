@@ -293,6 +293,21 @@ Reply with only a JSON object: {"language": ${LANGUAGE_CODES}, "paragraphs": [st
 ${paragraphs.map((paragraph, index) => `[${index + 1}] ${paragraph}`).join('\n\n')}`;
 };
 
+// Reads the text on a photo and translates it naturally paragraph by paragraph into the chosen language.
+export const translatePhotoPrompt = (translation: TranslationRequest): string => {
+  const name = EXPLAIN_NAMES[translation.language];
+  const fallback = fallbackName(translation);
+  const instead = fallback
+    ? ` If the text on the photo is already in ${name}, translate it into ${fallback}.`
+    : '';
+  return `Read all the main text visible on this photo (a book page, sign, menu, screenshot or note), split into paragraphs in reading order, and translate each paragraph into natural, fluent ${name}.${instead}
+Keep the meaning, tone and register; do not invent text that is not on the photo. If a word is blurred or cut off, mark it [?]. If there is no readable text on the photo, return empty arrays.
+Reply with only a JSON object: {"language": ${LANGUAGE_CODES}, "original": [string], "translation": [string]}.
+- language: the language of the text on the photo (${LANGUAGE_KEY}).
+- original: each paragraph read from the photo, in reading order.
+- translation: the translation of each paragraph, with the exact same number of items and in the same order.`;
+};
+
 // Vocabulary, questions and true-or-false statements built from a text the learner pasted.
 export const studyPrompt = (
   body: string,

@@ -1,6 +1,36 @@
 import { type PhotoItem, photoItem } from '@/entities/word';
-import { asLanguage } from '@/shared/config';
-import { asArray, asObject } from '@/shared/lib/json';
+import { asLanguage, asUiLanguage, type Language } from '@/shared/config';
+import { type UiLanguage } from '@/shared/i18n';
+import { asArray, asObject, asTexts } from '@/shared/lib/json';
+
+export interface PhotoTranslation {
+  language: Language;
+  translatedTo: UiLanguage;
+  original: string[];
+  translation: string[];
+  at: number;
+}
+
+// Normalizes a photo translation response or saved value; null when no readable text was found.
+export const normalizePhotoTranslation = (
+  raw: unknown,
+  fallbackTarget: UiLanguage
+): PhotoTranslation | null => {
+  const data = asObject(raw);
+  const original = asTexts(data.original);
+  const translation = asTexts(data.translation);
+  if (!original.length && !translation.length) {
+    return null;
+  }
+  const at = typeof data.at === 'number' ? data.at : Date.now();
+  return {
+    language: asLanguage(data.language),
+    translatedTo: asUiLanguage(data.translatedTo) ?? fallbackTarget,
+    original,
+    translation,
+    at,
+  };
+};
 
 // The underlined words Claude read on a photo, all in the book's language.
 export const normalizePhoto = (raw: unknown): PhotoItem[] => {

@@ -617,5 +617,12 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
   if (path === '/api/paper' && body?.kind === 'handwritten') {
     return { title: 'Notes', text: `la page — страница (${body.images?.length ?? 0} pages)` };
   }
+  if (path === '/api/paper' && body?.kind === 'translate') {
+    return {
+      language: 'fr',
+      original: ['Boulangerie artisanale — pain chaud toute la journée.'],
+      translation: ['Ремесленная пекарня — свежий хлеб весь день.'],
+    };
+  }
   return {};
 }

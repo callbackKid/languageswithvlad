@@ -8,7 +8,7 @@ import { api, ApiError } from '@/shared/api';
 import { common, paper, translator, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { asFields, loadChecked, save } from '@/shared/lib/storage';
-import { Button, Input } from '@/shared/ui/controls';
+import { Button, Input, Note } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 import { WordNotesTable } from '@/widgets/word-notes';
 
@@ -174,6 +174,9 @@ const PhotoWords = ({
             !progress &&
             (scan.items.length ? (
               <>
+                <Note tone="info">
+                  <p>{t('parseMistakesNote')}</p>
+                </Note>
                 <WordNotesTable items={scan.items} firstColumn={t('colUnderlined')} />
                 <AddToDoc
                   key={scan.at}

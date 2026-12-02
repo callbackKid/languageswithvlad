@@ -1,7 +1,7 @@
 import { loadText, save } from '@/shared/lib/storage';
 
 // The latest archive day also uses this date. Keep it available without loading the archive.
-export const LATEST_NEWS_DATE = '2026-11-30';
+export const LATEST_NEWS_DATE = '2026-12-02';
 const SEEN_KEY = 'news-seen';
 
 // True while the student has not yet opened News since LATEST_NEWS_DATE.

@@ -49,6 +49,7 @@ A download arrow next to a lesson in the list marks one already prepared on the 
 - **Photo parsing → underlined words**: photos of book pages (up to 10 at once, read one by one) give a translation, dictionary form, tense and short explanation for every underlined word, in one table without repeats. They can go into the document as a new lesson or under a lesson you pick.
 - **Photo parsing → handwritten notes**: photos of handwritten notes (up to 10 pages, read 4 at a time) become a lesson with the same exercises.
 - **Photo parsing → textbook PDF**: the pages of a textbook chapter become lesson notes (words, phrases, grammar, examples) and then a lesson.
+- **Photo parsing → translate a photo**: take or choose a photo of a page, sign or note to read the text and translate it into the chosen language, with the original and translation side by side.
 - Both can be added to the Google Doc as a new lesson (optional setup).
 
 **From a text you found**

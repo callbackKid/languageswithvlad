@@ -10,6 +10,7 @@ import {
   photoPrompt,
   textbookPrompt,
   transcribePrompt,
+  translatePhotoPrompt,
 } from './_lib/prompts.js';
 
 /* Everything that starts from paper, in one function (Vercel's free plan allows 12 per project):
@@ -61,11 +62,17 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
           await claudeJSON(prompt, { model: MODEL, maxTokens: LONG_PAPER_TOKENS, pdfs: [data] })
         );
     }
-    if (kind !== 'underlined' && kind !== 'handwritten' && kind !== 'exercises') {
+    if (
+      kind !== 'underlined' &&
+      kind !== 'handwritten' &&
+      kind !== 'exercises' &&
+      kind !== 'translate'
+    ) {
       return response.status(400).json({ error: 'bad_request' });
     }
 
-    const images = readImages(request.body, kind === 'underlined' ? 1 : MAX_HANDWRITTEN_PAGES);
+    const singlePhoto = kind === 'underlined' || kind === 'translate';
+    const images = readImages(request.body, singlePhoto ? 1 : MAX_HANDWRITTEN_PAGES);
     if (images instanceof HttpError) {
       return fail(response, images);
     }
@@ -74,13 +81,15 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       prompt = transcribePrompt(images.length);
     } else if (kind === 'exercises') {
       prompt = bookExercisesPrompt(bookParts(request.body?.parts));
+    } else if (kind === 'translate') {
+      prompt = translatePhotoPrompt(asTranslationRequest(request.body));
     } else {
       prompt = photoPrompt(asLevels(request.body?.levels), asTranslationRequest(request.body));
     }
     return response.status(200).json(
       await claudeJSON(prompt, {
         model: MODEL,
-        maxTokens: kind === 'underlined' ? SHORT_PAPER_TOKENS : LONG_PAPER_TOKENS,
+        maxTokens: singlePhoto ? SHORT_PAPER_TOKENS : LONG_PAPER_TOKENS,
         images,
       })
     );

@@ -294,6 +294,15 @@ export const api = {
         ...translationFields(),
       }),
     }),
+  translatePhoto: (image: ImagePayload, translateTo?: UiLanguage) =>
+    request<unknown>('/api/paper', {
+      method: 'POST',
+      body: JSON.stringify({
+        kind: 'translate',
+        images: [image],
+        ...translationFields(translateTo),
+      }),
+    }),
   discussion: (options: {
     language: Language;
     level: string;

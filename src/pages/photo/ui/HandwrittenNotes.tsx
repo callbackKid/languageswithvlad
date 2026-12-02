@@ -9,7 +9,7 @@ import { asObjectText } from '@/shared/lib/json';
 import { extractPages, MAX_PDF_PAGES, pdfPageCount } from '@/shared/lib/pdf';
 import { asFields, asList, load, save } from '@/shared/lib/storage';
 import { hash } from '@/shared/lib/util';
-import { Button, Input, Select, Textarea } from '@/shared/ui/controls';
+import { Button, Input, Note, Select, Textarea } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 import WaitingFact from '@/shared/ui/WaitingFact';
 import { LessonView } from '@/widgets/lesson-view';
@@ -330,6 +330,9 @@ const HandwrittenNotes = ({
         (draft !== null ? (
           <section className="panel solo">
             <div className="body">
+              <Note tone="info">
+                <p>{t('parseMistakesNote')}</p>
+              </Note>
               <p className="hint">
                 {source === 'textbook' ? t('checkTextbook') : t('checkHandwriting')}
               </p>

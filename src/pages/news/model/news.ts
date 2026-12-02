@@ -53,6 +53,23 @@ export const NEWS: NewsDay[] = [
       {
         kind: 'new',
         text: {
+          en: 'Photo parsing: a new Translate a photo mode reads text from a photo and translates it into the language you pick, with a reminder to double-check recognised text.',
+          ru: 'Разбор фото: новый режим «Перевести фото» читает текст с фотографии и переводит его на выбранный язык, а рядом напоминает перепроверить распознанный текст.',
+          fr: 'Analyse de photo : un nouveau mode « Traduire une photo » lit le texte d’une photo et le traduit dans la langue de votre choix, avec un rappel de vérifier le texte reconnu.',
+          de: 'Fotoanalyse: Ein neuer Modus „Foto übersetzen“ liest Text von einem Foto und übersetzt ihn in die gewählte Sprache, mit einem Hinweis, den erkannten Text zu prüfen.',
+          es: 'Análisis de fotos: un nuevo modo «Traducir una foto» lee el texto de una foto y lo traduce al idioma que elijas, con un recordatorio para comprobar el texto reconocido.',
+          pt: 'Análise de fotos: um novo modo «Traduzir uma foto» lê o texto de uma foto e traduz para o idioma que escolher, com um lembrete para confirmar o texto reconhecido.',
+          it: 'Analisi delle foto: una nuova modalità «Traduci una foto» legge il testo da una foto e lo traduce nella lingua che scegli, con un promemoria per controllare il testo riconosciuto.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-11-30',
+    items: [
+      {
+        kind: 'new',
+        text: {
           en: 'A crossword on Home, built from the words of your last two lessons. The clues are the translations: type the letters, press Check to see which ones are wrong, or show the answers.',
           ru: 'На Главной появился кроссворд из слов двух последних уроков. Подсказки — переводы: вводите буквы, нажмите «Проверить», чтобы увидеть, какие из них неверны, или покажите ответы.',
           fr: 'Des mots croisés sur l’Accueil, composés des mots de vos deux derniers cours. Les définitions sont les traductions : saisissez les lettres, appuyez sur « Vérifier » pour voir lesquelles sont fausses, ou affichez les réponses.',

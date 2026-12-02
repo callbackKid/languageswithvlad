@@ -18,6 +18,19 @@ export const paper = defineMessages({
     'mode.underlined': 'Underlined words',
     'mode.handwritten': 'Handwritten notes',
     'mode.textbook': 'Textbook PDF',
+    'mode.translate': 'Translate a photo',
+    parseMistakesNote:
+      'Text read from a photo or PDF can contain small recognition mistakes — double-check names, accents and spellings.',
+    translateIntro:
+      'Take or choose a photo of a page, sign or note to read the text and translate it into the language you pick.',
+    choosePhoto: 'Choose or take a photo',
+    anotherPhoto: 'Another photo',
+    translateInto: 'Translate into',
+    translatingPhoto: 'Reading and translating the photo…',
+    noPhotoText: 'No readable text was found on this photo. Try a sharper picture.',
+    photoOriginal: 'Original text',
+    copyTranslation: 'Copy translation',
+    copied: 'Copied',
     // underlined words
     photoIntro:
       'Underline words in your book, take photos of the pages, and get a translation, the dictionary form, the tense and a short explanation for each word.',
@@ -131,6 +144,19 @@ export const paper = defineMessages({
     'mode.underlined': 'Подчёркнутые слова',
     'mode.handwritten': 'Рукописные заметки',
     'mode.textbook': 'Учебник (PDF)',
+    'mode.translate': 'Перевести фото',
+    parseMistakesNote:
+      'В тексте с фото или из PDF могут быть небольшие ошибки распознавания — перепроверяйте имена, диакритику и написание.',
+    translateIntro:
+      'Сфотографируйте или выберите фото страницы, вывески или записки, чтобы прочитать текст и перевести его на выбранный язык.',
+    choosePhoto: 'Выбрать или сделать фото',
+    anotherPhoto: 'Другое фото',
+    translateInto: 'Перевести на',
+    translatingPhoto: 'Читаю и перевожу фото…',
+    noPhotoText: 'На этом фото не нашлось читаемого текста. Попробуйте более чёткий снимок.',
+    photoOriginal: 'Исходный текст',
+    copyTranslation: 'Скопировать перевод',
+    copied: 'Скопировано',
     photoIntro:
       'Подчеркните слова в книге, сфотографируйте страницы — и получите для каждого слова перевод, словарную форму, время и короткое объяснение.',
     otherPhotos: 'Другие фото',
@@ -249,6 +275,20 @@ export const paper = defineMessages({
     'mode.underlined': 'Mots soulignés',
     'mode.handwritten': 'Notes manuscrites',
     'mode.textbook': 'Manuel en PDF',
+    'mode.translate': 'Traduire une photo',
+    parseMistakesNote:
+      'Le texte lu sur une photo ou un PDF peut contenir de petites erreurs de reconnaissance — vérifiez les noms, les accents et l’orthographe.',
+    translateIntro:
+      'Prenez ou choisissez une photo d’une page, d’un panneau ou d’une note pour en lire le texte et le traduire dans la langue de votre choix.',
+    choosePhoto: 'Choisir ou prendre une photo',
+    anotherPhoto: 'Autre photo',
+    translateInto: 'Traduire en',
+    translatingPhoto: 'Lecture et traduction de la photo…',
+    noPhotoText:
+      'Aucun texte lisible n’a été trouvé sur cette photo. Essayez une image plus nette.',
+    photoOriginal: 'Texte original',
+    copyTranslation: 'Copier la traduction',
+    copied: 'Copié',
     photoIntro:
       'Soulignez des mots dans votre livre, photographiez les pages, et obtenez pour chaque mot la traduction, la forme du dictionnaire, le temps et une courte explication.',
     otherPhotos: 'Autres photos',
@@ -360,6 +400,20 @@ export const paper = defineMessages({
     'mode.underlined': 'Unterstrichene Wörter',
     'mode.handwritten': 'Handschriftliche Notizen',
     'mode.textbook': 'Lehrbuch-PDF',
+    'mode.translate': 'Foto übersetzen',
+    parseMistakesNote:
+      'Text aus einem Foto oder PDF kann kleine Erkennungsfehler enthalten — prüfe Namen, Akzente und Schreibweisen.',
+    translateIntro:
+      'Fotografiere oder wähle ein Foto einer Seite, eines Schilds oder einer Notiz, um den Text zu lesen und in die gewünschte Sprache zu übersetzen.',
+    choosePhoto: 'Foto auswählen oder aufnehmen',
+    anotherPhoto: 'Anderes Foto',
+    translateInto: 'Übersetzen in',
+    translatingPhoto: 'Das Foto wird gelesen und übersetzt…',
+    noPhotoText:
+      'Auf diesem Foto wurde kein lesbarer Text gefunden. Versuch es mit einem schärferen Bild.',
+    photoOriginal: 'Originaltext',
+    copyTranslation: 'Übersetzung kopieren',
+    copied: 'Kopiert',
     photoIntro:
       'Unterstreiche Wörter in deinem Buch, fotografiere die Seiten und bekomme zu jedem Wort die Übersetzung, die Grundform, die Zeitform und eine kurze Erklärung.',
     otherPhotos: 'Andere Fotos',
@@ -473,6 +527,19 @@ export const paper = defineMessages({
     'mode.underlined': 'Palabras subrayadas',
     'mode.handwritten': 'Notas a mano',
     'mode.textbook': 'PDF del manual',
+    'mode.translate': 'Traducir una foto',
+    parseMistakesNote:
+      'El texto leído de una foto o un PDF puede contener pequeños errores de reconocimiento: comprueba los nombres, las tildes y la ortografía.',
+    translateIntro:
+      'Haz o elige una foto de una página, un cartel o una nota para leer el texto y traducirlo al idioma que elijas.',
+    choosePhoto: 'Elegir o hacer una foto',
+    anotherPhoto: 'Otra foto',
+    translateInto: 'Traducir a',
+    translatingPhoto: 'Leyendo y traduciendo la foto…',
+    noPhotoText: 'No se encontró texto legible en esta foto. Prueba con una imagen más nítida.',
+    photoOriginal: 'Texto original',
+    copyTranslation: 'Copiar la traducción',
+    copied: 'Copiado',
     photoIntro:
       'Subraya palabras en tu libro, haz fotos de las páginas y obtén para cada palabra la traducción, la forma del diccionario, el tiempo verbal y una breve explicación.',
     otherPhotos: 'Otras fotos',
@@ -585,6 +652,19 @@ export const paper = defineMessages({
     'mode.underlined': 'Palavras sublinhadas',
     'mode.handwritten': 'Notas à mão',
     'mode.textbook': 'PDF do manual',
+    'mode.translate': 'Traduzir uma foto',
+    parseMistakesNote:
+      'O texto lido de uma foto ou de um PDF pode conter pequenos erros de reconhecimento — confirme os nomes, os acentos e a ortografia.',
+    translateIntro:
+      'Tire ou escolha uma foto de uma página, placa ou nota para ler o texto e traduzi-lo para o idioma que escolher.',
+    choosePhoto: 'Escolher ou tirar uma foto',
+    anotherPhoto: 'Outra foto',
+    translateInto: 'Traduzir para',
+    translatingPhoto: 'A ler e a traduzir a foto…',
+    noPhotoText: 'Não foi encontrado texto legível nesta foto. Tente com uma imagem mais nítida.',
+    photoOriginal: 'Texto original',
+    copyTranslation: 'Copiar a tradução',
+    copied: 'Copiado',
     photoIntro:
       'Sublinhe palavras no seu livro, tire fotos das páginas e obtenha para cada palavra a tradução, a forma do dicionário, o tempo verbal e uma explicação curta.',
     otherPhotos: 'Outras fotos',
@@ -698,6 +778,19 @@ export const paper = defineMessages({
     'mode.underlined': 'Parole sottolineate',
     'mode.handwritten': 'Appunti a mano',
     'mode.textbook': 'PDF del manuale',
+    'mode.translate': 'Traduci una foto',
+    parseMistakesNote:
+      'Il testo letto da una foto o da un PDF può contenere piccoli errori di riconoscimento — controlla nomi, accenti e ortografia.',
+    translateIntro:
+      'Scatta o scegli una foto di una pagina, un cartello o un appunto per leggere il testo e tradurlo nella lingua che scegli.',
+    choosePhoto: 'Scegli o scatta una foto',
+    anotherPhoto: 'Un’altra foto',
+    translateInto: 'Traduci in',
+    translatingPhoto: 'Leggo e traduco la foto…',
+    noPhotoText: 'Nessun testo leggibile trovato in questa foto. Prova con un’immagine più nitida.',
+    photoOriginal: 'Testo originale',
+    copyTranslation: 'Copia la traduzione',
+    copied: 'Copiato',
     photoIntro:
       'Sottolinea le parole nel tuo libro, fotografa le pagine e ottieni per ogni parola la traduzione, la forma del dizionario, il tempo verbale e una breve spiegazione.',
     otherPhotos: 'Altre foto',
