@@ -171,6 +171,7 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
       <Button variant="ghost" onClick={open}>
         {t('feedback')}
       </Button>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- native <dialog> handles Escape; onClick closes on backdrop click */}
       <dialog
         ref={dialog}
         className={styles.dialog}

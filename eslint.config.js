@@ -1,4 +1,5 @@
 import javascript from '@eslint/js';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -18,6 +19,15 @@ export default [
     plugins: { 'react-hooks': reactHooks },
     rules: reactHooks.configs.recommended.rules,
     settings: { react: { version: 'detect' } },
+  },
+  {
+    files: ['src/**/*.tsx'],
+    ...jsxA11y.flatConfigs.recommended,
+    rules: {
+      ...jsxA11y.flatConfigs.recommended.rules,
+      // dialogs, quiz questions and drills intentionally move focus with autoFocus (check-a11y/SKILL.md)
+      'jsx-a11y/no-autofocus': 'off',
+    },
   },
   {
     files: ['src/**/*.{ts,tsx,js}'],

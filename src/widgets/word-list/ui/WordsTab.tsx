@@ -102,6 +102,7 @@ const LearnProgress = ({ word }: { word: Word }) => {
       role="img"
       aria-label={label}
       data-tooltip={label}
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable so keyboard users can read the progress tooltip
       tabIndex={0}
     >
       {'●'.repeat(streak) + '○'.repeat(LEARNED_STREAK - streak)}

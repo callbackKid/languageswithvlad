@@ -91,7 +91,13 @@ const PictureMenu = ({
         </svg>
       </IconButton>
       {isOpen && (
-        <div className={styles['picture-menu']} role="menu" ref={menu} onKeyDown={onMenuKey}>
+        <div
+          className={styles['picture-menu']}
+          role="menu"
+          tabIndex={-1}
+          ref={menu}
+          onKeyDown={onMenuKey}
+        >
           <Button
             variant="unstyled"
             role="menuitem"

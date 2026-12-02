@@ -25,17 +25,18 @@ const InlineConfirm = ({
     noButton.current?.focus();
   }, []);
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onNo();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onNo]);
+
   return (
-    <div
-      className={styles['inline-confirm']}
-      role="group"
-      aria-label={question}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          onNo();
-        }
-      }}
-    >
+    <div className={styles['inline-confirm']} role="group" aria-label={question}>
       <p>{question}</p>
       <IconButton className={styles['inline-confirm-yes']} label={yesLabel} onClick={onYes}>
         ✓

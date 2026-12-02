@@ -393,6 +393,7 @@ const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
               )}
               {/* a click on a word, or a selection, opens the word menu; its answers come back to
                   this page as the list of words asked about */}
+              {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- delegated word-click handler; words stay spans so phrase selection works */}
               <div
                 className={styles['reader-text']}
                 lang={language}
