@@ -14,7 +14,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 ## Storage, languages & AI requests
 
-- [ ] Never rename or break fields already stored in `localStorage` (`fr`, `ru`, `tr`, `p`, `f`, `inf`…); read cached data through `loadChecked` / `normalizeX` / `asFields` with a migration on read when shapes evolve, and handle storage write failures (quota or private mode) gracefully.
+- [ ] Read cached data through `loadChecked` / `normalizeX` / `asFields` (with a migration on read or key version bump when shapes change), and handle storage write failures (quota or private mode) gracefully.
 - [ ] Check language identity: words, verbs, and caches do not collide across languages (French, German, Spanish, Portuguese, Italian, English) or across documents.
 - [ ] Keep all prompts in `api/_lib/prompts.ts`; validate every server input with `text()` / `asLanguage` / `asLevels` and named limits; check `checkTeacher` on both client and server for teacher-only tools.
 - [ ] Avoid unnecessary paid AI requests: cache results where expected, guard against duplicate submits, and verify return visits do not re-fetch.

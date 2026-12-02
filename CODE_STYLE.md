@@ -21,7 +21,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 ## Naming
 
 - **Whole words** for every variable, parameter, function and type: `word`, `lesson`, `index`, `event`, `previous`, not `w`, `l`, `i`, `e`, `prev`. Short real words are fine: `id`, `key`, `url`, `row`. 🤖 for one-letter names.
-- **Three exceptions**: `t` is the translation function; `a` and `b` are the two sides of a pair; fields of stored data (`fr`, `ru`, `tr`, `p`, `f`, `inf`, `n`…) keep their names, because renaming them would break progress saved in students' browsers.
+- **Two exceptions**: `t` is the translation function; `a` and `b` are the two sides of a pair.
 - **No abbreviations in function and type names**: `normalizeConjugation`, `FormQuestion`, `ExerciseHead`, not `normConj`, `FormQ`, `ExHead`.
 - `camelCase` for variables and functions, `PascalCase` for components and types, `UPPER_SNAKE_CASE` for module-level constants (`MAX_PDF_PAGES`).
 - Booleans read as a fact: `isStarred`, `hasTime`, `needsCode`, `zoomReady`.
