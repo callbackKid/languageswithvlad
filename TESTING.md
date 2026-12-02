@@ -8,7 +8,7 @@ What checks the code today, how to run each check, and the plan for real tests, 
 - [Plan](#plan)
   - [1. Set up Vitest](#1-set-up-vitest)
   - [2. Unit tests for pure functions](#2-unit-tests-for-pure-functions)
-  - [3. Component tests](#3-component-tests)
+  - [3. Component and hook tests](#3-component-and-hook-tests)
   - [4. End-to-end tests with Playwright](#4-end-to-end-tests-with-playwright)
   - [5. CI on GitHub Actions](#5-ci-on-github-actions)
 
@@ -78,6 +78,9 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `homeworkTasks` (`src/widgets/lesson-view/model/homeworkTasks.ts`): with a `Devoirs:` block → the teacher's items in order, each with the `meaning` of Codex's task that is `sameTask` with it, `''` when none is; Codex split a task in two → that task has no meaning; no block → Codex's list unchanged; no block and no Codex list → `null`.
 - [ ] `forSpeech` (`src/shared/lib/speech.ts`): “il/elle/on”, “allé(e)s”.
 - [ ] `parsePath` (`src/shared/config/routes.ts`): `/lessons/…`, an unknown address.
+- [ ] `findCall` (`src/entities/lesson/lib/call.ts`), `notionIdFrom` / `sourceUrl` (`src/entities/lesson/lib/source.ts`), `splitTranscription` / `withTranscription` (`src/entities/word/lib/transcription.ts`).
+- [ ] `sentenceAround`, `cleanSelection`, `learnedLanguage`, `cardKey`, `asLookUp`, `docLine` (`src/features/look-up-word/model/wordActions.ts`).
+- [ ] `buildReport` (`src/features/send-to-teacher/model/report.ts`), `homeworkBlock` (`src/features/make-homework/model/makeHomework.ts`).
 
 **Stored data and what Codex returns** (a mistake here breaks saved progress or the cache):
 
@@ -85,8 +88,14 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `normalizePhonetics` (`src/entities/lesson/model/normalize.ts`): Codex's answer and its saved copy are read the same; an answer without a `phonetics` list → an error; a transcription without `[ ]` or `/ /`.
 - [ ] `normalizeExercise` (`src/features/make-exercise/model/normalize.ts`): a choice whose answer is not among the options becomes a gap; without `say` / `heard` (an old saved exercise) → `''` / `false`.
 - [ ] `normalizeWordGroups` (`src/widgets/word-list/model/normalize.ts`): no word lands in a group → an empty result (the words go to “Other”), not an error; an answer without `groups` → an error; `L'école` in the answer finds the `l’école` that was sent.
+- [ ] `normalizeWritingCheck` / `normalizeWriting` (`src/entities/homework/model/normalize.ts`), `normalizeGaps` (`src/features/gap-fill/model/normalize.ts`).
+- [ ] `photoItem` / `normalizePhotoItems` / `normalizeWordCard` (`src/entities/word/model/normalize.ts`), `normalizePhoto` / `normalizePhotoTranslation` / `mergePhotoItems` (`src/pages/photo/model/normalize.ts`).
+- [ ] `normalizeReaderText` / `normalizeTranslation` / `normalizeStudy` (`src/pages/text/model/normalize.ts`), `normalizeDiscussion` (`src/widgets/discussion/model/normalize.ts`).
+- [ ] `asSharedElements`, `asSharedFiles`, `batchBoardFiles`, `asSavedBoard` (`src/entities/board/model/boardPayload.ts`).
 - [ ] `loadText` (`src/shared/lib/storage.ts`): a number or an object in storage → `null`.
 - [ ] `readListView`, `readListOpen` (`src/pages/lessons/model/listLayout.ts`), `readListenPause` (`src/widgets/word-list/model/listen.ts`): a foreign value (`"sideways"`, `7`, `null`) → the default.
+- [ ] `defaultTranslateTo`, `isDark`, `isStudied`, `updateSettings` (`src/shared/config/settings.ts`); `withoutRemoved`, `removedCount`, `removeWord` / `restore` (`src/entities/lesson/model/removed.ts`).
+- [ ] `translator` pluralization and placeholders (`src/shared/i18n/core.tsx`); `loadInterfaceCatalog` validation and fetch errors (`src/shared/i18n/catalogs.ts`).
 
 **Server input** (`api/_lib/http.ts`):
 
@@ -95,8 +104,10 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 
 **Building exercises and rounds:**
 
+- [ ] `toCrosswordLetters`, `toAnswer`, `generateCrossword` (`src/pages/home/ui/Crossword/generator.ts`): article stripping, `œ`/`æ`/`ß`, length bounds, every word crosses another, no side-by-side touching, cell numbering.
 - [ ] `overlaps` / `distractors` (`src/entities/lesson/model/quiz.ts`).
 - [ ] `wordsForGroupExercise` / `canMakeGroupExercise` (`src/features/make-exercise/model/groupWords.ts`): 2 French + 2 German words → not allowed; 3 + 2 → the three French ones; more than 30 words → 30; words without a translation.
+- [ ] `groupWords` (`src/widgets/word-list/model/wordGroups.ts`).
 - [ ] `warmUpRound`, `prepareRound`, `previousLesson` (`src/entities/lesson/model/warmUp.ts`).
 - [ ] `buildBlitz` (`src/widgets/word-list/model/blitz.ts`).
 - [ ] `verbGroup` / `sortVerbs` (`src/entities/verb/lib/verbGroups.ts`), `futurProche` (`src/entities/verb/lib/futurProche.ts`), `tensesForLevel` (`src/entities/verb/lib/tenses.ts`).
@@ -108,22 +119,34 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `requestOnce` (`src/shared/lib/once.ts`): two calls with the same key before the answer → one request; after an answer or an error → a new request.
 - [ ] `extractPages` (`src/shared/lib/pdf.ts`): a page range, more than 20 pages, a file that is too large.
 
-### 3. Component tests
+**Interface texts** (can run in Vitest alongside unit tests, similar to `.agents/skills/audit-app/check-texts.ts`):
 
-Vitest with React Testing Library (`@testing-library/react`, `@testing-library/user-event`) and `jsdom`: render one component, act like a student, check what they would see.
+- [ ] Placeholder parity (`{n}`, `{word}`…), non-empty values, and no unused keys across all seven interface languages.
 
-- [ ] An exercise: type an answer, press Check, see “right” or “wrong” and the correct answer.
+### 3. Component and hook tests
+
+Vitest with React Testing Library (`@testing-library/react`, `@testing-library/user-event`) and `jsdom`: render one component or hook, act like a student, check what they would see.
+
+- [ ] An exercise (`WordQuiz`, `GapFill`, `WritingTask`): type an answer, press Check, see “right” or “wrong” and the correct answer.
 - [ ] A component that asks Codex: shows `WaitingFact` while it waits, and an error with “Try again” when the request fails (mock `fetch`).
-- [ ] A ✕ button that asks in place: the question appears under the row, “no” leaves the item, “yes” removes it.
+- [ ] A ✕ button that asks in place (`InlineConfirm`): the question appears under the row, “no” leaves the item, “yes” removes it.
+- [ ] Interactive practice widgets: `CrosswordWidget` (typing, arrow navigation, check), `Flashcards`, `Match`, `WordBlitz`, `LookUpWord` selection popup.
+- [ ] Gating and resilience: `CodeGate`, teacher-only controls (`useTeacher`), `ErrorBoundary` fallback.
+- [ ] Custom hooks: `useTabs`, `useDocumentSync`, `useVerbConjugations`, `useWordGroups`.
 
 ### 4. End-to-end tests with Playwright
 
 The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most of the work (a test lesson, mocked `/api/*`); turn the main flows into `@playwright/test` tests that pass or fail.
 
 - [ ] Open a lesson, go through its tabs, do one exercise.
+- [ ] Onboarding, `CodeGate`, and teacher-mode toggle.
+- [ ] Core pages beyond lessons: Crossword on Home, Photo modes (words, notes, translate), Reader (`pages/text`), and Practice / Mistakes / My Words / Stats persistence across reload.
 - [ ] Switch the theme and the interface language.
+- [ ] API error and retry flow: mocked 500 or network failure shows an error state and recovers on “Try again” without unhandled errors.
+- [ ] Keyboard-only navigation: Tab order, Escape closing popups and confirmations, focus return.
 - [ ] At 390 px: no page scrolls sideways.
 - [ ] axe-core in the same tests (`@axe-core/playwright`): no `critical` or `serious` violations on any page, in both themes.
+- [ ] Optional later: visual regression snapshots (`toHaveScreenshot()`) at 390 px and desktop in both themes, and Vitest coverage reporting (`@vitest/coverage-v8`) to spot untested branches.
 
 ### 5. CI on GitHub Actions
 
