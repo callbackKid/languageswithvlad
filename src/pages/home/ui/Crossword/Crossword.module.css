@@ -31,21 +31,26 @@
   gap: 20px 24px;
 }
 
-/* compact grid on the left so the clues stay beside it on the same level */
+/* wide grid on the left, compact clues column beside it on the same level */
 .grid {
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: 2px;
-  flex: 0 1 min(50%, calc(var(--columns) * 30px));
+  flex: 1 1 0;
   min-width: 0;
-  max-width: 100%;
+  max-width: calc(var(--columns) * 40px);
 }
 .blank {
   aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
 }
 .cell {
   position: relative;
   aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   border: 1px solid var(--margin);
   border-radius: 4px;
   background: var(--surface);
@@ -72,14 +77,16 @@
   pointer-events: none;
 }
 .letter {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 3px;
   background: transparent;
   color: var(--ink);
-  font: 600 14px var(--sans);
+  font: 600 16px/1 var(--sans);
   text-align: center;
   text-transform: uppercase;
   caret-color: transparent;
@@ -90,10 +97,10 @@
 
 .clues {
   display: flex;
-  flex: 1 1 0;
+  flex: 0 1 250px;
   flex-direction: column;
-  gap: 12px;
-  min-width: 0;
+  gap: 10px;
+  min-width: 180px;
 }
 .clues ul {
   margin: 0;
@@ -102,16 +109,16 @@
 }
 .clue {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: baseline;
   width: 100%;
-  padding: 4px 6px;
+  padding: 3px 6px;
   border: 0;
   border-radius: 6px;
   background: none;
   color: var(--text);
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   text-align: left;
   cursor: pointer;
 }
@@ -154,10 +161,12 @@
   .grid {
     flex: none;
     width: 100%;
-    max-width: calc(var(--columns) * 34px);
+    max-width: calc(var(--columns) * 38px);
   }
   .clues {
+    flex: none;
     width: 100%;
+    min-width: 0;
   }
   .letter {
     font-size: 15px;
