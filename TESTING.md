@@ -1,6 +1,6 @@
 # Testing
 
-What checks the code today, how to run each check, and the plan for real tests, in the order to add them. The owner writes the tests themselves, to learn; Claude explains, guides and reviews. A step that is done moves from **Plan** up to **What runs now**.
+What checks the code today, how to run each check, and the plan for real tests, in the order to add them. The owner writes the tests themselves, to learn; the agent explains, guides and reviews. A step that is done moves from **Plan** up to **What runs now**.
 
 ## Contents
 
@@ -29,13 +29,13 @@ Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on i
 
 ### When they run without being asked
 
-- **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint with fixes and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck` and `yarn fsd` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
+- **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint, Stylelint with fixes, and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck` and `yarn fsd` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
 - **On save in VS Code** (`.vscode/settings.json`): Prettier formats the file and ESLint fixes what it can.
 - **In Antigravity sessions** (`.agents/hooks.json`, `.agents/hooks/`): ESLint and Prettier after every edit the agent makes (`format.sh`), `yarn typecheck` at the end of every turn (`typecheck.sh`).
 
 ### Checks in a real browser
 
-Two agent skills drive the app in headless Google Chrome. They are not tests: nothing runs them on its own, and they report what they see instead of passing or failing. Both use `.agents/skills/run-languageswithvlad/driver.mjs` (Playwright) against `yarn dev`, with every `/api/*` call answered by a test lesson from `fixtures.mjs`, so no keys, no document and no Claude calls are needed.
+Two agent skills drive the app in headless Google Chrome. They are not tests: nothing runs them on its own, and they report what they see instead of passing or failing. Both use `.agents/skills/run-languageswithvlad/driver.mjs` (Playwright) against `yarn dev`, with every `/api/*` call answered by a test lesson from `fixtures.mjs`, so no keys, no document and no Codex calls are needed.
 
 - **`run-languageswithvlad`**: runs steps (`nav`, `click`, `fill`, `shot`…) at 390 px in light and then dark theme, takes screenshots and reports console errors and sideways scroll. Ask the agent to “check it in the browser”, or see `.agents/skills/run-languageswithvlad/SKILL.md` for running the driver by hand.
 - **`check-a11y`**: runs axe-core (WCAG 2.1 A and AA) on every page and lesson tab (`.agents/skills/check-a11y/all-pages.steps`), in both themes. Ask the agent to “check accessibility”, or see its `SKILL.md`.
@@ -74,15 +74,15 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `negate` (`src/entities/verb/lib/negation.ts`).
 - [ ] `readItem` (`src/entities/homework/model/homework.ts`): “5 предложений в passé composé” → `writing`, the same as “5 phrases au passé composé”; “слова урока 3” → `words`.
 - [ ] `homeworkItems` (`src/entities/homework/model/homework.ts`): `Devoirs: a; b` → `a`, `b`; `Les devoirs :` with a numbered list under it; `Les devoirs` / `LES DEVOIRS` alone as a heading over `1. …` lines → the items; the heading over plain text, or “Les devoirs sont faciles” → nothing; a 📝 report line → nothing.
-- [ ] `sameTask` / `isTaskDone` / `homeworkLeft` (`src/entities/homework/model/homework.ts`): “Mots de la leçon 1.” = “mots de la leçon 1”; `’` = `'`; “1. mots de la leçon 4” and “Devoirs : mots de la leçon 4” = “mots de la leçon 4” (Claude's copy keeps the list mark or the label); different tasks stay different; no `Devoirs:` block → `null`; 3 tasks, 1 ticked under Claude's wording → `{ left: 2, total: 3 }`.
-- [ ] `homeworkTasks` (`src/widgets/lesson-view/model/homeworkTasks.ts`): with a `Devoirs:` block → the teacher's items in order, each with the `meaning` of Claude's task that is `sameTask` with it, `''` when none is; Claude split a task in two → that task has no meaning; no block → Claude's list unchanged; no block and no Claude list → `null`.
+- [ ] `sameTask` / `isTaskDone` / `homeworkLeft` (`src/entities/homework/model/homework.ts`): “Mots de la leçon 1.” = “mots de la leçon 1”; `’` = `'`; “1. mots de la leçon 4” and “Devoirs : mots de la leçon 4” = “mots de la leçon 4” (Codex's copy keeps the list mark or the label); different tasks stay different; no `Devoirs:` block → `null`; 3 tasks, 1 ticked under Codex's wording → `{ left: 2, total: 3 }`.
+- [ ] `homeworkTasks` (`src/widgets/lesson-view/model/homeworkTasks.ts`): with a `Devoirs:` block → the teacher's items in order, each with the `meaning` of Codex's task that is `sameTask` with it, `''` when none is; Codex split a task in two → that task has no meaning; no block → Codex's list unchanged; no block and no Codex list → `null`.
 - [ ] `forSpeech` (`src/shared/lib/speech.ts`): “il/elle/on”, “allé(e)s”.
 - [ ] `parsePath` (`src/shared/config/routes.ts`): `/lessons/…`, an unknown address.
 
-**Stored data and what Claude returns** (a mistake here breaks saved progress or the cache):
+**Stored data and what Codex returns** (a mistake here breaks saved progress or the cache):
 
 - [ ] `readAnalysis` / `readConjugation` (`src/entities/lesson/model/bank.ts`): an old cached value is still read correctly after the migration on read.
-- [ ] `normalizePhonetics` (`src/entities/lesson/model/normalize.ts`): Claude's answer and its saved copy are read the same; an answer without a `phonetics` list → an error; a transcription without `[ ]` or `/ /`.
+- [ ] `normalizePhonetics` (`src/entities/lesson/model/normalize.ts`): Codex's answer and its saved copy are read the same; an answer without a `phonetics` list → an error; a transcription without `[ ]` or `/ /`.
 - [ ] `normalizeExercise` (`src/features/make-exercise/model/normalize.ts`): a choice whose answer is not among the options becomes a gap; without `say` / `heard` (an old saved exercise) → `''` / `false`.
 - [ ] `normalizeWordGroups` (`src/widgets/word-list/model/normalize.ts`): no word lands in a group → an empty result (the words go to “Other”), not an error; an answer without `groups` → an error; `L'école` in the answer finds the `l’école` that was sent.
 - [ ] `loadText` (`src/shared/lib/storage.ts`): a number or an object in storage → `null`.
@@ -113,7 +113,7 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 Vitest with React Testing Library (`@testing-library/react`, `@testing-library/user-event`) and `jsdom`: render one component, act like a student, check what they would see.
 
 - [ ] An exercise: type an answer, press Check, see “right” or “wrong” and the correct answer.
-- [ ] A component that asks Claude: shows `WaitingFact` while it waits, and an error with “Try again” when the request fails (mock `fetch`).
+- [ ] A component that asks Codex: shows `WaitingFact` while it waits, and an error with “Try again” when the request fails (mock `fetch`).
 - [ ] A ✕ button that asks in place: the question appears under the row, “no” leaves the item, “yes” removes it.
 
 ### 4. End-to-end tests with Playwright
@@ -127,8 +127,8 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 
 ### 5. CI on GitHub Actions
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request (`yarn verify`, `yarn test`, `yarn build`, and `yarn perf:budget`).
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request (`yarn verify`, `yarn test`, and `yarn perf:budget`, which also runs Vite's build in memory).
 
-- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `yarn test`, `yarn build`, and `yarn perf:budget`.
+- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `yarn test`, and `yarn perf:budget`.
 - [ ] Later in the same workflow: the Playwright tests (install Chrome with `npx playwright install --with-deps chromium`).
 - [x] No secrets are needed: the tests use fixtures, never the real API.
