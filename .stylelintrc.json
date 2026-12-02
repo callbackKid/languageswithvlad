@@ -1,5 +1,6 @@
 {
   "extends": ["stylelint-config-standard"],
+  "reportNeedlessDisables": true,
   "rules": {
     "selector-pseudo-class-no-unknown": [true, { "ignorePseudoClasses": ["global", "local"] }],
     "selector-class-pattern": null,

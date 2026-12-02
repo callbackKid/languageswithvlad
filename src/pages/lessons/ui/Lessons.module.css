@@ -118,8 +118,7 @@ nav.lessons {
   margin-left: auto;
   color: var(--muted);
 }
-/* homework left in a downloaded lesson: a red badge with the number of tasks, just before its ⤓
-   icon, both at the row's end; the red is darkened so the white number keeps a 4.5:1 contrast */
+/* homework left in a downloaded lesson: a red badge with the number of tasks */
 .lesson-homework-left {
   flex-shrink: 0;
   align-self: center;
@@ -128,8 +127,7 @@ nav.lessons {
   padding: 0 4px;
   margin-left: auto;
   border-radius: 8px;
-  /* stylelint-disable-next-line color-named -- darkens --bad in both themes */
-  background: color-mix(in srgb, var(--bad) 85%, black);
+  background: var(--bad-badge);
   color: var(--on-bad);
   font-family: var(--sans);
   font-size: 11px;

@@ -31,6 +31,7 @@
   --ok: #3d7657;
   --ok-soft: #edf3ec;
   --bad: #d44c47;
+  --bad-badge: #b4413c;
   --bad-text: #b63430;
   --bad-soft: #fdebec;
   --on-bad: #ffffff;
@@ -70,6 +71,7 @@
   --ok: #6bb58a;
   --ok-soft: #243d30;
   --bad: #df5452;
+  --bad-badge: #be4746;
   --bad-text: #f17270;
   --bad-soft: #522e2a;
   --on-bad: #ffffff;
@@ -127,11 +129,6 @@ a {
 
 :where(:focus-visible) {
   border-radius: 4px;
-}
-
-[hidden] {
-  /* stylelint-disable-next-line declaration-no-important -- hidden must beat flex/grid display */
-  display: none !important;
 }
 
 /* ==========================================================================
