@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { checkAccess, checkRateLimit, fail, HttpError, onlyPost, text } from './_lib/http.js';
-import { sendWithPhotos, telegramConfigured, type TelegramPhoto } from './_lib/telegram.js';
+import { type TelegramPhoto, sendWithPhotos, telegramConfigured } from './_lib/telegram.js';
 
 const KINDS: Record<string, string> = {
   bug: '🐞 Bug report',

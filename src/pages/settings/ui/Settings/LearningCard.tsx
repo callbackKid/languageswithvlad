@@ -3,16 +3,16 @@ import { useState } from 'react';
 import { knownTenses, tensesForLevel } from '@/entities/verb';
 import {
   type Language,
-  LANGUAGES,
   type Level,
-  LEVELS,
   type Settings,
   type Tense,
+  type VerbLanguage,
+  LANGUAGES,
+  LEVELS,
   TENSES_BY_LANGUAGE,
+  VERB_LANGUAGES,
   updateSettings,
   useSettings,
-  VERB_LANGUAGES,
-  type VerbLanguage,
 } from '@/shared/config';
 import { common, learning, useTranslation } from '@/shared/i18n';
 import { Button, IconButton, Input, Select } from '@/shared/ui/controls';

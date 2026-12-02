@@ -1,18 +1,18 @@
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
-import { normalizeWordCard, type WordCard } from '@/entities/word';
+import { type WordCard, normalizeWordCard } from '@/entities/word';
 import { VerbsTab } from '@/features/conjugate-verb';
 import {
-  asLookUp,
-  CARD_EVENT,
   type CardFound,
+  type LookUp,
+  CARD_EVENT,
+  LOOK_UP_EVENT,
+  asLookUp,
   cardWord,
   cleanSelection,
   docLine,
   learnedLanguage,
-  LOOK_UP_EVENT,
-  type LookUp,
   menuPlace,
   readWordCard,
   saveWordCard,

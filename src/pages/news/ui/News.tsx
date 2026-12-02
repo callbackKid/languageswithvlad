@@ -9,12 +9,12 @@ import PageHead from '@/shared/ui/PageHead';
 
 import { newsText } from '../i18n/news';
 import {
+  type NewsAudience,
+  type NewsTab,
   NEWS,
   NEWS_AUDIENCES,
   NEWS_TABS,
-  type NewsAudience,
   newsFor,
-  type NewsTab,
 } from '../model/news';
 import styles from './News.module.css';
 

@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
 import {
+  type Language,
   asLanguage,
   getSettings,
   isStudied,
-  type Language,
   languageOfTense,
 } from '@/shared/config';
 import { dayKey } from '@/shared/lib/dates';

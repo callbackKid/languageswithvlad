@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { appendToDoc, GOOGLE_DOC_ID, insertIntoLesson } from './_lib/google.js';
+import { GOOGLE_DOC_ID, appendToDoc, insertIntoLesson } from './_lib/google.js';
 import { checkAccess, checkRateLimit, fail, onlyPost } from './_lib/http.js';
 import { lessonTarget } from './_lib/lessons.js';
-import { appendToNotion, insertIntoNotionLesson, NOTION_ID } from './_lib/notion.js';
+import { NOTION_ID, appendToNotion, insertIntoNotionLesson } from './_lib/notion.js';
 
 // Longest text added in one request: a lesson is a few thousand characters.
 const MAX_TEXT_LENGTH = 20_000;

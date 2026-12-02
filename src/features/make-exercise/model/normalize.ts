@@ -1,4 +1,4 @@
-import { asUiLanguage, type Language } from '@/shared/config';
+import { type Language, asUiLanguage } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 import { asArray, asObject, asTexts } from '@/shared/lib/json';
 import { asText } from '@/shared/lib/util';

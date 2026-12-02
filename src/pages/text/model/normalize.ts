@@ -1,5 +1,5 @@
-import { normalizePhotoItems, type Word } from '@/entities/word';
-import { asLanguage, type Language, LANGUAGES } from '@/shared/config';
+import { type Word, normalizePhotoItems } from '@/entities/word';
+import { type Language, LANGUAGES, asLanguage } from '@/shared/config';
 import { asArray, asObject, asTexts } from '@/shared/lib/json';
 import { asText } from '@/shared/lib/util';
 

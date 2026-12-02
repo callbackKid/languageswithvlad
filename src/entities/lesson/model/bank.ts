@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { type Conjugation, normalizeConjugation, type VerbRef } from '@/entities/verb/@x/lesson';
+import { type Conjugation, type VerbRef, normalizeConjugation } from '@/entities/verb/@x/lesson';
 import { type Pair, type Word, wordKey } from '@/entities/word/@x/lesson';
 import { api } from '@/shared/api';
 import {
+  type Language,
+  type VerbLanguage,
   getSettings,
   isVerbLanguage,
-  type Language,
   translationLanguage,
   useSettings,
-  type VerbLanguage,
 } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 import { loadChecked, save } from '@/shared/lib/storage';

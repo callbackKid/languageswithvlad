@@ -1,6 +1,6 @@
 import { loadChecked } from '@/shared/lib/storage';
 
-import { asSavedBoard, type SavedBoard } from './boardPayload';
+import { type SavedBoard, asSavedBoard } from './boardPayload';
 
 const DATABASE = 'cahier-fr-board-previews';
 const STORE = 'previews';

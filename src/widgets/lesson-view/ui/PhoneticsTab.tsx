@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 
 import {
   type GrammarRule,
-  GrammarRuleBox,
   type LessonPhonetics,
+  GrammarRuleBox,
   normalizePhonetics,
 } from '@/entities/lesson';
 import { normalizeExercise, RoundLoader } from '@/features/make-exercise';
 import { api, ApiError } from '@/shared/api';
-import { getSettings, type Language } from '@/shared/config';
+import { type Language, getSettings } from '@/shared/config';
 import { common, getUiLanguage, paper, translator, useTranslation } from '@/shared/i18n';
 import { requestOnce } from '@/shared/lib/once';
 import { hasReadyVoice } from '@/shared/lib/speech';

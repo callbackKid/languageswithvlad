@@ -17,13 +17,13 @@ import type {
 import { useCallback, useEffect, useRef } from 'react';
 
 import {
+  type SavedBoard,
   asPointer,
   asPointerButton,
   asSavedBoard,
   asSharedElements,
   asSharedFiles,
   batchBoardFiles,
-  type SavedBoard,
   updateBoardPreviews,
 } from '@/entities/board';
 import { type BoardConnection, type BoardPeer, type BoardServer, connectBoard } from '@/shared/api';

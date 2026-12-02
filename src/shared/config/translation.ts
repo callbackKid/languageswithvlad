@@ -1,4 +1,4 @@
-import { getUiLanguage, UI_LANGUAGES, type UiLanguage, useUiLanguage } from '@/shared/i18n';
+import { type UiLanguage, UI_LANGUAGES, getUiLanguage, useUiLanguage } from '@/shared/i18n';
 
 import { type Language } from './languages';
 import { getSettings, useSettings } from './settings';

@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { answerFor, DOCUMENT_ID, SCENARIOS } from './fixtures.mjs';
+import { DOCUMENT_ID, SCENARIOS, answerFor } from './fixtures.mjs';
 
 // playwright-core is installed outside the repo (SKILL.md, Setup), so the project keeps no browser dependency
 const PLAYWRIGHT_DIR =

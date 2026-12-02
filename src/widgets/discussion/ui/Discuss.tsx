@@ -6,9 +6,9 @@ import { type Bank, GrammarRuleBox } from '@/entities/lesson';
 import { Star } from '@/features/star-word';
 import { api, ApiError } from '@/shared/api';
 import {
-  asLanguage,
   type Language,
   LEVELS,
+  asLanguage,
   translationLanguage,
   useSettings,
 } from '@/shared/config';

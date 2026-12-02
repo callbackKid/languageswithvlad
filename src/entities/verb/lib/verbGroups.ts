@@ -1,4 +1,4 @@
-import { isVerbLanguage, type Language, type VerbLanguage } from '@/shared/config';
+import { type Language, type VerbLanguage, isVerbLanguage } from '@/shared/config';
 
 import { type Conjugation } from '../model/types';
 

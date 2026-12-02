@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { pickWords, type QuizItem } from '@/entities/lesson';
-import { getProgress, type Word } from '@/entities/word';
+import { type QuizItem, pickWords } from '@/entities/lesson';
+import { type Word, getProgress } from '@/entities/word';
 import { normalizeGaps } from '@/features/gap-fill';
 import { WordQuiz } from '@/features/quiz';
 import { api, ApiError } from '@/shared/api';

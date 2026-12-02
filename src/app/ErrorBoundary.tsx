@@ -1,4 +1,4 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { type ErrorInfo, type ReactNode, Component } from 'react';
 
 import { common, translator } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';

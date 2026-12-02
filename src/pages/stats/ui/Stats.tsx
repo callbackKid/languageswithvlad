@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 
-import { type Bank, BankNote, type Lesson } from '@/entities/lesson';
+import { type Bank, type Lesson, BankNote } from '@/entities/lesson';
 import { isLearned, MistakeList, topMistakes, useProgress, wordKey } from '@/entities/word';
 import { SendToTeacher } from '@/features/send-to-teacher';
-import { isStudied, isVerbLanguage, TENSES_BY_LANGUAGE, useSettings } from '@/shared/config';
+import { TENSES_BY_LANGUAGE, isStudied, isVerbLanguage, useSettings } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
 import { shownTopic } from '@/shared/lib/util';
 import PageHead from '@/shared/ui/PageHead';

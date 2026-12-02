@@ -4,7 +4,7 @@ import { type Analysis } from '@/entities/lesson';
 import { normalizeWordCard } from '@/entities/word';
 import { CARD_EVENT, cardNote, lookUp, menuPlace, sentenceAround } from '@/features/look-up-word';
 import { api, ApiError } from '@/shared/api';
-import { getSettings, type Language, useTranslationLanguage } from '@/shared/config';
+import { type Language, getSettings, useTranslationLanguage } from '@/shared/config';
 import { common, translator, useTranslation } from '@/shared/i18n';
 import { asList, load, save } from '@/shared/lib/storage';
 import { Button, Select, Textarea } from '@/shared/ui/controls';

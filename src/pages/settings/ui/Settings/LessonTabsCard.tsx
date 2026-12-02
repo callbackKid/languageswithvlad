@@ -1,4 +1,4 @@
-import { LESSON_TABS, type LessonTab, updateSettings, useSettings } from '@/shared/config';
+import { type LessonTab, LESSON_TABS, updateSettings, useSettings } from '@/shared/config';
 import { paper, useTranslation } from '@/shared/i18n';
 import { Input } from '@/shared/ui/controls';
 

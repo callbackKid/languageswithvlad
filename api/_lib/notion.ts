@@ -1,5 +1,5 @@
 import { HttpError } from './http.js';
-import { findLesson, type LessonTarget } from './lessons.js';
+import { type LessonTarget, findLesson } from './lessons.js';
 
 /* Reads a Notion page as plain text in the same shape as the Google Doc export, so the app finds
    lessons in it the same way ("12.11.2026 1 Leçon" and the lines under it), and appends new

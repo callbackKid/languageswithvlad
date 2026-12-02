@@ -2,11 +2,11 @@ import { startTransition, useActionState, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import {
-  asLanguage,
-  getSettings,
   type Language,
   type Level,
   LEVELS,
+  asLanguage,
+  getSettings,
   translationLanguage,
 } from '@/shared/config';
 import { common, translator, useTranslation } from '@/shared/i18n';

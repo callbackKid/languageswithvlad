@@ -1,5 +1,5 @@
-import { type Conjugation, knownTenses, negate, type VerbRef } from '@/entities/verb/@x/lesson';
-import { formKey, isLearned, type Progress, type Word, wordKey } from '@/entities/word/@x/lesson';
+import { type Conjugation, type VerbRef, knownTenses, negate } from '@/entities/verb/@x/lesson';
+import { type Progress, type Word, formKey, isLearned, wordKey } from '@/entities/word/@x/lesson';
 import { type Tense, translationLanguage } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 import { hasReadyVoice } from '@/shared/lib/speech';

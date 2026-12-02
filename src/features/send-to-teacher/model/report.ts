@@ -7,7 +7,7 @@ import {
   writingKey,
 } from '@/entities/homework';
 import { type Lesson } from '@/entities/lesson';
-import { isLearned, type Progress } from '@/entities/word';
+import { type Progress, isLearned } from '@/entities/word';
 import { getSettings, isStudied } from '@/shared/config';
 import { homework as homeworkText, translator } from '@/shared/i18n';
 import { dayKey, startOfDay } from '@/shared/lib/dates';

@@ -2,7 +2,7 @@ import './BookImport.css';
 
 import { useState } from 'react';
 
-import { api, ApiError, BOOK_PARTS, type BookPart } from '@/shared/api';
+import { type BookPart, BOOK_PARTS, api, ApiError } from '@/shared/api';
 import { common, paper, translator, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { asObjectText } from '@/shared/lib/json';

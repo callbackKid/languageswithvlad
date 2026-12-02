@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode, useSyncExternalStore } from 'react';
+import { type ReactNode, Fragment, useSyncExternalStore } from 'react';
 import { startupErrors } from 'virtual:interface-catalogs';
 
 import { loadText, save } from '@/shared/lib/storage';

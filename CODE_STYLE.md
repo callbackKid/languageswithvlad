@@ -46,7 +46,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## Imports 🤖
 
-- Sorted automatically into one order: side-effect imports, packages, then project files. Don't reorder by hand.
+- Sorted automatically (`build-tools/importSort.mjs`): side-effect imports, `node:`, packages, `@/` project aliases, then relative paths. Inside `{ … }`, named imports and re-exports go in three groups: `type` imports, `UPPER_SNAKE_CASE` constants, then functions and other values (alphabetical within each group). Don't reorder by hand.
 - `src/` follows [Feature-Sliced Design](https://feature-sliced.design/): layers `app` → `pages` → `widgets` → `features` → `entities` → `shared`. A file imports only from layers below its own, and slices of one layer don't import each other 🤖 (Steiger, `steiger.config.js`, in `yarn verify` and the pre-commit hook). New code goes in the lowest layer that has everything it needs, and into the page that uses it until a second page needs it too.
 - Between slices (and between segments of `shared`), import through the `@/` alias; inside one slice or segment, use relative paths. `shared/lib` and `shared/ui` are imported file by file (`@/shared/lib/storage`, `@/shared/ui/PageHead`); `shared/api`, `shared/config` and `shared/i18n` through their `index.ts` (`@/shared/i18n`).
 - A slice of `entities`, `features`, `widgets` or `pages` is used from outside only through its `index.ts` (`@/entities/word`, not `@/entities/word/model/progress`); add a name there when another layer needs it. When one entity needs another (a lesson holds words), it imports from that entity's `@x/<its own name>.ts` (`@/entities/word/@x/lesson`), which lists exactly what is lent.

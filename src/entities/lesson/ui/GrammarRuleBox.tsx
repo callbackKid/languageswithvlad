@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Transcription } from '@/entities/word/@x/lesson';
 import { type Language } from '@/shared/config';
-import { talk, type UiLanguage, useTranslation } from '@/shared/i18n';
+import { type UiLanguage, talk, useTranslation } from '@/shared/i18n';
 import Speak from '@/shared/ui/Speak';
 
 import { type GrammarRule } from '../model/types';

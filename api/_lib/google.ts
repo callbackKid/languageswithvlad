@@ -1,7 +1,7 @@
 import { createSign } from 'node:crypto';
 
 import { HttpError } from './http.js';
-import { findLesson, type LessonTarget } from './lessons.js';
+import { type LessonTarget, findLesson } from './lessons.js';
 
 /* Writing to Google Docs as a service account: a robot Google account whose key lives in
    the GOOGLE_SERVICE_ACCOUNT env variable (the whole JSON key file). It can edit only the

@@ -1,4 +1,4 @@
-import { splitTranscription, type Word } from '@/entities/word/@x/lesson';
+import { type Word, splitTranscription } from '@/entities/word/@x/lesson';
 import { type Language } from '@/shared/config';
 import { hash } from '@/shared/lib/util';
 

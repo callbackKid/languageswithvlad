@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { LEARN_LANGUAGES, type LearnLanguage } from './prompts.js';
+import { type LearnLanguage, LEARN_LANGUAGES } from './prompts.js';
 
 /* What every endpoint shares: the class-code check, the method check, reading request fields
    safely, and turning errors into answers. */

@@ -1,6 +1,6 @@
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 
-import { dictationForm, type QuizItem } from '@/entities/lesson';
+import { type QuizItem, dictationForm } from '@/entities/lesson';
 import { recordForm, recordWord, Transcription } from '@/entities/word';
 import { type Language, languageOfTense, useTranslationLanguage } from '@/shared/config';
 import { common, exercises, learning, useTranslation } from '@/shared/i18n';

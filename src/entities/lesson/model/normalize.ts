@@ -1,5 +1,5 @@
 import { type VerbRef } from '@/entities/verb/@x/lesson';
-import { type Pair, withTranscription, type Word } from '@/entities/word/@x/lesson';
+import { type Pair, type Word, withTranscription } from '@/entities/word/@x/lesson';
 import { asLanguage } from '@/shared/config';
 import { asArray, asObject, asTexts } from '@/shared/lib/json';
 import { asText } from '@/shared/lib/util';

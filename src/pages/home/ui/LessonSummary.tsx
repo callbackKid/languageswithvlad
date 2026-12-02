@@ -2,10 +2,10 @@ import { useState } from 'react';
 
 import {
   type Bank,
+  type Lesson,
   buildQuiz,
   getRemoved,
   keyWordsFirst,
-  type Lesson,
   lessonWords,
   normalizeExtras,
   pickWords,

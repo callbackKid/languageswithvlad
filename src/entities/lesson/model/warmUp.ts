@@ -1,9 +1,9 @@
-import { isLearned, type Progress, statWord, type Word } from '@/entities/word/@x/lesson';
-import { getSettings, isStudied, languageOfTense, type Tense } from '@/shared/config';
+import { type Progress, type Word, isLearned, statWord } from '@/entities/word/@x/lesson';
+import { type Tense, getSettings, isStudied, languageOfTense } from '@/shared/config';
 import { startOfDay } from '@/shared/lib/dates';
 
 import { type Bank } from './bank';
-import { buildQuiz, type FormQuestion, pickWords, type QuizItem } from './quiz';
+import { type FormQuestion, type QuizItem, buildQuiz, pickWords } from './quiz';
 import { type Lesson } from './types';
 
 // About five minutes of questions.

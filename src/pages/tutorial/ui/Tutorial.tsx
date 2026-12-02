@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect } from 'react';
 
-import { GUIDES, type Section, SECTIONS, useTeacher } from '@/shared/config';
+import { type Section, GUIDES, SECTIONS, useTeacher } from '@/shared/config';
 import { app, exercises, pages, paper, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
 import PageHead from '@/shared/ui/PageHead';

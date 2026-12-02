@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { claudeJSON, MODEL } from './_lib/claude.js';
+import { MODEL, claudeJSON } from './_lib/claude.js';
 import {
   asLevel,
   asLevels,

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-import { getSettings, type SpeechSpeed } from '@/shared/config';
+import { type SpeechSpeed, getSettings } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 
 // the learned languages and the translation languages (Russian too), for the browser's voices

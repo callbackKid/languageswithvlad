@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { getProgress, type Word } from '@/entities/word';
+import { type Word, getProgress } from '@/entities/word';
 import { api } from '@/shared/api';
 import { getSettings, translationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';

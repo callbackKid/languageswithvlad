@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 import {
+  type SavedBoard,
   getBoardRevision,
   readBoardPreview,
-  type SavedBoard,
   writeBoardPreview,
 } from '@/entities/board';
 

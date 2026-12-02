@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
-import { normalizePhotoItems, type PhotoItem } from '@/entities/word';
-import { AddToDoc, type DocTarget } from '@/features/add-to-doc';
+import { type PhotoItem, normalizePhotoItems } from '@/entities/word';
+import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
 import { docLine } from '@/features/look-up-word';
 import { api, ApiError } from '@/shared/api';
 import { common, paper, translator, useTranslation } from '@/shared/i18n';

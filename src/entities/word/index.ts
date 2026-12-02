@@ -1,11 +1,11 @@
 // The public API of entities/word: everything outside the slice imports from here.
 export { normalizePhotoItems, normalizeWordCard, photoItem } from './model/normalize';
 export {
+  type Progress,
+  LEARNED_STREAK,
   dailyStats,
   getProgress,
   isLearned,
-  LEARNED_STREAK,
-  type Progress,
   recordForm,
   recordWord,
   setHard,

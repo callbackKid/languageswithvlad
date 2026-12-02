@@ -1,9 +1,9 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { keyWordsFirst } from '@/entities/lesson';
-import { recordWord, type Word } from '@/entities/word';
+import { type Word, recordWord } from '@/entities/word';
 import { api, ApiError } from '@/shared/api';
-import { getSettings, type Language, useTranslationLanguage } from '@/shared/config';
+import { type Language, getSettings, useTranslationLanguage } from '@/shared/config';
 import { common, exercises, translator, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';

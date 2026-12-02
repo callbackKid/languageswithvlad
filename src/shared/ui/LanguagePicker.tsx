@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
 
 import {
+  UI_LANGUAGES,
   app,
   common,
   isUiLanguage,
   setUiLanguage,
-  UI_LANGUAGES,
   useTranslation,
 } from '@/shared/i18n';
 

@@ -1,4 +1,4 @@
-import { setHard, useProgressValue, type Word, wordKey } from '@/entities/word';
+import { type Word, setHard, useProgressValue, wordKey } from '@/entities/word';
 import { common, useTranslation } from '@/shared/i18n';
 import { IconButton } from '@/shared/ui/controls';
 

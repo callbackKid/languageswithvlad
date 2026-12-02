@@ -2,9 +2,9 @@ import { useSyncExternalStore } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
 import {
+  type SpeechProblem,
   dismissSpeechProblem,
   getSpeechProblem,
-  type SpeechProblem,
   subscribeSpeechProblem,
 } from '@/shared/lib/speech';
 

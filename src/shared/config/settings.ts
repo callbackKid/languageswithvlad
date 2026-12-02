@@ -1,15 +1,15 @@
 import { useSyncExternalStore } from 'react';
 
-import { getUiLanguage, isUiLanguage, type UiLanguage } from '@/shared/i18n';
+import { type UiLanguage, getUiLanguage, isUiLanguage } from '@/shared/i18n';
 import { hasSavedKey, load, save } from '@/shared/lib/storage';
 
 import {
   type Language,
-  LANGUAGES,
   type Tense,
+  type VerbLanguage,
+  LANGUAGES,
   TENSES_BY_LANGUAGE,
   VERB_LANGUAGES,
-  type VerbLanguage,
 } from './languages';
 import { type Section } from './routes';
 

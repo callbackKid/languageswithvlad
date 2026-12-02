@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { claudeJSON, FAST_MODEL } from './_lib/claude.js';
+import { FAST_MODEL, claudeJSON } from './_lib/claude.js';
 import { asLevel, checkAccess, checkRateLimit, fail, onlyPost, text } from './_lib/http.js';
 import { asExplainLanguage, asLanguage, definitionPrompt, gapPrompt } from './_lib/prompts.js';
 

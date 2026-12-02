@@ -13,18 +13,18 @@ import {
   useRemoved,
 } from '@/entities/lesson';
 import {
-  getProgress,
+  type Word,
   LEARNED_STREAK,
+  getProgress,
   Transcription,
   useProgressValue,
-  type Word,
   wordKey,
 } from '@/entities/word';
 import {
+  MIN_GROUP_WORDS,
   canMakeGroupExercise,
   GroupExercise,
   makeExerciseText,
-  MIN_GROUP_WORDS,
 } from '@/features/make-exercise';
 import { WordQuiz } from '@/features/quiz';
 import { Star } from '@/features/star-word';

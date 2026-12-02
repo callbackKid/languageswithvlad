@@ -3,10 +3,11 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
-import simpleImportSort from 'eslint-plugin-simple-import-sort';
 // globals has no named export for the browser set, so the whole object is imported
 import globals from 'globals';
 import typescript from 'typescript-eslint';
+
+import { importSortPlugin } from './build-tools/importSort.mjs';
 
 // The rules below are the checkable part of CODE_STYLE.md; the pre-commit hook runs them.
 export default [
@@ -99,11 +100,11 @@ export default [
     },
   },
   {
-    plugins: { 'simple-import-sort': simpleImportSort },
+    plugins: { 'import-sort': importSortPlugin },
     rules: {
-      // imports: one sorted block per file, fixed automatically
-      'simple-import-sort/imports': 'error',
-      'simple-import-sort/exports': 'error',
+      // imports & exports: grouped automatically, specifiers ordered types -> CONSTANTS -> functions
+      'import-sort/imports': 'error',
+      'import-sort/exports': 'error',
       // types are imported as types, so they never reach the bundle
       '@typescript-eslint/consistent-type-imports': [
         'error',

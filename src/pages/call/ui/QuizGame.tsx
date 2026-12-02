@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 
 import {
   type Bank,
-  buildChoiceQuiz,
   type Lesson,
-  lessonWords,
   type QuizItem,
+  buildChoiceQuiz,
+  lessonWords,
 } from '@/entities/lesson';
-import { recordWord, type Word } from '@/entities/word';
+import { type Word, recordWord } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
 import { asFields, asList, load, save } from '@/shared/lib/storage';

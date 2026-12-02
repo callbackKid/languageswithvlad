@@ -1,12 +1,12 @@
 import {
+  type Language,
+  type VerbLanguage,
   getSettings,
   getTeacherCode,
-  type Language,
   translationFields,
   translationLanguage,
-  type VerbLanguage,
 } from '@/shared/config';
-import { common, getUiLanguage, translator, type UiLanguage } from '@/shared/i18n';
+import { type UiLanguage, common, getUiLanguage, translator } from '@/shared/i18n';
 import { type ImagePayload } from '@/shared/lib/image';
 import { loadText } from '@/shared/lib/storage';
 

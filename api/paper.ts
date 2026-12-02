@@ -1,12 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { claudeJSON, MODEL, readImages } from './_lib/claude.js';
+import { MODEL, claudeJSON, readImages } from './_lib/claude.js';
 import { asLevels, checkAccess, checkRateLimit, fail, HttpError, onlyPost } from './_lib/http.js';
 import {
-  asTranslationRequest,
-  BOOK_PARTS,
-  bookExercisesPrompt,
   type BookPart,
+  BOOK_PARTS,
+  asTranslationRequest,
+  bookExercisesPrompt,
   photoPrompt,
   textbookPrompt,
   transcribePrompt,

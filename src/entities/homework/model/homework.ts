@@ -2,8 +2,8 @@ import { type Lesson } from '@/entities/lesson/@x/homework';
 import {
   type Tense,
   type TENSES_BY_LANGUAGE,
-  VERB_LANGUAGES,
   type VerbLanguage,
+  VERB_LANGUAGES,
 } from '@/shared/config';
 import { hash } from '@/shared/lib/util';
 

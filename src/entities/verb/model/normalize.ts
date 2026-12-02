@@ -1,4 +1,4 @@
-import { TENSES_BY_LANGUAGE, type VerbLanguage } from '@/shared/config';
+import { type VerbLanguage, TENSES_BY_LANGUAGE } from '@/shared/config';
 import { asArray, asObject } from '@/shared/lib/json';
 import { asText } from '@/shared/lib/util';
 

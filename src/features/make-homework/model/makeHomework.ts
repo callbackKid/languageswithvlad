@@ -1,10 +1,10 @@
 import { type Word } from '@/entities/word';
 import {
-  asLanguage,
-  isVerbLanguage,
   type Language,
   type Tense,
   TENSES_BY_LANGUAGE,
+  asLanguage,
+  isVerbLanguage,
 } from '@/shared/config';
 import { asText } from '@/shared/lib/util';
 

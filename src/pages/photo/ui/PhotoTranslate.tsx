@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { useSettings } from '@/shared/config';
-import { common, paper, UI_LANGUAGES, type UiLanguage, useTranslation } from '@/shared/i18n';
+import { type UiLanguage, UI_LANGUAGES, common, paper, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { loadChecked, save } from '@/shared/lib/storage';
 import { Button, Input, Note, Select } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
-import { normalizePhotoTranslation, type PhotoTranslation } from '../model/normalize';
+import { type PhotoTranslation, normalizePhotoTranslation } from '../model/normalize';
 import pickerStyles from './PhotoPicker.module.css';
 import styles from './PhotoTranslate.module.css';
 

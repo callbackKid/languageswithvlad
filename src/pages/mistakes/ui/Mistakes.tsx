@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { type Bank, buildQuiz, type FormQuestion } from '@/entities/lesson';
+import { type Bank, type FormQuestion, buildQuiz } from '@/entities/lesson';
 import { MistakeList, statWord, topMistakes, useProgress } from '@/entities/word';
 import { WordQuiz } from '@/features/quiz';
 import { type Tense } from '@/shared/config';

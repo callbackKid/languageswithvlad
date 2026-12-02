@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
-import { call, getUiLanguage, translator, type UiLanguage, useTranslation } from '@/shared/i18n';
+import { type UiLanguage, call, getUiLanguage, translator, useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
 import styles from './CallProviders.module.css';

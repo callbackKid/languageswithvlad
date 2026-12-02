@@ -3,13 +3,13 @@ import './WritingTask.css';
 import { type ReactNode, useState } from 'react';
 
 import {
-  normalizeWriting,
-  normalizeWritingCheck,
   type Writing,
   type WritingCheck,
+  normalizeWriting,
+  normalizeWritingCheck,
 } from '@/entities/homework';
 import { api, ApiError } from '@/shared/api';
-import { getSettings, type Language } from '@/shared/config';
+import { type Language, getSettings } from '@/shared/config';
 import {
   common,
   getUiLanguage,

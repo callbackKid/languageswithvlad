@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
-import { AddToDoc, type DocTarget } from '@/features/add-to-doc';
+import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
 import { api, ApiError } from '@/shared/api';
 import { common, paper, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { asObjectText } from '@/shared/lib/json';
-import { extractPages, MAX_PDF_PAGES, pdfPageCount } from '@/shared/lib/pdf';
+import { MAX_PDF_PAGES, extractPages, pdfPageCount } from '@/shared/lib/pdf';
 import { asFields, asList, load, save } from '@/shared/lib/storage';
 import { hash } from '@/shared/lib/util';
 import { Button, Input, Note, Select, Textarea } from '@/shared/ui/controls';

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { recordWord, Transcription, type Word } from '@/entities/word';
+import { type Word, recordWord, Transcription } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
 import { exercises, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';

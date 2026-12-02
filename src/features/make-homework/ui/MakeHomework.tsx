@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { type Lesson } from '@/entities/lesson';
 import { type Word } from '@/entities/word';
 import { api, ApiError } from '@/shared/api';
-import { asUiLanguage, getSettings, type Language, type Level, LEVELS } from '@/shared/config';
+import { type Language, type Level, LEVELS, asUiLanguage, getSettings } from '@/shared/config';
 import {
+  type UiLanguage,
+  UI_LANGUAGES,
   common,
   homework as homeworkText,
   translator,
-  UI_LANGUAGES,
-  type UiLanguage,
   useTranslation,
 } from '@/shared/i18n';
 import { load, save } from '@/shared/lib/storage';
@@ -17,10 +17,10 @@ import { Button, Select, Textarea } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
 import {
-  homeworkBlock,
-  homeworkLabel,
   MAX_TRANSLATE_SENTENCES,
   MIN_TRANSLATE_SENTENCES,
+  homeworkBlock,
+  homeworkLabel,
 } from '../model/makeHomework';
 import styles from './MakeHomework.module.css';
 

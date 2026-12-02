@@ -1,24 +1,24 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import {
+  type Writing,
   homeworkItems,
   normalizeWriting,
   readItem,
-  type Writing,
   writingKey,
 } from '@/entities/homework';
 import {
   type Bank,
+  type Lesson,
   keyWordsFirst,
   languageOfLesson,
-  type Lesson,
   previousLesson,
   readLessonLanguage,
   usePreparedLesson,
   warmUpRound,
 } from '@/entities/lesson';
 import { getProgress } from '@/entities/word';
-import { AddToDoc, type DocTarget } from '@/features/add-to-doc';
+import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
 import { BookImport } from '@/features/import-book';
 import { MakeExercise, makeExerciseText } from '@/features/make-exercise';
 import { homeworkLabel } from '@/features/make-homework';

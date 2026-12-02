@@ -10,8 +10,8 @@ export {
 export { parseNextLesson } from './lib/nextLesson';
 export { isNotion, sourceUrl } from './lib/source';
 export {
-  analysisKey,
   type Bank,
+  analysisKey,
   fetchConjugation,
   lessonWords,
   readAnalysis,
@@ -29,15 +29,15 @@ export {
   normalizePhonetics,
 } from './model/normalize';
 export {
+  type FormQuestion,
+  type QuizItem,
   buildChoiceQuiz,
   buildDictation,
   buildQuiz,
   dictationForm,
-  type FormQuestion,
   keyWordsFirst,
   pickForms,
   pickWords,
-  type QuizItem,
   verbForms,
 } from './model/quiz';
 export {

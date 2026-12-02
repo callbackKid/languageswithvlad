@@ -1,9 +1,9 @@
 // The public API of entities/homework: everything outside the slice imports from here.
 export { loadDone, saveDone, useHomeworkDone } from './model/done';
 export {
-  findHomework,
   type Homework,
   type HomeworkItem,
+  findHomework,
   homeworkItems,
   homeworkKey,
   homeworkLeft,

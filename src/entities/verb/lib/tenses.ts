@@ -2,13 +2,13 @@
    By default it follows the level; a student who ticks tenses in Settings overrides it for that
    language. The Verbs tab still shows every tense: there the student picks one on purpose. */
 import {
-  getSettings,
   type Level,
-  LEVELS,
   type Settings,
   type Tense,
-  TENSES_BY_LANGUAGE,
   type VerbLanguage,
+  LEVELS,
+  TENSES_BY_LANGUAGE,
+  getSettings,
 } from '@/shared/config';
 
 // The level at which each tense is usually taught: a quiz asks the tenses up to the student's.

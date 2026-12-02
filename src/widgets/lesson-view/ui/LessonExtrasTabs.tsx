@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { isTaskDone, loadDone, sameTask, saveDone, useHomeworkDone } from '@/entities/homework';
 import {
   type GrammarRule,
-  GrammarRuleBox,
   type HomeworkTask,
   type LessonExtras,
+  GrammarRuleBox,
 } from '@/entities/lesson';
 import { GapRound } from '@/features/gap-fill';
 import { BookImport } from '@/features/import-book';
 import { api } from '@/shared/api';
-import { getSettings, type Language } from '@/shared/config';
+import { type Language, getSettings } from '@/shared/config';
 import { getUiLanguage, paper, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
 import { Button, Input } from '@/shared/ui/controls';

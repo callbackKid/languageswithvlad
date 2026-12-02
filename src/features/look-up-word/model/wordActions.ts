@@ -2,7 +2,7 @@
    the cards Claude already wrote (kept on this device, so the same word in the same sentence is
    never asked twice), and the line a card adds to a lesson in the document. */
 
-import { normalizeWordCard, type PhotoItem, type Word, type WordCard } from '@/entities/word';
+import { type PhotoItem, type Word, type WordCard, normalizeWordCard } from '@/entities/word';
 import { type Language, LANGUAGES } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 import { asFields, load, save } from '@/shared/lib/storage';

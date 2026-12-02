@@ -7,7 +7,7 @@ import {
   useTransition,
 } from 'react';
 
-import { api, ApiError, type FeedbackKind } from '@/shared/api';
+import { type FeedbackKind, api, ApiError } from '@/shared/api';
 import { getSettings, isDark } from '@/shared/config';
 import { common, talk, useTranslation } from '@/shared/i18n';
 import { type ImagePayload, shrinkImage } from '@/shared/lib/image';

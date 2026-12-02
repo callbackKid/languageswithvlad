@@ -13,9 +13,9 @@ import {
 } from '@/entities/homework';
 import {
   type Bank,
+  type Lesson,
   buildQuiz,
   fetchConjugation,
-  type Lesson,
   lessonWords,
   parseNextLesson,
   pickWords,
@@ -30,7 +30,7 @@ import { GapFill } from '@/features/gap-fill';
 import { WordQuiz } from '@/features/quiz';
 import { SendToTeacher } from '@/features/send-to-teacher';
 import { WritingTask } from '@/features/writing-task';
-import { isVerbLanguage, languageOfTense, lessonPath, type VerbLanguage } from '@/shared/config';
+import { type VerbLanguage, isVerbLanguage, languageOfTense, lessonPath } from '@/shared/config';
 import { homework as homeworkText, useTranslation } from '@/shared/i18n';
 import { daysBetween } from '@/shared/lib/dates';
 import { followLink, hrefFor } from '@/shared/lib/router';

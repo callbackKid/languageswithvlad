@@ -3,9 +3,9 @@ import { lazy, Suspense } from 'react';
 import { findHomework } from '@/entities/homework';
 import {
   type Bank,
+  type Lesson,
   BankNote,
   buildQuiz,
-  type Lesson,
   pickForms,
   pickWords,
 } from '@/entities/lesson';

@@ -2,11 +2,11 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { serviceAccount } from './_lib/google.js';
 import {
+  RATE_LIMIT_WINDOW_MS,
   clientIp,
   hasAccess,
   isRateLimited,
   isTeacher,
-  RATE_LIMIT_WINDOW_MS,
 } from './_lib/http.js';
 import { jitsiAppId } from './_lib/jitsi.js';
 import { notionConfigured } from './_lib/notion.js';

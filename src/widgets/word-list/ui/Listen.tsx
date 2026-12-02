@@ -8,7 +8,7 @@ import { shuffle } from '@/shared/lib/util';
 import { Button, Input } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 
-import { LISTEN_PAUSES, type ListenPause, readListenPause, saveListenPause } from '../model/listen';
+import { type ListenPause, LISTEN_PAUSES, readListenPause, saveListenPause } from '../model/listen';
 import styles from './Listen.module.css';
 
 /** The ticked words read aloud one by one: the word in the language learned, a pause to say it

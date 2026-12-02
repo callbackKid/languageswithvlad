@@ -1,12 +1,12 @@
-import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, Fragment, useEffect, useMemo, useRef, useState } from 'react';
 
 import { homeworkItems, homeworkKey } from '@/entities/homework';
 import {
   type Analysis,
-  analysisKey,
-  languageOfLesson,
   type Lesson,
   type LessonExtras,
+  analysisKey,
+  languageOfLesson,
   localParse,
   markKeyWords,
   normalizeAnalysis,
@@ -19,13 +19,13 @@ import { VerbsTab } from '@/features/conjugate-verb';
 import { MakeHomework } from '@/features/make-homework';
 import { api, ApiError } from '@/shared/api';
 import {
-  isVerbLanguage,
-  LESSON_TABS,
   type LessonTab,
+  LESSON_TABS,
+  isVerbLanguage,
   useSettings,
   useTeacher,
 } from '@/shared/config';
-import { common, paper, translator, type UiLanguage, useTranslation } from '@/shared/i18n';
+import { type UiLanguage, common, paper, translator, useTranslation } from '@/shared/i18n';
 import { requestOnce } from '@/shared/lib/once';
 import { loadChecked, save } from '@/shared/lib/storage';
 import { useTabs } from '@/shared/lib/useTabs';

@@ -16,16 +16,16 @@ import { Connect } from '@/pages/connect';
 import { Home } from '@/pages/home';
 import { Lessons } from '@/pages/lessons';
 import { MyWords } from '@/pages/my-words';
-import { api, type BoardServer } from '@/shared/api';
+import { type BoardServer, api } from '@/shared/api';
 import {
+  NEEDS_LESSONS,
+  SECTIONS,
   applyTeacherHealth,
   isStudied,
-  NEEDS_LESSONS,
   parsePath,
-  SECTIONS,
   useSettings,
 } from '@/shared/config';
-import { app, common, type Translator, useTranslation } from '@/shared/i18n';
+import { type Translator, app, common, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor, navigate, usePath } from '@/shared/lib/router';
 import { stopSpeaking } from '@/shared/lib/speech';
 import { load, loadText, remove, save } from '@/shared/lib/storage';

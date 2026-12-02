@@ -11,23 +11,23 @@ import {
 } from '@/entities/lesson';
 import {
   type Conjugation,
-  ConjugationTable,
   type Form,
-  negate,
-  sortVerbs,
-  VERB_SORTS,
-  verbGroup,
   type VerbRef,
   type VerbSort,
+  VERB_SORTS,
+  ConjugationTable,
+  negate,
+  sortVerbs,
+  verbGroup,
 } from '@/entities/verb';
 import { recordForm } from '@/entities/word';
 import { ApiError } from '@/shared/api';
 import {
-  COMPOUND_PAST,
-  languageOfTense,
   type Tense,
-  TENSES_BY_LANGUAGE,
   type VerbLanguage,
+  COMPOUND_PAST,
+  TENSES_BY_LANGUAGE,
+  languageOfTense,
 } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { type Grade, grade } from '@/shared/lib/grade';
