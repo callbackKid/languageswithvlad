@@ -18,6 +18,7 @@ import { Lessons } from '@/pages/lessons';
 import { MyWords } from '@/pages/my-words';
 import { type BoardServer, api } from '@/shared/api';
 import {
+  type Section,
   NEEDS_LESSONS,
   SECTIONS,
   applyTeacherHealth,
@@ -56,15 +57,17 @@ const PageLoading = ({ title }: { title: string }) => (
   </p>
 );
 
+const loadNews = () => import('@/pages/news');
 const News = lazy(() =>
-  import('@/pages/news').then(
+  loadNews().then(
     ({ News }) => ({ default: News }),
     () => ({ default: PageUnavailable })
   )
 );
 
+const loadTutorial = () => import('@/pages/tutorial');
 const Tutorial = lazy(() =>
-  import('@/pages/tutorial').then(
+  loadTutorial().then(
     ({ Tutorial }) => ({ default: Tutorial }),
     () => ({ default: PageUnavailable })
   )
@@ -78,15 +81,17 @@ const LessonMode = lazy(() =>
   )
 );
 
+const loadMistakes = () => import('@/pages/mistakes');
 const Mistakes = lazy(() =>
-  import('@/pages/mistakes').then(
+  loadMistakes().then(
     ({ Mistakes }) => ({ default: Mistakes }),
     () => ({ default: PageUnavailable })
   )
 );
 
+const loadSettings = () => import('@/pages/settings');
 const Settings = lazy(() =>
-  import('@/pages/settings').then(
+  loadSettings().then(
     ({ Settings }) => ({ default: Settings }),
     () => ({ default: PageUnavailable })
   )
@@ -116,25 +121,33 @@ const Reader = lazy(() =>
   )
 );
 
+const loadDiscuss = () => import('@/widgets/discussion');
 const Discuss = lazy(() =>
-  import('@/widgets/discussion').then(
+  loadDiscuss().then(
     ({ Discuss }) => ({ default: Discuss }),
     () => ({ default: PageUnavailable })
   )
 );
 
+const loadLessonDocument = () => import('@/pages/document');
 const LessonDocument = lazy(() =>
-  import('@/pages/document').then(
+  loadLessonDocument().then(
     ({ LessonDocument }) => ({ default: LessonDocument }),
     () => ({ default: PageUnavailable })
   )
 );
 
-const SECONDARY_LOADERS: Partial<Record<string, () => Promise<unknown>>> = {
+const SECONDARY_LOADERS: Partial<Record<Section, () => Promise<unknown>>> = {
   call: loadLessonMode,
+  discuss: loadDiscuss,
+  document: loadLessonDocument,
+  mistakes: loadMistakes,
+  news: loadNews,
   photo: loadPhotoSection,
+  settings: loadSettings,
   stats: loadStats,
   text: loadReader,
+  tutorial: loadTutorial,
 };
 
 // Start a direct link's route download alongside the interface catalog.
