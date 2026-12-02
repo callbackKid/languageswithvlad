@@ -44,11 +44,18 @@ export const grade = (input: string, answer: string, pronoun = ''): Grade => {
   // since in "nous nous levons" the reflexive pronoun looks like the subject one. A person like
   // "il/elle/on" is split before normalize, which turns "/" into a space: any one of them counts,
   // and so does the whole label copied as it is.
+  const subjectPrefixes = (part: string) => {
+    if (part === 'je') {
+      return ["j'", 'je '];
+    }
+    return [part.endsWith("'") ? part : part + ' '];
+  };
   const withoutSubject = (value: string, persons: string[]) => {
     for (const part of new Set(persons)) {
-      const prefix = part.endsWith("'") ? part : part + ' ';
-      if (value.startsWith(prefix)) {
-        return value.slice(prefix.length).trim();
+      for (const prefix of subjectPrefixes(part)) {
+        if (value.startsWith(prefix)) {
+          return value.slice(prefix.length).trim();
+        }
       }
     }
     return value;
