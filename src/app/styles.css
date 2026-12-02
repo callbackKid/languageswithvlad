@@ -309,7 +309,8 @@ a {
   display: flex;
   flex: 0 1 auto;
   flex-direction: row;
-  gap: 16px;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
   max-width: 320px;
 }
@@ -328,8 +329,8 @@ a {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 8px;
+  gap: 8px;
+  margin-bottom: 2px;
 }
 
 .doc-title a {
@@ -518,7 +519,7 @@ main.page.wide {
   max-width: 1240px;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 920px) {
   .top-lesson {
     order: 1;
     flex-basis: 100%;
@@ -549,9 +550,6 @@ main.page.wide {
   .doc {
     flex: 1 1 150px;
     min-width: 150px;
-    display: flex;
-    flex-direction: row;
-    gap: 16px;
   }
 
   /* the menu becomes a bar with the current section, and its list drops down over the page */
@@ -597,6 +595,13 @@ main.page.wide {
 
   main.page {
     padding: 20px 12px 48px;
+  }
+}
+
+@media (max-width: 440px) {
+  .top-lesson .next-lesson-widget .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
