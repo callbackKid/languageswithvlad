@@ -15,7 +15,7 @@ import {
 import { common, learning, talk, useTranslation } from '@/shared/i18n';
 import { asFields, load, loadChecked, save } from '@/shared/lib/storage';
 import { shownTopic } from '@/shared/lib/util';
-import { Button, IconButton, Input, Select } from '@/shared/ui/controls';
+import { Button, IconButton, Input, Note, Segmented, Select } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -490,7 +490,7 @@ const Discuss = ({
             </label>
             <div className="discuss-field">
               <span>{t('level')}</span>
-              <div className="seg" role="group" aria-label={t('level')}>
+              <Segmented label={t('level')}>
                 {LEVELS.map((level) => (
                   <Button
                     variant="unstyled"
@@ -501,7 +501,7 @@ const Discuss = ({
                     {level}
                   </Button>
                 ))}
-              </div>
+              </Segmented>
             </div>
             <TopicSelect
               label={t('vocabularyTopic')}
@@ -559,9 +559,9 @@ const Discuss = ({
             <WaitingFact language={language}>{t('writingQuestion')}</WaitingFact>
           )}
           {state === 'error' && (
-            <div className="note err">
+            <Note tone="err" role="alert">
               <p>{error}</p>
-            </div>
+            </Note>
           )}
 
           {discussion && state !== 'loading' && (

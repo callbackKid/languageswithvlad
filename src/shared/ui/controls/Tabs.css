@@ -1,0 +1,65 @@
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
+}
+
+.panel.solo {
+  border-radius: 12px;
+}
+
+/* a lesson's eight tabs fit one row at a laptop's width; a narrower window wraps them */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 4px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  background: none;
+  border: 0;
+  padding: 14px 10px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+/* Lesson history's two tabs are links: each has its own address */
+a.tab {
+  text-decoration: none;
+}
+.tab[aria-selected='true'],
+.tab[aria-current='page'] {
+  color: var(--text);
+  border-bottom-color: var(--ink);
+}
+/* the keyboard ring inside the tab: its bottom edge lies on the underline instead of doubling it */
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+.tab .count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.body {
+  padding: 20px 24px 28px;
+}
+
+@media (max-width: 760px) {
+  .body {
+    padding: 16px;
+  }
+
+  /* one row that scrolls sideways, instead of three or four rows of tabs */
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 8px;
+  }
+}

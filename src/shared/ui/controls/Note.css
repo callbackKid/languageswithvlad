@@ -1,0 +1,25 @@
+.note {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 0 0 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.note.info {
+  background: var(--soft);
+}
+.note.warn {
+  background: var(--warn-soft);
+  color: var(--text);
+}
+.note.err {
+  background: var(--bad-soft);
+}
+.note p {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}

@@ -30,7 +30,7 @@ import { followLink, hrefFor, navigate, usePath } from '@/shared/lib/router';
 import { stopSpeaking } from '@/shared/lib/speech';
 import { load, loadText, remove, save } from '@/shared/lib/storage';
 import Avatar from '@/shared/ui/Avatar';
-import { Button, IconButton } from '@/shared/ui/controls';
+import { Button, IconButton, Spinner } from '@/shared/ui/controls';
 import SpeechNote from '@/shared/ui/SpeechNote';
 import { Feedback } from '@/widgets/feedback';
 import { NextLessonBadge } from '@/widgets/next-lesson-badge';
@@ -52,7 +52,7 @@ const PageUnavailable = () => {
 
 const PageLoading = ({ title }: { title: string }) => (
   <p className="hint" role="status">
-    <span className="spinner" aria-hidden="true" /> {title}…
+    <Spinner /> {title}…
   </p>
 );
 

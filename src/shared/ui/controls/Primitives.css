@@ -1,0 +1,87 @@
+.legend {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.legend .added {
+  color: var(--margin);
+}
+
+.progress {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  align-items: center;
+}
+.row-actions.lead {
+  margin: 0 0 18px;
+}
+
+.score {
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 12px 0;
+}
+
+.field-error {
+  color: var(--bad);
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sub-h {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+/* ☆ adds a word to Words to learn; ✕ takes a word or a verb out of its lesson's list */
+.star,
+.row-remove {
+  flex: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 6px;
+  color: var(--muted);
+  border-radius: 6px;
+}
+.star:hover,
+.row-remove:hover {
+  color: var(--text);
+  background: var(--soft);
+}
+.star.on {
+  color: var(--text);
+}
+
+.tr {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.legend-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
