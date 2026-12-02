@@ -19,10 +19,10 @@ const readCachedDocument = (id: string): CachedDocument | null =>
     asFields(raw, { title: 'string', text: 'string', fetchedAt: 'number' })
   );
 
-// A student link selects its document before the app renders.
-// Default document ID when no document is configured
+// Default document ID when no document is configured.
 const DEFAULT_DOC_ID = '1WhNbUiYJQzibaUa7W6tdpeCJZCEhjbfv4YNLvrMqouk';
 
+// Picks the initial document ID from the ?doc= URL parameter, saved storage, or the default doc.
 export const initializeDocumentId = (): string | null => {
   const fromUrl = docIdFrom(new URLSearchParams(window.location.search).get('doc') || '');
   if (fromUrl) {

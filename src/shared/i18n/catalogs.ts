@@ -69,6 +69,7 @@ const downloadCatalog = async (url: string, language: UiLanguage) => {
   }
 };
 
+// Fetches and installs the JSON message catalog for a UI language (deduplicated per language).
 export const loadInterfaceCatalog = (language: UiLanguage): Promise<void> => {
   const url = getInterfaceCatalogUrl(language);
   if (!url) {

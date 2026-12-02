@@ -67,7 +67,9 @@ if (typeof document !== 'undefined') {
   document.documentElement.lang = current;
 }
 
+// Loads the initial UI language catalog before the app renders.
 export const prepareUiLanguage = () => loadInterfaceCatalog(current);
+// Localized fallback message shown if the initial language catalog fails to load.
 export const getUiStartupError = () => startupErrors[current];
 
 let languageRequest = 0;

@@ -7,7 +7,7 @@ import {
   writeBoardPreview,
 } from '@/entities/board';
 
-/** Prefer a picture from this board revision. Older boards can still render from the scene. */
+// Prefer a picture from this board revision. Older boards can still render from the scene.
 const BoardPicture = ({
   boardKey,
   board,

@@ -42,6 +42,7 @@ export interface BoardConnection {
 
 const randomId = () => Math.random().toString(36).slice(2, 10);
 
+// Lazy-loads the Supabase client only when live board sharing is actually opened.
 export const loadBoardSharing = () => import('@supabase/supabase-js');
 
 // A room on Supabase Realtime: works between any two devices.

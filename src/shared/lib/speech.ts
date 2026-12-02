@@ -78,6 +78,7 @@ const setProblem = (next: SpeechProblem | null) => {
 
 // For useSyncExternalStore: the current problem, and a way to hear when it changes.
 export const getSpeechProblem = () => problem;
+// Subscribes to speech synthesis problem changes for useSyncExternalStore.
 export const subscribeSpeechProblem = (listener: () => void) => {
   problemListeners.add(listener);
   return () => {

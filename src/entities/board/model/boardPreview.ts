@@ -5,6 +5,7 @@ import { asSavedBoard, type SavedBoard } from './boardPayload';
 const DATABASE = 'cahier-fr-board-previews';
 const STORE = 'previews';
 
+// Computes a SHA-256 hash of a serialized board scene to identify cached previews.
 export const getBoardRevision = async (scene: string): Promise<string | null> => {
   try {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(scene));
@@ -50,6 +51,7 @@ const previewKey = (key: string, dark: boolean) => [key, dark ? 'dark' : 'light'
 
 type Preview = { revision: string; image: Blob };
 
+// Reads a cached light/dark preview image for the given board revision from IndexedDB.
 export const readBoardPreview = async (
   key: string,
   revision: string,
@@ -67,6 +69,7 @@ export const readBoardPreview = async (
     : null;
 };
 
+// Stores a rendered preview image in IndexedDB if the saved scene has not changed meanwhile.
 export const writeBoardPreview = async (
   key: string,
   scene: string,
@@ -83,6 +86,7 @@ export const writeBoardPreview = async (
   });
 };
 
+// Renders and caches both light and dark preview blobs for a saved board scene.
 export const updateBoardPreviews = async (
   key: string,
   scene: string,
