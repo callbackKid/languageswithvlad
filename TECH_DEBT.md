@@ -21,7 +21,6 @@ A shared, agent-neutral engineering backlog for the current Google Docs workflow
 - [ ] **Align Vitest's Vite resolution.** Pin `"**/vite": "5.3.4"` in `package.json` `resolutions` so Vitest runs on the same Vite version as the app (see [AI_errors.md](AI_errors.md)).
 - [ ] **Review tooling dependencies.** Audit dev/tooling advisories rooted at `vercel`, `@vercel/node`, Vite, and Vitest.
 - [ ] **Repair `.codex/hooks/` paths.** Resolve the checkout root dynamically instead of hardcoding an absolute path, and align payload parsing with current hook schemas.
-- [ ] **Rewrite [REVIEW.md](REVIEW.md) for this stack.** Replace checklist items from the previous stack (MUI, CRUD tables, `.po` files, `yarn ci:check`) with checks for storage compatibility, language identity, stale async results, accessibility, and request cost.
 - [ ] **Extend the standard accessibility sweep.** Include Phonetics and its practice round in [all-pages.steps](.agents/skills/check-a11y/all-pages.steps).
 
 ## Frontend design criteria (SOLID / KISS / DRY / GRASP)

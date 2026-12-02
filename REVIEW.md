@@ -1,49 +1,39 @@
-# Чек-лист для самопроверки и код-ревью
+# Code review checklist
 
-## Конструирование кода
+Self-review and PR checklist tailored to this project (React + TypeScript + Vite + FSD in `src/`, Vercel serverless functions in `api/`). Automated rules (`eslint`, `stylelint`, `prettier`, `tsc`, `steiger`) are covered by `yarn verify`; this checklist covers what linters cannot judge.
 
-- [ ] Прочитать файлы, где были правки, сверху вниз, задать вопросы и оставить замечания.
-- [ ] Проверить, что импорты используют алиасы, а не относительные пути
-- [ ] Проверить, что нет дублирования кода
-- [ ] Проверить соблюдение правил типизации: строгие пропсы (отсутствие расширений через MUI-типы), `FC` для компонентов.
-- [ ] Проверить мемоизацию: `useMemo` для колонок таблицы, схем валидации, тяжёлых вычислений. Зависимости колонок не должны быть связаны со строками таблицы.
-- [ ] Проверить, что второстепенные страницы и тяжёлые виджеты загружаются лениво через `React.lazy()` с `<Suspense fallback={<PageLoading ... />}>` и обработкой ошибки загрузки (`PageUnavailable`), чтобы стартовый бандл укладывался в `yarn perf:budget`.
-- [ ] Проверить обработку ошибок в асинхронном коде: `try/finally` для UI-состояний (loading, disabled).
-- [ ] Проверить эскейпинг пользовательских данных в URL (`encodeURIComponent`).
-- [ ] Если добавляются/изменяются экшены API — проверить нейминг (`create*`/`edit*`/`delete*`), типизацию ответа, что PATCH отправляет только изменённые поля.
+## Code & architecture
 
-## Формы
+- [ ] Read every changed file top to bottom; remove dead code and stale comments.
+- [ ] Respect FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`) and keep pure logic in `lib/` or `model/`, not inside UI components.
+- [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/shared/ui/controls`.
+- [ ] Load secondary pages and heavy widgets lazily with `React.lazy()` + `<Suspense fallback={<PageLoading ... />}>` and error handling so the entry bundle stays within `yarn perf:budget`.
+- [ ] Guard async effects against stale responses and unmount (`alive` flag, `AbortController`, or request counter); reset loading/disabled states in `try/finally` or `catch`.
+- [ ] Escape user-supplied data placed into URLs with `encodeURIComponent`.
 
-- [ ] Вбить неадекватные данные в поля и проверить валидацию.
-- [ ] Проверить все другие CRUD-операции в местах правок и в местах рядом.
-- [ ] Проверить, что `initialValues` вынесены в константу, затипизированы, и не содержат объект бекенда напрямую.
-- [ ] Проверить, что кнопка «Добавить» (создание) / «Сохранить» (редактирование), форма блокируется при сабмите.
+## Storage, languages & AI requests
 
-## Вёрстка и UI
+- [ ] Never rename or break fields already stored in `localStorage` (`fr`, `ru`, `tr`, `p`, `f`, `inf`…); read cached data through `loadChecked` / `normalizeX` / `asFields` with a migration on read when shapes evolve.
+- [ ] Check language identity: words, verbs, and caches do not collide across languages (French, German, Spanish, Portuguese, Italian, English) or across documents.
+- [ ] Keep all prompts in `api/_lib/prompts.ts`; validate every server input with `text()` / `asLanguage` / `asLevels` and named limits; check `checkTeacher` on both client and server for teacher-only tools.
+- [ ] Avoid unnecessary paid AI requests: cache results where expected, guard against duplicate submits, and verify return visits do not re-fetch.
 
-- [ ] Осмотреть вёрстку на соответствие макетам.
-- [ ] Осмотреть названия полей, хелпер-текстов и сообщения валидации на соответствие макетам.
-- [ ] Проверить кавычки: `«»` в RU, `""` в EN.
-- [ ] Проверить аббревиатуры: через дефис в RU (`IP-адрес`), через пробел в EN (`IP address`).
-- [ ] Проверить пустые состояния: прочерк `—` при null/пустой строке, корректная заглушка таблицы.
-- [ ] Проверить в светлой и тёмной теме (особенно иконки и цвета).
+## Forms, UI & accessibility
 
-## Таблицы и колонки
+- [ ] Test bad inputs: empty string, spaces only, very long text, emojis, and special characters; disable submit while a request is in flight.
+- [ ] Check changed screens and neighbours at phone (`390 px`) and desktop (`1280 px`) widths in both light and dark themes (no sideways scroll, no clipped/overflowing controls).
+- [ ] Keep styles in component `.module.css` files using theme variables (`var(--…)`), never hardcoded colours; respect `prefers-reduced-motion`.
+- [ ] Verify accessibility: visible label or `aria-label` on inputs, `aria-label` + `data-tooltip` (never `title`) on icon buttons, `role="group"` + `aria-label` on toggle groups, `lang` on learned-language text and translations, keyboard navigation works.
+- [ ] Use `—` for empty values and `Intl` with the active UI locale for dates and numbers.
 
-- [ ] Если добавляется новая колонка, проверить фильтры.
-- [ ] Проверить сортировку новых колонок.
-- [ ] Проверить CRUD-операции.
-- [ ] Проверить quick filter (поиск) — работает ли по новым колонкам.
+## Translations & docs
 
-## Переводы
+- [ ] Add every new user-facing string to all 7 interface languages (`en`, `ru`, `fr`, `de`, `es`, `pt`, `it`) via `useTranslation()` and run `npx tsx .agents/skills/audit-app/check-texts.ts`.
+- [ ] Add a News entry in `src/pages/news/model/news.ts` (and bump `LATEST_NEWS_DATE` in `src/entities/news/model/seen.ts`) for student-visible changes.
+- [ ] Update `README.md`, `TESTING.md`, or `DEVEL/TODO.md` when features, commands, or open tasks change.
 
-- [ ] Проверить, что используется `t()` из `useTranslation()` (динамический), а не `i18n.t` (статический).
-- [ ] Проверить, что `.po` файлы содержат переводы для новых строк (RU обязателен).
-- [ ] Если есть новые/изменённые строки — запустить `yarn translate` и проверить, что нет расхождений.
+## Final verification
 
-## Финальные проверки
-
-- [ ] Запустить правки, протыкать места правок и места рядом.
-- [ ] Проверить и попросить дописать шаги для тестирования.
-- [ ] Проверить, что CI проходит (`yarn ci:check` — переводы, неиспользуемые экспорты, типографика, тесты).
-- [ ] Проверить время сборки.
+- [ ] Run `yarn verify` (`eslint`, `stylelint`, `prettier --check`, `typecheck`, `fsd`) and `yarn test`.
+- [ ] Run `yarn build` and `yarn perf:budget` when touching startup code, routes, or dependencies.
+- [ ] Check the change in the running app (and run `check-a11y` for UI changes).

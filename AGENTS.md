@@ -38,7 +38,7 @@ The code rules are in CODE_STYLE.md and are binding; follow them from the first 
 - **Tests and the backend**: the owner writes tests themselves to learn (Vitest, and a separate Express/Postgres repo). Explain, guide and review; don't write tests unless asked. What runs now and the test plan: `TESTING.md`; keep it true when a check or a step changes.
 - **Direction**: lessons will move from the Google Doc / Notion into the app itself. Don't deepen the document-based flow when designing new features.
 - **Git**: when a task changes the repository and all required checks and tests pass, use the `commit-and-push` skill to commit the task changes and push to the current branch's upstream, unless the owner directs otherwise. Report the result and propose the next step. Never `--no-verify`. Never read, print or commit `.env.local` or keys.
-- **Code review**: `REVIEW.md` is the owner's checklist, partly written for another stack (MUI, tables, `.po` files, `yarn ci:check`); apply only the items that fit this project. Open engineering and architecture backlog: [TECH_DEBT.md](TECH_DEBT.md).
+- **Code review**: follow the project checklist in [REVIEW.md](REVIEW.md). Open engineering and architecture backlog: [TECH_DEBT.md](TECH_DEBT.md).
 - Talk to the owner in the language they write in (often Russian); code, comments and docs are in English.
 
 ## Session hygiene
