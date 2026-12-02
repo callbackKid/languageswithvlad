@@ -36,6 +36,7 @@ import { Feedback } from '@/widgets/feedback';
 import { NextLessonBadge } from '@/widgets/next-lesson-badge';
 import { WordActions } from '@/widgets/word-menu';
 
+import ErrorBoundary from './ErrorBoundary';
 import { useDocumentSync } from './model/useDocumentSync';
 import TooltipLayer from './TooltipLayer';
 
@@ -489,107 +490,111 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
                 )}
               </p>
             </main>
-          ) : section === 'document' ? (
-            <Suspense fallback={<PageLoading title={t('section.document')} />}>
-              <LessonDocument url={docUrl} isNotion={notion} />
-            </Suspense>
-          ) : section === 'call' ? (
-            <main className="page wide">
-              <Suspense fallback={<PageLoading title={t('section.call')} />}>
-                <LessonMode
-                  docText={doc?.text ?? ''}
-                  docId={docId}
-                  bank={bank}
-                  lessons={lessons}
-                  target={docTarget}
-                  zoomReady={zoomReady}
-                  jitsiAppId={jitsiAppId}
-                  boardServer={boardServer}
-                  hasClaude={hasClaude}
-                />
-              </Suspense>
-            </main>
-          ) : section === 'lessons' || section === 'practice' ? (
-            <Lessons
-              tab={section}
-              lessons={lessons}
-              lesson={lesson}
-              bank={bank}
-              docId={docId}
-              hasClaude={hasClaude}
-              canWrite={!!docTarget.docWriter}
-            />
           ) : (
-            <main className="page">
-              {section === 'home' && missedPath && (
-                <div className="note info" role="status">
-                  <p>{t('unknownAddress', { path: missedPath })}</p>
-                </div>
-              )}
-              {section === 'home' && (
-                <Home
-                  bank={bank}
+            <ErrorBoundary key={section}>
+              {section === 'document' ? (
+                <Suspense fallback={<PageLoading title={t('section.document')} />}>
+                  <LessonDocument url={docUrl} isNotion={notion} />
+                </Suspense>
+              ) : section === 'call' ? (
+                <main className="page wide">
+                  <Suspense fallback={<PageLoading title={t('section.call')} />}>
+                    <LessonMode
+                      docText={doc?.text ?? ''}
+                      docId={docId}
+                      bank={bank}
+                      lessons={lessons}
+                      target={docTarget}
+                      zoomReady={zoomReady}
+                      jitsiAppId={jitsiAppId}
+                      boardServer={boardServer}
+                      hasClaude={hasClaude}
+                    />
+                  </Suspense>
+                </main>
+              ) : section === 'lessons' || section === 'practice' ? (
+                <Lessons
+                  tab={section}
                   lessons={lessons}
-                  hasClaude={hasClaude}
+                  lesson={lesson}
+                  bank={bank}
                   docId={docId}
-                  docText={doc?.text ?? ''}
+                  hasClaude={hasClaude}
                   canWrite={!!docTarget.docWriter}
                 />
+              ) : (
+                <main className="page">
+                  {section === 'home' && missedPath && (
+                    <div className="note info" role="status">
+                      <p>{t('unknownAddress', { path: missedPath })}</p>
+                    </div>
+                  )}
+                  {section === 'home' && (
+                    <Home
+                      bank={bank}
+                      lessons={lessons}
+                      hasClaude={hasClaude}
+                      docId={docId}
+                      docText={doc?.text ?? ''}
+                      canWrite={!!docTarget.docWriter}
+                    />
+                  )}
+                  {section === 'mine' && <MyWords hasClaude={hasClaude} />}
+                  {section === 'mistakes' && (
+                    <Suspense fallback={<PageLoading title={t('section.mistakes')} />}>
+                      <Mistakes bank={bank} />
+                    </Suspense>
+                  )}
+                  {section === 'stats' && (
+                    <Suspense fallback={<PageLoading title={t('section.stats')} />}>
+                      <Stats
+                        bank={bank}
+                        lessons={lessons}
+                        docId={docId}
+                        canWrite={!!docTarget.docWriter}
+                      />
+                    </Suspense>
+                  )}
+                  {section === 'tutorial' && (
+                    <Suspense fallback={<PageLoading title={t('section.tutorial')} />}>
+                      <Tutorial />
+                    </Suspense>
+                  )}
+                  {section === 'settings' && (
+                    <Suspense fallback={<PageLoading title={t('section.settings')} />}>
+                      <Settings
+                        lessonDocument={{
+                          title: doc?.title || t('lessonNotes'),
+                          url: docUrl,
+                          studentLink: `${window.location.origin}/?doc=${encodeURIComponent(docId)}`,
+                          onChange: () => setChanging(true),
+                        }}
+                      />
+                    </Suspense>
+                  )}
+                  {section === 'discuss' && (
+                    <Suspense fallback={<PageLoading title={t('section.discuss')} />}>
+                      <Discuss bank={bank} hasClaude={hasClaude} />
+                    </Suspense>
+                  )}
+                  {section === 'photo' && (
+                    <Suspense fallback={<PageLoading title={t('section.photo')} />}>
+                      <PhotoSection hasClaude={hasClaude} target={docTarget} lessons={lessons} />
+                    </Suspense>
+                  )}
+                  {section === 'text' && (
+                    <Suspense fallback={<PageLoading title={t('section.text')} />}>
+                      <Reader hasClaude={hasClaude} />
+                    </Suspense>
+                  )}
+                  {section === 'news' && (
+                    <Suspense fallback={<PageLoading title={t('section.news')} />}>
+                      <News onSeen={newsSeen} />
+                    </Suspense>
+                  )}
+                </main>
               )}
-              {section === 'mine' && <MyWords hasClaude={hasClaude} />}
-              {section === 'mistakes' && (
-                <Suspense fallback={<PageLoading title={t('section.mistakes')} />}>
-                  <Mistakes bank={bank} />
-                </Suspense>
-              )}
-              {section === 'stats' && (
-                <Suspense fallback={<PageLoading title={t('section.stats')} />}>
-                  <Stats
-                    bank={bank}
-                    lessons={lessons}
-                    docId={docId}
-                    canWrite={!!docTarget.docWriter}
-                  />
-                </Suspense>
-              )}
-              {section === 'tutorial' && (
-                <Suspense fallback={<PageLoading title={t('section.tutorial')} />}>
-                  <Tutorial />
-                </Suspense>
-              )}
-              {section === 'settings' && (
-                <Suspense fallback={<PageLoading title={t('section.settings')} />}>
-                  <Settings
-                    lessonDocument={{
-                      title: doc?.title || t('lessonNotes'),
-                      url: docUrl,
-                      studentLink: `${window.location.origin}/?doc=${encodeURIComponent(docId)}`,
-                      onChange: () => setChanging(true),
-                    }}
-                  />
-                </Suspense>
-              )}
-              {section === 'discuss' && (
-                <Suspense fallback={<PageLoading title={t('section.discuss')} />}>
-                  <Discuss bank={bank} hasClaude={hasClaude} />
-                </Suspense>
-              )}
-              {section === 'photo' && (
-                <Suspense fallback={<PageLoading title={t('section.photo')} />}>
-                  <PhotoSection hasClaude={hasClaude} target={docTarget} lessons={lessons} />
-                </Suspense>
-              )}
-              {section === 'text' && (
-                <Suspense fallback={<PageLoading title={t('section.text')} />}>
-                  <Reader hasClaude={hasClaude} />
-                </Suspense>
-              )}
-              {section === 'news' && (
-                <Suspense fallback={<PageLoading title={t('section.news')} />}>
-                  <News onSeen={newsSeen} />
-                </Suspense>
-              )}
-            </main>
+            </ErrorBoundary>
           )}
         </div>
       </div>

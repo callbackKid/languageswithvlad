@@ -12,6 +12,7 @@ import { getUiStartupError, prepareUiLanguage } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
 import App, { preloadSecondaryPage } from './App';
+import ErrorBoundary from './ErrorBoundary';
 import { initializeDocumentId } from './model/useDocumentSync';
 
 const root = document.getElementById('root');
@@ -38,7 +39,9 @@ const start = async () => {
   }
   appRoot.render(
     <StrictMode>
-      <App initialDocId={docId} />
+      <ErrorBoundary onRetry={() => window.location.reload()}>
+        <App initialDocId={docId} />
+      </ErrorBoundary>
     </StrictMode>
   );
 };
