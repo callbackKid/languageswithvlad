@@ -1,5 +1,5 @@
 #!/bin/bash
-# Before Claude uses a tool: hard stops for the rules in CLAUDE.md that must never be broken.
+# Before an agent uses a tool: hard stops for the rules in AGENTS.md that must never be broken.
 # Secrets in .env files stay unread, the pre-commit hook can't be skipped, generated files aren't edited by hand.
 input=$(cat)
 tool=$(jq -r '.tool_name' <<<"$input")
@@ -17,7 +17,7 @@ case "$tool" in
   Bash)
     command=$(jq -r '.tool_input.command // empty' <<<"$input")
     if grep -qE '\bgit\b.*--no-verify|HUSKY=0' <<<"$command"; then
-      deny "Skipping the pre-commit hook is not allowed (CLAUDE.md). Fix what the hook reports and commit again."
+      deny "Skipping the pre-commit hook is not allowed (AGENTS.md). Fix what the hook reports and commit again."
     fi
     if grep -qE '(^|[^A-Za-z0-9_.])\.env(\.[A-Za-z]+)*([^A-Za-z0-9_.]|$)' <<<"$command" && ! grep -qE '\.env\.example' <<<"$command"; then
       deny "Commands that touch .env files are blocked: they hold API keys. Ask the owner to check the value instead."
