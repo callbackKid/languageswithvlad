@@ -5,7 +5,6 @@ A shared, agent-neutral engineering backlog for the current Google Docs workflow
 ## Cost, performance, and reliability
 
 - [ ] **Handle live-board delivery and reconnects.** Pictures are size-checked individually and sent together, so an oversized batch can fail silently; saved scenes drop deletion markers, allowing older peers to restore cleared strokes. Batch by encoded size, track delivery results, and retain deletion metadata. [Board canvas](src/pages/call/ui/BoardCanvas.tsx)
-- [ ] **Set deadlines and measure costs at the AI boundary.** Track latency, timeouts, cache hits, token use, and duplicate requests without logging student content; coalesce identical in-flight analysis requests if repeat calls occur. [AI client](api/_lib/claude.ts)
 
 ## Maintenance and tooling
 
