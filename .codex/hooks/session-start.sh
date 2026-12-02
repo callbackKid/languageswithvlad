@@ -1,7 +1,8 @@
 #!/bin/bash
-# At the start of a session: a short briefing that goes into Claude's context, so it starts knowing
-# where the work stands. Everything printed here is read by Claude.
-cd "$CLAUDE_PROJECT_DIR" || exit 0
+# At the start of a session: a short briefing that goes into the agent's context, so it starts knowing
+# where the work stands.
+root=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$root" || exit 0
 # how many lines of uncommitted changes to show before cutting off
 MAX_CHANGED_FILES=25
 
@@ -19,9 +20,9 @@ if [ -n "$changes" ]; then
 else
   echo "No uncommitted changes."
 fi
-if [ -f TODO.md ]; then
+if [ -f DEVEL/todo-backend.md ]; then
   echo
-  echo "Open tasks in TODO.md (headings only; read the file for details):"
-  grep -E '^#{2,4} ' TODO.md | sed 's/^/  /'
+  echo "Open tasks in DEVEL/todo-backend.md (headings only; read the file for details):"
+  grep -E '^#{2,3} ' DEVEL/todo-backend.md | sed 's/^/  /'
 fi
 exit 0

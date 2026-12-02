@@ -2,11 +2,11 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Read|Edit|Write|NotebookEdit",
+        "matcher": "Bash|Read|Edit|Write|NotebookEdit|shell_command|exec_command|apply_patch",
         "hooks": [
           {
             "type": "command",
-            "command": "'/Users/vlad/languageswithvlad/.codex/hooks/guard.sh'",
+            "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/.codex/hooks/guard.sh\"'",
             "timeout": 10
           }
         ]
@@ -14,13 +14,13 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit",
+        "matcher": "Write|Edit|apply_patch",
         "hooks": [
           {
             "type": "command",
-            "command": "'/Users/vlad/languageswithvlad/.codex/hooks/format.sh'",
+            "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/.codex/hooks/format.sh\"'",
             "timeout": 60,
-            "statusMessage": "ESLint + Prettier"
+            "statusMessage": "ESLint + Stylelint + Prettier"
           }
         ]
       }
@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/Users/vlad/languageswithvlad/.codex/hooks/session-start.sh'",
+            "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/.codex/hooks/session-start.sh\"'",
             "timeout": 15
           }
         ]
@@ -41,13 +41,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "'/Users/vlad/languageswithvlad/.codex/hooks/typecheck.sh'",
+            "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/.codex/hooks/typecheck.sh\"'",
             "timeout": 120,
             "statusMessage": "yarn typecheck"
           },
           {
             "type": "command",
-            "command": "'/Users/vlad/languageswithvlad/.codex/hooks/news-reminder.sh'",
+            "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/.codex/hooks/news-reminder.sh\"'",
             "timeout": 10
           }
         ]

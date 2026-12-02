@@ -12,6 +12,12 @@ click button Practise this tense
 a11y lesson-verbs-drill
 click tab /^Grammar/
 a11y lesson-grammar
+click tab /^Phonetics/
+wait-text The sound [ʒ]
+a11y lesson-phonetics
+click button Practise
+wait-for .choice
+a11y lesson-phonetics-practice
 click tab /^Homework/
 a11y lesson-homework
 click tab /^Book exercises/

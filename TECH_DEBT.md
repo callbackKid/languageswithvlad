@@ -6,13 +6,6 @@ A shared, agent-neutral engineering backlog for the current Google Docs workflow
 
 - [ ] **Handle live-board delivery and reconnects.** Pictures are size-checked individually and sent together, so an oversized batch can fail silently; saved scenes drop deletion markers, allowing older peers to restore cleared strokes. Batch by encoded size, track delivery results, and retain deletion metadata. [Board canvas](src/pages/call/ui/BoardCanvas.tsx)
 
-## Maintenance and tooling
-
-- [ ] **Align Vitest's Vite resolution.** Pin `"**/vite": "5.3.4"` in `package.json` `resolutions` so Vitest runs on the same Vite version as the app.
-- [ ] **Review tooling dependencies.** Audit dev/tooling advisories rooted at `vercel`, `@vercel/node`, Vite, and Vitest.
-- [ ] **Repair `.codex/hooks/` paths.** Resolve the checkout root dynamically instead of hardcoding an absolute path, and align payload parsing with current hook schemas.
-- [ ] **Extend the standard accessibility sweep.** Include Phonetics and its practice round in [all-pages.steps](.agents/skills/check-a11y/all-pages.steps).
-
 ## Frontend design criteria (SOLID / KISS / DRY / GRASP)
 
 Apply these when touching bulky components:
