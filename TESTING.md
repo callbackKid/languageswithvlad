@@ -11,6 +11,7 @@ What checks the code today, how to run each check, and the plan for real tests, 
   - [3. Component and hook tests](#3-component-and-hook-tests)
   - [4. End-to-end tests with Playwright](#4-end-to-end-tests-with-playwright)
   - [5. CI on GitHub Actions](#5-ci-on-github-actions)
+- [Potential future additions](#potential-future-additions)
 
 ## What runs now
 
@@ -146,7 +147,6 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 - [ ] Keyboard-only navigation: Tab order, Escape closing popups and confirmations, focus return.
 - [ ] At 390 px: no page scrolls sideways.
 - [ ] axe-core in the same tests (`@axe-core/playwright`): no `critical` or `serious` violations on any page, in both themes.
-- [ ] Optional later: visual regression snapshots (`toHaveScreenshot()`) at 390 px and desktop in both themes, and Vitest coverage reporting (`@vitest/coverage-v8`) to spot untested branches.
 
 ### 5. CI on GitHub Actions
 
@@ -155,3 +155,23 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 - [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `yarn test`, and `yarn perf:budget`.
 - [ ] Later in the same workflow: the Playwright tests (install Chrome with `npx playwright install --with-deps chromium`).
 - [x] No secrets are needed: the tests use fixtures, never the real API.
+
+## Potential future additions
+
+Ideas to revisit once steps 1–5 are in place; none are required up front.
+
+**Worth considering next:**
+
+- **Feature / page integration tests** (Vitest + React Testing Library + mocked `fetch`/MSW): render a whole page or feature with real `localStorage` and stores to test how multiple components work together — faster than Playwright and richer than single-component tests.
+- **Contract tests (`api/` ↔ `normalize*` ↔ fixtures):** verify that JSON shapes returned by `api/` handlers and `fixtures.mjs` pass through the frontend `normalize*` functions without dropping fields, so mocks never drift from the real backend.
+- **Storage migration / backward-compatibility tests:** feed snapshots of legacy `localStorage` payloads (older `an2:` entries, `settings`, `progress`, saved exercises) into readers to guarantee updates never break or wipe students' saved data.
+- **Property-based / fuzz tests** (`fast-check` in Vitest): run hundreds of generated or malformed inputs against `generateCrossword`, `grade`, `parseNextLesson`, `homeworkItems`, and `normalize*` to catch edge cases automatically.
+- **Component-level accessibility tests** (`vitest-axe`): run `axe-core` inside fast component tests in addition to full-page Playwright checks.
+
+**Later / optional:**
+
+- **Visual regression snapshots:** Playwright `toHaveScreenshot()` at 390 px and desktop in light and dark themes to catch CSS and layout regressions automatically.
+- **Coverage reporting:** `@vitest/coverage-v8` to spot untested branches in `lib/` and `model/` (without enforcing a rigid percentage gate).
+- **Lighthouse CI / Core Web Vitals:** extend `yarn perf:budget` with runtime checks (LCP, CLS, PWA installability) on the built app in CI.
+- **Cross-browser E2E:** add WebKit (and optionally Firefox) to Playwright to catch iOS Safari quirks (speech synthesis, `localStorage`, viewport behavior).
+- **Mutation testing** (e.g. Stryker): only worth considering once a large unit test suite already exists.
