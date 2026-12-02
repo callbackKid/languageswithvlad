@@ -50,6 +50,7 @@ const Lessons = ({
   tab,
   lessons,
   lesson,
+  missedLesson,
   bank,
   docId,
   hasClaude,
@@ -59,6 +60,8 @@ const Lessons = ({
   lessons: Lesson[];
   // the lesson in the address, or the newest one
   lesson: Lesson | null;
+  // a lesson key from the address that wasn't in this document, shown once above the fallback
+  missedLesson?: string | null;
   bank: Bank;
   docId: string;
   hasClaude: boolean;
@@ -215,6 +218,11 @@ const Lessons = ({
             </nav>
           </div>
           <main>
+            {missedLesson && (
+              <div className="note info" role="status">
+                <p>{t('lessonNotFound', { key: missedLesson })}</p>
+              </div>
+            )}
             {lesson && (
               <LessonView
                 key={lesson.key}

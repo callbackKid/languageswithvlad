@@ -8,10 +8,12 @@ import {
   type VerbLanguage,
   getSettings,
   isVerbLanguage,
+  resolveTranslationLanguage,
+  translationFallback,
   translationLanguage,
   useSettings,
 } from '@/shared/config';
-import { type UiLanguage } from '@/shared/i18n';
+import { type UiLanguage, getUiLanguage, useUiLanguage } from '@/shared/i18n';
 import { loadChecked, save } from '@/shared/lib/storage';
 
 import { languageOfLesson, localParse, markKeyWords } from '../lib/document';
@@ -23,10 +25,10 @@ import { type Analysis, type Lesson } from './types';
 export const AUTO_PREPARE = 1;
 
 /** v2: analyses know the lesson's language; v1 entries treated English lessons as French.
-    Translations in Russian keep the key they always had, so nobody pays for a lesson again;
-    another translation language gets its own. */
-export const analysisKey = (hash: string, translateTo: UiLanguage) =>
-  'an2:' + hash + (translateTo === 'ru' ? '' : ':' + translateTo);
+    Each analysis is keyed by the language its translations are actually written in: Russian keeps
+    the key it always had so nobody pays for a lesson again; another target gets its own. */
+export const analysisKey = (hash: string, target: UiLanguage) =>
+  'an2:' + hash + (target === 'ru' ? '' : ':' + target);
 /** French tables keep the key they always had; another language gets its own, so verbs spelled
     alike in two languages never share a table. translation is the language of the table's ru
     (already resolved: a French verb is never translated into French); Russian adds nothing. */
@@ -43,14 +45,21 @@ export const conjugationKey = (
 export const verbLanguageOf = (verb: VerbRef): VerbLanguage =>
   isVerbLanguage(verb.language) ? verb.language : 'fr';
 
-/** Cached analysis with translations in translateTo (the current setting when left out), with
-    transcriptions moved out of older entries. */
+/** Cached analysis for translateTo (falling back to uiLanguage when the lesson is in translateTo),
+    with transcriptions moved out of older entries. */
 export const readAnalysis = (
   hash: string,
-  translateTo: UiLanguage = getSettings().translateTo
+  translateTo: UiLanguage = getSettings().translateTo,
+  uiLanguage: UiLanguage = getUiLanguage()
 ): Analysis | null => {
   // the same check as Claude's answer, which also moves old transcriptions out (withTranscription)
-  return loadChecked(analysisKey(hash, translateTo), normalizeAnalysis);
+  const primary = loadChecked(analysisKey(hash, translateTo), normalizeAnalysis);
+  if (primary && primary.language !== translateTo) {
+    return primary;
+  }
+  const fallback = translationFallback(translateTo, uiLanguage);
+  const secondary = loadChecked(analysisKey(hash, fallback), normalizeAnalysis);
+  return secondary && secondary.language === translateTo ? secondary : null;
 };
 
 /** The language a prepared lesson teaches. It doesn't depend on the translation language, so a
@@ -148,13 +157,19 @@ export interface Bank {
   failed: number;
   // older lessons not prepared yet, left until the student opens them
   waiting: number;
-  // Only analyses for the currently shown lesson revision and translation language enter the bank.
-  put: (lesson: Pick<Lesson, 'key' | 'hash'>, analysis: Analysis, translateTo: UiLanguage) => void;
+  // Only analyses for the currently shown lesson revision and effective translation settings enter the bank.
+  put: (
+    lesson: Pick<Lesson, 'key' | 'hash'>,
+    analysis: Analysis,
+    translateTo: UiLanguage,
+    uiLanguage: UiLanguage
+  ) => void;
 }
 
 // Every prepared lesson's words, verbs and pairs, newest lesson first. The newest lessons are prepared one at a time if missing.
 export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
   const { studying, translateTo } = useSettings();
+  const uiLanguage = useUiLanguage();
   const [analyses, setAnalyses] = useState<Record<string, Analysis>>({});
   // The words of a newest lesson the teacher has just edited, kept from before the edit while
   // Claude reads it again, so they don't drop out of the exercises for those seconds (during a
@@ -175,20 +190,21 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
     currentLessons.current = lessons;
   }, [lessons]);
 
-  // The translation language of the analyses shown, so a switch keeps no words in the old one.
-  const shownLanguage = useRef(translateTo);
+  // The translation settings of the analyses shown, so a switch keeps no words in the old target.
+  const languageIdentity = `${translateTo}:${uiLanguage}`;
+  const shownLanguage = useRef(languageIdentity);
 
-  // Pick up cached lessons whenever the document or the translation language changes.
+  // Pick up cached lessons whenever the document or the translation settings change.
   useEffect(() => {
     generation.current++;
-    const isSameLanguage = shownLanguage.current === translateTo;
-    shownLanguage.current = translateTo;
+    const isSameLanguage = shownLanguage.current === languageIdentity;
+    shownLanguage.current = languageIdentity;
     const out: Record<string, Analysis> = {};
     const kept: Record<string, Analysis> = {};
     const auto = new Set(lessons.slice(-AUTO_PREPARE).map((lesson) => lesson.key));
     for (const lesson of lessons) {
       const analysis =
-        readAnalysis(lesson.hash, translateTo) ||
+        readAnalysis(lesson.hash, translateTo, uiLanguage) ||
         (hasClaude ? null : localParse(lesson.body, languageOfLesson(lesson)));
       const before = latestShown.current[lesson.key];
       if (analysis) {
@@ -202,7 +218,7 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
     setAnalyses(out);
     setStale(kept);
     setFailed(new Set());
-  }, [lessons, hasClaude, translateTo]);
+  }, [lessons, hasClaude, translateTo, uiLanguage, languageIdentity]);
 
   useEffect(() => {
     if (!hasClaude || busy.current) {
@@ -216,7 +232,7 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
         (lesson) =>
           !analyses[lesson.key] &&
           !failed.has(lesson.key) &&
-          !readAnalysis(lesson.hash, translateTo)
+          !readAnalysis(lesson.hash, translateTo, uiLanguage)
       );
     if (!next) {
       return;
@@ -228,9 +244,10 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
       .then((raw) => {
         const analysis = normalizeAnalysis(raw);
         // the language the request was made in, even if the setting changed meanwhile
-        const cached = readAnalysis(next.hash, translateTo);
+        const cached = readAnalysis(next.hash, translateTo, uiLanguage);
         if (!cached) {
-          save(analysisKey(next.hash, translateTo), analysis);
+          const target = resolveTranslationLanguage(translateTo, uiLanguage, analysis.language);
+          save(analysisKey(next.hash, target), analysis);
         }
         if (requestGeneration === generation.current) {
           setAnalyses((previous) =>
@@ -247,11 +264,16 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
         busy.current = false;
         setTick((previous) => previous + 1);
       });
-  }, [lessons, hasClaude, analyses, failed, tick, translateTo]);
+  }, [lessons, hasClaude, analyses, failed, tick, translateTo, uiLanguage]);
 
   const put = useCallback(
-    ({ key, hash }: Pick<Lesson, 'key' | 'hash'>, analysis: Analysis, askedIn: UiLanguage) => {
-      if (askedIn !== getSettings().translateTo) {
+    (
+      { key, hash }: Pick<Lesson, 'key' | 'hash'>,
+      analysis: Analysis,
+      askedIn: UiLanguage,
+      askedUi: UiLanguage
+    ) => {
+      if (askedIn !== getSettings().translateTo || askedUi !== getUiLanguage()) {
         return;
       }
       if (!currentLessons.current.some((lesson) => lesson.key === key && lesson.hash === hash)) {
@@ -318,10 +340,11 @@ export const usePreparedLesson = (
   hasClaude: boolean
 ): boolean => {
   const { translateTo } = useSettings();
+  const uiLanguage = useUiLanguage();
   const ready =
     !lesson ||
     bank.lessons.some((info) => info.key === lesson.key && info.ready) ||
-    !!readAnalysis(lesson.hash, translateTo);
+    !!readAnalysis(lesson.hash, translateTo, uiLanguage);
   const [preparing, setPreparing] = useState(false);
   const { put } = bank;
   useEffect(() => {
@@ -334,12 +357,13 @@ export const usePreparedLesson = (
       .analyze(lesson.body)
       .then((raw) => {
         const analysis = normalizeAnalysis(raw);
-        const cached = readAnalysis(lesson.hash, translateTo);
+        const cached = readAnalysis(lesson.hash, translateTo, uiLanguage);
         if (!cached) {
-          save(analysisKey(lesson.hash, translateTo), analysis);
+          const target = resolveTranslationLanguage(translateTo, uiLanguage, analysis.language);
+          save(analysisKey(lesson.hash, target), analysis);
         }
         if (alive) {
-          put(lesson, cached ?? analysis, translateTo);
+          put(lesson, cached ?? analysis, translateTo, uiLanguage);
         }
       })
       // the warm-up then asks about the mistakes alone
@@ -352,7 +376,7 @@ export const usePreparedLesson = (
     return () => {
       alive = false;
     };
-  }, [lesson, ready, hasClaude, put, translateTo]);
+  }, [lesson, ready, hasClaude, put, translateTo, uiLanguage]);
   return preparing;
 };
 

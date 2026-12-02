@@ -29,6 +29,8 @@ export const app = defineMessages({
     notSynced: 'Not synced yet',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
     unknownAddress: 'There is no page at {path} in the app, so here is Home.',
+    // a lesson link whose key isn't in the connected document; {key} is the key from the address
+    lessonNotFound: 'There is no lesson “{key}” in this document, so here is the latest lesson.',
     justNow: 'just now',
     minutesAgo: '{count} min ago',
     hoursAgo: '{count} h ago',
@@ -106,6 +108,7 @@ export const app = defineMessages({
     notSynced: 'Ещё не синхронизировано',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
     unknownAddress: 'В приложении нет страницы {path}, поэтому открыта Главная.',
+    lessonNotFound: 'В этом документе нет урока «{key}», поэтому открыт последний урок.',
     justNow: 'только что',
     minutesAgo: '{count} мин назад',
     hoursAgo: '{count} ч назад',
@@ -179,6 +182,8 @@ export const app = defineMessages({
     notSynced: 'Pas encore synchronisé',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
     unknownAddress: 'Il n’y a pas de page {path} dans l’app, voici donc l’Accueil.',
+    lessonNotFound:
+      'Il n’y a pas de leçon « {key} » dans ce document, voici donc la dernière leçon.',
     justNow: 'à l’instant',
     minutesAgo: 'il y a {count} min',
     hoursAgo: 'il y a {count} h',
@@ -253,6 +258,8 @@ export const app = defineMessages({
     notSynced: 'Noch nicht synchronisiert',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
     unknownAddress: 'In der App gibt es keine Seite {path}, darum siehst du die Startseite.',
+    lessonNotFound:
+      'In diesem Dokument gibt es keine Lektion „{key}“, darum siehst du die neueste Lektion.',
     justNow: 'gerade eben',
     minutesAgo: 'vor {count} Min.',
     hoursAgo: 'vor {count} Std.',
@@ -326,6 +333,8 @@ export const app = defineMessages({
     notSynced: 'Aún sin sincronizar',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
     unknownAddress: 'En la app no hay ninguna página {path}, así que aquí tienes Inicio.',
+    lessonNotFound:
+      'En este documento no hay ninguna lección «{key}», así que aquí tienes la última lección.',
     justNow: 'ahora mismo',
     minutesAgo: 'hace {count} min',
     hoursAgo: 'hace {count} h',
@@ -399,6 +408,8 @@ export const app = defineMessages({
     notSynced: 'Ainda não sincronizado',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
     unknownAddress: 'A app não tem nenhuma página {path}, por isso abriu o Início.',
+    lessonNotFound:
+      'Este documento não tem nenhuma lição «{key}», por isso abriu a lição mais recente.',
     justNow: 'agora mesmo',
     minutesAgo: 'há {count} min',
     hoursAgo: 'há {count} h',
@@ -472,6 +483,8 @@ export const app = defineMessages({
     notSynced: 'Non ancora sincronizzato',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
     unknownAddress: 'Nell’app non c’è nessuna pagina {path}, quindi ecco la Home.',
+    lessonNotFound:
+      'In questo documento non c’è nessuna lezione «{key}», quindi ecco l’ultima lezione.',
     justNow: 'proprio ora',
     minutesAgo: '{count} min fa',
     hoursAgo: '{count} h fa',

@@ -1,6 +1,6 @@
 import './WritingTask.css';
 
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import {
   type Writing,
@@ -17,7 +17,7 @@ import {
   translator,
   useTranslation,
 } from '@/shared/i18n';
-import { loadChecked, save } from '@/shared/lib/storage';
+import { loadChecked, trySave } from '@/shared/lib/storage';
 import { Button, Textarea } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -95,16 +95,29 @@ const WritingTask = ({
   );
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState('');
+  const [saveFailed, setSaveFailed] = useState(false);
+  const latestWriting = useRef(writing);
+  const requestVersion = useRef(0);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const keep = (next: Writing) => {
+    latestWriting.current = next;
     setWriting(next);
-    save(storageKey, next);
+    setSaveFailed(!trySave(storageKey, next));
   };
   const check = async () => {
-    const text = writing.text.trim();
+    const text = latestWriting.current.text.trim();
     if (!text) {
       return;
     }
+    const version = requestVersion.current + 1;
+    requestVersion.current = version;
     setChecking(true);
     setError('');
     try {
@@ -119,17 +132,32 @@ const WritingTask = ({
       if (!result) {
         throw new Error('empty');
       }
-      // read again: the student may have typed on while Claude was reading
-      const latest = loadChecked(storageKey, normalizeWriting) ?? writing;
-      keep({ ...latest, check: result, checkedText: text, checkedAt: Date.now() });
-      onChecked?.();
+      if (version !== requestVersion.current) {
+        return;
+      }
+      // match against the latest draft: the student may have edited while Claude was checking
+      const current = latestWriting.current;
+      const updated = { ...current, check: result, checkedText: text, checkedAt: Date.now() };
+      const saved = trySave(storageKey, updated);
+      latestWriting.current = updated;
+      if (mounted.current) {
+        setWriting(updated);
+        setSaveFailed(!saved);
+      }
+      if (current.text.trim() === text) {
+        onChecked?.();
+      }
     } catch (failure) {
-      // read at the moment of failure, so a new interface language is used
-      setError(
-        failure instanceof ApiError ? failure.message : translator(homeworkText).t('checkFailed')
-      );
+      if (mounted.current && version === requestVersion.current) {
+        // read at the moment of failure, so a new interface language is used
+        setError(
+          failure instanceof ApiError ? failure.message : translator(homeworkText).t('checkFailed')
+        );
+      }
     } finally {
-      setChecking(false);
+      if (mounted.current && version === requestVersion.current) {
+        setChecking(false);
+      }
     }
   };
 
@@ -160,6 +188,11 @@ const WritingTask = ({
         </Button>
       </div>
       {checking && <WaitingFact language={language}>{t('checking')}</WaitingFact>}
+      {saveFailed && (
+        <p className="field-error" role="alert">
+          {commonText.t('saveFailed')}
+        </p>
+      )}
       {error && (
         <p className="field-error" role="alert">
           {error}

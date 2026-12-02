@@ -92,7 +92,8 @@ export const splitLessons = (text: string): Lesson[] => {
         Math.min(mark.day, new Date(mark.year, mark.month, 0).getDate())
       ),
       body,
-      hash: hash(body),
+      // hash only the teaching content so appending a student report never invalidates cached analyses
+      hash: hash(teachingContent(body)),
     };
   });
 };
@@ -121,6 +122,12 @@ export const withoutReport = (body: string): string => {
   }
   return kept.join('\n');
 };
+
+// Teaching text normalized after stripping student reports, so appending a report keeps the same hash.
+const teachingContent = (body: string): string =>
+  withoutReport(body)
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 
 // "★ la boulangerie — пекарня": the teacher marks a key word of the lesson with a star
 const KEY_MARK = /[★⭐]/u;

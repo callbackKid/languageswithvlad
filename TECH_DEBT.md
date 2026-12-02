@@ -2,15 +2,8 @@
 
 A shared, agent-neutral engineering backlog for the current Google Docs workflow and the frontend code that will carry forward when lessons move to the separate backend. Remove items as they are fixed.
 
-## Open bugs and data integrity
-
-- [ ] **Check the writing revision before marking it done or including a correction.** A pending check can tick completion for a draft edited while the request was in flight, and a report can include an older correction while omitting the current draft. Match the result to the submitted revision. [Writing check](src/features/writing-task/ui/WritingTask.tsx) · [Report contents](src/features/send-to-teacher/model/report.ts)
-- [ ] **Tell students when their work fails to save.** The storage helper ignores quota and blocked-storage errors, while Notes still shows “Saved on this device.” Return a save outcome for student-authored data and display it accurately. [Storage](src/shared/lib/storage.ts) · [Notes](src/widgets/lesson-view/ui/Notes.tsx)
-- [ ] **Handle invalid lesson links explicitly.** An extra path segment is ignored, and an unknown lesson ID can silently open the newest lesson. Distinguish a valid lesson URL from a missing lesson and keep the destination clear. [Route parsing](src/shared/config/routes.ts) · [Lesson selection](src/app/App.tsx)
-
 ## Cost, performance, and reliability
 
-- [ ] **Make analysis refresh one-shot.** After clicking **Read the lesson again**, switching tabs and returning can trigger a second forced request. A student report appended to the document also changes the lesson body hash. Clear the forced refresh after use, derive the hash from teaching content, and include the effective translation target in the cache identity when it falls back to the interface language. [Lesson view](src/widgets/lesson-view/ui/LessonView.tsx) · [Lesson hash](src/entities/lesson/lib/document.ts) · [Analysis cache](src/entities/lesson/model/bank.ts) · [Translation fallback](src/shared/config/translation.ts)
 - [ ] **Handle live-board delivery and reconnects.** Pictures are size-checked individually and sent together, so an oversized batch can fail silently; saved scenes drop deletion markers, allowing older peers to restore cleared strokes. Batch by encoded size, track delivery results, and retain deletion metadata. [Board canvas](src/pages/call/ui/BoardCanvas.tsx)
 - [ ] **Set deadlines and measure costs at the AI boundary.** Track latency, timeouts, cache hits, token use, and duplicate requests without logging student content; coalesce identical in-flight analysis requests if repeat calls occur. [AI client](api/_lib/claude.ts)
 

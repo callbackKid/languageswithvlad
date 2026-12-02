@@ -155,7 +155,8 @@ const messageFor = (status: number, errorCode: string, fields: Record<string, un
 const inflight = new Map<string, Promise<unknown>>();
 const analyzeOnce = (body: string, fresh: boolean): Promise<unknown> => {
   const { levels, translateTo } = getSettings();
-  const cacheKey = `${fresh ? 1 : 0}:${translateTo}:${body}`;
+  const { translateFallback } = translationFields(translateTo);
+  const cacheKey = `${fresh ? 1 : 0}:${translateTo}:${translateFallback}:${body}`;
   let pending = inflight.get(cacheKey);
   if (!pending) {
     pending = request<unknown>('/api/analyze', {
@@ -164,7 +165,8 @@ const analyzeOnce = (body: string, fresh: boolean): Promise<unknown> => {
         body,
         fresh,
         levels,
-        ...translationFields(translateTo),
+        translateTo,
+        translateFallback,
       }),
     }).finally(() => inflight.delete(cacheKey));
     inflight.set(cacheKey, pending);

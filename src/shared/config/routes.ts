@@ -58,7 +58,11 @@ export const NEEDS_LESSONS: Section[] = [
 
 // "/lessons/2026-11-12_7" → the Lessons section and that lesson; null for a path the app doesn't have.
 export const parsePath = (path: string): { section: Section; lessonKey: string | null } | null => {
-  const [first = '', second] = path.split('/').filter(Boolean);
+  const segments = path.split('/').filter(Boolean);
+  if (segments.length > 2) {
+    return null;
+  }
+  const [first = '', second] = segments;
   const entry = SECTIONS.find((candidate) => candidate.path === '/' + first);
   if (!entry || (second && entry.id !== 'lessons')) {
     return null;

@@ -322,11 +322,23 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
     ({ words }) =>
       Object.values(words).filter((stat) => stat.hard && isStudied(stat.language, settings)).length
   );
-  // the lesson in the address, or the newest one
-  const lesson =
-    lessons.find((candidate) => candidate.key === route?.lessonKey) ??
-    lessons[lessons.length - 1] ??
-    null;
+  // the lesson in the address, or the newest one when no specific lesson was requested
+  const requestedLessonKey = route?.section === 'lessons' ? route.lessonKey : null;
+  const matchedLesson = requestedLessonKey
+    ? (lessons.find((candidate) => candidate.key === requestedLessonKey) ?? null)
+    : null;
+  const missingLessonKey =
+    lessons.length > 0 && requestedLessonKey !== null && !matchedLesson ? requestedLessonKey : null;
+  const [missedLesson, setMissedLesson] = useState<string | null>(null);
+  useEffect(() => {
+    if (missingLessonKey) {
+      setMissedLesson(missingLessonKey);
+      navigate('/lessons', { replace: true });
+    } else if (path !== '/lessons') {
+      setMissedLesson(null);
+    }
+  }, [missingLessonKey, path]);
+  const lesson = matchedLesson ?? lessons[lessons.length - 1] ?? null;
   const currentLessonKey = lesson?.key ?? null;
 
   const connect = (id: string) => {
@@ -566,6 +578,7 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
                   tab={section}
                   lessons={lessons}
                   lesson={lesson}
+                  missedLesson={missedLesson}
                   bank={bank}
                   docId={docId}
                   hasClaude={hasClaude}

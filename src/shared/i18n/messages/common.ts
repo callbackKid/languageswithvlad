@@ -43,6 +43,7 @@ export const common = defineMessages({
     notesPlaceholder: 'Write anything you want to remember about this lesson.',
     saving: 'Saving…',
     savedHere: 'Saved on this device',
+    saveFailed: 'Couldn’t save on this device — browser storage is full or blocked.',
     missed: { one: 'missed once', other: 'missed {count} times' },
     preparingMore: {
       one: 'Preparing {count} more lesson. Its words appear here as soon as it’s ready.',
@@ -161,6 +162,8 @@ export const common = defineMessages({
     notesPlaceholder: 'Запишите всё, что хотите запомнить из этого урока.',
     saving: 'Сохраняю…',
     savedHere: 'Сохранено на этом устройстве',
+    saveFailed:
+      'Не удалось сохранить на этом устройстве — хранилище браузера заполнено или заблокировано.',
     missed: {
       one: '{count} ошибка',
       few: '{count} ошибки',
@@ -290,6 +293,8 @@ export const common = defineMessages({
     notesPlaceholder: 'Notez tout ce que vous voulez retenir de cette leçon.',
     saving: 'Enregistrement…',
     savedHere: 'Enregistré sur cet appareil',
+    saveFailed:
+      'Impossible d’enregistrer sur cet appareil : le stockage du navigateur est plein ou bloqué.',
     missed: { one: 'raté {count} fois', other: 'raté {count} fois' },
     preparingMore: {
       one: 'Préparation de {count} leçon de plus. Ses mots apparaîtront ici dès qu’elle sera prête.',
@@ -411,6 +416,8 @@ export const common = defineMessages({
     notesPlaceholder: 'Schreib alles auf, was du dir aus dieser Lektion merken willst.',
     saving: 'Wird gespeichert…',
     savedHere: 'Auf diesem Gerät gespeichert',
+    saveFailed:
+      'Konnte auf diesem Gerät nicht gespeichert werden: Der Browserspeicher ist voll oder blockiert.',
     missed: { one: 'einmal falsch', other: '{count}-mal falsch' },
     preparingMore: {
       one: 'Noch {count} Lektion wird vorbereitet. Ihre Wörter erscheinen hier, sobald sie fertig ist.',
@@ -533,6 +540,8 @@ export const common = defineMessages({
     notesPlaceholder: 'Escribe lo que quieras recordar de esta lección.',
     saving: 'Guardando…',
     savedHere: 'Guardado en este dispositivo',
+    saveFailed:
+      'No se pudo guardar en este dispositivo: el almacenamiento del navegador está lleno o bloqueado.',
     missed: { one: 'fallada una vez', other: 'fallada {count} veces' },
     preparingMore: {
       one: 'Preparando {count} lección más. Sus palabras aparecerán aquí en cuanto esté lista.',
@@ -653,6 +662,8 @@ export const common = defineMessages({
     notesPlaceholder: 'Escreva o que quiser lembrar desta lição.',
     saving: 'A guardar…',
     savedHere: 'Guardado neste dispositivo',
+    saveFailed:
+      'Não foi possível guardar neste dispositivo: o armazenamento do navegador está cheio ou bloqueado.',
     missed: { one: 'errada uma vez', other: 'errada {count} vezes' },
     preparingMore: {
       one: 'A preparar mais {count} lição. As palavras aparecem aqui assim que estiver pronta.',
@@ -774,6 +785,8 @@ export const common = defineMessages({
     notesPlaceholder: 'Scrivi quello che vuoi ricordare di questa lezione.',
     saving: 'Salvataggio…',
     savedHere: 'Salvato su questo dispositivo',
+    saveFailed:
+      'Impossibile salvare su questo dispositivo: la memoria del browser è piena o bloccata.',
     missed: { one: 'sbagliata una volta', other: 'sbagliata {count} volte' },
     preparingMore: {
       one: 'Preparo ancora {count} lezione. Le sue parole compaiono qui appena è pronta.',

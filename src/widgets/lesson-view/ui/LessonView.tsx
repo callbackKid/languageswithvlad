@@ -22,6 +22,7 @@ import {
   type LessonTab,
   LESSON_TABS,
   isVerbLanguage,
+  resolveTranslationLanguage,
   useSettings,
   useTeacher,
 } from '@/shared/config';
@@ -72,7 +73,8 @@ const LessonView = ({
   onAnalysis?: (
     lesson: Pick<Lesson, 'key' | 'hash'>,
     analysis: Analysis,
-    translateTo: UiLanguage
+    translateTo: UiLanguage,
+    uiLanguage: UiLanguage
   ) => void;
   // the newest lesson in the document, whose homework Home shows with an exercise per task
   isNewest?: boolean;
@@ -106,15 +108,26 @@ const LessonView = ({
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [error, setError] = useState('');
-  const [fresh, setFresh] = useState(0);
+  const [analysisAttempt, setAnalysisAttempt] = useState(0);
+  const pendingAnalysisRefresh = useRef<{ key: string }>(undefined);
+  const analysisIdentity = `${lesson.hash}:${translateTo}:${uiLanguage}`;
+  const refreshAnalysis = () => {
+    pendingAnalysisRefresh.current = { key: analysisIdentity };
+    setAnalysisAttempt((previous) => previous + 1);
+  };
+  const retryAnalysis = () => setAnalysisAttempt((previous) => previous + 1);
   // without Claude, the heading word ("Lektion") tells the lesson's language
   const headingLanguage = languageOfLesson(lesson);
 
-  // Analyses are cached by the lesson text's hash and the translation language: editing a lesson
-  // or choosing another translation language prepares it again.
+  // Analyses are cached by the lesson text's hash and the effective translation language: editing a
+  // lesson or choosing another translation language prepares it again.
   useEffect(() => {
     let alive = true;
-    const cached = fresh ? null : readAnalysis(lesson.hash, translateTo);
+    const refresh =
+      pendingAnalysisRefresh.current?.key === analysisIdentity
+        ? pendingAnalysisRefresh.current
+        : undefined;
+    const cached = refresh ? null : readAnalysis(lesson.hash, translateTo, uiLanguage);
     if (cached) {
       setAnalysis(cached);
       setState('ready');
@@ -130,14 +143,15 @@ const LessonView = ({
     );
     setState('loading');
     api
-      .analyze(lesson.body, fresh > 0)
+      .analyze(lesson.body, !!refresh)
       .then((raw) => {
         const prepared = normalizeAnalysis(raw);
-        if (alive || !readAnalysis(lesson.hash, translateTo)) {
-          save(analysisKey(lesson.hash, translateTo), prepared);
+        const target = resolveTranslationLanguage(translateTo, uiLanguage, prepared.language);
+        if (alive || !readAnalysis(lesson.hash, translateTo, uiLanguage)) {
+          save(analysisKey(lesson.hash, target), prepared);
         }
         if (alive) {
-          onAnalysis?.({ key: lesson.key, hash: lesson.hash }, prepared, translateTo);
+          onAnalysis?.({ key: lesson.key, hash: lesson.hash }, prepared, translateTo, uiLanguage);
           setAnalysis(prepared);
           setState('ready');
         }
@@ -150,19 +164,26 @@ const LessonView = ({
             failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
           );
         }
+      })
+      .finally(() => {
+        if (pendingAnalysisRefresh.current === refresh) {
+          pendingAnalysisRefresh.current = undefined;
+        }
       });
     return () => {
       alive = false;
     };
   }, [
+    analysisIdentity,
     lesson.hash,
     lesson.key,
     lesson.body,
     headingLanguage,
     hasClaude,
-    fresh,
+    analysisAttempt,
     onAnalysis,
     translateTo,
+    uiLanguage,
   ]);
 
   // The grammar, homework and book exercises: read once, the first time one of their tabs is
@@ -269,9 +290,7 @@ const LessonView = ({
     note = (
       <div className="note err">
         <p>{error}</p>
-        <Button onClick={() => setFresh((previous) => previous + 1)}>
-          {commonText.t('tryAgain')}
-        </Button>
+        <Button onClick={retryAnalysis}>{commonText.t('tryAgain')}</Button>
       </div>
     );
   } else if (analysis?.local) {
@@ -327,9 +346,7 @@ const LessonView = ({
                 hasClaude: hasClaude && !tagged.local,
                 lessonKey: lesson.key,
                 onRefresh:
-                  hasClaude && state === 'ready' && !tagged.local
-                    ? () => setFresh((previous) => previous + 1)
-                    : undefined,
+                  hasClaude && state === 'ready' && !tagged.local ? refreshAnalysis : undefined,
               })}
             </Fragment>
           )}

@@ -103,15 +103,16 @@ export const buildReport = ({
     if (!writing?.text.trim()) {
       continue;
     }
-    const verdict = writing.check
-      ? t('mistakesTitle', { count: writing.check.mistakes.length })
-      : t('notChecked');
+    // only include Claude's correction when it still matches the student's current draft
+    const check =
+      writing.check && writing.checkedText === writing.text.trim() ? writing.check : null;
+    const verdict = check ? t('mistakesTitle', { count: check.mistakes.length }) : t('notChecked');
     lines.push(t('reportWriting', { task: item.text, verdict }));
-    const text = writing.check?.corrected ?? writing.text;
+    const text = check?.corrected ?? writing.text;
     for (const line of text.split('\n').filter((part) => part.trim())) {
       lines.push(INDENT + line.trim());
     }
-    for (const mistake of writing.check?.mistakes ?? []) {
+    for (const mistake of check?.mistakes ?? []) {
       lines.push(`${INDENT}✗ ${mistake.wrong} → ${mistake.right}`);
     }
   }
