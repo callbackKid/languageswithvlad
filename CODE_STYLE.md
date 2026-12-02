@@ -4,11 +4,11 @@ The rules for all code in this repository. Rules marked 🤖 are checked by tool
 
 ## How the rules are enforced
 
-| When               | What runs                                                                                                        |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                   |
-| Before each commit | The hook in `.husky/pre-commit`: ESLint with fixes and Prettier on the staged files, then typecheck and Steiger. |
-| Any time           | `yarn verify` runs lint, the format check, the typecheck and Steiger (FSD layers) for the whole project.         |
+| When               | What runs                                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                 |
+| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck and Steiger. |
+| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck and Steiger (FSD layers) for the whole project.          |
 
 A commit that breaks a 🤖 rule is refused; fix the problem and commit again. `yarn lint:fix` and `yarn format` fix everything fixable at once. Don't skip the hook with `--no-verify`.
 
@@ -38,6 +38,8 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - Types are imported as types: `import type { Word }` or `import { type Word, LANGUAGES }` 🤖.
 - Unions of string literals instead of enums (`type Theme = 'system' | 'light' | 'dark'`). When the values are also needed at runtime, derive the type from an `as const` array.
 - `===` and `!==`; `== null` is allowed for "null or undefined" 🤖.
+- Always use `{ … }` braces on `if`, `else`, `for`, and `while` blocks (`curly: ['error', 'all']`) 🤖.
+- No nested ternary expressions (`no-nested-ternary`) 🤖 — use `if`/`else`, a lookup map, or a small helper.
 - No unused variables, parameters or imports 🤖. Delete dead code instead of commenting it out.
 - Numbers with a meaning are named constants with a comment: `const MAX_LESSON_LENGTH = 20_000`.
 
@@ -103,6 +105,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## Styles
 
+- CSS and CSS Modules are linted by Stylelint (`yarn lint:css`, `.stylelintrc.json`) 🤖.
 - Theme variables, base styles and the app shell live in `src/app/styles.css`. Keep shared button styles in `src/shared/ui/controls/Buttons.css` so buttons, links and file-picker labels can use them.
 - When extracting or moving a UI component during a refactor, move the styles it owns beside the component in the same change. Keep styles that arrange it within a page or feature with that page or feature. Shared select styles live in `src/shared/ui/controls/Select.css`.
 - Keep styles owned by a page or feature in a `.module.css` file beside its UI, as in `src/pages/settings/ui/Settings.module.css`. Use `:global(...)` for an existing shared class only under a local selector. Keep rules for the same element together and define each selector once.
@@ -115,6 +118,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## Accessibility
 
+- Static JSX accessibility checks run via `eslint-plugin-jsx-a11y` 🤖 (with `jsx-a11y/no-autofocus` off for quiz/dialog focus).
 - Every input has a visible label or an `aria-label`; icon-only buttons have an `aria-label` and a `data-tooltip` (the short visible hint).
 - Tooltips use `data-tooltip`, never `title`: `TooltipLayer` shows them styled, on hover and on keyboard focus, in both themes. `title` stays only where it names something for screen readers, such as an `<iframe>`.
 - Groups of toggle buttons use `role="group"` with a label and `aria-pressed`; the current page link has `aria-current="page"`.

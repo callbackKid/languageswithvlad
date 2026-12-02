@@ -67,10 +67,7 @@
   /* the phone's own copy menu sits by the selection: the word menu takes the bottom instead */
   .word-actions {
     position: fixed;
-    top: auto;
-    right: 8px;
-    bottom: 8px;
-    left: 8px;
+    inset: auto 8px 8px;
     width: auto;
     max-height: 60vh;
   }

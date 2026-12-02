@@ -49,6 +49,7 @@
 }
 .verb:hover {
   background: var(--soft);
+  border-color: var(--ink);
 }
 .verb :global(.fr) {
   font-family: var(--serif);
@@ -67,9 +68,6 @@
 }
 .verb[aria-pressed='true'] :global(.ru) {
   color: var(--on-accent);
-}
-.verb:hover {
-  border-color: var(--ink);
 }
 
 .conj-head {

@@ -41,8 +41,8 @@
   --display: var(--sans);
   --serif: 'Lyon-Text', Georgia, ui-serif, 'Times New Roman', serif;
   box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
 }
 /* Dark theme. settings.ts always sets data-theme to the theme in use: the one chosen in
    Settings, or the system's when the choice is "System". */
@@ -88,7 +88,7 @@
 }
 
 html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-padding-top: env(safe-area-inset-top, 0);
 }
 
 body {
@@ -309,7 +309,7 @@ a {
   display: flex;
   flex: 0 1 auto;
   flex-direction: row;
-  gap: '16px';
+  gap: 16px;
   min-width: 0;
   max-width: 320px;
 }
@@ -422,9 +422,6 @@ main {
   font-size: 16px;
 }
 /* open, the « sits where the closed menu's ☰ is, at the start of the first section's row */
-.sidebar-inner {
-  position: relative;
-}
 .shell:not(.menu-closed) .sidebar-toggle {
   position: absolute;
   top: 12px;
@@ -593,7 +590,7 @@ main.page.wide {
     width: min(260px, 100%);
     padding: 8px;
     border: 1px solid var(--line);
-    border-radius: 0 0 12px 0;
+    border-radius: 0 0 12px;
     background: var(--surface);
     box-shadow: 0 8px 24px var(--shadow);
   }
