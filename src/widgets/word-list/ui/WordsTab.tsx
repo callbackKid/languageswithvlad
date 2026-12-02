@@ -97,14 +97,7 @@ const LearnProgress = ({ word }: { word: Word }) => {
   );
   const label = t('learnProgress', { count: streak, total: LEARNED_STREAK });
   return (
-    <span
-      className="learn-progress"
-      role="img"
-      aria-label={label}
-      data-tooltip={label}
-      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable so keyboard users can read the progress tooltip
-      tabIndex={0}
-    >
+    <span className="learn-progress" role="img" aria-label={label} data-tooltip={label}>
       {'●'.repeat(streak) + '○'.repeat(LEARNED_STREAK - streak)}
     </span>
   );

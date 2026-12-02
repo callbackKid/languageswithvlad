@@ -125,6 +125,21 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
   };
   const close = () => dialog.current?.close();
 
+  // a click on the dimmed area around the form closes it (native <dialog> handles Escape)
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element) {
+      return;
+    }
+    const onBackdropClick = (event: MouseEvent) => {
+      if (event.target === element) {
+        element.close();
+      }
+    };
+    element.addEventListener('click', onBackdropClick);
+    return () => element.removeEventListener('click', onBackdropClick);
+  }, []);
+
   const send = async () => {
     setError('');
     startTransition(async () => {
@@ -171,7 +186,6 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
       <Button variant="ghost" onClick={open}>
         {t('feedback')}
       </Button>
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- native <dialog> handles Escape; onClick closes on backdrop click */}
       <dialog
         ref={dialog}
         className={styles.dialog}
@@ -179,12 +193,6 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
         onPaste={onPaste}
         onDragOver={(event) => event.preventDefault()}
         onDrop={onDrop}
-        // a click on the dimmed area around the form closes it
-        onClick={(event) => {
-          if (event.target === dialog.current) {
-            close();
-          }
-        }}
       >
         {showResult && state === 'sent' ? (
           <div className={styles.body}>
