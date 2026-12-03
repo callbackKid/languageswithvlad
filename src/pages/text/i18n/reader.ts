@@ -161,7 +161,7 @@ export const reader = defineMessages({
   es: {
     title: 'Análisis de texto',
     intro:
-      'Pega un artículo o cualquier otro texto. Haz clic en una palabra o selecciona una frase para abrir su menú, traduce el texto entero y consigue preguntas y ejercicios hechos con él.',
+      'Pega un artículo o cualquier otro texto. Haz clic en una palabra o selecciona una expresión para abrir su menú, traduce el texto entero y consigue preguntas y ejercicios hechos con él.',
     pasteLabel: 'Tu texto',
     pastePlaceholder: 'Pega un texto en el idioma que estás aprendiendo…',
     read: 'Leer este texto',
@@ -179,7 +179,7 @@ export const reader = defineMessages({
     showTranslation: 'Mostrar la traducción',
     hideTranslation: 'Ocultar la traducción',
     askedTitle: 'Palabras por las que preguntaste',
-    colMarked: 'Palabra o frase',
+    colMarked: 'Palabra o expresión',
     exercisesTitle: 'Preguntas y ejercicios',
     exercisesHint:
       'Claude elige las palabras de este texto que vale la pena aprender y escribe preguntas y un ejercicio de verdadero o falso sobre él.',
@@ -218,7 +218,7 @@ export const reader = defineMessages({
     translateFailed: 'Não foi possível traduzir o texto. Tente de novo.',
     showTranslation: 'Mostrar a tradução',
     hideTranslation: 'Esconder a tradução',
-    askedTitle: 'Palavras sobre as quais perguntou',
+    askedTitle: 'Palavras que consultou',
     colMarked: 'Palavra ou expressão',
     exercisesTitle: 'Perguntas e exercícios',
     exercisesHint:
@@ -241,7 +241,7 @@ export const reader = defineMessages({
   it: {
     title: 'Analisi del testo',
     intro:
-      'Incolla un articolo o qualsiasi altro testo. Clicca su una parola o seleziona una frase per aprire il suo menu, traduci tutto il testo e ottieni domande ed esercizi ricavati dal testo.',
+      'Incolla un articolo o qualsiasi altro testo. Clicca su una parola o seleziona un’espressione per aprire il suo menu, traduci tutto il testo e ottieni domande ed esercizi ricavati dal testo.',
     pasteLabel: 'Il tuo testo',
     pastePlaceholder: 'Incolla un testo nella lingua che stai imparando…',
     read: 'Leggi questo testo',
@@ -259,7 +259,7 @@ export const reader = defineMessages({
     showTranslation: 'Mostra la traduzione',
     hideTranslation: 'Nascondi la traduzione',
     askedTitle: 'Parole di cui hai chiesto la spiegazione',
-    colMarked: 'Parola o frase',
+    colMarked: 'Parola o espressione',
     exercisesTitle: 'Domande ed esercizi',
     exercisesHint:
       'Claude sceglie le parole di questo testo che vale la pena imparare e scrive domande e un esercizio vero o falso.',

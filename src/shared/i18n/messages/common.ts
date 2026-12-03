@@ -171,13 +171,13 @@ export const common = defineMessages({
       other: '{count} ошибки',
     },
     preparingMore: {
-      one: 'Готовлю ещё {count} урок. Его слова появятся здесь, как только он будет готов.',
+      one: 'Готовлю ещё {count} урок. Слова появятся здесь по мере готовности.',
       few: 'Готовлю ещё {count} урока. Их слова появятся здесь по мере готовности.',
       many: 'Готовлю ещё {count} уроков. Их слова появятся здесь по мере готовности.',
       other: 'Готовлю ещё {count} урока. Их слова появятся здесь по мере готовности.',
     },
     failedLessons: {
-      one: '{count} урок не удалось подготовить. Откройте его в «Истории уроков», чтобы попробовать ещё раз.',
+      one: '{count} урок не удалось подготовить. Откройте «Историю уроков», чтобы попробовать ещё раз.',
       few: '{count} урока не удалось подготовить. Откройте их в «Истории уроков», чтобы попробовать ещё раз.',
       many: '{count} уроков не удалось подготовить. Откройте их в «Истории уроков», чтобы попробовать ещё раз.',
       other:
@@ -207,7 +207,7 @@ export const common = defineMessages({
     notionNotShared:
       'Приложение не видит эту страницу Notion. В Notion откройте ••• → Connections (Подключения) и добавьте интеграцию приложения, затем попробуйте ещё раз.',
     notionNoWrite:
-      'Приложению можно читать эту страницу Notion, но не добавлять в неё. Дайте интеграции право «Insert content» (см. README).',
+      'Приложение может читать эту страницу Notion, но не может добавлять в неё. Дайте интеграции право «Insert content» (см. README).',
     notionUnreachable: 'Notion не отвечает. Попробуйте через минуту.',
     googleOff:
       'Добавление в Google-документ ещё не настроено на сервере (GOOGLE_SERVICE_ACCOUNT, см. README).',
@@ -328,7 +328,7 @@ export const common = defineMessages({
     notionNotShared:
       'L’application ne voit pas cette page Notion. Dans Notion, ouvrez ••• → Connexions et ajoutez l’intégration de l’application, puis réessayez.',
     notionNoWrite:
-      'L’application peut lire cette page Notion mais pas y ajouter. Donnez à l’intégration la capacité « Insert content » (voir README).',
+      'L’application peut lire cette page Notion mais ne peut pas y ajouter de contenu. Donnez à l’intégration le droit « Insert content » (voir README).',
     notionUnreachable: 'Notion ne répond pas. Réessayez dans un instant.',
     googleOff:
       'L’ajout au Google Doc n’est pas encore configuré sur ce serveur (GOOGLE_SERVICE_ACCOUNT, voir README).',
@@ -451,7 +451,7 @@ export const common = defineMessages({
     notionNotShared:
       'Die App sieht diese Notion-Seite nicht. Öffne in Notion ••• → Verbindungen und füge die Integration der App hinzu, dann versuch es nochmal.',
     notionNoWrite:
-      'Die App darf diese Notion-Seite lesen, aber nichts hinzufügen. Gib der Integration die Fähigkeit „Insert content“ (siehe README).',
+      'Die App darf diese Notion-Seite lesen, aber nichts hinzufügen. Gib der Integration die Berechtigung „Insert content“ (siehe README).',
     notionUnreachable: 'Notion antwortet nicht. Versuch es gleich nochmal.',
     googleOff:
       'Das Hinzufügen zum Google-Dokument ist auf diesem Server noch nicht eingerichtet (GOOGLE_SERVICE_ACCOUNT, siehe README).',
@@ -575,7 +575,7 @@ export const common = defineMessages({
     notionNotShared:
       'La aplicación no ve esta página de Notion. En Notion, abre ••• → Conexiones, añade la integración de la aplicación e inténtalo de nuevo.',
     notionNoWrite:
-      'La aplicación puede leer esta página de Notion, pero no añadirle nada. Da a la integración el permiso «Insertar contenido» (ver README).',
+      'La aplicación puede leer esta página de Notion, pero no añadirle nada. Da a la integración el permiso «Insert content» (ver README).',
     notionUnreachable: 'Notion no ha respondido. Inténtalo de nuevo en un momento.',
     googleOff:
       'Añadir al Google Doc aún no está configurado en este servidor (GOOGLE_SERVICE_ACCOUNT, ver README).',
@@ -697,7 +697,7 @@ export const common = defineMessages({
     notionNotShared:
       'A aplicação não vê esta página do Notion. No Notion, abra ••• → Adicionar conexões, escolha a integração da aplicação e tente de novo.',
     notionNoWrite:
-      'A aplicação pode ler esta página do Notion, mas não acrescentar nada. Dê à integração a permissão «Inserir conteúdo» (ver README).',
+      'A aplicação pode ler esta página do Notion, mas não acrescentar nada. Dê à integração a permissão «Insert content» (ver README).',
     notionUnreachable: 'O Notion não respondeu. Tente de novo daqui a pouco.',
     googleOff:
       'Acrescentar ao Google Doc ainda não está configurado neste servidor (GOOGLE_SERVICE_ACCOUNT, ver README).',
@@ -800,7 +800,7 @@ export const common = defineMessages({
     waitingLessons: {
       one: '{count} lezione meno recente non è ancora inclusa. Apri una lezione in Cronologia lezioni per aggiungere qui le sue parole.',
       other:
-        '{count} lezioni meno recenti non sono ancora incluse. Apri una lezione in Cronologia lezioni per aggiungere qui le loro parole.',
+        '{count} lezioni meno recenti non sono ancora incluse. Apri una lezione in Cronologia lezioni per aggiungere qui le sue parole.',
     },
     offline: 'Nessuna connessione. Controlla internet e riprova.',
     noServer: 'Il server non è avviato. Avvia l’app con yarn start.',
@@ -819,7 +819,7 @@ export const common = defineMessages({
     notionNotShared:
       'L’app non vede questa pagina Notion. In Notion apri ••• → Connessioni, aggiungi l’integrazione dell’app e riprova.',
     notionNoWrite:
-      'L’app può leggere questa pagina Notion ma non aggiungervi nulla. Dai all’integrazione il permesso «Inserisci contenuto» (vedi README).',
+      'L’app può leggere questa pagina Notion ma non aggiungervi nulla. Dai all’integrazione il permesso «Insert content» (vedi README).',
     notionUnreachable: 'Notion non ha risposto. Riprova tra un momento.',
     googleOff:
       'L’aggiunta al Google Doc non è ancora configurata su questo server (GOOGLE_SERVICE_ACCOUNT, vedi README).',

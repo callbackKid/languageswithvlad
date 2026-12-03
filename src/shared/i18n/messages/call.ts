@@ -275,11 +275,11 @@ export const call = defineMessages({
     sideBySide: 'Nebeneinander (halber Bildschirm)',
     boardTitle: 'Tafel',
     boardHint:
-      'Schreib, zeichne und füge Bilder ein, wie an einem Whiteboard. Teile deinen Bildschirm im Anruf, damit die Schülerin oder der Schüler sie sieht. Wird auf diesem Gerät für jeden Tag gespeichert.',
+      'Schreib, zeichne und füge Bilder ein, wie an einem Whiteboard. Teile deinen Bildschirm im Anruf, damit die Schülerin oder der Schüler die Tafel sieht. Wird auf diesem Gerät für jeden Tag gespeichert.',
     boardHintShared:
-      'Schreib, zeichne und füge Bilder ein. Lehrkraft und Schüler sehen dieselbe Tafel und können gleichzeitig darauf zeichnen. Sie wird außerdem auf diesem Gerät für jeden Tag gespeichert.',
+      'Schreib, zeichne und füge Bilder ein. Die Lehrkraft und die Schülerin oder der Schüler sehen dieselbe Tafel und können gleichzeitig darauf zeichnen. Sie wird außerdem auf diesem Gerät für jeden Tag gespeichert.',
     boardLive: '🟢 Live mit: {names}',
-    boardWaiting: 'Geteilte Tafel: Es wird gewartet, bis die andere Person sie öffnet…',
+    boardWaiting: 'Geteilte Tafel: Warte darauf, dass die andere Person sie öffnet…',
     someone: 'jemand',
     openBoard: 'Tafel öffnen',
     loadingBoard: 'Tafel wird geladen…',
@@ -308,7 +308,7 @@ export const call = defineMessages({
     zoomFailed: 'Beitritt zum Anruf nicht möglich: {reason}',
     jitsiTitle: 'Videoanruf',
     jitsiExplain:
-      'Lehrkraft und Schüler öffnen beide den Unterrichtsraum und tippen auf „Anruf beitreten“: Sie treffen sich im selben Raum, ohne etwas zu installieren. Erlaube Kamera und Mikrofon, wenn der Browser fragt.',
+      'Die Lehrkraft und die Schülerin oder der Schüler öffnen beide den Unterrichtsraum und tippen auf „Anruf beitreten“: Sie treffen sich im selben Raum, ohne etwas zu installieren. Erlaube Kamera und Mikrofon, wenn der Browser fragt.',
     joinCall: 'Anruf beitreten',
     // the call bar beside lesson mode's title while a call runs in the page
     inCall: 'Im Anruf',
@@ -320,7 +320,7 @@ export const call = defineMessages({
     notesPlaceholder: 'die Bäckerei — пекарня\nes war schön — была хорошая погода',
     homeworkTitle: 'Hausaufgaben',
     homeworkHint:
-      'Eine Aufgabe pro Zeile, so wie du sie ins Dokument schreiben würdest. Sie kommen als Hausaufgabenblock unter die Lektion, die du auswählst, und der Schüler sieht sie auf der Startseite als Checkliste, jede Aufgabe mit ihrer Übung.',
+      'Eine Aufgabe pro Zeile, so wie du sie ins Dokument schreiben würdest. Die Aufgaben kommen als Hausaufgabenblock unter die Lektion, die du auswählst, und die Schülerin oder der Schüler sieht sie auf der Startseite als Checkliste, jede Aufgabe mit ihrer Übung.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
     insertTime: '⏱ Uhrzeit',
@@ -445,7 +445,7 @@ export const call = defineMessages({
       'Ainda não há nenhuma ligação do Google Meet ou do Zoom no documento. Cole lá a ligação da aula e carregue em ↻ (Sincronizar) em cima.',
     meetTitle: 'Google Meet',
     meetExplain:
-      'O Google Meet não funciona dentro de outros sites, por isso abre numa janela pequena ao lado do ecrã. Mantenha-a junto a esta página.',
+      'O Google Meet não funciona dentro de outros sites, por isso abre numa janela pequena num lado do ecrã. Mantenha-a junto a esta página.',
     openMeet: 'Abrir a chamada numa janela pequena',
     sideBySide: 'Lado a lado (meio ecrã)',
     boardTitle: 'Quadro',
@@ -515,17 +515,17 @@ export const call = defineMessages({
     lessonTab: 'Aula',
     activitiesTab: 'Aquecimento e jogos',
     warmUpHint:
-      'Cerca de 5 minutos no início: perguntas sobre a lição {n} ({date}) e sobre os erros do aluno desde então. Faça-o no dispositivo do aluno, onde os erros ficam guardados, com o ecrã partilhado: o professor vê logo o que não ficou.',
+      'Cerca de 5 minutos no início: perguntas sobre a lição {n} ({date}) e sobre os erros do aluno desde então. Faça-o no dispositivo do aluno, onde os erros ficam guardados, com o ecrã partilhado: o professor vê logo o que não ficou retido.',
     warmUpHintNoLesson:
-      'Cerca de 5 minutos no início: perguntas sobre os erros do aluno na última semana. Faça-o no dispositivo do aluno, onde os erros ficam guardados, com o ecrã partilhado: o professor vê logo o que não ficou.',
+      'Cerca de 5 minutos no início: perguntas sobre os erros do aluno na última semana. Faça-o no dispositivo do aluno, onde os erros ficam guardados, com o ecrã partilhado: o professor vê logo o que não ficou retido.',
     startWarmUp: 'Começar o aquecimento',
     preparingWarmUp: 'A preparar a lição {n}…',
     warmUpEmpty:
       'Ainda não há nada para rever: nem palavras da última lição nem erros desde então.',
     warmUpRound: 'Aquecimento · lição {n}',
     backToLesson: 'Voltar à aula',
-    missedTitle: 'Não ficou: revejam juntos',
-    allStuck: 'Ficou tudo: nenhum erro nesta ronda.',
+    missedTitle: 'Não ficou retido: revejam juntos',
+    allStuck: 'Ficou tudo retido: nenhum erro nesta ronda.',
   },
   it: {
     title: 'Spazio lezione',
@@ -603,16 +603,16 @@ export const call = defineMessages({
     lessonTab: 'Lezione',
     activitiesTab: 'Riscaldamento e giochi',
     warmUpHint:
-      'Circa 5 minuti all’inizio: domande sulla lezione {n} ({date}) e sugli errori dello studente da allora. Fatelo sul dispositivo dello studente, dove sono salvati i suoi errori, con lo schermo condiviso: l’insegnante vede subito cosa non è rimasto.',
+      'Circa 5 minuti all’inizio: domande sulla lezione {n} ({date}) e sugli errori dello studente da allora. Fatelo sul dispositivo dello studente, dove sono salvati i suoi errori, con lo schermo condiviso: l’insegnante vede subito cosa non si è fissato.',
     warmUpHintNoLesson:
-      'Circa 5 minuti all’inizio: domande sugli errori dello studente nell’ultima settimana. Fatelo sul dispositivo dello studente, dove sono salvati i suoi errori, con lo schermo condiviso: l’insegnante vede subito cosa non è rimasto.',
+      'Circa 5 minuti all’inizio: domande sugli errori dello studente nell’ultima settimana. Fatelo sul dispositivo dello studente, dove sono salvati i suoi errori, con lo schermo condiviso: l’insegnante vede subito cosa non si è fissato.',
     startWarmUp: 'Inizia il riscaldamento',
     preparingWarmUp: 'Preparo la lezione {n}…',
     warmUpEmpty:
       'Ancora niente da ripassare: nessuna parola dell’ultima lezione e nessun errore da allora.',
     warmUpRound: 'Riscaldamento · lezione {n}',
     backToLesson: 'Torna alla lezione',
-    missedTitle: 'Non è rimasto: ripassatelo insieme',
-    allStuck: 'È rimasto tutto: nessun errore in questo turno.',
+    missedTitle: 'Non si è fissato: ripassatelo insieme',
+    allStuck: 'Tutto fissato: nessun errore in questo turno.',
   },
 });

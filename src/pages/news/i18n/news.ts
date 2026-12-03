@@ -27,9 +27,9 @@ export const newsText = defineMessages({
     filterLanguage: 'Язык',
     allLanguages: 'Все языки',
     filterAudience: 'Новости для',
-    'audience.all': 'Всех',
-    'audience.student': 'Учеников',
-    'audience.teacher': 'Преподавателей',
+    'audience.all': 'Все',
+    'audience.student': 'Ученики',
+    'audience.teacher': 'Преподаватели',
     empty: 'Для такого выбора здесь пока ничего нет.',
   },
   fr: {
@@ -43,8 +43,8 @@ export const newsText = defineMessages({
     allLanguages: 'Toutes les langues',
     filterAudience: 'Nouveautés pour',
     'audience.all': 'Tout le monde',
-    'audience.student': 'Les élèves',
-    'audience.teacher': 'Les professeurs',
+    'audience.student': 'Élèves',
+    'audience.teacher': 'Professeurs',
     empty: 'Il n’y a encore rien ici pour ce choix.',
   },
   de: {

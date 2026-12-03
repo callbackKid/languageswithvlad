@@ -61,8 +61,8 @@ export const lessonsText = defineMessages({
     hideList: 'Esconder a lista de lições',
     showList: 'Mostrar a lista de lições',
     homeworkLeft: {
-      one: 'Trabalho de casa: falta {count} de {total}',
-      other: 'Trabalho de casa: faltam {count} de {total}',
+      one: 'Trabalhos de casa: falta {count} de {total}',
+      other: 'Trabalhos de casa: faltam {count} de {total}',
     },
   },
   it: {

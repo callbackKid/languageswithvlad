@@ -81,7 +81,7 @@ export const settingsText = defineMessages({
     removePicture: 'Удалить фото',
     pictureFailed: 'Не удалось открыть картинку. Попробуйте JPEG или PNG.',
     document: 'Документ',
-    documentHint: 'Конспект уроков, из которого читает приложение: Google Doc или страница Notion.',
+    documentHint: 'Записи уроков, которые читает приложение: Google Doc или страница Notion.',
     studentLinkHint:
       'Ссылка для ученика открывает приложение с этим же документом, и ученик видит те же уроки.',
     interface: 'Интерфейс',
@@ -220,7 +220,8 @@ export const settingsText = defineMessages({
     removePicture: 'Foto entfernen',
     pictureFailed: 'Dieses Bild konnte nicht geöffnet werden. Versuch ein JPEG oder PNG.',
     document: 'Dokument',
-    documentHint: 'Die Stundennotizen, die die App liest: ein Google Doc oder eine Notion-Seite.',
+    documentHint:
+      'Die Unterrichtsnotizen, die die App liest: ein Google Doc oder eine Notion-Seite.',
     studentLinkHint:
       'Der Schülerlink öffnet die App mit demselben Dokument, so sieht die Schülerin oder der Schüler dieselben Lektionen.',
     interface: 'Oberfläche',

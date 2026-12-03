@@ -17,7 +17,7 @@ export const crossword = defineMessages({
   },
   ru: {
     title: 'Кроссворд',
-    hint: 'Введите слово для каждого перевода. Артикли и акценты не нужны.',
+    hint: 'Введите слово для каждого перевода. Артикли и диакритика не нужны.',
     across: 'По горизонтали',
     down: 'По вертикали',
     letters: {
@@ -33,8 +33,8 @@ export const crossword = defineMessages({
     wrong: {
       one: 'Неверна {count} буква.',
       few: 'Неверны {count} буквы.',
-      many: 'Неверны {count} букв.',
-      other: 'Неверны {count} буквы.',
+      many: 'Неверно {count} букв.',
+      other: 'Неверно {count} буквы.',
     },
     solved: '✓ Решено!',
   },

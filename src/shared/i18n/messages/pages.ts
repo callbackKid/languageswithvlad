@@ -116,7 +116,7 @@ export const pages = defineMessages({
     myWordsEmpty:
       'Список пуст. Нажмите ☆ рядом со словом в любом уроке, чтобы добавить его сюда. Слова, в которых вы ошиблись в упражнениях, добавляются сами.',
     myWordsHidden: {
-      one: 'Здесь скрыто {count} слово. Чтобы его увидеть, в <link>Настройках</link> в разделе «Языки, которые я учу, и мой уровень» отметьте: {languages}.',
+      one: 'Здесь скрыто {count} слово. Чтобы показать скрытое, в <link>Настройках</link> в разделе «Языки, которые я учу, и мой уровень» отметьте: {languages}.',
       few: 'Здесь скрыты {count} слова. Чтобы их увидеть, в <link>Настройках</link> в разделе «Языки, которые я учу, и мой уровень» отметьте: {languages}.',
       many: 'Здесь скрыто {count} слов. Чтобы их увидеть, в <link>Настройках</link> в разделе «Языки, которые я учу, и мой уровень» отметьте: {languages}.',
       other:
@@ -140,7 +140,7 @@ export const pages = defineMessages({
       one: 'По {count} ответу в упражнениях.',
       few: 'По {count} ответам в упражнениях.',
       many: 'По {count} ответам в упражнениях.',
-      other: 'По {count} ответа в упражнениях.',
+      other: 'По {count} ответам в упражнениях.',
     },
     wordsLearned: 'Выучено слов',
     leftToLearn: 'Осталось выучить',
@@ -177,8 +177,8 @@ export const pages = defineMessages({
   fr: {
     homeTitle: 'L’entraînement du jour',
     homeLearned: {
-      one: '{learned} sur {count} mot appris',
-      other: '{learned} sur {count} mots appris',
+      one: 'Mots appris : {learned} sur {count}',
+      other: 'Mots appris : {learned} sur {count}',
     },
     homeOnMyWords: ', {hard} dans les Mots à apprendre',
     homeIntro:
@@ -186,7 +186,7 @@ export const pages = defineMessages({
     streak: { one: '🔥 {count} jour d’affilée', other: '🔥 {count} jours d’affilée' },
     startStreak: 'Commencez une série aujourd’hui',
     goalDone: 'Objectif du jour atteint : {count} réponses',
-    goalProgress: 'Aujourd’hui : {count} sur {goal} réponses',
+    goalProgress: 'Aujourd’hui : {count} / {goal} réponses',
     randomExercises: 'Exercices au hasard',
     noWordsYet:
       'Pas encore de mots. Dès qu’une leçon contient du vocabulaire, les exercices apparaissent ici.',
@@ -229,8 +229,8 @@ export const pages = defineMessages({
     onMyWords: 'Dans les Mots à apprendre',
     vocabulary: 'Vocabulaire',
     learnedOf: {
-      one: '{learned} sur {count} mot appris ({percent} %)',
-      other: '{learned} sur {count} mots appris ({percent} %)',
+      one: 'Mots appris : {learned} sur {count} ({percent} %)',
+      other: 'Mots appris : {learned} sur {count} ({percent} %)',
     },
     learnedRule: 'Un mot compte comme appris après 3 bonnes réponses d’affilée.',
     lessonWordsLearned: '{lesson}, mots appris',
@@ -488,8 +488,8 @@ export const pages = defineMessages({
   it: {
     homeTitle: 'L’esercizio di oggi',
     homeLearned: {
-      one: '{learned} su {count} parola imparata',
-      other: '{learned} su {count} parole imparate',
+      one: 'Parole imparate: {learned} su {count}',
+      other: 'Parole imparate: {learned} su {count}',
     },
     homeOnMyWords: ', {hard} nelle Parole da imparare',
     homeIntro:
@@ -497,7 +497,7 @@ export const pages = defineMessages({
     streak: { one: '🔥 {count} giorno di fila', other: '🔥 {count} giorni di fila' },
     startStreak: 'Inizia una serie oggi',
     goalDone: 'Obiettivo di oggi raggiunto: {count} risposte',
-    goalProgress: 'Oggi: {count} su {goal} risposte',
+    goalProgress: 'Oggi: {count}/{goal} risposte',
     randomExercises: 'Esercizi casuali',
     noWordsYet:
       'Ancora nessuna parola. Appena una lezione ha del lessico, qui compaiono gli esercizi.',
@@ -518,7 +518,7 @@ export const pages = defineMessages({
     mistakesIntro: 'Quello che sbagli più spesso. Esercitati finché non smette di comparire.',
     mistakesEmpty:
       'Ancora nessun errore. Fai qualche esercizio e qui si raccoglieranno le parole e le forme verbali che sbagli.',
-    practiseMistakes: 'Esercitati sui miei errori',
+    practiseMistakes: 'Esercitati sui tuoi errori',
     practiseMistakesTitle: 'Esercitati sugli errori',
     backToMistakes: 'Torna agli errori',
     words: 'Parole',
@@ -538,8 +538,8 @@ export const pages = defineMessages({
     onMyWords: 'Nelle Parole da imparare',
     vocabulary: 'Lessico',
     learnedOf: {
-      one: '{learned} su {count} parola imparata ({percent}%)',
-      other: '{learned} su {count} parole imparate ({percent}%)',
+      one: 'Parole imparate: {learned} su {count} ({percent}%)',
+      other: 'Parole imparate: {learned} su {count} ({percent}%)',
     },
     learnedRule: 'Una parola conta come imparata dopo 3 risposte giuste di fila.',
     lessonWordsLearned: '{lesson}, parole imparate',

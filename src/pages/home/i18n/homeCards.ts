@@ -47,8 +47,7 @@ export const homeCards = defineMessages({
     backHome: 'Назад',
     prepareTomorrow: 'Урок завтра в {time}: повторите перед ним',
     prepareToday: 'Урок сегодня в {time}: повторите перед ним',
-    prepareHint:
-      'Раунд по словам урока {n} и вашим сложным словам, чтобы к уроку они были свежими.',
+    prepareHint: 'Раунд по словам урока {n} и вашим сложным словам, чтобы освежить их к уроку.',
     prepareButton: 'Повторить перед уроком',
     prepareAgain: 'Ещё раунд',
     prepareDone: '✓ К этому уроку повторено.',
@@ -87,10 +86,10 @@ export const homeCards = defineMessages({
     hide: 'Ausblenden',
     revisingTitle: 'Wiederholung der Lektion {n}',
     backHome: 'Zurück',
-    prepareTomorrow: 'Stunde morgen um {time}: wiederhole vorher',
-    prepareToday: 'Stunde heute um {time}: wiederhole vorher',
+    prepareTomorrow: 'Stunde morgen um {time}: Wiederhole vorher kurz',
+    prepareToday: 'Stunde heute um {time}: Wiederhole vorher kurz',
     prepareHint:
-      'Eine Runde mit den Wörtern der Lektion {n} und deinen schwierigen Wörtern, damit sie zur Stunde frisch sind.',
+      'Eine Runde mit den Wörtern der Lektion {n} und deinen schwierigen Wörtern, damit sie zur Stunde noch frisch im Gedächtnis sind.',
     prepareButton: 'Vor der Stunde wiederholen',
     prepareAgain: 'Noch eine Runde',
     prepareDone: '✓ Für diese Stunde wiederholt.',

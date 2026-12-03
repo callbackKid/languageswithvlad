@@ -181,7 +181,7 @@ export const app = defineMessages({
     },
     notSynced: 'Pas encore synchronisé',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
-    unknownAddress: 'Il n’y a pas de page {path} dans l’app, voici donc l’Accueil.',
+    unknownAddress: 'Il n’y a pas de page {path} dans l’application, voici donc l’Accueil.',
     lessonNotFound:
       'Il n’y a pas de leçon « {key} » dans ce document, voici donc la dernière leçon.',
     justNow: 'à l’instant',
@@ -222,9 +222,9 @@ export const app = defineMessages({
     today: 'aujourd’hui',
     tomorrow: 'demain',
     lessonFinished: 'Cours terminé (commencé à {time}). La prochaine date n’est pas encore fixée.',
-    lessonNow: 'Cours en cours · commencé à {time}',
+    lessonNow: 'Le cours a lieu · commencé à {time}',
     liveSync:
-      'Le cours a lieu : l’app relit le document chaque minute, les nouveaux mots et leurs exercices apparaissent tout seuls.',
+      'Le cours a lieu : l’application relit le document chaque minute, les nouveaux mots et leurs exercices apparaissent tout seuls.',
     nextLesson: 'Prochain cours : <b>{when}</b>',
     yourTime: '({written}, {time} chez vous)',
   },
@@ -332,7 +332,7 @@ export const app = defineMessages({
     },
     notSynced: 'Aún sin sincronizar',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
-    unknownAddress: 'En la app no hay ninguna página {path}, así que aquí tienes Inicio.',
+    unknownAddress: 'En la aplicación no hay ninguna página {path}, así que aquí tienes Inicio.',
     lessonNotFound:
       'En este documento no hay ninguna lección «{key}», así que aquí tienes la última lección.',
     justNow: 'ahora mismo',
@@ -374,7 +374,7 @@ export const app = defineMessages({
     lessonFinished: 'Clase terminada (empezó a las {time}). La próxima fecha aún no está fijada.',
     lessonNow: 'Clase en curso · empezó a las {time}',
     liveSync:
-      'La clase está en curso: la app lee el documento cada minuto, así que las palabras nuevas y sus ejercicios aparecen solos.',
+      'La clase está en curso: la aplicación lee el documento cada minuto, así que las palabras nuevas y sus ejercicios aparecen solos.',
     nextLesson: 'Próxima clase: <b>{when}</b>',
     yourTime: '({written}, {time} en tu zona horaria)',
   },
@@ -407,9 +407,9 @@ export const app = defineMessages({
     },
     notSynced: 'Ainda não sincronizado',
     // an address typed or followed that the app doesn't have; {path} is it, as typed
-    unknownAddress: 'A app não tem nenhuma página {path}, por isso abriu o Início.',
+    unknownAddress: 'A aplicação não tem nenhuma página {path}, por isso aqui está o Início.',
     lessonNotFound:
-      'Este documento não tem nenhuma lição «{key}», por isso abriu a lição mais recente.',
+      'Este documento não tem nenhuma lição «{key}», por isso aqui está a lição mais recente.',
     justNow: 'agora mesmo',
     minutesAgo: 'há {count} min',
     hoursAgo: 'há {count} h',
@@ -449,7 +449,7 @@ export const app = defineMessages({
     lessonFinished: 'Aula terminada (começou às {time}). A próxima data ainda não está marcada.',
     lessonNow: 'Aula a decorrer · começou às {time}',
     liveSync:
-      'A aula está a decorrer: a app lê o documento a cada minuto, por isso as palavras novas e os exercícios aparecem sozinhos.',
+      'A aula está a decorrer: a aplicação lê o documento a cada minuto, por isso as palavras novas e os exercícios aparecem sozinhos.',
     nextLesson: 'Próxima aula: <b>{when}</b>',
     yourTime: '({written}, {time} no seu fuso horário)',
   },

@@ -163,9 +163,9 @@ export const tutorial = defineMessages({
     'stats.step1': 'Check it now and then to choose what to review next.',
 
     'photo.title': 'Photo parsing',
-    'photo.summary': 'Underlined words, handwritten notes, or a textbook PDF',
+    'photo.summary': 'Underlined words, handwritten notes, a textbook PDF, or translating a photo',
     'photo.intro':
-      'Three ways to bring words in from paper. Choose one with the switch at the top.',
+      'Four ways to work with text on paper or in a photo: underlined words, handwritten notes, a textbook PDF, or translating a photo. Choose one with the switch at the top.',
     'photo.step1':
       '<b>Underlined words</b>: underline words in a book, press <pbtn>Choose or take photos</pbtn> (up to 10 pages at once), and get one table with the translation in context, the dictionary form, the tense and a short explanation.',
     'photo.step2':
@@ -329,7 +329,7 @@ export const tutorial = defineMessages({
     'home.tip1':
       'Когда преподаватель пишет в уроке домашнее задание (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), на Главной появляется чек-лист и сколько осталось до урока. <btn>Повторить слова</btn>, <btn>Вставить слова</btn> и <btn>Проспрягать</btn> открывают упражнение к заданию, а когда оно закончено, галочка ставится сама.',
     'home.tip2':
-      'У письменного задания (<ex>5 phrases au passé composé</ex>, перевод, «опиши свой день») есть кнопка <btn>Написать</btn>: напишите ответ и нажмите <pbtn>Проверить</pbtn>. Claude исправит ошибки, коротко объяснит каждую, как репетитор, и скажет, выполнено ли задание. В пространстве урока <b>Письменное домашнее задание</b> показывает преподавателю исправленные ответы.',
+      'У письменного задания (<ex>5 phrases au passé composé</ex>, перевод, «опишите свой день») есть кнопка <btn>Написать</btn>: напишите ответ и нажмите <pbtn>Проверить</pbtn>. Claude исправит ошибки, коротко объяснит каждую, как репетитор, и скажет, выполнено ли задание. В пространстве урока <b>Письменное домашнее задание</b> показывает преподавателю исправленные ответы.',
     'home.tip3':
       '<btn>Подготовить отчёт</btn> под домашним заданием (и внизу Статистики) собирает короткий отчёт для преподавателя: что сделано, ответы и ошибки с урока, письменные ответы, исправленные Claude. Прочитайте, при желании поправьте, и <pbtn>Добавить в документ</pbtn> поместит его под урок.',
     'home.tip4':
@@ -363,7 +363,7 @@ export const tutorial = defineMessages({
     'lessons.tip4':
       '<b>Мои заметки</b> — ваш блокнот к уроку, сохраняется по мере набора. <b>Оригинал</b> показывает урок так, как он записан.',
     'lessons.tip5':
-      '<b>Грамматика</b> объясняет каждую тему урока, а <pbtn>Потренировать это правило</pbtn> даёт предложения на неё. <b>Домашнее задание</b> — список того, что нужно сделать; отмечайте выполненное. <b>Упражнения из учебника</b> показывает упражнения из книги, а <pbtn>Добавить из учебника</pbtn> берёт страницы учебника с фото или из PDF: отметьте упражнения, текст и/или грамматику, и Claude перепишет их в урок в документе, всегда без ответов. В <b>Моих заметках</b> — доска и заметки из пространства урока за тот день.',
+      '<b>Грамматика</b> объясняет каждую тему урока, а <pbtn>Потренировать это правило</pbtn> даёт предложения на неё. <b>Домашнее задание</b> — список того, что нужно сделать; отмечайте выполненное. Вкладка <b>Упражнения из учебника</b> показывает упражнения из книги, а <pbtn>Добавить из учебника</pbtn> берёт страницы учебника с фото или из PDF: отметьте упражнения, текст и/или грамматику, и Claude перепишет их в урок в документе, всегда без ответов. В <b>Моих заметках</b> — доска и заметки из пространства урока за тот день.',
     'lessons.tip6':
       'Слово, которое преподаватель отметил в документе звёздочкой (<ex>★ la boulangerie — пекарня</ex>), — <b>ключевое</b>: у него метка <b>ключевое</b>, и в упражнениях оно встречается чаще.',
     'lessons.tip7':
@@ -432,8 +432,9 @@ export const tutorial = defineMessages({
     'stats.step1': 'Заглядывайте сюда время от времени, чтобы решить, что повторить.',
 
     'photo.title': 'Разбор фото',
-    'photo.summary': 'Подчёркнутые слова, рукописные заметки или учебник в PDF',
-    'photo.intro': 'Три способа перенести слова с бумаги. Выберите нужный переключателем сверху.',
+    'photo.summary': 'Подчёркнутые слова, рукописные заметки, учебник в PDF или перевод фото',
+    'photo.intro':
+      'Четыре способа работать с текстом на бумаге или на фото: подчёркнутые слова, рукописные заметки, учебник в PDF или перевод фото. Выберите нужный переключателем сверху.',
     'photo.step1':
       '<b>Подчёркнутые слова</b>: подчеркните слова в книге, нажмите <pbtn>Выбрать или сделать фото</pbtn> (до 10 страниц за раз) — и получите одну таблицу с переводом в контексте, словарной формой, временем и коротким объяснением.',
     'photo.step2':
@@ -595,15 +596,15 @@ export const tutorial = defineMessages({
     'home.step3':
       'Répondez au moins une fois par jour pour garder votre 🔥 série ; 20 réponses remplissent l’objectif du jour.',
     'home.tip1':
-      'Quand le professeur écrit les devoirs dans la leçon (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), l’accueil les affiche en liste à cocher, avec le temps restant avant le prochain cours. <btn>Réviser les mots</btn>, <btn>Compléter les trous</btn> et <btn>Conjuguer</btn> ouvrent l’exercice de la tâche, et le finir la coche.',
+      'Quand le professeur écrit les devoirs dans la leçon (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), l’Accueil les affiche en liste à cocher, avec le temps restant avant le prochain cours. <btn>Réviser les mots</btn>, <btn>Compléter les trous</btn> et <btn>Conjuguer</btn> ouvrent l’exercice de la tâche, et le finir la coche.',
     'home.tip2':
-      'Une tâche écrite (<ex>5 phrases au passé composé</ex>, une traduction, « décris ta journée ») a <btn>Écrire</btn> : écrivez votre réponse et appuyez sur <pbtn>Vérifier</pbtn>. Claude corrige les erreurs, explique chacune comme un professeur particulier et dit si la réponse fait ce que demande la tâche. Dans l’espace cours, <b>Devoirs écrits</b> montre les réponses corrigées au professeur.',
+      'Une tâche écrite (<ex>5 phrases au passé composé</ex>, une traduction, « décrivez votre journée ») a <btn>Écrire</btn> : écrivez votre réponse et appuyez sur <pbtn>Vérifier</pbtn>. Claude corrige les erreurs, explique chacune comme un professeur particulier et dit si la réponse répond à la consigne. Dans l’espace cours, <b>Devoirs écrits</b> montre les réponses corrigées au professeur.',
     'home.tip3':
       '<btn>Préparer le rapport</btn> sous les devoirs (et en bas des Statistiques) rédige un court rapport pour le professeur : les devoirs faits, les réponses et les erreurs depuis le cours, vos réponses écrites corrigées par Claude. Relisez-le, modifiez-le si vous voulez, et <pbtn>Ajouter au document</pbtn> le place sous la leçon.',
     'home.tip4':
-      'Le jour d’une leçon et le lendemain, l’accueil la résume : « Aujourd’hui, leçon 7 : 12 nouveaux mots, 2 verbes », ses mots (les mots clés d’abord) et sa grammaire, avec <pbtn>Commencer la révision</pbtn>. ✕ la masque.',
+      'Le jour d’une leçon et le lendemain, l’Accueil la résume : « Aujourd’hui, leçon 7 : 12 nouveaux mots, 2 verbes », ses mots (les mots clés d’abord) et sa grammaire, avec <pbtn>Commencer la révision</pbtn>. ✕ masque la carte.',
     'home.tip5':
-      'Dans les 24 heures avant un cours (quand le document donne son heure), l’accueil propose <pbtn>Réviser avant le cours</pbtn> : un tour sur les mots de la dernière leçon et vos mots difficiles.',
+      'Dans les 24 heures avant un cours (quand le document donne son heure), l’Accueil propose <pbtn>Réviser avant le cours</pbtn> : un tour sur les mots de la dernière leçon et vos mots difficiles.',
     'home.tip6':
       'Les <b>Mots croisés</b> de l’Accueil sont composés des mots de vos deux derniers cours. Une définition est la traduction d’un mot : appuyez dessus pour aller au mot, puis saisissez les lettres ; les articles et les accents ne sont pas nécessaires, et le curseur avance tout seul. <btn>Vérifier</btn> signale les lettres fausses, <btn>Afficher les réponses</btn> remplit la grille.',
     'home.mock': 'la série et l’objectif du jour sur l’Accueil',
@@ -634,7 +635,7 @@ export const tutorial = defineMessages({
     'lessons.tip6':
       'Un mot que le professeur marque d’une ★ dans le document (<ex>★ la boulangerie — пекарня</ex>) est un <b>mot clé</b> : il porte l’étiquette <b>clé</b> et revient plus souvent dans les exercices.',
     'lessons.tip7':
-      'Pour le professeur : sous <b>Devoirs</b>, <btn>Préparer les devoirs avec Claude</btn> rédige un bloc <ex>Devoirs:</ex> à partir des mots et de la grammaire de la leçon (mots clés d’abord). Vérifiez-le, appuyez sur <pbtn>Ajouter à cette leçon</pbtn>, et l’élève le trouve sur l’accueil en liste à cocher.',
+      'Pour le professeur : sous <b>Devoirs</b>, <btn>Préparer les devoirs avec Claude</btn> rédige un bloc <ex>Devoirs:</ex> à partir des mots et de la grammaire de la leçon (mots clés d’abord). Vérifiez-le, appuyez sur <pbtn>Ajouter à cette leçon</pbtn>, et l’élève le trouve sur l’Accueil en liste à cocher.',
     'lessons.tip8':
       'Les mots sont classés en groupes par sens, par exemple la nourriture ou le temps. Choisissez un groupe à côté de <b>Filtrer les mots</b> pour ne voir que ses mots : les exercices n’utilisent alors qu’eux. À côté du nom d’un groupe, <btn>Exercice</btn> fait écrire à Claude 15 questions variées sur ses mots cochés.',
     'lessons.tip9':
@@ -701,9 +702,9 @@ export const tutorial = defineMessages({
     'stats.step1': 'Consultez-les de temps en temps pour choisir quoi réviser.',
 
     'photo.title': 'Analyse de photo',
-    'photo.summary': 'Mots soulignés, notes manuscrites ou manuel en PDF',
+    'photo.summary': 'Mots soulignés, notes manuscrites, manuel en PDF ou traduction d’une photo',
     'photo.intro':
-      'Trois façons de passer du papier aux mots. Choisissez-en une avec le sélecteur en haut.',
+      'Quatre façons de travailler avec un texte sur papier ou sur une photo : mots soulignés, notes manuscrites, manuel en PDF ou traduction d’une photo. Choisissez-en une avec le sélecteur en haut.',
     'photo.step1':
       '<b>Mots soulignés</b> : soulignez des mots dans un livre, appuyez sur <pbtn>Choisir ou prendre des photos</pbtn> (jusqu’à 10 pages à la fois), et obtenez un seul tableau avec la traduction en contexte, la forme du dictionnaire, le temps et une courte explication.',
     'photo.step2':
@@ -729,8 +730,7 @@ export const tutorial = defineMessages({
       '<btn>Traduire le texte</btn> affiche une traduction sous chaque paragraphe, dans la langue choisie sous « Langue des traductions » dans Réglages ; le même bouton la masque.',
     'text.step4':
       '<pbtn>Créer des questions et des exercices</pbtn> : Claude choisit les mots à retenir (avec le Quiz, les Cartes et les autres exercices habituels), écrit des questions sur le texte et un exercice « vrai ou faux ».',
-    'text.tip1':
-      'Les mots sur lesquels vous avez déjà posé une question sont soulignés en pointillé dans le texte.',
+    'text.tip1': 'Les mots déjà consultés sont soulignés en pointillé dans le texte.',
     'text.tip2': 'Les mots sont choisis pour votre niveau dans cette langue, réglé dans Réglages.',
     'discuss.title': 'Une question à discuter',
     'discuss.summary': 'Une question de discussion pour commencer le cours',
@@ -756,7 +756,7 @@ export const tutorial = defineMessages({
     'settings.step3':
       '<b>Apprentissage</b> : les langues que vous apprenez, chacune avec votre niveau et les temps demandés dans les quiz ; <btn>+ Ajouter une langue</btn> en ajoute une avec les mêmes choix, et ✕ en retire une. Les exercices, Mots à apprendre, Erreurs, Statistiques et les questions à discuter n’affichent alors que ces langues, et le niveau est choisi par défaut pour les questions à discuter et dans le Texte à trous.',
     'settings.step4':
-      'Aussi : les sections affichées dans le menu, les onglets affichés sur la page d’une leçon et, tout en bas, le document des leçons.',
+      'Vous y trouverez aussi : les sections affichées dans le menu, les onglets affichés sur la page d’une leçon et, tout en bas, le document des leçons.',
     'settings.tip1':
       '« Langue des traductions » fixe la langue dans laquelle Claude écrit ses traductions, indépendamment de celle de l’interface ; une leçon est de nouveau préparée dans cette langue quand vous l’ouvrez.',
     'call.title': 'Espace cours',
@@ -875,7 +875,7 @@ export const tutorial = defineMessages({
     'home.tip3':
       '<btn>Bericht vorbereiten</btn> unter den Hausaufgaben (und unten in der Statistik) schreibt einen kurzen Bericht für die Lehrkraft: erledigte Hausaufgaben, Antworten und Fehler seit der Stunde, deine schriftlichen Antworten, wie Claude sie korrigiert hat. Lies ihn, ändere ihn bei Bedarf, und <pbtn>Ins Dokument einfügen</pbtn> setzt ihn unter die Lektion.',
     'home.tip4':
-      'Am Tag einer Lektion und am Tag danach fasst die Startseite sie zusammen: „Heute, Lektion 7: 12 neue Wörter, 2 Verben“, ihre Wörter (Schlüsselwörter zuerst) und Grammatik, mit <pbtn>Wiederholung starten</pbtn>. ✕ blendet sie aus.',
+      'Am Tag einer Lektion und am Tag danach fasst die Startseite sie zusammen: „Heute, Lektion 7: 12 neue Wörter, 2 Verben“, ihre Wörter (Schlüsselwörter zuerst) und Grammatik, mit <pbtn>Wiederholung starten</pbtn>. ✕ blendet die Karte aus.',
     'home.tip5':
       'In den 24 Stunden vor einer Stunde (wenn das Dokument die Uhrzeit nennt) bietet die Startseite <pbtn>Vor der Stunde wiederholen</pbtn> an: eine Runde mit den Wörtern der letzten Lektion und deinen schweren Wörtern.',
     'home.tip6':
@@ -974,10 +974,12 @@ export const tutorial = defineMessages({
     'stats.step1': 'Schau ab und zu hinein, um zu entscheiden, was du als Nächstes wiederholst.',
 
     'photo.title': 'Fotoanalyse',
-    'photo.summary': 'Unterstrichene Wörter, handschriftliche Notizen oder ein Lehrbuch-PDF',
-    'photo.intro': 'Drei Wege, Wörter vom Papier zu holen. Wähle einen mit dem Schalter oben.',
+    'photo.summary':
+      'Unterstrichene Wörter, handschriftliche Notizen, ein Lehrbuch-PDF oder ein Foto übersetzen',
+    'photo.intro':
+      'Vier Wege, mit Text auf Papier oder auf einem Foto zu arbeiten: unterstrichene Wörter, handschriftliche Notizen, ein Lehrbuch-PDF oder ein Foto übersetzen. Wähle einen mit dem Schalter oben.',
     'photo.step1':
-      '<b>Unterstrichene Wörter</b>: Unterstreiche Wörter in einem Buch, tippe auf <pbtn>Fotos auswählen oder aufnehmen</pbtn> (bis zu 10 Seiten auf einmal) und bekomme eine einzige Tabelle mit der Übersetzung im Kontext, der Grundform, der Zeitform und einer kurzen Erklärung.',
+      '<b>Unterstrichene Wörter</b>: Unterstreiche Wörter in einem Buch, tippe auf <pbtn>Fotos auswählen oder aufnehmen</pbtn> (bis zu 10 Seiten auf einmal), und du bekommst eine einzige Tabelle mit der Übersetzung im Kontext, der Grundform, der Zeitform und einer kurzen Erklärung.',
     'photo.step2':
       '<b>Handschriftliche Notizen</b>: Fotografiere bis zu 10 Seiten Notizen, korrigiere Falschgelesenes (Unleserliches ist mit [?] markiert) und tippe auf <pbtn>Lektion vorbereiten</pbtn>, um Wörter, Verben und Übungen wie bei jeder Lektion zu bekommen.',
     'photo.step3':
@@ -1144,7 +1146,7 @@ export const tutorial = defineMessages({
     'home.tip3':
       '<btn>Preparar el informe</btn> debajo de los deberes (y al final de Estadísticas) redacta un breve informe para el profesor: los deberes hechos, las respuestas y los errores desde la clase, tus respuestas escritas corregidas por Claude. Léelo, cámbialo si quieres, y <pbtn>Añadir al documento</pbtn> lo pone debajo de la lección.',
     'home.tip4':
-      'El día de una lección y el siguiente, Inicio la resume: «Hoy, lección 7: 12 palabras nuevas, 2 verbos», sus palabras (primero las clave) y su gramática, con <pbtn>Empezar el repaso</pbtn>. ✕ la oculta.',
+      'El día de una lección y el siguiente, Inicio la resume: «Hoy, lección 7: 12 palabras nuevas, 2 verbos», sus palabras (primero las clave) y su gramática, con <pbtn>Empezar el repaso</pbtn>. ✕ oculta la tarjeta.',
     'home.tip5':
       'En las 24 horas antes de una clase (si el documento indica la hora), Inicio ofrece <pbtn>Repasar antes de la clase</pbtn>: una ronda con las palabras de la última lección y tus palabras difíciles.',
     'home.tip6':
@@ -1242,12 +1244,12 @@ export const tutorial = defineMessages({
     'stats.summary': 'Tu progreso y tus puntos débiles',
     'stats.intro':
       'Cuántas palabras has aprendido, qué lecciones, tipos de palabras y tiempos te cuestan más, y tus errores más comunes.',
-    'stats.step1': 'Échale un vistazo de vez en cuando para decidir qué repasar.',
+    'stats.step1': 'Échales un vistazo de vez en cuando para decidir qué repasar.',
 
     'photo.title': 'Análisis de fotos',
-    'photo.summary': 'Palabras subrayadas, notas a mano o un PDF del manual',
+    'photo.summary': 'Palabras subrayadas, notas a mano, un PDF del manual o traducir una foto',
     'photo.intro':
-      'Tres formas de traer palabras desde el papel. Elige una con el interruptor de arriba.',
+      'Cuatro formas de trabajar con texto en papel o en una foto: palabras subrayadas, notas a mano, un PDF del manual o traducir una foto. Elige una con el interruptor de arriba.',
     'photo.step1':
       '<b>Palabras subrayadas</b>: subraya palabras en un libro, pulsa <pbtn>Elegir o hacer fotos</pbtn> (hasta 10 páginas a la vez) y obtén una sola tabla con la traducción en contexto, la forma del diccionario, el tiempo verbal y una breve explicación.',
     'photo.step2':
@@ -1412,11 +1414,11 @@ export const tutorial = defineMessages({
     'home.tip1':
       'Quando o professor escreve o trabalho de casa na lição (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), o Início mostra-o como uma lista para marcar, com o tempo que falta para a próxima aula. <btn>Praticar as palavras</btn>, <btn>Preencher as lacunas</btn> e <btn>Conjugar</btn> abrem o exercício da tarefa, e ao terminá-lo a tarefa fica marcada.',
     'home.tip2':
-      'Uma tarefa escrita (<ex>5 phrases au passé composé</ex>, uma tradução, «descreve o teu dia») tem <btn>Escrever</btn>: escreva a resposta e carregue em <pbtn>Verificar</pbtn>. O Claude corrige os erros, explica cada um como um explicador e diz se a resposta cumpre a tarefa. No espaço de aula, <b>Trabalho de casa escrito</b> mostra as respostas corrigidas ao professor.',
+      'Uma tarefa escrita (<ex>5 phrases au passé composé</ex>, uma tradução, «descreva o seu dia») tem <btn>Escrever</btn>: escreva a resposta e carregue em <pbtn>Verificar</pbtn>. O Claude corrige os erros, explica cada um como um explicador e diz se a resposta cumpre a tarefa. No espaço de aula, <b>Trabalho de casa escrito</b> mostra as respostas corrigidas ao professor.',
     'home.tip3':
       '<btn>Preparar o relatório</btn> por baixo do trabalho de casa (e no fim das Estatísticas) escreve um pequeno relatório para o professor: o trabalho feito, as respostas e os erros desde a aula, as suas respostas escritas corrigidas pelo Claude. Leia-o, altere-o se quiser, e <pbtn>Acrescentar ao documento</pbtn> coloca-o por baixo da lição.',
     'home.tip4':
-      'No dia de uma lição e no dia seguinte, o Início resume-a: «Hoje, lição 7: 12 palavras novas, 2 verbos», as palavras (primeiro as palavras-chave) e a gramática, com <pbtn>Começar a revisão</pbtn>. ✕ oculta-a.',
+      'No dia de uma lição e no dia seguinte, o Início resume-a: «Hoje, lição 7: 12 palavras novas, 2 verbos», as palavras (primeiro as palavras-chave) e a gramática, com <pbtn>Começar a revisão</pbtn>. ✕ oculta o cartão.',
     'home.tip5':
       'Nas 24 horas antes de uma aula (quando o documento indica a hora), o Início propõe <pbtn>Rever antes da aula</pbtn>: uma ronda com as palavras da última lição e as suas palavras difíceis.',
     'home.tip6':
@@ -1516,8 +1518,9 @@ export const tutorial = defineMessages({
     'stats.step1': 'Veja de vez em quando para escolher o que rever a seguir.',
 
     'photo.title': 'Análise de fotos',
-    'photo.summary': 'Palavras sublinhadas, notas à mão ou um PDF do manual',
-    'photo.intro': 'Três maneiras de trazer palavras do papel. Escolha uma com o botão em cima.',
+    'photo.summary': 'Palavras sublinhadas, notas à mão, um PDF do manual ou traduzir uma foto',
+    'photo.intro':
+      'Quatro maneiras de trabalhar com texto em papel ou numa foto: palavras sublinhadas, notas à mão, um PDF do manual ou traduzir uma foto. Escolha uma com o botão em cima.',
     'photo.step1':
       '<b>Palavras sublinhadas</b>: sublinhe palavras num livro, carregue em <pbtn>Escolher ou tirar fotos</pbtn> (até 10 páginas de cada vez) e obtenha uma só tabela com a tradução no contexto, a forma do dicionário, o tempo verbal e uma explicação curta.',
     'photo.step2':
@@ -1673,7 +1676,7 @@ export const tutorial = defineMessages({
     'home.title': 'Home',
     'home.summary': 'Un turno quotidiano di 10 domande miste',
     'home.intro':
-      'Il modo più veloce per esercitarsi ogni giorno: 10 domande da tutte le tue lezioni, con le parole che sbagli che tornano più spesso.',
+      'Il modo più veloce per esercitarsi ogni giorno: 10 domande da tutte le tue lezioni, e le parole che sbagli tornano più spesso.',
     'home.step1':
       'Rispondi a ogni domanda: scegli una traduzione, scegli la parola nella lingua che studi, scrivila o scrivi quello che senti.',
     'home.step2':
@@ -1687,7 +1690,7 @@ export const tutorial = defineMessages({
     'home.tip3':
       '<btn>Prepara il resoconto</btn> sotto i compiti (e in fondo alle Statistiche) scrive un breve resoconto per l’insegnante: i compiti fatti, le risposte e gli errori dalla lezione, le tue risposte scritte corrette da Claude. Leggilo, cambialo se vuoi, e <pbtn>Aggiungi al documento</pbtn> lo mette sotto la lezione.',
     'home.tip4':
-      'Il giorno di una lezione e quello dopo, la Home la riassume: «Oggi, lezione 7: 12 parole nuove, 2 verbi», le sue parole (prima quelle chiave) e la grammatica, con <pbtn>Inizia il ripasso</pbtn>. ✕ la nasconde.',
+      'Il giorno di una lezione e quello dopo, la Home la riassume: «Oggi, lezione 7: 12 parole nuove, 2 verbi», le sue parole (prima quelle chiave) e la grammatica, con <pbtn>Inizia il ripasso</pbtn>. ✕ nasconde la scheda.',
     'home.tip5':
       'Nelle 24 ore prima di una lezione (se il documento ne indica l’ora), la Home propone <pbtn>Ripassa prima della lezione</pbtn>: un giro sulle parole dell’ultima lezione e sulle tue parole difficili.',
     'home.tip6':
@@ -1776,7 +1779,7 @@ export const tutorial = defineMessages({
     'mistakes.title': 'Errori',
     'mistakes.summary': 'Le parole e le forme verbali che sbagli di più',
     'mistakes.intro':
-      'I tuoi errori più frequenti, parole e forme verbali, con quante volte hai sbagliato ognuno.',
+      'I tuoi errori più frequenti (parole e forme verbali), con il numero di volte che hai sbagliato.',
     'mistakes.step1':
       'Premi <pbtn>Esercitati sui miei errori</pbtn> per un turno fatto solo di quelli.',
 
@@ -1787,9 +1790,9 @@ export const tutorial = defineMessages({
     'stats.step1': 'Guardale ogni tanto per decidere cosa ripassare.',
 
     'photo.title': 'Analisi delle foto',
-    'photo.summary': 'Parole sottolineate, appunti a mano o un PDF del manuale',
+    'photo.summary': 'Parole sottolineate, appunti a mano, un PDF del manuale o tradurre una foto',
     'photo.intro':
-      'Tre modi per portare parole dalla carta. Scegline uno con l’interruttore in alto.',
+      'Quattro modi per lavorare con un testo su carta o in una foto: parole sottolineate, appunti a mano, un PDF del manuale o tradurre una foto. Scegline uno con l’interruttore in alto.',
     'photo.step1':
       '<b>Parole sottolineate</b>: sottolinea le parole in un libro, premi <pbtn>Scegli o scatta delle foto</pbtn> (fino a 10 pagine alla volta) e ottieni un’unica tabella con la traduzione nel contesto, la forma del dizionario, il tempo verbale e una breve spiegazione.',
     'photo.step2':
@@ -1816,7 +1819,8 @@ export const tutorial = defineMessages({
       '<btn>Traduci il testo</btn> mostra una traduzione sotto ogni paragrafo, nella lingua scelta in «Lingua delle traduzioni» nelle Impostazioni; lo stesso pulsante la nasconde di nuovo.',
     'text.step4':
       '<pbtn>Crea domande ed esercizi</pbtn>: Claude sceglie le parole che vale la pena imparare (con Quiz, Flashcard e gli altri esercizi di sempre), scrive domande sul testo e un esercizio vero o falso.',
-    'text.tip1': 'Le parole che hai già chiesto sono sottolineate a puntini nel testo.',
+    'text.tip1':
+      'Le parole di cui hai già chiesto la spiegazione sono sottolineate a puntini nel testo.',
     'text.tip2':
       'Le parole sono scelte per il tuo livello in quella lingua, impostato nelle Impostazioni.',
     'discuss.title': 'Una domanda di discussione',
@@ -1848,7 +1852,7 @@ export const tutorial = defineMessages({
     'call.title': 'Spazio lezione',
     'call.summary': 'La chiamata, gli appunti e le parole della lezione in un’unica schermata',
     'call.intro':
-      'Si apre con <b>Spazio lezione</b> nel widget della prossima lezione, in alto, quando il documento ha un link di Google Meet o Zoom. Pensata per la lezione stessa.',
+      'Si apre con <b>Spazio lezione</b> nel widget della prossima lezione, in alto, quando il documento ha un link di Google Meet o Zoom. Pensato per la lezione stessa.',
     'call.step1':
       '<b>Google Meet</b>: accanto al titolo, apri <btn>Google Meet ▾</btn> e premi <pbtn>Apri la chiamata in una piccola finestra</pbtn>. Meet non può funzionare dentro altri siti, quindi si apre in una piccola finestra a lato dello schermo.',
     'call.step2':

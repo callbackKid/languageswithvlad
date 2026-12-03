@@ -404,7 +404,7 @@ export const paper = defineMessages({
     parseMistakesNote:
       'Text aus einem Foto oder PDF kann kleine Erkennungsfehler enthalten — prüfe Namen, Akzente und Schreibweisen.',
     translateIntro:
-      'Fotografiere oder wähle ein Foto einer Seite, eines Schilds oder einer Notiz, um den Text zu lesen und in die gewünschte Sprache zu übersetzen.',
+      'Mach oder wähle ein Foto einer Seite, eines Schilds oder einer Notiz, um den Text zu lesen und in die gewünschte Sprache zu übersetzen.',
     choosePhoto: 'Foto auswählen oder aufnehmen',
     anotherPhoto: 'Anderes Foto',
     translateInto: 'Übersetzen in',
@@ -446,7 +446,7 @@ export const paper = defineMessages({
     readingPages: 'Die Seiten {from}–{to} von {total} werden gelesen…',
     pagesRange: 'Wähle Seiten zwischen 1 und {count}.',
     pagesTooLarge:
-      'Diese Seiten sind zu groß zum Senden (Scans sind schwer). Wähle weniger Seiten.',
+      'Diese Seiten sind zu groß zum Senden (gescannte Seiten haben große Dateien). Wähle weniger Seiten.',
     noHandwriting: 'Auf diesen Fotos wurde keine Handschrift gefunden.',
     photosFailed: 'Die Fotos konnten nicht gelesen werden. Versuch es nochmal.',
     deleteConfirm: '„{title}“ löschen?',
@@ -454,7 +454,7 @@ export const paper = defineMessages({
     textbookIntro:
       'Wähle ein Lehrbuch-PDF und die Seiten eines Kapitels (bis zu {count}). Claude schreibt daraus Unterrichtsnotizen: Wörter, Wendungen, Grammatik und Beispiele. Prüfe sie und übe dann wie mit jeder anderen Lektion.',
     handwrittenIntro:
-      'Fotografiere handschriftliche Unterrichtsnotizen (bis zu {count} Seiten auf einmal). Du kannst Falschgelesenes korrigieren und dann die Wörter und Verben wie in jeder anderen Lektion üben.',
+      'Fotografiere handschriftliche Unterrichtsnotizen (bis zu {count} Seiten auf einmal). Du kannst falsch Gelesenes korrigieren und dann die Wörter und Verben wie in jeder anderen Lektion üben.',
     anotherPdf: 'Anderes PDF',
     choosePdf: 'PDF auswählen',
     newNotes: 'Neue Notizen aus Fotos',
@@ -474,20 +474,19 @@ export const paper = defineMessages({
     grammar: 'Grammatik',
     // the Phonetics tab: the lesson's pronunciation points, each with a round of questions
     phonetics: 'Aussprache',
-    readingPhonetics: 'Ich suche in dieser Lektion nach Hinweisen zur Aussprache…',
+    readingPhonetics: 'Hinweise zur Aussprache werden in dieser Lektion gesucht…',
     noPhonetics: 'In dieser Lektion wurde nichts zur Aussprache gefunden.',
     phoneticsRules: 'So wird es ausgesprochen',
     practisePhonetics: 'Üben',
     writingPhonetics: 'Claude schreibt Fragen zu diesem Punkt…',
     homework: 'Hausaufgaben',
     book: 'Übungen aus dem Lehrbuch',
-    readingExtras:
-      'Ich suche Grammatik, Hausaufgaben und Übungen aus dem Lehrbuch in dieser Lektion…',
+    readingExtras: 'Grammatik, Hausaufgaben und Übungen aus dem Lehrbuch werden gesucht…',
     readAgain: 'Lektion neu lesen',
     noGrammar: 'In dieser Lektion wurde keine Grammatik gefunden.',
     practiseRule: 'Diese Regel üben',
     practiceTitle: 'Übung: {rule}',
-    writingPractice: 'Ich schreibe Sätze zu dieser Regel…',
+    writingPractice: 'Sätze zu dieser Regel werden geschrieben…',
     noHomework: 'In dieser Lektion gibt es keine Hausaufgaben.',
     homeworkHint:
       'Hake eine Aufgabe ab, wenn sie erledigt ist; das wird auf diesem Gerät gespeichert.',
@@ -497,7 +496,7 @@ export const paper = defineMessages({
     importBook: 'Aus dem Lehrbuch importieren',
     importBookHint:
       'Fotos (bis zu {count}) oder PDF-Seiten des Lehrbuchs. Claude schreibt ohne Lösungen ab, was du ankreuzt, und fügt es dieser Lektion im Dokument hinzu, sodass Lehrkraft und Schüler es beide sehen.',
-    readingBook: 'Ich schreibe die Seiten ab…',
+    readingBook: 'Die Seiten werden abgeschrieben…',
     bookFailed: 'Die Seiten konnten nicht gelesen werden. Versuch es noch einmal.',
     checkBook:
       'Vergleiche den Text mit dem Lehrbuch und korrigiere Fehler, dann füge ihn der Lektion hinzu.',
@@ -511,7 +510,7 @@ export const paper = defineMessages({
     drawingsHint: 'Vom Tag dieser Lektion, auf diesem Gerät gespeichert.',
     boardOfLesson: 'Die Tafel aus dieser Stunde',
     callNotesOfLesson: 'Notizen aus dem Unterrichtsraum',
-    loadingPicture: 'Ich zeichne die Tafel…',
+    loadingPicture: 'Die Tafel wird gezeichnet…',
   },
   es: {
     words: 'Palabras',
@@ -589,7 +588,7 @@ export const paper = defineMessages({
     savedNotes: 'Notas guardadas',
     pageCount: { one: '{count} página', other: '{count} páginas' },
     fromPage: 'Desde la página',
-    toPage: 'hasta',
+    toPage: 'hasta la',
     readPages: 'Leer estas páginas',
     checkTextbook:
       'Compara las notas con el manual: quita lo que no necesites y añade lo que falte.',
@@ -743,7 +742,7 @@ export const paper = defineMessages({
     noHomework: 'Não há trabalhos de casa nesta lição.',
     homeworkHint: 'Marque uma tarefa quando estiver feita; fica guardado neste dispositivo.',
     homeworkOnHome: 'Fazer os trabalhos de casa no Início: cada tarefa abre o seu exercício',
-    homeworkProgress: '{done} de {total} feitas.',
+    homeworkProgress: '{done} de {total} feitos.',
     noBook: 'Ainda não há exercícios do manual nesta lição.',
     importBook: 'Importar do manual',
     importBookHint:
@@ -883,7 +882,7 @@ export const paper = defineMessages({
     'part.grammar': 'Grammatica',
     pickPart: 'Spunta almeno una voce.',
     addedToLesson: 'Aggiunto alla lezione nel documento. Sincronizzazione…',
-    drawingsHint: 'Dal giorno di questa lezione, salvato su questo dispositivo.',
+    drawingsHint: 'Del giorno di questa lezione, salvato su questo dispositivo.',
     boardOfLesson: 'La lavagna di questa lezione',
     callNotesOfLesson: 'Appunti dello spazio lezione',
     loadingPicture: 'Disegno la lavagna…',

@@ -213,7 +213,7 @@ export const makeExerciseText = defineMessages({
   },
   pt: {
     title: 'Criar um exercício',
-    hint: 'O Claude escreve uma ronda de perguntas para o aluno fazer aqui mesmo: escolher a resposta, preencher o espaço, traduzir uma frase. Cada resposta é verificada e explicada.',
+    hint: 'O Claude escreve uma ronda de perguntas para o aluno fazer aqui mesmo: escolher a resposta, preencher a lacuna, traduzir uma frase. Cada resposta é verificada e explicada.',
     practise: 'O que praticar',
     grammar: 'Gramática',
     grammarPlaceholder: 'p. ex., passé composé com être',
