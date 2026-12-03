@@ -58,7 +58,8 @@ const supabaseConnection = (
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const channel: RealtimeChannel = client.channel(room, {
-    config: { broadcast: { self: false }, presence: { key: id } },
+    // ack: true so channel.send() waits for server ok/error/timeout instead of resolving ok on push
+    config: { broadcast: { self: false, ack: true }, presence: { key: id } },
   });
   let peersHandler: (peers: BoardPeer[]) => void = () => undefined;
   let statusHandler: (status: 'live' | 'offline') => void = () => undefined;

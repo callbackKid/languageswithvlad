@@ -14,7 +14,7 @@ import type {
   ExcalidrawImperativeAPI,
   SocketId,
 } from '@excalidraw/excalidraw/types';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   type SavedBoard,
@@ -94,6 +94,9 @@ const BoardCanvas = ({
   onPeers: (peers: BoardPeer[]) => void;
 }) => {
   const api = useRef<ExcalidrawImperativeAPI | null>(null);
+  // Wait for Excalidraw to mount before joining the room so initial syncs never race api.current.
+  const [isCanvasReady, setIsCanvasReady] = useState(false);
+  const [isCollaborating, setIsCollaborating] = useState(false);
   // opened and closed by the effect below, so React's double mount in development is harmless
   const connectionRef = useRef<BoardConnection | null>(null);
   const deliveryRef = useRef<BoardDelivery | null>(null);
@@ -159,6 +162,9 @@ const BoardCanvas = ({
   const serverUrl = server?.url ?? '';
   const serverKey = server?.key ?? '';
   useEffect(() => {
+    if (!isCanvasReady) {
+      return;
+    }
     const controller = new AbortController();
     const { signal } = controller;
     const pointers = collaborators.current;
@@ -172,6 +178,7 @@ const BoardCanvas = ({
         return;
       }
       connectionRef.current = connection;
+      setIsCollaborating(true);
       const delivery = createBoardDelivery({
         connection,
         getElements: () => api.current?.getSceneElementsIncludingDeleted() ?? [],
@@ -266,6 +273,7 @@ const BoardCanvas = ({
       connectionRef.current = null;
       connection?.close();
       pointers.clear();
+      setIsCollaborating(false);
     };
 
     void connectBoard(serverUrl ? { url: serverUrl, key: serverKey } : null, room, name, signal)
@@ -282,13 +290,13 @@ const BoardCanvas = ({
       controller.abort();
       stop();
     };
-  }, [serverUrl, serverKey, room, name, onPeers]);
+  }, [isCanvasReady, serverUrl, serverKey, room, name, onPeers]);
 
   return (
     <Excalidraw
       langCode={LANG_CODES[language]}
       theme={dark ? 'dark' : 'light'}
-      isCollaborating={!!connectionRef.current}
+      isCollaborating={isCollaborating}
       initialData={
         initial.current
           ? {
@@ -302,6 +310,7 @@ const BoardCanvas = ({
       UIOptions={{ canvasActions: { loadScene: false, saveToActiveFile: false } }}
       excalidrawAPI={(instance: ExcalidrawImperativeAPI) => {
         api.current = instance;
+        setIsCanvasReady(true);
         onReady({
           picture: async () => {
             const elements = instance.getSceneElements();
