@@ -137,5 +137,5 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 2. Click through the changed page and the pages next to it, in both themes and at phone width.
 3. Type bad input into every changed form field.
 4. New text: all seven interface languages filled in, and it reads naturally in each.
-5. New feature: a line in the README, a guide or step in the Tutorial, and its item removed from TODO.md.
+5. New feature: a line in the README, a guide or step in the Tutorial, and its item removed from local `DEVEL/` task notes if tracked there.
 6. A change students will notice: an entry for today in `src/pages/news/model/news.ts`, so it shows on the News page.

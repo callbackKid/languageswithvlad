@@ -1,11 +1,12 @@
 import type { BinaryFileData, Collaborator } from '@excalidraw/excalidraw/types';
 
+import { isObject } from '@/shared/lib/json';
+
 /* What the other people on the board send (src/shared/api/boardSync.ts), checked before it reaches
    Excalidraw: a message from another device is outside data, and one malformed shape or picture
    must not break the board for everyone. Only the fields Excalidraw relies on are checked. */
 
 type JsonObject = Record<string, unknown>;
-const isObject = (value: unknown): value is JsonObject => !!value && typeof value === 'object';
 
 // A shape as Excalidraw sends it: what has no id, type and version is dropped.
 export interface SharedElement extends JsonObject {

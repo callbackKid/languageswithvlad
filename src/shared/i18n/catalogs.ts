@@ -1,5 +1,7 @@
 import { getInterfaceCatalogUrl } from 'virtual:interface-catalogs';
 
+import { isObject } from '@/shared/lib/json';
+
 import { type Message, type UiLanguage } from './core';
 
 type Dictionary = Record<string, Message>;
@@ -26,9 +28,6 @@ export const getInterfaceDictionary = (key: string): LocalizedDictionary => {
   dictionaries.set(key, dictionary);
   return dictionary;
 };
-
-const isObject = (value: unknown): value is Record<string, unknown> =>
-  !!value && typeof value === 'object' && !Array.isArray(value);
 
 const isDictionary = (value: unknown): value is Dictionary =>
   isObject(value) &&

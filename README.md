@@ -258,7 +258,7 @@ What checks the code now and the plan for tests (Vitest, component tests, Playwr
 
 ### Claude Code
 
-Agent instructions, session hygiene, and the open engineering backlog live in [AGENTS.md](AGENTS.md) and [TECH_DEBT.md](TECH_DEBT.md).
+Agent instructions and session hygiene live in [AGENTS.md](AGENTS.md).
 
 Already set up in `.agents/` (Antigravity): hooks in `hooks.json` and `hooks/` (format after each edit, guard, typecheck and News reminder at the end of a turn, session briefing), the skills `run-languageswithvlad`, `check-a11y`, `audit-app` (a whole-app pass for bugs, exercise and text mistakes, and UI/UX problems), `commit-message` and `commit-and-push`, and the `translator` subagent (`.agents/agents/translator.md`), which fills in and reviews the seven interface languages.
 

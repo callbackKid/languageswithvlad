@@ -97,9 +97,13 @@ function checkText(where: string, language: string, text: string) {
   if (language === 'fr' && /\p{L}[;:!?](\s|$)/u.test(text)) {
     report(where, 'French needs a (no-break) space before ; : ! ?', text);
   }
-  // German relative clauses repeat articles on purpose: "die Notizen, die die App liest"
+  // German relative clauses repeat articles ("die die App liest"), and French reflexives repeat
+  // plural subject pronouns ("nous nous levons", "vous vous entraînez").
   const repeated = /(?<![\p{L}])(\p{L}+) \1(?![\p{L}])/iu.exec(text)?.[1];
-  if (repeated && !(language === 'de' && /^(die|der|das|den|dem)$/i.test(repeated))) {
+  const allowedRepeat =
+    (language === 'de' && /^(die|der|das|den|dem)$/i.test(repeated ?? '')) ||
+    (language === 'fr' && /^(nous|vous)$/i.test(repeated ?? ''));
+  if (repeated && !allowedRepeat) {
     report(where, `repeated word “${repeated}”`, text);
   }
 }

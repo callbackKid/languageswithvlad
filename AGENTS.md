@@ -32,20 +32,20 @@ The code rules are in CODE_STYLE.md and are binding; follow them from the first 
 - **Check UI changes in the running app**, not just with the typecheck: the changed page and its neighbours, light and dark theme, 390 px wide.
 - **Stored data is in students' browsers.** When changing the shape of a cached value, handle older entries on read (see `readAnalysis` / `readConjugation` in `src/entities/lesson/model/bank.ts`) or bump the key version (`an2:` → `an3:`); ask before bumping a key that forces re-paying Codex.
 - **Prompts** live only in `api/_lib/prompts.ts`; whatever Codex returns goes through a `normalizeX` function in the `model/normalize.ts` of the slice it belongs to (`src/entities/lesson/model/normalize.ts`, `src/pages/text/model/normalize.ts`…).
-- **Texts**: every new interface text in all seven languages in `src/shared/i18n/messages/`, or in the slice's `i18n/` segment when only that slice uses it; write the English, then hand the other six to the `translator` subagent. A change students will notice gets an entry in `src/pages/news/model/news.ts` (text only, no pictures; an entry about the teacher's tools gets `audience: 'teacher'`); a finished TODO item is removed from `DEVEL/todo.md`.
+- **Texts**: every new interface text in all seven languages in `src/shared/i18n/messages/`, or in the slice's `i18n/` segment when only that slice uses it; write the English, then hand the other six to the `translator` subagent. A change students will notice gets an entry in `src/pages/news/model/news.ts` (text only, no pictures; an entry about the teacher's tools gets `audience: 'teacher'`); a finished TODO item is removed from the local task notes in `DEVEL/`.
 - **Teacher's tools** (only Make homework so far) are shown only with the teacher code (`useTeacher()` in `src/shared/config/teacher.ts`), and the server checks it too (`checkTeacher` in `api/_lib/http.ts`). A new one does both.
 - **Help and tooltips**: a new page passes `guide` to `PageHead` (its Tutorial card, `src/shared/config/guides.ts`); an icon or icon button has `data-tooltip`, never `title`.
 - **Tests and the backend**: the owner writes tests themselves to learn (Vitest, and a separate Express/Postgres repo). Explain, guide and review; don't write tests unless asked. What runs now and the test plan: `TESTING.md`; keep it true when a check or a step changes.
 - **Direction**: lessons will move from the Google Doc / Notion into the app itself. Don't deepen the document-based flow when designing new features.
 - **Git**: when a task changes the repository and all required checks and tests pass, use the `commit-and-push` skill to commit the task changes and push to the current branch's upstream, unless the owner directs otherwise. Report the result and propose the next step. Never `--no-verify`. Never read, print or commit `.env.local` or keys.
-- **Code review**: follow the project checklist in [REVIEW.md](REVIEW.md). Open engineering and architecture backlog: [TECH_DEBT.md](TECH_DEBT.md).
+- **Code review**: follow the project checklist in [REVIEW.md](REVIEW.md).
 - Talk to the owner in the language they write in (often Russian); code, comments and docs are in English.
 
 ## Session hygiene
 
 Keep AI sessions short to avoid context rot (stale file views, diluted attention, and higher token cost):
 
-- **One task, one session:** start a fresh session (or `/clear`) when switching to an unrelated task. What needs to persist lives in `AGENTS.md`, `CODE_STYLE.md`, `TECH_DEBT.md`, `DEVEL/todo.md`, and git commits.
-- **Write it down before clearing:** save lasting decisions to `DEVEL/todo.md`, `TECH_DEBT.md`, or a clear commit message before starting fresh.
+- **One task, one session:** start a fresh session (or `/clear`) when switching to an unrelated task. What needs to persist lives in `AGENTS.md`, `CODE_STYLE.md`, `DEVEL/`, and git commits.
+- **Write it down before clearing:** save lasting decisions to `DEVEL/` notes or a clear commit message before starting fresh.
 - **Use `/compact` mid-feature** when a single task gets long, specifying which decisions to keep.
 - **Plan large features first** so the plan survives across sessions.

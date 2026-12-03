@@ -31,7 +31,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 - [ ] Add every new user-facing string to all 7 interface languages (`en`, `ru`, `fr`, `de`, `es`, `pt`, `it`) via `useTranslation()` and run `npx tsx .agents/skills/audit-app/check-texts.ts`.
 - [ ] Add a News entry in `src/pages/news/model/news.ts` (and bump `LATEST_NEWS_DATE` in `src/entities/news/model/seen.ts`) for student-visible changes.
-- [ ] Update `README.md`, `TESTING.md`, or `DEVEL/todo.md` when features, commands, or open tasks change.
+- [ ] Update `README.md`, `TESTING.md`, or local `DEVEL/` notes when features, commands, or open tasks change.
 
 ## Final verification
 

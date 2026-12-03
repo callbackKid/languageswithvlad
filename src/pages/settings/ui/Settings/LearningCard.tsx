@@ -10,7 +10,7 @@ import {
   LANGUAGES,
   LEVELS,
   TENSES_BY_LANGUAGE,
-  VERB_LANGUAGES,
+  isVerbLanguage,
   updateSettings,
   useSettings,
 } from '@/shared/config';
@@ -19,10 +19,6 @@ import { Button, IconButton, Input, Select } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
-
-// The language's tenses when its verbs have tables (not English); null otherwise.
-const verbLanguageOf = (language: Language): VerbLanguage | null =>
-  VERB_LANGUAGES.find((candidate) => candidate === language) ?? null;
 
 // The tenses with one ticked or unticked, in the language's order; null when none would be left.
 const withToggled = (language: VerbLanguage, ticked: readonly Tense[], tense: Tense) => {
@@ -81,7 +77,7 @@ const LearningCard = () => {
         {settings.studying.map((language) => {
           const name = names.t(`name.${language}`);
           const level = settings.levels[language];
-          const verbLanguage = verbLanguageOf(language);
+          const verbLanguage = isVerbLanguage(language) ? language : null;
           return (
             <li key={language} className={styles['learned-language']}>
               <div className={styles['learned-head']}>
@@ -217,7 +213,7 @@ const AddLanguage = ({ choices, onDone }: { choices: Language[]; onDone: () => v
   const [level, setLevel] = useState<Level>(settings.levels[language]);
   // ticked by hand; null while they follow the level
   const [tenses, setTenses] = useState<Tense[] | null>(null);
-  const verbLanguage = verbLanguageOf(language);
+  const verbLanguage = isVerbLanguage(language) ? language : null;
 
   const add = () => {
     updateSettings({
