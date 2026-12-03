@@ -2,13 +2,22 @@ import { type ReactNode, useEffect, useState } from 'react';
 
 import { type Language } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
-import { FACTS } from '@/shared/lib/facts';
+import type { Fact } from '@/shared/lib/facts';
 
 import { Button } from './controls';
 import styles from './WaitingFact.module.css';
 
 // long enough to read a phrase and its note; "Next fact" is there for faster readers
 const ROTATE_EVERY = 20_000;
+// Loaded on demand so the 7-language trivia table stays out of the startup bundle.
+let loadedFacts: Record<Language, Fact[]> | null = null;
+const loadFacts = async (): Promise<Record<Language, Fact[]>> => {
+  if (!loadedFacts) {
+    const { FACTS } = await import('@/shared/lib/facts');
+    loadedFacts = FACTS;
+  }
+  return loadedFacts;
+};
 // "Did you know?" in the language being learned
 const LABELS: Record<Language, string> = {
   fr: 'Le saviez-vous ?',
@@ -28,19 +37,41 @@ const WaitingFact = ({
   language?: Language;
 }) => {
   const { t, language: uiLanguage } = useTranslation(common);
-  const facts = FACTS[language];
+  const [factsByLanguage, setFactsByLanguage] = useState<Record<Language, Fact[]> | null>(
+    loadedFacts
+  );
+  useEffect(() => {
+    if (factsByLanguage) {
+      return;
+    }
+    let alive = true;
+    void loadFacts()
+      .then((facts) => {
+        if (alive) {
+          setFactsByLanguage(facts);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [factsByLanguage]);
+  const facts = factsByLanguage?.[language] ?? [];
   // a different first fact each time, so waiting twice doesn't show the same one
-  const [position, setPosition] = useState(() => Math.floor(Math.random() * facts.length));
-  const next = () => setPosition((previous) => (previous + 1) % facts.length);
+  const [seed] = useState(Math.random);
+  const [offset, setOffset] = useState(0);
+  const next = () => setOffset((previous) => previous + 1);
   // restarted with every fact, so one picked with "Next fact" also gets its full time
   useEffect(() => {
-    const timer = window.setTimeout(
-      () => setPosition((previous) => (previous + 1) % facts.length),
-      ROTATE_EVERY
-    );
+    if (!facts.length) {
+      return;
+    }
+    const timer = window.setTimeout(() => setOffset((previous) => previous + 1), ROTATE_EVERY);
     return () => window.clearTimeout(timer);
-  }, [position, facts.length]);
-  const fact = facts[position % facts.length];
+  }, [offset, facts.length]);
+  const fact = facts.length
+    ? facts[(Math.floor(seed * facts.length) + offset) % facts.length]
+    : undefined;
 
   return (
     <div className={styles.waiting} role="status">

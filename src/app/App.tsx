@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { type ComponentType, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   findCall,
@@ -15,7 +15,6 @@ import { CodeGate } from '@/pages/code-gate';
 import { Connect } from '@/pages/connect';
 import { Home } from '@/pages/home';
 import { Lessons } from '@/pages/lessons';
-import { MyWords } from '@/pages/my-words';
 import { type BoardServer, api } from '@/shared/api';
 import {
   type Section,
@@ -33,7 +32,6 @@ import { load, loadText, remove, save } from '@/shared/lib/storage';
 import Avatar from '@/shared/ui/Avatar';
 import { Button, IconButton, Spinner } from '@/shared/ui/controls';
 import SpeechNote from '@/shared/ui/SpeechNote';
-import { Feedback } from '@/widgets/feedback';
 import { NextLessonBadge } from '@/widgets/next-lesson-badge';
 import { WordActions } from '@/widgets/word-menu';
 
@@ -129,6 +127,22 @@ const Discuss = lazy(() =>
   )
 );
 
+const loadFeedback = () => import('@/widgets/feedback');
+const Feedback = lazy<ComponentType<{ docTitle: string }>>(() =>
+  loadFeedback().then(
+    ({ Feedback }) => ({ default: Feedback }),
+    () => ({ default: () => null })
+  )
+);
+
+const loadMyWords = () => import('@/pages/my-words');
+const MyWords = lazy(() =>
+  loadMyWords().then(
+    ({ MyWords }) => ({ default: MyWords }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
 const loadLessonDocument = () => import('@/pages/document');
 const LessonDocument = lazy(() =>
   loadLessonDocument().then(
@@ -141,6 +155,7 @@ const SECONDARY_LOADERS: Partial<Record<Section, () => Promise<unknown>>> = {
   call: loadLessonMode,
   discuss: loadDiscuss,
   document: loadLessonDocument,
+  mine: loadMyWords,
   mistakes: loadMistakes,
   news: loadNews,
   photo: loadPhotoSection,
@@ -452,7 +467,11 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
           />
         </div>
         <div className="top-actions">
-          {hasFeedback && <Feedback docTitle={doc?.title ?? ''} />}
+          {hasFeedback && (
+            <Suspense fallback={null}>
+              <Feedback docTitle={doc?.title ?? ''} />
+            </Suspense>
+          )}
           <a
             className="btn ghost"
             href={hrefFor('/settings')}
@@ -605,7 +624,11 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
                         canWrite={!!docTarget.docWriter}
                       />
                     )}
-                    {section === 'mine' && <MyWords hasClaude={hasClaude} />}
+                    {section === 'mine' && (
+                      <Suspense fallback={<PageLoading title={t('section.mine')} />}>
+                        <MyWords hasClaude={hasClaude} />
+                      </Suspense>
+                    )}
                     {section === 'mistakes' && (
                       <Suspense fallback={<PageLoading title={t('section.mistakes')} />}>
                         <Mistakes bank={bank} />
