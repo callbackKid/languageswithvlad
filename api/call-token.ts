@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { checkAccess, isTeacher, onlyPost, text } from './_lib/http.js';
+import { checkAccess, fail, isTeacher, onlyPost, text } from './_lib/http.js';
 import { jitsiAppId, jitsiToken } from './_lib/jitsi.js';
 import { zoomSignature } from './_lib/zoom.js';
 
@@ -22,34 +22,37 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
     return;
   }
   const body = (request.body ?? {}) as Record<string, unknown>;
-
-  if (body.kind === 'jitsi') {
-    const appId = jitsiAppId();
-    if (!appId) {
-      return response.status(501).json({ error: 'jitsi_off' });
+  try {
+    if (body.kind === 'jitsi') {
+      const appId = jitsiAppId();
+      if (!appId) {
+        return response.status(501).json({ error: 'jitsi_off' });
+      }
+      const room = typeof body.room === 'string' ? body.room : '';
+      if (!JITSI_ROOM.test(room)) {
+        return response.status(400).json({ error: 'bad_room' });
+      }
+      const name = text(body.name, MAX_NAME_LENGTH) || 'Guest';
+      const token = jitsiToken({ room, name, moderator: isTeacher(request) });
+      return response.status(200).json({ token, roomName: `${appId}/${room}` });
     }
-    const room = typeof body.room === 'string' ? body.room : '';
-    if (!JITSI_ROOM.test(room)) {
-      return response.status(400).json({ error: 'bad_room' });
-    }
-    const name = text(body.name, MAX_NAME_LENGTH) || 'Guest';
-    const token = jitsiToken({ room, name, moderator: isTeacher(request) });
-    return response.status(200).json({ token, roomName: `${appId}/${room}` });
-  }
 
-  const sdkKey = process.env.ZOOM_SDK_KEY;
-  const secret = process.env.ZOOM_SDK_SECRET;
-  if (!sdkKey || !secret) {
-    return response.status(501).json({ error: 'zoom_off' });
+    const sdkKey = process.env.ZOOM_SDK_KEY;
+    const secret = process.env.ZOOM_SDK_SECRET;
+    if (!sdkKey || !secret) {
+      return response.status(501).json({ error: 'zoom_off' });
+    }
+    const meetingNumber = String(body.meetingNumber ?? '').replace(/\D/g, '');
+    if (
+      meetingNumber.length < MEETING_NUMBER_DIGITS.min ||
+      meetingNumber.length > MEETING_NUMBER_DIGITS.max
+    ) {
+      return response.status(400).json({ error: 'bad_meeting_number' });
+    }
+    return response.status(200).json({ signature: zoomSignature(meetingNumber, sdkKey, secret) });
+  } catch (error) {
+    return fail(response, error);
   }
-  const meetingNumber = String(body.meetingNumber ?? '').replace(/\D/g, '');
-  if (
-    meetingNumber.length < MEETING_NUMBER_DIGITS.min ||
-    meetingNumber.length > MEETING_NUMBER_DIGITS.max
-  ) {
-    return response.status(400).json({ error: 'bad_meeting_number' });
-  }
-  return response.status(200).json({ signature: zoomSignature(meetingNumber, sdkKey, secret) });
 };
 
 export default handler;
