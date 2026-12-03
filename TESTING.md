@@ -15,23 +15,24 @@ What checks the code today, how to run each check, and the plan for real tests, 
 
 ## What runs now
 
-Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on it. The suite starts with a grading unit test. Run `yarn perf:budget` to check the production startup gzip budgets for JavaScript, the largest language catalog, and CSS. Run `yarn verify` for the static checks below. These commands run separately.
+Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on it. The suite starts with a grading unit test and runs as part of `yarn verify` and the pre-commit hook. Run `yarn perf:budget` to check the production startup gzip budgets for JavaScript, the largest language catalog, and CSS.
 
 ### Static checks
 
-| Check                                                                     | What it finds                                                                                                                                                                                        | Command                                     |
-| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| TypeScript (`strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`) | Type errors in the app and in `api/`; a text missing in one of the seven interface languages                                                                                                         | `yarn typecheck`                            |
-| ESLint (`eslint.config.js`)                                               | `any`, non-null `!`, floating/misused promises, exhaustive `switch`, `jsx-a11y`, hooks, import order, unused code, `enum`, `localStorage`, HTML `title`, `<button>` without `type`, one-letter names | `yarn lint`, fixes: `yarn lint:fix`         |
-| Stylelint (`.stylelintrc.json`)                                           | CSS and CSS Modules syntax, invalid values, duplicate selectors, redundant shorthands, hardcoded hex/named colours, `!important`                                                                     | `yarn lint:css`, fixes: `yarn lint:css:fix` |
-| Prettier (`.prettierrc.js`)                                               | Formatting                                                                                                                                                                                           | `yarn format:check`, fixes: `yarn format`   |
-| Steiger (`steiger.config.js`)                                             | The Feature-Sliced Design layer rules: which layer and slice may import which                                                                                                                        | `yarn fsd`                                  |
-| Knip (`knip.json`)                                                        | Unused files, exports, types, and dependencies across `src/`, `api/`, and `build-tools/`                                                                                                             | `yarn knip`                                 |
-| All of the above                                                          |                                                                                                                                                                                                      | `yarn verify`                               |
+| Check                                                                     | What it finds                                                                                                                                                                                               | Command                                     |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| TypeScript (`strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`) | Type errors in the app and in `api/`; a text missing in one of the seven interface languages                                                                                                                | `yarn typecheck`                            |
+| ESLint (`eslint.config.js`)                                               | `any`, `var`, non-null `!`, floating/misused promises, exhaustive `switch`, `jsx-a11y`, hooks, import order, unused code, `enum`, `localStorage`, HTML `title`, `<button>` without `type`, one-letter names | `yarn lint`, fixes: `yarn lint:fix`         |
+| Stylelint (`.stylelintrc.json`)                                           | CSS and CSS Modules syntax, invalid values, duplicate selectors, redundant shorthands, hardcoded hex/named colours, `!important`                                                                            | `yarn lint:css`, fixes: `yarn lint:css:fix` |
+| Prettier (`.prettierrc.js`)                                               | Formatting                                                                                                                                                                                                  | `yarn format:check`, fixes: `yarn format`   |
+| Steiger (`steiger.config.js`)                                             | The Feature-Sliced Design layer rules: which layer and slice may import which                                                                                                                               | `yarn fsd`                                  |
+| Knip (`knip.json`)                                                        | Unused files, exports, types, and dependencies across `src/`, `api/`, and `build-tools/`                                                                                                                    | `yarn knip`                                 |
+| Unit tests (Vitest)                                                       | Pure-logic unit tests (`*.test.ts` beside the code they test)                                                                                                                                               | `yarn test`, watch: `yarn test:watch`       |
+| All of the above                                                          |                                                                                                                                                                                                             | `yarn verify`                               |
 
 ### When they run without being asked
 
-- **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint, Stylelint with fixes, and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck` and `yarn fsd` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
+- **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint, Stylelint with fixes, and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck`, `yarn fsd`, and `yarn test` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
 - **On save in VS Code** (`.vscode/settings.json`): Prettier formats the file and ESLint fixes what it can.
 - **In Antigravity sessions** (`.agents/hooks.json`, `.agents/hooks/`): ESLint and Prettier after every edit the agent makes (`format.sh`), `yarn typecheck` at the end of every turn (`typecheck.sh`).
 
@@ -61,8 +62,8 @@ Vitest reuses `vite.config.ts`, so the `@/` alias and the TypeScript setup work 
 - [x] Put `grade.test.ts` next to `grade.ts` and import test functions from `vitest`.
 - [ ] Functions that read `localStorage` (`loadText`, `readListView`…) need a browser-like environment: add `jsdom` or `happy-dom` and put `// @vitest-environment jsdom` at the top of just those test files.
 - [x] Check that `yarn verify` still passes with test files in `src/` (ESLint, the typecheck and Steiger all see them).
-- [ ] Add `yarn test` to `yarn verify` and to `.husky/pre-commit`, so a broken test stops a commit.
-- [ ] Update `README.md` (the commands table) and `CODE_STYLE.md` (where tests live and what they are called).
+- [x] Add `yarn test` to `yarn verify` and to `.husky/pre-commit`, so a broken test stops a commit.
+- [x] Update `README.md` (the commands table) and `CODE_STYLE.md` (where tests live and what they are called).
 
 ### 2. Unit tests for pure functions
 

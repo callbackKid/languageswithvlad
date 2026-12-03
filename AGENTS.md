@@ -10,7 +10,7 @@ The code rules are in CODE_STYLE.md and are binding; follow them from the first 
 
 ## Commands
 
-- `yarn verify` — lint, format check, typecheck and the FSD layer rules (`yarn fsd`, Steiger) for everything. Run it before saying a change is done.
+- `yarn verify` — lint, CSS lint, format check, typecheck, FSD layer rules (`yarn fsd`), dead code (`yarn knip`), and unit tests (`yarn test`) for everything. Run it before saying a change is done.
 - `yarn typecheck` — app and `api/` together. Don't use `tsc -p .` alone, it misses `api/`.
 - `yarn lint:fix`, `yarn format` — fix what can be fixed automatically.
 - `yarn start` — UI with the API functions (needs `.env.local`); `yarn dev` — UI only.

@@ -4,11 +4,11 @@ The rules for all code in this repository. Rules marked 🤖 are checked by tool
 
 ## How the rules are enforced
 
-| When               | What runs                                                                                                                               |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                          |
-| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck and Steiger.          |
-| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck, Steiger (FSD layers) and Knip (dead code) for the whole project. |
+| When               | What runs                                                                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                                       |
+| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck, Steiger and `yarn test`.          |
+| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck, Steiger (FSD layers), Knip (dead code) and `yarn test` for the whole project. |
 
 A commit that breaks a 🤖 rule is refused; fix the problem and commit again. `yarn lint:fix` and `yarn format` fix everything fixable at once. Don't skip the hook with `--no-verify`.
 
@@ -26,10 +26,11 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - `camelCase` for variables and functions, `PascalCase` for components and types, `UPPER_SNAKE_CASE` for module-level constants (`MAX_PDF_PAGES`).
 - Booleans read as a fact: `isStarred`, `hasTime`, `needsCode`, `zoomReady`.
 - A function that turns unknown data into a typed value is `normalizeX` (it may throw) or `asX` (it falls back to a default).
-- Files: a component file is named after its component (`LessonView.tsx`); logic files are `camelCase.ts`; one message file per area: in `src/shared/i18n/messages/` when several slices use it, in the `i18n/` segment of the slice when only that slice does (`src/pages/call/i18n/game.ts`).
+- Files: a component file is named after its component (`LessonView.tsx`); logic files are `camelCase.ts`; unit tests live beside the file they test as `<name>.test.ts` (run with Vitest via `yarn test`); one message file per area: in `src/shared/i18n/messages/` when several slices use it, in the `i18n/` segment of the slice when only that slice does (`src/pages/call/i18n/game.ts`).
 
 ## TypeScript
 
+- No `var`; use `const` by default and `let` only when reassigned (`no-var`, `prefer-const`) 🤖.
 - Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`. Use named functions where a callback needs its own name, as with `forwardRef` components.
 - `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`) or destructuring defaults.
 - No `any` 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.

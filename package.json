@@ -15,7 +15,7 @@
     "lint:fix": "eslint . --fix && yarn lint:css:fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "verify": "yarn lint && yarn lint:css && yarn format:check && yarn typecheck && yarn fsd && yarn knip",
+    "verify": "yarn lint && yarn lint:css && yarn format:check && yarn typecheck && yarn fsd && yarn knip && yarn test",
     "fsd": "steiger ./src",
     "knip": "knip",
     "prepare": "husky || true",

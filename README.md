@@ -232,17 +232,17 @@ echo "ANTHROPIC_API_KEY=your-key" > .env.local
 yarn start   # the UI and the api/ functions together (vercel dev)
 ```
 
-| Command                             | What it does                                                                           |
-| ----------------------------------- | -------------------------------------------------------------------------------------- |
-| `yarn start`                        | Runs the app with its API functions (needs `.env.local`).                              |
-| `yarn dev`                          | UI only (Vite); documents won’t load without the API.                                  |
-| `yarn build`                        | Type-checks and builds into `dist/`.                                                   |
-| `yarn typecheck`                    | Type-checks the app and the API functions.                                             |
-| `yarn lint` / `yarn lint:fix`       | ESLint (with Prettier as a rule); `:fix` repairs what it can.                          |
-| `yarn format` / `yarn format:check` | Prettier on every file, or only a check.                                               |
-| `yarn verify`                       | Lint, format check, typecheck and the FSD layer rules (`yarn fsd`, Steiger) in one go. |
-| `yarn test`                         | Runs the Vitest suite.                                                                 |
-| `yarn perf:budget`                  | Checks the production startup JavaScript, language catalog and CSS gzip budgets.       |
+| Command                             | What it does                                                                                                                      |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `yarn start`                        | Runs the app with its API functions (needs `.env.local`).                                                                         |
+| `yarn dev`                          | UI only (Vite); documents won’t load without the API.                                                                             |
+| `yarn build`                        | Type-checks and builds into `dist/`.                                                                                              |
+| `yarn typecheck`                    | Type-checks the app and the API functions.                                                                                        |
+| `yarn lint` / `yarn lint:fix`       | ESLint (with Prettier as a rule); `:fix` repairs what it can.                                                                     |
+| `yarn format` / `yarn format:check` | Prettier on every file, or only a check.                                                                                          |
+| `yarn verify`                       | Lint, CSS lint, format check, typecheck, FSD layers (`yarn fsd`), dead code (`yarn knip`) and unit tests (`yarn test`) in one go. |
+| `yarn test`                         | Runs the Vitest suite.                                                                                                            |
+| `yarn perf:budget`                  | Checks the production startup JavaScript, language catalog and CSS gzip budgets.                                                  |
 
 `resolutions` in `package.json` forces patched versions of `nanoid`, `lodash-es` and `katex`, which Excalidraw 0.18.1 (the newest) pulls in with known vulnerabilities; `yarn audit --groups dependencies` then finds none. Remove them when an Excalidraw release brings those versions itself, and check the board’s Mermaid tool (More tools → Mermaid to Excalidraw) after changing them.
 

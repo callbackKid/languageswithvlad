@@ -142,6 +142,7 @@ export default [
       ],
       'no-else-return': 'error',
       'no-nested-ternary': 'error',
+      'no-var': 'error',
       'object-shorthand': 'error',
       'prefer-const': 'error',
     },
