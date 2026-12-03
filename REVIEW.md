@@ -8,7 +8,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Respect FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`) and keep pure logic in `lib/` or `model/`, not inside UI components.
 - [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/shared/ui/controls`.
 - [ ] Load secondary pages and heavy widgets lazily with `React.lazy()` + `<Suspense fallback={<PageLoading ... />}>` and error handling so the entry bundle stays within `yarn perf:budget`.
-- [ ] Guard async effects against stale responses and unmount (`alive` flag, `AbortController`, or request counter); reset loading/disabled states in `try/finally` or `catch`, and clean up timers, listeners, object URLs, and speech playback on unmount or navigation.
+- [ ] Wrap fallible operations (`fetch`, `JSON.parse`, token signing, storage/media APIs) in `try/catch`; guard async effects against stale responses and unmount (`alive` flag, `AbortController`, or request counter), reset loading/disabled states in `try/finally` or `catch`, and clean up timers, listeners, object URLs, and speech playback on unmount or navigation.
 - [ ] Check security and privacy: escape user-supplied URL values with `encodeURIComponent`, reject unsafe URL schemes (like `javascript:`), avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets or student content.
 - [ ] Keep exact versions in `package.json` (no `^` or `~`) and justify any new dependency over built-in platform APIs.
 
@@ -16,7 +16,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 - [ ] Read cached data through `loadChecked` / `normalizeX` / `asFields` (with a migration on read or key version bump when shapes change), and handle storage write failures (quota or private mode) gracefully.
 - [ ] Check language identity: words, verbs, and caches do not collide across languages (French, German, Spanish, Portuguese, Italian, English) or across documents.
-- [ ] Keep all prompts in `api/_lib/prompts.ts`; validate every server input with `text()` / `asLanguage` / `asLevels` and named limits; check `checkTeacher` on both client and server for teacher-only tools.
+- [ ] Keep all prompts in `api/_lib/prompts.ts`; validate every server input with `text()` / `asLanguage` / `asLevels` and named limits; wrap every `api/` handler in `try/catch` ending in `fail(response, error)`; check `checkTeacher` on both client and server for teacher-only tools.
 - [ ] Avoid unnecessary paid AI requests: cache results where expected, guard against duplicate submits, and verify return visits do not re-fetch.
 
 ## Forms, UI & accessibility
