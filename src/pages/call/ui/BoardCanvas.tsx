@@ -23,12 +23,15 @@ import {
   asSavedBoard,
   asSharedElements,
   asSharedFiles,
-  batchBoardFiles,
+  prepareSavedBoard,
   updateBoardPreviews,
+  visibleBoardElements,
 } from '@/entities/board';
 import { type BoardConnection, type BoardPeer, type BoardServer, connectBoard } from '@/shared/api';
 import { type UiLanguage } from '@/shared/i18n';
 import { loadChecked, trySave } from '@/shared/lib/storage';
+
+import { type BoardDelivery, createBoardDelivery } from '../model/boardDelivery';
 
 /* The drawing itself (Excalidraw, MIT). It's a big library, so LessonBoard loads this file only
    when the board is opened. With a connection, every change is sent to the other people on the
@@ -49,8 +52,6 @@ const SEND_EVERY = 100;
 const POINTER_EVERY = 60;
 // the drawing is saved on the device this many milliseconds after the last stroke
 const SAVE_AFTER = 400;
-// Pictures larger than this aren't sent (a broadcast message is limited to about 256 KB).
-const MAX_SHARED_FILE = 180_000;
 // Big scenes render on demand in My notes rather than competing with editing.
 const MAX_BACKGROUND_PREVIEW_ELEMENTS = 150;
 const MAX_BACKGROUND_PREVIEW_SCENE_BYTES = 400_000;
@@ -95,13 +96,11 @@ const BoardCanvas = ({
   const api = useRef<ExcalidrawImperativeAPI | null>(null);
   // opened and closed by the effect below, so React's double mount in development is harmless
   const connectionRef = useRef<BoardConnection | null>(null);
+  const deliveryRef = useRef<BoardDelivery | null>(null);
   const timer = useRef<number>(undefined);
   const initial = useRef(loadChecked(storageKey, asSavedBoard));
   // the newest drawing not written to storage yet (saving waits for a pause in drawing)
   const unsaved = useRef<Saved | null>(null);
-  // the version of each shape the others already have, so only real changes are sent
-  const shared = useRef(new Map<string, number>());
-  const sentFiles = useRef(new Set<string>());
   const sendTimer = useRef<number>(undefined);
   const lastPointer = useRef(0);
   const collaborators = useRef(new Map<SocketId, Collaborator>());
@@ -114,37 +113,35 @@ const BoardCanvas = ({
     if (!pending) {
       return;
     }
-    const board = asSavedBoard(pending);
-    if (!board) {
-      return;
-    }
+    const board = prepareSavedBoard(pending.elements, pending.files);
     const scene = JSON.stringify(board);
     if (
       (lastSavedScene.current === scene &&
         JSON.stringify(loadChecked(storageKey, asSavedBoard)) === scene) ||
-      !trySave(storageKey, pending)
+      !trySave(storageKey, board)
     ) {
       return;
     }
     lastSavedScene.current = scene;
-    if (board.elements.length) {
+    const visible = visibleBoardElements(pending.elements);
+    if (visible.length) {
       if (
-        board.elements.length > MAX_BACKGROUND_PREVIEW_ELEMENTS ||
+        visible.length > MAX_BACKGROUND_PREVIEW_ELEMENTS ||
         new TextEncoder().encode(scene).length > MAX_BACKGROUND_PREVIEW_SCENE_BYTES
       ) {
         return;
       }
-      const [left, top, right, bottom] = getCommonBounds(pending.elements);
+      const [left, top, right, bottom] = getCommonBounds(visible);
       const padding = 2 * BACKGROUND_PREVIEW_PADDING;
       if ((right - left + padding) * (bottom - top + padding) > MAX_BACKGROUND_PREVIEW_PIXELS) {
         return;
       }
     }
-    const render = (board: SavedBoard, dark: boolean) =>
+    const render = (saved: SavedBoard, isDarkMode: boolean) =>
       exportToBlob({
-        elements: board.elements as never,
-        files: board.files,
-        appState: { exportBackground: true, exportWithDarkMode: dark },
+        elements: visibleBoardElements(saved.elements) as never,
+        files: saved.files,
+        appState: { exportBackground: true, exportWithDarkMode: isDarkMode },
         exportPadding: BACKGROUND_PREVIEW_PADDING,
         mimeType: 'image/png',
       });
@@ -159,42 +156,11 @@ const BoardCanvas = ({
   // the last strokes are kept even when the board closes during the short save delay
   useEffect(() => flush, [flush]);
 
-  // Sends the shapes whose version the others don't have yet, and pictures they lack.
-  const sendChanges = useCallback((everything = false) => {
-    const instance = api.current;
-    const connection = connectionRef.current;
-    if (!connection || !instance) {
-      return;
-    }
-    const elements = instance.getSceneElementsIncludingDeleted();
-    const changed = everything
-      ? elements
-      : elements.filter((element) => (shared.current.get(element.id) ?? -1) < element.version);
-    if (changed.length) {
-      for (const element of changed) {
-        shared.current.set(element.id, element.version);
-      }
-      connection.send('elements', { elements: changed });
-    }
-    const files = Object.values(instance.getFiles()).filter(
-      (file) =>
-        (everything || !sentFiles.current.has(file.id)) && file.dataURL.length < MAX_SHARED_FILE
-    );
-    for (const batch of batchBoardFiles(files)) {
-      connection.send('files', { files: batch });
-      for (const file of batch) {
-        sentFiles.current.add(file.id);
-      }
-    }
-  }, []);
-
   const serverUrl = server?.url ?? '';
   const serverKey = server?.key ?? '';
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    const sharedVersions = shared.current;
-    const knownFiles = sentFiles.current;
     const pointers = collaborators.current;
 
     const attach = (connection: BoardConnection | null) => {
@@ -206,6 +172,12 @@ const BoardCanvas = ({
         return;
       }
       connectionRef.current = connection;
+      const delivery = createBoardDelivery({
+        connection,
+        getElements: () => api.current?.getSceneElementsIncludingDeleted() ?? [],
+        getFiles: () => api.current?.getFiles() ?? {},
+      });
+      deliveryRef.current = delivery;
       connection.on('elements', (payload) => {
         const instance = api.current;
         if (!instance) {
@@ -218,12 +190,7 @@ const BoardCanvas = ({
         }
         // checked for what reconcileElements reads (id, type, version) on the line above
         const remote = shared as unknown as RemoteElements;
-        for (const element of remote) {
-          sharedVersions.set(
-            element.id,
-            Math.max(sharedVersions.get(element.id) ?? -1, element.version)
-          );
-        }
+        delivery.noteRemoteElements(remote);
         instance.updateScene({
           elements: reconcileElements(
             instance.getSceneElementsIncludingDeleted(),
@@ -239,13 +206,13 @@ const BoardCanvas = ({
         if (!files.length) {
           return;
         }
-        for (const file of files) {
-          knownFiles.add(file.id);
-        }
+        delivery.noteRemoteFiles(files);
         api.current?.addFiles(files);
       });
       // a newcomer gets the whole board
-      connection.on('hello', () => sendChanges(true));
+      connection.on('hello', () => {
+        void delivery.sendChanges(true);
+      });
       connection.on('pointer', (payload) => {
         const instance = api.current;
         const sender = typeof payload.from === 'string' ? payload.from : '';
@@ -277,9 +244,15 @@ const BoardCanvas = ({
         api.current?.updateScene({ collaborators: new Map(pointers) });
       });
       connection.onStatus((status) => {
-        if (!signal.aborted && status === 'live') {
-          connection.send('hello', {});
+        if (signal.aborted) {
+          return;
         }
+        if (status === 'offline') {
+          pointers.clear();
+          api.current?.updateScene({ collaborators: new Map() });
+          onPeers([]);
+        }
+        delivery.handleStatus(status);
       });
       connection.start();
     };
@@ -287,11 +260,11 @@ const BoardCanvas = ({
     const stop = () => {
       window.clearTimeout(sendTimer.current);
       sendTimer.current = undefined;
+      deliveryRef.current?.close();
+      deliveryRef.current = null;
       const connection = connectionRef.current;
       connectionRef.current = null;
       connection?.close();
-      sharedVersions.clear();
-      knownFiles.clear();
       pointers.clear();
     };
 
@@ -309,7 +282,7 @@ const BoardCanvas = ({
       controller.abort();
       stop();
     };
-  }, [serverUrl, serverKey, room, name, sendChanges, onPeers]);
+  }, [serverUrl, serverKey, room, name, onPeers]);
 
   return (
     <Excalidraw
@@ -319,7 +292,7 @@ const BoardCanvas = ({
       initialData={
         initial.current
           ? {
-              // shapes and pictures checked by asSavedBoard, in Excalidraw's own format
+              // shapes (including deletion tombstones) and pictures checked by asSavedBoard
               elements: initial.current.elements as never,
               files: initial.current.files as never,
               scrollToContent: true,
@@ -343,14 +316,18 @@ const BoardCanvas = ({
             });
           },
           clear: () => {
-            // every shape is marked deleted with a new version, so the others' boards clear too
-            const cleared = instance.getSceneElementsIncludingDeleted().map((element) => ({
-              ...element,
-              isDeleted: true,
-              version: element.version + 1,
-              versionNonce: Math.floor(Math.random() * 2 ** 31),
-              updated: Date.now(),
-            }));
+            // mark visible shapes deleted with a new version so peers clear too without bumping old tombstones
+            const cleared = instance.getSceneElementsIncludingDeleted().map((element) =>
+              element.isDeleted
+                ? element
+                : {
+                    ...element,
+                    isDeleted: true,
+                    version: element.version + 1,
+                    versionNonce: Math.floor(Math.random() * 2 ** 31),
+                    updated: Date.now(),
+                  }
+            );
             instance.updateScene({
               elements: cleared,
               captureUpdate: CaptureUpdateAction.IMMEDIATELY,
@@ -360,24 +337,24 @@ const BoardCanvas = ({
       }}
       onPointerUpdate={({ pointer, button }) => {
         const now = Date.now();
-        const connection = connectionRef.current;
-        if (!connection || now - lastPointer.current < POINTER_EVERY) {
+        const delivery = deliveryRef.current;
+        if (!delivery || now - lastPointer.current < POINTER_EVERY) {
           return;
         }
         lastPointer.current = now;
-        connection.send('pointer', { pointer, button, name });
+        delivery.sendPointer(pointer, button, name);
       }}
       onChange={(elements, _appState, files: BinaryFiles) => {
-        // pictures pasted on the board can be large; storage may refuse them, the drawing stays
-        unsaved.current = { elements: elements.filter((element) => !element.isDeleted), files };
+        // Retain deletion tombstones so an older reconnecting peer cannot restore cleared strokes.
+        unsaved.current = { elements, files };
         window.clearTimeout(timer.current);
         timer.current = window.setTimeout(flush, SAVE_AFTER);
-        if (!connectionRef.current || sendTimer.current) {
+        if (!deliveryRef.current || sendTimer.current) {
           return;
         }
         sendTimer.current = window.setTimeout(() => {
           sendTimer.current = undefined;
-          sendChanges();
+          void deliveryRef.current?.sendChanges();
         }, SEND_EVERY);
       }}
     />

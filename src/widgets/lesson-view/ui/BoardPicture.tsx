@@ -4,6 +4,7 @@ import {
   type SavedBoard,
   getBoardRevision,
   readBoardPreview,
+  visibleBoardElements,
   writeBoardPreview,
 } from '@/entities/board';
 
@@ -59,7 +60,7 @@ const BoardPicture = ({
         return;
       }
       const svg = await exportToSvg({
-        elements: board.elements as never,
+        elements: visibleBoardElements(board.elements) as never,
         files: board.files,
         appState: { exportBackground: true, exportWithDarkMode: dark },
       });

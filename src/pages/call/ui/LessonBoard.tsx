@@ -33,7 +33,6 @@ const LessonBoard = ({
   // the theme chosen in Settings, or the system's
   const dark = isDark(settings);
   const [peers, setPeers] = useState<BoardPeer[]>([]);
-  const onPeers = (next: BoardPeer[]) => setPeers(next);
   // without Supabase, development builds still share between tabs of one browser
   const shared = !!server || import.meta.env.DEV;
   const others = peers.length > 1;
@@ -136,7 +135,7 @@ const LessonBoard = ({
               server={server}
               room={room}
               name={settings.name}
-              onPeers={onPeers}
+              onPeers={setPeers}
               onReady={(ready) => {
                 handle.current = ready;
               }}

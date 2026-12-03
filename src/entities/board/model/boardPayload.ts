@@ -12,6 +12,8 @@ export interface SharedElement extends JsonObject {
   id: string;
   type: string;
   version: number;
+  isDeleted?: boolean;
+  fileId?: string | null;
 }
 // The shapes in a message, without the ones that aren't shapes.
 export const asSharedElements = (value: unknown): SharedElement[] => {
@@ -23,6 +25,11 @@ export const asSharedElements = (value: unknown): SharedElement[] => {
       typeof element.version === 'number'
   );
 };
+
+// Only visible shapes: saved scenes also keep deleted tombstones so older peers don't restore them.
+export const visibleBoardElements = <T extends { isDeleted?: unknown }>(
+  elements: readonly T[]
+): T[] => elements.filter((element) => element.isDeleted !== true);
 
 // A picture on the board: kept only when it is a data: URL with its id and type.
 export const asSharedFiles = (value: unknown): BinaryFileData[] => {
@@ -36,34 +43,81 @@ export const asSharedFiles = (value: unknown): BinaryFileData[] => {
   );
 };
 
-// Leave room for the broadcast envelope above the encoded files payload.
-const BOARD_FILES_PAYLOAD_BYTES = 200_000;
+// Pictures still referenced by visible shapes, so deleted images aren't saved or broadcast.
+export const activeBoardFiles = (
+  elements: readonly { isDeleted?: unknown; fileId?: unknown }[],
+  files: Record<string, BinaryFileData>
+): BinaryFileData[] => {
+  const referenced = new Set<string>();
+  for (const element of visibleBoardElements(elements)) {
+    if (typeof element.fileId === 'string' && element.fileId) {
+      referenced.add(element.fileId);
+    }
+  }
+  return asSharedFiles(
+    [...referenced]
+      .map((id) => files[id])
+      .filter((file): file is BinaryFileData => file !== undefined)
+  );
+};
 
-// Keep each broadcast below the byte limit even when several pictures are pasted together.
-export const batchBoardFiles = (files: BinaryFileData[]): BinaryFileData[][] => {
+// Keep each broadcast payload below Supabase Realtime's ~256 KB limit, with headroom for the wrapper.
+const BOARD_PAYLOAD_BYTES = 180_000;
+const SENDER_ENVELOPE_SAMPLE = ',"from":"12345678"';
+
+const batchByBytes = <T>(
+  items: readonly T[],
+  field: string,
+  dropOversized: boolean,
+  maxBytes = BOARD_PAYLOAD_BYTES
+): { batches: T[][]; skipped: T[] } => {
   const encoder = new TextEncoder();
-  const emptyPayloadBytes = '{"files":[]}'.length;
-  const batches: BinaryFileData[][] = [];
-  let batch: BinaryFileData[] = [];
+  const emptyPayloadBytes = encoder.encode(`{"${field}":[]${SENDER_ENVELOPE_SAMPLE}}`).length;
+  const batches: T[][] = [];
+  const skipped: T[] = [];
+  let batch: T[] = [];
   let bytes = emptyPayloadBytes;
-  for (const file of files) {
-    const size = encoder.encode(JSON.stringify(file)).length;
-    if (size + emptyPayloadBytes > BOARD_FILES_PAYLOAD_BYTES) {
+  for (const item of items) {
+    const size = encoder.encode(JSON.stringify(item)).length;
+    if (size + emptyPayloadBytes > maxBytes) {
+      if (dropOversized) {
+        skipped.push(item);
+        continue;
+      }
+      if (batch.length) {
+        batches.push(batch);
+        batch = [];
+        bytes = emptyPayloadBytes;
+      }
+      batches.push([item]);
       continue;
     }
-    if (batch.length && bytes + size + 1 > BOARD_FILES_PAYLOAD_BYTES) {
+    if (batch.length && bytes + size + 1 > maxBytes) {
       batches.push(batch);
       batch = [];
       bytes = emptyPayloadBytes;
     }
     bytes += size + (batch.length ? 1 : 0);
-    batch.push(file);
+    batch.push(item);
   }
   if (batch.length) {
     batches.push(batch);
   }
-  return batches;
+  return { batches, skipped };
 };
+
+// Keep each pictures broadcast below the byte limit and report oversized pictures separately.
+export const batchBoardFiles = (
+  files: readonly BinaryFileData[],
+  maxBytes = BOARD_PAYLOAD_BYTES
+): { batches: BinaryFileData[][]; skipped: BinaryFileData[] } =>
+  batchByBytes(files, 'files', true, maxBytes);
+
+// Keep each shapes broadcast below the byte limit even during full-board resyncs or clears.
+export const batchBoardElements = <T>(
+  elements: readonly T[],
+  maxBytes = BOARD_PAYLOAD_BYTES
+): T[][] => batchByBytes(elements, 'elements', false, maxBytes).batches;
 
 // Where someone's pointer is; undefined when the message has no usable position.
 export const asPointer = (value: unknown): Collaborator['pointer'] => {
@@ -77,12 +131,26 @@ export const asPointer = (value: unknown): Collaborator['pointer'] => {
 export const asPointerButton = (value: unknown): Collaborator['button'] =>
   value === 'down' ? 'down' : 'up';
 
-/** A board as saved on this device (one a day), with its shapes and pictures checked like the
-    ones that come from another device. */
+/** A board as saved on this device (one a day), with its shapes (including deletion tombstones)
+    and pictures checked like the ones that come from another device. */
 export interface SavedBoard {
   elements: SharedElement[];
   files: Record<string, BinaryFileData>;
 }
+
+// Prepares a scene for local storage: retains deletion markers and drops unreferenced binary files.
+export const prepareSavedBoard = (
+  elements: readonly unknown[],
+  files: Record<string, BinaryFileData>
+): SavedBoard => {
+  const savedElements = asSharedElements(elements);
+  const keptFiles = activeBoardFiles(savedElements, files);
+  return {
+    elements: savedElements,
+    files: Object.fromEntries(keptFiles.map((file) => [file.id, file])),
+  };
+};
+
 // The board saved on this device; null when nothing usable was saved.
 export const asSavedBoard = (raw: unknown): SavedBoard | null => {
   if (!isObject(raw)) {

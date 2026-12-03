@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 
-import { asSavedBoard } from '@/entities/board';
+import { asSavedBoard, visibleBoardElements } from '@/entities/board';
 import { isDark, useSettings } from '@/shared/config';
 import { paper, useTranslation } from '@/shared/i18n';
 import { dayKey } from '@/shared/lib/dates';
@@ -19,7 +19,7 @@ const LessonDrawings = ({ docId, date }: { docId: string; date: Date }) => {
   const boardKey = `board:${docId}:${day}`;
   const board = loadChecked(boardKey, asSavedBoard);
   const callNotes = loadText(`call-notes:${docId}:${day}`) ?? '';
-  const hasBoard = !!board?.elements.length;
+  const hasBoard = !!board && visibleBoardElements(board.elements).length > 0;
   if (!hasBoard && !callNotes.trim()) {
     return null;
   }

@@ -20,6 +20,7 @@ export interface BoardServer {
 }
 
 export type BoardEvent = 'elements' | 'hello' | 'files' | 'pointer';
+export type BoardSendResult = 'ok' | 'timed out' | 'error';
 export interface BoardPeer {
   id: string;
   name: string;
@@ -29,7 +30,7 @@ export interface BoardPeer {
 export interface BoardConnection {
   // this device's id in the room
   id: string;
-  send: (event: BoardEvent, payload: Record<string, unknown>) => void;
+  send: (event: BoardEvent, payload: Record<string, unknown>) => Promise<BoardSendResult>;
   on: (event: BoardEvent, handler: (payload: Record<string, unknown>) => void) => void;
   // called with everyone in the room, this device included, whenever someone comes or goes
   onPeers: (handler: (peers: BoardPeer[]) => void) => void;
@@ -72,8 +73,24 @@ const supabaseConnection = (
   });
   return {
     id,
-    send: (event, payload) =>
-      void channel.send({ type: 'broadcast', event, payload: { ...payload, from: id } }),
+    send: async (event, payload) => {
+      try {
+        const result = await channel.send({
+          type: 'broadcast',
+          event,
+          payload: { ...payload, from: id },
+        });
+        if (result === 'ok') {
+          return 'ok';
+        }
+        if (result === 'timed out') {
+          return 'timed out';
+        }
+        return 'error';
+      } catch {
+        return 'error';
+      }
+    },
     on: (event, handler) => {
       channel.on('broadcast', { event }, (message) =>
         handler((message.payload ?? {}) as Record<string, unknown>)
@@ -88,7 +105,7 @@ const supabaseConnection = (
     start: () =>
       channel.subscribe((status) => {
         if (status === 'SUBSCRIBED') {
-          void channel.track({ name });
+          void channel.track({ name }).catch(() => undefined);
           statusHandler('live');
         } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
           statusHandler('offline');
@@ -136,7 +153,14 @@ const localConnection = (room: string, name: string): BoardConnection => {
   window.addEventListener('pagehide', leave);
   return {
     id,
-    send: (event, payload) => channel.postMessage({ event, payload: { ...payload, from: id } }),
+    send: async (event, payload) => {
+      try {
+        channel.postMessage({ event, payload: { ...payload, from: id } });
+        return 'ok';
+      } catch {
+        return 'error';
+      }
+    },
     on: (event, handler) => {
       handlers.set(event, handler);
     },

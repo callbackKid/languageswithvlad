@@ -1,6 +1,6 @@
 import { loadChecked } from '@/shared/lib/storage';
 
-import { type SavedBoard, asSavedBoard } from './boardPayload';
+import { type SavedBoard, asSavedBoard, visibleBoardElements } from './boardPayload';
 
 const DATABASE = 'cahier-fr-board-previews';
 const STORE = 'previews';
@@ -97,7 +97,7 @@ export const updateBoardPreviews = async (
   if (!board) {
     return;
   }
-  if (!board.elements.length) {
+  if (!visibleBoardElements(board.elements).length) {
     for (const dark of [false, true]) {
       await accessPreviews('readwrite', (store) => {
         if (JSON.stringify(loadChecked(key, asSavedBoard)) !== scene) {
