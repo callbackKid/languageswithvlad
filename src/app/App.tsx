@@ -429,24 +429,22 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
       <header className="top">
         <Avatar size={40} />
         <div className="doc">
-          <div>
-            <div className="title-sync-container">
-              <p className="doc-title">
-                <a href={docUrl} target="_blank" rel="noopener noreferrer">
-                  {doc?.title || t('lessonNotes')}
-                </a>
-              </p>
-              <IconButton
-                onClick={() => void syncDocument()}
-                disabled={sync.state === 'loading'}
-                label={t('sync')}
-              >
-                <ButtonIcon name="sync" />
-              </IconButton>
-            </div>
-            <div className={'sync-line' + (sync.state === 'error' ? ' err' : '')} role="status">
-              {sync.state === 'loading' && <span className="spinner" aria-hidden="true" />} {status}
-            </div>
+          <div className="title-sync-container">
+            <p className="doc-title">
+              <a href={docUrl} target="_blank" rel="noopener noreferrer">
+                {doc?.title || t('lessonNotes')}
+              </a>
+            </p>
+            <IconButton
+              onClick={() => void syncDocument()}
+              disabled={sync.state === 'loading'}
+              label={t('sync')}
+            >
+              <ButtonIcon name="sync" />
+            </IconButton>
+          </div>
+          <div className={'sync-line' + (sync.state === 'error' ? ' err' : '')} role="status">
+            {sync.state === 'loading' && <span className="spinner" aria-hidden="true" />} {status}
           </div>
         </div>
         <div className="top-lesson">

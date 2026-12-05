@@ -148,11 +148,7 @@ a {
 }
 
 .doc {
-  display: flex;
   flex: 0 1 auto;
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
   min-width: 0;
   max-width: 320px;
 }
@@ -162,6 +158,7 @@ a {
   font-size: 18px;
   font-weight: 700;
   margin: 0;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -172,6 +169,7 @@ a {
   flex-direction: row;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   margin-bottom: 2px;
 }
 
@@ -390,8 +388,9 @@ main.page.wide {
   }
   /* the name keeps its room: the buttons move to the next line instead of squeezing it */
   .doc {
-    flex: 1 1 150px;
-    min-width: 150px;
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: none;
   }
 
   /* the menu becomes a bar with the current section, and its list drops down over the page */
