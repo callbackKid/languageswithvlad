@@ -5,7 +5,6 @@ import { common, useTranslation } from '@/shared/i18n';
 import { Button } from './controls';
 import styles from './ExerciseHead.module.css';
 
-// The title row of an exercise: its name, a progress counter, and a way back.
 const ExerciseHead = ({
   title,
   children,

@@ -26,7 +26,6 @@ const publish = (next: TeacherState) => {
   listeners.forEach((listener) => listener());
 };
 
-// The code sent with every request, or null on a student's device.
 export const getTeacherCode = () => code;
 
 // Called with the server's answer at start-up: a saved code it no longer accepts is dropped.
@@ -38,14 +37,12 @@ export const applyTeacherHealth = (available: boolean, confirmed: boolean) => {
   publish({ available, isTeacher: !!code && confirmed });
 };
 
-// Keeps a code the server has just confirmed.
 export const saveTeacherCode = (confirmedCode: string) => {
   code = confirmedCode;
   save(KEY, confirmedCode);
   publish({ ...current, isTeacher: true });
 };
 
-// Turns the teacher's tools off on this device.
 export const forgetTeacherCode = () => {
   code = null;
   remove(KEY);
@@ -57,5 +54,4 @@ const subscribe = (listener: () => void) => {
   return () => listeners.delete(listener);
 };
 const getTeacherState = () => current;
-// Whether the teacher's tools are on; the component re-renders when that changes.
 export const useTeacher = () => useSyncExternalStore(subscribe, getTeacherState, getTeacherState);

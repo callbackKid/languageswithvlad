@@ -228,7 +228,6 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
 
 export default handler;
 
-// The number of questions asked for, kept within the range.
 const questionCount = (value: unknown): number => {
   if (typeof value !== 'number' || !Number.isInteger(value)) {
     return DEFAULT_EXERCISE_QUESTIONS;
@@ -236,7 +235,6 @@ const questionCount = (value: unknown): number => {
   return Math.min(MAX_EXERCISE_QUESTIONS, Math.max(MIN_EXERCISE_QUESTIONS, value));
 };
 
-// The number of sentences to translate the teacher asked for, kept within the range.
 const sentenceCount = (value: unknown): number => {
   if (typeof value !== 'number' || !Number.isInteger(value)) {
     return DEFAULT_TRANSLATE_SENTENCES;

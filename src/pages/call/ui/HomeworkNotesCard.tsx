@@ -12,9 +12,6 @@ import { Textarea } from '@/shared/ui/controls';
 
 import styles from './HomeworkNotesCard.module.css';
 
-/** The homework the teacher sets during the lesson, one task per line, saved on this device for
-    the day. It goes into the document as a homework block ("Devoirs:" and a "- " line per task)
-    under the lesson picked, the newest at first, so the student finds it on Home as a checklist. */
 const HomeworkNotesCard = ({
   docId,
   target,

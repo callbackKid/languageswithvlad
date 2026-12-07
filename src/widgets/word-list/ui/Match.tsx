@@ -47,7 +47,6 @@ const makeRound = (pool: MatchPair[]) => {
   };
 };
 
-// Two columns to match, words and their translations or synonyms and antonyms, a few pairs at a time.
 const Match = ({
   pairs,
   mode,
@@ -92,7 +91,6 @@ const Match = ({
       setPick(next);
       return;
     }
-    // one tile picked on each side: a pair when both belong to the same entry
     const word = byId[leftId]?.word;
     if (leftId === rightId) {
       setDone((previous) => new Set(previous).add(leftId));

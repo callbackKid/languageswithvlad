@@ -12,7 +12,6 @@ interface ErrorBoundaryState {
   hasError: boolean;
 }
 
-// Catches render errors in a page or the root tree and offers a localized retry button.
 class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { hasError: false };
 

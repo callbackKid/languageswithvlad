@@ -24,11 +24,9 @@ const RoundLoader = ({
   // the heading while it loads; the round then shows its own title
   title: string;
   language: Language;
-  // what the waiting fact says
   waiting: string;
   load: () => Promise<MadeExercise>;
   onClose: () => void;
-  // the way out's name, when not Close (see ExerciseRound)
   closeLabel?: string;
 }) => {
   const commonText = useTranslation(common);

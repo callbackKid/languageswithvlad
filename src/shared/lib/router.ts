@@ -14,7 +14,6 @@ const subscribe = (listener: () => void) => {
   };
 };
 
-// The current path, e.g. "/lessons/2026-11-12_7"; re-renders when it changes.
 export const usePath = (): string => {
   return useSyncExternalStore(subscribe, () => window.location.pathname);
 };

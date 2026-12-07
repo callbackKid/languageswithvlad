@@ -1,7 +1,6 @@
 import { type GrammarRule } from '@/entities/lesson';
 import { type UiLanguage } from '@/shared/i18n';
 
-// A discussion question for the start of a lesson.
 export interface Discussion {
   question: string;
   ru: string;

@@ -16,7 +16,6 @@ import {
 
 const cellKey = (row: number, col: number) => `${row},${col}`;
 
-// A crossword of the lesson's words: the clues are translations, the answers are typed into the grid.
 const CrosswordWidget = ({ words, language }: { words: Word[]; language: Language }) => {
   const { t } = useTranslation(crosswordMessages);
   const getTranslationLanguage = useTranslationLanguage();

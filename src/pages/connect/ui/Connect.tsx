@@ -6,7 +6,6 @@ import styles from '@/shared/ui/ConnectForm.module.css';
 import { Button, Input } from '@/shared/ui/controls';
 import LanguagePicker from '@/shared/ui/LanguagePicker';
 
-// The first screen: paste the link of the lesson document (a Google Doc or a Notion page).
 const Connect = ({
   current,
   onConnect,

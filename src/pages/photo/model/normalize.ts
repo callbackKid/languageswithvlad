@@ -11,7 +11,6 @@ export interface PhotoTranslation {
   at: number;
 }
 
-// Normalizes a photo translation response or saved value; null when no readable text was found.
 export const normalizePhotoTranslation = (
   raw: unknown,
   fallbackTarget: UiLanguage
@@ -32,7 +31,6 @@ export const normalizePhotoTranslation = (
   };
 };
 
-// The underlined words Claude read on a photo, all in the book's language.
 export const normalizePhoto = (raw: unknown): PhotoItem[] => {
   const data = asObject(raw);
   const language = asLanguage(data.language);

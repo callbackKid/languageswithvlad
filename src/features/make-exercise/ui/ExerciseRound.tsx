@@ -70,7 +70,6 @@ const ExerciseRound = ({
       setScore((previous) => previous + 1);
     }
   };
-  // to the next question, or, from the start, a new order of the same questions
   const goTo = (position: number) => {
     setIndex(position);
     setTyped('');

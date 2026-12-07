@@ -8,7 +8,6 @@ const RELEASE_AFTER = 1000;
 export const shownTopic = (topic: string, uiLanguage: UiLanguage): string =>
   uiLanguage === 'en' ? topic : '';
 
-// A shuffled copy (Fisher–Yates).
 export const shuffle = <T>(items: readonly T[]): T[] => {
   const copy = items.slice();
   for (let index = copy.length - 1; index > 0; index--) {
@@ -28,14 +27,12 @@ export const hash = (text: string): string => {
   }
   return (digest >>> 0).toString(36);
 };
-// A string from outside data, trimmed; "" for anything else.
 export const asText = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
 /** Keeps "levé(e)(s)" on one line: browsers may break before "(", so a word joiner (U+2060) glues it
     to the letter before. For display only; grading and speech use the plain form. */
 export const keepBracketsTogether = (text: string): string => text.replace(/(\S)\(/g, '$1⁠(');
 
-// Saves text as a file in the browser's downloads.
 export const downloadText = (filename: string, text: string, type = 'text/plain') => {
   const url = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
   const link = document.createElement('a');

@@ -9,10 +9,8 @@ import { loadTexts, save } from '@/shared/lib/storage';
 let version = 0;
 const subscribers = new Set<() => void>();
 
-// A lesson's ticked tasks; nothing when none are saved or what is saved isn't a list of texts.
 export const loadDone = (key: string): string[] => loadTexts(key);
 
-// Saves a lesson's ticked tasks and lets the components showing them know.
 export const saveDone = (key: string, tasks: string[]) => {
   save(key, tasks);
   version++;

@@ -28,11 +28,9 @@ const LANGUAGE_KEY = CODES.map((code) => `"${code}" for ${LANGUAGE_NAMES[code]}`
 export type Levels = Record<LearnLanguage, string>;
 const levelLine = (levels: Levels) =>
   `The learner's CEFR level (A0 is a complete beginner): ${CODES.map((code) => `${LANGUAGE_NAMES[code]} ${levels[code]}`).join(', ')}; use the level of the language at hand.`;
-// What the level changes in what Claude writes for the learner.
 const LEVEL_STYLE =
   'Match that level in everything you write for the learner: at A0 and A1 short and simple, the most common meaning first, explanations in plain words of the translation language with an everyday example and nothing a beginner doesn’t need yet; at A2 simple but complete; at B1 and above natural, idiomatic wording and the nuances (register, near-synonyms, exceptions) a learner at that level is ready for.';
 
-// How nouns are written in their dictionary form, for every language that has articles.
 const NOUN_FORMS =
   'for French nouns with le, la, l’ or un/une; for German nouns capitalised with der, die or das; for Spanish nouns with el or la; for Portuguese nouns with o or a; for Italian nouns with il, lo, la or l’; for English nouns without an article';
 
@@ -41,7 +39,6 @@ const NOUN_FORMS =
 const NOUN_AGREEMENT =
   'Give a noun the article of its real gender (la vis, not le vis). The word and its translation are in the same number: a noun written in the singular gets a singular translation, even when the notes give the plural (les collines — холмы becomes la colline — холм); keep both in the plural only for a word used mainly in the plural (les gens — люди, les vacances — каникулы).';
 
-// How dictionary forms are written in each language.
 const WORD_FORMS: Record<LearnLanguage, string> = {
   fr: 'nouns with le, la, l’ or un/une, verbs in the infinitive',
   en: 'nouns without an article, verbs without “to”',
@@ -140,7 +137,6 @@ const VERB_TABLES = {
   },
 } as const;
 
-// The languages with verb tables.
 export type VerbLanguage = keyof typeof VERB_TABLES;
 // The language of a verb's tables; null for one without tables (English).
 export const asVerbLanguage = (value: unknown): VerbLanguage | null =>
@@ -170,7 +166,6 @@ const TENSE_CHOICES = (Object.keys(VERB_TABLES) as VerbLanguage[])
   )
   .join('; ');
 
-// The prompt for fill-the-gap sentences on a lesson's words, at the student's level.
 export const gapPrompt = (
   words: { fr: string; ru: string }[],
   count: number,
@@ -186,7 +181,6 @@ Words:
 ${list}`;
 };
 
-// Definitions of some of the lesson's words in their own language, for the student to guess the word from.
 export const definitionPrompt = (
   words: { fr: string; ru: string }[],
   language: LearnLanguage,
@@ -211,7 +205,6 @@ const MARKED_ITEM_RULES = `- fr: the marked text exactly as it is written (a sin
 - tense: for a conjugated verb or a phrase built around one, the name of the tense or mood in the text's language, with the person when useful (French: "imparfait, il", "passé composé", "subjonctif présent"; English: "past simple", "present perfect"; German: "Präteritum, er", "Perfekt", "Konjunktiv II"; Spanish: "pretérito indefinido, él", "subjuntivo presente"; Portuguese: "pretérito perfeito", "futuro do conjuntivo"; Italian: "passato prossimo", "congiuntivo presente"); the participle or infinitive by its name in that language for those forms; "" for anything without a verb.
 - explanation: one or two short sentences in the translation language on what it means here and anything worth knowing: register (in Russian: разговорное, книжное), literal meaning or origin, a common related expression, why this tense is used.`;
 
-// The prompt for the underlined words on a photo of a book page.
 export const photoPrompt = (levels: Levels, translation: TranslationRequest): string => {
   return `The image is a photo of a page from a book in ${LANGUAGE_LIST}. A learner has underlined (or highlighted, or circled) some words and phrases. Find every marked word or phrase, in reading order. Ignore text that is not marked.
 ${levelLine(levels)} ${translationRule(translation, 'page')} ${LEVEL_STYLE}
@@ -282,7 +275,6 @@ Every question practises the point${grammar && words.length ? 's' : ''} above, w
 Reply with only a JSON object: {"title": string, "questions": [{"type": "choice" | "gap" | "translate", "prompt": string, "options": [string], "answer": string, "accept": [string], "ru": string, "explanation": string}]}. title says what the exercise practises, in ${EXPLAIN_NAMES[explainIn]}, in at most 6 words.`;
 };
 
-// A natural translation of a text into the translation language, paragraph by paragraph, and the text's language.
 export const translatePrompt = (paragraphs: string[], translation: TranslationRequest): string => {
   const name = EXPLAIN_NAMES[translation.language];
   const fallback = fallbackName(translation);
@@ -293,7 +285,6 @@ Reply with only a JSON object: {"language": ${LANGUAGE_CODES}, "paragraphs": [st
 ${paragraphs.map((paragraph, index) => `[${index + 1}] ${paragraph}`).join('\n\n')}`;
 };
 
-// Reads the text on a photo and translates it naturally paragraph by paragraph into the chosen language.
 export const translatePhotoPrompt = (translation: TranslationRequest): string => {
   const name = EXPLAIN_NAMES[translation.language];
   const fallback = fallbackName(translation);
@@ -308,7 +299,6 @@ Reply with only a JSON object: {"language": ${LANGUAGE_CODES}, "original": [stri
 - translation: the translation of each paragraph, with the exact same number of items and in the same order.`;
 };
 
-// Vocabulary, questions and true-or-false statements built from a text the learner pasted.
 export const studyPrompt = (
   body: string,
   levels: Levels,
@@ -329,14 +319,12 @@ ${body}
 """`;
 };
 
-// The prompt for photos of handwritten notes, copied out as the text of a lesson.
 export const transcribePrompt = (pageCount: number): string => {
   return `${pageCount === 1 ? 'The image is a photo' : `The ${pageCount} images are photos, in order,`} of handwritten notes from a language lesson: ${LANGUAGE_LIST} words and phrases, translations (often Russian), conjugation tables, example sentences, pronunciation in square brackets.
 Transcribe every line exactly as written, top to bottom, keeping the writer's line breaks, punctuation, dashes, arrows (→) and square brackets. Keep the writer's spelling and accents; do not correct, translate or add anything. Write a word you cannot read as [?]. Leave out crossed-out text, page numbers and doodles. Separate pages with an empty line.
 Reply with only a JSON object: {"title": string, "text": string}. title is what the notes are about, in English, at most 6 words; text is the transcription.`;
 };
 
-// The prompt for the pages of a textbook (a PDF), turned into lesson notes.
 export const textbookPrompt = (levels: Levels, translation: TranslationRequest): string => {
   return `The PDF holds a few pages from a ${LANGUAGE_LIST} textbook, usually one chapter. Write the lesson notes a teacher would write from them for a learner, as plain text, one item per line, using only what these pages teach.
 ${levelLine(levels)} ${translationRule(translation, 'page')} ${LEVEL_STYLE} The level decides how the rules are explained and which example sentences you choose, not which of the chapter's words you list.
@@ -428,7 +416,6 @@ Words:
 ${list}`;
 };
 
-// The prompt for a discussion question, with follow-ups, sentence starters and useful words.
 export const discussionPrompt = ({
   language,
   level,
@@ -461,7 +448,6 @@ Reply with only a JSON object:
 const BOOK_HEADINGS =
   '"📖 Exercices du manuel" (French), "📖 Textbook exercises" (English), "📖 Übungen aus dem Lehrbuch" (German), "📖 Ejercicios del libro" (Spanish), "📖 Exercícios do manual" (Portuguese), "📖 Esercizi dal libro" (Italian)';
 
-// The grammar, homework and book exercises of one lesson, explained in the interface language.
 export const lessonExtrasPrompt = (
   body: string,
   explainIn: ExplainLanguage,
@@ -485,7 +471,6 @@ ${body}
 """`;
 };
 
-// The pronunciation points of one lesson (sounds, spelling and sound, liaison, stress…), explained in the interface language.
 export const phoneticsPrompt = (
   body: string,
   explainIn: ExplainLanguage,
@@ -549,7 +534,6 @@ export interface GrammarPracticeRequest {
   translateTo: ExplainLanguage;
 }
 
-// Gap sentences that practise one grammar point.
 export const grammarPracticePrompt = ({
   language,
   level,
@@ -592,7 +576,6 @@ ${wanted}
 Copy the words exactly as printed, in the book's language. Never write an answer: leave out answer keys, solutions, corrected versions and printed answers, and when a blank has been filled in (in print or by hand), still write it as ___. Leave out page headers, page numbers and anything that wasn't asked for.`;
 };
 
-// A written homework task checked like a tutor would: the mistakes fixed and each one explained.
 export const writingCheckPrompt = ({
   task,
   text,
@@ -631,7 +614,6 @@ export const homeworkPrompt = ({
   body: string;
   keyWords: string[];
   level: string;
-  // how many sentences to translate
   sentences: number;
   // the language the sentences to translate are written in
   translation: TranslationRequest;

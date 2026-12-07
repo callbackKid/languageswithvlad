@@ -27,12 +27,8 @@ import styles from './HomeLessonCards.module.css';
 
 const ROUND = 10;
 const SHOWN_WORDS = 8;
-// Days from the lesson's date to today: 0 on the day of the lesson.
 export const daysSince = (lesson: Lesson, now = new Date()) => daysBetween(lesson.date, now);
 
-/** After a lesson, on Home: what it brought ("Today, lesson 6: 12 new words, 2 verbs"), its
-    words and grammar, and a round to start revising them. Shown on the lesson's day and the
-    next, until the student hides it. */
 const LessonSummary = ({
   lesson,
   bank,

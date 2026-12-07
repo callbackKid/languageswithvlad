@@ -37,7 +37,6 @@ const ankiText = (words: Analysis['words']): string => {
   return words.map((word) => [word.fr, word.ru, word.tr].map(clean).join('\t')).join('\n') + '\n';
 };
 
-// A lesson's words, with the exercises on the ones ticked.
 const WordsTab = ({
   analysis,
   hasClaude,
@@ -54,7 +53,6 @@ const WordsTab = ({
   hidePairs?: boolean;
   // Words to learn: each word shows its right answers in a row towards leaving the list
   showProgress?: boolean;
-  // the words under groups by meaning, which Claude makes, with a group to choose in the filters
   grouped?: boolean;
   // one lesson's own list: its words can be taken out of it (✕) and brought back
   lessonKey?: string;
@@ -66,7 +64,6 @@ const WordsTab = ({
   const exerciseText = useTranslation(makeExerciseText);
   const [exercise, setExercise] = useState<Exercise>(null);
   const [run, setRun] = useState(0);
-  // the word whose ✕ was pressed: its row asks before taking it out
   const [removing, setRemoving] = useState<string | null>(null);
   // the group a round by Claude is on: its words as they were ticked when the button was pressed
   const [groupRound, setGroupRound] = useState<{ name: string; words: Word[] } | null>(null);

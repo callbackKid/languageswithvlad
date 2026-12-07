@@ -4,7 +4,6 @@ import { asText } from '@/shared/lib/util';
 
 import { type PhotoItem, type WordCard } from './wordCard';
 
-// One word or phrase Claude found in a photo, tagged with the language of the photo.
 export const photoItem = (raw: unknown, language: Language): PhotoItem => {
   const item = asObject(raw);
   return {
@@ -19,7 +18,6 @@ export const photoItem = (raw: unknown, language: Language): PhotoItem => {
   };
 };
 
-// Saved photo or text notes, each with the language it was saved with.
 export const normalizePhotoItems = (raw: unknown): PhotoItem[] => {
   return asArray(raw)
     .map((item) => photoItem(item, asLanguage(asObject(item).language)))

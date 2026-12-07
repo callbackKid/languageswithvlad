@@ -32,8 +32,6 @@ const savedSort = (): VerbSort => {
   return VERB_SORTS.includes(stored as VerbSort) ? (stored as VerbSort) : 'alphabet';
 };
 
-/** A lesson's verbs as a list, in alphabetical order or by group (1, 2, 3), with a table in each
-    tense, a typing drill per tense and a quick quiz. */
 const VerbsTab = ({
   verbs,
   hasClaude,

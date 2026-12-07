@@ -27,9 +27,6 @@ interface LastScan {
   at: number;
 }
 
-/** Photos of book pages with underlined words (up to MAX_PHOTOS at once) → a translation,
-    dictionary form, tense and short explanation for each word, ready to add to the document as a
-    new lesson or under one of its lessons. */
 const PhotoWords = ({
   hasClaude,
   target,
@@ -49,10 +46,8 @@ const PhotoWords = ({
       return fields && items.length ? { at: fields.at, items } : null;
     })
   );
-  // which photo is being read, while they are read one after another
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
   const [error, setError] = useState('');
-  // the photos that couldn't be read, kept for Try again
   const [failed, setFailed] = useState<File[]>([]);
 
   // the previews are object URLs: the old ones are released when new photos replace them and
@@ -73,7 +68,6 @@ const PhotoWords = ({
     []
   );
 
-  // Reads the photos one by one and adds their words to those already found (kept).
   const read = async (files: File[], kept: PhotoItem[]) => {
     reading.current += 1;
     const current = reading.current;

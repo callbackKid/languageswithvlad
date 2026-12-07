@@ -17,9 +17,6 @@ import ReaderStudy from './ReaderStudy';
 // a word: letters, with apostrophes and hyphens inside (l'ami, peut-être)
 const WORD = /(\p{L}[\p{L}\p{M}'’-]*)/u;
 
-/** A pasted text to read: any word or phrase explained by the word menu (a click on a word, or a
-    selection) and kept in a list under the text, a translation of the whole text, and words,
-    questions and a true-or-false exercise built from it. */
 const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
   const { t } = useTranslation(reader);
   const translationOf = useTranslationLanguage();

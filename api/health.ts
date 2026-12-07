@@ -45,13 +45,10 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
       ai: !!process.env.ANTHROPIC_API_KEY,
       // the email the document has to be shared with, so the app can say so (only once authorized)
       docWriter: authorized ? (serviceAccount()?.client_email ?? null) : null,
-      // whether bug reports and suggestions can be sent to the teacher's Telegram
       feedback: telegramConfigured(),
-      // whether Zoom calls can run inside the app
       zoom: zoomConfigured(),
       // the JaaS AppID when video calls on Jitsi can run inside the app (it is part of every call's address)
       jitsi: authorized ? jitsiAppId() : null,
-      // whether Notion pages can be read (and lessons added to them)
       notion: notionConfigured(),
       // where the lesson board is shared live (Supabase Realtime); the key is the project's
       // public one, made to be used in browsers

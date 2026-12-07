@@ -6,7 +6,6 @@ import { Textarea } from '@/shared/ui/controls';
 
 import styles from './Notes.module.css';
 
-// A notepad, saved on this device as the student types.
 const Notes = ({ storageKey }: { storageKey: string }) => {
   const { t } = useTranslation(common);
   const [text, setText] = useState(() => loadText(storageKey) || '');

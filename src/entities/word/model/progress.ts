@@ -127,7 +127,6 @@ export const wordIdentity = (word: Pick<Word, 'fr' | 'language'>) =>
 // A verb form's key in saved progress. Saved in students' browsers: never change it.
 export const formKey = (infinitive: string, tense: string, person: string, negative = false) =>
   `${infinitive.toLowerCase()}|${tense}|${person}${negative ? '|ne' : ''}`;
-// Learned: answered right LEARNED_STREAK times in a row.
 export const isLearned = (stat: WordStat | undefined) => !!stat && stat.streak >= LEARNED_STREAK;
 
 // Select the progress snapshot before the first render or when the user changes documents.
@@ -147,7 +146,6 @@ export const setProgressDoc = (id: string | null) => {
   queueMicrotask(notifyProgress);
 };
 
-// Counts one more answer for today.
 const withAnswer = (progress: Progress, answeredAt: number): Progress => {
   const today = dayKey(new Date(answeredAt));
   const days = progress.days || {};
@@ -252,7 +250,6 @@ export const recordWord = (word: Word, ok: boolean) => {
   });
 };
 
-// Stars or unstars a word (Words to learn).
 export const setHard = (word: Word, hard: boolean) => {
   const identity = wordKey(word.fr);
   commit((current) => {
@@ -266,7 +263,6 @@ export const setHard = (word: Word, hard: boolean) => {
   });
 };
 
-// Counts an answer on one verb form.
 export const recordForm = (
   infinitive: string,
   tense: string,
@@ -304,7 +300,6 @@ const subscribe = (listener: () => void) => {
   };
 };
 
-// The open document's progress; the component re-renders with every answer counted.
 export const useProgress = (): Progress => {
   return useSyncExternalStore(subscribe, getProgress);
 };
@@ -328,7 +323,6 @@ export const statWord = (stat: WordStat): Word => ({
 const byMisses = <T extends { wrong: number; right: number }>(first: T, second: T) =>
   second.wrong - first.wrong || first.right - second.right;
 
-// The words and verb forms missed most often, most misses first.
 export const topMistakes = (
   progress: Progress = state,
   limit = 20

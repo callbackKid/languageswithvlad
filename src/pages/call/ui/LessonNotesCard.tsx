@@ -11,7 +11,6 @@ import InlineConfirm from '@/shared/ui/InlineConfirm';
 
 import styles from './LessonNotesCard.module.css';
 
-// Notes taken during the lesson, saved per day, with a button that adds them to the Google Doc.
 const LessonNotesCard = ({ docId, target }: { docId: string; target: DocTarget }) => {
   const { t } = useTranslation(call);
   const storageKey = `call-notes:${docId}:${dayKey(new Date())}`;

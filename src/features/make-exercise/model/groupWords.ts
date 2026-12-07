@@ -34,7 +34,6 @@ const inMainLanguage = (words: Word[]): { language: Language; words: Word[] } | 
   return main;
 };
 
-// Whether the selected words include enough translations in one language to start a round.
 export const canMakeGroupExercise = (words: Word[]): boolean => {
   return (inMainLanguage(words)?.words.length ?? 0) >= MIN_GROUP_WORDS;
 };

@@ -33,7 +33,6 @@ export const watchStorage = (key: string, notify: () => void): (() => void) => {
   window.addEventListener('storage', onStorage);
   return () => window.removeEventListener('storage', onStorage);
 };
-// Removes a saved value.
 export const remove = (key: string): void => {
   try {
     localStorage.removeItem(PREFIX + key);

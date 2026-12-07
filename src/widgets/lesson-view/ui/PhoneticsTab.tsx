@@ -28,7 +28,6 @@ const PhoneticsTab = ({
   hasClaude,
   onRead,
 }: {
-  // the lesson's text and its hash, which names the copy kept on the device
   body: string;
   hash: string;
   // the language the lesson teaches, while Claude's answer hasn't said it yet
@@ -49,7 +48,6 @@ const PhoneticsTab = ({
     latestOnRead.current = onRead;
   });
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
-  // why the reading failed, in the interface language (a lesson too long, no access…)
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [practising, setPractising] = useState<GrammarRule | null>(null);

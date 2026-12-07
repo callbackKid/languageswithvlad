@@ -12,14 +12,12 @@ export interface CrosswordEntry {
   col: number;
   // capital letters without accents: what the student types
   answer: string;
-  // the translation of the word
   clue: string;
 }
 
 export interface Crossword {
   rows: number;
   columns: number;
-  // the letter of a cell, or null where there is none
   cells: (string | null)[][];
   entries: CrosswordEntry[];
 }

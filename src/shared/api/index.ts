@@ -196,7 +196,6 @@ export type BookPart = (typeof BOOK_PARTS)[number];
 
 export const api = {
   health: () => request<Health>('/api/health'),
-  // whether the server accepts this teacher code
   checkTeacher: async (teacherCode: string) =>
     !!(await request<Health>('/api/health', undefined, teacherCode)).teacher,
   zoomSignature: (meetingNumber: string) =>
@@ -233,13 +232,11 @@ export const api = {
         levels: getSettings().levels,
       }),
     }),
-  // the pronunciation points of a lesson, explained in the interface language
   lessonPhonetics: (body: string, explainIn: string) =>
     request<unknown>('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({ action: 'phonetics', body, explainIn, levels: getSettings().levels }),
     }),
-  // choice questions on one pronunciation point
   phoneticsPractice: (options: {
     language: Language;
     level: string;
@@ -251,7 +248,6 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ action: 'phonetics-practice', ...options }),
     }),
-  // gap sentences on one grammar point
   grammarPractice: (options: {
     language: Language;
     level: string;
@@ -267,7 +263,6 @@ export const api = {
         translateTo: translationLanguage(options.language),
       }),
     }),
-  // exercises from the student's book, from photos or from PDF pages, copied out as text
   // book pages copied out for a lesson: the parts asked for, never their answers
   bookExercises: (pages: { images: ImagePayload[] } | { data: string }, parts: BookPart[]) =>
     request<unknown>('/api/paper', {
@@ -390,7 +385,6 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ action: 'homework', ...input, ...translationFields(translateTo) }),
     }),
-  // a written homework answer, its mistakes fixed and explained in the interface language
   checkWriting: (input: { task: string; text: string; level: string; explainIn: string }) =>
     request<unknown>('/api/text', {
       method: 'POST',

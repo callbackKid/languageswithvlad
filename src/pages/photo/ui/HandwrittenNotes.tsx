@@ -20,7 +20,6 @@ import PdfPageRangeForm from './PdfPageRangeForm';
 import pickerStyles from './PhotoPicker.module.css';
 import TranscriptDraftEditor from './TranscriptDraftEditor';
 
-// Where the lesson comes from: photos of handwritten notes, or pages of a textbook PDF.
 export type PaperSource = 'handwritten' | 'textbook';
 
 const SOURCES: Record<PaperSource, { storageKey: string; keyPrefix: string }> = {
@@ -56,7 +55,6 @@ const toLesson = (
   title: entry.title || `${name} ${position + 1}`,
 });
 
-// Photos of handwritten notes, or pages of a textbook PDF → text the student can correct → the same words, verbs and exercises as a lesson from the document.
 const HandwrittenNotes = ({
   hasClaude,
   target,
@@ -76,17 +74,14 @@ const HandwrittenNotes = ({
       asFields(raw, { id: 'string', title: 'string', text: 'string', at: 'number' })
     )
   );
-  // the PDF waiting for the student to choose its pages
   const [pdf, setPdf] = useState<{ file: File; pageCount: number } | null>(null);
   const [firstPage, setFirstPage] = useState(1);
   const [lastPage, setLastPage] = useState(1);
   const [currentId, setCurrentId] = useState<string | null>(() => entries[0]?.id ?? null);
-  // the notes whose Delete was pressed: the question under the buttons asks first
   const [deleting, setDeleting] = useState<string | null>(null);
   const [draft, setDraft] = useState<string | null>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
   const [error, setError] = useState('');
-  // which pages are being read, when there are more than one request takes
   const [progress, setProgress] = useState<{ from: number; to: number; total: number } | null>(
     null
   );
@@ -98,7 +93,6 @@ const HandwrittenNotes = ({
   const currentIndex = entries.findIndex((entry) => entry.id === currentId);
   const current = currentIndex >= 0 ? entries[currentIndex] : null;
 
-  // Adds the notes Claude wrote as a new saved lesson and opens them for checking.
   const addEntry = (answer: unknown, nothingFound: string) => {
     const { title, text } = asObjectText(answer, ['title', 'text']);
     if (!text) {

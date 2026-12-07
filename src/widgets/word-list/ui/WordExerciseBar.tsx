@@ -14,7 +14,6 @@ export type WordExerciseKind =
   | 'dictation'
   | 'listen';
 
-// Action bar that starts vocabulary exercises on the currently picked words.
 const WordExerciseBar = ({
   pickedCount,
   shownCount,

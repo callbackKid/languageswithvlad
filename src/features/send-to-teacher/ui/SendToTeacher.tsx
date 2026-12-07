@@ -22,7 +22,6 @@ const SendToTeacher = ({
 }: {
   lessons: Lesson[];
   docId: string;
-  // whether the server can write to the document
   canWrite: boolean;
 }) => {
   const { t, locale } = useTranslation(homeworkText);

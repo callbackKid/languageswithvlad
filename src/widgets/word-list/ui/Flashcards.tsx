@@ -10,7 +10,6 @@ import Speak from '@/shared/ui/Speak';
 
 import styles from './Flashcards.module.css';
 
-// Cards with a word on one side and its translation on the other; a card not known comes back later.
 const Flashcards = ({
   words,
   onClose,
@@ -26,7 +25,6 @@ const Flashcards = ({
   const language = words[0]?.language ?? 'fr';
   const translation = useTranslationLanguage()(language);
   const code = language.toUpperCase();
-  // the translation language's code: RU, EN… (Settings → Translations in)
   const translationCode = translation.toUpperCase();
   const [done, setDone] = useState(0);
   const [flipped, setFlipped] = useState(false);

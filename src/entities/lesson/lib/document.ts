@@ -188,7 +188,6 @@ const LESSON_WORD_LANGUAGES: Record<LessonWord, Language> = {
   Lezione: 'it',
 };
 
-// The language a lesson's heading word stands for.
 export const languageOfLesson = (lesson: Pick<Lesson, 'word'>): Language =>
   LESSON_WORD_LANGUAGES[lesson.word];
 

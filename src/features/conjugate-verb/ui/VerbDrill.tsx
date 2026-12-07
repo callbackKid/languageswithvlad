@@ -10,7 +10,6 @@ import { Button, Input } from '@/shared/ui/controls';
 
 import styles from './VerbsTab.module.css';
 
-// Typing drill for one verb's conjugation table in a single tense.
 const VerbDrill = ({
   inf,
   tense,

@@ -20,7 +20,6 @@ const Listen = ({ words, onClose }: { words: Word[]; onClose: () => void }) => {
   const [order, setOrder] = useState(words);
   const [isShuffled, setShuffled] = useState(false);
   const [index, setIndex] = useState(0);
-  // what is being read: the word, then its translation
   const [phase, setPhase] = useState<'word' | 'translation'>('word');
   const [isPaused, setPaused] = useState(false);
   const [pause, setPause] = useState<ListenPause>(readListenPause);
@@ -29,7 +28,6 @@ const Listen = ({ words, onClose }: { words: Word[]; onClose: () => void }) => {
   const language = word?.language ?? 'fr';
   const translation = translationOf(language);
 
-  // reads what is due, waits the pause, then moves on; stopped by Pause, Next, ✕ or a new pause
   useEffect(() => {
     if (!word || isPaused) {
       return;

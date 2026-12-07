@@ -53,8 +53,6 @@ const tensesWith = (
     : { ...withoutLanguage(tenses, language), [language]: [...ticked] };
 };
 
-/** The Learning card: the languages being learned, each with its level and the tenses quizzes
-    ask, and a button that adds one more after asking for the same. */
 const LearningCard = () => {
   const { t } = useTranslation(settingsText);
   const names = useTranslation(learning);
@@ -202,8 +200,6 @@ const TenseChoice = ({
   );
 };
 
-/** The form that adds a language: which one, the level, and the quiz tenses (the level's until
-    some are ticked by hand). */
 const AddLanguage = ({ choices, onDone }: { choices: Language[]; onDone: () => void }) => {
   const { t } = useTranslation(settingsText);
   const names = useTranslation(learning);

@@ -1,6 +1,5 @@
 import { common, useTranslation } from '@/shared/i18n';
 
-// A word's transcription, shown right after the French.
 const Transcription = ({ tr }: { tr: string }) => {
   const { t } = useTranslation(common);
   return (

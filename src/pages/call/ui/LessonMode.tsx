@@ -50,7 +50,6 @@ const CALL_TABS = ['lesson', 'activities'] as const;
 type CallTab = (typeof CALL_TABS)[number];
 const TAB_KEY = 'call:tab';
 
-// Today's date in UTC, the same for everyone wherever they are.
 const utcDay = () => new Date().toISOString().slice(0, 10);
 const readCallTab = (): CallTab => CALL_TABS.find((tab) => tab === loadText(TAB_KEY)) ?? 'lesson';
 

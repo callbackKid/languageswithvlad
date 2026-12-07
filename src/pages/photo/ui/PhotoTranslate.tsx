@@ -17,7 +17,6 @@ const LAST_KEY = 'photo:translate:last';
 // long side in pixels: sharp enough to read book print or signs without hitting upload limits
 const MAX_SIDE = 2000;
 
-// Translates text directly from a photo into the chosen language, showing original and translation side by side.
 const PhotoTranslate = ({ hasClaude }: { hasClaude: boolean }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);

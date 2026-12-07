@@ -62,8 +62,6 @@ const DueLine = ({ docText }: { docText: string }) => {
   return <span className={styles['homework-due']}>{label}</span>;
 };
 
-/** A round on one lesson's words: a quiz, or gap sentences. The lesson is prepared first if this
-    device doesn't have it yet. */
 const WordsExercise = ({
   lesson,
   gaps,
@@ -200,8 +198,6 @@ const VerbsExercise = ({
   );
 };
 
-/** The homework the teacher wrote in the newest lesson, as a checklist on Home. Each task opens
-    its exercise when the app has one; finishing it ticks the task. */
 const HomeworkCard = ({
   homework,
   lessons,
@@ -217,7 +213,6 @@ const HomeworkCard = ({
   hasClaude: boolean;
   docId: string;
   docText: string;
-  // whether the server can write to the document, for the report
   canWrite: boolean;
 }) => {
   const { t } = useTranslation(homeworkText);

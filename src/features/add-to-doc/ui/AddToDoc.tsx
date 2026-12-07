@@ -8,7 +8,6 @@ import { Button, Select } from '@/shared/ui/controls';
 
 import styles from './AddToDoc.module.css';
 
-// Where new lessons go: the connected document, the lesson number to use next, and whether the server can write.
 export interface DocTarget {
   docId: string;
   nextLessonNumber: number;
@@ -36,7 +35,6 @@ const AddToDoc = ({
   lines: string[];
   // the document's lessons, oldest first, offered as places for the lines besides a new lesson
   lessons?: Lesson[];
-  // the key of the lesson picked at first, instead of a new lesson
   defaultLesson?: string;
 }) => {
   const { t, locale } = useTranslation(common);

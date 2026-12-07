@@ -205,7 +205,6 @@ const readVerbs = (text: string): { verbs: string[]; tenses: Tense[] } => {
   return { verbs, tenses };
 };
 
-// What one item asks for.
 export const readItem = (text: string): HomeworkItem => {
   const reference = LESSON_REFERENCE.exec(text.normalize('NFC'));
   const lessonNumber = Number(reference?.[1] ?? reference?.[2]) || undefined;
@@ -287,7 +286,6 @@ const taskText = (text: string) =>
 // Whether two texts are the same homework task ("Mots de la leçon 1." = "mots de la leçon 1").
 export const sameTask = (first: string, second: string) => taskText(first) === taskText(second);
 
-// Whether a task is among the ticked ones, however its text was copied.
 export const isTaskDone = (done: string[], task: string) =>
   done.some((item) => sameTask(item, task));
 

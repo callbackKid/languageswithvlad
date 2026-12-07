@@ -55,7 +55,6 @@ const addTo = (
   rowsById.set(id, row);
 };
 
-// Lowest accuracy first, leaving out topics with too few answers to judge.
 const weakest = (rowsById: Map<string, Row>) =>
   [...rowsById.values()]
     .filter((row) => row.total >= MIN_ANSWERS)
@@ -89,7 +88,6 @@ const RankList = ({ title, rows }: { title: string; rows: Row[] }) => {
   );
 };
 
-// The Stats page: words learned, right answers, progress per lesson, weak topics and common mistakes.
 const Stats = ({
   bank,
   lessons,
@@ -134,7 +132,6 @@ const Stats = ({
         countsByLesson.set(word.lesson, { total: 1, learned: learnedWord });
       }
     }
-    // only the languages the student learns (Settings)
     const stats = Object.values(progress.words).filter((stat) =>
       isStudied(stat.language, settings)
     );
@@ -147,7 +144,6 @@ const Stats = ({
       Object.values(progress.forms).reduce((sum, formStat) => sum + formStat.wrong, 0);
     const hard = stats.filter((stat) => stat.hard).length;
 
-    // Per-lesson progress: words learned out of the lesson's words.
     const perLesson = bank.lessons.flatMap((lesson) => {
       const counts = countsByLesson.get(lesson.key);
       return lesson.ready && counts
@@ -155,7 +151,6 @@ const Stats = ({
         : [];
     });
 
-    // Weak topics: accuracy by lesson, by kind of word and by tense.
     const byLesson = new Map<string, Row>(),
       byKind = new Map<string, Row>(),
       byTense = new Map<string, Row>();

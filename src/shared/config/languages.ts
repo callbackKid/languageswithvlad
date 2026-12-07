@@ -56,7 +56,6 @@ export const COMPOUND_PAST: Partial<Record<VerbLanguage, Tense>> = {
   it: 'passato prossimo',
 };
 export const VERB_LANGUAGES = Object.keys(TENSES_BY_LANGUAGE) as VerbLanguage[];
-// Whether a language has verb tables (every one but English).
 export const isVerbLanguage = (language: Language | undefined): language is VerbLanguage =>
   VERB_LANGUAGES.some((verbLanguage) => verbLanguage === language);
 /** The language a tense belongs to: "Perfekt" → German. Takes a plain string too, as saved progress

@@ -32,7 +32,6 @@ export interface HomeworkTask {
   meaning: string;
 }
 
-// An exercise from the student's book, copied into the lesson.
 export interface BookExercise {
   title: string;
   instructions: string;

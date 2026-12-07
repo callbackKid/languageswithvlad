@@ -141,7 +141,6 @@ export const insertIntoLesson = async (
   return true;
 };
 
-// Adds text at the very end of a Google Doc.
 export const appendToDoc = async (documentId: string, text: string): Promise<void> => {
   const account = serviceAccount();
   if (!account) {

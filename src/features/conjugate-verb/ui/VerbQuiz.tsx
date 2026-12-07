@@ -14,7 +14,6 @@ const makeQuiz = (conjugations: Conjugation[]): FormQuestion[] => {
   return shuffle(conjugations.flatMap((conjugation) => verbForms(conjugation))).slice(0, 10);
 };
 
-// Quick 10-question verb conjugation quiz drawn from the loaded tables.
 const VerbQuiz = ({
   conjugations,
   onClose,
@@ -42,7 +41,6 @@ const VerbQuiz = ({
     </ExerciseHead>
   );
   const question = questions[index];
-  // past the last question: the round is over
   if (!question) {
     return (
       <div className="ex">

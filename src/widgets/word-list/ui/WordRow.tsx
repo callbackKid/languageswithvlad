@@ -29,7 +29,6 @@ const LearnProgress = ({ word }: { word: Word }) => {
   );
 };
 
-// One selectable vocabulary row with speech, star, optional progress dots, and optional removal.
 const WordRow = ({
   word,
   picked,

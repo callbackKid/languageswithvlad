@@ -51,7 +51,6 @@ const VOCABULARY_THEME_LIST: readonly { id: VocabularyThemeId; level: TestLevel 
   { id: 'v_collocations_false_friends', level: 'B1' },
 ];
 
-// Ordered syllabus metadata for one test kind (A1, then A2, then B1).
 export const themesForKind = (kind: TestKind): ThemeMeta[] => {
   if (kind === 'grammar') {
     return GRAMMAR_THEME_LIST.map((entry) => ({ ...entry, kind: 'grammar' }));

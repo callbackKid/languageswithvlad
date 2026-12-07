@@ -85,7 +85,6 @@ const KEY_WORDS_SHOWN = 5;
 // a semicolon would split a task in two (homeworkItems)
 const oneTask = (text: string) => text.replace(/;/g, ',').replace(/\s+/g, ' ').trim();
 
-// The homework block for a lesson, from Claude's reply and the lesson's words.
 export const homeworkBlock = ({
   raw,
   lessonNumber,
@@ -138,5 +137,4 @@ export const homeworkBlock = ({
   return [`${phrases.label}:`, ...tasks.map((task) => `- ${task}`)].join('\n');
 };
 
-// "Devoirs", "Homework", …: the label a homework block starts with in a language.
 export const homeworkLabel = (language: Language) => PHRASES[language].label;

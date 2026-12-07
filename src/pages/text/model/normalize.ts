@@ -5,7 +5,6 @@ import { asText } from '@/shared/lib/util';
 
 import { type ReaderText, type TextStudy } from './types';
 
-// A pasted text as saved on the device, with what Claude made of it; null when it has no text.
 export const normalizeReaderText = (raw: unknown): ReaderText | null => {
   const data = asObject(raw);
   const id = asText(data.id);
@@ -54,7 +53,6 @@ export const normalizeTranslation = (
   return { paragraphs, language: LANGUAGES.find((code) => code === data.language) ?? null };
 };
 
-// Words, questions and statements built from a text, with the text's language.
 export const normalizeStudy = (
   raw: unknown,
   savedLanguage?: Language

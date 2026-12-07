@@ -17,7 +17,6 @@ export interface TelegramPhoto {
   data: string;
 }
 
-// Whether the bot token and the chat are set, so feedback can reach the teacher's Telegram.
 export const telegramConfigured = (): boolean => {
   return !!(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
 };
@@ -46,7 +45,6 @@ const photoFile = (photo: TelegramPhoto) =>
   new Blob([Buffer.from(photo.data, 'base64')], { type: photo.mediaType || 'image/jpeg' });
 const fileName = (index: number) => `screenshot-${index + 1}.jpg`;
 
-// Sends one message, without photos, to the teacher's chat.
 export const sendText = async (text: string): Promise<void> => {
   const body = new FormData();
   body.set('text', text.slice(0, MAX_TEXT));

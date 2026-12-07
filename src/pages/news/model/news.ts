@@ -15,7 +15,6 @@ export interface NewsItem {
   languages?: Language[];
 }
 
-// The News page's tabs: new and improved features, and bug fixes.
 export const NEWS_TABS = ['new', 'fixed'] as const;
 export type NewsTab = (typeof NEWS_TABS)[number];
 // Whose news the teacher reads; a student always gets the students' news.

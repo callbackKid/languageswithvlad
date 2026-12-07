@@ -29,7 +29,6 @@ import { useAppHealth } from './model/useAppHealth';
 import { useDocumentSync } from './model/useDocumentSync';
 import TooltipLayer from './TooltipLayer';
 
-// The whole app: the top bar, the menu and the page of the current address.
 const App = ({ initialDocId }: { initialDocId: string | null }) => {
   const { t } = useTranslation(app);
   const settings = useSettings();

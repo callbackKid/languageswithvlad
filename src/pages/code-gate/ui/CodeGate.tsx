@@ -5,7 +5,6 @@ import styles from '@/shared/ui/ConnectForm.module.css';
 import { Button, Input } from '@/shared/ui/controls';
 import LanguagePicker from '@/shared/ui/LanguagePicker';
 
-// Asks for the class code once, when the server wants one (APP_ACCESS_CODE).
 const CodeGate = ({ onDone, onClear }: { onDone: (code: string) => void; onClear: () => void }) => {
   const { t } = useTranslation(app);
   const [code, setCode] = useState('');

@@ -42,7 +42,6 @@ export type Params = Record<string, string | number>;
 /* The chosen language lives here and in the browser, so every component sees the same one
    and changing it re-renders them all. */
 const STORAGE_KEY = 'ui-language';
-// Whether a value is one of the interface languages (a saved or typed one is checked with it).
 export const isUiLanguage = (value: unknown): value is UiLanguage =>
   UI_LANGUAGES.some((language) => language.id === value);
 
@@ -67,9 +66,8 @@ if (typeof document !== 'undefined') {
   document.documentElement.lang = current;
 }
 
-// Loads the initial UI language catalog before the app renders.
 export const prepareUiLanguage = () => loadInterfaceCatalog(current);
-// Localized fallback message shown if the initial language catalog fails to load.
+
 export const getUiStartupError = () => startupErrors[current];
 
 let languageRequest = 0;
@@ -97,7 +95,6 @@ const subscribe = (listener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
-// The interface language; the component re-renders when it changes.
 export const useUiLanguage = () => useSyncExternalStore(subscribe, getUiLanguage, getUiLanguage);
 
 /**
@@ -214,7 +211,6 @@ export const translator = <Keys extends string>(
   return created;
 };
 
-// The texts of one area in the chosen language; the component re-renders when it changes.
 export const useTranslation = <Keys extends string>(messages: Messages<Keys>): Translator<Keys> => {
   return translator(messages, useUiLanguage());
 };

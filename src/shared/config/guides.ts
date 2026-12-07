@@ -48,5 +48,4 @@ const GUIDE_LIST = [
 export type GuideId = (typeof GUIDE_LIST)[number]['id'];
 export const GUIDES: readonly (Guide & { id: GuideId })[] = GUIDE_LIST;
 
-// The Tutorial, opened at one card.
 export const guidePath = (id: GuideId) => `/tutorial#guide-${id}`;

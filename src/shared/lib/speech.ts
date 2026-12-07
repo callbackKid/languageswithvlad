@@ -38,7 +38,6 @@ const RATES: Record<SpeechSpeed, number> = { normal: 1, slow: 0.55 };
 
 const voiceLanguage = (locale: string) => locale.toLowerCase().split(/[-_]/)[0];
 
-// The browser's voice for a language, if it has one.
 const voiceFor = (language: UiLanguage): SpeechSynthesisVoice | undefined => {
   const locale = LOCALES[language];
   const voices = window.speechSynthesis.getVoices();
@@ -78,7 +77,6 @@ const setProblem = (next: SpeechProblem | null) => {
 
 // For useSyncExternalStore: the current problem, and a way to hear when it changes.
 export const getSpeechProblem = () => problem;
-// Subscribes to speech synthesis problem changes for useSyncExternalStore.
 export const subscribeSpeechProblem = (listener: () => void) => {
   problemListeners.add(listener);
   return () => {

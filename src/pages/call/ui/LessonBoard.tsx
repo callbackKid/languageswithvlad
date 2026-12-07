@@ -15,8 +15,6 @@ const RELEASE_AFTER = 1000;
 
 const BoardCanvas = lazy(() => import('./BoardCanvas'));
 
-/** A drawing board for the lesson: write, draw, paste pictures. With sharing set up, the teacher
-    and the student draw on the same board live; it is also saved on each device for each day. */
 const LessonBoard = ({
   storageKey,
   room,
@@ -30,7 +28,6 @@ const LessonBoard = ({
 }) => {
   const { t, language } = useTranslation(call);
   const settings = useSettings();
-  // the theme chosen in Settings, or the system's
   const dark = isDark(settings);
   const [peers, setPeers] = useState<BoardPeer[]>([]);
   // without Supabase, development builds still share between tabs of one browser
@@ -40,7 +37,6 @@ const LessonBoard = ({
   const handle = useRef<BoardHandle | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
-  // Clear the board was pressed: the question at the top of the card asks first
   const [isAskingToClear, setAskingToClear] = useState(false);
 
   useEffect(() => {

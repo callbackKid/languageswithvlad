@@ -37,7 +37,6 @@ export interface GameRecord {
   lessonKey: string;
 }
 const recordsKey = (docId: string) => `game-records:${docId}`;
-// The records table of a document, each record checked.
 export const readRecords = (docId: string): GameRecord[] =>
   asList(load<unknown>(recordsKey(docId)), (raw) =>
     asFields(raw, {
@@ -70,7 +69,6 @@ export const gameWords = (lessons: Lesson[], bank: Bank, hasClaude: boolean): Wo
   ];
 };
 
-// The best rounds on this device, best first.
 export const RecordsTable = ({
   records,
   highlight,
@@ -115,8 +113,6 @@ type ChoiceItem = Extract<QuizItem, { kind: 'pick-ru' | 'pick-fr' }>;
 const isChoice = (item: QuizItem | undefined): item is ChoiceItem =>
   item?.kind === 'pick-ru' || item?.kind === 'pick-fr';
 
-/** A round against the clock: choice questions, points for a right answer and more for a fast
-    one, and the records table at the end. Made for the shared screen during the lesson. */
 const QuizGame = ({
   words,
   pool,

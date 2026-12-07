@@ -20,7 +20,6 @@ import styles from './LessonExtrasTabs.module.css';
 /* The lesson's Grammar, Homework and Book exercises tabs. What they show comes from one reading
    of the lesson by Claude (LessonView keeps it), explained in the interface language. */
 
-// The grammar points to revise, each with a round of practice sentences.
 export const GrammarTab = ({ extras }: { extras: LessonExtras }) => {
   const { t } = useTranslation(paper);
   const [practising, setPractising] = useState<GrammarRule | null>(null);
@@ -80,7 +79,6 @@ export const GrammarTab = ({ extras }: { extras: LessonExtras }) => {
   );
 };
 
-// The homework, ticked off on this device.
 export const HomeworkTab = ({
   tasks,
   storageKey,
@@ -141,7 +139,6 @@ export const HomeworkTab = ({
   );
 };
 
-// The exercises from the student's book that are in the lesson, and a way to add more.
 export const BookTab = ({
   extras,
   docId,

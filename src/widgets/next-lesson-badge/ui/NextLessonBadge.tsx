@@ -66,7 +66,6 @@ const NextLessonBadge = ({ text, action }: { text: string; action?: ReactNode })
       { role: 'status', title: t('liveSync') }
     );
   }
-  // "today", "tomorrow" or "Sun 22 Nov", in the viewer's own calendar
   const days = daysBetween(now, lesson.start);
   let day: string;
   if (days === 0) {

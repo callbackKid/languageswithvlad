@@ -4,7 +4,6 @@
 const DAY = 24 * 60 * 60 * 1000;
 const pad = (value: number) => String(value).padStart(2, '0');
 
-// The moment a local day starts, as a timestamp.
 export const startOfDay = (date: Date): number =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
 

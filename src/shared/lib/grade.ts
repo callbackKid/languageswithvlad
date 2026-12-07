@@ -32,7 +32,6 @@ const variants = (answer: string): string[] => {
   return [...variants(before + after), ...variants(before + match[1] + after)];
 };
 
-// How close a typed answer is: right, right but for the accents, wrong, or not answered.
 export const grade = (input: string, answer: string, pronoun = ''): Grade => {
   const typed = normalize(input);
   // only a blank field is empty; an answer of only punctuation ("?" for "I don't know") is wrong,

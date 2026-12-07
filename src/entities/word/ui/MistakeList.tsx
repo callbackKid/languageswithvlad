@@ -5,7 +5,6 @@ import { type FormStat, type WordStat } from '../model/progress';
 import styles from './MistakeList.module.css';
 import Transcription from './Transcription';
 
-// Missed words and verb forms with how often each was missed.
 const MistakeList = ({ words = [], forms = [] }: { words?: WordStat[]; forms?: FormStat[] }) => {
   const { t } = useTranslation(common);
   const translationOf = useTranslationLanguage();

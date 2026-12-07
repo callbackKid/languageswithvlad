@@ -14,7 +14,6 @@ import { normalizeGaps } from '../model/normalize';
 import { type GapItem } from '../model/types';
 import styles from './GapFill.module.css';
 
-// Fill the gap with the lesson's words: sentences Claude writes around them.
 const GapFill = ({
   words,
   onClose,
@@ -38,7 +37,6 @@ const GapFill = ({
       language={language}
       waiting={t('writingSentences')}
       load={() => {
-        // key words (★) are always among the words sent
         const sample = keyWordsFirst(shuffle(startingWords))
           .slice(0, 24)
           .map((word) => ({ fr: word.fr, ru: word.ru }));
@@ -78,7 +76,6 @@ export const GapRound = ({
 }: {
   title: string;
   language: Language;
-  // shown while the sentences are being written
   waiting: string;
   load: () => Promise<unknown>;
   onAnswer?: (item: GapItem, right: boolean) => void;
@@ -86,7 +83,6 @@ export const GapRound = ({
   explain?: (item: GapItem) => ReactNode;
   onClose: () => void;
   onRestart: () => void;
-  // called once when the round is over
   onRoundEnd?: () => void;
 }) => {
   const { t } = useTranslation(exercises);
@@ -151,7 +147,6 @@ export const GapRound = ({
     );
   }
   const item = items[index];
-  // past the last sentence: the round is over
   if (!item) {
     return (
       <div className="ex">

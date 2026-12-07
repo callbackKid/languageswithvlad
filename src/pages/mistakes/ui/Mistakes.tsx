@@ -11,7 +11,6 @@ import PageHead from '@/shared/ui/PageHead';
 
 import styles from './Mistakes.module.css';
 
-// The words and verb forms missed most often, and a quiz on just those.
 const Mistakes = ({ bank }: { bank: Bank }) => {
   const { t } = useTranslation(pages);
   const progress = useProgress();

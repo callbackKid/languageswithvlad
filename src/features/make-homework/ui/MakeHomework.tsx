@@ -30,8 +30,6 @@ const DEFAULT_TRANSLATE_SENTENCES = 4;
 // The language of the sentences to translate the teacher chose last, kept on this device.
 const TRANSLATE_TO_KEY = 'homework:translate-to';
 
-/** The teacher's last choice when it is still one of the languages, their own translation
-    language otherwise. */
 const savedTranslateTo = (): UiLanguage => {
   return asUiLanguage(load<unknown>(TRANSLATE_TO_KEY)) ?? getSettings().translateTo;
 };
@@ -52,11 +50,9 @@ const MakeHomework = ({
   hasClaude,
 }: {
   lesson: Lesson;
-  // the lesson's words, key words (★) marked
   words: Word[];
   language: Language;
   docId: string;
-  // whether the server can write to this document
   docWriter: boolean;
   hasClaude: boolean;
 }) => {

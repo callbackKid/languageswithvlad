@@ -15,7 +15,6 @@ import PhotoWords from './PhotoWords';
 const MODES = ['underlined', 'handwritten', 'textbook', 'translate'] as const;
 type Mode = (typeof MODES)[number];
 
-// Everything that starts from paper: underlined words in a book, handwritten lesson notes, a textbook chapter, or photo translation.
 const PhotoSection = ({
   hasClaude,
   target,
@@ -23,7 +22,6 @@ const PhotoSection = ({
 }: {
   hasClaude: boolean;
   target: DocTarget;
-  // the underlined words can go under one of them
   lessons: Lesson[];
 }) => {
   const { t } = useTranslation(paper);

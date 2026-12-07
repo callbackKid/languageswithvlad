@@ -28,7 +28,6 @@ const DEFAULT_COUNT = 8;
 // the longest grammar point; keep in step with MAX_GRAMMAR_LENGTH in api/analyze.ts
 const MAX_GRAMMAR_LENGTH = 200;
 
-// The saved exercise, checked; null when there is none or it can't be used.
 const readLast = (): MadeExercise | null =>
   loadChecked(LAST_KEY, (raw) => {
     try {
@@ -51,7 +50,6 @@ const MakeExercise = ({
   lessonNumber,
 }: {
   language: Language;
-  // the newest lesson's words, the ones the exercise can practise
   words: string[];
   lessonNumber: number | null;
 }) => {

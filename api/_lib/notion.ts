@@ -25,7 +25,6 @@ export const NOTION_ID = /^notion-([0-9a-f]{32})$/;
 // Ends up as the error code the app translates (notion_not_shared and so on).
 export class NotionError extends HttpError {}
 
-// Whether NOTION_TOKEN is set, so Notion pages can be read.
 export const notionConfigured = (): boolean => {
   return !!process.env.NOTION_TOKEN;
 };
@@ -256,7 +255,6 @@ const tidy = (lines: string[]) =>
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
-// The page (or database of lessons) as { title, text }.
 export const readNotion = async (id: string): Promise<{ title: string; text: string }> => {
   const reader = new Reader();
   try {
@@ -289,8 +287,6 @@ const paragraph = (text: string, type = 'paragraph') => ({
   [type]: { rich_text: [{ type: 'text', text: { content: text.slice(0, MAX_TEXT_RUN) } }] },
 });
 
-// Adds a lesson: under the page's last block, or as a new row when the link is a database of lessons.
-// The one line a top-level block shows: a sub-page's title, or its text.
 const blockLine = (block: Block): string => {
   if (block.type === 'child_page') {
     return (block.child_page as { title?: string }).title ?? '';

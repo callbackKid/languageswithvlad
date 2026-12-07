@@ -18,9 +18,6 @@ import {
 } from '../model/news';
 import styles from './News.module.css';
 
-/** What changed in the app, by day: new features and fixes on two tabs, for one of the student's
-    languages (the news about every language stays), and for the teacher, by audience. Opening
-    the page clears the dot next to News in the menu. */
 const News = ({ onSeen }: { onSeen: () => void }) => {
   const { t, language: uiLanguage, locale } = useTranslation(newsText);
   const sectionNames = useTranslation(app);

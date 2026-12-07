@@ -16,8 +16,6 @@ const asWord = (item: PhotoItem): Word => ({
   language: item.language ?? 'fr',
 });
 
-/** Words and phrases the student marked (on a photo or in a pasted text), each with its
-    translation in context, dictionary form, tense and a short explanation. */
 const WordNotesTable = ({
   items,
   firstColumn,

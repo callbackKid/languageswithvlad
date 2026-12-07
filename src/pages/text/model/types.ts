@@ -1,7 +1,6 @@
 import { type PhotoItem, type Word } from '@/entities/word';
 import { type Language } from '@/shared/config';
 
-// What Claude builds from a pasted text: words worth learning, questions, true-or-false statements.
 export interface TextStudy {
   title: string;
   words: Word[];
@@ -9,7 +8,6 @@ export interface TextStudy {
   statements: { text: string; ru: string; correct: boolean; why: string }[];
 }
 
-// A text the student pasted to read: an article, a story, a post.
 export interface ReaderText {
   id: string;
   title: string;

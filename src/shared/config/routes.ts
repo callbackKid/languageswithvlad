@@ -80,5 +80,4 @@ export const parsePath = (path: string): { section: Section; lessonKey: string |
   }
 };
 
-// The address of one lesson's page.
 export const lessonPath = (key: string) => '/lessons/' + encodeURIComponent(key);

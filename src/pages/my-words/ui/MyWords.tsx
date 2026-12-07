@@ -7,7 +7,6 @@ import { followLink, hrefFor } from '@/shared/lib/router';
 import PageHead from '@/shared/ui/PageHead';
 import { WordsTab } from '@/widgets/word-list';
 
-// The student's list of unfamiliar words: starred by hand or missed in an exercise.
 const MyWords = ({ hasClaude }: { hasClaude: boolean }) => {
   const { t, rich, locale } = useTranslation(pages);
   const names = useTranslation(learning);

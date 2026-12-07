@@ -67,7 +67,6 @@ const savedCards = (): Record<string, SavedCard> => {
   );
 };
 
-// The card Claude wrote for this selection in this sentence, in translation, checked; null when there is none.
 export const readWordCard = (
   selection: string,
   context: string,
@@ -77,7 +76,6 @@ export const readWordCard = (
   return saved ? normalizeWordCard(saved.card, selection) : null;
 };
 
-// Keeps a card made in translation, dropping the oldest beyond MAX_CARDS.
 export const saveWordCard = (
   selection: string,
   context: string,
@@ -114,7 +112,6 @@ export interface CardFound {
   source: string;
 }
 
-// Asks the menu to open on a word.
 export const lookUp = (detail: LookUp) =>
   window.dispatchEvent(new CustomEvent(LOOK_UP_EVENT, { detail }));
 

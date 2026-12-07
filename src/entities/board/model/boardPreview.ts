@@ -51,7 +51,6 @@ const previewKey = (key: string, dark: boolean) => [key, dark ? 'dark' : 'light'
 
 type Preview = { revision: string; image: Blob };
 
-// Reads a cached light/dark preview image for the given board revision from IndexedDB.
 export const readBoardPreview = async (
   key: string,
   revision: string,
@@ -86,7 +85,6 @@ export const writeBoardPreview = async (
   });
 };
 
-// Renders and caches both light and dark preview blobs for a saved board scene.
 export const updateBoardPreviews = async (
   key: string,
   scene: string,

@@ -9,7 +9,6 @@ export interface NoteProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
 }
 
-// Inline banner for hints, warnings and errors.
 const Note = ({ tone = 'info', className, children, ...rest }: NoteProps) => (
   <div className={['note', tone, className].filter(Boolean).join(' ')} {...rest}>
     {children}

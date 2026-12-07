@@ -27,7 +27,6 @@ const CrosswordWidget = lazy(() =>
 const ROUND = 10;
 const FORMS = 2;
 
-// The landing page: a round of random questions from every lesson, weighted towards what the student doesn't know yet.
 const Home = ({
   bank,
   lessons,

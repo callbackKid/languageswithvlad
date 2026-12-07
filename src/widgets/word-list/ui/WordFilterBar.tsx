@@ -4,7 +4,6 @@ import { Button, Input, Select } from '@/shared/ui/controls';
 import { type WordGroup } from '../model/wordGroups';
 import styles from './WordsTab.module.css';
 
-// Selection, search filter and semantic group filter controls above the word list.
 const WordFilterBar = ({
   filter,
   groups,

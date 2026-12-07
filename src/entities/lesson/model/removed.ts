@@ -59,14 +59,11 @@ const removeFrom = (kind: RemovedKind, lessonKey: string, key: string) => {
   publish({ ...current, [kind]: { ...current[kind], [lessonKey]: [...list, key] } });
 };
 
-// Takes a word out of its lesson's list.
 export const removeWord = (lessonKey: string, fr: string) =>
   removeFrom('words', lessonKey, wordKey(fr));
-// Takes a verb out of its lesson's list.
 export const removeVerb = (lessonKey: string, infinitive: string) =>
   removeFrom('verbs', lessonKey, verbKey(infinitive));
 
-// Puts every word, or every verb, taken out of these lessons back.
 export const restore = (kind: RemovedKind, lessonKeys: string[]) => {
   const lists = { ...current[kind] };
   for (const lessonKey of lessonKeys) {
@@ -75,7 +72,6 @@ export const restore = (kind: RemovedKind, lessonKeys: string[]) => {
   publish({ ...current, [kind]: lists });
 };
 
-// How many words, or verbs, were taken out of these lessons.
 export const removedCount = (removed: Removed, kind: RemovedKind, lessonKeys: string[]) =>
   lessonKeys.reduce((sum, lessonKey) => sum + (removed[kind][lessonKey]?.length ?? 0), 0);
 
@@ -103,5 +99,4 @@ const subscribe = (listener: () => void) => {
 };
 // For code outside React (lessonWords).
 export const getRemoved = () => current;
-// What was taken out of the lessons; the component re-renders when that changes.
 export const useRemoved = () => useSyncExternalStore(subscribe, getRemoved, getRemoved);

@@ -5,7 +5,7 @@ import { asLevel, checkAccess, checkRateLimit, fail, onlyPost, text } from './_l
 import { asExplainLanguage, asLanguage, discussionPrompt } from './_lib/prompts.js';
 
 // A topic or grammar point is a few words ("the TV series Dexter"). Keep in step with
-// MAX_TOPIC_LENGTH in src/widgets/discussion/ui/Discuss.tsx.
+// MAX_TOPIC_LENGTH in src/widgets/discussion/model/topics.ts.
 const MAX_TOPIC_LENGTH = 120;
 // the longest answer, in tokens: the question, follow-ups, words and the grammar rule
 const DISCUSSION_TOKENS = 5000;

@@ -38,9 +38,6 @@ const loadJitsi = (appId: string): Promise<void> => {
   });
 };
 
-/** A Jitsi video call running inside the page (JaaS IFrame API). The server signs a token for the
-    room, with the teacher as its moderator; the call ends when the person leaves it in Jitsi,
-    presses Leave, or leaves lesson mode. */
 const JitsiCall = ({
   appId,
   room,

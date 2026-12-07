@@ -14,7 +14,6 @@ import styles from './Practice.module.css';
 // Bound the number of rows rendered for large lesson histories.
 const WORDS_PER_PAGE = 50;
 
-// Every exercise, run on the words and verbs of all lessons or the ones picked.
 const Practice = ({ bank, hasClaude }: { bank: Bank; hasClaude: boolean }) => {
   const { t } = useTranslation(pages);
   const appText = useTranslation(app);

@@ -7,7 +7,6 @@ import { createHmac } from 'node:crypto';
 
 const base64url = (value: string | Buffer) => Buffer.from(value).toString('base64url');
 
-// Whether the Zoom SDK key and secret are set, so Zoom calls can run inside the app.
 export const zoomConfigured = (): boolean => {
   return !!(process.env.ZOOM_SDK_KEY && process.env.ZOOM_SDK_SECRET);
 };

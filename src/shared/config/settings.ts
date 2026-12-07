@@ -27,7 +27,6 @@ export const DAILY_GOALS = [10, 20, 30, 50] as const;
 // Sections that can't be hidden: the way back to everything else.
 export const ALWAYS_SHOWN: Section[] = ['home'];
 
-// The tabs of a lesson page, in their order.
 export const LESSON_TABS = [
   'words',
   'verbs',
@@ -178,7 +177,6 @@ if (typeof window !== 'undefined') {
 // The settings, for code outside React.
 export const getSettings = () => current;
 
-// Changes some settings, saves them and applies the theme.
 export const updateSettings = (changes: Partial<Settings>) => {
   current = sanitize({ ...current, ...changes }, current.translateTo);
   save(KEY, current);
@@ -190,9 +188,7 @@ const subscribe = (listener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
-// The settings; the component re-renders when they change.
 export const useSettings = () => useSyncExternalStore(subscribe, getSettings, getSettings);
 
-// Whether a word in this language should appear in exercises.
 export const isStudied = (language: Language | undefined, settings: Settings = current) =>
   settings.studying.includes(language ?? 'fr');

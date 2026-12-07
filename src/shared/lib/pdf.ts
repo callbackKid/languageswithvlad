@@ -17,7 +17,6 @@ const loadPdf = async (file: File) => {
   };
 };
 
-// How many pages a PDF has, read in the browser.
 export const pdfPageCount = async (file: File): Promise<number> => {
   return (await loadPdf(file)).source.getPageCount();
 };

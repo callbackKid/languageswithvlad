@@ -6,7 +6,6 @@ import Speak from '@/shared/ui/Speak';
 
 import { type Form } from '../model/types';
 
-// One tense of a verb as a table: person and form, each form read aloud with 🔊.
 const ConjugationTable = ({ rows, language }: { rows: Form[]; language: Language }) => {
   return (
     <table className="conj" lang={language}>

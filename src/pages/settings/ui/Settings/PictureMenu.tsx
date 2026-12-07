@@ -6,15 +6,12 @@ import { Button, IconButton, Input } from '@/shared/ui/controls';
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
-/** The profile picture with a pencil on its corner. With a picture, the pencil opens a menu
-    (upload another, remove it); without one, it opens the file picker straight away. */
 const PictureMenu = ({
   children,
   hasPicture,
   onFile,
   onRemove,
 }: {
-  // the picture itself
   children: ReactNode;
   hasPicture: boolean;
   onFile: (file: File) => void;

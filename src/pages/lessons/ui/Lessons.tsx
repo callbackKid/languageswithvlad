@@ -28,7 +28,6 @@ const FOLD_ICONS = {
   row: { open: 'M4 10l4-4 4 4', folded: 'M4 6l4 4 4-4' },
 } as const;
 
-// An icon for the list's round buttons, in the text colour.
 const ListIcon = ({ path }: { path: string }) => {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
@@ -44,8 +43,6 @@ const ListIcon = ({ path }: { path: string }) => {
   );
 };
 
-/** Lesson history: one tab with the lessons, oldest to newest, and the open one beside them; the
-    other with every downloaded lesson's words and verbs together (Practice). */
 const Lessons = ({
   tab,
   lessons,
@@ -65,22 +62,18 @@ const Lessons = ({
   bank: Bank;
   docId: string;
   hasClaude: boolean;
-  // whether the server can write to the lesson document
   canWrite: boolean;
 }) => {
   const { t, locale } = useTranslation(app);
   const shortDateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
   const listText = useTranslation(lessonsText);
   const downloadedLabel = listText.t('downloaded');
-  // on a wide screen: the list as a column or a row, open or folded (a phone always shows a row)
   const [listView, setListView] = useState<LessonListView>(readListView);
   const [isListOpen, setListOpen] = useState(readListOpen);
   const currentLessonKey = lesson?.key ?? null;
-  // lessons whose words are prepared and kept on this device (the Downloaded lessons tab)
   const downloaded = new Set(bank.lessons.filter((info) => info.ready).map((info) => info.key));
   // re-renders the list when a task is ticked, so a badge counts down or goes at once
   useHomeworkDone();
-  // a downloaded lesson's homework tasks not ticked yet, for its red badge
   const homeworkBadge = (listed: Lesson): { left: number; label: string } | null => {
     if (!downloaded.has(listed.key)) {
       return null;

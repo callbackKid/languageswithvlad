@@ -19,7 +19,6 @@ export interface VerbSection {
   verbs: VerbRef[];
 }
 
-// A lesson's verb list with optional A–Z / by-group sorting and inline removal confirmation.
 const VerbList = ({
   sections,
   hasGroups,
@@ -44,7 +43,6 @@ const VerbList = ({
   onRemove: (verb: VerbRef) => void;
 }) => {
   const { t } = useTranslation(exercises);
-  // the verb whose ✕ was pressed: its row asks before taking it out
   const [removing, setRemoving] = useState<string | null>(null);
 
   return (

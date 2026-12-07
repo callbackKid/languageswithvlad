@@ -8,20 +8,15 @@ import { Button, Input } from '@/shared/ui/controls';
 
 import styles from './CallBar.module.css';
 
-// the name the call shows, kept on this device for the next lesson
 const NAME_KEY = 'call:name';
 // a name as Zoom shows it, and a meeting passcode (Zoom allows at most 10 characters; room to spare)
 const MAX_NAME_LENGTH = 60;
 const MAX_PASSCODE_LENGTH = 40;
 
-// A call to show in the page: on Jitsi (the app's own) or Zoom inside the page.
 export type JoinedCall =
   | { kind: 'jitsi'; name: string }
   | { kind: 'zoom'; name: string; meetingNumber: string; passcode: string };
 
-/** The way into the lesson's call, one line beside lesson mode's title: a name and Join for a
-    call that runs in the page (Jitsi, or Zoom when the server can sign), Google Meet's ways to
-    open beside the app, or Open in Zoom. While a call runs here, it says so, with Leave. */
 const CallBar = ({
   docText,
   zoomReady,

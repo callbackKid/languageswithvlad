@@ -19,8 +19,6 @@ import styles from './HomeLessonCards.module.css';
 // How long before a lesson the round is offered.
 const AHEAD = 24 * 60 * 60 * 1000;
 
-/** The day before a lesson, on Home: a round on the newest lesson's words and the hard words,
-    so they are fresh for it. Marked done once a round is finished. */
 const PrepareCard = ({
   lesson,
   docText,

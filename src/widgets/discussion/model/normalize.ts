@@ -6,7 +6,6 @@ import { asText } from '@/shared/lib/util';
 
 import { type Discussion } from './types';
 
-// A discussion question and what comes with it; null when the answer has no question.
 export const normalizeDiscussion = (raw: unknown, translatedTo: UiLanguage): Discussion | null => {
   const data = asObject(raw);
   const question = asText(data.question);

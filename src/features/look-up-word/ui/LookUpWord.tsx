@@ -7,7 +7,6 @@ import { Button, Input, Select } from '@/shared/ui/controls';
 import { cleanSelection, lookUp, menuPlace } from '../model/wordActions';
 import styles from './LookUpWord.module.css';
 
-// A word or phrase typed by hand, one that isn't in any text, opened in the word menu.
 const LookUpWord = () => {
   const { t } = useTranslation(wordActions);
   const names = useTranslation(learning);

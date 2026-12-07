@@ -47,7 +47,6 @@ export interface BoardHandle {
   clear: () => void;
 }
 
-// The board itself: saved on this device per day, and shared live when a connection is given.
 const BoardCanvas = ({
   storageKey,
   language,

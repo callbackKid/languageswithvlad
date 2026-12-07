@@ -26,7 +26,7 @@ import {
    - "study": vocabulary, questions and true-or-false statements built from the text;
    - "correct": a written homework answer, its mistakes fixed and explained. */
 
-// Longest text taken at once: a long article. Keep in step with MAX_TEXT_LENGTH in src/pages/text/ui/Reader.tsx.
+// Longest text taken at once: a long article. Keep in step with MAX_TEXT_LENGTH in src/pages/text/model/useReaderTexts.ts.
 const MAX_TEXT_LENGTH = 8000;
 // the longest answer for each action, in tokens: room for its biggest answer, and a cost cap
 const WORD_TOKENS = 2500;

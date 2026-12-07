@@ -22,7 +22,6 @@ const MAX_WORDS = 12;
 const MAX_FORMS = 8;
 const INDENT = '   ';
 
-// The report on everything since the lesson: homework, answers, mistakes, written answers.
 export const buildReport = ({
   lesson,
   homework,
@@ -31,7 +30,6 @@ export const buildReport = ({
   now = new Date(),
 }: {
   lesson: Lesson;
-  // the homework written in that lesson, if any
   homework: Homework | null;
   docId: string;
   progress: Progress;
@@ -62,7 +60,6 @@ export const buildReport = ({
     }
   }
 
-  // answers given since the lesson's day, and the words learned meanwhile
   const answers = Object.entries(progress.days ?? {})
     .filter(([day]) => day >= dayKey(lesson.date))
     .reduce((sum, [, count]) => sum + count, 0);
@@ -97,7 +94,6 @@ export const buildReport = ({
     lines.push(t('reportNoMistakes'));
   }
 
-  // the written answers, as Claude corrected them
   for (const item of homework?.items.filter((candidate) => candidate.kind === 'writing') ?? []) {
     const writing = loadChecked(writingKey(docId, lesson.key, item.text), normalizeWriting);
     if (!writing?.text.trim()) {

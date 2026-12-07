@@ -28,7 +28,6 @@ const LABELS: Record<Language, string> = {
   it: 'Lo sapevi?',
 };
 
-// What's happening, plus a fact about the language that changes every 20 seconds, while the student waits for Claude.
 const WaitingFact = ({
   children,
   language = 'fr',

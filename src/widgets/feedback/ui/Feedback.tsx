@@ -34,7 +34,6 @@ interface Draft {
   contact: string;
 }
 const EMPTY_DRAFT: Draft = { kind: 'bug', message: '', contact: '' };
-// the unsent message kept on this device; only its usable fields
 const asDraft = (raw: unknown): Partial<Draft> => {
   const data = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   const kind = KINDS.find((known) => known === data.kind);
@@ -55,7 +54,6 @@ const browserLine = (): string => {
   return `${navigator.userAgent.slice(0, MAX_BROWSER_LENGTH)} · window ${window.innerWidth}×${window.innerHeight} · ${theme} theme`;
 };
 
-// A "Feedback" button that opens a form: report a bug, suggest a change or write anything, with screenshots. Goes to the teacher's Telegram.
 const Feedback = ({ docTitle }: { docTitle: string }) => {
   const { t } = useTranslation(talk);
   const { t: tc } = useTranslation(common);
@@ -168,7 +166,6 @@ const Feedback = ({ docTitle }: { docTitle: string }) => {
     });
   };
 
-  // a screenshot copied to the clipboard can be pasted straight into the form
   const onPaste = (event: ClipboardEvent) => {
     const files = [...event.clipboardData.files];
     if (files.some((file) => file.type.startsWith('image/'))) {

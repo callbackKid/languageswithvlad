@@ -63,7 +63,6 @@ const GroupExercise = ({
         )
       }
       onClose={onClose}
-      // opened from a word list, like the list's other exercises
       closeLabel={commonText.t('backToWords')}
     />
   );

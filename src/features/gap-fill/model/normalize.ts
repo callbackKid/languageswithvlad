@@ -3,7 +3,6 @@ import { asText, shuffle } from '@/shared/lib/util';
 
 import { type GapItem } from './types';
 
-// Gap sentences with their choices shuffled; throws when there are none.
 export const normalizeGaps = (raw: unknown): GapItem[] => {
   const normalize = (text: string) => text.toLowerCase().replace(/[’']/g, "'").trim();
   const items = asArray(raw)

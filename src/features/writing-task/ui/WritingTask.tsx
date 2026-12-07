@@ -22,7 +22,6 @@ import WaitingFact from '@/shared/ui/WaitingFact';
 
 import styles from './WritingTask.module.css';
 
-// The corrected text with every fix marked, in order.
 const markFixes = (corrected: string, check: WritingCheck): ReactNode[] => {
   const parts: ReactNode[] = [];
   let position = 0;
@@ -38,7 +37,6 @@ const markFixes = (corrected: string, check: WritingCheck): ReactNode[] => {
   return parts;
 };
 
-// What Claude said about an answer: the corrected text, each mistake with its rule, a comment.
 export const WritingResult = ({ check, language }: { check: WritingCheck; language: Language }) => {
   const { t } = useTranslation(homeworkText);
   return (

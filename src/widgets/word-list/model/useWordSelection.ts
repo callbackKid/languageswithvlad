@@ -6,7 +6,6 @@ import { useVoiceAvailability } from '@/shared/lib/speech';
 
 import { type WordGroup, groupWords } from './wordGroups';
 
-// Keeps word selection, search filter, semantic group filter and pagination in one place.
 export const useWordSelection = ({
   words,
   grouped,
@@ -24,7 +23,6 @@ export const useWordSelection = ({
   const [unpicked, setUnpicked] = useState<Set<string>>(() => new Set());
   const [filter, setFilterValue] = useState('');
   const [requestedPage, setRequestedPage] = useState(1);
-  // the name of the group chosen in the filters; null for every group
   const [chosenGroup, setChosenGroupValue] = useState<string | null>(null);
   const hasVoice = useVoiceAvailability();
 

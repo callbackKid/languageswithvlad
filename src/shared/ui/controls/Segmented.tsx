@@ -8,7 +8,6 @@ export interface SegmentedProps {
   children: ReactNode;
 }
 
-// A toggle group of buttons styled as one segmented control.
 const Segmented = ({ label, className, children }: SegmentedProps) => (
   <div className={['seg', className].filter(Boolean).join(' ')} role="group" aria-label={label}>
     {children}
