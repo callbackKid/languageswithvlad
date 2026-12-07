@@ -32,6 +32,16 @@ export const notionConfigured = (): boolean => {
 
 const pause = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 const NOTION_TIMEOUT_MS = 15_000;
+const MIN_RETRY_DELAY_MS = 1_000;
+const MAX_RETRY_DELAY_MS = 10_000;
+
+const notionRetryDelayMs = (retryAfterHeader: string | null): number => {
+  const seconds = retryAfterHeader ? Number(retryAfterHeader) : Number.NaN;
+  if (!Number.isFinite(seconds) || seconds <= 0) {
+    return MIN_RETRY_DELAY_MS;
+  }
+  return Math.min(MAX_RETRY_DELAY_MS, Math.max(MIN_RETRY_DELAY_MS, Math.round(seconds * 1000)));
+};
 
 const notion = async <T>(
   path: string,
@@ -52,9 +62,10 @@ const notion = async <T>(
       },
       body: init.body === undefined ? undefined : JSON.stringify(init.body),
     });
-    // Notion allows about 3 requests a second; wait as long as it asks, twice at most
+    // Notion allows about 3 requests a second; wait as long as it asks (clamped), twice at most
     if (response.status === 429 && attempt < 2) {
-      await pause(Number(response.headers.get('retry-after') || 1) * 1000);
+      await response.body?.cancel().catch(() => {});
+      await pause(notionRetryDelayMs(response.headers.get('retry-after')));
       continue;
     }
     const data = (await response.json().catch(() => null)) as { code?: string } | null;
