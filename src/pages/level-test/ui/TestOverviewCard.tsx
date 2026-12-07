@@ -11,7 +11,6 @@ import {
 } from '../model/types';
 import styles from './LevelTest.module.css';
 
-// Formats a completion timestamp for the level test overview and reports.
 export const formatTestDate = (timestamp: number, locale: string) =>
   new Intl.DateTimeFormat(locale, {
     day: 'numeric',
@@ -19,7 +18,6 @@ export const formatTestDate = (timestamp: number, locale: string) =>
     year: 'numeric',
   }).format(timestamp);
 
-// Overview card for one diagnostic test (Grammar or Vocabulary) with start/resume/report actions.
 const TestOverviewCard = ({
   kind,
   draft,

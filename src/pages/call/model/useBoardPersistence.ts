@@ -12,7 +12,6 @@ import {
 } from '@/entities/board';
 import { loadChecked, trySave } from '@/shared/lib/storage';
 
-// The drawing is saved on the device this many milliseconds after the last stroke.
 const SAVE_AFTER = 400;
 // Big scenes render on demand in My notes rather than competing with editing.
 const MAX_BACKGROUND_PREVIEW_ELEMENTS = 150;
@@ -25,7 +24,6 @@ interface SavedScene {
   files: BinaryFiles;
 }
 
-// Debounced local persistence and idle background PNG preview updates for an Excalidraw board.
 export const useBoardPersistence = (storageKey: string) => {
   const initial = useRef(loadChecked(storageKey, asSavedBoard));
   const timer = useRef<number>(undefined);

@@ -10,7 +10,6 @@ import { type TestEvaluation } from '../model/types';
 import styles from './LevelTest.module.css';
 import { formatTestDate } from './TestOverviewCard';
 
-// Formats the localized label callbacks shared by single-test and combined reports.
 export const useReportLabels = (): ReportLabels => {
   const { t } = useTranslation(levelTest);
   return {
@@ -35,7 +34,6 @@ export const useReportLabels = (): ReportLabels => {
   };
 };
 
-// Detailed results screen: estimated CEFR level, band breakdown, weak themes, copyable report and mistakes.
 const TestReport = ({
   evaluation,
   completedAt,

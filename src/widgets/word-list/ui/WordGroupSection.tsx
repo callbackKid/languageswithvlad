@@ -7,7 +7,6 @@ import { Button } from '@/shared/ui/controls';
 import WordRow from './WordRow';
 import styles from './WordsTab.module.css';
 
-// The button next to a group's name: a round by Claude on its ticked words, once there are enough.
 const GroupButton = ({
   name,
   words,
@@ -35,7 +34,6 @@ const GroupButton = ({
   );
 };
 
-// One group (or the ungrouped list) of words in WordsTab, with its optional group-exercise button.
 const WordGroupSection = ({
   name,
   words,

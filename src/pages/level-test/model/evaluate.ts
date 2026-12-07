@@ -34,7 +34,6 @@ const WEAK_THEME_MAX_RIGHT = 1;
 const OPTION_INDICES: readonly [OptionIndex, OptionIndex, OptionIndex, OptionIndex] = [0, 1, 2, 3];
 const LEVEL_RANK: Record<TestLevel, number> = { A1: 0, A2: 1, B1: 2 };
 
-// Builds a shuffled 45-question session with randomized option order per question.
 export const buildSessionItems = (bank: readonly TestQuestion[]): SessionItem[] =>
   shuffle(bank).map((question) => {
     const shuffled = shuffle(OPTION_INDICES);
@@ -49,7 +48,6 @@ export const buildSessionItems = (bank: readonly TestQuestion[]): SessionItem[] 
 
 const share = (correct: number, total: number): number => (total > 0 ? correct / total : 0);
 
-// Determines estimated CEFR level from A1, A2 and B1 band accuracies.
 export const estimateCefrLevel = (
   a1Share: number,
   a2Share: number,
@@ -70,7 +68,6 @@ export const estimateCefrLevel = (
   return 'pre-A1';
 };
 
-// Scores a completed test, estimates the CEFR level, and lists weak themes foundational-first.
 export const evaluateTest = (
   kind: TestKind,
   bank: readonly TestQuestion[],
@@ -218,7 +215,6 @@ export interface ReportLabels {
   themeName: (theme: ThemeId) => string;
 }
 
-// Formats one or both test evaluations into a detailed plain-text report ready to paste in chat.
 export const formatDiagnosticReport = ({
   evaluations,
   studentName,

@@ -11,7 +11,6 @@ import styles from './LevelTest.module.css';
 import { formatTestDate } from './TestOverviewCard';
 import { useReportLabels } from './TestReport';
 
-// Combined Grammar + Vocabulary report preview and copy panel shown once both tests are done.
 const CombinedReportPanel = ({
   grammarEvaluation,
   vocabularyEvaluation,

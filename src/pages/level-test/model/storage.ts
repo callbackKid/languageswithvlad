@@ -10,8 +10,6 @@ import {
   type TestQuestion,
 } from './types';
 
-/* Local persistence for in-progress drafts and completed French A1–B1 test results. */
-
 const resultKey = (kind: TestKind) => `level-test:v1:result:${kind}`;
 const draftKey = (kind: TestKind) => `level-test:v1:draft:${kind}`;
 
@@ -110,7 +108,6 @@ const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): Te
   return { kind, items, answers, index: boundedIndex, startedAt: data.startedAt };
 };
 
-// Reads the latest saved result for this test kind, or null if none or malformed.
 export const loadTestResult = (
   kind: TestKind,
   bank: readonly TestQuestion[]
@@ -119,18 +116,14 @@ export const loadTestResult = (
   return loadChecked(resultKey(kind), (raw) => normalizeResult(raw, kind, validIds));
 };
 
-// Saves a completed test result; returns whether storage accepted it.
 export const saveTestResult = (result: SavedTestResult): boolean =>
   trySave(resultKey(result.kind), result);
 
-// Reads an in-progress draft if it still matches every question in the current bank.
 export const loadTestDraft = (kind: TestKind, bank: readonly TestQuestion[]): TestDraft | null => {
   const validIds = new Set(bank.map((question) => question.id));
   return loadChecked(draftKey(kind), (raw) => normalizeDraft(raw, kind, validIds));
 };
 
-// Saves an in-progress draft so refreshing mid-test keeps the student's answers.
 export const saveTestDraft = (draft: TestDraft): boolean => trySave(draftKey(draft.kind), draft);
 
-// Clears an in-progress draft when the test is finished or restarted.
 export const clearTestDraft = (kind: TestKind): void => remove(draftKey(kind));

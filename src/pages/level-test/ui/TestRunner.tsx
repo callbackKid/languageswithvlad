@@ -8,7 +8,6 @@ import styles from './LevelTest.module.css';
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 
-// Exam-mode runner: one shuffled question at a time, no spoilers, plus an "I don't know" choice.
 const TestRunner = ({
   draft,
   onAnswer,

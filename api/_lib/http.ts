@@ -27,7 +27,6 @@ const sameSecret = (given: string, expected: string): boolean => {
   return givenBytes.length === expectedBytes.length && timingSafeEqual(givenBytes, expectedBytes);
 };
 
-// True when no class access code is set or the request carries the right one.
 export const hasAccess = (request: VercelRequest): boolean => {
   const code = process.env.APP_ACCESS_CODE;
   if (!code) {
@@ -37,7 +36,6 @@ export const hasAccess = (request: VercelRequest): boolean => {
   return typeof given === 'string' && sameSecret(given, code);
 };
 
-// Rejects requests without the shared access code (when one is configured), rate-limiting guesses.
 export const checkAccess = (request: VercelRequest, response: VercelResponse): boolean => {
   if (hasAccess(request)) {
     return true;
@@ -108,7 +106,6 @@ export const isRateLimited = (
   return times.length > limit;
 };
 
-// Rejects requests that exceed the per-IP sliding window limit with 429 too_many.
 export const checkRateLimit = (
   request: VercelRequest,
   response: VercelResponse,
@@ -131,7 +128,6 @@ export const isTeacher = (request: VercelRequest): boolean => {
   return !!code && typeof given === 'string' && sameSecret(given, code);
 };
 
-// Rejects a request for a teacher's tool that doesn't carry the teacher code.
 export const checkTeacher = (request: VercelRequest, response: VercelResponse): boolean => {
   if (isTeacher(request)) {
     return true;
@@ -140,7 +136,6 @@ export const checkTeacher = (request: VercelRequest, response: VercelResponse): 
   return false;
 };
 
-// Rejects every method but POST, the only one the endpoints that change or cost something take.
 export const onlyPost = (request: VercelRequest, response: VercelResponse): boolean => {
   if (request.method === 'POST') {
     return true;
@@ -150,7 +145,6 @@ export const onlyPost = (request: VercelRequest, response: VercelResponse): bool
   return false;
 };
 
-// Answers with the error's own status and message when it is one of ours, 500 otherwise.
 export const fail = (response: VercelResponse, error: unknown) => {
   if (error instanceof HttpError) {
     return response.status(error.status).json({ ...error.details, error: error.message });
@@ -159,24 +153,21 @@ export const fail = (response: VercelResponse, error: unknown) => {
   return response.status(500).json({ error: 'server_error' });
 };
 
-// A request field as trimmed text of at most maxLength characters; "" when it isn't a string.
 export const text = (value: unknown, maxLength: number): string =>
   typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
 
-// CEFR levels, with A0 for a complete beginner. Keep in step with LEVELS in src/shared/config/settings.ts.
+// Keep in step with LEVELS in src/shared/config/settings.ts.
 export const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Level = (typeof LEVELS)[number];
-// a level's code is two characters ("A0"…"C2")
 const LEVEL_LENGTH = 2;
-// The level a request asks for, or null when it isn't one.
+
 export const asLevel = (value: unknown): Level | null => {
   const level = text(value, LEVEL_LENGTH).toUpperCase();
   return LEVELS.includes(level as Level) ? (level as Level) : null;
 };
 
-// the level assumed for a language the request gives none for
 const DEFAULT_LEVEL: Level = 'A2';
-// The learner's level in every language ({fr: "A1", de: "B1"…}), each checked, A2 when missing.
+
 export const asLevels = (value: unknown): Record<LearnLanguage, Level> => {
   const given = value && typeof value === 'object' ? (value as Record<string, unknown>) : {};
   return Object.fromEntries(

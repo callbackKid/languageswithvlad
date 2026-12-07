@@ -84,16 +84,6 @@ done
 section 'Server: limits written as numbers instead of named constants'
 grep -nE 'text\([^,]+, [0-9]+\)|\.slice\(0, [0-9]+\)' api/*.ts api/_lib/*.ts | grep -v 'console\.'
 
-section 'Comments: exported functions and components without a comment above them'
-for file in $(git ls-files 'src/*.ts' 'src/*.tsx' 'api/*.ts' | grep -vE 'i18n/messages/|src/[a-z]+/[a-z-]+/i18n/'); do
-  awk -v file="$file" '
-    /^export (default )?(async )?function |^export const [a-zA-Z]+ = (\(|async|<)/ {
-      if (previous !~ /\*\/\s*$/ && previous !~ /^\s*\/\// && previous !~ /^\s*\*/)
-        print file ":" NR ": " $0
-    }
-    { if ($0 !~ /^\s*$/) previous = $0 }' "$file"
-done
-
 section 'Comments: a one-line /** … */ or /* … */ (one line is //; JSX and CSS keep /* */)'
 search '^\s*/\*.*\*/\s*$'
 
