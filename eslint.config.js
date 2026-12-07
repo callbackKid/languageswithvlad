@@ -186,7 +186,6 @@ export default [
       'src/features/quiz/ui/WordQuiz.tsx',
       'src/pages/call/ui/BoardCanvas.tsx',
       'src/pages/call/ui/LessonMode.tsx',
-      'src/pages/level-test/ui/LevelTest.tsx',
       'src/pages/photo/ui/HandwrittenNotes.tsx',
       'src/pages/text/ui/Reader.tsx',
       'src/widgets/discussion/ui/Discuss.tsx',

@@ -1,14 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useSettings } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
-import { Button, Input } from '@/shared/ui/controls';
+import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
+import { Button } from '@/shared/ui/controls';
 import LanguagePicker from '@/shared/ui/LanguagePicker';
 import PageHead from '@/shared/ui/PageHead';
 
 import { levelTest } from '../i18n/levelTest';
 import { bankForKind } from '../model/banks';
-import { buildSessionItems, evaluateTest, formatDiagnosticReport } from '../model/evaluate';
+import { buildSessionItems, evaluateTest } from '../model/evaluate';
 import {
   clearTestDraft,
   loadTestDraft,
@@ -23,12 +24,11 @@ import {
   type TestKind,
   TEST_KINDS,
 } from '../model/types';
+import CombinedReportPanel from './CombinedReportPanel';
 import styles from './LevelTest.module.css';
-import TestReport, { useReportLabels } from './TestReport';
+import TestOverviewCard from './TestOverviewCard';
+import TestReport from './TestReport';
 import TestRunner from './TestRunner';
-
-// How long "Copied" / "Link copied" stays visible after copying (milliseconds).
-const COPIED_DURATION_MS = 2500;
 
 type View =
   | { screen: 'overview' }
@@ -38,8 +38,7 @@ type View =
 /** French A1–B1 diagnostic tests (Grammar and Vocabulary, 45 mixed questions each). Works inside
     the app and as a standalone direct link at /level-test without a connected document. */
 const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
-  const { t, locale } = useTranslation(levelTest);
-  const labels = useReportLabels();
+  const { t } = useTranslation(levelTest);
   const settings = useSettings();
 
   const [studentName, setStudentName] = useState(() => settings.name);
@@ -52,22 +51,7 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
     grammar: loadTestDraft('grammar', bankForKind('grammar')),
     vocabulary: loadTestDraft('vocabulary', bankForKind('vocabulary')),
   }));
-  const [copiedCombined, setCopiedCombined] = useState(false);
-  const [includeMistakes, setIncludeMistakes] = useState(true);
-  const [copiedLink, setCopiedLink] = useState(false);
-  const combinedTimer = useRef<number | null>(null);
-  const linkTimer = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (combinedTimer.current !== null) {
-        window.clearTimeout(combinedTimer.current);
-      }
-      if (linkTimer.current !== null) {
-        window.clearTimeout(linkTimer.current);
-      }
-    };
-  }, []);
+  const { isCopied: isLinkCopied, copy: copyLink } = useCopyFeedback();
 
   const evaluations = useMemo(
     () => ({
@@ -152,56 +136,6 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
     setView({ screen: 'report', kind });
   };
 
-  const formatDate = (timestamp: number) =>
-    new Intl.DateTimeFormat(locale, {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    }).format(timestamp);
-
-  const combinedReport =
-    evaluations.grammar && evaluations.vocabulary && results.grammar && results.vocabulary
-      ? formatDiagnosticReport({
-          evaluations: [evaluations.grammar, evaluations.vocabulary],
-          studentName,
-          dateLabel: formatDate(
-            Math.max(results.grammar.completedAt, results.vocabulary.completedAt)
-          ),
-          labels,
-          includeMistakes,
-        })
-      : null;
-
-  const copyCombined = async () => {
-    if (!combinedReport) {
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(combinedReport);
-      setCopiedCombined(true);
-      if (combinedTimer.current !== null) {
-        window.clearTimeout(combinedTimer.current);
-      }
-      combinedTimer.current = window.setTimeout(() => setCopiedCombined(false), COPIED_DURATION_MS);
-    } catch {
-      // The formatted report stays visible below for manual selection.
-    }
-  };
-
-  const copyStandaloneLink = async () => {
-    const link = `${window.location.origin}/level-test`;
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopiedLink(true);
-      if (linkTimer.current !== null) {
-        window.clearTimeout(linkTimer.current);
-      }
-      linkTimer.current = window.setTimeout(() => setCopiedLink(false), COPIED_DURATION_MS);
-    } catch {
-      // Clipboard blocked in this browser context.
-    }
-  };
-
   let body;
   if (view.screen === 'running') {
     const activeDraft = drafts[view.kind];
@@ -239,94 +173,31 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
         {standalone && <p className="hint">{t('standaloneNote')}</p>}
 
         <div className={styles.cards}>
-          {TEST_KINDS.map((kind) => {
-            const total = bankForKind(kind).length;
-            const draft = drafts[kind];
-            const result = results[kind];
-            const evaluation = evaluations[kind];
-            const answered = draft ? Object.keys(draft.answers).length : 0;
-
-            let actions = (
-              <Button variant="primary" onClick={() => startFresh(kind)}>
-                {t('startTest')}
-              </Button>
-            );
-            if (draft) {
-              actions = (
-                <>
-                  <Button variant="primary" onClick={() => resume(kind)}>
-                    {t('resumeTest')}
-                  </Button>
-                  <Button variant="ghost" onClick={() => startFresh(kind)}>
-                    {t('retakeTest')}
-                  </Button>
-                </>
-              );
-            } else if (result) {
-              actions = (
-                <>
-                  <Button variant="primary" onClick={() => setView({ screen: 'report', kind })}>
-                    {t('viewReport')}
-                  </Button>
-                  <Button variant="ghost" onClick={() => startFresh(kind)}>
-                    {t('retakeTest')}
-                  </Button>
-                </>
-              );
-            }
-
-            return (
-              <section key={kind} className={styles.card}>
-                <div className={styles['card-head']}>
-                  <h2>{t(`${kind}.title`)}</h2>
-                  {evaluation && (
-                    <span className={styles['level-pill']}>
-                      {t(`level.${evaluation.estimatedLevel}`)}
-                    </span>
-                  )}
-                </div>
-                <p className={styles['card-summary']}>{t(`${kind}.summary`)}</p>
-                <p className={styles['card-meta']}>
-                  {t('questionCount', { count: total })}
-                  {' · '}
-                  {draft && t('inProgress', { answered, total })}
-                  {!draft && result && t('completedOn', { date: formatDate(result.completedAt) })}
-                  {!draft && !result && t('notStarted')}
-                </p>
-                <div className={styles['card-actions']}>{actions}</div>
-              </section>
-            );
-          })}
+          {TEST_KINDS.map((kind) => (
+            <TestOverviewCard
+              key={kind}
+              kind={kind}
+              draft={drafts[kind]}
+              result={results[kind]}
+              evaluation={evaluations[kind]}
+              onStartFresh={startFresh}
+              onResume={resume}
+              onViewReport={(chosen) => setView({ screen: 'report', kind: chosen })}
+            />
+          ))}
         </div>
 
-        {combinedReport && (
-          <section className={styles.panel}>
-            <h2>{t('combinedHeading')}</h2>
-            <p className="hint">{t('combinedHint')}</p>
-            <div className={styles['name-row']}>
-              <label className={styles['name-field']}>
-                <span>{t('studentNameLabel')}</span>
-                <Input
-                  type="text"
-                  value={studentName}
-                  placeholder={t('studentNamePlaceholder')}
-                  onChange={(event) => setStudentName(event.target.value)}
-                />
-              </label>
-              <Button variant="primary" onClick={() => void copyCombined()}>
-                {copiedCombined ? t('copied') : t('copyCombined')}
-              </Button>
-            </div>
-            <label className={styles['include-check']}>
-              <Input
-                type="checkbox"
-                checked={includeMistakes}
-                onChange={(event) => setIncludeMistakes(event.target.checked)}
-              />
-              <span>{t('includeMistakesLabel')}</span>
-            </label>
-            <pre className={styles['report-preview']}>{combinedReport}</pre>
-          </section>
+        {evaluations.grammar && evaluations.vocabulary && results.grammar && results.vocabulary && (
+          <CombinedReportPanel
+            grammarEvaluation={evaluations.grammar}
+            vocabularyEvaluation={evaluations.vocabulary}
+            latestCompletedAt={Math.max(
+              results.grammar.completedAt,
+              results.vocabulary.completedAt
+            )}
+            studentName={studentName}
+            onStudentNameChange={setStudentName}
+          />
         )}
 
         {!standalone && (
@@ -334,8 +205,11 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
             <h2>{t('shareLinkHeading')}</h2>
             <p className="hint">{t('shareLinkHint')}</p>
             <div className="row-actions">
-              <Button variant="ghost" onClick={() => void copyStandaloneLink()}>
-                {copiedLink ? t('linkCopied') : t('copyTestLink')}
+              <Button
+                variant="ghost"
+                onClick={() => void copyLink(`${window.location.origin}/level-test`)}
+              >
+                {isLinkCopied ? t('linkCopied') : t('copyTestLink')}
               </Button>
             </div>
           </section>

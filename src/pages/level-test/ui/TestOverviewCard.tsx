@@ -1,0 +1,94 @@
+import { useTranslation } from '@/shared/i18n';
+import { Button } from '@/shared/ui/controls';
+
+import { levelTest } from '../i18n/levelTest';
+import { bankForKind } from '../model/banks';
+import {
+  type SavedTestResult,
+  type TestDraft,
+  type TestEvaluation,
+  type TestKind,
+} from '../model/types';
+import styles from './LevelTest.module.css';
+
+// Formats a completion timestamp for the level test overview and reports.
+export const formatTestDate = (timestamp: number, locale: string) =>
+  new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(timestamp);
+
+// Overview card for one diagnostic test (Grammar or Vocabulary) with start/resume/report actions.
+const TestOverviewCard = ({
+  kind,
+  draft,
+  result,
+  evaluation,
+  onStartFresh,
+  onResume,
+  onViewReport,
+}: {
+  kind: TestKind;
+  draft: TestDraft | null;
+  result: SavedTestResult | null;
+  evaluation: TestEvaluation | null;
+  onStartFresh: (kind: TestKind) => void;
+  onResume: (kind: TestKind) => void;
+  onViewReport: (kind: TestKind) => void;
+}) => {
+  const { t, locale } = useTranslation(levelTest);
+  const total = bankForKind(kind).length;
+  const answered = draft ? Object.keys(draft.answers).length : 0;
+
+  let actions = (
+    <Button variant="primary" onClick={() => onStartFresh(kind)}>
+      {t('startTest')}
+    </Button>
+  );
+  if (draft) {
+    actions = (
+      <>
+        <Button variant="primary" onClick={() => onResume(kind)}>
+          {t('resumeTest')}
+        </Button>
+        <Button variant="ghost" onClick={() => onStartFresh(kind)}>
+          {t('retakeTest')}
+        </Button>
+      </>
+    );
+  } else if (result) {
+    actions = (
+      <>
+        <Button variant="primary" onClick={() => onViewReport(kind)}>
+          {t('viewReport')}
+        </Button>
+        <Button variant="ghost" onClick={() => onStartFresh(kind)}>
+          {t('retakeTest')}
+        </Button>
+      </>
+    );
+  }
+
+  return (
+    <section className={styles.card}>
+      <div className={styles['card-head']}>
+        <h2>{t(`${kind}.title`)}</h2>
+        {evaluation && (
+          <span className={styles['level-pill']}>{t(`level.${evaluation.estimatedLevel}`)}</span>
+        )}
+      </div>
+      <p className={styles['card-summary']}>{t(`${kind}.summary`)}</p>
+      <p className={styles['card-meta']}>
+        {t('questionCount', { count: total })}
+        {' · '}
+        {draft && t('inProgress', { answered, total })}
+        {!draft && result && t('completedOn', { date: formatTestDate(result.completedAt, locale) })}
+        {!draft && !result && t('notStarted')}
+      </p>
+      <div className={styles['card-actions']}>{actions}</div>
+    </section>
+  );
+};
+
+export default TestOverviewCard;

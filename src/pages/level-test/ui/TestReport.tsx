@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
+import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
 import { Button, Input } from '@/shared/ui/controls';
 
 import { levelTest } from '../i18n/levelTest';
 import { type ReportLabels, formatDiagnosticReport } from '../model/evaluate';
 import { type TestEvaluation } from '../model/types';
 import styles from './LevelTest.module.css';
-
-// How long the "Copied" confirmation stays visible on the copy button (milliseconds).
-const COPIED_DURATION_MS = 2500;
+import { formatTestDate } from './TestOverviewCard';
 
 // Formats the localized label callbacks shared by single-test and combined reports.
 export const useReportLabels = (): ReportLabels => {
@@ -54,44 +53,18 @@ const TestReport = ({
 }) => {
   const { t, locale } = useTranslation(levelTest);
   const labels = useReportLabels();
-  const [copied, setCopied] = useState(false);
-  const [includeMistakes, setIncludeMistakes] = useState(true);
-  const timerRef = useRef<number | null>(null);
+  const { isCopied, copy } = useCopyFeedback();
+  const [hasMistakesIncluded, setHasMistakesIncluded] = useState(true);
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const dateLabel = new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(completedAt);
+  const dateLabel = formatTestDate(completedAt, locale);
 
   const reportText = formatDiagnosticReport({
     evaluations: [evaluation],
     studentName,
     dateLabel,
     labels,
-    includeMistakes,
+    includeMistakes: hasMistakesIncluded,
   });
-
-  const copyReport = async () => {
-    try {
-      await navigator.clipboard.writeText(reportText);
-      setCopied(true);
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-      timerRef.current = window.setTimeout(() => setCopied(false), COPIED_DURATION_MS);
-    } catch {
-      // The full plain-text preview stays visible right below so the user can select and copy it.
-    }
-  };
 
   return (
     <div>
@@ -198,16 +171,16 @@ const TestReport = ({
               onChange={(event) => onStudentNameChange(event.target.value)}
             />
           </label>
-          <Button variant="primary" onClick={() => void copyReport()}>
-            {copied ? t('copied') : t('copyReport')}
+          <Button variant="primary" onClick={() => void copy(reportText)}>
+            {isCopied ? t('copied') : t('copyReport')}
           </Button>
         </div>
         {evaluation.missed.length > 0 && (
           <label className={styles['include-check']}>
             <Input
               type="checkbox"
-              checked={includeMistakes}
-              onChange={(event) => setIncludeMistakes(event.target.checked)}
+              checked={hasMistakesIncluded}
+              onChange={(event) => setHasMistakesIncluded(event.target.checked)}
             />
             <span>{t('includeMistakesLabel')}</span>
           </label>
