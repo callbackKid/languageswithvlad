@@ -273,6 +273,8 @@ export const claudeJSON = async (
       if (performance.now() + delay + MIN_TIMEOUT_MS >= deadline) {
         return apiResponse;
       }
+      // release the underlying socket before waiting to retry
+      await apiResponse.body?.cancel().catch(() => {});
       await sleep(delay);
     }
   };

@@ -169,10 +169,4 @@ If the findings will be shared, offer a page in one line.
 
 ## Known false positives of check-texts
 
-- French lines quoting the document's syntax (`le cours prochain: 22.11.2026`, `Devoirs: …`) have no space before `:` on purpose: they show what to type.
-- `«` in News 2026-11-16 is the menu button's icon, not a quote.
-- `reportWriting` (`✍️ {task} — {verdict}`), `game.fr.points` and `exercises.groupOption` (`{name} ({count})`) are the same as English on purpose.
-- The `notesPlaceholder` and `homeworkPlaceholder` texts in `call.ts` are examples of the document's syntax, in French on purpose.
-- `pages.ofTotal` and `exercises.fromWord` start with a space: they follow a number or a sentence on screen. (They are glued text; fine while every language reads right.)
-
-Add a line here when a sweep reports something that is right on purpose.
+Intentional exceptions (French lines quoting document syntax like `le cours prochain:` / `Devoirs:`, `«` as the menu icon in News, `reportWriting`, `game.fr.points`, `levelTest.fr.questionCount`, `exercises.groupOption`, `call.ts` syntax placeholders, and `pages.ofTotal` / `exercises.fromWord` leading spaces) are allowlisted directly in `.agents/skills/audit-app/check-texts.ts` (`KNOWN_FALSE_POSITIVES` and `KNOWN_FALSE_POSITIVE_PATTERNS`) so CI exits 0 when texts are clean. Add a new entry there when a sweep reports something that is right on purpose.
