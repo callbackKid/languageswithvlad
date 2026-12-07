@@ -184,7 +184,6 @@ export default [
     files: [
       'src/app/App.tsx',
       'src/features/quiz/ui/WordQuiz.tsx',
-      'src/pages/call/ui/BoardCanvas.tsx',
       'src/pages/call/ui/LessonMode.tsx',
       'src/pages/photo/ui/HandwrittenNotes.tsx',
       'src/pages/text/ui/Reader.tsx',
