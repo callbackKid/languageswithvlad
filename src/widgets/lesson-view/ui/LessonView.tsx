@@ -4,31 +4,20 @@ import { homeworkItems, homeworkKey } from '@/entities/homework';
 import {
   type Analysis,
   type Lesson,
-  type LessonExtras,
-  analysisKey,
-  languageOfLesson,
-  localParse,
   markKeyWords,
-  normalizeAnalysis,
-  normalizeExtras,
-  readAnalysis,
   useRemoved,
   withoutRemoved,
 } from '@/entities/lesson';
 import { VerbsTab } from '@/features/conjugate-verb';
 import { MakeHomework } from '@/features/make-homework';
-import { api, ApiError } from '@/shared/api';
 import {
   type LessonTab,
   LESSON_TABS,
   isVerbLanguage,
-  resolveTranslationLanguage,
   useSettings,
   useTeacher,
 } from '@/shared/config';
-import { type UiLanguage, common, paper, translator, useTranslation } from '@/shared/i18n';
-import { requestOnce } from '@/shared/lib/once';
-import { loadChecked, save } from '@/shared/lib/storage';
+import { common, paper, useTranslation } from '@/shared/i18n';
 import { useTabs } from '@/shared/lib/useTabs';
 import { shownTopic } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
@@ -37,6 +26,11 @@ import WaitingFact from '@/shared/ui/WaitingFact';
 
 import { homeworkTasks } from '../model/homeworkTasks';
 import { phoneticsKey, readPhonetics } from '../model/phonetics';
+import {
+  type LessonAnalysisCallback,
+  useLessonAnalysis,
+  useLessonExtras,
+} from '../model/useLessonData';
 import LessonDrawings from './LessonDrawings';
 import { BookTab, GrammarTab, HomeworkTab } from './LessonExtrasTabs';
 import styles from './LessonView.module.css';
@@ -46,7 +40,6 @@ import PhoneticsTab from './PhoneticsTab';
 type Tab = LessonTab;
 const EXTRA_TABS: Tab[] = ['grammar', 'homework', 'book'];
 
-// What LessonView hands the word list it shows in its Words tab.
 export interface LessonWordsProps {
   analysis: Analysis;
   hasClaude: boolean;
@@ -54,7 +47,6 @@ export interface LessonWordsProps {
   onRefresh?: () => void;
 }
 
-// One lesson's page: its heading and its tabs (Words, Verbs, Grammar, Homework, Book exercises, My notes, Original).
 const LessonView = ({
   lesson,
   docId,
@@ -67,19 +59,10 @@ const LessonView = ({
   lesson: Lesson;
   docId: string;
   hasClaude: boolean;
-  /** whether the server can write to this document (to add exercises from the book); left out
-      for a lesson that isn't in the document */
   docWriter?: boolean;
-  onAnalysis?: (
-    lesson: Pick<Lesson, 'key' | 'hash'>,
-    analysis: Analysis,
-    translateTo: UiLanguage,
-    uiLanguage: UiLanguage
-  ) => void;
-  // the newest lesson in the document, whose homework Home shows with an exercise per task
+  onAnalysis?: LessonAnalysisCallback;
   isNewest?: boolean;
-  /** the Words tab's list, given by the page: it is another widget (word-list), and one widget
-      can't import another */
+  // Provided by the page because FSD forbids one widget (lesson-view) from importing another (word-list).
   renderWords: (props: LessonWordsProps) => ReactNode;
 }) => {
   const { t, locale, language: uiLanguage } = useTranslation(paper);
@@ -87,11 +70,10 @@ const LessonView = ({
   const { hiddenTabs, translateTo } = useSettings();
   const shownTabs = LESSON_TABS.filter((id) => !hiddenTabs.includes(id));
   const [chosenTab, setTab] = useState<Tab>('words');
-  // a tab hidden in Settings gives way to the first one shown
   const tab = shownTabs.includes(chosenTab) ? chosenTab : (shownTabs[0] ?? 'words');
   const { tabListProps, tabProps, panelProps } = useTabs(tab);
   const { isTeacher } = useTeacher();
-  // on a phone the tabs scroll sideways: the open one is kept in view
+
   const tabList = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const list = tabList.current;
@@ -105,146 +87,28 @@ const LessonView = ({
       list.scrollLeft += own.left - box.left - (box.width - own.width) / 2;
     }
   }, [tab]);
-  const [analysis, setAnalysis] = useState<Analysis | null>(null);
-  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [error, setError] = useState('');
-  const [analysisAttempt, setAnalysisAttempt] = useState(0);
-  const pendingAnalysisRefresh = useRef<{ key: string }>(undefined);
-  const analysisIdentity = `${lesson.hash}:${translateTo}:${uiLanguage}`;
-  const refreshAnalysis = () => {
-    pendingAnalysisRefresh.current = { key: analysisIdentity };
-    setAnalysisAttempt((previous) => previous + 1);
-  };
-  const retryAnalysis = () => setAnalysisAttempt((previous) => previous + 1);
-  // without Claude, the heading word ("Lektion") tells the lesson's language
-  const headingLanguage = languageOfLesson(lesson);
 
-  // Analyses are cached by the lesson text's hash and the effective translation language: editing a
-  // lesson or choosing another translation language prepares it again.
-  useEffect(() => {
-    let alive = true;
-    const refresh =
-      pendingAnalysisRefresh.current?.key === analysisIdentity
-        ? pendingAnalysisRefresh.current
-        : undefined;
-    const cached = refresh ? null : readAnalysis(lesson.hash, translateTo, uiLanguage);
-    if (cached) {
-      setAnalysis(cached);
-      setState('ready');
-      return;
-    }
-    if (!hasClaude) {
-      setAnalysis(localParse(lesson.body, headingLanguage));
-      setState('ready');
-      return;
-    }
-    setAnalysis((previous) =>
-      previous && !previous.local ? previous : localParse(lesson.body, headingLanguage)
-    );
-    setState('loading');
-    api
-      .analyze(lesson.body, !!refresh)
-      .then((raw) => {
-        const prepared = normalizeAnalysis(raw);
-        const target = resolveTranslationLanguage(translateTo, uiLanguage, prepared.language);
-        if (alive || !readAnalysis(lesson.hash, translateTo, uiLanguage)) {
-          save(analysisKey(lesson.hash, target), prepared);
-        }
-        if (alive) {
-          onAnalysis?.({ key: lesson.key, hash: lesson.hash }, prepared, translateTo, uiLanguage);
-          setAnalysis(prepared);
-          setState('ready');
-        }
-      })
-      .catch((failure) => {
-        if (alive) {
-          setState('error');
-          // read at the moment of failure, so the effect doesn't depend on the language
-          setError(
-            failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
-          );
-        }
-      })
-      .finally(() => {
-        if (pendingAnalysisRefresh.current === refresh) {
-          pendingAnalysisRefresh.current = undefined;
-        }
-      });
-    return () => {
-      alive = false;
-    };
-  }, [
-    analysisIdentity,
-    lesson.hash,
-    lesson.key,
-    lesson.body,
+  const {
+    analysis,
+    state,
+    error,
     headingLanguage,
-    hasClaude,
-    analysisAttempt,
-    onAnalysis,
-    translateTo,
-    uiLanguage,
-  ]);
+    refresh: refreshAnalysis,
+    retry: retryAnalysis,
+  } = useLessonAnalysis({ lesson, hasClaude, translateTo, uiLanguage, onAnalysis });
 
-  // The grammar, homework and book exercises: read once, the first time one of their tabs is
-  // opened, and kept for this lesson text and interface language.
-  const extrasKey = `extras:${lesson.hash}:${uiLanguage}`;
-  const [extras, setExtras] = useState<LessonExtras | null>(() =>
-    loadChecked(extrasKey, normalizeExtras)
-  );
-  const [extrasState, setExtrasState] = useState<'idle' | 'loading' | 'error'>('idle');
-  // why the reading failed, in the interface language (a lesson too long, no access…)
-  const [extrasError, setExtrasError] = useState('');
-  const [extrasAttempt, setExtrasAttempt] = useState(0);
-  const pendingRefresh = useRef<{ key: string }>(undefined);
-  const refreshExtras = () => {
-    pendingRefresh.current = { key: extrasKey };
-    setExtrasAttempt((previous) => previous + 1);
-  };
   const wantsExtras = EXTRA_TABS.includes(tab);
-  // the teacher's tasks when the text has a homework block, with what Claude says each asks
+  const {
+    extrasKey,
+    extras,
+    state: extrasState,
+    error: extrasError,
+    refresh: refreshExtras,
+  } = useLessonExtras({ lesson, wantsExtras, hasClaude, uiLanguage });
+
   const homework = homeworkTasks(lesson.body, extras?.homework ?? null);
   const hasTeacherHomework = homeworkItems(lesson.body).length > 0;
-  useEffect(() => {
-    const refresh = pendingRefresh.current?.key === extrasKey ? pendingRefresh.current : undefined;
-    const cached = refresh ? null : loadChecked(extrasKey, normalizeExtras);
-    setExtras(cached);
-    setExtrasState('idle');
-    if (cached || !wantsExtras || !hasClaude) {
-      return;
-    }
-    let alive = true;
-    setExtrasState('loading');
-    // a reading already on its way (the tab left and opened again) is waited for, not paid twice
-    requestOnce(extrasKey, () => api.lessonExtras(lesson.body, uiLanguage, !!refresh))
-      .then((raw) => {
-        const read = normalizeExtras(raw);
-        save(extrasKey, read);
-        if (alive) {
-          setExtras(read);
-          setExtrasState('idle');
-        }
-      })
-      .catch((failure: unknown) => {
-        if (!alive) {
-          return;
-        }
-        setExtrasState('error');
-        setExtrasError(
-          failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
-        );
-      })
-      .finally(() => {
-        if (pendingRefresh.current === refresh) {
-          pendingRefresh.current = undefined;
-        }
-      });
-    return () => {
-      alive = false;
-    };
-  }, [extrasKey, lesson.body, wantsExtras, hasClaude, extrasAttempt, uiLanguage]);
 
-  // the Phonetics tab's count: from the reading kept on the device, or from the tab once it reads
   const phoneticsStorageKey = phoneticsKey(lesson.hash, uiLanguage);
   const [phoneticsFound, setPhoneticsFound] = useState<{ key: string; count: number } | null>(null);
   const phoneticsCount =
@@ -253,8 +117,6 @@ const LessonView = ({
       : readPhonetics(phoneticsStorageKey)?.topics.length;
 
   const removed = useRemoved();
-  // Words and verbs carry their lesson (progress and stats group by it, ✕ takes them out of it);
-  // the ones the student took out of the lesson are left out.
   const tagged = useMemo(() => {
     if (!analysis) {
       return null;
@@ -362,7 +224,7 @@ const LessonView = ({
               waiting={state === 'loading'}
             />
           )}
-          {/* the teacher's homework tasks show without Claude, only their explanations need it */}
+          {/* Teacher homework tasks show without Claude; only their explanations require it. */}
           {wantsExtras && !hasClaude && !extras && !(tab === 'homework' && hasTeacherHomework) && (
             <p className="empty">{commonText.t('needsClaude')}</p>
           )}
@@ -394,7 +256,6 @@ const LessonView = ({
               onHome={isNewest && hasTeacherHomework}
             />
           )}
-          {/* the teacher's tool, for a lesson that is in the document, with Claude to write it */}
           {tab === 'homework' && isTeacher && hasClaude && docWriter !== undefined && tagged && (
             <MakeHomework
               lesson={lesson}

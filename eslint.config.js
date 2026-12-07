@@ -187,7 +187,6 @@ export default [
       'src/pages/call/ui/LessonMode.tsx',
       'src/pages/text/ui/Reader.tsx',
       'src/widgets/discussion/ui/Discuss.tsx',
-      'src/widgets/lesson-view/ui/LessonView.tsx',
     ],
     rules: {
       'max-lines': 'off',
