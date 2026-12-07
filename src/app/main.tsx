@@ -11,8 +11,9 @@ import { setProgressDoc } from '@/entities/word';
 import { getUiStartupError, prepareUiLanguage } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
-import App, { preloadSecondaryPage } from './App';
+import App from './App';
 import ErrorBoundary from './ErrorBoundary';
+import { preloadSecondaryPage } from './lazyPages';
 import { initializeDocumentId } from './model/useDocumentSync';
 
 const root = document.getElementById('root');

@@ -5,13 +5,13 @@ import { api, ApiError } from '@/shared/api';
 import { app, translator } from '@/shared/i18n';
 import { asFields, loadChecked, loadText, save } from '@/shared/lib/storage';
 
-interface CachedDocument {
+export interface CachedDocument {
   title: string;
   text: string;
   fetchedAt: number;
 }
 
-type SyncStatus = { state: 'idle' | 'loading' | 'ok' } | { state: 'error'; message: string };
+export type SyncStatus = { state: 'idle' | 'loading' | 'ok' } | { state: 'error'; message: string };
 
 // The last successful read lets the selected document open offline.
 const readCachedDocument = (id: string): CachedDocument | null =>

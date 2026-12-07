@@ -1,0 +1,26 @@
+.written-homework details {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.written-homework summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.written-homework summary [lang] {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+.written-homework summary :global(.count) {
+  font-size: 14px;
+  color: var(--muted);
+}
+.written-answer {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+}

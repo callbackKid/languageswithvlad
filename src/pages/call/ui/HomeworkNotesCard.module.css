@@ -1,0 +1,7 @@
+.call-homework {
+  margin-top: 20px;
+}
+.call-homework textarea:global(.notes) {
+  min-height: 140px;
+  margin-top: 4px;
+}

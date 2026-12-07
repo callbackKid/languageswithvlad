@@ -1,0 +1,10 @@
+.call-notes textarea:global(.notes) {
+  min-height: 420px;
+  margin-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .call-notes textarea:global(.notes) {
+    min-height: 260px;
+  }
+}

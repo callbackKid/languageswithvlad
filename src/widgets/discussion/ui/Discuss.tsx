@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
-import { type Bank, GrammarRuleBox } from '@/entities/lesson';
-import { Star } from '@/features/star-word';
+import { type Bank } from '@/entities/lesson';
 import { api, ApiError } from '@/shared/api';
 import {
   type Language,
@@ -15,257 +14,13 @@ import { asFields, load, loadChecked, save } from '@/shared/lib/storage';
 import { shownTopic } from '@/shared/lib/util';
 import { Button, IconButton, Input, Note, Segmented, Select } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
-import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
 import { normalizeDiscussion } from '../model/normalize';
+import { CUSTOM, GRAMMAR, MAX_TOPIC_LENGTH, TOPICS } from '../model/topics';
 import { type Discussion } from '../model/types';
 import styles from './Discuss.module.css';
-
-const CUSTOM = '__custom';
-// the student's own topic; the server cuts it at the same length (api/discussion.ts)
-const MAX_TOPIC_LENGTH = 120;
-
-const TOPICS: Record<Language, string[]> = {
-  fr: [
-    'La famille',
-    'Les amis',
-    'Le travail',
-    'Les études',
-    'Les voyages',
-    'La nourriture',
-    'Le logement',
-    'La ville',
-    'Les loisirs',
-    'Le sport',
-    'La santé',
-    'Les vacances',
-    'Les achats',
-    'La technologie',
-    'L’environnement',
-    'La culture et l’art',
-    'Les fêtes',
-    'L’enfance',
-    'Les projets',
-    'La France et la francophonie',
-  ],
-  en: [
-    'Family',
-    'Friends',
-    'Work',
-    'Studies',
-    'Travel',
-    'Food',
-    'Home',
-    'The city',
-    'Free time',
-    'Sport',
-    'Health',
-    'Holidays',
-    'Shopping',
-    'Technology',
-    'The environment',
-    'Culture and art',
-    'Celebrations',
-    'Childhood',
-    'Plans',
-    'English-speaking countries',
-  ],
-  de: [
-    'Die Familie',
-    'Freunde',
-    'Die Arbeit',
-    'Das Studium',
-    'Reisen',
-    'Essen und Trinken',
-    'Wohnen',
-    'Die Stadt',
-    'Freizeit',
-    'Sport',
-    'Gesundheit',
-    'Urlaub',
-    'Einkaufen',
-    'Technik',
-    'Die Umwelt',
-    'Kultur und Kunst',
-    'Feste',
-    'Die Kindheit',
-    'Pläne',
-    'Deutschland, Österreich und die Schweiz',
-  ],
-  es: [
-    'La familia',
-    'Los amigos',
-    'El trabajo',
-    'Los estudios',
-    'Los viajes',
-    'La comida',
-    'La vivienda',
-    'La ciudad',
-    'El tiempo libre',
-    'El deporte',
-    'La salud',
-    'Las vacaciones',
-    'Las compras',
-    'La tecnología',
-    'El medio ambiente',
-    'La cultura y el arte',
-    'Las fiestas',
-    'La infancia',
-    'Los planes',
-    'España y Latinoamérica',
-  ],
-  pt: [
-    'A família',
-    'Os amigos',
-    'O trabalho',
-    'Os estudos',
-    'As viagens',
-    'A comida',
-    'A casa',
-    'A cidade',
-    'Os tempos livres',
-    'O desporto',
-    'A saúde',
-    'As férias',
-    'As compras',
-    'A tecnologia',
-    'O ambiente',
-    'A cultura e a arte',
-    'As festas',
-    'A infância',
-    'Os planos',
-    'Portugal, o Brasil e a lusofonia',
-  ],
-  it: [
-    'La famiglia',
-    'Gli amici',
-    'Il lavoro',
-    'Lo studio',
-    'I viaggi',
-    'Il cibo',
-    'La casa',
-    'La città',
-    'Il tempo libero',
-    'Lo sport',
-    'La salute',
-    'Le vacanze',
-    'Gli acquisti',
-    'La tecnologia',
-    'L’ambiente',
-    'La cultura e l’arte',
-    'Le feste',
-    'L’infanzia',
-    'I progetti',
-    'L’Italia e le sue regioni',
-  ],
-};
-
-const GRAMMAR: Record<Language, string[]> = {
-  fr: [
-    'Le présent',
-    'Le passé composé',
-    'L’imparfait',
-    'Passé composé ou imparfait',
-    'Le futur proche',
-    'Le futur simple',
-    'Le conditionnel',
-    'Le subjonctif',
-    'L’impératif',
-    'Les verbes pronominaux',
-    'La négation',
-    'Les questions',
-    'Les pronoms COD et COI',
-    'Les pronoms y et en',
-    'Le comparatif et le superlatif',
-    'Les pronoms relatifs (qui, que, où, dont)',
-  ],
-  en: [
-    'Present simple',
-    'Present continuous',
-    'Past simple',
-    'Past continuous',
-    'Present perfect',
-    'Future: will and going to',
-    'Conditionals',
-    'Modal verbs',
-    'Questions',
-    'Comparatives and superlatives',
-    'The passive',
-    'Reported speech',
-  ],
-  de: [
-    'Präsens',
-    'Perfekt',
-    'Präteritum',
-    'Perfekt oder Präteritum',
-    'Futur I',
-    'Modalverben',
-    'Trennbare Verben',
-    'Reflexive Verben',
-    'Akkusativ und Dativ',
-    'Wechselpräpositionen',
-    'Adjektivdeklination',
-    'Nebensätze (weil, dass, wenn)',
-    'Konjunktiv II',
-    'Imperativ',
-    'Komparativ und Superlativ',
-    'Das Passiv',
-    'Relativsätze',
-  ],
-  es: [
-    'El presente',
-    'Ser y estar',
-    'El pretérito indefinido',
-    'El pretérito imperfecto',
-    'Indefinido o imperfecto',
-    'El pretérito perfecto',
-    'Ir a + infinitivo',
-    'El futuro simple',
-    'El condicional',
-    'El subjuntivo presente',
-    'El imperativo',
-    'Los verbos reflexivos',
-    'Por y para',
-    'Los pronombres de objeto',
-    'Gustar y verbos parecidos',
-    'Comparativos y superlativos',
-  ],
-  pt: [
-    'O presente',
-    'Ser e estar',
-    'O pretérito perfeito',
-    'O pretérito imperfeito',
-    'Perfeito ou imperfeito',
-    'Ir + infinitivo',
-    'O futuro',
-    'O condicional',
-    'O presente do conjuntivo',
-    'O infinitivo pessoal',
-    'O imperativo',
-    'Os verbos reflexos',
-    'Por e para',
-    'Os pronomes pessoais',
-    'Comparativos e superlativos',
-  ],
-  it: [
-    'Il presente',
-    'Il passato prossimo',
-    'Essere o avere',
-    'L’imperfetto',
-    'Passato prossimo o imperfetto',
-    'Il futuro semplice',
-    'Il condizionale',
-    'Il congiuntivo presente',
-    'L’imperativo',
-    'I verbi riflessivi',
-    'Le preposizioni articolate',
-    'I pronomi diretti e indiretti',
-    'Ci e ne',
-    'Comparativi e superlativi',
-    'I pronomi relativi',
-  ],
-};
+import DiscussionView from './DiscussionView';
 
 interface Choice {
   language: Language;
@@ -275,6 +30,7 @@ interface Choice {
   grammar: string;
   customGrammar: string;
 }
+
 const DEFAULT_CHOICE: Choice = {
   language: 'fr',
   level: 'A2',
@@ -284,7 +40,6 @@ const DEFAULT_CHOICE: Choice = {
   customGrammar: '',
 };
 
-// A topic or grammar dropdown with an "Other…" choice that opens a text field.
 const TopicSelect = ({
   label,
   options,
@@ -299,14 +54,11 @@ const TopicSelect = ({
 }: {
   label: string;
   options: string[];
-  // more choices in their own group, e.g. the topics of the lessons
   extra?: { label: string; options: string[] };
   value: string;
   custom: string;
   noneLabel?: string;
-  // offer "Other…" with a text field (the vocabulary topic has its own field instead)
   allowCustom?: boolean;
-  // shown greyed out: something else (the student's own topic) is used instead
   dimmed?: boolean;
   onChange: (value: string) => void;
   onCustom: (value: string) => void;
@@ -358,8 +110,6 @@ const Discuss = ({
   embedded?: boolean;
 }) => {
   const { t, language: uiLanguage } = useTranslation(talk);
-  // on its page the sections sit under the page's h1; in lesson mode, under its card's h2
-  const SectionTitle = embedded ? 'h3' : 'h2';
   const commonText = useTranslation(common);
   const names = useTranslation(learning);
   const settings = useSettings();
@@ -375,7 +125,6 @@ const Discuss = ({
       ...fields,
       language: asLanguage((load<unknown>('discuss:choice') as { language?: unknown }).language),
     };
-    // the first time, start from the student's own language and level (Settings)
     const first = settings.studying[0] ?? 'fr';
     const saved = stored
       ? { ...DEFAULT_CHOICE, ...stored }
@@ -410,7 +159,6 @@ const Discuss = ({
   ];
   // a topic of their own ("the TV series Dexter") wins over the list
   const ownTopic = choice.customTopic.trim();
-  // a saved choice can belong to another language (it was taken out in Settings): fall back
   const listTopic =
     TOPICS[language].includes(choice.topic) || lessonTopics.includes(choice.topic)
       ? choice.topic
@@ -564,98 +312,13 @@ const Discuss = ({
           )}
 
           {discussion && state !== 'loading' && (
-            <article className={styles.discussion}>
-              <p className={styles['discussion-question']} lang={language}>
-                {discussion.question} <Speak text={discussion.question} language={language} />
-              </p>
-              {discussion.ru &&
-                (showTranslation ? (
-                  <p
-                    className={styles['discussion-ru']}
-                    data-no-word-actions
-                    lang={discussion.translatedTo}
-                  >
-                    {discussion.ru}
-                  </p>
-                ) : (
-                  <Button variant="ghost" onClick={() => setShowTranslation(true)}>
-                    {commonText.t('showTranslation')}
-                  </Button>
-                ))}
-
-              <div className={styles['discussion-grid']}>
-                {discussion.followUps.length > 0 && (
-                  <section>
-                    <SectionTitle className={styles['discussion-section-title']}>
-                      {t('keepGoing')}
-                    </SectionTitle>
-                    <ul lang={language}>
-                      {discussion.followUps.map((followUp) => (
-                        <li key={followUp}>{followUp}</li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-                {discussion.starters.length > 0 && (
-                  <section>
-                    <SectionTitle className={styles['discussion-section-title']}>
-                      {t('startWith')}
-                    </SectionTitle>
-                    <ul className={styles.starters} lang={language}>
-                      {discussion.starters.map((starter) => (
-                        <li key={starter}>{starter}</li>
-                      ))}
-                    </ul>
-                    {discussion.grammarTip && (
-                      <p className={styles['grammar-tip']} lang={uiLanguage}>
-                        {discussion.grammarTip}
-                      </p>
-                    )}
-                  </section>
-                )}
-              </div>
-
-              {discussion.grammarRule && (
-                <GrammarRuleBox
-                  rule={discussion.grammarRule}
-                  language={language}
-                  translationLanguage={discussion.translatedTo}
-                  level={embedded ? 3 : 2}
-                  label={`📘 ${t('ruleSummary', { title: discussion.grammarRule.title })}`}
-                />
-              )}
-
-              {discussion.vocabulary.length > 0 && (
-                <section>
-                  <SectionTitle className={styles['discussion-section-title']}>
-                    {t('usefulWords')}
-                  </SectionTitle>
-                  <ul className={styles['discussion-words']}>
-                    {discussion.vocabulary.map((item) => (
-                      <li key={item.word}>
-                        <span className="fr" lang={language}>
-                          {item.word}
-                        </span>
-                        <span className="ru" data-no-word-actions lang={discussion.translatedTo}>
-                          {item.ru}
-                        </span>
-                        <Speak text={item.word} language={language} />
-                        <Star
-                          word={{
-                            fr: item.word,
-                            ru: item.ru,
-                            tr: '',
-                            kind: 'other',
-                            added: false,
-                            language,
-                          }}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-            </article>
+            <DiscussionView
+              discussion={discussion}
+              language={language}
+              embedded={embedded}
+              showTranslation={showTranslation}
+              onShowTranslation={() => setShowTranslation(true)}
+            />
           )}
         </>
       )}

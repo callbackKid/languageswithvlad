@@ -1,50 +1,39 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 import {
-  type Writing,
-  homeworkItems,
-  normalizeWriting,
-  readItem,
-  writingKey,
-} from '@/entities/homework';
-import {
   type Bank,
   type Lesson,
   keyWordsFirst,
   languageOfLesson,
   previousLesson,
-  readLessonLanguage,
   usePreparedLesson,
   warmUpRound,
 } from '@/entities/lesson';
 import { getProgress } from '@/entities/word';
-import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
+import { type DocTarget } from '@/features/add-to-doc';
 import { BookImport } from '@/features/import-book';
 import { MakeExercise, makeExerciseText } from '@/features/make-exercise';
-import { homeworkLabel } from '@/features/make-homework';
 import { WordQuiz } from '@/features/quiz';
-import { WritingResult } from '@/features/writing-task';
 import { type BoardServer } from '@/shared/api';
-import { getSettings, lessonPath, useTranslationLanguage } from '@/shared/config';
-import { call, homework as homeworkText, paper, talk, useTranslation } from '@/shared/i18n';
-import { clockTime, dayKey } from '@/shared/lib/dates';
-import { followLink, hrefFor } from '@/shared/lib/router';
-import { loadChecked, loadText, remove, save } from '@/shared/lib/storage';
+import { getSettings } from '@/shared/config';
+import { call, paper, talk, useTranslation } from '@/shared/i18n';
+import { dayKey } from '@/shared/lib/dates';
+import { loadText, save } from '@/shared/lib/storage';
 import { useTabs } from '@/shared/lib/useTabs';
 import { hash } from '@/shared/lib/util';
 import CallCard from '@/shared/ui/CallCard';
-import { Button, Textarea } from '@/shared/ui/controls';
-import InlineConfirm from '@/shared/ui/InlineConfirm';
+import { Button } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
-import Speak from '@/shared/ui/Speak';
 import { Discuss } from '@/widgets/discussion';
-import { KeyBadge } from '@/widgets/word-list';
 
 import { game } from '../i18n/game';
 import CallBar, { type JoinedCall } from './CallBar';
+import HomeworkNotesCard from './HomeworkNotesCard';
 import JitsiCall from './JitsiCall';
 import LessonBoard from './LessonBoard';
 import styles from './LessonMode.module.css';
+import LessonNotesCard from './LessonNotesCard';
+import LessonWordsCard from './LessonWordsCard';
 import QuizGame, {
   GAME_QUESTIONS,
   GAME_SECONDS,
@@ -52,233 +41,18 @@ import QuizGame, {
   readRecords,
   RecordsTable,
 } from './QuizGame';
+import WrittenHomeworkCard from './WrittenHomeworkCard';
 import ZoomCall from './ZoomCall';
 
-const today = () => dayKey(new Date());
 // the lesson's words an exercise practises at most; keep in step with MAX_EXERCISE_WORDS in api/analyze.ts
 const MAX_EXERCISE_WORDS = 30;
+const CALL_TABS = ['lesson', 'activities'] as const;
+type CallTab = (typeof CALL_TABS)[number];
+const TAB_KEY = 'call:tab';
 
 // Today's date in UTC, the same for everyone wherever they are.
 const utcDay = () => new Date().toISOString().slice(0, 10);
-
-// Notes taken during the lesson, saved per day, with a button that adds them to the Google Doc.
-const LessonNotes = ({ docId, target }: { docId: string; target: DocTarget }) => {
-  const { t } = useTranslation(call);
-  const storageKey = `call-notes:${docId}:${today()}`;
-  const [text, setText] = useState(() => loadText(storageKey) ?? '');
-  // Clear was pressed: the question at the top of the card asks first
-  const [isAskingToClear, setAskingToClear] = useState(false);
-  const area = useRef<HTMLTextAreaElement>(null);
-
-  const change = (value: string) => {
-    setText(value);
-    save(storageKey, value);
-  };
-  // "[18:05] " at the cursor, to mark when something came up
-  const insertTime = () => {
-    const stamp = `[${clockTime(new Date())}] `;
-    const element = area.current;
-    const start = element?.selectionStart ?? text.length;
-    const end = element?.selectionEnd ?? text.length;
-    const before = text.slice(0, start);
-    const prefix = before && !before.endsWith('\n') ? '\n' : '';
-    change(before + prefix + stamp + text.slice(end));
-    requestAnimationFrame(() => {
-      const position = start + prefix.length + stamp.length;
-      element?.focus();
-      element?.setSelectionRange(position, position);
-    });
-  };
-
-  return (
-    <CallCard
-      id="notes"
-      title={t('notesTitle')}
-      className={styles['call-notes']}
-      actions={
-        <>
-          <Button variant="ghost" onClick={insertTime}>
-            {t('insertTime')}
-          </Button>
-          <Button
-            variant="ghost"
-            disabled={!text}
-            aria-expanded={isAskingToClear}
-            onClick={() => setAskingToClear(!isAskingToClear)}
-          >
-            {t('clearNotes')}
-          </Button>
-        </>
-      }
-    >
-      {isAskingToClear && (
-        <InlineConfirm
-          question={t('clearConfirm')}
-          yesLabel={t('clearNotes')}
-          onYes={() => {
-            setText('');
-            remove(storageKey);
-            setAskingToClear(false);
-          }}
-          onNo={() => setAskingToClear(false)}
-        />
-      )}
-      <p className="hint">{t('notesHint')}</p>
-      <Textarea
-        ref={area}
-        className="notes"
-        value={text}
-        placeholder={t('notesPlaceholder')}
-        aria-label={t('notesTitle')}
-        onChange={(event) => change(event.target.value)}
-      />
-      {/* a new key per text: after "Added", editing the notes makes the button live again */}
-      <AddToDoc key={hash(text)} target={target} lines={text.split('\n')} />
-    </CallCard>
-  );
-};
-
-/** The homework the teacher sets during the lesson, one task per line, saved on this device for
-    the day. It goes into the document as a homework block ("Devoirs:" and a "- " line per task)
-    under the lesson picked, the newest at first, so the student finds it on Home as a checklist. */
-const HomeworkNotes = ({
-  docId,
-  target,
-  lessons,
-}: {
-  docId: string;
-  target: DocTarget;
-  lessons: Lesson[];
-}) => {
-  const { t } = useTranslation(call);
-  const storageKey = `call-homework:${docId}:${today()}`;
-  const [text, setText] = useState(() => loadText(storageKey) ?? '');
-  const newest = lessons[lessons.length - 1] ?? null;
-  const tasks = text
-    .split('\n')
-    .map((line) => line.replace(/^\s*(?:[-•*]|\d{1,2}[.)])\s*/, '').trim())
-    .filter(Boolean);
-  const label = homeworkLabel(newest ? languageOfLesson(newest) : 'fr');
-  const change = (value: string) => {
-    setText(value);
-    save(storageKey, value);
-  };
-  return (
-    <CallCard id="homework" title={t('homeworkTitle')} className={styles['call-homework']}>
-      <p className="hint">{t('homeworkHint')}</p>
-      <Textarea
-        className="notes"
-        value={text}
-        placeholder={t('homeworkPlaceholder')}
-        aria-label={t('homeworkTitle')}
-        onChange={(event) => change(event.target.value)}
-      />
-      {/* a new key when the tasks change or a newer lesson arrives: the button and the picker start over */}
-      <AddToDoc
-        key={hash(text) + (newest?.key ?? '')}
-        target={target}
-        lines={tasks.length ? [`${label}:`, ...tasks.map((task) => `- ${task}`)] : []}
-        lessons={lessons}
-        defaultLesson={newest?.key}
-      />
-    </CallCard>
-  );
-};
-
-// The words of the newest lesson, to glance at and say aloud during the call.
-const LessonWords = ({ bank, lesson }: { bank: Bank; lesson: Lesson | null }) => {
-  const { t } = useTranslation(call);
-  const translationOf = useTranslationLanguage();
-  // the key words (★) first
-  const words = keyWordsFirst(
-    lesson ? bank.words.filter((word) => word.lesson === lesson.key) : []
-  );
-  return (
-    <CallCard
-      id="words"
-      title={t('wordsTitle')}
-      actions={
-        <>
-          {lesson && (
-            <a
-              className="open-link"
-              href={hrefFor(lessonPath(lesson.key))}
-              onClick={(event) => followLink(event, lessonPath(lesson.key))}
-            >
-              {t('openLesson')} →
-            </a>
-          )}
-        </>
-      }
-    >
-      {words.length ? (
-        <ul className={styles['call-words']}>
-          {words.map((word) => (
-            <li key={word.fr}>
-              <span className="fr" lang={word.language ?? 'fr'}>
-                {word.fr}
-                {word.key && (
-                  <>
-                    {' '}
-                    <KeyBadge />
-                  </>
-                )}
-              </span>
-              <span className="ru" data-no-word-actions lang={translationOf(word.language)}>
-                {word.ru}
-              </span>
-              <Speak text={word.fr} language={word.language ?? 'fr'} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="empty">{t('noWords')}</p>
-      )}
-    </CallCard>
-  );
-};
-
-/** The student's answers to the previous lesson's written tasks, as Claude corrected them, for
-    the teacher to go over on the shared screen. Kept on the student's device, so shown there. */
-const WrittenHomework = ({ lesson, docId }: { lesson: Lesson | null; docId: string }) => {
-  const { t } = useTranslation(homeworkText);
-  if (!lesson) {
-    return null;
-  }
-  const language = readLessonLanguage(lesson.hash) ?? 'fr';
-  const written = homeworkItems(lesson.body)
-    .map(readItem)
-    .filter((item) => item.kind === 'writing')
-    .map((item) => loadChecked(writingKey(docId, lesson.key, item.text), normalizeWriting))
-    .filter((writing): writing is Writing => !!writing?.text.trim());
-  if (!written.length) {
-    return null;
-  }
-  return (
-    <CallCard id="written" title={t('writtenTitle')} className={styles['written-homework']}>
-      <p className="hint">{t('writtenHint', { n: lesson.n })}</p>
-      {written.map((writing) => (
-        <details key={writing.task}>
-          <summary>
-            <span lang={language}>{writing.task}</span>
-            <span className="count">
-              {writing.check
-                ? t('mistakesTitle', { count: writing.check.mistakes.length })
-                : t('notChecked')}
-            </span>
-          </summary>
-          {writing.check ? (
-            <WritingResult check={writing.check} language={language} />
-          ) : (
-            <p className={styles['written-answer']} lang={language}>
-              {writing.text}
-            </p>
-          )}
-        </details>
-      ))}
-    </CallCard>
-  );
-};
+const readCallTab = (): CallTab => CALL_TABS.find((tab) => tab === loadText(TAB_KEY)) ?? 'lesson';
 
 /** Where the warm-up or the game opens: above the call, scrolled into view, since the button
     that opened it may be further down. */
@@ -294,7 +68,6 @@ const ActivityPlace = ({ children }: { children: ReactNode }) => {
   );
 };
 
-// The exercise maker, on the newest lesson's words (key words first) and any grammar point.
 const MakeExerciseCard = ({ bank, lesson }: { bank: Bank; lesson: Lesson | null }) => {
   const { t } = useTranslation(makeExerciseText);
   const words = keyWordsFirst(lesson ? bank.words.filter((word) => word.lesson === lesson.key) : [])
@@ -311,8 +84,6 @@ const MakeExerciseCard = ({ bank, lesson }: { bank: Bank; lesson: Lesson | null 
   );
 };
 
-// A discussion question for the lesson, made here as on its own page.
-// Pages of the student's book, from photos or a PDF, written under the newest lesson.
 const BookCard = ({
   docId,
   lesson,
@@ -343,7 +114,6 @@ const DiscussCard = ({ bank, hasClaude }: { bank: Bank; hasClaude: boolean }) =>
   );
 };
 
-// The quiz game offered during the lesson, with the records so far.
 const GameCard = ({ docId, onStart }: { docId: string; onStart: () => void }) => {
   const { t } = useTranslation(game);
   return (
@@ -359,7 +129,6 @@ const GameCard = ({ docId, onStart }: { docId: string; onStart: () => void }) =>
   );
 };
 
-// The warm-up offered at the start of the lesson.
 const WarmUpCard = ({
   lesson,
   preparing,
@@ -388,8 +157,6 @@ const WarmUpCard = ({
   );
 };
 
-/** The warm-up round: the previous lesson's words and the student's mistakes since, ending with
-    the list of what didn't stick, for the teacher to see on the shared screen. */
 const WarmUp = ({
   bank,
   lesson,
@@ -414,14 +181,6 @@ const WarmUp = ({
   );
 };
 
-// Lesson mode: the call, the warm-up and the game, the teacher's notes and the lesson's words on one screen.
-// The two tabs under the call: the lesson's own cards, and the warm-up, the game and Discuss.
-const CALL_TABS = ['lesson', 'activities'] as const;
-type CallTab = (typeof CALL_TABS)[number];
-// the tab last chosen, kept on this device
-const TAB_KEY = 'call:tab';
-const readCallTab = (): CallTab => CALL_TABS.find((tab) => tab === loadText(TAB_KEY)) ?? 'lesson';
-
 const LessonMode = ({
   docText,
   docId,
@@ -439,13 +198,11 @@ const LessonMode = ({
   lessons: Lesson[];
   target: DocTarget;
   zoomReady: boolean;
-  // the JaaS AppID when video calls on Jitsi run inside the app
   jitsiAppId: string | null;
   boardServer: BoardServer | null;
   hasClaude: boolean;
 }) => {
   const { t } = useTranslation(call);
-  // the warm-up or the game, shown above the call
   const [activity, setActivity] = useState<'warm-up' | 'game' | null>(null);
   const earlier = previousLesson(lessons);
   const preparing = usePreparedLesson(earlier, bank, hasClaude);
@@ -458,6 +215,7 @@ const LessonMode = ({
     setTab(chosen);
     save(TAB_KEY, chosen);
   };
+
   return (
     <>
       <PageHead
@@ -535,8 +293,8 @@ const LessonMode = ({
           </div>
           <div className={styles['call-tab-panel']} {...panelProps('lesson')}>
             {hasClaude && <MakeExerciseCard bank={bank} lesson={newest} />}
-            <WrittenHomework lesson={earlier} docId={docId} />
-            <LessonWords bank={bank} lesson={newest} />
+            <WrittenHomeworkCard lesson={earlier} docId={docId} />
+            <LessonWordsCard bank={bank} lesson={newest} />
             {hasClaude && newest && (
               <BookCard docId={docId} lesson={newest} canWrite={!!target.docWriter} />
             )}
@@ -553,17 +311,17 @@ const LessonMode = ({
             <DiscussCard bank={bank} hasClaude={hasClaude} />
           </div>
         </div>
-        <LessonNotes docId={docId} target={target} />
+        <LessonNotesCard docId={docId} target={target} />
       </div>
       {/* the room is the same for the teacher and the student on this document today; the day is
           counted in UTC, so people in different time zones still meet on one board. This device
           keeps its copy under its own day, like the notes, so the lesson page finds it. */}
       <LessonBoard
-        storageKey={`board:${docId}:${today()}`}
+        storageKey={`board:${docId}:${dayKey(new Date())}`}
         room={`board:${hash(docId)}:${utcDay()}`}
         server={boardServer}
       />
-      <HomeworkNotes docId={docId} target={target} lessons={lessons} />
+      <HomeworkNotesCard docId={docId} target={target} lessons={lessons} />
     </>
   );
 };
