@@ -10,15 +10,9 @@ import {
   restore,
   useRemoved,
 } from '@/entities/lesson';
-import { type Word, LEARNED_STREAK, getProgress, wordIdentity } from '@/entities/word';
-import {
-  MIN_GROUP_WORDS,
-  canMakeGroupExercise,
-  GroupExercise,
-  makeExerciseText,
-} from '@/features/make-exercise';
+import { type Word, LEARNED_STREAK, getProgress } from '@/entities/word';
+import { MIN_GROUP_WORDS, GroupExercise, makeExerciseText } from '@/features/make-exercise';
 import { WordQuiz } from '@/features/quiz';
-import { useTranslationLanguage } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { downloadText } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
@@ -32,38 +26,10 @@ import Listen from './Listen';
 import Match, { type MatchPair } from './Match';
 import WordExerciseBar, { type WordExerciseKind } from './WordExerciseBar';
 import WordFilterBar from './WordFilterBar';
-import WordRow from './WordRow';
+import WordGroupSection from './WordGroupSection';
 import styles from './WordsTab.module.css';
 
 type Exercise = null | WordExerciseKind | 'group';
-
-// The button next to a group's name: a round by Claude on its ticked words, once there are enough.
-const GroupButton = ({
-  name,
-  words,
-  onStart,
-}: {
-  name: string;
-  words: Word[];
-  onStart: (round: { name: string; words: Word[] }) => void;
-}) => {
-  const { t } = useTranslation(makeExerciseText);
-  // too few: one note over the list says why (groupNote), rather than one under every group
-  if (!canMakeGroupExercise(words)) {
-    return null;
-  }
-  return (
-    <Button
-      variant="ghost"
-      className={styles['word-group-exercise']}
-      aria-label={t('groupLabel', { name })}
-      data-tooltip={t('groupTooltip')}
-      onClick={() => onStart({ name, words })}
-    >
-      {t('groupButton')}
-    </Button>
-  );
-};
 
 // Tab-separated text Anki imports as cards: word, translation, transcription.
 const ankiText = (words: Analysis['words']): string => {
@@ -98,7 +64,6 @@ const WordsTab = ({
   const { t, rich, locale, language: uiLanguage } = useTranslation(exercises);
   const commonText = useTranslation(common);
   const exerciseText = useTranslation(makeExerciseText);
-  const translationOf = useTranslationLanguage();
   const [exercise, setExercise] = useState<Exercise>(null);
   const [run, setRun] = useState(0);
   // the word whose ✕ was pressed: its row asks before taking it out
@@ -259,56 +224,32 @@ const WordsTab = ({
       )}
       {selection.list.length ? (
         displayedGroups.map((listed) => (
-          <section
+          <WordGroupSection
             key={listed.name}
-            className={styles['word-group']}
-            aria-label={selection.hasGroups ? listed.name || t('otherGroup') : undefined}
-          >
-            {selection.hasGroups && (
-              <div className={styles['word-group-head']}>
-                <h2 className={styles['word-group-name']}>
-                  {listed.name || t('otherGroup')}
-                  <span className="count">{listed.words.length}</span>
-                </h2>
-                {hasClaude && (
-                  <GroupButton
-                    name={listed.name || t('otherGroup')}
-                    // the whole group's ticked words, not only those Filter words shows
-                    words={selection.tickedOf(listed.name)}
-                    onStart={(round) => {
-                      setGroupRound(round);
-                      start('group');
-                    }}
-                  />
-                )}
-              </div>
-            )}
-            <ul className={styles.words}>
-              {listed.words.map((word) => {
-                const identity = wordIdentity(word);
-                return (
-                  <WordRow
-                    key={identity}
-                    word={word}
-                    picked={selection.isPicked(word)}
-                    translationLanguage={translationOf(word.language)}
-                    showProgress={showProgress}
-                    canRemove={!!lessonKey}
-                    isRemoving={removing === identity}
-                    onToggle={() => selection.toggle(word)}
-                    onToggleRemove={() => setRemoving(removing === identity ? null : identity)}
-                    onConfirmRemove={() => {
-                      if (lessonKey) {
-                        removeWord(lessonKey, word.fr);
-                      }
-                      setRemoving(null);
-                    }}
-                    onCancelRemove={() => setRemoving(null)}
-                  />
-                );
-              })}
-            </ul>
-          </section>
+            name={listed.name}
+            words={listed.words}
+            // the whole group's ticked words, not only those Filter words shows
+            tickedWords={selection.tickedOf(listed.name)}
+            hasGroups={selection.hasGroups}
+            hasClaude={hasClaude}
+            showProgress={showProgress}
+            canRemove={!!lessonKey}
+            removingIdentity={removing}
+            isPicked={selection.isPicked}
+            onStartGroup={(round) => {
+              setGroupRound(round);
+              start('group');
+            }}
+            onToggleWord={selection.toggle}
+            onToggleRemove={(identity) => setRemoving(removing === identity ? null : identity)}
+            onConfirmRemove={(word) => {
+              if (lessonKey) {
+                removeWord(lessonKey, word.fr);
+              }
+              setRemoving(null);
+            }}
+            onCancelRemove={() => setRemoving(null)}
+          />
         ))
       ) : (
         <p className="empty">{analysis.words.length ? t('noMatch') : t('noVocabulary')}</p>
