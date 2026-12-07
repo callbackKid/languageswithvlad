@@ -9,6 +9,10 @@ const GOOGLE_EXPORT_TIMEOUT_MS = 15_000;
 
 // Reads a Google Doc shared as "Anyone with the link can view", or a Notion page, as plain text.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
+  if (request.method !== 'GET') {
+    response.setHeader('Allow', 'GET');
+    return response.status(405).json({ error: 'method' });
+  }
   // the class code guards the lessons too: with Notion connected, this reads private pages
   if (!checkAccess(request, response)) {
     return;
