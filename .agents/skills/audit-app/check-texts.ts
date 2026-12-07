@@ -51,13 +51,42 @@ const WRONG_QUOTES: Record<string, RegExp> = {
 const SAME_EVERYWHERE =
   /^[\s\p{P}\p{S}\p{N}{}A-Z0-9]*$|^(Claude|Anki|Zoom|Notion|Google|Telegram|OK|PDF|A\d|B\d|C\d)/u;
 const MIN_UNTRANSLATED_LENGTH = 14;
+// Documented intentional exceptions (audit-app/SKILL.md), matched by exact location and rule so
+// any other problem on the same key is still reported.
+const KNOWN_FALSE_POSITIVES = new Set([
+  'pages/call/i18n/game.ts game.fr.points: same as English (untranslated?)',
+  'pages/level-test/i18n/levelTest.ts levelTest.fr.questionCount: same as English (untranslated?)',
+  'pages/tutorial/i18n/tutorial.ts tutorial.fr.header.step2: French needs a (no-break) space before ; : ! ?',
+  'pages/tutorial/i18n/tutorial.ts tutorial.fr.home.tip1: French needs a (no-break) space before ; : ! ?',
+  'shared/i18n/messages/app.ts app.fr.nextUnconfirmedHint: French needs a (no-break) space before ; : ! ?',
+  'news.ts 2026-11-22#11.fr: French needs a (no-break) space before ; : ! ?',
+  'news.ts 2026-11-17#7.fr: French needs a (no-break) space before ; : ! ?',
+  'news.ts 2026-11-17#10.fr: French needs a (no-break) space before ; : ! ?',
+  'news.ts 2026-11-16#0.en: quotes of another language',
+  'news.ts 2026-11-16#0.de: quotes of another language',
+]);
+const KNOWN_FALSE_POSITIVE_PATTERNS = [
+  /^shared\/i18n\/messages\/call\.ts call\.[a-z]+\.(?:notesPlaceholder|homeworkPlaceholder): same as English \(untranslated\?\)$/,
+  /^shared\/i18n\/messages\/exercises\.ts exercises\.[a-z]+\.groupOption: same as English \(untranslated\?\)$/,
+  /^shared\/i18n\/messages\/homework\.ts homework\.[a-z]+\.reportWriting: same as English \(untranslated\?\)$/,
+  /^shared\/i18n\/messages\/exercises\.ts exercises\.[a-z]+\.fromWord: leading or trailing space$/,
+  /^shared\/i18n\/messages\/pages\.ts pages\.[a-z]+\.ofTotal: leading or trailing space$/,
+];
 
 const only = process.argv.includes('--only')
   ? process.argv[process.argv.indexOf('--only') + 1]
   : '';
 const findings: string[] = [];
-const report = (where: string, problem: string, text = '') =>
-  findings.push(`${where}: ${problem}${text ? `  ⟨${text.slice(0, 110)}⟩` : ''}`);
+const report = (where: string, problem: string, text = '') => {
+  const key = `${where}: ${problem}`;
+  if (
+    KNOWN_FALSE_POSITIVES.has(key) ||
+    KNOWN_FALSE_POSITIVE_PATTERNS.some((pattern) => pattern.test(key))
+  ) {
+    return;
+  }
+  findings.push(`${key}${text ? `  ⟨${text.slice(0, 110)}⟩` : ''}`);
+};
 
 const placeholders = (text: string) =>
   [...text.matchAll(/\{([\p{L}\p{N}_]+)\}/gu)]
@@ -99,7 +128,7 @@ function checkText(where: string, language: string, text: string) {
   }
   // German relative clauses repeat articles ("die die App liest"), and French reflexives repeat
   // plural subject pronouns ("nous nous levons", "vous vous entraînez").
-  const repeated = /(?<![\p{L}])(\p{L}+) \1(?![\p{L}])/iu.exec(text)?.[1];
+  const repeated = /(?<![\p{L}\p{N}])(\p{L}+) \1(?![\p{L}\p{N}])/iu.exec(text)?.[1];
   const allowedRepeat =
     (language === 'de' && /^(die|der|das|den|dem)$/i.test(repeated ?? '')) ||
     (language === 'fr' && /^(nous|vous)$/i.test(repeated ?? ''));
