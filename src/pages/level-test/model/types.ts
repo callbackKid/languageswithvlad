@@ -97,9 +97,11 @@ export interface ThemeScore {
   theme: ThemeId;
   level: TestLevel;
   correct: number;
+  wrong: number;
   total: number;
   dontKnow: number;
   weak: boolean;
+  borderline: boolean;
 }
 
 export interface MissedItem {
@@ -118,5 +120,7 @@ export interface TestEvaluation {
   levels: LevelScore[];
   themes: ThemeScore[];
   weakThemes: ThemeScore[];
+  borderlineThemes: ThemeScore[];
+  solidThemes: ThemeScore[];
   missed: MissedItem[];
 }

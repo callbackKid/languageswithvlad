@@ -88,10 +88,10 @@ export const evaluateTest = (
   };
   const themeTotals = new Map<
     ThemeId,
-    { level: TestLevel; correct: number; total: number; dontKnow: number }
+    { level: TestLevel; correct: number; wrong: number; total: number; dontKnow: number }
   >();
   for (const meta of themesForKind(kind)) {
-    themeTotals.set(meta.id, { level: meta.level, correct: 0, total: 0, dontKnow: 0 });
+    themeTotals.set(meta.id, { level: meta.level, correct: 0, wrong: 0, total: 0, dontKnow: 0 });
   }
 
   for (const question of bank) {
@@ -123,6 +123,9 @@ export const evaluateTest = (
         }
       } else {
         wrong += 1;
+        if (themeBucket) {
+          themeBucket.wrong += 1;
+        }
       }
       missed.push({ question, chosen });
     }
@@ -144,19 +147,31 @@ export const evaluateTest = (
   const b1Share = share(levelTotals.B1.correct, levelTotals.B1.total);
   const estimatedLevel = estimateCefrLevel(a1Share, a2Share, b1Share);
 
-  const themes: ThemeScore[] = Array.from(themeTotals.entries()).map(([theme, bucket]) => ({
-    theme,
-    level: bucket.level,
-    correct: bucket.correct,
-    total: bucket.total,
-    dontKnow: bucket.dontKnow,
-    weak: bucket.total > 0 && bucket.correct <= WEAK_THEME_MAX_RIGHT,
-  }));
+  const themes: ThemeScore[] = Array.from(themeTotals.entries()).map(([theme, bucket]) => {
+    const weak = bucket.total > 0 && bucket.correct <= WEAK_THEME_MAX_RIGHT;
+    const borderline = !weak && bucket.correct < bucket.total;
+    return {
+      theme,
+      level: bucket.level,
+      correct: bucket.correct,
+      wrong: bucket.wrong,
+      total: bucket.total,
+      dontKnow: bucket.dontKnow,
+      weak,
+      borderline,
+    };
+  });
 
   // Foundational A1 gaps first, then A2, then B1; within each level, lowest score first.
   const weakThemes = themes
     .filter((entry) => entry.weak)
     .sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level] || a.correct - b.correct);
+  const borderlineThemes = themes
+    .filter((entry) => entry.borderline)
+    .sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level]);
+  const solidThemes = themes
+    .filter((entry) => !entry.weak && !entry.borderline)
+    .sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level]);
 
   // Order missed items by level (A1 → A2 → B1) so review builds from basics upward.
   missed.sort((a, b) => LEVEL_RANK[a.question.level] - LEVEL_RANK[b.question.level]);
@@ -172,6 +187,8 @@ export const evaluateTest = (
     levels,
     themes,
     weakThemes,
+    borderlineThemes,
+    solidThemes,
     missed,
   };
 };
@@ -182,24 +199,38 @@ export interface ReportLabels {
   datePrefix: string;
   kindTitle: (kind: TestKind) => string;
   levelLabel: (level: EstimatedLevel) => string;
-  scoreSummary: (correct: number, total: number, percent: number, dontKnow: number) => string;
+  scoreSummary: (
+    correct: number,
+    total: number,
+    percent: number,
+    wrong: number,
+    dontKnow: number
+  ) => string;
   byLevelPrefix: string;
   weakThemesHeading: string;
   noWeakThemes: string;
+  borderlineThemesHeading: string;
+  solidThemesHeading: string;
+  themeBreakdown: (correct: number, total: number, wrong: number, dontKnow: number) => string;
+  mistakesHeading: (count: number) => string;
+  dontKnowLabel: string;
+  correctAnswerTag: (answer: string) => string;
   themeName: (theme: ThemeId) => string;
 }
 
-// Formats one or both test evaluations into a clean plain-text report ready to paste in chat.
+// Formats one or both test evaluations into a detailed plain-text report ready to paste in chat.
 export const formatDiagnosticReport = ({
   evaluations,
   studentName,
   dateLabel,
   labels,
+  includeMistakes = true,
 }: {
   evaluations: readonly TestEvaluation[];
   studentName?: string;
   dateLabel: string;
   labels: ReportLabels;
+  includeMistakes?: boolean;
 }): string => {
   const lines: string[] = [labels.heading];
   const trimmedName = studentName?.trim() ?? '';
@@ -211,13 +242,14 @@ export const formatDiagnosticReport = ({
   for (const evaluation of evaluations) {
     lines.push('');
     lines.push(
-      `${labels.kindTitle(evaluation.kind)}: ${labels.levelLabel(evaluation.estimatedLevel)}`
+      `=== ${labels.kindTitle(evaluation.kind)}: ${labels.levelLabel(evaluation.estimatedLevel)} ===`
     );
     lines.push(
       labels.scoreSummary(
         evaluation.correct,
         evaluation.total,
         evaluation.percent,
+        evaluation.wrong,
         evaluation.dontKnow
       )
     );
@@ -225,15 +257,58 @@ export const formatDiagnosticReport = ({
       (entry) => `${entry.level}: ${entry.correct}/${entry.total} (${entry.percent}%)`
     );
     lines.push(`${labels.byLevelPrefix} ${bandParts.join(' · ')}`);
+
+    lines.push('');
     if (evaluation.weakThemes.length) {
       lines.push(labels.weakThemesHeading);
       for (const theme of evaluation.weakThemes) {
         lines.push(
-          `  - [${theme.level}] ${labels.themeName(theme.theme)} (${theme.correct}/${theme.total})`
+          `  - [${theme.level}] ${labels.themeName(theme.theme)} — ${labels.themeBreakdown(
+            theme.correct,
+            theme.total,
+            theme.wrong,
+            theme.dontKnow
+          )}`
         );
       }
     } else {
       lines.push(labels.noWeakThemes);
+    }
+
+    if (evaluation.borderlineThemes.length) {
+      lines.push('');
+      lines.push(labels.borderlineThemesHeading);
+      for (const theme of evaluation.borderlineThemes) {
+        lines.push(
+          `  - [${theme.level}] ${labels.themeName(theme.theme)} — ${labels.themeBreakdown(
+            theme.correct,
+            theme.total,
+            theme.wrong,
+            theme.dontKnow
+          )}`
+        );
+      }
+    }
+
+    if (evaluation.solidThemes.length) {
+      lines.push('');
+      lines.push(labels.solidThemesHeading);
+      for (const theme of evaluation.solidThemes) {
+        lines.push(`  - [${theme.level}] ${labels.themeName(theme.theme)}`);
+      }
+    }
+
+    if (includeMistakes && evaluation.missed.length) {
+      lines.push('');
+      lines.push(labels.mistakesHeading(evaluation.missed.length));
+      for (const item of evaluation.missed) {
+        const chosenText =
+          item.chosen === null ? labels.dontKnowLabel : item.question.options[item.chosen];
+        const rightText = item.question.options[item.question.answer];
+        lines.push(
+          `  - [${item.question.level} · ${labels.themeName(item.question.theme)}] ${item.question.prompt} → ${chosenText} (${labels.correctAnswerTag(rightText)})`
+        );
+      }
     }
   }
 

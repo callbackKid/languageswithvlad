@@ -20,11 +20,18 @@ export const useReportLabels = (): ReportLabels => {
     datePrefix: t('reportDate'),
     kindTitle: (kind) => t(`${kind}.title`),
     levelLabel: (level) => t(`level.${level}`),
-    scoreSummary: (correct, total, percent, dontKnow) =>
-      t('reportScore', { correct, total, percent, dontKnow }),
+    scoreSummary: (correct, total, percent, wrong, dontKnow) =>
+      t('reportScore', { correct, total, percent, wrong, dontKnow }),
     byLevelPrefix: t('reportByLevel'),
     weakThemesHeading: t('reportWeakThemes'),
     noWeakThemes: t('noWeakThemes'),
+    borderlineThemesHeading: t('reportBorderlineThemes'),
+    solidThemesHeading: t('reportSolidThemes'),
+    themeBreakdown: (correct, total, wrong, dontKnow) =>
+      t('reportThemeBreakdown', { correct, total, wrong, dontKnow }),
+    mistakesHeading: (count) => t('reportMistakesHeading', { count }),
+    dontKnowLabel: t('dontKnow'),
+    correctAnswerTag: (answer) => t('reportCorrectTag', { answer }),
     themeName: (theme) => t(`theme.${theme}`),
   };
 };
@@ -48,6 +55,7 @@ const TestReport = ({
   const { t, locale } = useTranslation(levelTest);
   const labels = useReportLabels();
   const [copied, setCopied] = useState(false);
+  const [includeMistakes, setIncludeMistakes] = useState(true);
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -69,6 +77,7 @@ const TestReport = ({
     studentName,
     dateLabel,
     labels,
+    includeMistakes,
   });
 
   const copyReport = async () => {
@@ -144,7 +153,12 @@ const TestReport = ({
                   <span className={`${styles['theme-badge']} ${styles.weak}`}>{entry.level}</span>
                   <span className={styles['theme-title']}>{t(`theme.${entry.theme}`)}</span>
                   <span className={`${styles['theme-score']} ${styles.weak}`}>
-                    {entry.correct}/{entry.total}
+                    {t('reportThemeBreakdown', {
+                      correct: entry.correct,
+                      total: entry.total,
+                      wrong: entry.wrong,
+                      dontKnow: entry.dontKnow,
+                    })}
                   </span>
                 </li>
               ))}
@@ -154,6 +168,23 @@ const TestReport = ({
           <p className="feedback ok">{t('noWeakThemes')}</p>
         )}
       </section>
+
+      {evaluation.borderlineThemes.length > 0 && (
+        <section className={styles.panel}>
+          <h2>{t('borderlineThemesTitle')}</h2>
+          <ul className={styles['theme-list']}>
+            {evaluation.borderlineThemes.map((entry) => (
+              <li key={entry.theme} className={styles['theme-row']}>
+                <span className={styles['theme-badge']}>{entry.level}</span>
+                <span className={styles['theme-title']}>{t(`theme.${entry.theme}`)}</span>
+                <span className={styles['theme-score']}>
+                  {entry.correct}/{entry.total}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className={styles.panel}>
         <h2>{t('copyReportTitle')}</h2>
@@ -171,6 +202,16 @@ const TestReport = ({
             {copied ? t('copied') : t('copyReport')}
           </Button>
         </div>
+        {evaluation.missed.length > 0 && (
+          <label className={styles['include-check']}>
+            <Input
+              type="checkbox"
+              checked={includeMistakes}
+              onChange={(event) => setIncludeMistakes(event.target.checked)}
+            />
+            <span>{t('includeMistakesLabel')}</span>
+          </label>
+        )}
         <pre className={styles['report-preview']}>{reportText}</pre>
       </section>
 

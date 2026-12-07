@@ -53,6 +53,7 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
     vocabulary: loadTestDraft('vocabulary', bankForKind('vocabulary')),
   }));
   const [copiedCombined, setCopiedCombined] = useState(false);
+  const [includeMistakes, setIncludeMistakes] = useState(true);
   const [copiedLink, setCopiedLink] = useState(false);
   const combinedTimer = useRef<number | null>(null);
   const linkTimer = useRef<number | null>(null);
@@ -167,6 +168,7 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
             Math.max(results.grammar.completedAt, results.vocabulary.completedAt)
           ),
           labels,
+          includeMistakes,
         })
       : null;
 
@@ -315,6 +317,14 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
                 {copiedCombined ? t('copied') : t('copyCombined')}
               </Button>
             </div>
+            <label className={styles['include-check']}>
+              <Input
+                type="checkbox"
+                checked={includeMistakes}
+                onChange={(event) => setIncludeMistakes(event.target.checked)}
+              />
+              <span>{t('includeMistakesLabel')}</span>
+            </label>
             <pre className={styles['report-preview']}>{combinedReport}</pre>
           </section>
         )}
