@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { checkAccess, fail, isTeacher, onlyPost, text } from './_lib/http.js';
+import { checkAccess, checkRateLimit, fail, isTeacher, onlyPost, text } from './_lib/http.js';
 import { jitsiAppId, jitsiToken } from './_lib/jitsi.js';
 import { zoomSignature } from './_lib/zoom.js';
 
@@ -15,10 +15,16 @@ const MEETING_NUMBER_DIGITS = { min: 9, max: 11 };
 const JITSI_ROOM = /^lesson-[a-z0-9-]{4,60}$/;
 // a name as people write it in the call
 const MAX_NAME_LENGTH = 60;
+// tokens minted per visitor in one rate-limit window (rejoining a call takes 1–2)
+const CALL_TOKEN_RATE_LIMIT = 20;
 
 // A signature or token for joining one call inside the app.
 const handler = (request: VercelRequest, response: VercelResponse) => {
-  if (!onlyPost(request, response) || !checkAccess(request, response)) {
+  if (
+    !onlyPost(request, response) ||
+    !checkAccess(request, response) ||
+    !checkRateLimit(request, response, 'call-token', CALL_TOKEN_RATE_LIMIT)
+  ) {
     return;
   }
   const body = (request.body ?? {}) as Record<string, unknown>;

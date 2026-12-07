@@ -37,10 +37,19 @@ export const hasAccess = (request: VercelRequest): boolean => {
   return typeof given === 'string' && sameSecret(given, code);
 };
 
-// Rejects requests without the shared access code (when one is configured).
+// Rejects requests without the shared access code (when one is configured), rate-limiting guesses.
 export const checkAccess = (request: VercelRequest, response: VercelResponse): boolean => {
   if (hasAccess(request)) {
     return true;
+  }
+  const given = request.headers['x-access-code'];
+  if (
+    typeof given === 'string' &&
+    given &&
+    isRateLimited('access-guess', clientIp(request), MAX_ACCESS_GUESSES, RATE_LIMIT_WINDOW_MS)
+  ) {
+    response.status(429).json({ error: 'too_many' });
+    return false;
   }
   response.status(401).json({ error: 'access_code' });
   return false;
@@ -61,6 +70,10 @@ export const clientIp = (request: VercelRequest): string => {
 
 // Sliding-window in-memory rate limits per serverless instance (bucket -> visitor -> timestamps).
 const rateLimitBuckets = new Map<string, Map<string, number[]>>();
+// Cap distinct visitors tracked per bucket so a spray of unique IPs cannot grow memory unbounded.
+const MAX_RATE_LIMIT_ENTRIES = 5_000;
+// Failed class-code guesses allowed per visitor within one window before returning 429.
+const MAX_ACCESS_GUESSES = 10;
 // Default rate limit for paid AI endpoints (generous for real lessons, caps runaway loops).
 export const AI_RATE_LIMIT = 40;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -81,6 +94,12 @@ export const isRateLimited = (
   for (const [known, times] of entries) {
     if (times.every((time) => now - time >= windowMs)) {
       entries.delete(known);
+    }
+  }
+  if (!entries.has(visitor) && entries.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldest = entries.keys().next().value;
+    if (oldest !== undefined) {
+      entries.delete(oldest);
     }
   }
   const times = (entries.get(visitor) ?? []).filter((time) => now - time < windowMs);
