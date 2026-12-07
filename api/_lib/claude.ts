@@ -10,6 +10,12 @@ const DEFAULT_MAX_TOKENS = 4000;
 // long enough for thinking + 16k-token answers, short enough to avoid hanging serverless invocations
 const DEFAULT_TIMEOUT_MS = 120_000;
 const MIN_TIMEOUT_MS = 1_000;
+// short retries with exponential backoff for transient 429/529 overload responses
+const MAX_RETRIES = 2;
+const RETRY_BASE_DELAY_MS = 800;
+const MAX_RETRY_DELAY_MS = 5_000;
+const RETRY_JITTER_MS = 250;
+const STRUCTURED_TOOL_NAME = 'json_response';
 // truncated SHA-256 hash for correlating repeated prompts in metrics without logging any content
 const KEY_HASH_LENGTH = 12;
 
@@ -32,6 +38,24 @@ type ClaudeOutcome =
 
 const isTimeoutError = (error: unknown): boolean =>
   error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
+
+const isRetryableStatus = (status: number): boolean => status === 429 || status === 529;
+
+// Respects Retry-After seconds when present; falls back to exponential backoff with small jitter.
+const retryDelayMs = (attempt: number, retryAfterHeader: string | null): number => {
+  const seconds = retryAfterHeader ? Number(retryAfterHeader) : Number.NaN;
+  if (Number.isFinite(seconds) && seconds > 0) {
+    return Math.min(MAX_RETRY_DELAY_MS, Math.round(seconds * 1000));
+  }
+  const exponential = RETRY_BASE_DELAY_MS * 2 ** attempt;
+  const jitter = Math.floor(Math.random() * RETRY_JITTER_MS);
+  return Math.min(MAX_RETRY_DELAY_MS, exponential + jitter);
+};
+
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 
 const rememberKey = (key: string): boolean => {
   const seen = recentKeys.has(key);
@@ -97,6 +121,10 @@ export const claudeJSON = async (
     maxTokens?: number;
     timeoutMs?: number;
     cache?: boolean;
+    // static instructions cached ephemerally by Anthropic across repeated calls
+    system?: string;
+    // JSON Schema enforced via forced tool_choice so Claude always returns structured JSON
+    schema?: Record<string, unknown>;
     images?: ImageInput[];
     // base64 PDFs, read before the prompt
     pdfs?: string[];
@@ -121,7 +149,16 @@ export const claudeJSON = async (
   // photos and PDFs are never cached: the key would be the whole file
   const useCache = options.cache !== false && !attachments.length;
   const key = createHash('sha256')
-    .update(JSON.stringify([model, maxTokens, prompt, attachments.length]))
+    .update(
+      JSON.stringify([
+        model,
+        maxTokens,
+        options.system ?? '',
+        options.schema ?? null,
+        prompt,
+        attachments.length,
+      ])
+    )
     .digest('hex');
   const keyHash = key.slice(0, KEY_HASH_LENGTH);
 
@@ -180,38 +217,72 @@ export const claudeJSON = async (
   }
 
   const duplicate = rememberKey(key);
-  const runUpstream = async (): Promise<unknown> => {
-    const apiResponse = await fetch(API_URL, {
-      method: 'POST',
-      signal: AbortSignal.timeout(timeoutMs),
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
+  const requestBody: Record<string, unknown> = {
+    model,
+    max_tokens: maxTokens,
+    messages: [
+      {
+        role: 'user',
+        content: attachments.length ? [...attachments, { type: 'text', text: prompt }] : prompt,
       },
-      body: JSON.stringify({
-        model,
-        max_tokens: maxTokens,
-        messages: [
-          {
-            role: 'user',
-            content: attachments.length ? [...attachments, { type: 'text', text: prompt }] : prompt,
-          },
-        ],
-      }),
-    }).catch((error: unknown) => {
-      if (isTimeoutError(error)) {
-        report('timeout', { duplicate });
-        console.warn('Claude API timeout', timeoutMs);
-        throw new ClaudeError(504, 'claude_busy');
+    ],
+  };
+  if (options.system) {
+    requestBody.system = [
+      { type: 'text', text: options.system, cache_control: { type: 'ephemeral' } },
+    ];
+  }
+  if (options.schema) {
+    requestBody.tools = [
+      {
+        name: STRUCTURED_TOOL_NAME,
+        description: 'Return the structured JSON response.',
+        input_schema: options.schema,
+      },
+    ];
+    requestBody.tool_choice = { type: 'tool', name: STRUCTURED_TOOL_NAME };
+  }
+  const serializedBody = JSON.stringify(requestBody);
+  const deadline = performance.now() + timeoutMs;
+
+  const fetchWithRetries = async (): Promise<Response> => {
+    for (let attempt = 0; ; attempt += 1) {
+      const remainingMs = Math.max(MIN_TIMEOUT_MS, Math.round(deadline - performance.now()));
+      const apiResponse = await fetch(API_URL, {
+        method: 'POST',
+        signal: AbortSignal.timeout(remainingMs),
+        headers: {
+          'content-type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+        },
+        body: serializedBody,
+      }).catch((error: unknown) => {
+        if (isTimeoutError(error)) {
+          report('timeout', { duplicate });
+          console.warn('Claude API timeout', timeoutMs);
+          throw new ClaudeError(504, 'claude_busy');
+        }
+        report('transport_error', { duplicate });
+        throw new ClaudeError(502, 'claude_failed');
+      });
+      if (apiResponse.ok || !isRetryableStatus(apiResponse.status) || attempt >= MAX_RETRIES) {
+        return apiResponse;
       }
-      report('transport_error', { duplicate });
-      throw new ClaudeError(502, 'claude_failed');
-    });
+      const delay = retryDelayMs(attempt, apiResponse.headers.get('retry-after'));
+      if (performance.now() + delay + MIN_TIMEOUT_MS >= deadline) {
+        return apiResponse;
+      }
+      await sleep(delay);
+    }
+  };
+
+  const runUpstream = async (): Promise<unknown> => {
+    const apiResponse = await fetchWithRetries();
     if (!apiResponse.ok) {
       report('http_error', { duplicate, status: apiResponse.status });
       console.error('Claude API error', apiResponse.status);
-      if (apiResponse.status === 429 || apiResponse.status === 529) {
+      if (isRetryableStatus(apiResponse.status)) {
         throw new ClaudeError(503, 'claude_busy');
       }
       throw new ClaudeError(502, 'claude_failed');
@@ -225,7 +296,7 @@ export const claudeJSON = async (
       report('unreadable', { duplicate, status: apiResponse.status });
       throw new ClaudeError(502, 'claude_unreadable');
     })) as {
-      content?: { type: string; text?: string }[];
+      content?: { type: string; text?: string; name?: string; input?: unknown }[];
       stop_reason?: string;
       usage?: {
         input_tokens?: number;
@@ -241,11 +312,15 @@ export const claudeJSON = async (
       cacheCreationInputTokens: data.usage?.cache_creation_input_tokens,
       cacheReadInputTokens: data.usage?.cache_read_input_tokens,
     };
-    const text = (data.content || [])
+    const blocks = data.content || [];
+    const toolBlock = options.schema
+      ? blocks.find((block) => block.type === 'tool_use' && block.name === STRUCTURED_TOOL_NAME)
+      : undefined;
+    const text = blocks
       .filter((block) => block.type === 'text')
       .map((block) => block.text || '')
       .join('\n');
-    const value = extractJSON(text);
+    const value = toolBlock ? toolBlock.input : extractJSON(text);
     if (value === undefined) {
       report('unreadable', { duplicate, ...usage });
       // an answer cut off at max_tokens (thinking counts towards it) ends mid-JSON: say so in the log
