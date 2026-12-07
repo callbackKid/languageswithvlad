@@ -1,0 +1,59 @@
+import { type Language } from '@/shared/config';
+import { common, exercises, useTranslation } from '@/shared/i18n';
+import { Button } from '@/shared/ui/controls';
+
+import styles from './WordQuiz.module.css';
+
+export interface MissedQuizItem {
+  asked: string;
+  answer: string;
+  language: Language;
+}
+
+const QuizSummary = ({
+  score,
+  total,
+  missed,
+  review,
+  onNextRound,
+}: {
+  score: number;
+  total: number;
+  missed: MissedQuizItem[];
+  review?: { title: string; none: string };
+  onNextRound: () => void;
+}) => {
+  const { t } = useTranslation(common);
+  const { t: tx } = useTranslation(exercises);
+
+  return (
+    <>
+      <p className="score">{t('scoreLine', { score, total })}</p>
+      {review &&
+        (missed.length ? (
+          <section className={styles['quiz-missed']}>
+            <h3>{review.title}</h3>
+            <ul>
+              {missed.map((item) => (
+                <li key={item.asked + item.answer}>
+                  <span className="fr" lang={item.language}>
+                    {item.answer}
+                  </span>
+                  <span className="ru">{item.asked}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          <p className="hint">{review.none}</p>
+        ))}
+      <div className="row-actions">
+        <Button variant="primary" autoFocus onClick={onNextRound}>
+          {tx('nextRound')}
+        </Button>
+      </div>
+    </>
+  );
+};
+
+export default QuizSummary;

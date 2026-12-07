@@ -183,7 +183,6 @@ export default [
     // Existing oversized components tracked for gradual SRP extraction — remove each entry as it is split; do not add new files here.
     files: [
       'src/app/App.tsx',
-      'src/features/quiz/ui/WordQuiz.tsx',
       'src/pages/call/ui/LessonMode.tsx',
       'src/pages/text/ui/Reader.tsx',
       'src/widgets/discussion/ui/Discuss.tsx',
