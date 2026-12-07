@@ -52,6 +52,24 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Level test: two French A1–B1 diagnostic tests (Grammar and Vocabulary, 45 mixed questions each) estimate your level, list weak themes to revisit and create a copyable report for your teacher. Opening /level-test directly also works without connecting a lesson document.',
+          ru: 'Тест на уровень: два диагностических теста по французскому A1–B1 (грамматика и лексика, по 45 вопросов вперемешку) оценивают ваш уровень, показывают слабые темы для повторения и готовят отчёт для преподавателя, который можно скопировать. Страница /level-test открывается напрямую и без подключённого документа с уроками.',
+          fr: 'Test de niveau : deux tests diagnostiques de français A1–B1 (grammaire et vocabulaire, 45 questions mélangées chacun) estiment votre niveau, listent les thèmes à revoir et créent un rapport à copier pour votre professeur. Ouvrir directement /level-test fonctionne aussi sans connecter de document de cours.',
+          de: 'Einstufungstest: Zwei Französisch-Diagnosetests für A1–B1 (Grammatik und Wortschatz, je 45 gemischte Fragen) schätzen dein Niveau ein, nennen schwache Themen zum Wiederholen und erstellen einen Bericht zum Kopieren für deine Lehrkraft. Der Direktaufruf von /level-test funktioniert auch ohne verbundenes Unterrichtsdokument.',
+          es: 'Prueba de nivel: dos pruebas de diagnóstico de francés A1–B1 (gramática y vocabulario, 45 preguntas mezcladas cada una) estiman tu nivel, listan los temas flojos para repasar y crean un informe listo para copiar y enviar a tu profesor. Abrir /level-test directamente también funciona sin conectar ningún documento de clase.',
+          pt: 'Teste de nível: dois testes de diagnóstico de francês A1–B1 (gramática e vocabulário, 45 perguntas mistas cada um) estimam o seu nível, listam os temas fracos a rever e criam um relatório pronto a copiar para o seu professor. Abrir /level-test diretamente também funciona sem ligar um documento de lições.',
+          it: 'Test di livello: due test diagnostici di francese A1–B1 (grammatica e lessico, 45 domande miste ciascuno) stimano il tuo livello, elencano i temi deboli da ripassare e creano un resoconto pronto da copiare per l’insegnante. Aprire /level-test direttamente funziona anche senza collegare un documento delle lezioni.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-02',
+    items: [
+      {
+        kind: 'new',
         text: {
           en: 'Photo parsing: a new Translate a photo mode reads text from a photo and translates it into the language you pick, with a reminder to double-check recognised text.',
           ru: 'Разбор фото: новый режим «Перевести фото» читает текст с фотографии и переводит его на выбранный язык, а рядом напоминает перепроверить распознанный текст.',

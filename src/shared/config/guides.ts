@@ -36,6 +36,7 @@ const GUIDE_LIST = [
   { section: 'mine', id: 'my-words', icon: '⭐', steps: 3, tips: 1 },
   { section: 'mistakes', id: 'mistakes', icon: '🎯', steps: 1 },
   { section: 'discuss', id: 'discuss', icon: '💬', steps: 4, tips: 1 },
+  { section: 'level-test', id: 'level-test', icon: '📝', steps: 3, tips: 1 },
   { section: 'stats', id: 'stats', icon: '📊', steps: 1 },
   { section: 'text', id: 'text', icon: '📰', steps: 4, tips: 2 },
   { section: 'photo', id: 'photo', icon: '📷', steps: 4, tips: 2, mock: true },

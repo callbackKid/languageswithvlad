@@ -30,7 +30,14 @@ export const initializeDocumentId = (): string | null => {
     return fromUrl;
   }
   const stored = loadText('doc');
-  return stored || DEFAULT_DOC_ID;
+  if (stored) {
+    return stored;
+  }
+  // Opening /level-test directly without a connected document runs in standalone mode.
+  if (window.location.pathname === '/level-test') {
+    return null;
+  }
+  return DEFAULT_DOC_ID;
 };
 
 /** Keeps the document cache and the visible sync status together. A quiet refresh waits for any

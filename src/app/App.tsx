@@ -151,10 +151,19 @@ const LessonDocument = lazy(() =>
   )
 );
 
+const loadLevelTest = () => import('@/pages/level-test');
+const LevelTest = lazy(() =>
+  loadLevelTest().then(
+    ({ LevelTest }) => ({ default: LevelTest }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
 const SECONDARY_LOADERS: Partial<Record<Section, () => Promise<unknown>>> = {
   call: loadLessonMode,
   discuss: loadDiscuss,
   document: loadLessonDocument,
+  'level-test': loadLevelTest,
   mine: loadMyWords,
   mistakes: loadMistakes,
   news: loadNews,
@@ -276,7 +285,7 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
   }, []);
 
   useEffect(() => {
-    if (needsCode) {
+    if (needsCode || (section === 'level-test' && !docId)) {
       return;
     }
     let alive = true;
@@ -304,7 +313,7 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
     return () => {
       alive = false;
     };
-  }, [needsCode]);
+  }, [needsCode, section, docId]);
 
   // leaving the editor pulls in whatever was just written there
   const previousSection = useRef(section);
@@ -364,6 +373,20 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
     url.searchParams.set('doc', id);
     window.history.replaceState(null, '', url);
   };
+
+  // Standalone /level-test link for new students without a connected document (uses zero API calls).
+  if (section === 'level-test' && !docId && !changing) {
+    return (
+      <>
+        <ErrorBoundary key={section}>
+          <Suspense fallback={<PageLoading title={t('section.level-test')} />}>
+            <LevelTest standalone />
+          </Suspense>
+        </ErrorBoundary>
+        <TooltipLayer />
+      </>
+    );
+  }
 
   if (needsCode) {
     return (
@@ -662,6 +685,11 @@ const App = ({ initialDocId }: { initialDocId: string | null }) => {
                     {section === 'discuss' && (
                       <Suspense fallback={<PageLoading title={t('section.discuss')} />}>
                         <Discuss bank={bank} hasClaude={hasClaude} />
+                      </Suspense>
+                    )}
+                    {section === 'level-test' && (
+                      <Suspense fallback={<PageLoading title={t('section.level-test')} />}>
+                        <LevelTest />
                       </Suspense>
                     )}
                     {section === 'photo' && (

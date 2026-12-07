@@ -204,6 +204,18 @@ export const tutorial = defineMessages({
       'Press <pbtn>Write a question</pbtn>. You get the question (🔊 reads it, <b>Show translation</b> shows its translation), follow-up questions, sentence beginnings that use the grammar, and useful words. With a grammar topic, <b>📘 The rule</b> opens an explanation with examples.',
     'discuss.step4': '<pbtn>Ask a question</pbtn> writes a new one with the same settings.',
     'discuss.tip1': '☆ next to a useful word puts it on Words to learn.',
+    'level-test.title': 'Level test',
+    'level-test.summary': 'French A1–B1 grammar and vocabulary diagnostic tests',
+    'level-test.intro':
+      'Two separate 45-question tests — Grammar and Vocabulary — mixing A1, A2 and B1 topics to estimate your level and highlight weak themes to revisit.',
+    'level-test.step1':
+      'Pick <b>Grammar test</b> or <b>Vocabulary test</b> and press <pbtn>Start test</pbtn>. Answers save as you go, so you can exit and resume later.',
+    'level-test.step2':
+      'Choose the best answer, or press <b>I don’t know</b> rather than guessing. No right or wrong answers are shown until you finish.',
+    'level-test.step3':
+      'At the end you get your estimated CEFR level, A1/A2/B1 scores, a list of weak themes and a <pbtn>Copy report</pbtn> button to send the summary to your teacher.',
+    'level-test.tip1':
+      'Opening <b>/level-test</b> directly works without connecting a lesson document, so new students can take the tests before their first lesson.',
 
     'settings.title': 'Settings',
     'settings.summary': 'Language, theme, what you learn, your level and the menu',
@@ -472,6 +484,18 @@ export const tutorial = defineMessages({
       'Нажмите <pbtn>Придумать вопрос</pbtn>. Вы получите вопрос (🔊 прочитает его, <b>Показать перевод</b> покажет его в переводе), вопросы для продолжения разговора, начала фраз с нужной грамматикой и полезные слова. Если выбрана грамматика, <b>📘 Правило</b> раскрывает объяснение с примерами.',
     'discuss.step4': '<pbtn>Задать вопрос</pbtn> придумает новый с теми же настройками.',
     'discuss.tip1': '☆ рядом с полезным словом добавляет его в «Слова на изучении».',
+    'level-test.title': 'Тест на уровень',
+    'level-test.summary': 'Диагностические тесты по грамматике и лексике французского (A1–B1)',
+    'level-test.intro':
+      'Два отдельных теста по 45 вопросов — Грамматика и Лексика — с темами уровней A1, A2 и B1 вперемешку, чтобы оценить ваш уровень и показать слабые темы для повторения.',
+    'level-test.step1':
+      'Выберите <b>Тест по грамматике</b> или <b>Тест по лексике</b> и нажмите <pbtn>Начать тест</pbtn>. Ответы сохраняются по ходу прохождения, так что можно выйти и продолжить позже.',
+    'level-test.step2':
+      'Выберите лучший вариант или нажмите <b>Не знаю</b>, чтобы не угадывать. Правильные и неверные ответы не показываются до конца теста.',
+    'level-test.step3':
+      'В конце вы получите ориентировочный уровень CEFR, результаты по A1/A2/B1, список слабых тем и кнопку <pbtn>Скопировать отчёт</pbtn>, чтобы отправить итоги преподавателю.',
+    'level-test.tip1':
+      'Страница <b>/level-test</b> открывается напрямую, без подключения документа с уроками, поэтому новые ученики могут пройти тесты ещё до первого занятия.',
 
     'settings.title': 'Настройки',
     'settings.summary': 'Язык, тема, что вы учите, уровень и меню',
@@ -744,6 +768,18 @@ export const tutorial = defineMessages({
     'discuss.step4':
       '<pbtn>Poser une question</pbtn> en écrit une nouvelle avec les mêmes réglages.',
     'discuss.tip1': '☆ à côté d’un mot utile l’ajoute aux Mots à apprendre.',
+    'level-test.title': 'Test de niveau',
+    'level-test.summary': 'Tests diagnostiques de grammaire et de vocabulaire français (A1–B1)',
+    'level-test.intro':
+      'Deux tests distincts de 45 questions — Grammaire et Vocabulaire — mêlant des sujets A1, A2 et B1 pour estimer votre niveau et repérer les thèmes à revoir.',
+    'level-test.step1':
+      'Choisissez <b>Test de grammaire</b> ou <b>Test de vocabulaire</b> et appuyez sur <pbtn>Commencer le test</pbtn>. Les réponses sont enregistrées au fur et à mesure, vous pouvez donc quitter et reprendre plus tard.',
+    'level-test.step2':
+      'Choisissez la meilleure réponse ou appuyez sur <b>Je ne sais pas</b> plutôt que de répondre au hasard. Aucune correction n’apparaît avant la fin.',
+    'level-test.step3':
+      'À la fin, vous obtenez votre niveau CECRL estimé, vos scores A1/A2/B1, la liste des thèmes faibles et un bouton <pbtn>Copier le rapport</pbtn> pour envoyer le bilan à votre professeur.',
+    'level-test.tip1':
+      'Ouvrir directement <b>/level-test</b> fonctionne sans connecter de document de cours, ce qui permet aux nouveaux élèves de passer les tests avant leur première leçon.',
 
     'settings.title': 'Réglages',
     'settings.summary': 'Langue, thème, ce que vous apprenez, votre niveau et le menu',
@@ -1017,6 +1053,18 @@ export const tutorial = defineMessages({
       'Tippe auf <pbtn>Frage schreiben</pbtn>. Du bekommst die Frage (🔊 liest sie vor, <b>Übersetzung zeigen</b> zeigt sie übersetzt), Anschlussfragen, Satzanfänge mit der Grammatik und nützliche Wörter. Mit einem Grammatikthema öffnet <b>📘 Die Regel</b> eine Erklärung mit Beispielen.',
     'discuss.step4': '<pbtn>Frage stellen</pbtn> schreibt eine neue mit denselben Einstellungen.',
     'discuss.tip1': '☆ neben einem nützlichen Wort fügt es zu den Lernwörtern hinzu.',
+    'level-test.title': 'Einstufungstest',
+    'level-test.summary': 'Französisch-Diagnosetests für Grammatik und Wortschatz (A1–B1)',
+    'level-test.intro':
+      'Zwei separate Tests mit je 45 Fragen — Grammatik und Wortschatz — mit gemischten A1-, A2- und B1-Themen, um dein Niveau einzuschätzen und schwache Themen zum Wiederholen zu zeigen.',
+    'level-test.step1':
+      'Wähle <b>Grammatiktest</b> oder <b>Wortschatztest</b> und tippe auf <pbtn>Test starten</pbtn>. Antworten werden laufend gespeichert, sodass du zwischendurch schließen und später fortsetzen kannst.',
+    'level-test.step2':
+      'Wähle die beste Antwort oder tippe auf <b>Weiß ich nicht</b>, statt zu raten. Erst am Ende siehst du, was richtig oder falsch war.',
+    'level-test.step3':
+      'Am Ende erhältst du dein geschätztes GER-Niveau, die Ergebnisse für A1/A2/B1, eine Liste der schwachen Themen und <pbtn>Bericht kopieren</pbtn>, um die Zusammenfassung deiner Lehrkraft zu schicken.',
+    'level-test.tip1':
+      'Der Direktaufruf von <b>/level-test</b> funktioniert auch ohne verbundenes Unterrichtsdokument, sodass neue Lernende die Tests vor ihrer ersten Stunde machen können.',
 
     'settings.title': 'Einstellungen',
     'settings.summary': 'Sprache, Farbschema, was du lernst, dein Niveau und das Menü',
@@ -1289,6 +1337,18 @@ export const tutorial = defineMessages({
       'Pulsa <pbtn>Escribir una pregunta</pbtn>. Recibes la pregunta (🔊 la lee, <b>Mostrar la traducción</b> la muestra traducida), preguntas para seguir, comienzos de frase que usan la gramática y palabras útiles. Con un tema de gramática, <b>📘 La regla</b> abre una explicación con ejemplos.',
     'discuss.step4': '<pbtn>Hacer una pregunta</pbtn> escribe una nueva con los mismos ajustes.',
     'discuss.tip1': '☆ junto a una palabra útil la pone en Palabras por aprender.',
+    'level-test.title': 'Prueba de nivel',
+    'level-test.summary': 'Pruebas de diagnóstico de gramática y vocabulario de francés (A1–B1)',
+    'level-test.intro':
+      'Dos pruebas independientes de 45 preguntas — Gramática y Vocabulario — que mezclan temas de A1, A2 y B1 para estimar tu nivel y señalar los temas flojos que conviene repasar.',
+    'level-test.step1':
+      'Elige <b>Prueba de gramática</b> o <b>Prueba de vocabulario</b> y pulsa <pbtn>Empezar la prueba</pbtn>. Las respuestas se guardan sobre la marcha, así que puedes salir y continuar más tarde.',
+    'level-test.step2':
+      'Elige la mejor respuesta o pulsa <b>No lo sé</b> en lugar de adivinar. No se muestran aciertos ni fallos hasta que termines.',
+    'level-test.step3':
+      'Al final obtienes tu nivel MCER estimado, las puntuaciones de A1/A2/B1, una lista de temas flojos y el botón <pbtn>Copiar el informe</pbtn> para enviarle el resumen a tu profesor.',
+    'level-test.tip1':
+      'Abrir <b>/level-test</b> directamente funciona sin conectar ningún documento de clase, así que los nuevos alumnos pueden hacer las pruebas antes de su primera lección.',
 
     'settings.title': 'Ajustes',
     'settings.summary': 'Idioma, tema, lo que aprendes, tu nivel y el menú',
@@ -1561,6 +1621,18 @@ export const tutorial = defineMessages({
       'Carregue em <pbtn>Escrever uma pergunta</pbtn>. Recebe a pergunta (🔊 lê-a, <b>Mostrar a tradução</b> mostra-a traduzida), perguntas para continuar, inícios de frase que usam a gramática e palavras úteis. Com um tema de gramática, <b>📘 A regra</b> abre uma explicação com exemplos.',
     'discuss.step4': '<pbtn>Fazer uma pergunta</pbtn> escreve uma nova com as mesmas definições.',
     'discuss.tip1': '☆ ao lado de uma palavra útil põe-na nas Palavras por aprender.',
+    'level-test.title': 'Teste de nível',
+    'level-test.summary': 'Testes de diagnóstico de gramática e vocabulário de francês (A1–B1)',
+    'level-test.intro':
+      'Dois testes separados de 45 perguntas — Gramática e Vocabulário — com temas mistos de A1, A2 e B1 para estimar o seu nível e assinalar os temas fracos a rever.',
+    'level-test.step1':
+      'Escolha <b>Teste de gramática</b> ou <b>Teste de vocabulário</b> e carregue em <pbtn>Começar o teste</pbtn>. As respostas ficam guardadas à medida que avança, por isso pode sair e retomar mais tarde.',
+    'level-test.step2':
+      'Escolha a melhor resposta ou carregue em <b>Não sei</b> em vez de adivinhar. Não aparecem respostas certas nem erradas até terminar.',
+    'level-test.step3':
+      'No fim recebe o seu nível QECR estimado, as pontuações de A1/A2/B1, uma lista de temas fracos e o botão <pbtn>Copiar o relatório</pbtn> para enviar o resumo ao seu professor.',
+    'level-test.tip1':
+      'Abrir <b>/level-test</b> diretamente funciona sem ligar um documento de lições, para que novos alunos possam fazer os testes antes da primeira aula.',
 
     'settings.title': 'Definições',
     'settings.summary': 'Idioma, tema, o que aprende, o seu nível e o menu',
@@ -1834,6 +1906,18 @@ export const tutorial = defineMessages({
       'Premi <pbtn>Scrivi una domanda</pbtn>. Ricevi la domanda (🔊 la legge, <b>Mostra la traduzione</b> la mostra tradotta), domande per continuare, inizi di frase che usano la grammatica e parole utili. Con un tema di grammatica, <b>📘 La regola</b> apre una spiegazione con esempi.',
     'discuss.step4': '<pbtn>Fai una domanda</pbtn> ne scrive una nuova con le stesse impostazioni.',
     'discuss.tip1': '☆ accanto a una parola utile la mette nelle Parole da imparare.',
+    'level-test.title': 'Test di livello',
+    'level-test.summary': 'Test diagnostici di grammatica e lessico francese (A1–B1)',
+    'level-test.intro':
+      'Due test separati da 45 domande — Grammatica e Lessico — che mescolano argomenti A1, A2 e B1 per stimare il tuo livello ed evidenziare i temi deboli da ripassare.',
+    'level-test.step1':
+      'Scegli <b>Test di grammatica</b> o <b>Test di lessico</b> e premi <pbtn>Inizia il test</pbtn>. Le risposte si salvano man mano, così puoi uscire e riprendere più tardi.',
+    'level-test.step2':
+      'Scegli la risposta migliore o premi <b>Non lo so</b> invece di tirare a indovinare. Le risposte giuste e sbagliate non vengono mostrate finché non termini.',
+    'level-test.step3':
+      'Alla fine ottieni il tuo livello QCER stimato, i punteggi A1/A2/B1, un elenco di temi deboli e il pulsante <pbtn>Copia il resoconto</pbtn> per inviare il riepilogo all’insegnante.',
+    'level-test.tip1':
+      'Aprire <b>/level-test</b> direttamente funziona senza collegare un documento delle lezioni, così i nuovi studenti possono fare i test prima della loro prima lezione.',
 
     'settings.title': 'Impostazioni',
     'settings.summary': 'Lingua, tema, cosa studi, il tuo livello e il menu',

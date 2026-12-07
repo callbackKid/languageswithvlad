@@ -8,6 +8,7 @@ export type Section =
   | 'photo'
   | 'text'
   | 'discuss'
+  | 'level-test'
   | 'document'
   | 'tutorial'
   | 'news'
@@ -35,6 +36,7 @@ export const SECTIONS: {
   { id: 'mine', path: '/my-words', group: 'words' },
   { id: 'mistakes', path: '/mistakes', group: 'words' },
   { id: 'discuss', path: '/discuss', group: 'words' },
+  { id: 'level-test', path: '/level-test', group: 'words' },
   { id: 'stats', path: '/stats', group: 'words' },
   { id: 'text', path: '/text', group: 'tools' },
   { id: 'photo', path: '/photo', group: 'tools' },
