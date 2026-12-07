@@ -165,6 +165,39 @@ export default [
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
     },
   },
+  {
+    files: ['src/**/*.tsx'],
+    rules: {
+      // keep UI components focused on a single responsibility (CODE_STYLE.md)
+      'max-lines': ['error', { max: 330, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  {
+    files: ['src/pages/**/*Page.tsx'],
+    rules: {
+      // pages stay thin orchestrators: state in model/, pure logic in lib/, views in focused subcomponents
+      'max-lines': ['error', { max: 180, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  {
+    // Existing oversized components tracked for gradual SRP extraction — remove each entry as it is split; do not add new files here.
+    files: [
+      'src/app/App.tsx',
+      'src/features/quiz/ui/WordQuiz.tsx',
+      'src/pages/call/ui/BoardCanvas.tsx',
+      'src/pages/call/ui/LessonMode.tsx',
+      'src/pages/level-test/ui/LevelTest.tsx',
+      'src/pages/photo/ui/HandwrittenNotes.tsx',
+      'src/pages/text/ui/Reader.tsx',
+      'src/widgets/discussion/ui/Discuss.tsx',
+      'src/widgets/lesson-view/ui/LessonView.tsx',
+      'src/widgets/word-list/ui/WordsTab.tsx',
+      'src/widgets/word-menu/ui/WordActions.tsx',
+    ],
+    rules: {
+      'max-lines': 'off',
+    },
+  },
   // last, so Prettier's formatting wins over any stylistic rule above
   eslintPluginPrettierRecommended,
   {

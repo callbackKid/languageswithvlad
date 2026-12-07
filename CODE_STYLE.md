@@ -56,6 +56,9 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## React
 
+- **Single Responsibility Principle (SRP)**: each component owns one focused job (for example, a button handles rendering and user interaction; `WordFilterBar` handles filter controls; a tab renders one view). Don't combine filter bars, multiple view modes, and page state in one file.
+- **Keep pages as thin orchestrators** (like `Mistakes.tsx` and `MyWords.tsx`): extract page/feature state into `model/` hooks, pure layout/domain logic into `lib/`, and distinct UI sections into their own component + `.module.css` files.
+- **Component size limits 🤖**: ESLint enforces `max-lines` (excluding blank lines and comments) at **180 lines** for `src/pages/**/*Page.tsx` and **330 lines** for all other `src/**/*.tsx` components; aim for ~200 lines or less when writing new components and avoid large inline `render*` helpers that belong in their own component file.
 - Function components, default-exported, one main component per file; a slice's `index.ts` exports it by name (`export { default as WordsTab } from './ui/WordsTab'`). Small helper components used only by it may live in the same file.
 - Props are typed inline next to the destructuring; shared shapes are exported interfaces.
 - List the props a component accepts. Forward props by name and avoid catch-all `...props` spreads.
