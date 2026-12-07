@@ -9,14 +9,16 @@ import { asObjectText } from '@/shared/lib/json';
 import { MAX_PDF_PAGES, extractPages, pdfPageCount } from '@/shared/lib/pdf';
 import { asFields, asList, load, save } from '@/shared/lib/storage';
 import { hash } from '@/shared/lib/util';
-import { Button, Input, Note, Select, Textarea } from '@/shared/ui/controls';
+import { Button, Input, Select } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 import WaitingFact from '@/shared/ui/WaitingFact';
 import { LessonView } from '@/widgets/lesson-view';
 import { WordsTab } from '@/widgets/word-list';
 
 import styles from './HandwrittenNotes.module.css';
+import PdfPageRangeForm from './PdfPageRangeForm';
 import pickerStyles from './PhotoPicker.module.css';
+import TranscriptDraftEditor from './TranscriptDraftEditor';
 
 // Where the lesson comes from: photos of handwritten notes, or pages of a textbook PDF.
 export type PaperSource = 'handwritten' | 'textbook';
@@ -271,40 +273,15 @@ const HandwrittenNotes = ({
         )}
       </div>
       {pdf && state !== 'loading' && (
-        <form
-          className="pdf-pages"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void readPdf();
-          }}
-        >
-          <span className="pdf-name">
-            {pdf.file.name} · {t('pageCount', { count: pdf.pageCount })}
-          </span>
-          <label>
-            {t('fromPage')}{' '}
-            <Input
-              type="number"
-              min={1}
-              max={pdf.pageCount}
-              value={firstPage}
-              onChange={(event) => setFirstPage(Number(event.target.value))}
-            />
-          </label>
-          <label>
-            {t('toPage')}{' '}
-            <Input
-              type="number"
-              min={1}
-              max={pdf.pageCount}
-              value={lastPage}
-              onChange={(event) => setLastPage(Number(event.target.value))}
-            />
-          </label>
-          <Button variant="primary" type="submit">
-            {t('readPages')}
-          </Button>
-        </form>
+        <PdfPageRangeForm
+          fileName={pdf.file.name}
+          pageCount={pdf.pageCount}
+          firstPage={firstPage}
+          lastPage={lastPage}
+          onFirstPageChange={setFirstPage}
+          onLastPageChange={setLastPage}
+          onSubmit={() => void readPdf()}
+        />
       )}
       {state === 'loading' && (
         <WaitingFact>
@@ -328,31 +305,13 @@ const HandwrittenNotes = ({
       {current &&
         state !== 'loading' &&
         (draft !== null ? (
-          <section className="panel solo">
-            <div className="body">
-              <Note tone="info">
-                <p>{t('parseMistakesNote')}</p>
-              </Note>
-              <p className="hint">
-                {source === 'textbook' ? t('checkTextbook') : t('checkHandwriting')}
-              </p>
-              <Textarea
-                className={styles.transcript}
-                lang="fr"
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-                spellCheck={false}
-              />
-              <div className="row-actions">
-                <Button variant="primary" onClick={saveDraft}>
-                  {t('prepareLesson')}
-                </Button>
-                <Button variant="ghost" onClick={() => setDraft(null)}>
-                  {commonText.t('cancel')}
-                </Button>
-              </div>
-            </div>
-          </section>
+          <TranscriptDraftEditor
+            source={source}
+            draft={draft}
+            onDraftChange={setDraft}
+            onSave={saveDraft}
+            onCancel={() => setDraft(null)}
+          />
         ) : (
           <>
             <div className={`row-actions ${styles['handwritten-actions']}`}>
