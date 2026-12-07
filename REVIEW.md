@@ -4,7 +4,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 ## Code & architecture
 
-- [ ] Keep each commit/PR focused on one logical change; read every changed file top to bottom and remove dead code and stale comments.
+- [ ] Keep each commit/PR focused on one logical change; read every changed file top to bottom and remove dead code, redundant comments on self-explanatory code, and stale comments (prefer explicit names; comment only non-evident **why**, invariants, edge cases, or workarounds).
 - [ ] Follow the Single Responsibility Principle (SRP) and FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`): keep pages as thin orchestrators (`≤ 180` non-blank lines), pure logic in `lib/` or `model/`, and split multi-view or oversized UI files into focused subcomponents and hooks.
 - [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/shared/ui/controls`.
 - [ ] Load secondary pages and heavy widgets lazily with `React.lazy()` + `<Suspense fallback={<PageLoading ... />}>` and error handling so the entry bundle stays within `yarn perf:budget`.
