@@ -1,3 +1,4 @@
+import { X, Check } from 'lucide-react';
 import { type FC, useEffect, useRef } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
@@ -12,8 +13,7 @@ type InlineConfirmProps = {
   onNo: () => void;
 };
 
-/** A question asked in place, under the row it is about, instead of the browser's alert: ✓ does
-    it, the red ✕ (or Escape) doesn't. Focus moves to ✕, so Enter by habit changes nothing. */
+// Focus the cancel action so pressing Enter by habit does not confirm.
 const InlineConfirm: FC<InlineConfirmProps> = ({ question, yesLabel, onYes, onNo }) => {
   const { t } = useTranslation(common);
   const noButton = useRef<HTMLButtonElement>(null);
@@ -36,7 +36,7 @@ const InlineConfirm: FC<InlineConfirmProps> = ({ question, yesLabel, onYes, onNo
     <div className={styles['inline-confirm']} role="group" aria-label={question}>
       <p>{question}</p>
       <IconButton className={styles['inline-confirm-yes']} label={yesLabel} onClick={onYes}>
-        ✓
+        <Check size={18} aria-hidden="true" />
       </IconButton>
       <IconButton
         ref={noButton}
@@ -44,7 +44,7 @@ const InlineConfirm: FC<InlineConfirmProps> = ({ question, yesLabel, onYes, onNo
         label={t('cancel')}
         onClick={onNo}
       >
-        ✕
+        <X size={18} aria-hidden="true" />
       </IconButton>
     </div>
   );

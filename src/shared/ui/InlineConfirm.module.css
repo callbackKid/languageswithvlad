@@ -1,5 +1,4 @@
-/* the question a row asks before ✕ takes it out (InlineConfirm), on a line of its own under the
-   row: ✓ in green does it, ✕ in red doesn't */
+/* The confirmation sits below its row, with the confirm action in green and cancel in red. */
 .inline-confirm {
   flex-basis: 100%;
   display: flex;
@@ -15,11 +14,13 @@
 }
 .inline-confirm-yes,
 .inline-confirm-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   background: none;
   border: 0;
   cursor: pointer;
-  font-size: 18px;
   line-height: 1;
   padding: 6px;
   border-radius: 6px;
