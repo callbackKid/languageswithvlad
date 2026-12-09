@@ -53,6 +53,19 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'Level test: added a Complete A1 vocabulary test with 64 questions covering all 32 A1 vocabulary themes (2 questions per theme), with weak-theme breakdown and a copyable report for your teacher.',
+          ru: 'Тест на уровень: добавлен «Полный тест по лексике A1» — 64 вопроса по всем 32 темам лексики A1 (по 2 вопроса на тему), с разбором слабых тем и отчётом для преподавателя, который можно скопировать.',
+          fr: 'Test de niveau : ajout d’un « Test complet de vocabulaire A1 » de 64 questions couvrant les 32 thèmes de vocabulaire A1 (2 questions par thème), avec le détail des thèmes à revoir et un rapport à copier pour votre professeur.',
+          de: 'Einstufungstest: Neuer „Vollständiger A1-Wortschatztest“ mit 64 Fragen zu allen 32 A1-Wortschatzthemen (je 2 Fragen pro Thema), mit Übersicht der schwachen Themen und einem kopierbaren Bericht für deine Lehrkraft.',
+          es: 'Prueba de nivel: se ha añadido una «Prueba completa de vocabulario A1» de 64 preguntas que cubre los 32 temas de vocabulario A1 (2 preguntas por tema), con desglose de temas flojos y un informe listo para copiar y enviar a tu profesor.',
+          pt: 'Teste de nível: adicionado um «Teste completo de vocabulário A1» com 64 perguntas que cobrem todos os 32 temas de vocabulário A1 (2 perguntas por tema), com detalhe dos temas fracos e um relatório pronto a copiar para o seu professor.',
+          it: 'Test di livello: aggiunto un «Test completo di lessico A1» con 64 domande che coprono tutti i 32 temi di lessico A1 (2 domande per tema), con dettaglio dei temi deboli e un resoconto pronto da copiare per l’insegnante.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'Level test: added a Complete A2 grammar test with 60 questions covering all 30 A2 grammar themes (2 questions per theme), with weak-theme breakdown and a copyable report for your teacher.',
           ru: 'Тест на уровень: добавлен «Полный тест по грамматике A2» — 60 вопросов по всем 30 темам грамматики A2 (по 2 вопроса на тему), с разбором слабых тем и отчётом для преподавателя, который можно скопировать.',
           fr: 'Test de niveau : ajout d’un « Test complet de grammaire A2 » de 60 questions couvrant les 30 thèmes de grammaire A2 (2 questions par thème), avec le détail des thèmes à revoir et un rapport à copier pour votre professeur.',

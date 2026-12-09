@@ -22,6 +22,7 @@ const QUESTION_COUNT_KEY: Record<
   vocabulary: 'questionCount',
   'grammar-a1': 'questionCountA1',
   'grammar-a2': 'questionCountA2',
+  'vocabulary-a1': 'questionCountA1',
 };
 
 export const formatTestDate = (timestamp: number, locale: string) =>

@@ -18,6 +18,7 @@ const NO_WEAK_THEMES_KEY: Record<TestKind, 'noWeakThemes' | 'noWeakThemesA1' | '
   vocabulary: 'noWeakThemes',
   'grammar-a1': 'noWeakThemesA1',
   'grammar-a2': 'noWeakThemesA2',
+  'vocabulary-a1': 'noWeakThemesA1',
 };
 
 const WEAK_THEMES_HINT_KEY: Record<
@@ -28,9 +29,11 @@ const WEAK_THEMES_HINT_KEY: Record<
   vocabulary: 'weakThemesHint',
   'grammar-a1': 'weakThemesHintA1',
   'grammar-a2': 'weakThemesHintA2',
+  'vocabulary-a1': 'weakThemesHintA1',
 };
 
-const isTwoPerThemeKind = (kind: TestKind) => kind === 'grammar-a1' || kind === 'grammar-a2';
+const isTwoPerThemeKind = (kind: TestKind) =>
+  kind === 'grammar-a1' || kind === 'grammar-a2' || kind === 'vocabulary-a1';
 
 export const useReportLabels = (kind: TestKind = 'grammar'): ReportLabels => {
   const { t } = useTranslation(levelTest);

@@ -1,6 +1,12 @@
 /* Domain types for the French A1–B1 diagnostic grammar and vocabulary tests. */
 
-export const TEST_KINDS = ['grammar', 'vocabulary', 'grammar-a1', 'grammar-a2'] as const;
+export const TEST_KINDS = [
+  'grammar',
+  'vocabulary',
+  'grammar-a1',
+  'grammar-a2',
+  'vocabulary-a1',
+] as const;
 export type TestKind = (typeof TEST_KINDS)[number];
 
 export const TEST_LEVELS = ['A1', 'A2', 'B1'] as const;
@@ -124,7 +130,46 @@ export type GrammarA2ThemeId =
   | 'a2_opposition_concession'
   | 'a2_comparison_superlative';
 
-export type ThemeId = GrammarThemeId | VocabularyThemeId | GrammarA1ThemeId | GrammarA2ThemeId;
+export type VocabularyA1ThemeId =
+  | 'va1_greetings_politeness'
+  | 'va1_identity_nationalities'
+  | 'va1_numbers_measures'
+  | 'va1_time_calendar'
+  | 'va1_weather_seasons'
+  | 'va1_family_life'
+  | 'va1_body_face'
+  | 'va1_physical_appearance'
+  | 'va1_personality_character'
+  | 'va1_senses_emotions'
+  | 'va1_health_doctor'
+  | 'va1_daily_routine'
+  | 'va1_home_rooms'
+  | 'va1_furniture_appliances'
+  | 'va1_clothes_colors'
+  | 'va1_fruits_vegetables'
+  | 'va1_food_drinks'
+  | 'va1_meals_cooking'
+  | 'va1_restaurant'
+  | 'va1_shopping_shops'
+  | 'va1_money_bank'
+  | 'va1_school_classroom'
+  | 'va1_education_work'
+  | 'va1_city_directions'
+  | 'va1_public_transport'
+  | 'va1_private_transport'
+  | 'va1_travel_accommodation'
+  | 'va1_nature_countryside'
+  | 'va1_sports_leisure'
+  | 'va1_culture_arts'
+  | 'va1_celebrations_invitations'
+  | 'va1_media_post_admin';
+
+export type ThemeId =
+  | GrammarThemeId
+  | VocabularyThemeId
+  | GrammarA1ThemeId
+  | GrammarA2ThemeId
+  | VocabularyA1ThemeId;
 
 export interface ThemeMeta {
   id: ThemeId;

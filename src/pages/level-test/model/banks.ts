@@ -2,6 +2,7 @@ import { GRAMMAR_A1_BANK } from './grammarA1Bank';
 import { GRAMMAR_A2_BANK } from './grammarA2Bank';
 import { GRAMMAR_BANK } from './grammarBank';
 import { type TestKind, type TestQuestion } from './types';
+import { VOCABULARY_A1_BANK } from './vocabularyA1Bank';
 import { VOCABULARY_BANK } from './vocabularyBank';
 
 export const bankForKind = (kind: TestKind): readonly TestQuestion[] => {
@@ -14,5 +15,7 @@ export const bankForKind = (kind: TestKind): readonly TestQuestion[] => {
       return GRAMMAR_A1_BANK;
     case 'grammar-a2':
       return GRAMMAR_A2_BANK;
+    case 'vocabulary-a1':
+      return VOCABULARY_A1_BANK;
   }
 };

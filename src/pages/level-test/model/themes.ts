@@ -5,6 +5,7 @@ import {
   type TestKind,
   type TestLevel,
   type ThemeMeta,
+  type VocabularyA1ThemeId,
   type VocabularyThemeId,
 } from './types';
 
@@ -134,6 +135,41 @@ const GRAMMAR_A2_THEME_LIST: readonly { id: GrammarA2ThemeId; level: TestLevel }
   { id: 'a2_comparison_superlative', level: 'A2' },
 ];
 
+const VOCABULARY_A1_THEME_LIST: readonly { id: VocabularyA1ThemeId; level: TestLevel }[] = [
+  { id: 'va1_greetings_politeness', level: 'A1' },
+  { id: 'va1_identity_nationalities', level: 'A1' },
+  { id: 'va1_numbers_measures', level: 'A1' },
+  { id: 'va1_time_calendar', level: 'A1' },
+  { id: 'va1_weather_seasons', level: 'A1' },
+  { id: 'va1_family_life', level: 'A1' },
+  { id: 'va1_body_face', level: 'A1' },
+  { id: 'va1_physical_appearance', level: 'A1' },
+  { id: 'va1_personality_character', level: 'A1' },
+  { id: 'va1_senses_emotions', level: 'A1' },
+  { id: 'va1_health_doctor', level: 'A1' },
+  { id: 'va1_daily_routine', level: 'A1' },
+  { id: 'va1_home_rooms', level: 'A1' },
+  { id: 'va1_furniture_appliances', level: 'A1' },
+  { id: 'va1_clothes_colors', level: 'A1' },
+  { id: 'va1_fruits_vegetables', level: 'A1' },
+  { id: 'va1_food_drinks', level: 'A1' },
+  { id: 'va1_meals_cooking', level: 'A1' },
+  { id: 'va1_restaurant', level: 'A1' },
+  { id: 'va1_shopping_shops', level: 'A1' },
+  { id: 'va1_money_bank', level: 'A1' },
+  { id: 'va1_school_classroom', level: 'A1' },
+  { id: 'va1_education_work', level: 'A1' },
+  { id: 'va1_city_directions', level: 'A1' },
+  { id: 'va1_public_transport', level: 'A1' },
+  { id: 'va1_private_transport', level: 'A1' },
+  { id: 'va1_travel_accommodation', level: 'A1' },
+  { id: 'va1_nature_countryside', level: 'A1' },
+  { id: 'va1_sports_leisure', level: 'A1' },
+  { id: 'va1_culture_arts', level: 'A1' },
+  { id: 'va1_celebrations_invitations', level: 'A1' },
+  { id: 'va1_media_post_admin', level: 'A1' },
+];
+
 export const themesForKind = (kind: TestKind): ThemeMeta[] => {
   switch (kind) {
     case 'grammar':
@@ -144,5 +180,7 @@ export const themesForKind = (kind: TestKind): ThemeMeta[] => {
       return GRAMMAR_A1_THEME_LIST.map((entry) => ({ ...entry, kind: 'grammar-a1' }));
     case 'grammar-a2':
       return GRAMMAR_A2_THEME_LIST.map((entry) => ({ ...entry, kind: 'grammar-a2' }));
+    case 'vocabulary-a1':
+      return VOCABULARY_A1_THEME_LIST.map((entry) => ({ ...entry, kind: 'vocabulary-a1' }));
   }
 };

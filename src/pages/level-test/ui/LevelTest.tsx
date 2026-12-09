@@ -48,12 +48,14 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
     vocabulary: loadTestResult('vocabulary', bankForKind('vocabulary')),
     'grammar-a1': loadTestResult('grammar-a1', bankForKind('grammar-a1')),
     'grammar-a2': loadTestResult('grammar-a2', bankForKind('grammar-a2')),
+    'vocabulary-a1': loadTestResult('vocabulary-a1', bankForKind('vocabulary-a1')),
   }));
   const [drafts, setDrafts] = useState<Record<TestKind, TestDraft | null>>(() => ({
     grammar: loadTestDraft('grammar', bankForKind('grammar')),
     vocabulary: loadTestDraft('vocabulary', bankForKind('vocabulary')),
     'grammar-a1': loadTestDraft('grammar-a1', bankForKind('grammar-a1')),
     'grammar-a2': loadTestDraft('grammar-a2', bankForKind('grammar-a2')),
+    'vocabulary-a1': loadTestDraft('vocabulary-a1', bankForKind('vocabulary-a1')),
   }));
   const { isCopied: isLinkCopied, copy: copyLink } = useCopyFeedback();
 
@@ -70,6 +72,13 @@ const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
         : null,
       'grammar-a2': results['grammar-a2']
         ? evaluateTest('grammar-a2', bankForKind('grammar-a2'), results['grammar-a2'].answers)
+        : null,
+      'vocabulary-a1': results['vocabulary-a1']
+        ? evaluateTest(
+            'vocabulary-a1',
+            bankForKind('vocabulary-a1'),
+            results['vocabulary-a1'].answers
+          )
         : null,
     }),
     [results]
