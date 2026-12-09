@@ -13,7 +13,7 @@ import { formatTestDate } from './TestOverviewCard';
 // Matches the profile student name limit in Settings.
 export const MAX_STUDENT_NAME_LENGTH = 60;
 
-export const useReportLabels = (): ReportLabels => {
+export const useReportLabels = (isA1Complete = false): ReportLabels => {
   const { t } = useTranslation(levelTest);
   return {
     heading: t('reportHeading'),
@@ -25,9 +25,11 @@ export const useReportLabels = (): ReportLabels => {
       t('reportScore', { correct, total, percent, wrong, dontKnow }),
     byLevelPrefix: t('reportByLevel'),
     weakThemesHeading: t('reportWeakThemes'),
-    noWeakThemes: t('noWeakThemes'),
-    borderlineThemesHeading: t('reportBorderlineThemes'),
-    solidThemesHeading: t('reportSolidThemes'),
+    noWeakThemes: t(isA1Complete ? 'noWeakThemesA1' : 'noWeakThemes'),
+    borderlineThemesHeading: t(
+      isA1Complete ? 'reportBorderlineThemesA1' : 'reportBorderlineThemes'
+    ),
+    solidThemesHeading: t(isA1Complete ? 'reportSolidThemesA1' : 'reportSolidThemes'),
     themeBreakdown: (correct, total, wrong, dontKnow) =>
       t('reportThemeBreakdown', { correct, total, wrong, dontKnow }),
     mistakesHeading: (count) => t('reportMistakesHeading', { count }),
@@ -53,7 +55,8 @@ const TestReport = ({
   onBack: () => void;
 }) => {
   const { t, locale } = useTranslation(levelTest);
-  const labels = useReportLabels();
+  const isA1Complete = evaluation.kind === 'grammar-a1';
+  const labels = useReportLabels(isA1Complete);
   const { isCopied, copy } = useCopyFeedback();
   const [hasMistakesIncluded, setHasMistakesIncluded] = useState(true);
 
@@ -97,30 +100,32 @@ const TestReport = ({
         </div>
       </section>
 
-      <section className={styles.panel}>
-        <h2>{t('byLevelTitle')}</h2>
-        <div className={styles['level-grid']}>
-          {evaluation.levels.map((band) => (
-            <div key={band.level} className={styles['level-card']}>
-              <div className={styles['level-card-head']}>
-                <span className={styles['level-name']}>{band.level}</span>
-                <span className={styles['level-numbers']}>
-                  {band.correct}/{band.total} ({band.percent}%)
-                </span>
+      {evaluation.levels.length > 1 && (
+        <section className={styles.panel}>
+          <h2>{t('byLevelTitle')}</h2>
+          <div className={styles['level-grid']}>
+            {evaluation.levels.map((band) => (
+              <div key={band.level} className={styles['level-card']}>
+                <div className={styles['level-card-head']}>
+                  <span className={styles['level-name']}>{band.level}</span>
+                  <span className={styles['level-numbers']}>
+                    {band.correct}/{band.total} ({band.percent}%)
+                  </span>
+                </div>
+                <div className={styles['bar-track']}>
+                  <div className={styles['bar-fill']} style={{ width: `${band.percent}%` }} />
+                </div>
               </div>
-              <div className={styles['bar-track']}>
-                <div className={styles['bar-fill']} style={{ width: `${band.percent}%` }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className={styles.panel}>
         <h2>{t('weakThemesTitle')}</h2>
         {evaluation.weakThemes.length > 0 ? (
           <>
-            <p className="hint">{t('weakThemesHint')}</p>
+            <p className="hint">{t(isA1Complete ? 'weakThemesHintA1' : 'weakThemesHint')}</p>
             <ul className={styles['theme-list']}>
               {evaluation.weakThemes.map((entry) => (
                 <li key={entry.theme} className={styles['theme-row']}>
@@ -139,13 +144,13 @@ const TestReport = ({
             </ul>
           </>
         ) : (
-          <p className="feedback ok">{t('noWeakThemes')}</p>
+          <p className="feedback ok">{t(isA1Complete ? 'noWeakThemesA1' : 'noWeakThemes')}</p>
         )}
       </section>
 
       {evaluation.borderlineThemes.length > 0 && (
         <section className={styles.panel}>
-          <h2>{t('borderlineThemesTitle')}</h2>
+          <h2>{t(isA1Complete ? 'borderlineThemesTitleA1' : 'borderlineThemesTitle')}</h2>
           <ul className={styles['theme-list']}>
             {evaluation.borderlineThemes.map((entry) => (
               <li key={entry.theme} className={styles['theme-row']}>
@@ -191,7 +196,7 @@ const TestReport = ({
       </section>
 
       <details className={styles['details-block']}>
-        <summary>{t('allThemesTitle')}</summary>
+        <summary>{t('allThemesTitle', { count: evaluation.themes.length })}</summary>
         <ul className={styles['theme-list']}>
           {evaluation.themes.map((entry) => (
             <li key={entry.theme} className={styles['theme-row']}>

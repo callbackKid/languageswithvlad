@@ -56,6 +56,7 @@ const MIN_UNTRANSLATED_LENGTH = 14;
 const KNOWN_FALSE_POSITIVES = new Set([
   'pages/call/i18n/game.ts game.fr.points: same as English (untranslated?)',
   'pages/level-test/i18n/levelTest.ts levelTest.fr.questionCount: same as English (untranslated?)',
+  'pages/level-test/i18n/levelTest.ts levelTest.fr.questionCountA1: same as English (untranslated?)',
   'pages/tutorial/i18n/tutorial.ts tutorial.fr.header.step2: French needs a (no-break) space before ; : ! ?',
   'pages/tutorial/i18n/tutorial.ts tutorial.fr.home.tip1: French needs a (no-break) space before ; : ! ?',
   'shared/i18n/messages/app.ts app.fr.nextUnconfirmedHint: French needs a (no-break) space before ; : ! ?',

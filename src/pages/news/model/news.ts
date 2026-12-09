@@ -50,6 +50,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Level test: added a Complete A1 grammar test with 90 questions covering all 45 A1 grammar themes (2 questions per theme), with weak-theme breakdown and a copyable report for your teacher.',
+          ru: 'Тест на уровень: добавлен «Полный тест по грамматике A1» — 90 вопросов по всем 45 темам грамматики A1 (по 2 вопроса на тему), с разбором слабых тем и отчётом для преподавателя, который можно скопировать.',
+          fr: 'Test de niveau : ajout d’un « Test complet de grammaire A1 » de 90 questions couvrant les 45 thèmes de grammaire A1 (2 questions par thème), avec le détail des thèmes à revoir et un rapport à copier pour votre professeur.',
+          de: 'Einstufungstest: Neuer „Vollständiger A1-Grammatiktest“ mit 90 Fragen zu allen 45 A1-Grammatikthemen (je 2 Fragen pro Thema), mit Übersicht der schwachen Themen und einem kopierbaren Bericht für deine Lehrkraft.',
+          es: 'Prueba de nivel: se ha añadido una «Prueba completa de gramática A1» de 90 preguntas que cubre los 45 temas de gramática A1 (2 preguntas por tema), con desglose de temas flojos y un informe listo para copiar y enviar a tu profesor.',
+          pt: 'Teste de nível: adicionado um «Teste completo de gramática A1» com 90 perguntas que cobrem todos os 45 temas de gramática A1 (2 perguntas por tema), com detalhe dos temas fracos e um relatório pronto a copiar para o seu professor.',
+          it: 'Test di livello: aggiunto un «Test completo di grammatica A1» con 90 domande che coprono tutti i 45 temi di grammatica A1 (2 domande per tema), con dettaglio dei temi deboli e un resoconto pronto da copiare per l’insegnante.',
+        },
+      },
+      {
         kind: 'fixed',
         text: {
           en: 'Level test: weak theme rows wrap cleanly on phones, the progress bar no longer jumps backwards when reviewing earlier questions, and Retake asks for confirmation before discarding an in-progress test. Also fixed Buenos Aires timezone labels, multi-language filtering in warm-ups and teacher reports, and Notion token error handling.',

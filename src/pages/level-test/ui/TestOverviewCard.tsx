@@ -86,7 +86,7 @@ const TestOverviewCard = ({
       </div>
       <p className={styles['card-summary']}>{t(`${kind}.summary`)}</p>
       <p className={styles['card-meta']}>
-        {t('questionCount', { count: total })}
+        {t(kind === 'grammar-a1' ? 'questionCountA1' : 'questionCount', { count: total })}
         {' · '}
         {draft && t('inProgress', { answered, total })}
         {!draft && result && t('completedOn', { date: formatTestDate(result.completedAt, locale) })}

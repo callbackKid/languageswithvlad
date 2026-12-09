@@ -128,16 +128,18 @@ export const evaluateTest = (
     }
   }
 
-  const levels: LevelScore[] = TEST_LEVELS.map((level) => {
-    const bucket = levelTotals[level];
-    return {
-      level,
-      correct: bucket.correct,
-      total: bucket.total,
-      dontKnow: bucket.dontKnow,
-      percent: Math.round(share(bucket.correct, bucket.total) * 100),
-    };
-  });
+  const levels: LevelScore[] = TEST_LEVELS.filter((level) => levelTotals[level].total > 0).map(
+    (level) => {
+      const bucket = levelTotals[level];
+      return {
+        level,
+        correct: bucket.correct,
+        total: bucket.total,
+        dontKnow: bucket.dontKnow,
+        percent: Math.round(share(bucket.correct, bucket.total) * 100),
+      };
+    }
+  );
 
   const a1Share = share(levelTotals.A1.correct, levelTotals.A1.total);
   const a2Share = share(levelTotals.A2.correct, levelTotals.A2.total);
@@ -145,7 +147,8 @@ export const evaluateTest = (
   const estimatedLevel = estimateCefrLevel(a1Share, a2Share, b1Share);
 
   const themes: ThemeScore[] = Array.from(themeTotals.entries()).map(([theme, bucket]) => {
-    const weak = bucket.total > 0 && bucket.correct <= WEAK_THEME_MAX_RIGHT;
+    const weakMaxRight = bucket.total <= 2 ? 0 : WEAK_THEME_MAX_RIGHT;
+    const weak = bucket.total > 0 && bucket.correct <= weakMaxRight;
     const borderline = !weak && bucket.correct < bucket.total;
     return {
       theme,
@@ -249,10 +252,12 @@ export const formatDiagnosticReport = ({
         evaluation.dontKnow
       )
     );
-    const bandParts = evaluation.levels.map(
-      (entry) => `${entry.level}: ${entry.correct}/${entry.total} (${entry.percent}%)`
-    );
-    lines.push(`${labels.byLevelPrefix} ${bandParts.join(' · ')}`);
+    if (evaluation.levels.length > 1) {
+      const bandParts = evaluation.levels.map(
+        (entry) => `${entry.level}: ${entry.correct}/${entry.total} (${entry.percent}%)`
+      );
+      lines.push(`${labels.byLevelPrefix} ${bandParts.join(' · ')}`);
+    }
 
     lines.push('');
     if (evaluation.weakThemes.length) {

@@ -1,6 +1,6 @@
 /* Domain types for the French A1–B1 diagnostic grammar and vocabulary tests. */
 
-export const TEST_KINDS = ['grammar', 'vocabulary'] as const;
+export const TEST_KINDS = ['grammar', 'vocabulary', 'grammar-a1'] as const;
 export type TestKind = (typeof TEST_KINDS)[number];
 
 export const TEST_LEVELS = ['A1', 'A2', 'B1'] as const;
@@ -45,7 +45,54 @@ export type VocabularyThemeId =
   | 'v_culture_opinions'
   | 'v_collocations_false_friends';
 
-export type ThemeId = GrammarThemeId | VocabularyThemeId;
+export type GrammarA1ThemeId =
+  | 'a1_nouns_gender_number'
+  | 'a1_articles_def_indef'
+  | 'a1_articles_contracted'
+  | 'a1_articles_partitive'
+  | 'a1_articles_negation'
+  | 'a1_indefinites'
+  | 'a1_adjectives_agreement'
+  | 'a1_adjectives_position'
+  | 'a1_possessives'
+  | 'a1_demonstratives'
+  | 'a1_presentatives'
+  | 'a1_numbers_quantity'
+  | 'a1_time_dates_weather'
+  | 'a1_avoir_expressions'
+  | 'a1_subject_tonic_pronouns'
+  | 'a1_cod_pronouns'
+  | 'a1_coi_pronouns'
+  | 'a1_y_en_pronouns'
+  | 'a1_pronoun_placement'
+  | 'a1_relatives'
+  | 'a1_demonstrative_pronouns'
+  | 'a1_etre_avoir'
+  | 'a1_er_verbs'
+  | 'a1_ir_verbs'
+  | 'a1_irregular_verbs'
+  | 'a1_modal_verbs'
+  | 'a1_savoir_connaitre'
+  | 'a1_reflexive_progressive'
+  | 'a1_passe_recent'
+  | 'a1_passe_compose_avoir'
+  | 'a1_passe_compose_etre'
+  | 'a1_imparfait'
+  | 'a1_pc_vs_imparfait'
+  | 'a1_futur_proche'
+  | 'a1_futur_simple'
+  | 'a1_imperatif'
+  | 'a1_conditionnel_poli'
+  | 'a1_subjonctif'
+  | 'a1_prepositions_place'
+  | 'a1_time_prepositions'
+  | 'a1_verbs_prepositions'
+  | 'a1_adverbs_comparison'
+  | 'a1_interrogation'
+  | 'a1_negation'
+  | 'a1_complex_passive';
+
+export type ThemeId = GrammarThemeId | VocabularyThemeId | GrammarA1ThemeId;
 
 export interface ThemeMeta {
   id: ThemeId;
