@@ -72,7 +72,7 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 **Answers and parsing** (bugs were already found here):
 
 - [ ] `grade` / `variants` (`src/shared/lib/grade.ts`): “je t'aime” with a full stop, `(e)s` endings, accents, “nous nous réveillons”.
-- [ ] `parseNextLesson` (`src/entities/lesson/lib/nextLesson.ts`): date formats, the city, “à confirmer”, a date in the past; `31.02.2026 18:00` → 28 February, not 3 March; `32.02` → “not confirmed”.
+- [ ] `parseNextLesson` (`src/entities/lesson/lib/nextLesson.ts`): date formats, the city, “à confirmer”, a date in the past; `31.02.2026 18:00` → 28 February, not 3 March; `32.02` → “not confirmed”; 3-segment IANA zone `America/Argentina/Buenos_Aires` → `'Buenos Aires'`.
 - [ ] `withPerson` (`src/entities/verb/model/normalize.ts`); `localParse`, `splitLessons` (`src/entities/lesson/lib/document.ts`).
 - [ ] `negate` (`src/entities/verb/lib/negation.ts`).
 - [ ] `readItem` (`src/entities/homework/model/homework.ts`): “5 предложений в passé composé” → `writing`, the same as “5 phrases au passé composé”; “слова урока 3” → `words`.
@@ -83,7 +83,8 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `parsePath` (`src/shared/config/routes.ts`): `/lessons/…`, an unknown address.
 - [ ] `findCall` (`src/entities/lesson/lib/call.ts`), `notionIdFrom` / `sourceUrl` (`src/entities/lesson/lib/source.ts`), `splitTranscription` / `withTranscription` (`src/entities/word/lib/transcription.ts`).
 - [ ] `sentenceAround`, `cleanSelection`, `learnedLanguage`, `cardKey`, `asLookUp`, `docLine` (`src/features/look-up-word/model/wordActions.ts`).
-- [ ] `buildReport` (`src/features/send-to-teacher/model/report.ts`), `homeworkBlock` (`src/features/make-homework/model/makeHomework.ts`).
+- [ ] `buildReport` (`src/features/send-to-teacher/model/report.ts`): excludes verb forms from unstudied languages and sorts misses descending; `homeworkBlock` (`src/features/make-homework/model/makeHomework.ts`).
+- [ ] `messageFor` (`src/shared/api/index.ts`): `401` with `notion_token` returns the Notion token error without dispatching `cahier:need-code`; `401` with `access_code` or no code dispatches `cahier:need-code`.
 
 **Stored data and what Codex returns** (a mistake here breaks saved progress or the cache):
 
@@ -111,7 +112,7 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `overlaps` / `distractors` (`src/entities/lesson/model/quiz.ts`).
 - [ ] `wordsForGroupExercise` / `canMakeGroupExercise` (`src/features/make-exercise/model/groupWords.ts`): 2 French + 2 German words → not allowed; 3 + 2 → the three French ones; more than 30 words → 30; words without a translation.
 - [ ] `groupWords` (`src/widgets/word-list/model/wordGroups.ts`).
-- [ ] `warmUpRound`, `prepareRound`, `previousLesson` (`src/entities/lesson/model/warmUp.ts`).
+- [ ] `warmUpRound`, `prepareRound`, `previousLesson` (`src/entities/lesson/model/warmUp.ts`): identically spelled words in two different languages (e.g. French and Spanish `partir`) both appear.
 - [ ] `buildBlitz` (`src/widgets/word-list/model/blitz.ts`).
 - [ ] `verbGroup` / `sortVerbs` (`src/entities/verb/lib/verbGroups.ts`), `futurProche` (`src/entities/verb/lib/futurProche.ts`), `tensesForLevel` (`src/entities/verb/lib/tenses.ts`).
 
