@@ -21,6 +21,7 @@ export const levelTest = defineMessages({
     resumeTest: 'Resume',
     viewReport: 'View report',
     retakeTest: 'Retake',
+    retakeConfirm: 'Start over and discard your saved progress?',
     combinedHeading: 'Combined report for your teacher',
     combinedHint: 'Both tests are finished. Copy one summary with Grammar and Vocabulary together.',
     copyCombined: 'Copy combined report',
@@ -32,6 +33,7 @@ export const levelTest = defineMessages({
     // Runner
     progress: 'Question {current} of {total}',
     examHint: 'Pick the best option, or choose “I don’t know” rather than guessing.',
+    answerOptions: 'Answer options',
     dontKnow: 'I don’t know',
     previous: 'Previous',
     next: 'Next',
@@ -136,6 +138,7 @@ export const levelTest = defineMessages({
     resumeTest: 'Продолжить',
     viewReport: 'Открыть отчёт',
     retakeTest: 'Пройти заново',
+    retakeConfirm: 'Начать заново и сбросить сохранённый прогресс?',
     combinedHeading: 'Общий отчёт для преподавателя',
     combinedHint: 'Оба теста пройдены. Скопируйте один общий отчёт по грамматике и лексике.',
     copyCombined: 'Скопировать общий отчёт',
@@ -147,6 +150,7 @@ export const levelTest = defineMessages({
     // Runner
     progress: 'Вопрос {current} из {total}',
     examHint: 'Выберите лучший вариант или нажмите «Не знаю», чтобы не угадывать наугад.',
+    answerOptions: 'Варианты ответа',
     dontKnow: 'Не знаю',
     previous: 'Назад',
     next: 'Дальше',
@@ -255,6 +259,7 @@ export const levelTest = defineMessages({
     resumeTest: 'Reprendre',
     viewReport: 'Voir le rapport',
     retakeTest: 'Recommencer',
+    retakeConfirm: 'Recommencer et effacer votre progression enregistrée ?',
     combinedHeading: 'Rapport complet pour votre professeur',
     combinedHint:
       'Les deux tests sont terminés. Copiez un seul bilan réunissant la grammaire et le vocabulaire.',
@@ -268,6 +273,7 @@ export const levelTest = defineMessages({
     progress: 'Question {current} sur {total}',
     examHint:
       'Choisissez la meilleure réponse, ou cliquez sur « Je ne sais pas » plutôt que de répondre au hasard.',
+    answerOptions: 'Options de réponse',
     dontKnow: 'Je ne sais pas',
     previous: 'Précédent',
     next: 'Suivant',
@@ -373,6 +379,7 @@ export const levelTest = defineMessages({
     resumeTest: 'Fortsetzen',
     viewReport: 'Bericht ansehen',
     retakeTest: 'Neu starten',
+    retakeConfirm: 'Neu starten und deinen gespeicherten Fortschritt verwerfen?',
     combinedHeading: 'Gesamtbericht für deine Lehrkraft',
     combinedHint:
       'Beide Tests sind abgeschlossen. Kopiere eine Zusammenfassung mit Grammatik und Wortschatz zusammen.',
@@ -385,6 +392,7 @@ export const levelTest = defineMessages({
     // Runner
     progress: 'Frage {current} von {total}',
     examHint: 'Wähle die beste Antwort — oder „Weiß ich nicht“, statt zu raten.',
+    answerOptions: 'Antwortmöglichkeiten',
     dontKnow: 'Weiß ich nicht',
     previous: 'Zurück',
     next: 'Weiter',
@@ -488,6 +496,7 @@ export const levelTest = defineMessages({
     resumeTest: 'Continuar',
     viewReport: 'Ver el informe',
     retakeTest: 'Repetir',
+    retakeConfirm: '¿Empezar de nuevo y descartar tu progreso guardado?',
     combinedHeading: 'Informe combinado para tu profesor',
     combinedHint:
       'Has terminado las dos pruebas. Copia un solo resumen con Gramática y Vocabulario juntos.',
@@ -500,6 +509,7 @@ export const levelTest = defineMessages({
     // Runner
     progress: 'Pregunta {current} de {total}',
     examHint: 'Elige la mejor opción o marca «No lo sé» en lugar de adivinar.',
+    answerOptions: 'Opciones de respuesta',
     dontKnow: 'No lo sé',
     previous: 'Anterior',
     next: 'Siguiente',
@@ -605,6 +615,7 @@ export const levelTest = defineMessages({
     resumeTest: 'Retomar',
     viewReport: 'Ver o relatório',
     retakeTest: 'Repetir',
+    retakeConfirm: 'Começar de novo e descartar o seu progresso guardado?',
     combinedHeading: 'Relatório combinado para o seu professor',
     combinedHint:
       'Ambos os testes estão concluídos. Copie um único resumo com Gramática e Vocabulário juntos.',
@@ -617,6 +628,7 @@ export const levelTest = defineMessages({
     // Runner
     progress: 'Pergunta {current} de {total}',
     examHint: 'Escolha a melhor opção ou selecione «Não sei» em vez de adivinhar.',
+    answerOptions: 'Opções de resposta',
     dontKnow: 'Não sei',
     previous: 'Anterior',
     next: 'Seguinte',
@@ -722,6 +734,7 @@ export const levelTest = defineMessages({
     resumeTest: 'Riprendi',
     viewReport: 'Vedi il resoconto',
     retakeTest: 'Ripeti',
+    retakeConfirm: 'Ricominciare e scartare i progressi salvati?',
     combinedHeading: 'Resoconto completo per l’insegnante',
     combinedHint:
       'Entrambi i test sono completati. Copia un unico resoconto con Grammatica e Lessico insieme.',
@@ -734,6 +747,7 @@ export const levelTest = defineMessages({
     // Runner
     progress: 'Domanda {current} di {total}',
     examHint: 'Scegli la risposta migliore oppure premi «Non lo so» invece di tirare a indovinare.',
+    answerOptions: 'Opzioni di risposta',
     dontKnow: 'Non lo so',
     previous: 'Indietro',
     next: 'Avanti',

@@ -8,7 +8,7 @@ import {
 } from '@/entities/homework';
 import { type Lesson } from '@/entities/lesson';
 import { type Progress, isLearned } from '@/entities/word';
-import { getSettings, isStudied } from '@/shared/config';
+import { getSettings, isStudied, languageOfTense } from '@/shared/config';
 import { homework as homeworkText, translator } from '@/shared/i18n';
 import { dayKey, startOfDay } from '@/shared/lib/dates';
 import { loadChecked } from '@/shared/lib/storage';
@@ -75,9 +75,15 @@ export const buildReport = ({
     .sort((first, second) => second.wrong - first.wrong)
     .slice(0, MAX_WORDS)
     .map((stat) => (stat.ru ? `${stat.fr} (${stat.ru})` : stat.fr));
-  const missedForms = Object.values(progress.forms).filter(
-    (stat) => stat.wrong > 0 && stat.last >= since && stat.wrong >= stat.right
-  );
+  const missedForms = Object.values(progress.forms)
+    .filter(
+      (stat) =>
+        stat.wrong > 0 &&
+        stat.last >= since &&
+        stat.wrong >= stat.right &&
+        isStudied(languageOfTense(stat.t), settings)
+    )
+    .sort((first, second) => second.wrong - first.wrong || first.right - second.right);
   const byTense = new Map<string, string[]>();
   for (const form of missedForms.slice(0, MAX_FORMS)) {
     const forms = byTense.get(form.t) ?? [];

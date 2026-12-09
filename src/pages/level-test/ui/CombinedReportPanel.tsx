@@ -9,7 +9,7 @@ import { formatDiagnosticReport } from '../model/evaluate';
 import { type TestEvaluation } from '../model/types';
 import styles from './LevelTest.module.css';
 import { formatTestDate } from './TestOverviewCard';
-import { useReportLabels } from './TestReport';
+import { MAX_STUDENT_NAME_LENGTH, useReportLabels } from './TestReport';
 
 const CombinedReportPanel = ({
   grammarEvaluation,
@@ -49,6 +49,7 @@ const CombinedReportPanel = ({
           <Input
             type="text"
             value={studentName}
+            maxLength={MAX_STUDENT_NAME_LENGTH}
             placeholder={t('studentNamePlaceholder')}
             onChange={(event) => onStudentNameChange(event.target.value)}
           />

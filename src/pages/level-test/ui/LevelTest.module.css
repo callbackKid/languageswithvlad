@@ -436,6 +436,9 @@
   .level-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .theme-score {
+    flex-basis: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

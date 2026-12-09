@@ -162,7 +162,7 @@ export const parseNextLesson = (
     start,
     hasTime,
     zone,
-    zoneLabel: zone && !sameZone ? (zone.split('/')[1] ?? zone).replace(/_/g, ' ') : null,
+    zoneLabel: zone && !sameZone ? (zone.split('/').at(-1) ?? zone).replace(/_/g, ' ') : null,
     state,
   };
 };

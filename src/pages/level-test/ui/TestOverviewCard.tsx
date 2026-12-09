@@ -1,5 +1,8 @@
+import { useState } from 'react';
+
 import { useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
+import InlineConfirm from '@/shared/ui/InlineConfirm';
 
 import { levelTest } from '../i18n/levelTest';
 import { bankForKind } from '../model/banks';
@@ -36,6 +39,7 @@ const TestOverviewCard = ({
   onViewReport: (kind: TestKind) => void;
 }) => {
   const { t, locale } = useTranslation(levelTest);
+  const [isConfirmingRetake, setIsConfirmingRetake] = useState(false);
   const total = bankForKind(kind).length;
   const answered = draft ? Object.keys(draft.answers).length : 0;
 
@@ -50,7 +54,11 @@ const TestOverviewCard = ({
         <Button variant="primary" onClick={() => onResume(kind)}>
           {t('resumeTest')}
         </Button>
-        <Button variant="ghost" onClick={() => onStartFresh(kind)}>
+        <Button
+          variant="ghost"
+          aria-expanded={isConfirmingRetake}
+          onClick={() => setIsConfirmingRetake(!isConfirmingRetake)}
+        >
           {t('retakeTest')}
         </Button>
       </>
@@ -85,6 +93,17 @@ const TestOverviewCard = ({
         {!draft && !result && t('notStarted')}
       </p>
       <div className={styles['card-actions']}>{actions}</div>
+      {draft && isConfirmingRetake && (
+        <InlineConfirm
+          question={t('retakeConfirm')}
+          yesLabel={t('retakeTest')}
+          onYes={() => {
+            setIsConfirmingRetake(false);
+            onStartFresh(kind);
+          }}
+          onNo={() => setIsConfirmingRetake(false)}
+        />
+      )}
     </section>
   );
 };

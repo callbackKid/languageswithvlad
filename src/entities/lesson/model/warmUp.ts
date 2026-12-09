@@ -1,4 +1,10 @@
-import { type Progress, type Word, isLearned, statWord } from '@/entities/word/@x/lesson';
+import {
+  type Progress,
+  type Word,
+  isLearned,
+  statWord,
+  wordIdentity,
+} from '@/entities/word/@x/lesson';
 import { type Tense, getSettings, isStudied, languageOfTense } from '@/shared/config';
 import { startOfDay } from '@/shared/lib/dates';
 
@@ -70,9 +76,9 @@ export const warmUpRound = (
       negative: stat.negative,
     }));
 
-  const asked = new Set(missedWords.map((word) => word.fr.toLowerCase()));
+  const asked = new Set(missedWords.map(wordIdentity));
   const lessonWords = lesson
-    ? bank.words.filter((word) => word.lesson === lesson.key && !asked.has(word.fr.toLowerCase()))
+    ? bank.words.filter((word) => word.lesson === lesson.key && !asked.has(wordIdentity(word)))
     : [];
   const fromLesson = pickWords(
     lessonWords,
@@ -94,9 +100,9 @@ export const prepareRound = (words: Word[], bank: Bank, progress: Progress): Qui
     .sort((first, second) => second.wrong - first.wrong)
     .slice(0, PREPARE_HARD)
     .map(statWord);
-  const asked = new Set(hard.map((word) => word.fr.toLowerCase()));
+  const asked = new Set(hard.map(wordIdentity));
   const fromLesson = pickWords(
-    words.filter((word) => !asked.has(word.fr.toLowerCase())),
+    words.filter((word) => !asked.has(wordIdentity(word))),
     progress,
     PREPARE_QUESTIONS - hard.length
   );

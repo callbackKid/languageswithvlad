@@ -37,7 +37,7 @@ const TestRunner = ({
   const answeredCount = Object.keys(draft.answers).length;
   const isLast = draft.index === total - 1;
   const allAnswered = answeredCount === total;
-  const progressPercent = Math.round(((draft.index + (hasAnswered ? 1 : 0)) / total) * 100);
+  const progressPercent = Math.round((answeredCount / total) * 100);
 
   const pick = (value: AnswerValue) => {
     onAnswer(question.id, value, !isLast);
@@ -75,7 +75,7 @@ const TestRunner = ({
         {question.prompt}
       </p>
 
-      <div className={styles.options}>
+      <div className={styles.options} role="group" aria-label={t('answerOptions')}>
         {currentItem.optionOrder.map((originalIndex: OptionIndex, displayIndex: number) => {
           const text = question.options[originalIndex];
           const isSelected = hasAnswered && chosen === originalIndex;

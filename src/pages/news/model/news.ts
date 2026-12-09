@@ -50,6 +50,23 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'fixed',
+        text: {
+          en: 'Level test: weak theme rows wrap cleanly on phones, the progress bar no longer jumps backwards when reviewing earlier questions, and Retake asks for confirmation before discarding an in-progress test. Also fixed Buenos Aires timezone labels, multi-language filtering in warm-ups and teacher reports, and Notion token error handling.',
+          ru: 'Тест на уровень: строки слабых тем аккуратно переносятся на телефонах, полоса прогресса больше не откатывается назад при просмотре предыдущих вопросов, а кнопка «Пройти заново» запрашивает подтверждение перед сбросом незавершённого теста. Также исправлены подписи часового пояса Буэнос-Айреса, фильтрация по нескольким языкам в разминках и отчётах для преподавателя и обработка ошибок токена Notion.',
+          fr: 'Test de niveau : les lignes des thèmes à revoir passent proprement à la ligne sur téléphone, la barre de progression ne recule plus lorsque vous revenez sur des questions précédentes, et « Recommencer » demande confirmation avant d’effacer un test en cours. Corrections également pour les libellés du fuseau horaire de Buenos Aires, le filtrage multilingue dans les échauffements et les rapports pour le professeur, ainsi que la gestion des erreurs de jeton Notion.',
+          de: 'Einstufungstest: Zeilen für schwache Themen umbrechen auf Smartphones sauber, der Fortschrittsbalken springt beim Zurückblättern zu früheren Fragen nicht mehr rückwärts, und „Neu starten“ bittet vor dem Verwerfen eines laufenden Tests um Bestätigung. Außerdem behoben: Zeitzonenbezeichnungen für Buenos Aires, Mehrsprachen-Filterung in Aufwärmübungen und Berichten für die Lehrkraft sowie die Fehlerbehandlung bei Notion-Tokens.',
+          es: 'Prueba de nivel: las filas de temas flojos se ajustan limpiamente en el móvil, la barra de progreso ya no retrocede al revisar preguntas anteriores y «Repetir» pide confirmación antes de descartar una prueba en curso. También se han corregido las etiquetas de la zona horaria de Buenos Aires, el filtrado multilingüe en los calentamientos y los informes para el profesor, y la gestión de errores del token de Notion.',
+          pt: 'Teste de nível: as linhas dos temas fracos ajustam-se corretamente em telemóveis, a barra de progresso já não recua ao rever perguntas anteriores e «Repetir» pede confirmação antes de descartar um teste em curso. Também foram corrigidas as etiquetas do fuso horário de Buenos Aires, a filtragem multilingue nos aquecimentos e relatórios para o professor e o tratamento de erros do token do Notion.',
+          it: 'Test di livello: le righe dei temi deboli vanno a capo in modo pulito su telefono, la barra di avanzamento non torna più indietro quando rivedi domande precedenti e «Ripeti» chiede conferma prima di scartare un test in corso. Risolti anche i problemi con le etichette del fuso orario di Buenos Aires, il filtro multilingua nei riscaldamenti e nei resoconti per l’insegnante e la gestione degli errori del token Notion.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-07',
+    items: [
+      {
         kind: 'new',
         languages: ['fr'],
         text: {

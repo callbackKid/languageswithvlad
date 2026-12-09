@@ -118,7 +118,7 @@ const ERROR_TEXTS: Record<string, CommonKey> = {
     (a timeout, a proxy). An English sentence from a server older than the app is shown as it is. */
 const messageFor = (status: number, errorCode: string, fields: Record<string, unknown>): string => {
   const { t } = translator(common);
-  if (status === 401) {
+  if (status === 401 && (!errorCode || errorCode === 'access_code')) {
     window.dispatchEvent(new Event('cahier:need-code'));
     return t('enterCode');
   }
