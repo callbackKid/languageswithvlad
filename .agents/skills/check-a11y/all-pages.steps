@@ -31,6 +31,9 @@ a11y all-lessons
 nav /discuss
 wait-for h1
 a11y discuss
+nav /level-test
+wait-for h1
+a11y level-test
 nav /my-words
 a11y my-words
 nav /mistakes

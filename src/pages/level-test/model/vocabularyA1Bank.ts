@@ -1,6 +1,6 @@
 import { type TestQuestion } from './types';
 
-/* 64 curated French A1 vocabulary diagnostic questions across 32 deduplicated themes (2 per theme). */
+// 64 curated French A1 vocabulary diagnostic questions across 32 deduplicated themes (2 per theme).
 
 export const VOCABULARY_A1_BANK: readonly TestQuestion[] = [
   // 1. Greetings, politeness & introductions

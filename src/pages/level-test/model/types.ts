@@ -1,4 +1,4 @@
-/* Domain types for the French A1–B1 diagnostic grammar and vocabulary tests. */
+// Domain types for the French A1–B1 diagnostic grammar and vocabulary tests.
 
 export const TEST_KINDS = [
   'grammar',

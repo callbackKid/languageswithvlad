@@ -1,11 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { GOOGLE_DOC_ID } from './_lib/google.js';
-import { checkAccess, fail } from './_lib/http.js';
+import { checkAccess, checkRateLimit, fail } from './_lib/http.js';
 import { NOTION_ID, readNotion } from './_lib/notion.js';
 
 // Longest wait for Google's plain-text export before failing with 502.
 const GOOGLE_EXPORT_TIMEOUT_MS = 15_000;
+// Generous limit per visitor per 10-minute window (covers 1-minute lesson-mode syncs).
+const DOC_RATE_LIMIT = 60;
 
 // Reads a Google Doc shared as "Anyone with the link can view", or a Notion page, as plain text.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
@@ -14,7 +16,10 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     return response.status(405).json({ error: 'method' });
   }
   // the class code guards the lessons too: with Notion connected, this reads private pages
-  if (!checkAccess(request, response)) {
+  if (
+    !checkAccess(request, response) ||
+    !checkRateLimit(request, response, 'doc', DOC_RATE_LIMIT)
+  ) {
     return;
   }
   const id = String(request.query.id || '');

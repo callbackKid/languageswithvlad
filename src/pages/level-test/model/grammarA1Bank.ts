@@ -1,6 +1,6 @@
 import { type TestQuestion } from './types';
 
-/* 90 curated French A1 grammar diagnostic questions across 45 deduplicated themes (2 per theme). */
+// 90 curated French A1 grammar diagnostic questions across 45 deduplicated themes (2 per theme).
 
 export const GRAMMAR_A1_BANK: readonly TestQuestion[] = [
   // 1. Gender & number of nouns

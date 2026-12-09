@@ -1,6 +1,6 @@
 import { type TestQuestion } from './types';
 
-/* 45 curated French grammar diagnostic questions across 15 A1–B1 themes (3 per theme). */
+// 45 curated French grammar diagnostic questions across 15 A1–B1 themes (3 per theme).
 
 export const GRAMMAR_BANK: readonly TestQuestion[] = [
   // A1 — Articles, gender & partitives

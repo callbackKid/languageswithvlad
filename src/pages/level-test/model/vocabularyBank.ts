@@ -1,6 +1,6 @@
 import { type TestQuestion } from './types';
 
-/* 45 curated French vocabulary diagnostic questions across 15 A1–B1 themes (3 per theme). */
+// 45 curated French vocabulary diagnostic questions across 15 A1–B1 themes (3 per theme).
 
 export const VOCABULARY_BANK: readonly TestQuestion[] = [
   // A1 — Greetings, identity & family

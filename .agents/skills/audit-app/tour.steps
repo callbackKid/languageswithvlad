@@ -63,6 +63,9 @@ shot all-lessons
 nav /discuss
 shot discuss
 ---
+nav /level-test
+shot level-test
+---
 nav /my-words
 shot my-words
 ---

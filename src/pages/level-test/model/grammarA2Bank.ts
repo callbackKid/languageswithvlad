@@ -1,6 +1,6 @@
 import { type TestQuestion } from './types';
 
-/* 60 curated French A2 grammar diagnostic questions across 30 deduplicated themes (2 per theme). */
+// 60 curated French A2 grammar diagnostic questions across 30 deduplicated themes (2 per theme).
 
 export const GRAMMAR_A2_BANK: readonly TestQuestion[] = [
   // 1. Nouns & adjectives: gender, number & position

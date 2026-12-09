@@ -4,7 +4,7 @@ export const levelTest = defineMessages({
   en: {
     title: 'French level test (A1–B1)',
     intro:
-      'Two separate diagnostic tests — Grammar and Vocabulary — with 45 mixed A1–B1 questions each. Finish one or both to see your estimated level and the themes to revisit.',
+      'Diagnostic French tests (A1–B1 Grammar and Vocabulary, plus complete A1 and A2 grammar and vocabulary tests). Finish any test to see your estimated level and the themes to revisit.',
     standaloneNote:
       'No account or document is needed. Finish a test and copy the summary to send to your teacher.',
     'grammar.title': 'Grammar test',
@@ -74,7 +74,7 @@ export const levelTest = defineMessages({
     noWeakThemes: 'No weak themes — solid mastery across A1–B1.',
     noWeakThemesA1: 'No weak themes — solid mastery across A1.',
     noWeakThemesA2: 'No weak themes — solid mastery across A2.',
-    allThemesTitle: 'All {count} themes',
+    allThemesTitle: { one: 'All {count} theme', other: 'All {count} themes' },
     copyReportTitle: 'Report for the teacher',
     studentNameLabel: 'Student name (for the report)',
     studentNamePlaceholder: 'Optional',
@@ -278,7 +278,7 @@ export const levelTest = defineMessages({
   ru: {
     title: 'Тест на уровень французского (A1–B1)',
     intro:
-      'Два отдельных диагностических теста — по грамматике и по лексике, по 45 вопросов уровней A1–B1 вперемешку. Пройдите один или оба, чтобы оценить свой уровень и увидеть темы, которые стоит повторить.',
+      'Диагностические тесты по французскому (грамматика и лексика A1–B1, а также полные тесты по грамматике и лексике A1 и A2). Пройдите любой тест, чтобы оценить свой уровень и увидеть темы, которые стоит повторить.',
     standaloneNote:
       'Аккаунт и документ с уроками не нужны. Пройдите тест и скопируйте отчёт, чтобы отправить преподавателю.',
     'grammar.title': 'Тест по грамматике',
@@ -335,7 +335,7 @@ export const levelTest = defineMessages({
     linkCopied: 'Ссылка скопирована',
     // Runner
     progress: 'Вопрос {current} из {total}',
-    examHint: 'Выберите лучший вариант или нажмите «Не знаю», чтобы не угадывать наугад.',
+    examHint: 'Выберите лучший вариант или нажмите «Не знаю», чтобы не угадывать.',
     answerOptions: 'Варианты ответа',
     dontKnow: 'Не знаю',
     previous: 'Назад',
@@ -368,13 +368,18 @@ export const levelTest = defineMessages({
     noWeakThemes: 'Слабых тем нет — уверенное владение уровнем A1–B1.',
     noWeakThemesA1: 'Слабых тем нет — уверенное владение уровнем A1.',
     noWeakThemesA2: 'Слабых тем нет — уверенное владение уровнем A2.',
-    allThemesTitle: 'Все {count} тем',
+    allThemesTitle: {
+      one: 'Все темы ({count})',
+      few: 'Все {count} темы',
+      many: 'Все {count} тем',
+      other: 'Все {count} темы',
+    },
     copyReportTitle: 'Отчёт для преподавателя',
     studentNameLabel: 'Имя ученика (для отчёта)',
     studentNamePlaceholder: 'Необязательно',
     copyReport: 'Скопировать отчёт',
     copied: 'Скопировано',
-    reviewMistakes: 'Разобрать пропущенные и неверные вопросы ({count})',
+    reviewMistakes: 'Разобрать вопросы с ошибками и пропусками ({count})',
     yourAnswer: 'Ваш ответ:',
     correctAnswer: 'Правильный ответ:',
     // Formatted plain-text report
@@ -392,7 +397,7 @@ export const levelTest = defineMessages({
     reportSolidThemesA1: 'Уверенные темы (2/2):',
     reportMistakesHeading: 'Ошибки и «Не знаю» ({count}):',
     reportCorrectTag: 'верно: {answer}',
-    includeMistakesLabel: 'Включить пропущенные и неверные вопросы в отчёт',
+    includeMistakesLabel: 'Включить вопросы с ошибками и пропусками в отчёт',
     borderlineThemesTitle: 'Стоит закрепить (2/3)',
     borderlineThemesTitleA1: 'Стоит закрепить (1/2)',
     // Grammar themes (15)
@@ -490,7 +495,8 @@ export const levelTest = defineMessages({
     'theme.a2_plus_que_parfait': 'Plus-que-parfait и недавнее прошедшее',
     'theme.a2_futur_simple': 'Futur proche и futur simple (неправильные основы)',
     'theme.a2_si_future': 'Условие в будущем (si + настоящее → будущее / императив)',
-    'theme.a2_imperative_pronouns': 'Императив с местоимениями-дополнениями и возвратными',
+    'theme.a2_imperative_pronouns':
+      'Императив с местоимениями-дополнениями и возвратными местоимениями',
     'theme.a2_subjunctive_forms': 'Subjonctif présent (правильные и неправильные формы)',
     'theme.a2_subjunctive_vs_infinitive':
       'Употребление subjonctif и выбор между subjonctif и инфинитивом',
@@ -532,7 +538,7 @@ export const levelTest = defineMessages({
     'theme.va1_money_bank': 'Деньги, цены, оплата и банк',
     'theme.va1_school_classroom': 'Урок французского, школьные принадлежности и предметы',
     'theme.va1_education_work': 'Образование, университет, работа и профессии',
-    'theme.va1_city_directions': 'Места в городе, сервисы и объяснение дороги',
+    'theme.va1_city_directions': 'Места в городе, городские службы и объяснение дороги',
     'theme.va1_public_transport': 'Общественный транспорт, билеты и вокзалы',
     'theme.va1_private_transport': 'Автомобиль, дороги и дорожное движение',
     'theme.va1_travel_accommodation': 'Туризм, путешествия, отели и отпуск',
@@ -576,7 +582,7 @@ export const levelTest = defineMessages({
   fr: {
     title: 'Test de niveau de français (A1–B1)',
     intro:
-      'Deux tests diagnostiques distincts — Grammaire et Vocabulaire — de 45 questions mélangées de A1 à B1 chacun. Terminez-en un ou les deux pour estimer votre niveau et voir les thèmes à revoir.',
+      'Tests diagnostiques de français (Grammaire et Vocabulaire A1–B1, plus les tests complets de grammaire et de vocabulaire A1 et A2). Terminez n’importe quel test pour estimer votre niveau et voir les thèmes à revoir.',
     standaloneNote:
       'Aucun compte ni document n’est nécessaire. Terminez un test et copiez le bilan pour l’envoyer à votre professeur.',
     'grammar.title': 'Test de grammaire',
@@ -660,7 +666,7 @@ export const levelTest = defineMessages({
     noWeakThemes: 'Aucun thème faible — maîtrise solide de A1 à B1.',
     noWeakThemesA1: 'Aucun thème faible — maîtrise solide du niveau A1.',
     noWeakThemesA2: 'Aucun thème faible — maîtrise solide du niveau A2.',
-    allThemesTitle: 'Les {count} thèmes',
+    allThemesTitle: { one: '{count} thème', other: 'Les {count} thèmes' },
     copyReportTitle: 'Rapport pour le professeur',
     studentNameLabel: 'Nom de l’élève (pour le rapport)',
     studentNamePlaceholder: 'Facultatif',
@@ -868,7 +874,7 @@ export const levelTest = defineMessages({
   de: {
     title: 'Französisch-Einstufungstest (A1–B1)',
     intro:
-      'Zwei separate Diagnosetests — Grammatik und Wortschatz — mit je 45 gemischten Fragen auf A1–B1-Niveau. Schließe einen oder beide ab, um dein geschätztes Niveau und die Themen zum Wiederholen zu sehen.',
+      'Französisch-Diagnosetests (Grammatik und Wortschatz A1–B1 sowie vollständige Grammatik- und Wortschatztests für A1 und A2). Schließe einen beliebigen Test ab, um dein geschätztes Niveau und die Themen zum Wiederholen zu sehen.',
     standaloneNote:
       'Kein Konto und kein Dokument nötig. Schließe einen Test ab und kopiere den Bericht für deine Lehrkraft.',
     'grammar.title': 'Grammatiktest',
@@ -949,13 +955,13 @@ export const levelTest = defineMessages({
     noWeakThemes: 'Keine schwachen Themen — sichere Beherrschung von A1 bis B1.',
     noWeakThemesA1: 'Keine schwachen Themen — sichere Beherrschung des Niveaus A1.',
     noWeakThemesA2: 'Keine schwachen Themen — sichere Beherrschung des Niveaus A2.',
-    allThemesTitle: 'Alle {count} Themen',
+    allThemesTitle: { one: '{count} Thema', other: 'Alle {count} Themen' },
     copyReportTitle: 'Bericht für die Lehrkraft',
     studentNameLabel: 'Dein Name (für den Bericht)',
     studentNamePlaceholder: 'Optional',
     copyReport: 'Bericht kopieren',
     copied: 'Kopiert',
-    reviewMistakes: 'Verfehlte Fragen ansehen ({count})',
+    reviewMistakes: 'Falsch beantwortete Fragen ansehen ({count})',
     yourAnswer: 'Deine Antwort:',
     correctAnswer: 'Richtige Antwort:',
     // Formatted plain-text report
@@ -973,7 +979,7 @@ export const levelTest = defineMessages({
     reportSolidThemesA1: 'Sichere Themen (2/2):',
     reportMistakesHeading: 'Fehler und „Weiß ich nicht“ ({count}):',
     reportCorrectTag: 'richtig: {answer}',
-    includeMistakesLabel: 'Verfehlte Fragen in den Bericht aufnehmen',
+    includeMistakesLabel: 'Falsch beantwortete Fragen in den Bericht aufnehmen',
     borderlineThemesTitle: 'Zum Festigen (2/3)',
     borderlineThemesTitleA1: 'Zum Festigen (1/2)',
     // Grammar themes (15)
@@ -1122,7 +1128,7 @@ export const levelTest = defineMessages({
     // Complete A2 vocabulary themes (28)
     'theme.va2_consumption_ecommerce': 'Online-Shopping, bewusster Konsum und Recycling',
     'theme.va2_everyday_connected_objects':
-      'Alltags- und vernetzte Gegenstände (Funktion, Form und Material)',
+      'Alltagsgegenstände und vernetzte Objekte (Funktion, Form und Material)',
     'theme.va2_health_remedies': 'Gesundheit, Symptome, Arztbesuche und Naturheilmittel',
     'theme.va2_gastronomy_cooking': 'Gastronomie, Zubereitungsarten, Rezepte und Küchenutensilien',
     'theme.va2_tastes_diets': 'Geschmack, Konsistenzen, Ernährungsformen und Essgewohnheiten',
@@ -1156,7 +1162,7 @@ export const levelTest = defineMessages({
   es: {
     title: 'Prueba de nivel de francés (A1–B1)',
     intro:
-      'Dos pruebas de diagnóstico independientes — Gramática y Vocabulario — con 45 preguntas mezcladas de A1 a B1 cada una. Completa una o las dos para ver tu nivel estimado y los temas que conviene repasar.',
+      'Pruebas de diagnóstico de francés (Gramática y Vocabulario A1–B1, además de las pruebas completas de gramática y vocabulario A1 y A2). Completa cualquier prueba para ver tu nivel estimado y los temas que conviene repasar.',
     standaloneNote:
       'No necesitas cuenta ni documento. Termina una prueba y copia el resumen para enviárselo a tu profesor.',
     'grammar.title': 'Prueba de gramática',
@@ -1239,7 +1245,7 @@ export const levelTest = defineMessages({
     noWeakThemes: 'Sin temas flojos — dominio sólido de A1 a B1.',
     noWeakThemesA1: 'Sin temas flojos — dominio sólido del nivel A1.',
     noWeakThemesA2: 'Sin temas flojos — dominio sólido del nivel A2.',
-    allThemesTitle: 'Los {count} temas',
+    allThemesTitle: { one: '{count} tema', other: 'Los {count} temas' },
     copyReportTitle: 'Informe para el profesor',
     studentNameLabel: 'Nombre del alumno (para el informe)',
     studentNamePlaceholder: 'Opcional',
@@ -1439,7 +1445,8 @@ export const levelTest = defineMessages({
     'theme.va2_books_reading_bd': 'Libros, lectura, cómics (BD) y literatura',
     'theme.va2_media_news': 'Medios tradicionales y digitales, noticias y noticias falsas',
     'theme.va2_faits_divers_safety': 'Sucesos (faits divers), robos y normas de seguridad',
-    'theme.va2_environment_ecology': 'Medio ambiente, ecología, protección natural y catástrofes',
+    'theme.va2_environment_ecology':
+      'Medio ambiente, ecología, protección de la naturaleza y catástrofes',
     'theme.va2_volunteering_society':
       'Voluntariado, asociaciones, compromiso ciudadano e inclusión',
     'theme.va2_surveys_statistics': 'Encuestas, porcentajes, franjas de edad y tendencias',
@@ -1449,7 +1456,7 @@ export const levelTest = defineMessages({
   pt: {
     title: 'Teste de nível de francês (A1–B1)',
     intro:
-      'Dois testes de diagnóstico separados — Gramática e Vocabulário — com 45 perguntas mistas de A1 a B1 cada um. Termine um ou ambos para ver o seu nível estimado e os temas a rever.',
+      'Testes de diagnóstico de francês (Gramática e Vocabulário A1–B1, além dos testes completos de gramática e vocabulário A1 e A2). Termine qualquer teste para ver o seu nível estimado e os temas a rever.',
     standaloneNote:
       'Não precisa de conta nem de documento. Termine um teste e copie o resumo para enviar ao seu professor.',
     'grammar.title': 'Teste de gramática',
@@ -1482,7 +1489,7 @@ export const levelTest = defineMessages({
       one: '{count} pergunta · A2',
       other: '{count} perguntas · A2',
     },
-    notStarted: 'Ainda não começado',
+    notStarted: 'Ainda não iniciado',
     inProgress: 'Em curso: {answered} de {total} respondidas',
     completedOn: 'Concluído a {date}',
     startTest: 'Começar o teste',
@@ -1532,7 +1539,7 @@ export const levelTest = defineMessages({
     noWeakThemes: 'Sem temas fracos — domínio sólido de A1 a B1.',
     noWeakThemesA1: 'Sem temas fracos — domínio sólido do nível A1.',
     noWeakThemesA2: 'Sem temas fracos — domínio sólido do nível A2.',
-    allThemesTitle: 'Todos os {count} temas',
+    allThemesTitle: { one: '{count} tema', other: 'Todos os {count} temas' },
     copyReportTitle: 'Relatório para o professor',
     studentNameLabel: 'Nome do aluno (para o relatório)',
     studentNamePlaceholder: 'Opcional',
@@ -1725,7 +1732,8 @@ export const levelTest = defineMessages({
     'theme.va2_mobility_carpooling':
       'Mobilidade, boleia partilhada, viagens de avião e deslocações',
     'theme.va2_tourism_accommodation': 'Turismo, viagens ecológicas ou insólitas e reservas',
-    'theme.va2_hygiene_cosmetics': 'Higiene, cosmética, produtos de higiene e compras vintage',
+    'theme.va2_hygiene_cosmetics':
+      'Higiene, cosmética, produtos de cuidado pessoal e compras vintage',
     'theme.va2_shopping_quantities': 'Compras, compra a granel, recipientes e preços',
     'theme.va2_cinema_series_shows': 'Cinema, séries, espetáculos ao vivo e críticas',
     'theme.va2_music_art_culture': 'Música, arte, museus, festivais e acesso à cultura',
@@ -1741,7 +1749,7 @@ export const levelTest = defineMessages({
   it: {
     title: 'Test di livello di francese (A1–B1)',
     intro:
-      'Due test diagnostici separati — Grammatica e Lessico — con 45 domande miste A1–B1 ciascuno. Completane uno o entrambi per stimare il tuo livello e vedere i temi da ripassare.',
+      'Test diagnostici di francese (Grammatica e Lessico A1–B1, più i test completi di grammatica e lessico A1 e A2). Completa qualsiasi test per stimare il tuo livello e vedere i temi da ripassare.',
     standaloneNote:
       'Non servono account né documento. Completa un test e copia il resoconto per inviarlo all’insegnante.',
     'grammar.title': 'Test di grammatica',
@@ -1824,7 +1832,7 @@ export const levelTest = defineMessages({
     noWeakThemes: 'Nessun tema debole — padronanza solida da A1 a B1.',
     noWeakThemesA1: 'Nessun tema debole — padronanza solida del livello A1.',
     noWeakThemesA2: 'Nessun tema debole — padronanza solida del livello A2.',
-    allThemesTitle: 'Tutti i {count} temi',
+    allThemesTitle: { one: '{count} tema', other: 'Tutti i {count} temi' },
     copyReportTitle: 'Resoconto per l’insegnante',
     studentNameLabel: 'Nome dello studente (per il resoconto)',
     studentNamePlaceholder: 'Facoltativo',
@@ -1860,7 +1868,7 @@ export const levelTest = defineMessages({
     'theme.g_passe_compose': 'Passé composé (avoir/être e verbi riflessivi)',
     'theme.g_imparfait_vs_pc': 'Imparfait e passé composé',
     'theme.g_future_conditional': 'Futur simple e conditionnel di cortesia',
-    'theme.g_object_pronouns': 'Pronomi complemento oggetto diretto e indiretto',
+    'theme.g_object_pronouns': 'Pronomi complemento diretto e indiretto',
     'theme.g_comparisons_time': 'Comparativi, avverbi e indicatori di tempo',
     'theme.g_y_en': 'Pronomi y e en',
     'theme.g_relatives': 'Pronomi relativi (qui, que, dont, ce qui/que)',
@@ -1899,8 +1907,8 @@ export const levelTest = defineMessages({
     'theme.a1_time_dates_weather': 'Ora, date, stagioni e meteo',
     'theme.a1_avoir_expressions': 'Età, sensazioni ed espressioni con avoir',
     'theme.a1_subject_tonic_pronouns': 'Pronomi soggetto e tonici',
-    'theme.a1_cod_pronouns': 'Pronomi complemento oggetto diretto (COD)',
-    'theme.a1_coi_pronouns': 'Pronomi complemento oggetto indiretto (COI)',
+    'theme.a1_cod_pronouns': 'Pronomi complemento diretto (COD)',
+    'theme.a1_coi_pronouns': 'Pronomi complemento indiretto (COI)',
     'theme.a1_y_en_pronouns': 'Pronomi y e en',
     'theme.a1_pronoun_placement': 'Posizione dei pronomi e pronomi all’imperativo',
     'theme.a1_relatives': 'Pronomi relativi (qui, que, où)',
@@ -1917,7 +1925,7 @@ export const levelTest = defineMessages({
     'theme.a1_passe_compose_etre': 'Passé composé con être e verbi riflessivi',
     'theme.a1_imparfait': 'Imparfait (abitudini e descrizioni)',
     'theme.a1_pc_vs_imparfait': 'Passé composé e imparfait',
-    'theme.a1_futur_proche': 'Futuro vicino (futur proche)',
+    'theme.a1_futur_proche': 'Futuro prossimo (futur proche)',
     'theme.a1_futur_simple': 'Futuro semplice (futur simple)',
     'theme.a1_imperatif': 'Imperativo (impératif)',
     'theme.a1_conditionnel_poli': 'Conditionnel di cortesia (je voudrais, tu devrais)',
@@ -1935,7 +1943,7 @@ export const levelTest = defineMessages({
     'theme.a2_articles_omission': 'Articoli e omissione dell’articolo',
     'theme.a2_demonstrative_pronouns': 'Aggettivi e pronomi dimostrativi (celui, celle…)',
     'theme.a2_possessive_pronouns': 'Pronomi possessivi (le mien, le nôtre, le leur)',
-    'theme.a2_cod_coi_pronouns': 'Pronomi complemento oggetto diretto (COD) e indiretto (COI)',
+    'theme.a2_cod_coi_pronouns': 'Pronomi complemento diretto (COD) e indiretto (COI)',
     'theme.a2_y_en_pronouns': 'Pronomi y e en (luoghi, à/de e quantità)',
     'theme.a2_double_pronouns': 'Pronomi doppi e posizione dei pronomi',
     'theme.a2_present_er_ir': 'Presente (-oyer/-uyer/-ayer, venir, ouvrir)',

@@ -220,7 +220,10 @@ const TestReport = ({
             <span>{t('includeMistakesLabel')}</span>
           </label>
         )}
-        <pre className={styles['report-preview']}>{reportText}</pre>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable report preview needs keyboard focus (axe scrollable-region-focusable) */}
+        <pre className={styles['report-preview']} tabIndex={0}>
+          {reportText}
+        </pre>
       </section>
 
       <details className={styles['details-block']}>
