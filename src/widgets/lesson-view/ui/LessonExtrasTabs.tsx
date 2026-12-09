@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { isTaskDone, loadDone, sameTask, saveDone, useHomeworkDone } from '@/entities/homework';
 import {
@@ -17,10 +17,14 @@ import { Button, Input } from '@/shared/ui/controls';
 
 import styles from './LessonExtrasTabs.module.css';
 
+type GrammarTabProps = {
+  extras: LessonExtras;
+};
+
 /* The lesson's Grammar, Homework and Book exercises tabs. What they show comes from one reading
    of the lesson by Claude (LessonView keeps it), explained in the interface language. */
 
-export const GrammarTab = ({ extras }: { extras: LessonExtras }) => {
+export const GrammarTab: FC<GrammarTabProps> = ({ extras }) => {
   const { t } = useTranslation(paper);
   const [practising, setPractising] = useState<GrammarRule | null>(null);
   const [round, setRound] = useState(0);
@@ -79,17 +83,19 @@ export const GrammarTab = ({ extras }: { extras: LessonExtras }) => {
   );
 };
 
-export const HomeworkTab = ({
-  tasks,
-  storageKey,
-  language,
-  onHome = false,
-}: {
+type HomeworkTabProps = {
   tasks: HomeworkTask[];
   storageKey: string;
   language: Language;
   // Home shows these tasks too, each with its exercise: a link there
   onHome?: boolean;
+};
+
+export const HomeworkTab: FC<HomeworkTabProps> = ({
+  tasks,
+  storageKey,
+  language,
+  onHome = false,
 }) => {
   const { t } = useTranslation(paper);
   // the tasks done, by their text, so a task stays ticked when the lesson is edited around it;
@@ -139,20 +145,16 @@ export const HomeworkTab = ({
   );
 };
 
-export const BookTab = ({
-  extras,
-  docId,
-  lessonKey,
-  docWriter,
-  hasClaude,
-}: {
+type BookTabProps = {
   extras: LessonExtras | null;
   docId: string;
   lessonKey: string;
   // whether the server can write to this document; undefined: the lesson isn't in it
   docWriter: boolean | undefined;
   hasClaude: boolean;
-}) => {
+};
+
+export const BookTab: FC<BookTabProps> = ({ extras, docId, lessonKey, docWriter, hasClaude }) => {
   const { t } = useTranslation(paper);
   const exercises = extras?.book ?? [];
   return (

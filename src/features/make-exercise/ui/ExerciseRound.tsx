@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
 import { type Grade, grade } from '@/shared/lib/grade';
@@ -23,20 +23,17 @@ const gradeAnswer = (input: string, question: ExerciseQuestion): Grade => {
   return grades[0] ?? 'bad';
 };
 
-/** One round of a made exercise: a question at a time, checked, explained, and a score at the
-    end. onAnother (Create another) asks for a new round; without it, the round just closes. */
-const ExerciseRound = ({
-  exercise,
-  onClose,
-  onAnother,
-  closeLabel,
-}: {
+type ExerciseRoundProps = {
   exercise: MadeExercise;
   onClose: () => void;
   onAnother?: () => void;
   // the way out's name: Close by default, Back to words when the round was opened from a word list
   closeLabel?: string;
-}) => {
+};
+
+/** One round of a made exercise: a question at a time, checked, explained, and a score at the
+    end. onAnother (Create another) asks for a new round; without it, the round just closes. */
+const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, closeLabel }) => {
   const { t } = useTranslation(makeExerciseText);
   const commonText = useTranslation(common);
   const [questions, setQuestions] = useState(() => shuffle(exercise.questions));

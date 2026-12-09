@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { ApiError } from '@/shared/api';
 import { type Language } from '@/shared/config';
@@ -11,16 +11,7 @@ import { makeExerciseText } from '../i18n/makeExercise';
 import { type MadeExercise } from '../model/types';
 import ExerciseRound from './ExerciseRound';
 
-/** A round by Claude made when it opens and again with Create another, never saved: the waiting
-    fact while Claude writes, an error with Try again, then the round. load asks for it. */
-const RoundLoader = ({
-  title,
-  language,
-  waiting,
-  load,
-  onClose,
-  closeLabel,
-}: {
+type RoundLoaderProps = {
   // the heading while it loads; the round then shows its own title
   title: string;
   language: Language;
@@ -28,6 +19,17 @@ const RoundLoader = ({
   load: () => Promise<MadeExercise>;
   onClose: () => void;
   closeLabel?: string;
+};
+
+/** A round by Claude made when it opens and again with Create another, never saved: the waiting
+    fact while Claude writes, an error with Try again, then the round. load asks for it. */
+const RoundLoader: FC<RoundLoaderProps> = ({
+  title,
+  language,
+  waiting,
+  load,
+  onClose,
+  closeLabel,
 }) => {
   const commonText = useTranslation(common);
   // counts the requests: each change asks Claude for a new round

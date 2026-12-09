@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FC, type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
 import { Button, IconButton, Input } from '@/shared/ui/controls';
@@ -6,17 +6,14 @@ import { Button, IconButton, Input } from '@/shared/ui/controls';
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
-const PictureMenu = ({
-  children,
-  hasPicture,
-  onFile,
-  onRemove,
-}: {
+type PictureMenuProps = {
   children: ReactNode;
   hasPicture: boolean;
   onFile: (file: File) => void;
   onRemove: () => void;
-}) => {
+};
+
+const PictureMenu: FC<PictureMenuProps> = ({ children, hasPicture, onFile, onRemove }) => {
   const { t } = useTranslation(settingsText);
   const [isOpen, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);

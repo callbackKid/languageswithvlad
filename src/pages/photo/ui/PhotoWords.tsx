@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
 import { type PhotoItem, normalizePhotoItems } from '@/entities/word';
@@ -22,20 +22,18 @@ const MAX_SIDE = 2000;
 // upload limit stays the same however many there are
 const MAX_PHOTOS = 10;
 
-interface LastScan {
+type LastScan = {
   items: PhotoItem[];
   at: number;
-}
+};
 
-const PhotoWords = ({
-  hasClaude,
-  target,
-  lessons,
-}: {
+type PhotoWordsProps = {
   hasClaude: boolean;
   target: DocTarget;
   lessons: Lesson[];
-}) => {
+};
+
+const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
   const [previews, setPreviews] = useState<string[]>([]);

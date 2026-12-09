@@ -3,7 +3,7 @@ import { type UiLanguage } from '@/shared/i18n';
 
 /** A question of an exercise the teacher makes in lesson mode: choose the answer, fill the gap,
     or translate a sentence from the translation language. */
-export interface ExerciseQuestion {
+export type ExerciseQuestion = {
   type: 'choice' | 'gap' | 'translate';
   prompt: string;
   // the answers to choose from, for "choice"; [] otherwise
@@ -19,9 +19,9 @@ export interface ExerciseQuestion {
   say: string;
   // the question asks which word was heard: it needs a voice to be answered
   heard: boolean;
-}
+};
 
-export interface MadeExercise {
+export type MadeExercise = {
   title: string;
   language: Language;
   questions: ExerciseQuestion[];
@@ -29,4 +29,4 @@ export interface MadeExercise {
   translatedTo: UiLanguage;
   // the language its prompts are written in, when not the language learned (phonetics questions)
   promptIn?: UiLanguage;
-}
+};

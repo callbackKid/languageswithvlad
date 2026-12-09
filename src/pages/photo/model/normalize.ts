@@ -3,13 +3,13 @@ import { type Language, asLanguage, asUiLanguage } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 import { asArray, asObject, asTexts } from '@/shared/lib/json';
 
-export interface PhotoTranslation {
+export type PhotoTranslation = {
   language: Language;
   translatedTo: UiLanguage;
   original: string[];
   translation: string[];
   at: number;
-}
+};
 
 export const normalizePhotoTranslation = (
   raw: unknown,

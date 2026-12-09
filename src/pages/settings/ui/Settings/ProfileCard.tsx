@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { DAILY_GOALS, SPEECH_SPEEDS, updateSettings, useSettings } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
@@ -23,7 +23,7 @@ const VOICE_SAMPLES = {
   it: 'Ciao, come stai?',
 } as const;
 
-const ProfileCard = () => {
+const ProfileCard: FC = () => {
   const { t } = useTranslation(settingsText);
   const settings = useSettings();
   const [hasPictureError, setHasPictureError] = useState(false);

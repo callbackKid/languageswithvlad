@@ -5,11 +5,11 @@ import { api, ApiError } from '@/shared/api';
 import { app, translator } from '@/shared/i18n';
 import { asFields, loadChecked, loadText, save } from '@/shared/lib/storage';
 
-export interface CachedDocument {
+export type CachedDocument = {
   title: string;
   text: string;
   fetchedAt: number;
-}
+};
 
 export type SyncStatus = { state: 'idle' | 'loading' | 'ok' } | { state: 'error'; message: string };
 

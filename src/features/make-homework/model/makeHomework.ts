@@ -18,14 +18,14 @@ import { asText } from '@/shared/lib/util';
      - traduire : Я купил хлеб. / Мы идём в булочную.
      - écrire 5 phrases au passé composé sur votre week-end */
 
-interface Phrases {
+type Phrases = {
   label: string;
   words: (number: number) => string;
   especially: string;
   gaps: (number: number) => string;
   verbs: string;
   translate: string;
-}
+};
 const PHRASES: Record<Language, Phrases> = {
   fr: {
     label: 'Devoirs',

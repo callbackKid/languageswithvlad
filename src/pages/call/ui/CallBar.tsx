@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { findCall, openCallWindow } from '@/entities/lesson';
 import { getSettings } from '@/shared/config';
@@ -17,14 +17,7 @@ export type JoinedCall =
   | { kind: 'jitsi'; name: string }
   | { kind: 'zoom'; name: string; meetingNumber: string; passcode: string };
 
-const CallBar = ({
-  docText,
-  zoomReady,
-  hasJitsi,
-  joined,
-  onJoin,
-  onLeave,
-}: {
+type CallBarProps = {
   docText: string;
   zoomReady: boolean;
   // the server runs Jitsi calls (JaaS): a call in the page for this document, every day
@@ -32,7 +25,9 @@ const CallBar = ({
   joined: JoinedCall | null;
   onJoin: (joining: JoinedCall) => void;
   onLeave: () => void;
-}) => {
+};
+
+const CallBar: FC<CallBarProps> = ({ docText, zoomReady, hasJitsi, joined, onJoin, onLeave }) => {
   const { t } = useTranslation(call);
   const link = findCall(docText);
   const [name, setName] = useState(() => loadText(NAME_KEY) ?? getSettings().name);

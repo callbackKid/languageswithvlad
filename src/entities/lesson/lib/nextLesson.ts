@@ -38,7 +38,7 @@ const ZONES: [RegExp, string][] = [
 // How long a lesson is shown as happening now after it starts.
 const LESSON_LENGTH = 90 * 60 * 1000;
 
-export interface NextLesson {
+export type NextLesson = {
   // the moment it starts; for a date without a time, midnight local time
   start: Date;
   hasTime: boolean;
@@ -47,7 +47,7 @@ export interface NextLesson {
   zone: string | null;
   // finished: it ended earlier today; past: it was on an earlier day, so the date is out of date
   state: 'upcoming' | 'now' | 'finished' | 'past';
-}
+};
 
 // Minutes the zone is ahead of UTC at that moment.
 const zoneOffsetMinutes = (moment: number, zone: string): number => {

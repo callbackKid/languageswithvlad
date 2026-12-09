@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { app, useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
@@ -6,16 +6,20 @@ import { Button } from '@/shared/ui/controls';
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
-export interface DocumentInfo {
+export type DocumentInfo = {
   title: string;
   url: string;
   studentLink: string;
   onChange: () => void;
-}
+};
 
 const COPIED_SHOWN_TIME = 2500;
 
-const DocumentCard = ({ lessonDocument }: { lessonDocument: DocumentInfo }) => {
+type DocumentCardProps = {
+  lessonDocument: DocumentInfo;
+};
+
+const DocumentCard: FC<DocumentCardProps> = ({ lessonDocument }) => {
   const { t } = useTranslation(settingsText);
   const sectionNames = useTranslation(app);
   const [copied, setCopied] = useState(false);

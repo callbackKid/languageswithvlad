@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 // the round buttons' icons, drawn on a 16×16 grid around its centre (8, 8): text characters
 // (« ☰ ↻) sat off-centre in the circle, by an amount that depends on the font
 const ICON_PATHS = {
@@ -6,7 +8,11 @@ const ICON_PATHS = {
   sync: 'M14 8a6 6 0 1 1-6-6c1.68 0 3.29.67 4.49 1.83L14 5.33M14 2v3.33h-3.33',
 };
 
-const ButtonIcon = ({ name }: { name: keyof typeof ICON_PATHS }) => (
+type ButtonIconProps = {
+  name: keyof typeof ICON_PATHS;
+};
+
+const ButtonIcon: FC<ButtonIconProps> = ({ name }) => (
   <svg
     aria-hidden="true"
     viewBox="0 0 16 16"

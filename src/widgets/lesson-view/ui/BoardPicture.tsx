@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 
 import {
   type SavedBoard,
@@ -8,18 +8,15 @@ import {
   writeBoardPreview,
 } from '@/entities/board';
 
-// Prefer a picture from this board revision. Older boards can still render from the scene.
-const BoardPicture = ({
-  boardKey,
-  board,
-  dark,
-  label,
-}: {
+type BoardPictureProps = {
   boardKey: string;
   board: SavedBoard;
   dark: boolean;
   label: string;
-}) => {
+};
+
+// Prefer a picture from this board revision. Older boards can still render from the scene.
+const BoardPicture: FC<BoardPictureProps> = ({ boardKey, board, dark, label }) => {
   const holder = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = holder.current;

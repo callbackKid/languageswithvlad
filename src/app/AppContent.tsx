@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { type FC, Suspense } from 'react';
 
 import { type Bank, type Lesson } from '@/entities/lesson';
 import { type DocTarget } from '@/features/add-to-doc';
@@ -26,26 +26,7 @@ import {
 } from './lazyPages';
 import { type CachedDocument, type SyncStatus } from './model/useDocumentSync';
 
-const AppContent = ({
-  section,
-  doc,
-  docId,
-  docUrl,
-  isNotionDoc,
-  docTarget,
-  sync,
-  lessons,
-  lesson,
-  missedLesson,
-  missedPath,
-  bank,
-  hasClaude,
-  zoomReady,
-  jitsiAppId,
-  boardServer,
-  onChangeDoc,
-  onNewsSeen,
-}: {
+type AppContentProps = {
   section: Section;
   doc: CachedDocument | null;
   docId: string;
@@ -64,6 +45,27 @@ const AppContent = ({
   boardServer: BoardServer | null;
   onChangeDoc: () => void;
   onNewsSeen: () => void;
+};
+
+const AppContent: FC<AppContentProps> = ({
+  section,
+  doc,
+  docId,
+  docUrl,
+  isNotionDoc,
+  docTarget,
+  sync,
+  lessons,
+  lesson,
+  missedLesson,
+  missedPath,
+  bank,
+  hasClaude,
+  zoomReady,
+  jitsiAppId,
+  boardServer,
+  onChangeDoc,
+  onNewsSeen,
 }) => {
   const { t, rich } = useTranslation(app);
   // pages about the lessons have nothing to show until the document has one

@@ -13,12 +13,12 @@ import { type Analysis } from './types';
 
 const KEY = 'removed';
 
-export interface Removed {
+export type Removed = {
   // lesson key → wordKey of each word taken out
   words: Record<string, string[]>;
   // lesson key → each verb's infinitive taken out, in lower case
   verbs: Record<string, string[]>;
-}
+};
 export type RemovedKind = keyof Removed;
 
 // Only lists of texts under each lesson are kept: anything else saved there is dropped.

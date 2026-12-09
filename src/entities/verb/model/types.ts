@@ -1,19 +1,19 @@
 import { type Language, type Tense, type VerbLanguage } from '@/shared/config';
 
-export interface VerbRef {
+export type VerbRef = {
   inf: string;
   ru: string;
   /** the language of its lesson, set when lessons are merged or a lesson's verbs are shown;
       French when missing */
   language?: Language;
-}
+};
 
-export interface Form {
+export type Form = {
   p: string;
   f: string;
-}
+};
 
-export interface Conjugation {
+export type Conjugation = {
   inf: string;
   ru: string;
   aux: string;
@@ -22,4 +22,4 @@ export interface Conjugation {
   language?: VerbLanguage;
   // only the tenses of its language
   tenses: Partial<Record<Tense, Form[]>>;
-}
+};

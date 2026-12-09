@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type FC, type ReactNode } from 'react';
 
 import { type WordCard } from '@/entities/word';
 import { VerbsTab } from '@/features/conjugate-verb';
@@ -11,19 +11,15 @@ import styles from './WordActions.module.css';
 export const WORD_ACTION_VIEWS = ['translate', 'define', 'examples', 'conjugate'] as const;
 export type WordActionView = (typeof WORD_ACTION_VIEWS)[number];
 
-const WordCardBody = ({
-  card,
-  view,
-  language,
-  hasClaude,
-  wordElement,
-}: {
+type WordCardBodyProps = {
   card: WordCard;
   view: WordActionView;
   language: Language;
   hasClaude: boolean;
   wordElement: (chunk: ReactNode) => ReactNode;
-}) => {
+};
+
+const WordCardBody: FC<WordCardBodyProps> = ({ card, view, language, hasClaude, wordElement }) => {
   const { t, rich } = useTranslation(wordActions);
   const translationOf = useTranslationLanguage();
 

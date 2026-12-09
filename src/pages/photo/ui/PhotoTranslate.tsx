@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { useSettings } from '@/shared/config';
@@ -17,7 +17,11 @@ const LAST_KEY = 'photo:translate:last';
 // long side in pixels: sharp enough to read book print or signs without hitting upload limits
 const MAX_SIDE = 2000;
 
-const PhotoTranslate = ({ hasClaude }: { hasClaude: boolean }) => {
+type PhotoTranslateProps = {
+  hasClaude: boolean;
+};
+
+const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
   const settings = useSettings();

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import {
   type Bank,
@@ -29,13 +29,13 @@ const SHOWN_RECORDS = 5;
 // milliseconds between two updates of the clock: smooth enough for the bar
 const CLOCK_TICK = 100;
 
-export interface GameRecord {
+export type GameRecord = {
   points: number;
   correct: number;
   total: number;
   at: number;
   lessonKey: string;
-}
+};
 const recordsKey = (docId: string) => `game-records:${docId}`;
 export const readRecords = (docId: string): GameRecord[] =>
   asList(load<unknown>(recordsKey(docId)), (raw) =>
@@ -69,13 +69,12 @@ export const gameWords = (lessons: Lesson[], bank: Bank, hasClaude: boolean): Wo
   ];
 };
 
-export const RecordsTable = ({
-  records,
-  highlight,
-}: {
+type RecordsTableProps = {
   records: GameRecord[];
   highlight?: number;
-}) => {
+};
+
+export const RecordsTable: FC<RecordsTableProps> = ({ records, highlight }) => {
   const { t, locale } = useTranslation(game);
   if (!records.length) {
     return <p className="hint">{t('noRecords')}</p>;
@@ -113,14 +112,7 @@ type ChoiceItem = Extract<QuizItem, { kind: 'pick-ru' | 'pick-fr' }>;
 const isChoice = (item: QuizItem | undefined): item is ChoiceItem =>
   item?.kind === 'pick-ru' || item?.kind === 'pick-fr';
 
-const QuizGame = ({
-  words,
-  pool,
-  lessonNumber,
-  lessonKey,
-  docId,
-  onClose,
-}: {
+type QuizGameProps = {
   words: Word[];
   // where wrong answers come from
   pool: Word[];
@@ -128,7 +120,9 @@ const QuizGame = ({
   lessonKey: string;
   docId: string;
   onClose: () => void;
-}) => {
+};
+
+const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, docId, onClose }) => {
   const { t } = useTranslation(game);
   const translationOf = useTranslationLanguage();
   const make = () =>

@@ -1,7 +1,7 @@
-export interface ImagePayload {
+export type ImagePayload = {
   mediaType: string;
   data: string;
-}
+};
 
 // Shrinks a photo so its long side is at most maxSide pixels and returns it as base64 JPEG, without the data: prefix.
 export const shrinkImage = async (file: File, maxSide: number): Promise<ImagePayload> => {

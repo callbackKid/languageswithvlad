@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
@@ -8,19 +10,15 @@ import styles from './LevelTest.module.css';
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 
-const TestRunner = ({
-  draft,
-  onAnswer,
-  onNavigate,
-  onFinish,
-  onExit,
-}: {
+type TestRunnerProps = {
   draft: TestDraft;
   onAnswer: (questionId: string, answer: AnswerValue, advance: boolean) => void;
   onNavigate: (nextIndex: number) => void;
   onFinish: () => void;
   onExit: () => void;
-}) => {
+};
+
+const TestRunner: FC<TestRunnerProps> = ({ draft, onAnswer, onNavigate, onFinish, onExit }) => {
   const { t, locale } = useTranslation(levelTest);
   const bank = bankForKind(draft.kind);
   const byId = new Map(bank.map((question) => [question.id, question]));

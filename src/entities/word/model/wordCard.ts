@@ -1,7 +1,7 @@
 import { type Language } from '@/shared/config';
 
 // A word or phrase the student marked: underlined on a photo of a book page, or picked in a pasted text.
-export interface PhotoItem {
+export type PhotoItem = {
   fr: string;
   context: string;
   ru: string;
@@ -13,10 +13,10 @@ export interface PhotoItem {
   explanation: string;
   // the language of the book; French when missing (older scans)
   language?: Language;
-}
+};
 
 // A word or phrase selected anywhere in the app: its explanation in its sentence, a definition in its own language and examples.
-export interface WordCard extends PhotoItem {
+export type WordCard = {
   language: Language;
   // the dictionary form's own translation (вставать), where ru fits the sentence (встаю)
   baseRu: string;
@@ -24,4 +24,4 @@ export interface WordCard extends PhotoItem {
   definition: string;
   definitionRu: string;
   examples: { text: string; ru: string }[];
-}
+} & PhotoItem;

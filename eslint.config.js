@@ -110,6 +110,7 @@ export default [
         'error',
         { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
       ],
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       // no `value!`: handle the missing case, or prove it can't happen with a check
       '@typescript-eslint/no-non-null-assertion': 'error',
       // === everywhere; `== null` stays allowed for "null or undefined"

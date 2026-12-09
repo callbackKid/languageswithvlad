@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   isNotion,
@@ -29,7 +29,11 @@ import { useAppHealth } from './model/useAppHealth';
 import { useDocumentSync } from './model/useDocumentSync';
 import TooltipLayer from './TooltipLayer';
 
-const App = ({ initialDocId }: { initialDocId: string | null }) => {
+type AppProps = {
+  initialDocId: string | null;
+};
+
+const App: FC<AppProps> = ({ initialDocId }) => {
   const { t } = useTranslation(app);
   const settings = useSettings();
   const { docId, doc, sync, selectDocument, syncDocument } = useDocumentSync(initialDocId);

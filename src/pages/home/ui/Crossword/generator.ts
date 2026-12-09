@@ -4,7 +4,7 @@ import type { Word } from '@/entities/word';
 
 export type Direction = 'across' | 'down';
 
-export interface CrosswordEntry {
+export type CrosswordEntry = {
   // shared by an across and a down entry that start in the same cell
   number: number;
   direction: Direction;
@@ -13,14 +13,14 @@ export interface CrosswordEntry {
   // capital letters without accents: what the student types
   answer: string;
   clue: string;
-}
+};
 
-export interface Crossword {
+export type Crossword = {
   rows: number;
   columns: number;
   cells: (string | null)[][];
   entries: CrosswordEntry[];
-}
+};
 
 const MIN_LENGTH = 3;
 const MAX_LENGTH = 12;
@@ -63,12 +63,12 @@ export const toAnswer = (text: string): string | null => {
     : null;
 };
 
-interface Board {
+type Board = {
   letters: (string | null)[][];
   // which directions a cell already belongs to: a word may only cross, never run along another
   across: boolean[][];
   down: boolean[][];
-}
+};
 
 const emptyGrid = <Value>(value: Value): Value[][] =>
   Array.from({ length: BOARD_SIZE }, () => Array.from({ length: BOARD_SIZE }, () => value));
@@ -123,13 +123,13 @@ const crossings = (
   return shared;
 };
 
-interface Placement {
+type Placement = {
   answer: string;
   clue: string;
   row: number;
   col: number;
   direction: Direction;
-}
+};
 
 const place = (board: Board, { answer, row, col, direction }: Placement): void => {
   const owners = direction === 'across' ? board.across : board.down;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { findHomework } from '@/entities/homework';
 import { type Lesson } from '@/entities/lesson';
@@ -13,17 +13,15 @@ import styles from './SendToTeacher.module.css';
 
 type Step = 'idle' | 'review' | 'saving' | 'done';
 
-/** "Send to the teacher": a short report on everything since the newest lesson, checked by the
-    student, then added to the document under that lesson for the teacher to read. */
-const SendToTeacher = ({
-  lessons,
-  docId,
-  canWrite,
-}: {
+type SendToTeacherProps = {
   lessons: Lesson[];
   docId: string;
   canWrite: boolean;
-}) => {
+};
+
+/** "Send to the teacher": a short report on everything since the newest lesson, checked by the
+    student, then added to the document under that lesson for the teacher to read. */
+const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => {
   const { t, locale } = useTranslation(homeworkText);
   const commonText = useTranslation(common);
   const lesson = lessons[lessons.length - 1];

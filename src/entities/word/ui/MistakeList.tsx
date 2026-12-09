@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { languageOfTense, useTranslationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
 
@@ -5,7 +7,12 @@ import { type FormStat, type WordStat } from '../model/progress';
 import styles from './MistakeList.module.css';
 import Transcription from './Transcription';
 
-const MistakeList = ({ words = [], forms = [] }: { words?: WordStat[]; forms?: FormStat[] }) => {
+type MistakeListProps = {
+  words?: WordStat[];
+  forms?: FormStat[];
+};
+
+const MistakeList: FC<MistakeListProps> = ({ words = [], forms = [] }) => {
   const { t } = useTranslation(common);
   const translationOf = useTranslationLanguage();
   return (

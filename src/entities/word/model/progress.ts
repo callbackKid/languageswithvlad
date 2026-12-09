@@ -15,7 +15,7 @@ import { type Word } from './types';
 // Correct answers in a row that make a word learned (and take it off the hard list).
 export const LEARNED_STREAK = 3;
 
-export interface WordStat {
+export type WordStat = {
   fr: string;
   ru: string;
   tr: string;
@@ -28,8 +28,8 @@ export interface WordStat {
   last: number;
   // on the "Words to learn" list: starred by hand or missed in an exercise
   hard: boolean;
-}
-export interface FormStat {
+};
+export type FormStat = {
   inf: string;
   t: string;
   p: string;
@@ -38,13 +38,13 @@ export interface FormStat {
   right: number;
   wrong: number;
   last: number;
-}
-export interface Progress {
+};
+export type Progress = {
   words: Record<string, WordStat>;
   forms: Record<string, FormStat>;
   // answers given per local day, "2026-11-12" → 14
   days?: Record<string, number>;
-}
+};
 
 const EMPTY: Progress = { words: {}, forms: {} };
 

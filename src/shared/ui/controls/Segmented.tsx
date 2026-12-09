@@ -1,14 +1,14 @@
 import './Segmented.css';
 
-import { type ReactNode } from 'react';
+import { type FC, type ReactNode } from 'react';
 
-export interface SegmentedProps {
+export type SegmentedProps = {
   label: string;
   className?: string;
   children: ReactNode;
-}
+};
 
-const Segmented = ({ label, className, children }: SegmentedProps) => (
+const Segmented: FC<SegmentedProps> = ({ label, className, children }) => (
   <div className={['seg', className].filter(Boolean).join(' ')} role="group" aria-label={label}>
     {children}
   </div>

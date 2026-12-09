@@ -1,4 +1,4 @@
-import { type MouseEvent, useMemo } from 'react';
+import { type FC, type MouseEvent, useMemo } from 'react';
 
 import { lookUp, menuPlace, sentenceAround } from '@/features/look-up-word';
 import { useTranslationLanguage } from '@/shared/config';
@@ -17,7 +17,11 @@ import ReaderStudy from './ReaderStudy';
 // a word: letters, with apostrophes and hyphens inside (l'ami, peut-être)
 const WORD = /(\p{L}[\p{L}\p{M}'’-]*)/u;
 
-const Reader = ({ hasClaude }: { hasClaude: boolean }) => {
+type ReaderProps = {
+  hasClaude: boolean;
+};
+
+const Reader: FC<ReaderProps> = ({ hasClaude }) => {
   const { t } = useTranslation(reader);
   const translationOf = useTranslationLanguage();
   const commonText = useTranslation(common);

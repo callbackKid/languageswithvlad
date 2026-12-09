@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
 import { loadText, trySave } from '@/shared/lib/storage';
@@ -6,7 +6,11 @@ import { Textarea } from '@/shared/ui/controls';
 
 import styles from './Notes.module.css';
 
-const Notes = ({ storageKey }: { storageKey: string }) => {
+type NotesProps = {
+  storageKey: string;
+};
+
+const Notes: FC<NotesProps> = ({ storageKey }) => {
   const { t } = useTranslation(common);
   const [text, setText] = useState(() => loadText(storageKey) || '');
   const [status, setStatus] = useState<'' | 'saving' | 'saved' | 'error'>('');

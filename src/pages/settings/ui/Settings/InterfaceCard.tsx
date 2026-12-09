@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { THEMES, updateSettings, useSettings } from '@/shared/config';
 import { UI_LANGUAGES, useTranslation } from '@/shared/i18n';
@@ -9,7 +9,7 @@ import { settingsText } from '../../i18n/settings';
 import styles from './InterfaceCard.module.css';
 import settingsStyles from './Settings.module.css';
 
-const InterfaceCard = () => {
+const InterfaceCard: FC = () => {
   const { t } = useTranslation(settingsText);
   const settings = useSettings();
   const [openedTranslateTo] = useState(settings.translateTo);

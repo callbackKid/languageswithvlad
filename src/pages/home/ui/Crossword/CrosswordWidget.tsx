@@ -1,4 +1,4 @@
-import { type CSSProperties, type KeyboardEvent, useId, useRef, useState } from 'react';
+import { type CSSProperties, type FC, type KeyboardEvent, useId, useRef, useState } from 'react';
 
 import type { Word } from '@/entities/word';
 import { type Language, useTranslationLanguage } from '@/shared/config';
@@ -16,7 +16,12 @@ import {
 
 const cellKey = (row: number, col: number) => `${row},${col}`;
 
-const CrosswordWidget = ({ words, language }: { words: Word[]; language: Language }) => {
+type CrosswordWidgetProps = {
+  words: Word[];
+  language: Language;
+};
+
+const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
   const { t } = useTranslation(crosswordMessages);
   const getTranslationLanguage = useTranslationLanguage();
   const titleId = useId();

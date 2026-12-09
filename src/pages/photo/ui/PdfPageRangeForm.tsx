@@ -1,15 +1,9 @@
+import type { FC } from 'react';
+
 import { paper, useTranslation } from '@/shared/i18n';
 import { Button, Input } from '@/shared/ui/controls';
 
-const PdfPageRangeForm = ({
-  fileName,
-  pageCount,
-  firstPage,
-  lastPage,
-  onFirstPageChange,
-  onLastPageChange,
-  onSubmit,
-}: {
+type PdfPageRangeFormProps = {
   fileName: string;
   pageCount: number;
   firstPage: number;
@@ -17,6 +11,16 @@ const PdfPageRangeForm = ({
   onFirstPageChange: (page: number) => void;
   onLastPageChange: (page: number) => void;
   onSubmit: () => void;
+};
+
+const PdfPageRangeForm: FC<PdfPageRangeFormProps> = ({
+  fileName,
+  pageCount,
+  firstPage,
+  lastPage,
+  onFirstPageChange,
+  onLastPageChange,
+  onSubmit,
 }) => {
   const { t } = useTranslation(paper);
 

@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { type Analysis } from '@/entities/lesson';
 import { statWord, useProgress } from '@/entities/word';
 import { LookUpWord } from '@/features/look-up-word';
@@ -7,7 +9,11 @@ import { followLink, hrefFor } from '@/shared/lib/router';
 import PageHead from '@/shared/ui/PageHead';
 import { WordsTab } from '@/widgets/word-list';
 
-const MyWords = ({ hasClaude }: { hasClaude: boolean }) => {
+type MyWordsProps = {
+  hasClaude: boolean;
+};
+
+const MyWords: FC<MyWordsProps> = ({ hasClaude }) => {
   const { t, rich, locale } = useTranslation(pages);
   const names = useTranslation(learning);
   const progress = useProgress();

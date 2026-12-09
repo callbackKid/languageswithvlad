@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
 import { type WordCard, normalizeWordCard } from '@/entities/word';
@@ -23,17 +23,14 @@ import { useWordSelectionListeners } from '../model/useWordSelectionListeners';
 import styles from './WordActions.module.css';
 import WordCardBody, { type WordActionView, WORD_ACTION_VIEWS } from './WordCardBody';
 
-const WordActions = ({
-  hasClaude,
-  docId,
-  lesson,
-  canWrite,
-}: {
+type WordActionsProps = {
   hasClaude: boolean;
   docId: string;
   lesson: Lesson | null;
   canWrite: boolean;
-}) => {
+};
+
+const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite }) => {
   const { t, rich } = useTranslation(wordActions);
   const commonText = useTranslation(common);
   const [picked, setPicked] = useState<LookUp | null>(null);

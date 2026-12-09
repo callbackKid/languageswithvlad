@@ -2,10 +2,10 @@ import { type Language } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 
 // A short fact or expression shown while Claude is working: the phrase in the language being learned, then a note in the interface language.
-export interface Fact {
+export type Fact = {
   phrase: string;
   note: Record<UiLanguage, string>;
-}
+};
 
 export const FACTS: Record<Language, Fact[]> = {
   fr: [

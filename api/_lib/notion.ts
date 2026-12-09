@@ -90,33 +90,33 @@ const notion = async <T>(
   }
 };
 
-interface RichText {
+type RichText = {
   plain_text: string;
   href?: string | null;
-}
-interface Block {
+};
+type Block = {
   id: string;
   type: string;
   has_children?: boolean;
   [type: string]: unknown;
-}
-interface List<T> {
+};
+type List<T> = {
   results: T[];
   has_more: boolean;
   next_cursor: string | null;
-}
-interface Page {
+};
+type Page = {
   id: string;
   properties: Record<
     string,
     { type: string; title?: RichText[]; date?: { start?: string } | null }
   >;
-}
-interface Database {
+};
+type Database = {
   id: string;
   title: RichText[];
   properties: Record<string, { type: string }>;
-}
+};
 
 // The text of a rich-text run; a call link hidden behind other words is kept, so "Join call" finds it.
 const plain = (texts: RichText[] | undefined): string => {

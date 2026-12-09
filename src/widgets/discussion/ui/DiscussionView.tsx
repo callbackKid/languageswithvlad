@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { GrammarRuleBox } from '@/entities/lesson';
 import { Star } from '@/features/star-word';
 import { type Language } from '@/shared/config';
@@ -8,18 +10,20 @@ import Speak from '@/shared/ui/Speak';
 import { type Discussion } from '../model/types';
 import styles from './DiscussionView.module.css';
 
-const DiscussionView = ({
-  discussion,
-  language,
-  embedded,
-  showTranslation,
-  onShowTranslation,
-}: {
+type DiscussionViewProps = {
   discussion: Discussion;
   language: Language;
   embedded: boolean;
   showTranslation: boolean;
   onShowTranslation: () => void;
+};
+
+const DiscussionView: FC<DiscussionViewProps> = ({
+  discussion,
+  language,
+  embedded,
+  showTranslation,
+  onShowTranslation,
 }) => {
   const { t, language: uiLanguage } = useTranslation(talk);
   const commonText = useTranslation(common);

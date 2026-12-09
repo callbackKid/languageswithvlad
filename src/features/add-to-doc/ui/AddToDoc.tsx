@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
 import { api, ApiError } from '@/shared/api';
@@ -8,11 +8,11 @@ import { Button, Select } from '@/shared/ui/controls';
 
 import styles from './AddToDoc.module.css';
 
-export interface DocTarget {
+export type DocTarget = {
   docId: string;
   nextLessonNumber: number;
   docWriter: string | null;
-}
+};
 
 // "13.11.2026 8 Leçon" and the lines under it, in the format the app reads lessons from.
 export const lessonText = (lessonNumber: number, lines: string[]): string => {
@@ -23,20 +23,17 @@ export const lessonText = (lessonNumber: number, lines: string[]): string => {
     .join('\n')}\n`;
 };
 
-/** Appends the lines to the document as a new lesson, or, when lessons are given and one is
-    picked, under that lesson; then asks the app to sync. */
-const AddToDoc = ({
-  target,
-  lines,
-  lessons = [],
-  defaultLesson = '',
-}: {
+type AddToDocProps = {
   target: DocTarget;
   lines: string[];
   // the document's lessons, oldest first, offered as places for the lines besides a new lesson
   lessons?: Lesson[];
   defaultLesson?: string;
-}) => {
+};
+
+/** Appends the lines to the document as a new lesson, or, when lessons are given and one is
+    picked, under that lesson; then asks the app to sync. */
+const AddToDoc: FC<AddToDocProps> = ({ target, lines, lessons = [], defaultLesson = '' }) => {
   const { t, locale } = useTranslation(common);
   const [state, setState] = useState<'idle' | 'saving' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState('');

@@ -2,13 +2,14 @@ import './Input.css';
 
 import {
   type ChangeEventHandler,
+  type FC,
   type HTMLAttributes,
   type HTMLInputTypeAttribute,
   type KeyboardEventHandler,
   type Ref,
 } from 'react';
 
-export interface InputProps {
+export type InputProps = {
   ref?: Ref<HTMLInputElement>;
   type?: HTMLInputTypeAttribute;
   className?: string;
@@ -41,10 +42,10 @@ export interface InputProps {
   onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
   'aria-label'?: string;
   'aria-describedby'?: string;
-}
+};
 
 // Forward the ref so callers can focus the native input or open its file picker.
-const Input = ({
+const Input: FC<InputProps> = ({
   ref,
   type,
   className,
@@ -77,7 +78,7 @@ const Input = ({
   onKeyDown,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
-}: InputProps) => {
+}) => {
   return (
     <input
       ref={ref}

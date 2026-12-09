@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type BookPart, BOOK_PARTS, api, ApiError } from '@/shared/api';
 import { common, paper, translator, useTranslation } from '@/shared/i18n';
@@ -16,22 +16,19 @@ const MAX_SIDE = 1600;
 
 type Step = 'idle' | 'reading' | 'review' | 'saving' | 'done';
 
-/** Pages of the student's book, photographed or picked from a PDF: Claude copies out the parts
-    ticked (the exercises, the text, the grammar) without any answers, the teacher or student
-    checks the text, and it is written under this lesson in the document, so both of them see it
-    on every device. */
-const BookImport = ({
-  docId,
-  lessonKey,
-  docWriter,
-  embedded = false,
-}: {
+type BookImportProps = {
   docId: string;
   lessonKey: string;
   docWriter: boolean;
   // inside a card that already has the title (lesson mode)
   embedded?: boolean;
-}) => {
+};
+
+/** Pages of the student's book, photographed or picked from a PDF: Claude copies out the parts
+    ticked (the exercises, the text, the grammar) without any answers, the teacher or student
+    checks the text, and it is written under this lesson in the document, so both of them see it
+    on every device. */
+const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded = false }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
   const [step, setStep] = useState<Step>('idle');

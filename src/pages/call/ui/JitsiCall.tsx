@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { call, getUiLanguage, translator, useTranslation } from '@/shared/i18n';
@@ -10,11 +10,12 @@ import styles from './CallProviders.module.css';
 const JAAS_DOMAIN = '8x8.vc';
 
 // The parts of Jitsi's IFrame API the app uses; the library itself comes from 8x8 at join time.
-interface JitsiMeeting {
+type JitsiMeeting = {
   dispose: () => void;
   addListener: (event: string, listener: () => void) => void;
-}
+};
 declare global {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- browser global augmentation requires interface merging
   interface Window {
     JitsiMeetExternalAPI?: new (domain: string, options: Record<string, unknown>) => JitsiMeeting;
   }
@@ -38,17 +39,14 @@ const loadJitsi = (appId: string): Promise<void> => {
   });
 };
 
-const JitsiCall = ({
-  appId,
-  room,
-  userName,
-  onLeave,
-}: {
+type JitsiCallProps = {
   appId: string;
   room: string;
   userName: string;
   onLeave: () => void;
-}) => {
+};
+
+const JitsiCall: FC<JitsiCallProps> = ({ appId, room, userName, onLeave }) => {
   const { t } = useTranslation(call);
   const root = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'joining' | 'in' | 'error'>('joining');

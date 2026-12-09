@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 
 import { type Analysis, type Bank, BankNote } from '@/entities/lesson';
 import { VerbsTab } from '@/features/conjugate-verb';
@@ -14,7 +14,12 @@ import styles from './Practice.module.css';
 // Bound the number of rows rendered for large lesson histories.
 const WORDS_PER_PAGE = 50;
 
-const Practice = ({ bank, hasClaude }: { bank: Bank; hasClaude: boolean }) => {
+type PracticeProps = {
+  bank: Bank;
+  hasClaude: boolean;
+};
+
+const Practice: FC<PracticeProps> = ({ bank, hasClaude }) => {
   const { t } = useTranslation(pages);
   const appText = useTranslation(app);
   const uiLanguage = appText.language;

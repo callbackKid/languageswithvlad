@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
 import { type DocTarget } from '@/features/add-to-doc';
@@ -15,15 +15,13 @@ import PhotoWords from './PhotoWords';
 const MODES = ['underlined', 'handwritten', 'textbook', 'translate'] as const;
 type Mode = (typeof MODES)[number];
 
-const PhotoSection = ({
-  hasClaude,
-  target,
-  lessons,
-}: {
+type PhotoSectionProps = {
   hasClaude: boolean;
   target: DocTarget;
   lessons: Lesson[];
-}) => {
+};
+
+const PhotoSection: FC<PhotoSectionProps> = ({ hasClaude, target, lessons }) => {
   const { t } = useTranslation(paper);
   const [mode, setMode] = useState<Mode>(() => {
     const saved = load<unknown>('photo:mode');

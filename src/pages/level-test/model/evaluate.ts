@@ -204,7 +204,7 @@ export const evaluateTest = (
   };
 };
 
-export interface ReportLabels {
+export type ReportLabels = {
   heading: string;
   studentPrefix: string;
   datePrefix: string;
@@ -227,7 +227,7 @@ export interface ReportLabels {
   dontKnowLabel: string;
   correctAnswerTag: (answer: string) => string;
   themeName: (theme: ThemeId) => string;
-}
+};
 
 export const formatDiagnosticReport = ({
   evaluations,

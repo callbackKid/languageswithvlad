@@ -35,11 +35,11 @@ const loadGroups = (uiLanguage: UiLanguage): GroupStore =>
 // A word's place in the store: the same spelling in two languages may mean different things.
 const groupKey = (word: Word) => `${word.language ?? 'fr'}:${word.fr}`;
 
-export interface WordGroup {
+export type WordGroup = {
   // "" for the words in no group
   name: string;
   words: Word[];
-}
+};
 
 // The words in their groups: the biggest group first, the words in no group last.
 export const groupWords = (words: Word[], groupOf: (word: Word) => string): WordGroup[] => {

@@ -27,7 +27,7 @@ const LABEL_HEADING = new RegExp(String.raw`^\s*${LABEL_NAME}\s*$`, 'iu');
 const LIST_ITEM = /^\s*(?:[-•*]|\d{1,2}[.)])\s+/;
 
 export type HomeworkKind = 'words' | 'gaps' | 'verbs' | 'writing' | 'other';
-export interface HomeworkItem {
+export type HomeworkItem = {
   // as the teacher wrote it
   text: string;
   kind: HomeworkKind;
@@ -38,12 +38,12 @@ export interface HomeworkItem {
   /** every tense the item names, in each language that has one by that name ("presente" is
       Spanish, Italian and Portuguese): the exercise keeps those of the lesson's language */
   tenses?: Tense[];
-}
-export interface Homework {
+};
+export type Homework = {
   // the lesson the homework was written in
   lesson: Lesson;
   items: HomeworkItem[];
-}
+};
 
 // what an item asks for, in the app's languages; checked in this order
 const GAPS = /trous|\bgaps?\b|lücken|huecos|lacunas|spazi vuoti|пропуск/iu;

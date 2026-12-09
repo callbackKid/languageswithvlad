@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Word, getProgress } from '@/entities/word';
 import { api } from '@/shared/api';
@@ -11,18 +11,16 @@ import { GROUP_QUESTIONS, MIN_GROUP_WORDS, wordsForGroupExercise } from '../mode
 import { normalizeExercise } from '../model/normalize';
 import RoundLoader from './RoundLoader';
 
-/** A round of GROUP_QUESTIONS mixed questions by Claude on one group of words, at the student's
-    level; made when it opens and again with Create another, never saved. name is the group's
-    name as shown. */
-const GroupExercise = ({
-  words,
-  name,
-  onClose,
-}: {
+type GroupExerciseProps = {
   words: Word[];
   name: string;
   onClose: () => void;
-}) => {
+};
+
+/** A round of GROUP_QUESTIONS mixed questions by Claude on one group of words, at the student's
+    level; made when it opens and again with Create another, never saved. name is the group's
+    name as shown. */
+const GroupExercise: FC<GroupExerciseProps> = ({ words, name, onClose }) => {
   const { t } = useTranslation(makeExerciseText);
   const commonText = useTranslation(common);
   const [practised] = useState(() => wordsForGroupExercise(words, getProgress()));

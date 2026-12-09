@@ -4,7 +4,7 @@ import { type Section } from './routes';
    are in pages/tutorial/i18n/tutorial.ts under "<id>.title", "<id>.step1"…; each card is the anchor
    #guide-<id>, which the help icon on a page (PageHead's guide) opens. */
 
-export interface Guide {
+export type Guide = {
   section: Section | null;
   // the prefix of its texts, and of its anchor
   id: string;
@@ -15,7 +15,7 @@ export interface Guide {
   mock?: boolean;
   // tips about the teacher's tools, shown only to the teacher
   teacherTips?: readonly number[];
-}
+};
 
 // written out "as const" only so the ids become a type; pages use GUIDES below
 const GUIDE_LIST = [

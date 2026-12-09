@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { type UiLanguage, call, getUiLanguage, translator, useTranslation } from '@/shared/i18n';
@@ -19,19 +19,16 @@ const ZOOM_LANGUAGES = {
   it: 'it-IT',
 } as const satisfies Record<UiLanguage, string>;
 
-/** A Zoom meeting running inside the page (Zoom Meeting SDK, component view). The SDK is large,
-    so it's only downloaded when someone actually joins. */
-const ZoomCall = ({
-  meetingNumber,
-  passcode,
-  userName,
-  onLeave,
-}: {
+type ZoomCallProps = {
   meetingNumber: string;
   passcode: string;
   userName: string;
   onLeave: () => void;
-}) => {
+};
+
+/** A Zoom meeting running inside the page (Zoom Meeting SDK, component view). The SDK is large,
+    so it's only downloaded when someone actually joins. */
+const ZoomCall: FC<ZoomCallProps> = ({ meetingNumber, passcode, userName, onLeave }) => {
   const { t } = useTranslation(call);
   const root = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'joining' | 'in' | 'error'>('joining');

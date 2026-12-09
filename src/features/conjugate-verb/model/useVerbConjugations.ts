@@ -10,10 +10,10 @@ type RequestState =
   | { state: 'unavailable' }
   | { state: 'error'; error: unknown; fresh: boolean };
 
-interface Entry {
+type Entry = {
   table?: Conjugation;
   request?: RequestState;
-}
+};
 
 const tableIdentity = (verb: VerbRef, translation: UiLanguage) =>
   `${verbIdentity(verb)}:${translation}`;

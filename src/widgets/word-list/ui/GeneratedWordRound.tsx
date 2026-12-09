@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { type FC, useId, useState } from 'react';
 
 import { type Word } from '@/entities/word';
 import { GapFill } from '@/features/gap-fill';
@@ -11,16 +11,14 @@ import WordBlitz from './WordBlitz';
 
 type GeneratedRoundKind = 'gap' | 'blitz';
 
-// Keep the chosen words and their language together for the round and any retries.
-const GeneratedWordRound = ({
-  kind,
-  words,
-  onClose,
-}: {
+type GeneratedWordRoundProps = {
   kind: GeneratedRoundKind;
   words: Word[];
   onClose: () => void;
-}) => {
+};
+
+// Keep the chosen words and their language together for the round and any retries.
+const GeneratedWordRound: FC<GeneratedWordRoundProps> = ({ kind, words, onClose }) => {
   const { t } = useTranslation(exercises);
   const names = useTranslation(learning);
   const choiceLabel = useId();

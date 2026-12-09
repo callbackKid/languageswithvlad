@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { type Section, SECTIONS } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
@@ -9,15 +11,7 @@ import ButtonIcon from './ButtonIcon';
 const PHONE = '(max-width: 760px)';
 export const onPhone = () => window.matchMedia(PHONE).matches;
 
-const AppSidebar = ({
-  menuOpen,
-  menuSection,
-  hiddenSections,
-  hardCount,
-  unseenNews,
-  onToggle,
-  onClosePhone,
-}: {
+type AppSidebarProps = {
   menuOpen: boolean;
   menuSection: Section;
   hiddenSections: readonly Section[];
@@ -25,6 +19,16 @@ const AppSidebar = ({
   unseenNews: boolean;
   onToggle: () => void;
   onClosePhone: () => void;
+};
+
+const AppSidebar: FC<AppSidebarProps> = ({
+  menuOpen,
+  menuSection,
+  hiddenSections,
+  hardCount,
+  unseenNews,
+  onToggle,
+  onClosePhone,
 }) => {
   const { t } = useTranslation(app);
 

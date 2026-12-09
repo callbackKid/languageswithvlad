@@ -7,14 +7,14 @@ import type { BoardConnection, BoardSendResult } from '@/shared/api';
 // Backoff schedule (ms) after a broadcast fails or times out while the room is live.
 const RETRY_DELAYS = [500, 1000, 2000, 4000] as const;
 
-export interface BoardDelivery {
+export type BoardDelivery = {
   handleStatus: (status: 'live' | 'offline') => void;
   noteRemoteElements: (elements: readonly { id: string; version: number }[]) => void;
   noteRemoteFiles: (files: readonly { id: string }[]) => void;
   sendChanges: (everything?: boolean) => Promise<void>;
   sendPointer: (pointer: unknown, button: unknown, name: string) => void;
   close: () => void;
-}
+};
 
 /** Tracks live-board broadcast delivery per element version and picture id: batches by encoded
     size, only marks items delivered after an "ok" response, retries failures with bounded backoff,

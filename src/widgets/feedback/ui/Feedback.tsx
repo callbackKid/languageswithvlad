@@ -1,6 +1,7 @@
 import {
   type ClipboardEvent,
   type DragEvent,
+  type FC,
   useEffect,
   useRef,
   useState,
@@ -28,11 +29,11 @@ const DRAFT_KEY = 'feedback:draft';
 
 const KINDS: FeedbackKind[] = ['bug', 'idea', 'other'];
 
-interface Draft {
+type Draft = {
   kind: FeedbackKind;
   message: string;
   contact: string;
-}
+};
 const EMPTY_DRAFT: Draft = { kind: 'bug', message: '', contact: '' };
 const asDraft = (raw: unknown): Partial<Draft> => {
   const data = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
@@ -44,9 +45,9 @@ const asDraft = (raw: unknown): Partial<Draft> => {
   };
 };
 
-interface Picture extends ImagePayload {
+type Picture = {
   preview: string;
-}
+} & ImagePayload;
 
 // Where it happened, so the teacher doesn't have to ask.
 const browserLine = (): string => {
@@ -54,7 +55,11 @@ const browserLine = (): string => {
   return `${navigator.userAgent.slice(0, MAX_BROWSER_LENGTH)} · window ${window.innerWidth}×${window.innerHeight} · ${theme} theme`;
 };
 
-const Feedback = ({ docTitle }: { docTitle: string }) => {
+type FeedbackProps = {
+  docTitle: string;
+};
+
+const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
   const { t } = useTranslation(talk);
   const { t: tc } = useTranslation(common);
   const dialog = useRef<HTMLDialogElement>(null);

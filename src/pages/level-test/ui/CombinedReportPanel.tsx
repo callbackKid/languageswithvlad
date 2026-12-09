@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
 import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
@@ -11,18 +11,20 @@ import styles from './LevelTest.module.css';
 import { formatTestDate } from './TestOverviewCard';
 import { MAX_STUDENT_NAME_LENGTH, useReportLabels } from './TestReport';
 
-const CombinedReportPanel = ({
-  grammarEvaluation,
-  vocabularyEvaluation,
-  latestCompletedAt,
-  studentName,
-  onStudentNameChange,
-}: {
+type CombinedReportPanelProps = {
   grammarEvaluation: TestEvaluation;
   vocabularyEvaluation: TestEvaluation;
   latestCompletedAt: number;
   studentName: string;
   onStudentNameChange: (next: string) => void;
+};
+
+const CombinedReportPanel: FC<CombinedReportPanelProps> = ({
+  grammarEvaluation,
+  vocabularyEvaluation,
+  latestCompletedAt,
+  studentName,
+  onStudentNameChange,
 }) => {
   const { t, locale } = useTranslation(levelTest);
   const labels = useReportLabels();

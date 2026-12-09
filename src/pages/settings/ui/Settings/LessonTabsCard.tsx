@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { type LessonTab, LESSON_TABS, updateSettings, useSettings } from '@/shared/config';
 import { paper, useTranslation } from '@/shared/i18n';
 import { Input } from '@/shared/ui/controls';
@@ -16,7 +18,7 @@ const TAB_NAMES = {
   source: 'original',
 } as const satisfies Record<LessonTab, string>;
 
-const LessonTabsCard = () => {
+const LessonTabsCard: FC = () => {
   const { t } = useTranslation(settingsText);
   const tabNames = useTranslation(paper);
   const settings = useSettings();

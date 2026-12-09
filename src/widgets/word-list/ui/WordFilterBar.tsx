@@ -1,19 +1,12 @@
+import type { FC } from 'react';
+
 import { exercises, useTranslation } from '@/shared/i18n';
 import { Button, Input, Select } from '@/shared/ui/controls';
 
 import { type WordGroup } from '../model/wordGroups';
 import styles from './WordsTab.module.css';
 
-const WordFilterBar = ({
-  filter,
-  groups,
-  hasGroups,
-  selectedGroup,
-  onPickAll,
-  onClearAll,
-  onFilterChange,
-  onGroupChange,
-}: {
+type WordFilterBarProps = {
   filter: string;
   groups: WordGroup[];
   hasGroups: boolean;
@@ -22,6 +15,17 @@ const WordFilterBar = ({
   onClearAll: () => void;
   onFilterChange: (next: string) => void;
   onGroupChange: (next: string | null) => void;
+};
+
+const WordFilterBar: FC<WordFilterBarProps> = ({
+  filter,
+  groups,
+  hasGroups,
+  selectedGroup,
+  onPickAll,
+  onClearAll,
+  onFilterChange,
+  onGroupChange,
 }) => {
   const { t } = useTranslation(exercises);
 

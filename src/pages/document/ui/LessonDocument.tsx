@@ -1,12 +1,17 @@
-import { type ReactNode } from 'react';
+import { type FC, type ReactNode } from 'react';
 
 import { app, useTranslation } from '@/shared/i18n';
 
 import styles from './LessonDocument.module.css';
 
+type LessonDocumentProps = {
+  url: string;
+  isNotion: boolean;
+};
+
 /** The lesson document itself: a Google Doc opens for editing right here; a Notion page can't be
     shown inside another site, so it gets a link instead. */
-const LessonDocument = ({ url, isNotion }: { url: string; isNotion: boolean }) => {
+const LessonDocument: FC<LessonDocumentProps> = ({ url, isNotion }) => {
   const { rich } = useTranslation(app);
   const link = (chunk: ReactNode) => (
     <a href={url} target="_blank" rel="noopener noreferrer">

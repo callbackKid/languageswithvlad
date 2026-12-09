@@ -1,8 +1,14 @@
 import './Avatar.css';
 
+import type { FC } from 'react';
+
 import { useSettings } from '@/shared/config';
 
-const Avatar = ({ size = 32 }: { size?: number }) => {
+type AvatarProps = {
+  size?: number;
+};
+
+const Avatar: FC<AvatarProps> = ({ size = 32 }) => {
   const { avatar, name } = useSettings();
   return avatar ? (
     <img className="avatar" src={avatar} alt="" width={size} height={size} />

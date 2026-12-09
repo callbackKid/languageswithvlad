@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import {
   type Homework,
@@ -43,8 +43,12 @@ import styles from './HomeworkCard.module.css';
 const ROUND = 10;
 const VERB_FORMS = 12;
 
+type DueLineProps = {
+  docText: string;
+};
+
 // "Next lesson in 2 days", read from the document's "le cours prochain:" line.
-const DueLine = ({ docText }: { docText: string }) => {
+const DueLine: FC<DueLineProps> = ({ docText }) => {
   const { t } = useTranslation(homeworkText);
   const next = parseNextLesson(docText);
   if (!next || next === 'unconfirmed' || next.state !== 'upcoming') {
@@ -62,20 +66,22 @@ const DueLine = ({ docText }: { docText: string }) => {
   return <span className={styles['homework-due']}>{label}</span>;
 };
 
-const WordsExercise = ({
-  lesson,
-  gaps,
-  bank,
-  hasClaude,
-  onClose,
-  onDone,
-}: {
+type WordsExerciseProps = {
   lesson: Lesson;
   gaps: boolean;
   bank: Bank;
   hasClaude: boolean;
   onClose: () => void;
   onDone: () => void;
+};
+
+const WordsExercise: FC<WordsExerciseProps> = ({
+  lesson,
+  gaps,
+  bank,
+  hasClaude,
+  onClose,
+  onDone,
 }) => {
   const { t } = useTranslation(homeworkText);
   const preparing = usePreparedLesson(lesson, bank, hasClaude);
@@ -116,21 +122,17 @@ const WordsExercise = ({
   );
 };
 
-/** "verbes être, avoir — présent": forms of those verbs in that tense (in every tense when none
-    is named). Tables the device doesn't have are asked from Claude. */
-const VerbsExercise = ({
-  item,
-  language,
-  hasClaude,
-  onClose,
-  onDone,
-}: {
+type VerbsExerciseProps = {
   item: HomeworkItem;
   language: VerbLanguage;
   hasClaude: boolean;
   onClose: () => void;
   onDone: () => void;
-}) => {
+};
+
+/** "verbes être, avoir — présent": forms of those verbs in that tense (in every tense when none
+    is named). Tables the device doesn't have are asked from Claude. */
+const VerbsExercise: FC<VerbsExerciseProps> = ({ item, language, hasClaude, onClose, onDone }) => {
   const { t } = useTranslation(homeworkText);
   const verbs = item.verbs ?? [];
   // "presente" names a tense in three languages: only the lesson's counts
@@ -198,15 +200,7 @@ const VerbsExercise = ({
   );
 };
 
-const HomeworkCard = ({
-  homework,
-  lessons,
-  bank,
-  hasClaude,
-  docId,
-  docText,
-  canWrite,
-}: {
+type HomeworkCardProps = {
   homework: Homework;
   lessons: Lesson[];
   bank: Bank;
@@ -214,6 +208,16 @@ const HomeworkCard = ({
   docId: string;
   docText: string;
   canWrite: boolean;
+};
+
+const HomeworkCard: FC<HomeworkCardProps> = ({
+  homework,
+  lessons,
+  bank,
+  hasClaude,
+  docId,
+  docText,
+  canWrite,
 }) => {
   const { t } = useTranslation(homeworkText);
   const storageKey = homeworkKey(docId, homework.lesson.key);

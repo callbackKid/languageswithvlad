@@ -9,13 +9,13 @@ import { isObject } from '@/shared/lib/json';
 type JsonObject = Record<string, unknown>;
 
 // A shape as Excalidraw sends it: what has no id, type and version is dropped.
-export interface SharedElement extends JsonObject {
+export type SharedElement = {
   id: string;
   type: string;
   version: number;
   isDeleted?: boolean;
   fileId?: string | null;
-}
+} & JsonObject;
 // The shapes in a message, without the ones that aren't shapes.
 export const asSharedElements = (value: unknown): SharedElement[] => {
   return (Array.isArray(value) ? value : []).filter(
@@ -134,10 +134,10 @@ export const asPointerButton = (value: unknown): Collaborator['button'] =>
 
 /** A board as saved on this device (one a day), with its shapes (including deletion tombstones)
     and pictures checked like the ones that come from another device. */
-export interface SavedBoard {
+export type SavedBoard = {
   elements: SharedElement[];
   files: Record<string, BinaryFileData>;
-}
+};
 
 // Prepares a scene for local storage: retains deletion markers and drops unreferenced binary files.
 export const prepareSavedBoard = (

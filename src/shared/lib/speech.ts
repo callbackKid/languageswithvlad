@@ -18,6 +18,7 @@ export const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in wi
 
 // Safari's Audio Session API (16.4 and later), not yet in TypeScript's DOM types.
 declare global {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- browser global augmentation requires interface merging
   interface Navigator {
     audioSession?: { type: string };
   }

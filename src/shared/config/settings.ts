@@ -39,7 +39,7 @@ export const LESSON_TABS = [
 ] as const;
 export type LessonTab = (typeof LESSON_TABS)[number];
 
-export interface Settings {
+export type Settings = {
   // the languages the student learns; exercises and Discuss only offer these
   studying: Language[];
   // the student's level in each language, the default for Discuss and exercise sentences
@@ -60,7 +60,7 @@ export interface Settings {
   // the language Claude writes word and sentence translations in; Russian for anyone who used the
   // app before it could be chosen
   translateTo: UiLanguage;
-}
+};
 
 const DEFAULTS: Settings = {
   studying: [...LANGUAGES],

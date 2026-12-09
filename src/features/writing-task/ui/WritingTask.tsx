@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import {
   type Writing,
@@ -37,7 +37,12 @@ const markFixes = (corrected: string, check: WritingCheck): ReactNode[] => {
   return parts;
 };
 
-export const WritingResult = ({ check, language }: { check: WritingCheck; language: Language }) => {
+type WritingResultProps = {
+  check: WritingCheck;
+  language: Language;
+};
+
+export const WritingResult: FC<WritingResultProps> = ({ check, language }) => {
   const { t } = useTranslation(homeworkText);
   return (
     <div className={styles['writing-result']}>
@@ -69,22 +74,24 @@ export const WritingResult = ({ check, language }: { check: WritingCheck; langua
   );
 };
 
-/** A written homework task ("5 phrases au passé composé", "traduire : …"): the student writes,
-    Claude corrects. The draft and the check are kept on this device under storageKey. */
-const WritingTask = ({
-  task,
-  language,
-  storageKey,
-  hasClaude,
-  onClose,
-  onChecked,
-}: {
+type WritingTaskProps = {
   task: string;
   language: Language;
   storageKey: string;
   hasClaude: boolean;
   onClose: () => void;
   onChecked?: () => void;
+};
+
+/** A written homework task ("5 phrases au passé composé", "traduire : …"): the student writes,
+    Claude corrects. The draft and the check are kept on this device under storageKey. */
+const WritingTask: FC<WritingTaskProps> = ({
+  task,
+  language,
+  storageKey,
+  hasClaude,
+  onClose,
+  onChecked,
 }) => {
   const { t } = useTranslation(homeworkText);
   const commonText = useTranslation(common);

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { type FC, useRef, useState } from 'react';
 
 import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
 import { call, useTranslation } from '@/shared/i18n';
@@ -11,7 +11,12 @@ import InlineConfirm from '@/shared/ui/InlineConfirm';
 
 import styles from './LessonNotesCard.module.css';
 
-const LessonNotesCard = ({ docId, target }: { docId: string; target: DocTarget }) => {
+type LessonNotesCardProps = {
+  docId: string;
+  target: DocTarget;
+};
+
+const LessonNotesCard: FC<LessonNotesCardProps> = ({ docId, target }) => {
   const { t } = useTranslation(call);
   const storageKey = `call-notes:${docId}:${dayKey(new Date())}`;
   const [text, setText] = useState(() => loadText(storageKey) ?? '');

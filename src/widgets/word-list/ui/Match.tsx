@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Word, recordWord } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
@@ -10,13 +10,13 @@ import ExerciseHead from '@/shared/ui/ExerciseHead';
 import styles from './Match.module.css';
 
 // word is set for translation pairs, so results count towards progress.
-export interface MatchPair {
+export type MatchPair = {
   id: string;
   a: string;
   b: string;
   kind?: 'synonym' | 'antonym';
   word?: Word;
-}
+};
 const ROUND = 5;
 
 type Side = 'left' | 'right';
@@ -47,17 +47,14 @@ const makeRound = (pool: MatchPair[]) => {
   };
 };
 
-const Match = ({
-  pairs,
-  mode,
-  onClose,
-  onRestart,
-}: {
+type MatchProps = {
   pairs: MatchPair[];
   mode: 'words' | 'syn';
   onClose: () => void;
   onRestart: () => void;
-}) => {
+};
+
+const Match: FC<MatchProps> = ({ pairs, mode, onClose, onRestart }) => {
   const { t } = useTranslation(exercises);
   const names = useTranslation(learning);
   // key words of the lesson (★) in the first rounds

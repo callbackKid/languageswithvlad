@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { type QuizItem, pickWords } from '@/entities/lesson';
 import { type Word, getProgress } from '@/entities/word';
@@ -14,18 +14,16 @@ import WaitingFact from '@/shared/ui/WaitingFact';
 import { BLITZ_SIZE, buildBlitz } from '../model/blitz';
 import { normalizeDefinitions } from '../model/normalize';
 
-/** The vocabulary blitz: a round of the picked words, half in gap sentences to fill from choices,
-    half guessed from a definition in their own language and typed. Claude writes both at once;
-    a new round remounts it (onRestart) and asks for new ones. */
-const WordBlitz = ({
-  words,
-  onClose,
-  onRestart,
-}: {
+type WordBlitzProps = {
   words: Word[];
   onClose: () => void;
   onRestart: () => void;
-}) => {
+};
+
+/** The vocabulary blitz: a round of the picked words, half in gap sentences to fill from choices,
+    half guessed from a definition in their own language and typed. Claude writes both at once;
+    a new round remounts it (onRestart) and asks for new ones. */
+const WordBlitz: FC<WordBlitzProps> = ({ words, onClose, onRestart }) => {
   const { t } = useTranslation(exercises);
   const commonText = useTranslation(common);
   // Asked for once, with the words the round started with: the list may change while it runs

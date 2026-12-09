@@ -11,11 +11,11 @@ const TELEGRAM_TIMEOUT_MS = 15_000;
 
 export class TelegramError extends HttpError {}
 
-export interface TelegramPhoto {
+export type TelegramPhoto = {
   mediaType: string;
   // base64, without the data: prefix
   data: string;
-}
+};
 
 export const telegramConfigured = (): boolean => {
   return !!(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);

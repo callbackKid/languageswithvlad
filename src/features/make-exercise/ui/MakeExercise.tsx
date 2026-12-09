@@ -1,4 +1,4 @@
-import { startTransition, useActionState, useState } from 'react';
+import { type FC, startTransition, useActionState, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import {
@@ -41,18 +41,16 @@ const readLast = (): MadeExercise | null =>
     }
   });
 
-/** The exercise maker in lesson mode, for the teacher and the student alike: grammar and/or the lesson's words, a level and a
-    number of questions; Claude writes a mixed round (choose, fill the gap, translate) that the
-    student then does right here, each answer checked and explained. */
-const MakeExercise = ({
-  language,
-  words,
-  lessonNumber,
-}: {
+type MakeExerciseProps = {
   language: Language;
   words: string[];
   lessonNumber: number | null;
-}) => {
+};
+
+/** The exercise maker in lesson mode, for the teacher and the student alike: grammar and/or the lesson's words, a level and a
+    number of questions; Claude writes a mixed round (choose, fill the gap, translate) that the
+    student then does right here, each answer checked and explained. */
+const MakeExercise: FC<MakeExerciseProps> = ({ language, words, lessonNumber }) => {
   const { t } = useTranslation(makeExerciseText);
   const commonText = useTranslation(common);
   const [grammar, setGrammar] = useState('');

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { type FC, useCallback, useEffect, useState } from 'react';
 
 import { type Word, recordWord, Transcription } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
@@ -10,15 +10,13 @@ import Speak from '@/shared/ui/Speak';
 
 import styles from './Flashcards.module.css';
 
-const Flashcards = ({
-  words,
-  onClose,
-  onRestart,
-}: {
+type FlashcardsProps = {
   words: Word[];
   onClose: () => void;
   onRestart: () => void;
-}) => {
+};
+
+const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
   const { t } = useTranslation(exercises);
   const [deck, setDeck] = useState(() => shuffle(words));
   // "fr" direction means from the language being learned into the translation language

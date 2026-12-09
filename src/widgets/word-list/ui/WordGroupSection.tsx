@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { type Word, wordIdentity } from '@/entities/word';
 import { canMakeGroupExercise, makeExerciseText } from '@/features/make-exercise';
 import { useTranslationLanguage } from '@/shared/config';
@@ -7,15 +9,13 @@ import { Button } from '@/shared/ui/controls';
 import WordRow from './WordRow';
 import styles from './WordsTab.module.css';
 
-const GroupButton = ({
-  name,
-  words,
-  onStart,
-}: {
+type GroupButtonProps = {
   name: string;
   words: Word[];
   onStart: (round: { name: string; words: Word[] }) => void;
-}) => {
+};
+
+const GroupButton: FC<GroupButtonProps> = ({ name, words, onStart }) => {
   const { t } = useTranslation(makeExerciseText);
   // too few: one note over the list says why (groupNote), rather than one under every group
   if (!canMakeGroupExercise(words)) {
@@ -34,22 +34,7 @@ const GroupButton = ({
   );
 };
 
-const WordGroupSection = ({
-  name,
-  words,
-  tickedWords,
-  hasGroups,
-  hasClaude,
-  showProgress,
-  canRemove,
-  removingIdentity,
-  isPicked,
-  onStartGroup,
-  onToggleWord,
-  onToggleRemove,
-  onConfirmRemove,
-  onCancelRemove,
-}: {
+type WordGroupSectionProps = {
   name: string;
   words: Word[];
   tickedWords: Word[];
@@ -64,6 +49,23 @@ const WordGroupSection = ({
   onToggleRemove: (identity: string) => void;
   onConfirmRemove: (word: Word) => void;
   onCancelRemove: () => void;
+};
+
+const WordGroupSection: FC<WordGroupSectionProps> = ({
+  name,
+  words,
+  tickedWords,
+  hasGroups,
+  hasClaude,
+  showProgress,
+  canRemove,
+  removingIdentity,
+  isPicked,
+  onStartGroup,
+  onToggleWord,
+  onToggleRemove,
+  onConfirmRemove,
+  onCancelRemove,
 }) => {
   const { t } = useTranslation(exercises);
   const translationOf = useTranslationLanguage();

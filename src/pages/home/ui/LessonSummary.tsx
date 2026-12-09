@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import {
   type Bank,
@@ -29,17 +29,14 @@ const ROUND = 10;
 const SHOWN_WORDS = 8;
 export const daysSince = (lesson: Lesson, now = new Date()) => daysBetween(lesson.date, now);
 
-const LessonSummary = ({
-  lesson,
-  bank,
-  hasClaude,
-  docId,
-}: {
+type LessonSummaryProps = {
   lesson: Lesson;
   bank: Bank;
   hasClaude: boolean;
   docId: string;
-}) => {
+};
+
+const LessonSummary: FC<LessonSummaryProps> = ({ lesson, bank, hasClaude, docId }) => {
   const { t, language: uiLanguage } = useTranslation(homeCards);
   const hiddenKey = `summary-hidden:${docId}:${lesson.key}`;
   const [hidden, setHidden] = useState(() => !!load<boolean>(hiddenKey));

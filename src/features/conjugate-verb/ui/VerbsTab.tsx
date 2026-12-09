@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { removedCount, removeVerb, restore, useRemoved } from '@/entities/lesson';
 import {
@@ -32,13 +32,7 @@ const savedSort = (): VerbSort => {
   return VERB_SORTS.includes(stored as VerbSort) ? (stored as VerbSort) : 'alphabet';
 };
 
-const VerbsTab = ({
-  verbs,
-  hasClaude,
-  waiting,
-  openFirst = false,
-  lessonKey,
-}: {
+type VerbsTabProps = {
   verbs: VerbRef[];
   hasClaude: boolean;
   waiting: boolean;
@@ -46,6 +40,14 @@ const VerbsTab = ({
   openFirst?: boolean;
   // one lesson's own verbs: they can be taken out of it (✕) and brought back
   lessonKey?: string;
+};
+
+const VerbsTab: FC<VerbsTabProps> = ({
+  verbs,
+  hasClaude,
+  waiting,
+  openFirst = false,
+  lessonKey,
 }) => {
   const { t, rich, language: uiLanguage } = useTranslation(exercises);
   const commonText = useTranslation(common);

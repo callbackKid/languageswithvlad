@@ -1,6 +1,12 @@
+import type { FC } from 'react';
+
 import { common, useTranslation } from '@/shared/i18n';
 
-const Transcription = ({ tr }: { tr: string }) => {
+type TranscriptionProps = {
+  tr: string;
+};
+
+const Transcription: FC<TranscriptionProps> = ({ tr }) => {
   const { t } = useTranslation(common);
   return (
     <span className="tr" data-tooltip={t('transcription')}>

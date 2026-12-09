@@ -1,14 +1,19 @@
 import './NextLessonBadge.css';
 
-import { type ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 
 import { parseNextLesson } from '@/entities/lesson';
 import { app, useTranslation } from '@/shared/i18n';
 import { daysBetween } from '@/shared/lib/dates';
 
+type NextLessonBadgeProps = {
+  text: string;
+  action?: ReactNode;
+};
+
 /** The next lesson's date and time, read from the newest "le cours prochain:" / "next lesson:" line in
     the document, with the button that enters the lesson: a widget in the middle of the top bar. */
-const NextLessonBadge = ({ text, action }: { text: string; action?: ReactNode }) => {
+const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
   const { t, rich, locale } = useTranslation(app);
   const [now, setNow] = useState(() => new Date());
   // keeps "today", "now" and "not confirmed" up to date while the page stays open

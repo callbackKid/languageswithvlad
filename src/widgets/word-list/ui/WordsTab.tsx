@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import {
   type Analysis,
@@ -37,16 +37,7 @@ const ankiText = (words: Analysis['words']): string => {
   return words.map((word) => [word.fr, word.ru, word.tr].map(clean).join('\t')).join('\n') + '\n';
 };
 
-const WordsTab = ({
-  analysis,
-  hasClaude,
-  onRefresh,
-  hidePairs,
-  showProgress = false,
-  grouped = false,
-  lessonKey,
-  pageSize,
-}: {
+type WordsTabProps = {
   analysis: Analysis;
   hasClaude: boolean;
   onRefresh?: () => void;
@@ -58,6 +49,17 @@ const WordsTab = ({
   lessonKey?: string;
   // A long vocabulary list can render one page while its actions use the full selection.
   pageSize?: number;
+};
+
+const WordsTab: FC<WordsTabProps> = ({
+  analysis,
+  hasClaude,
+  onRefresh,
+  hidePairs,
+  showProgress = false,
+  grouped = false,
+  lessonKey,
+  pageSize,
 }) => {
   const { t, rich, locale, language: uiLanguage } = useTranslation(exercises);
   const commonText = useTranslation(common);

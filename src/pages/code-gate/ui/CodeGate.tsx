@@ -1,11 +1,16 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { app, useTranslation } from '@/shared/i18n';
 import styles from '@/shared/ui/ConnectForm.module.css';
 import { Button, Input } from '@/shared/ui/controls';
 import LanguagePicker from '@/shared/ui/LanguagePicker';
 
-const CodeGate = ({ onDone, onClear }: { onDone: (code: string) => void; onClear: () => void }) => {
+type CodeGateProps = {
+  onDone: (code: string) => void;
+  onClear: () => void;
+};
+
+const CodeGate: FC<CodeGateProps> = ({ onDone, onClear }) => {
   const { t } = useTranslation(app);
   const [code, setCode] = useState('');
   return (

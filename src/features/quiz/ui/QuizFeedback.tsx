@@ -1,4 +1,4 @@
-import { type RefObject } from 'react';
+import { type FC, type RefObject } from 'react';
 
 import { type QuizItem } from '@/entities/lesson';
 import { Transcription } from '@/entities/word';
@@ -9,15 +9,7 @@ import Speak from '@/shared/ui/Speak';
 
 export type QuizResult = 'ok' | 'bad' | 'accent' | 'article';
 
-const QuizFeedback = ({
-  question,
-  result,
-  answer,
-  language,
-  hasMore,
-  nextButtonRef,
-  onNext,
-}: {
+type QuizFeedbackProps = {
   question: QuizItem;
   result: QuizResult;
   answer: string;
@@ -25,6 +17,16 @@ const QuizFeedback = ({
   hasMore: boolean;
   nextButtonRef: RefObject<HTMLButtonElement | null>;
   onNext: () => void;
+};
+
+const QuizFeedback: FC<QuizFeedbackProps> = ({
+  question,
+  result,
+  answer,
+  language,
+  hasMore,
+  nextButtonRef,
+  onNext,
 }) => {
   const { t, rich } = useTranslation(common);
   const translationOf = useTranslationLanguage();

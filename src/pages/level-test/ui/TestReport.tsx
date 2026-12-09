@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
 import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
@@ -67,20 +67,22 @@ export const useReportLabels = (kind: TestKind = 'grammar'): ReportLabels => {
   };
 };
 
-const TestReport = ({
-  evaluation,
-  completedAt,
-  studentName,
-  onStudentNameChange,
-  onRetake,
-  onBack,
-}: {
+type TestReportProps = {
   evaluation: TestEvaluation;
   completedAt: number;
   studentName: string;
   onStudentNameChange: (next: string) => void;
   onRetake: () => void;
   onBack: () => void;
+};
+
+const TestReport: FC<TestReportProps> = ({
+  evaluation,
+  completedAt,
+  studentName,
+  onStudentNameChange,
+  onRetake,
+  onBack,
 }) => {
   const { t, locale } = useTranslation(levelTest);
   const isTwoPerTheme = isTwoPerThemeKind(evaluation.kind);

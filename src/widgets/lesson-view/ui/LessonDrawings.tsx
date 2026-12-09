@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { type FC, lazy, Suspense } from 'react';
 
 import { asSavedBoard, visibleBoardElements } from '@/entities/board';
 import { isDark, useSettings } from '@/shared/config';
@@ -10,9 +10,14 @@ import styles from './LessonDrawings.module.css';
 
 const BoardPicture = lazy(() => import('./BoardPicture'));
 
+type LessonDrawingsProps = {
+  docId: string;
+  date: Date;
+};
+
 /** What was drawn on the board and written in lesson mode on the day of this lesson, as this
     device saved it (src/pages/call/ui/LessonMode.tsx keeps both per day). */
-const LessonDrawings = ({ docId, date }: { docId: string; date: Date }) => {
+const LessonDrawings: FC<LessonDrawingsProps> = ({ docId, date }) => {
   const { t } = useTranslation(paper);
   const settings = useSettings();
   const day = dayKey(date);

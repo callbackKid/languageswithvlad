@@ -7,10 +7,10 @@ import { type LessonTarget, findLesson } from './lessons.js';
    the GOOGLE_SERVICE_ACCOUNT env variable (the whole JSON key file). It can edit only the
    documents shared with its email as Editor. */
 
-interface ServiceAccount {
+type ServiceAccount = {
   client_email: string;
   private_key: string;
-}
+};
 
 // What a Google Docs id looks like; only such ids ever reach a Google URL.
 export const GOOGLE_DOC_ID = /^[a-zA-Z0-9_-]{20,100}$/;
@@ -85,10 +85,10 @@ const accessToken = async (account: ServiceAccount): Promise<string> => {
   return data.access_token;
 };
 
-interface DocParagraph {
+type DocParagraph = {
   startIndex?: number;
   paragraph?: { elements?: { textRun?: { content?: string } }[] };
-}
+};
 
 /** Inserts the text at the end of one lesson: just before the next lesson's heading, or at the
     end of the document for the newest one. False when the lesson isn't in the document. */

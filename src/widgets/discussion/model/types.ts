@@ -1,7 +1,7 @@
 import { type GrammarRule } from '@/entities/lesson';
 import { type UiLanguage } from '@/shared/i18n';
 
-export interface Discussion {
+export type Discussion = {
   question: string;
   ru: string;
   followUps: string[];
@@ -13,4 +13,4 @@ export interface Discussion {
   grammarRule: GrammarRule | null;
   // the language of ru and the examples' translations; Russian for one made before it was kept
   translatedTo: UiLanguage;
-}
+};

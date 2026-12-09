@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { api } from '@/shared/api';
 import { forgetTeacherCode, saveTeacherCode, useTeacher } from '@/shared/config';
@@ -8,7 +8,7 @@ import { Button, Input } from '@/shared/ui/controls';
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
-const TeacherCard = () => {
+const TeacherCard: FC = () => {
   const { t } = useTranslation(settingsText);
   const commonText = useTranslation(common);
   const { available, isTeacher } = useTeacher();

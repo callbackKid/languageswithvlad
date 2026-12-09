@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { knownTenses, tensesForLevel } from '@/entities/verb';
 import {
@@ -53,7 +53,7 @@ const tensesWith = (
     : { ...withoutLanguage(tenses, language), [language]: [...ticked] };
 };
 
-const LearningCard = () => {
+const LearningCard: FC = () => {
   const { t } = useTranslation(settingsText);
   const names = useTranslation(learning);
   const settings = useSettings();
@@ -148,20 +148,22 @@ const LearningCard = () => {
 
 export default LearningCard;
 
-// The tenses quizzes ask in one language, as checkboxes; one always stays ticked.
-const TenseChoice = ({
-  language,
-  level,
-  ticked,
-  onChange,
-  onFollowLevel,
-}: {
+type TenseChoiceProps = {
   language: VerbLanguage;
   level: Level;
   ticked: readonly Tense[];
   onChange: (ticked: Tense[]) => void;
   // shown when the tenses were ticked by hand: back to the level's
   onFollowLevel?: () => void;
+};
+
+// The tenses quizzes ask in one language, as checkboxes; one always stays ticked.
+const TenseChoice: FC<TenseChoiceProps> = ({
+  language,
+  level,
+  ticked,
+  onChange,
+  onFollowLevel,
 }) => {
   const { t } = useTranslation(settingsText);
   return (
@@ -200,7 +202,12 @@ const TenseChoice = ({
   );
 };
 
-const AddLanguage = ({ choices, onDone }: { choices: Language[]; onDone: () => void }) => {
+type AddLanguageProps = {
+  choices: Language[];
+  onDone: () => void;
+};
+
+const AddLanguage: FC<AddLanguageProps> = ({ choices, onDone }) => {
   const { t } = useTranslation(settingsText);
   const names = useTranslation(learning);
   const commonText = useTranslation(common);

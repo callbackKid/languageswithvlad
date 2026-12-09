@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FC, type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { type QuizItem, dictationForm } from '@/entities/lesson';
 import { recordForm, recordWord } from '@/entities/word';
@@ -29,17 +29,7 @@ const gradeWord = (typed: string, answer: string): QuizResult | null => {
   return bare !== answer && grade(typed, bare) !== 'bad' ? 'article' : 'bad';
 };
 
-const WordQuiz = ({
-  title,
-  make,
-  onClose,
-  closeLabel,
-  empty,
-  review,
-  onRoundEnd,
-  onNextRound,
-  speakAtOnce = true,
-}: {
+type WordQuizProps = {
   title: string;
   make: () => QuizItem[];
   onClose?: () => void;
@@ -50,6 +40,18 @@ const WordQuiz = ({
   onNextRound?: () => void;
   // False on Home so a listening question waits for user action instead of auto-playing on load.
   speakAtOnce?: boolean;
+};
+
+const WordQuiz: FC<WordQuizProps> = ({
+  title,
+  make,
+  onClose,
+  closeLabel,
+  empty,
+  review,
+  onRoundEnd,
+  onNextRound,
+  speakAtOnce = true,
 }) => {
   const { t: tx } = useTranslation(exercises);
   const { t } = useTranslation(common);

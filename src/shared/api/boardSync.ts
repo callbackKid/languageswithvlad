@@ -13,21 +13,21 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
 
 // Where the board is shared: the Supabase project, from /api/health.
-export interface BoardServer {
+export type BoardServer = {
   url: string;
   // the project's public (anon / publishable) key; it is meant to be in the browser
   key: string;
-}
+};
 
 export type BoardEvent = 'elements' | 'hello' | 'files' | 'pointer';
 export type BoardSendResult = 'ok' | 'timed out' | 'error';
-export interface BoardPeer {
+export type BoardPeer = {
   id: string;
   name: string;
-}
+};
 
 // What the board needs from a connection, whichever service carries it.
-export interface BoardConnection {
+export type BoardConnection = {
   // this device's id in the room
   id: string;
   send: (event: BoardEvent, payload: Record<string, unknown>) => Promise<BoardSendResult>;
@@ -39,7 +39,7 @@ export interface BoardConnection {
   // joins the room; call it once every handler above is in place
   start: () => void;
   close: () => void;
-}
+};
 
 const randomId = () => Math.random().toString(36).slice(2, 10);
 

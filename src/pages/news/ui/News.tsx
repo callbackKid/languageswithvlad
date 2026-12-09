@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { markNewsSeen } from '@/entities/news';
 import { type Language, useSettings, useTeacher } from '@/shared/config';
@@ -18,7 +18,11 @@ import {
 } from '../model/news';
 import styles from './News.module.css';
 
-const News = ({ onSeen }: { onSeen: () => void }) => {
+type NewsProps = {
+  onSeen: () => void;
+};
+
+const News: FC<NewsProps> = ({ onSeen }) => {
   const { t, language: uiLanguage, locale } = useTranslation(newsText);
   const sectionNames = useTranslation(app);
   const names = useTranslation(learning);

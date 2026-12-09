@@ -103,13 +103,13 @@ export const fetchConjugation = async (
   return conjugation;
 };
 
-export interface LessonInfo {
+export type LessonInfo = {
   key: string;
   n: number;
   word: Lesson['word'];
   topic: string;
   ready: boolean;
-}
+};
 export type BankVerb = VerbRef & { lesson: string };
 export type BankPair = Pair & { lesson: string };
 type LessonVocabulary = Pick<Analysis, 'language' | 'words' | 'verbs'>;
@@ -147,7 +147,7 @@ const collectVocabulary = (
   return { words, verbs };
 };
 
-export interface Bank {
+export type Bank = {
   words: Word[];
   pairs: BankPair[];
   verbs: BankVerb[];
@@ -166,7 +166,7 @@ export interface Bank {
     translateTo: UiLanguage,
     uiLanguage: UiLanguage
   ) => void;
-}
+};
 
 // Every prepared lesson's words, verbs and pairs, newest lesson first. The newest lessons are prepared one at a time if missing.
 export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {

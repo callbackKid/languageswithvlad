@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
@@ -33,15 +33,7 @@ export const formatTestDate = (timestamp: number, locale: string) =>
     year: 'numeric',
   }).format(timestamp);
 
-const TestOverviewCard = ({
-  kind,
-  draft,
-  result,
-  evaluation,
-  onStartFresh,
-  onResume,
-  onViewReport,
-}: {
+type TestOverviewCardProps = {
   kind: TestKind;
   draft: TestDraft | null;
   result: SavedTestResult | null;
@@ -49,6 +41,16 @@ const TestOverviewCard = ({
   onStartFresh: (kind: TestKind) => void;
   onResume: (kind: TestKind) => void;
   onViewReport: (kind: TestKind) => void;
+};
+
+const TestOverviewCard: FC<TestOverviewCardProps> = ({
+  kind,
+  draft,
+  result,
+  evaluation,
+  onStartFresh,
+  onResume,
+  onViewReport,
 }) => {
   const { t, locale } = useTranslation(levelTest);
   const [isConfirmingRetake, setIsConfirmingRetake] = useState(false);

@@ -3,14 +3,14 @@ import { type ErrorInfo, type ReactNode, Component } from 'react';
 import { common, translator } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
-interface ErrorBoundaryProps {
+type ErrorBoundaryProps = {
   children: ReactNode;
   onRetry?: () => void;
-}
+};
 
-interface ErrorBoundaryState {
+type ErrorBoundaryState = {
   hasError: boolean;
-}
+};
 
 class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { hasError: false };

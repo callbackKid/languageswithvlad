@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { type FC, Suspense } from 'react';
 
 import { findCall } from '@/entities/lesson';
 import { type Section } from '@/shared/config';
@@ -26,15 +26,7 @@ const ago = (timestamp: number, { t, locale }: Translator<keyof (typeof app)['en
     : new Date(timestamp).toLocaleDateString(locale);
 };
 
-const AppHeader = ({
-  doc,
-  docUrl,
-  lessonCount,
-  sync,
-  section,
-  hasFeedback,
-  onSync,
-}: {
+type AppHeaderProps = {
   doc: CachedDocument | null;
   docUrl: string;
   lessonCount: number;
@@ -42,6 +34,16 @@ const AppHeader = ({
   section: Section;
   hasFeedback: boolean;
   onSync: () => void;
+};
+
+const AppHeader: FC<AppHeaderProps> = ({
+  doc,
+  docUrl,
+  lessonCount,
+  sync,
+  section,
+  hasFeedback,
+  onSync,
 }) => {
   const translation = useTranslation(app);
   const { t } = translation;

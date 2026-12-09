@@ -1,23 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { type FC, useEffect, useRef } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
 
 import { IconButton } from './controls';
 import styles from './InlineConfirm.module.css';
 
-/** A question asked in place, under the row it is about, instead of the browser's alert: ✓ does
-    it, the red ✕ (or Escape) doesn't. Focus moves to ✕, so Enter by habit changes nothing. */
-const InlineConfirm = ({
-  question,
-  yesLabel,
-  onYes,
-  onNo,
-}: {
+type InlineConfirmProps = {
   question: string;
   yesLabel: string;
   onYes: () => void;
   onNo: () => void;
-}) => {
+};
+
+/** A question asked in place, under the row it is about, instead of the browser's alert: ✓ does
+    it, the red ✕ (or Escape) doesn't. Focus moves to ✕, so Enter by habit changes nothing. */
+const InlineConfirm: FC<InlineConfirmProps> = ({ question, yesLabel, onYes, onNo }) => {
   const { t } = useTranslation(common);
   const noButton = useRef<HTMLButtonElement>(null);
 

@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { exercises, useTranslation } from '@/shared/i18n';
 import { canSpeak, unlockSpeech } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
@@ -14,16 +16,7 @@ export type WordExerciseKind =
   | 'dictation'
   | 'listen';
 
-const WordExerciseBar = ({
-  pickedCount,
-  shownCount,
-  dictationCount,
-  hasTranslations,
-  hasPairs,
-  hidePairs,
-  hasClaude,
-  onStart,
-}: {
+type WordExerciseBarProps = {
   pickedCount: number;
   shownCount: number;
   dictationCount: number;
@@ -32,6 +25,17 @@ const WordExerciseBar = ({
   hidePairs?: boolean;
   hasClaude: boolean;
   onStart: (kind: WordExerciseKind) => void;
+};
+
+const WordExerciseBar: FC<WordExerciseBarProps> = ({
+  pickedCount,
+  shownCount,
+  dictationCount,
+  hasTranslations,
+  hasPairs,
+  hidePairs,
+  hasClaude,
+  onStart,
 }) => {
   const { t } = useTranslation(exercises);
 

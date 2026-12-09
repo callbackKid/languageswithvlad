@@ -1,6 +1,6 @@
 import { type Language } from '@/shared/config';
 
-export interface Word {
+export type Word = {
   fr: string;
   ru: string;
   kind: string;
@@ -15,10 +15,10 @@ export interface Word {
   sense?: string;
   // a key word of the lesson: the teacher marked its line with ★, and exercises ask it more often
   key?: boolean;
-}
+};
 
-export interface Pair {
+export type Pair = {
   a: string;
   b: string;
   kind: 'synonym' | 'antonym';
-}
+};

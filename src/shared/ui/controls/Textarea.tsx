@@ -1,8 +1,8 @@
 import './Textarea.css';
 
-import { type ChangeEventHandler, type Ref } from 'react';
+import { type ChangeEventHandler, type FC, type Ref } from 'react';
 
-export interface TextareaProps {
+export type TextareaProps = {
   ref?: Ref<HTMLTextAreaElement>;
   className?: string;
   id?: string;
@@ -26,10 +26,10 @@ export interface TextareaProps {
   onChange?: ChangeEventHandler<HTMLTextAreaElement>;
   'aria-label'?: string;
   'aria-describedby'?: string;
-}
+};
 
 // Forward the ref so callers can focus the native textarea.
-const Textarea = ({
+const Textarea: FC<TextareaProps> = ({
   ref,
   className,
   id,
@@ -53,7 +53,7 @@ const Textarea = ({
   onChange,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
-}: TextareaProps) => {
+}) => {
   return (
     <textarea
       ref={ref}

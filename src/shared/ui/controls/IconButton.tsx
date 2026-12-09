@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type FC, type ReactNode } from 'react';
 
 import Button, { type ButtonProps } from './Button';
 
@@ -19,7 +19,7 @@ type IconButtonProps = Pick<
 };
 
 // Keeps icon-only actions named. A caller can supply its own style for compact controls.
-const IconButton = ({
+const IconButton: FC<IconButtonProps> = ({
   ref,
   className = 'icon-button',
   label,
@@ -31,7 +31,7 @@ const IconButton = ({
   'aria-expanded': ariaExpanded,
   'aria-haspopup': ariaHasPopup,
   'aria-pressed': ariaPressed,
-}: IconButtonProps) => {
+}) => {
   return (
     <Button
       ref={ref}

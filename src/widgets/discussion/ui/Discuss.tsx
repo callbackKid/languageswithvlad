@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Bank } from '@/entities/lesson';
 import { api, ApiError } from '@/shared/api';
@@ -22,14 +22,14 @@ import { type Discussion } from '../model/types';
 import styles from './Discuss.module.css';
 import DiscussionView from './DiscussionView';
 
-interface Choice {
+type Choice = {
   language: Language;
   level: string;
   topic: string;
   customTopic: string;
   grammar: string;
   customGrammar: string;
-}
+};
 
 const DEFAULT_CHOICE: Choice = {
   language: 'fr',
@@ -40,18 +40,7 @@ const DEFAULT_CHOICE: Choice = {
   customGrammar: '',
 };
 
-const TopicSelect = ({
-  label,
-  options,
-  extra,
-  value,
-  custom,
-  noneLabel,
-  allowCustom = true,
-  dimmed = false,
-  onChange,
-  onCustom,
-}: {
+type TopicSelectProps = {
   label: string;
   options: string[];
   extra?: { label: string; options: string[] };
@@ -62,6 +51,19 @@ const TopicSelect = ({
   dimmed?: boolean;
   onChange: (value: string) => void;
   onCustom: (value: string) => void;
+};
+
+const TopicSelect: FC<TopicSelectProps> = ({
+  label,
+  options,
+  extra,
+  value,
+  custom,
+  noneLabel,
+  allowCustom = true,
+  dimmed = false,
+  onChange,
+  onCustom,
 }) => {
   const { t } = useTranslation(talk);
   return (
@@ -98,17 +100,15 @@ const TopicSelect = ({
   );
 };
 
-/** A discussion question for the start of a lesson: chosen level, vocabulary topic and grammar
-    point. Embedded, it leaves out the page heading: lesson mode shows it in a card of its own. */
-const Discuss = ({
-  bank,
-  hasClaude,
-  embedded = false,
-}: {
+type DiscussProps = {
   bank: Bank;
   hasClaude: boolean;
   embedded?: boolean;
-}) => {
+};
+
+/** A discussion question for the start of a lesson: chosen level, vocabulary topic and grammar
+    point. Embedded, it leaves out the page heading: lesson mode shows it in a card of its own. */
+const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
   const { t, language: uiLanguage } = useTranslation(talk);
   const commonText = useTranslation(common);
   const names = useTranslation(learning);

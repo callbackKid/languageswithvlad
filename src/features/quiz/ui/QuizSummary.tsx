@@ -1,28 +1,26 @@
+import type { FC } from 'react';
+
 import { type Language } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
 import styles from './WordQuiz.module.css';
 
-export interface MissedQuizItem {
+export type MissedQuizItem = {
   asked: string;
   answer: string;
   language: Language;
-}
+};
 
-const QuizSummary = ({
-  score,
-  total,
-  missed,
-  review,
-  onNextRound,
-}: {
+type QuizSummaryProps = {
   score: number;
   total: number;
   missed: MissedQuizItem[];
   review?: { title: string; none: string };
   onNextRound: () => void;
-}) => {
+};
+
+const QuizSummary: FC<QuizSummaryProps> = ({ score, total, missed, review, onNextRound }) => {
   const { t } = useTranslation(common);
   const { t: tx } = useTranslation(exercises);
 

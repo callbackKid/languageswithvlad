@@ -4,12 +4,13 @@ import {
   type AriaAttributes,
   type AriaRole,
   type ChangeEventHandler,
+  type FC,
   type FocusEventHandler,
   type ReactNode,
   type Ref,
 } from 'react';
 
-export interface SelectProps {
+export type SelectProps = {
   ref?: Ref<HTMLSelectElement>;
   children?: ReactNode;
   className?: string;
@@ -36,10 +37,10 @@ export interface SelectProps {
   'data-tooltip'?: string;
   'aria-live'?: AriaAttributes['aria-live'];
   'aria-errormessage'?: string;
-}
+};
 
 // Forward the ref to the native select so callers can focus or inspect the field.
-const Select = ({
+const Select: FC<SelectProps> = ({
   ref,
   children,
   className,
@@ -66,7 +67,7 @@ const Select = ({
   'data-tooltip': tooltip,
   'aria-live': ariaLive,
   'aria-errormessage': ariaErrorMessage,
-}: SelectProps) => {
+}) => {
   return (
     <select
       ref={ref}

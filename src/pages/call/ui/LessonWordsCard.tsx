@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { type Bank, type Lesson, keyWordsFirst } from '@/entities/lesson';
 import { lessonPath, useTranslationLanguage } from '@/shared/config';
 import { call, useTranslation } from '@/shared/i18n';
@@ -8,7 +10,12 @@ import { KeyBadge } from '@/widgets/word-list';
 
 import styles from './LessonWordsCard.module.css';
 
-const LessonWordsCard = ({ bank, lesson }: { bank: Bank; lesson: Lesson | null }) => {
+type LessonWordsCardProps = {
+  bank: Bank;
+  lesson: Lesson | null;
+};
+
+const LessonWordsCard: FC<LessonWordsCardProps> = ({ bank, lesson }) => {
   const { t } = useTranslation(call);
   const translationOf = useTranslationLanguage();
   const words = keyWordsFirst(

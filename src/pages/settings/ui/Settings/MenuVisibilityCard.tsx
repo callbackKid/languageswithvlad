@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { ALWAYS_SHOWN, SECTIONS, updateSettings, useSettings } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { Input } from '@/shared/ui/controls';
@@ -5,7 +7,7 @@ import { Input } from '@/shared/ui/controls';
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
-const MenuVisibilityCard = () => {
+const MenuVisibilityCard: FC = () => {
   const { t } = useTranslation(settingsText);
   const sectionNames = useTranslation(app);
   const settings = useSettings();

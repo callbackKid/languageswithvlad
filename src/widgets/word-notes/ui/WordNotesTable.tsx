@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { type PhotoItem, type Word } from '@/entities/word';
 import { Star } from '@/features/star-word';
 import { useTranslationLanguage } from '@/shared/config';
@@ -16,14 +18,13 @@ const asWord = (item: PhotoItem): Word => ({
   language: item.language ?? 'fr',
 });
 
-const WordNotesTable = ({
-  items,
-  firstColumn,
-}: {
+type WordNotesTableProps = {
   items: PhotoItem[];
   // the heading of the first column: "Underlined", "Word or phrase"
   firstColumn: string;
-}) => {
+};
+
+const WordNotesTable: FC<WordNotesTableProps> = ({ items, firstColumn }) => {
   const { t } = useTranslation(paper);
   const translationOf = useTranslationLanguage();
   return (

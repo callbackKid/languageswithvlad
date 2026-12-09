@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { type FC, useId, useState } from 'react';
 
 import {
   UI_LANGUAGES,
@@ -12,17 +12,19 @@ import {
 import { Select } from './controls';
 import styles from './LanguagePicker.module.css';
 
-// The same picker is used before connecting a document and in Settings.
-const LanguagePicker = ({
-  id,
-  className = styles['language-picker'],
-  errorClassName,
-  showTooltip = true,
-}: {
+type LanguagePickerProps = {
   id?: string;
   className?: string;
   errorClassName?: string;
   showTooltip?: boolean;
+};
+
+// The same picker is used before connecting a document and in Settings.
+const LanguagePicker: FC<LanguagePickerProps> = ({
+  id,
+  className = styles['language-picker'],
+  errorClassName,
+  showTooltip = true,
 }) => {
   const { t, language } = useTranslation(app);
   const commonText = useTranslation(common);

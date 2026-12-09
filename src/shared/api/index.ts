@@ -15,7 +15,7 @@ import { type BoardServer } from './boardSync';
 export * from './boardSync';
 
 export type FeedbackKind = 'bug' | 'idea' | 'other';
-export interface FeedbackReport {
+export type FeedbackReport = {
   kind: FeedbackKind;
   message: string;
   // how to reach the student: a name, Telegram or email; optional
@@ -26,7 +26,7 @@ export interface FeedbackReport {
   docTitle: string;
   browser: string;
   sentAt: string;
-}
+};
 
 export class ApiError extends Error {
   constructor(
@@ -174,7 +174,7 @@ const analyzeOnce = (body: string, fresh: boolean): Promise<unknown> => {
   return pending;
 };
 
-interface Health {
+type Health = {
   needsCode: boolean;
   // a teacher code is set up on the server
   teacherCode?: boolean;
@@ -188,7 +188,7 @@ interface Health {
   jitsi?: string | null;
   notion?: boolean;
   board?: BoardServer | null;
-}
+};
 
 // The parts of a book page a lesson can take; keep in step with BOOK_PARTS in api/_lib/prompts.ts.
 export const BOOK_PARTS = ['exercises', 'text', 'grammar'] as const;

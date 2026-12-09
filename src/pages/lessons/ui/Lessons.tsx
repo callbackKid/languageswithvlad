@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { homeworkKey, homeworkLeft, loadDone, useHomeworkDone } from '@/entities/homework';
 import { type Bank, type Lesson } from '@/entities/lesson';
@@ -28,7 +28,11 @@ const FOLD_ICONS = {
   row: { open: 'M4 10l4-4 4 4', folded: 'M4 6l4 4 4-4' },
 } as const;
 
-const ListIcon = ({ path }: { path: string }) => {
+type ListIconProps = {
+  path: string;
+};
+
+const ListIcon: FC<ListIconProps> = ({ path }) => {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
       <path
@@ -43,16 +47,7 @@ const ListIcon = ({ path }: { path: string }) => {
   );
 };
 
-const Lessons = ({
-  tab,
-  lessons,
-  lesson,
-  missedLesson,
-  bank,
-  docId,
-  hasClaude,
-  canWrite,
-}: {
+type LessonsProps = {
   tab: 'lessons' | 'practice';
   lessons: Lesson[];
   // the lesson in the address, or the newest one
@@ -63,6 +58,17 @@ const Lessons = ({
   docId: string;
   hasClaude: boolean;
   canWrite: boolean;
+};
+
+const Lessons: FC<LessonsProps> = ({
+  tab,
+  lessons,
+  lesson,
+  missedLesson,
+  bank,
+  docId,
+  hasClaude,
+  canWrite,
 }) => {
   const { t, locale } = useTranslation(app);
   const shortDateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });

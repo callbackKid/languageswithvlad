@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import {
   type GrammarRule,
@@ -18,16 +18,7 @@ import WaitingFact from '@/shared/ui/WaitingFact';
 
 import { phoneticsKey, readPhonetics } from '../model/phonetics';
 
-/** The lesson's pronunciation points (sounds, reading rules, liaison, stress), each explained like
-    a grammar rule with a round of questions. Read by Claude the first time the tab opens, apart
-    from the Grammar tab's reading, and kept for this lesson text and interface language. */
-const PhoneticsTab = ({
-  body,
-  hash,
-  language,
-  hasClaude,
-  onRead,
-}: {
+type PhoneticsTabProps = {
   body: string;
   hash: string;
   // the language the lesson teaches, while Claude's answer hasn't said it yet
@@ -35,7 +26,12 @@ const PhoneticsTab = ({
   hasClaude: boolean;
   // told how many points Claude found, when the reading arrives (the tab's count)
   onRead?: (count: number) => void;
-}) => {
+};
+
+/** The lesson's pronunciation points (sounds, reading rules, liaison, stress), each explained like
+    a grammar rule with a round of questions. Read by Claude the first time the tab opens, apart
+    from the Grammar tab's reading, and kept for this lesson text and interface language. */
+const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, hash, language, hasClaude, onRead }) => {
   const { t, language: uiLanguage } = useTranslation(paper);
   const commonText = useTranslation(common);
   const storageKey = phoneticsKey(hash, uiLanguage);

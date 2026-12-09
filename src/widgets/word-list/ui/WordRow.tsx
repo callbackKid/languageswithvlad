@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import {
   type Word,
   LEARNED_STREAK,
@@ -14,8 +16,12 @@ import Speak from '@/shared/ui/Speak';
 import KeyBadge from './KeyBadge';
 import styles from './WordsTab.module.css';
 
+type LearnProgressProps = {
+  word: Word;
+};
+
 // How close a word on Words to learn is to leaving it: ●●○ for 2 right answers in a row of the 3 needed.
-const LearnProgress = ({ word }: { word: Word }) => {
+const LearnProgress: FC<LearnProgressProps> = ({ word }) => {
   const { t } = useTranslation(exercises);
   const identity = wordKey(word.fr);
   const streak = useProgressValue(({ words }) =>
@@ -29,18 +35,7 @@ const LearnProgress = ({ word }: { word: Word }) => {
   );
 };
 
-const WordRow = ({
-  word,
-  picked,
-  translationLanguage,
-  showProgress,
-  canRemove,
-  isRemoving,
-  onToggle,
-  onToggleRemove,
-  onConfirmRemove,
-  onCancelRemove,
-}: {
+type WordRowProps = {
   word: Word;
   picked: boolean;
   translationLanguage: UiLanguage;
@@ -51,6 +46,19 @@ const WordRow = ({
   onToggleRemove: () => void;
   onConfirmRemove: () => void;
   onCancelRemove: () => void;
+};
+
+const WordRow: FC<WordRowProps> = ({
+  word,
+  picked,
+  translationLanguage,
+  showProgress,
+  canRemove,
+  isRemoving,
+  onToggle,
+  onToggleRemove,
+  onConfirmRemove,
+  onCancelRemove,
 }) => {
   const { t } = useTranslation(exercises);
 

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import styles from './TooltipLayer.module.css';
 
@@ -11,12 +11,12 @@ const HOVER_DELAY = 350;
 // space between the element and the bubble, and between the bubble and the screen's edge
 const GAP = 8;
 
-interface Shown {
+type Shown = {
   text: string;
   anchor: DOMRect;
-}
+};
 
-const TooltipLayer = () => {
+const TooltipLayer: FC = () => {
   const [shown, setShown] = useState<Shown | null>(null);
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
   const bubble = useRef<HTMLDivElement>(null);

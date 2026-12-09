@@ -8,12 +8,12 @@ import { load, remove, save } from '@/shared/lib/storage';
 
 const KEY = 'teacherCode';
 
-export interface TeacherState {
+export type TeacherState = {
   // the server has a teacher code set up, so Settings can offer to enter it
   available: boolean;
   // this device holds the right code
   isTeacher: boolean;
-}
+};
 
 const stored = load<unknown>(KEY);
 let code: string | null = typeof stored === 'string' && stored ? stored : null;

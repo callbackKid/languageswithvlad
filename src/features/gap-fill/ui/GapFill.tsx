@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { keyWordsFirst } from '@/entities/lesson';
 import { type Word, recordWord } from '@/entities/word';
@@ -14,17 +14,14 @@ import { normalizeGaps } from '../model/normalize';
 import { type GapItem } from '../model/types';
 import styles from './GapFill.module.css';
 
-const GapFill = ({
-  words,
-  onClose,
-  onRestart,
-  onRoundEnd,
-}: {
+type GapFillProps = {
   words: Word[];
   onClose: () => void;
   onRestart: () => void;
   onRoundEnd?: () => void;
-}) => {
+};
+
+const GapFill: FC<GapFillProps> = ({ words, onClose, onRestart, onRoundEnd }) => {
   const { t, rich } = useTranslation(exercises);
   // Asked for once, with the words the exercise started with: the parent may hand over a new
   // list while it runs (another lesson finishes preparing), and that must not restart it or
@@ -61,19 +58,7 @@ const GapFill = ({
 
 export default GapFill;
 
-/** A round of gap sentences: pick the right answer for each, then see the score. The
-    sentences are loaded once, when the round starts; a new round remounts it. */
-export const GapRound = ({
-  title,
-  language,
-  waiting,
-  load,
-  onAnswer,
-  explain,
-  onClose,
-  onRestart,
-  onRoundEnd,
-}: {
+type GapRoundProps = {
   title: string;
   language: Language;
   waiting: string;
@@ -84,6 +69,20 @@ export const GapRound = ({
   onClose: () => void;
   onRestart: () => void;
   onRoundEnd?: () => void;
+};
+
+/** A round of gap sentences: pick the right answer for each, then see the score. The
+    sentences are loaded once, when the round starts; a new round remounts it. */
+export const GapRound: FC<GapRoundProps> = ({
+  title,
+  language,
+  waiting,
+  load,
+  onAnswer,
+  explain,
+  onClose,
+  onRestart,
+  onRoundEnd,
 }) => {
   const { t } = useTranslation(exercises);
   const commonText = useTranslation(common);

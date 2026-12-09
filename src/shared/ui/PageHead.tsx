@@ -1,23 +1,20 @@
-import type { ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 
 import { type GuideId } from '@/shared/config';
 
 import HelpLink from './HelpLink';
 import styles from './PageHead.module.css';
 
-/** A page's title and intro; with a guide, a "?" beside the title opens its Tutorial card. aside
-    sits on the right of them on a wide screen and under them on a phone (lesson mode's call). */
-const PageHead = ({
-  title,
-  guide,
-  aside,
-  children,
-}: {
+type PageHeadProps = {
   title: string;
   guide?: GuideId;
   aside?: ReactNode;
   children?: ReactNode;
-}) => {
+};
+
+/** A page's title and intro; with a guide, a "?" beside the title opens its Tutorial card. aside
+    sits on the right of them on a wide screen and under them on a phone (lesson mode's call). */
+const PageHead: FC<PageHeadProps> = ({ title, guide, aside, children }) => {
   const heading = (
     <>
       <div className="title-row">

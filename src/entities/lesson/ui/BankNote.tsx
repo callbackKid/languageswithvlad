@@ -1,9 +1,15 @@
+import type { FC } from 'react';
+
 import { common, useTranslation } from '@/shared/i18n';
 
 import { type Bank } from '../model/bank';
 
+type BankNoteProps = {
+  bank: Bank;
+};
+
 // Says when some lessons aren't in the cross-lesson pages yet: still preparing, failed, or never opened.
-const BankNote = ({ bank }: { bank: Bank }) => {
+const BankNote: FC<BankNoteProps> = ({ bank }) => {
   const { t } = useTranslation(common);
   if (bank.pending) {
     return (

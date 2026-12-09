@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Lesson, languageOfLesson } from '@/entities/lesson';
 import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
@@ -12,15 +12,13 @@ import { Textarea } from '@/shared/ui/controls';
 
 import styles from './HomeworkNotesCard.module.css';
 
-const HomeworkNotesCard = ({
-  docId,
-  target,
-  lessons,
-}: {
+type HomeworkNotesCardProps = {
   docId: string;
   target: DocTarget;
   lessons: Lesson[];
-}) => {
+};
+
+const HomeworkNotesCard: FC<HomeworkNotesCardProps> = ({ docId, target, lessons }) => {
   const { t } = useTranslation(call);
   const storageKey = `call-homework:${docId}:${dayKey(new Date())}`;
   const [text, setText] = useState(() => loadText(storageKey) ?? '');

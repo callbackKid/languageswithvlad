@@ -1,15 +1,15 @@
 import './Note.css';
 
-import { type HTMLAttributes, type ReactNode } from 'react';
+import { type FC, type HTMLAttributes, type ReactNode } from 'react';
 
 export type NoteTone = 'info' | 'warn' | 'err';
 
-export interface NoteProps extends HTMLAttributes<HTMLDivElement> {
+export type NoteProps = {
   tone?: NoteTone;
   children: ReactNode;
-}
+} & HTMLAttributes<HTMLDivElement>;
 
-const Note = ({ tone = 'info', className, children, ...rest }: NoteProps) => (
+const Note: FC<NoteProps> = ({ tone = 'info', className, children, ...rest }) => (
   <div className={['note', tone, className].filter(Boolean).join(' ')} {...rest}>
     {children}
   </div>

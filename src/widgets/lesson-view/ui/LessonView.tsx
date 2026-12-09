@@ -1,4 +1,4 @@
-import { type ReactNode, Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type ReactNode, Fragment, useEffect, useMemo, useRef, useState } from 'react';
 
 import { homeworkItems, homeworkKey } from '@/entities/homework';
 import {
@@ -40,22 +40,14 @@ import PhoneticsTab from './PhoneticsTab';
 type Tab = LessonTab;
 const EXTRA_TABS: Tab[] = ['grammar', 'homework', 'book'];
 
-export interface LessonWordsProps {
+export type LessonWordsProps = {
   analysis: Analysis;
   hasClaude: boolean;
   lessonKey: string;
   onRefresh?: () => void;
-}
+};
 
-const LessonView = ({
-  lesson,
-  docId,
-  hasClaude,
-  docWriter,
-  onAnalysis,
-  isNewest = false,
-  renderWords,
-}: {
+type LessonViewProps = {
   lesson: Lesson;
   docId: string;
   hasClaude: boolean;
@@ -64,6 +56,16 @@ const LessonView = ({
   isNewest?: boolean;
   // Provided by the page because FSD forbids one widget (lesson-view) from importing another (word-list).
   renderWords: (props: LessonWordsProps) => ReactNode;
+};
+
+const LessonView: FC<LessonViewProps> = ({
+  lesson,
+  docId,
+  hasClaude,
+  docWriter,
+  onAnalysis,
+  isNewest = false,
+  renderWords,
 }) => {
   const { t, locale, language: uiLanguage } = useTranslation(paper);
   const commonText = useTranslation(common);

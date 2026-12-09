@@ -337,7 +337,7 @@ Leave out exercise instructions, answer keys, page numbers, headers and anything
 Reply with only a JSON object: {"title": string, "text": string}. title is the chapter's topic in English, at most 6 words; text is the notes.`;
 };
 
-export interface DiscussionRequest {
+export type DiscussionRequest = {
   language: LearnLanguage;
   level: string;
   topic: string;
@@ -346,7 +346,7 @@ export interface DiscussionRequest {
   explainIn: ExplainLanguage;
   // the translations: the question's, the vocabulary's and the rule's examples
   translateTo: ExplainLanguage;
-}
+};
 
 const EXPLAIN_NAMES = {
   en: 'English',
@@ -366,10 +366,10 @@ export const asExplainLanguage = (value: unknown): ExplainLanguage =>
 
 /** The language translations are written in, and the one used instead for a text in that very
     language (a lesson of French when translations are in French). */
-export interface TranslationRequest {
+export type TranslationRequest = {
   language: ExplainLanguage;
   fallback: ExplainLanguage;
-}
+};
 // The fields a request sends for it; Russian when they are missing (an older tab).
 export const asTranslationRequest = (body: unknown): TranslationRequest => {
   const fields = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
@@ -522,7 +522,7 @@ Reply with only a JSON object: {"title": string, "questions": [{"type": "choice"
 - heard is true only for a question that asks which word was heard: its say is the answer, its prompt doesn't show it, and its options sound clearly different from each other (never homophones such as vert, verre, vers). At most a third of the questions are of this kind.`;
 };
 
-export interface GrammarPracticeRequest {
+export type GrammarPracticeRequest = {
   language: LearnLanguage;
   level: string;
   title: string;
@@ -532,7 +532,7 @@ export interface GrammarPracticeRequest {
   explainIn: ExplainLanguage;
   // the sentences' translations
   translateTo: ExplainLanguage;
-}
+};
 
 export const grammarPracticePrompt = ({
   language,

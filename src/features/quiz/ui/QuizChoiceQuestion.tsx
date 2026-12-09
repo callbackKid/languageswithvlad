@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { type QuizItem } from '@/entities/lesson';
 import { Transcription } from '@/entities/word';
 import { type Language, useTranslationLanguage } from '@/shared/config';
@@ -9,20 +11,22 @@ import { type QuizResult } from './QuizFeedback';
 
 type ChoiceQuizItem = Extract<QuizItem, { kind: 'pick-ru' | 'pick-fr' | 'gap' }>;
 
-const QuizChoiceQuestion = ({
-  question,
-  language,
-  rightAnswer,
-  picked,
-  result,
-  onPick,
-}: {
+type QuizChoiceQuestionProps = {
   question: ChoiceQuizItem;
   language: Language;
   rightAnswer: string;
   picked: string | null;
   result: QuizResult | null;
   onPick: (choice: string) => void;
+};
+
+const QuizChoiceQuestion: FC<QuizChoiceQuestionProps> = ({
+  question,
+  language,
+  rightAnswer,
+  picked,
+  result,
+  onPick,
 }) => {
   const { t: tx } = useTranslation(exercises);
   const names = useTranslation(learning);

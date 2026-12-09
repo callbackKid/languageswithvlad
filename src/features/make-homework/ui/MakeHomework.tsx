@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
 import { type Word } from '@/entities/word';
@@ -39,22 +39,24 @@ const SENTENCE_COUNTS = Array.from(
   (_empty, position) => MIN_TRANSLATE_SENTENCES + position
 );
 
-/** "Make homework with Claude": a Devoirs: block from the lesson's words and grammar, key words
-    first, checked and edited by the teacher, then written under the lesson in the document. */
-const MakeHomework = ({
-  lesson,
-  words,
-  language,
-  docId,
-  docWriter,
-  hasClaude,
-}: {
+type MakeHomeworkProps = {
   lesson: Lesson;
   words: Word[];
   language: Language;
   docId: string;
   docWriter: boolean;
   hasClaude: boolean;
+};
+
+/** "Make homework with Claude": a Devoirs: block from the lesson's words and grammar, key words
+    first, checked and edited by the teacher, then written under the lesson in the document. */
+const MakeHomework: FC<MakeHomeworkProps> = ({
+  lesson,
+  words,
+  language,
+  docId,
+  docWriter,
+  hasClaude,
 }) => {
   const { t } = useTranslation(homeworkText);
   const commonText = useTranslation(common);

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { type FormQuestion, verbForms } from '@/entities/lesson';
 import { type Conjugation } from '@/entities/verb';
@@ -14,13 +14,12 @@ const makeQuiz = (conjugations: Conjugation[]): FormQuestion[] => {
   return shuffle(conjugations.flatMap((conjugation) => verbForms(conjugation))).slice(0, 10);
 };
 
-const VerbQuiz = ({
-  conjugations,
-  onClose,
-}: {
+type VerbQuizProps = {
   conjugations: Conjugation[];
   onClose: () => void;
-}) => {
+};
+
+const VerbQuiz: FC<VerbQuizProps> = ({ conjugations, onClose }) => {
   const { t } = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [questions, setQuestions] = useState(() => makeQuiz(conjugations));

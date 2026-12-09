@@ -1,12 +1,19 @@
 import './ConjugationTable.css';
 
+import type { FC } from 'react';
+
 import { type Language } from '@/shared/config';
 import { keepBracketsTogether } from '@/shared/lib/util';
 import Speak from '@/shared/ui/Speak';
 
 import { type Form } from '../model/types';
 
-const ConjugationTable = ({ rows, language }: { rows: Form[]; language: Language }) => {
+type ConjugationTableProps = {
+  rows: Form[];
+  language: Language;
+};
+
+const ConjugationTable: FC<ConjugationTableProps> = ({ rows, language }) => {
   return (
     <table className="conj" lang={language}>
       <tbody>

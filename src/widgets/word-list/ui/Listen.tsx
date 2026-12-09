@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { type Word } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
@@ -11,9 +11,14 @@ import ExerciseHead from '@/shared/ui/ExerciseHead';
 import { type ListenPause, LISTEN_PAUSES, readListenPause, saveListenPause } from '../model/listen';
 import styles from './Listen.module.css';
 
+type ListenProps = {
+  words: Word[];
+  onClose: () => void;
+};
+
 /** The ticked words read aloud one by one: the word in the language learned, a pause to say it
     back, its translation, another pause, then the next word. Nothing is graded. */
-const Listen = ({ words, onClose }: { words: Word[]; onClose: () => void }) => {
+const Listen: FC<ListenProps> = ({ words, onClose }) => {
   const { t } = useTranslation(exercises);
   const commonText = useTranslation(common);
   const translationOf = useTranslationLanguage();

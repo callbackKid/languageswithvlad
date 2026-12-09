@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import {
   type Bank,
@@ -19,20 +19,16 @@ import styles from './HomeLessonCards.module.css';
 // How long before a lesson the round is offered.
 const AHEAD = 24 * 60 * 60 * 1000;
 
-const PrepareCard = ({
-  lesson,
-  docText,
-  bank,
-  hasClaude,
-  docId,
-}: {
+type PrepareCardProps = {
   // the newest lesson in the document: the one before the next
   lesson: Lesson;
   docText: string;
   bank: Bank;
   hasClaude: boolean;
   docId: string;
-}) => {
+};
+
+const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, docId }) => {
   const { t, locale } = useTranslation(homeCards);
   const [revising, setRevising] = useState(false);
   const next = parseNextLesson(docText);

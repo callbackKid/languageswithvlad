@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 
 import { type Bank, type Lesson, BankNote } from '@/entities/lesson';
 import { isLearned, MistakeList, topMistakes, useProgress, wordKey } from '@/entities/word';
@@ -18,7 +18,13 @@ const asKind = (kind: string): Kind => (KINDS.includes(kind as Kind) ? (kind as 
 
 const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
 
-const Meter = ({ value, max, label }: { value: number; max: number; label: string }) => {
+type MeterProps = {
+  value: number;
+  max: number;
+  label: string;
+};
+
+const Meter: FC<MeterProps> = ({ value, max, label }) => {
   const { t } = useTranslation(pages);
   const share = percent(value, max);
   return (
@@ -36,12 +42,12 @@ const Meter = ({ value, max, label }: { value: number; max: number; label: strin
   );
 };
 
-interface Row {
+type Row = {
   id: string;
   name: string;
   right: number;
   total: number;
-}
+};
 const addTo = (
   rowsById: Map<string, Row>,
   id: string,
@@ -60,7 +66,12 @@ const weakest = (rowsById: Map<string, Row>) =>
     .filter((row) => row.total >= MIN_ANSWERS)
     .sort((first, second) => first.right / first.total - second.right / second.total);
 
-const RankList = ({ title, rows }: { title: string; rows: Row[] }) => {
+type RankListProps = {
+  title: string;
+  rows: Row[];
+};
+
+const RankList: FC<RankListProps> = ({ title, rows }) => {
   const { t } = useTranslation(pages);
   if (!rows.length) {
     return null;
@@ -88,17 +99,14 @@ const RankList = ({ title, rows }: { title: string; rows: Row[] }) => {
   );
 };
 
-const Stats = ({
-  bank,
-  lessons,
-  docId,
-  canWrite,
-}: {
+type StatsProps = {
   bank: Bank;
   lessons: Lesson[];
   docId: string;
   canWrite: boolean;
-}) => {
+};
+
+const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
   const { t, language: uiLanguage } = useTranslation(pages);
   const progress = useProgress();
   const settings = useSettings();

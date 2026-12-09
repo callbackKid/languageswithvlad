@@ -1,20 +1,24 @@
+import type { FC } from 'react';
+
 import { common, paper, useTranslation } from '@/shared/i18n';
 import { Button, Note, Textarea } from '@/shared/ui/controls';
 
 import styles from './HandwrittenNotes.module.css';
 
-const TranscriptDraftEditor = ({
-  source,
-  draft,
-  onDraftChange,
-  onSave,
-  onCancel,
-}: {
+type TranscriptDraftEditorProps = {
   source: 'handwritten' | 'textbook';
   draft: string;
   onDraftChange: (next: string) => void;
   onSave: () => void;
   onCancel: () => void;
+};
+
+const TranscriptDraftEditor: FC<TranscriptDraftEditorProps> = ({
+  source,
+  draft,
+  onDraftChange,
+  onSave,
+  onCancel,
 }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);

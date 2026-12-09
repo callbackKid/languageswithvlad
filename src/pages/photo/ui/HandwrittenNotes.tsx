@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
 import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
@@ -33,12 +33,12 @@ const MAX_PAGES = 10;
 // smaller than for a book page: several pages have to fit in one upload
 const MAX_SIDE = 1600;
 
-interface HandwrittenLesson {
+type HandwrittenLesson = {
   id: string;
   title: string;
   text: string;
   at: number;
-}
+};
 
 const toLesson = (
   entry: HandwrittenLesson,
@@ -55,15 +55,13 @@ const toLesson = (
   title: entry.title || `${name} ${position + 1}`,
 });
 
-const HandwrittenNotes = ({
-  hasClaude,
-  target,
-  source,
-}: {
+type HandwrittenNotesProps = {
   hasClaude: boolean;
   target: DocTarget;
   source: PaperSource;
-}) => {
+};
+
+const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
   const { storageKey } = SOURCES[source];

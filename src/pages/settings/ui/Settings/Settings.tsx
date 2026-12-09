@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import { useTranslation } from '@/shared/i18n';
 import PageHead from '@/shared/ui/PageHead';
 
@@ -11,7 +13,11 @@ import ProfileCard from './ProfileCard';
 import styles from './Settings.module.css';
 import TeacherCard from './TeacherCard';
 
-const Settings = ({ lessonDocument }: { lessonDocument: DocumentInfo }) => {
+type SettingsProps = {
+  lessonDocument: DocumentInfo;
+};
+
+const Settings: FC<SettingsProps> = ({ lessonDocument }) => {
   const { t } = useTranslation(settingsText);
 
   return (

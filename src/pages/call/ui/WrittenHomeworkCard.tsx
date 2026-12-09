@@ -1,3 +1,5 @@
+import type { FC } from 'react';
+
 import {
   type Writing,
   homeworkItems,
@@ -13,9 +15,14 @@ import CallCard from '@/shared/ui/CallCard';
 
 import styles from './WrittenHomeworkCard.module.css';
 
+type WrittenHomeworkCardProps = {
+  lesson: Lesson | null;
+  docId: string;
+};
+
 /** The student's answers to the previous lesson's written tasks, as Claude corrected them, for
     the teacher to go over on the shared screen. Kept on the student's device, so shown there. */
-const WrittenHomeworkCard = ({ lesson, docId }: { lesson: Lesson | null; docId: string }) => {
+const WrittenHomeworkCard: FC<WrittenHomeworkCardProps> = ({ lesson, docId }) => {
   const { t } = useTranslation(homeworkText);
   if (!lesson) {
     return null;

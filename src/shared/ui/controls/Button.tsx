@@ -1,13 +1,14 @@
 import {
   type AriaAttributes,
   type AriaRole,
+  type FC,
   type FocusEventHandler,
   type MouseEventHandler,
   type ReactNode,
   type Ref,
 } from 'react';
 
-export interface ButtonProps {
+export type ButtonProps = {
   ref?: Ref<HTMLButtonElement>;
   type?: 'button' | 'submit';
   variant?: 'primary' | 'ghost' | 'unstyled';
@@ -28,10 +29,10 @@ export interface ButtonProps {
   'aria-pressed'?: AriaAttributes['aria-pressed'];
   'aria-selected'?: AriaAttributes['aria-selected'];
   'data-tooltip'?: string;
-}
+};
 
 // Forward the ref to the native button so callers can move keyboard focus to it.
-const Button = ({
+const Button: FC<ButtonProps> = ({
   ref,
   type = 'button',
   variant,
@@ -52,7 +53,7 @@ const Button = ({
   'aria-pressed': ariaPressed,
   'aria-selected': ariaSelected,
   'data-tooltip': tooltip,
-}: ButtonProps) => {
+}) => {
   return (
     <button
       ref={ref}

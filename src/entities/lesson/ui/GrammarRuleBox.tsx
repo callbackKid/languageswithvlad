@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 
 import { Transcription } from '@/entities/word/@x/lesson';
 import { type Language } from '@/shared/config';
@@ -8,18 +8,7 @@ import Speak from '@/shared/ui/Speak';
 import { type GrammarRule } from '../model/types';
 import styles from './GrammarRuleBox.module.css';
 
-/** A grammar point explained: what it is, how it's formed, when it's used, examples and the usual
-    mistake. Folded away until opened; used in Discuss and in a lesson's Grammar and Phonetics tabs. */
-const GrammarRuleBox = ({
-  rule,
-  language,
-  label,
-  level = 3,
-  open = false,
-  translationLanguage,
-  formationLabel,
-  children,
-}: {
+type GrammarRuleBoxProps = {
   rule: GrammarRule;
   language: Language;
   // the line that opens it, which is also the rule's heading
@@ -33,6 +22,19 @@ const GrammarRuleBox = ({
   formationLabel?: string;
   // buttons under the explanation
   children?: ReactNode;
+};
+
+/** A grammar point explained: what it is, how it's formed, when it's used, examples and the usual
+    mistake. Folded away until opened; used in Discuss and in a lesson's Grammar and Phonetics tabs. */
+const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
+  rule,
+  language,
+  label,
+  level = 3,
+  open = false,
+  translationLanguage,
+  formationLabel,
+  children,
 }) => {
   const { t, language: uiLanguage } = useTranslation(talk);
   const Title = level === 2 ? 'h2' : 'h3';

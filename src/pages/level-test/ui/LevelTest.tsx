@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { type FC, useMemo, useState } from 'react';
 
 import { useSettings } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
@@ -35,9 +35,13 @@ type View =
   | { screen: 'running'; kind: TestKind }
   | { screen: 'report'; kind: TestKind };
 
+type LevelTestProps = {
+  standalone?: boolean;
+};
+
 /** French A1–B1 diagnostic tests (Grammar and Vocabulary, 45 mixed questions each). Works inside
     the app and as a standalone direct link at /level-test without a connected document. */
-const LevelTest = ({ standalone = false }: { standalone?: boolean }) => {
+const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
   const { t } = useTranslation(levelTest);
   const settings = useSettings();
 

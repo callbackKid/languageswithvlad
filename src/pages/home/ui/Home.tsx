@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { type FC, lazy, Suspense } from 'react';
 
 import { findHomework } from '@/entities/homework';
 import {
@@ -27,21 +27,16 @@ const CrosswordWidget = lazy(() =>
 const ROUND = 10;
 const FORMS = 2;
 
-const Home = ({
-  bank,
-  lessons,
-  hasClaude,
-  docId,
-  docText,
-  canWrite,
-}: {
+type HomeProps = {
   bank: Bank;
   lessons: Lesson[];
   hasClaude: boolean;
   docId: string;
   docText: string;
   canWrite: boolean;
-}) => {
+};
+
+const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrite }) => {
   const { t } = useTranslation(pages);
   const progress = useProgress();
   const { dailyGoal } = useSettings();

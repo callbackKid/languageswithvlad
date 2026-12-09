@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useState } from 'react';
 
 import { type Language } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
@@ -28,13 +28,12 @@ const LABELS: Record<Language, string> = {
   it: 'Lo sapevi?',
 };
 
-const WaitingFact = ({
-  children,
-  language = 'fr',
-}: {
+type WaitingFactProps = {
   children: ReactNode;
   language?: Language;
-}) => {
+};
+
+const WaitingFact: FC<WaitingFactProps> = ({ children, language = 'fr' }) => {
   const { t, language: uiLanguage } = useTranslation(common);
   const [factsByLanguage, setFactsByLanguage] = useState<Record<Language, Fact[]> | null>(
     loadedFacts

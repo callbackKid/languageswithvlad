@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Bank, type FormQuestion, buildQuiz } from '@/entities/lesson';
 import { MistakeList, statWord, topMistakes, useProgress } from '@/entities/word';
@@ -11,7 +11,11 @@ import PageHead from '@/shared/ui/PageHead';
 
 import styles from './Mistakes.module.css';
 
-const Mistakes = ({ bank }: { bank: Bank }) => {
+type MistakesProps = {
+  bank: Bank;
+};
+
+const Mistakes: FC<MistakesProps> = ({ bank }) => {
   const { t } = useTranslation(pages);
   const progress = useProgress();
   const [isPractising, setPractising] = useState(false);

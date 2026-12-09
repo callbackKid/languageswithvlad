@@ -6,14 +6,14 @@ import { type UiLanguage } from '@/shared/i18n';
    will notice: the newest day goes first, and every text needs all seven interface languages. */
 
 export type NewsKind = 'new' | 'better' | 'fixed';
-export interface NewsItem {
+export type NewsItem = {
   kind: NewsKind;
   text: Record<UiLanguage, string>;
   // "teacher": about the teacher's tools, so only the teacher sees it
   audience?: 'teacher';
   // the learned languages it is about (German verb tables: ["de"]); left out when it is about all of them
   languages?: Language[];
-}
+};
 
 export const NEWS_TABS = ['new', 'fixed'] as const;
 export type NewsTab = (typeof NEWS_TABS)[number];
@@ -39,16 +39,28 @@ export const newsFor = (
     }))
     .filter((day) => day.items.length);
 };
-export interface NewsDay {
+export type NewsDay = {
   // YYYY-MM-DD
   date: string;
   items: NewsItem[];
-}
+};
 
 export const NEWS: NewsDay[] = [
   {
     date: LATEST_NEWS_DATE,
     items: [
+      {
+        kind: 'better',
+        text: {
+          en: 'Confirmation buttons now use clearer check and cancel icons.',
+          ru: 'На кнопках подтверждения теперь более чёткие значки галочки и отмены.',
+          fr: 'Les boutons de confirmation utilisent désormais des icônes de validation et d’annulation plus claires.',
+          de: 'Die Bestätigungsschaltflächen zeigen jetzt deutlichere Symbole zum Bestätigen und Abbrechen.',
+          es: 'Los botones de confirmación ahora tienen iconos más claros para confirmar y cancelar.',
+          pt: 'Os botões de confirmação têm agora ícones mais claros para confirmar e cancelar.',
+          it: 'I pulsanti di conferma ora hanno icone più chiare per confermare e annullare.',
+        },
+      },
       {
         kind: 'new',
         languages: ['fr'],

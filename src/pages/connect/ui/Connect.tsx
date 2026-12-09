@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { docIdFrom, sourceUrl } from '@/entities/lesson';
 import { app, common, useTranslation } from '@/shared/i18n';
@@ -6,15 +6,13 @@ import styles from '@/shared/ui/ConnectForm.module.css';
 import { Button, Input } from '@/shared/ui/controls';
 import LanguagePicker from '@/shared/ui/LanguagePicker';
 
-const Connect = ({
-  current,
-  onConnect,
-  onCancel,
-}: {
+type ConnectProps = {
   current: string | null;
   onConnect: (id: string) => void;
   onCancel?: () => void;
-}) => {
+};
+
+const Connect: FC<ConnectProps> = ({ current, onConnect, onCancel }) => {
   const { t, rich } = useTranslation(app);
   const commonText = useTranslation(common);
   const [value, setValue] = useState(current ? sourceUrl(current) : '');

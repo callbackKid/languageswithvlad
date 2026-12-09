@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { type Form } from '@/entities/verb';
 import { recordForm } from '@/entities/word';
@@ -10,21 +10,16 @@ import { Button, Input } from '@/shared/ui/controls';
 
 import styles from './VerbsTab.module.css';
 
-const VerbDrill = ({
-  inf,
-  tense,
-  language,
-  isNegative,
-  rows,
-  onStop,
-}: {
+type VerbDrillProps = {
   inf: string;
   tense: Tense;
   language: VerbLanguage;
   isNegative: boolean;
   rows: Form[];
   onStop: () => void;
-}) => {
+};
+
+const VerbDrill: FC<VerbDrillProps> = ({ inf, tense, language, isNegative, rows, onStop }) => {
   const { t } = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [values, setValues] = useState<string[]>(() => rows.map(() => ''));

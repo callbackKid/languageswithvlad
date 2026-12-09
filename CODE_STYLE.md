@@ -37,6 +37,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - No non-null `!` 🤖. Handle the missing case, or narrow with a check.
 - `as` only where a check on the same line or the line above proves it (`LEVELS.includes(level as Level) ? (level as Level) : …`).
 - Types are imported as types: `import type { Word }` or `import { type Word, LANGUAGES }` 🤖.
+- Use `type` aliases instead of interfaces 🤖. Interfaces are allowed only where TypeScript declaration merging is required, such as augmenting browser globals.
 - Unions of string literals instead of enums (`type Theme = 'system' | 'light' | 'dark'`) 🤖. When the values are also needed at runtime, derive the type from an `as const` array.
 - Exhaustive `switch` statements over union types (`@typescript-eslint/switch-exhaustiveness-check`) 🤖.
 - `===` and `!==`; `== null` is allowed for "null or undefined" 🤖.
@@ -60,7 +61,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - **Keep pages as thin orchestrators** (like `Mistakes.tsx` and `MyWords.tsx`): extract page/feature state into `model/` hooks, pure layout/domain logic into `lib/`, and distinct UI sections into their own component + `.module.css` files.
 - **Component size limits 🤖**: ESLint enforces `max-lines` (excluding blank lines and comments) at **180 lines** for `src/pages/**/*Page.tsx` and **330 lines** for all other `src/**/*.tsx` components; aim for ~200 lines or less when writing new components and avoid large inline `render*` helpers that belong in their own component file.
 - Function components, default-exported, one main component per file; a slice's `index.ts` exports it by name (`export { default as WordsTab } from './ui/WordsTab'`). Small helper components used only by it may live in the same file.
-- Type every function component with `FC<Props>`, importing `FC` as a type from React. Declare its props type separately above the component; shared shapes are exported interfaces. For components without props, use `FC`.
+- Type every function component with `FC<Props>`, importing `FC` as a type from React. Declare its props type separately above the component; export shared shapes. For components without props, use `FC`.
 - List the props a component accepts. Forward props by name and avoid catch-all `...props` spreads.
 - The rules of hooks and complete dependency lists 🤖. Don't silence `react-hooks/exhaustive-deps`: if an effect must not re-run for some value, read that value when it is needed (a ref, or `translator(messages)` for a text) instead of leaving it out of the list.
 - **Rendering and state updaters are pure.** No saving, no `URL.createObjectURL`, no requests inside `setState((previous) => …)` or in the component body: React may run them twice. Do the side effect next to the `setState` call or in an effect.

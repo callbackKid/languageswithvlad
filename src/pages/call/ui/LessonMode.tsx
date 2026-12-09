@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import {
   type Bank,
@@ -53,9 +53,13 @@ const TAB_KEY = 'call:tab';
 const utcDay = () => new Date().toISOString().slice(0, 10);
 const readCallTab = (): CallTab => CALL_TABS.find((tab) => tab === loadText(TAB_KEY)) ?? 'lesson';
 
+type ActivityPlaceProps = {
+  children: ReactNode;
+};
+
 /** Where the warm-up or the game opens: above the call, scrolled into view, since the button
     that opened it may be further down. */
-const ActivityPlace = ({ children }: { children: ReactNode }) => {
+const ActivityPlace: FC<ActivityPlaceProps> = ({ children }) => {
   const place = useRef<HTMLElement>(null);
   useEffect(() => {
     place.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -67,7 +71,12 @@ const ActivityPlace = ({ children }: { children: ReactNode }) => {
   );
 };
 
-const MakeExerciseCard = ({ bank, lesson }: { bank: Bank; lesson: Lesson | null }) => {
+type MakeExerciseCardProps = {
+  bank: Bank;
+  lesson: Lesson | null;
+};
+
+const MakeExerciseCard: FC<MakeExerciseCardProps> = ({ bank, lesson }) => {
   const { t } = useTranslation(makeExerciseText);
   const words = keyWordsFirst(lesson ? bank.words.filter((word) => word.lesson === lesson.key) : [])
     .map((word) => word.fr)
@@ -83,15 +92,13 @@ const MakeExerciseCard = ({ bank, lesson }: { bank: Bank; lesson: Lesson | null 
   );
 };
 
-const BookCard = ({
-  docId,
-  lesson,
-  canWrite,
-}: {
+type BookCardProps = {
   docId: string;
   lesson: Lesson;
   canWrite: boolean;
-}) => {
+};
+
+const BookCard: FC<BookCardProps> = ({ docId, lesson, canWrite }) => {
   const { t } = useTranslation(paper);
   const callText = useTranslation(call);
   return (
@@ -104,7 +111,12 @@ const BookCard = ({
   );
 };
 
-const DiscussCard = ({ bank, hasClaude }: { bank: Bank; hasClaude: boolean }) => {
+type DiscussCardProps = {
+  bank: Bank;
+  hasClaude: boolean;
+};
+
+const DiscussCard: FC<DiscussCardProps> = ({ bank, hasClaude }) => {
   const { t } = useTranslation(talk);
   return (
     <CallCard id="discuss" title={t('discussTitle')}>
@@ -113,7 +125,12 @@ const DiscussCard = ({ bank, hasClaude }: { bank: Bank; hasClaude: boolean }) =>
   );
 };
 
-const GameCard = ({ docId, onStart }: { docId: string; onStart: () => void }) => {
+type GameCardProps = {
+  docId: string;
+  onStart: () => void;
+};
+
+const GameCard: FC<GameCardProps> = ({ docId, onStart }) => {
   const { t } = useTranslation(game);
   return (
     <CallCard id="game" title={t('title')}>
@@ -128,15 +145,13 @@ const GameCard = ({ docId, onStart }: { docId: string; onStart: () => void }) =>
   );
 };
 
-const WarmUpCard = ({
-  lesson,
-  preparing,
-  onStart,
-}: {
+type WarmUpCardProps = {
   lesson: Lesson | null;
   preparing: boolean;
   onStart: () => void;
-}) => {
+};
+
+const WarmUpCard: FC<WarmUpCardProps> = ({ lesson, preparing, onStart }) => {
   const { t, locale } = useTranslation(call);
   const date = (value: Date) =>
     new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(value);
@@ -156,15 +171,13 @@ const WarmUpCard = ({
   );
 };
 
-const WarmUp = ({
-  bank,
-  lesson,
-  onClose,
-}: {
+type WarmUpProps = {
   bank: Bank;
   lesson: Lesson | null;
   onClose: () => void;
-}) => {
+};
+
+const WarmUp: FC<WarmUpProps> = ({ bank, lesson, onClose }) => {
   const { t } = useTranslation(call);
   return (
     <ActivityPlace>
@@ -180,17 +193,7 @@ const WarmUp = ({
   );
 };
 
-const LessonMode = ({
-  docText,
-  docId,
-  bank,
-  lessons,
-  target,
-  zoomReady,
-  jitsiAppId,
-  boardServer,
-  hasClaude,
-}: {
+type LessonModeProps = {
   docText: string;
   docId: string;
   bank: Bank;
@@ -200,6 +203,18 @@ const LessonMode = ({
   jitsiAppId: string | null;
   boardServer: BoardServer | null;
   hasClaude: boolean;
+};
+
+const LessonMode: FC<LessonModeProps> = ({
+  docText,
+  docId,
+  bank,
+  lessons,
+  target,
+  zoomReady,
+  jitsiAppId,
+  boardServer,
+  hasClaude,
 }) => {
   const { t } = useTranslation(call);
   const [activity, setActivity] = useState<'warm-up' | 'game' | null>(null);

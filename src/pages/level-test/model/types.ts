@@ -203,13 +203,13 @@ export type ThemeId =
   | VocabularyA1ThemeId
   | VocabularyA2ThemeId;
 
-export interface ThemeMeta {
+export type ThemeMeta = {
   id: ThemeId;
   kind: TestKind;
   level: TestLevel;
-}
+};
 
-export interface TestQuestion {
+export type TestQuestion = {
   id: string;
   kind: TestKind;
   level: TestLevel;
@@ -217,39 +217,39 @@ export interface TestQuestion {
   prompt: string;
   options: readonly [string, string, string, string];
   answer: OptionIndex;
-}
+};
 
-export interface SessionItem {
+export type SessionItem = {
   questionId: string;
   optionOrder: readonly [OptionIndex, OptionIndex, OptionIndex, OptionIndex];
-}
+};
 
 // Recorded answer for one question: chosen original option index, or null for "I don't know".
 export type AnswerValue = OptionIndex | null;
 
-export interface TestDraft {
+export type TestDraft = {
   kind: TestKind;
   items: SessionItem[];
   answers: Record<string, AnswerValue>;
   index: number;
   startedAt: number;
-}
+};
 
-export interface SavedTestResult {
+export type SavedTestResult = {
   kind: TestKind;
   completedAt: number;
   answers: Record<string, AnswerValue>;
-}
+};
 
-export interface LevelScore {
+export type LevelScore = {
   level: TestLevel;
   correct: number;
   total: number;
   dontKnow: number;
   percent: number;
-}
+};
 
-export interface ThemeScore {
+export type ThemeScore = {
   theme: ThemeId;
   level: TestLevel;
   correct: number;
@@ -258,14 +258,14 @@ export interface ThemeScore {
   dontKnow: number;
   weak: boolean;
   borderline: boolean;
-}
+};
 
-export interface MissedItem {
+export type MissedItem = {
   question: TestQuestion;
   chosen: AnswerValue;
-}
+};
 
-export interface TestEvaluation {
+export type TestEvaluation = {
   kind: TestKind;
   estimatedLevel: EstimatedLevel;
   correct: number;
@@ -279,4 +279,4 @@ export interface TestEvaluation {
   borderlineThemes: ThemeScore[];
   solidThemes: ThemeScore[];
   missed: MissedItem[];
-}
+};

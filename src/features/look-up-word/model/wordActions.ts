@@ -46,10 +46,10 @@ export const cleanSelection = (raw: string): string => {
 export const learnedLanguage = (lang: string | null | undefined): Language | null =>
   LANGUAGES.find((language) => language === lang?.toLowerCase()) ?? null;
 
-interface SavedCard {
+type SavedCard = {
   card: unknown;
   at: number;
-}
+};
 /** A card's key, by the language its translations are in (already resolved for the selection's
     language, so a change of interface language that changes the fallback asks again): Russian
     cards keep the key they always had, so they open without Claude; another language gets its own. */
@@ -98,7 +98,7 @@ export const LOOK_UP_EVENT = 'cahier:look-up';
     data-word-source="…" (the Text page keeps the words asked about). Its detail is a CardFound. */
 export const CARD_EVENT = 'cahier:word-card';
 
-export interface LookUp {
+export type LookUp = {
   text: string;
   context: string;
   language: Language;
@@ -106,11 +106,11 @@ export interface LookUp {
   top: number;
   left: number;
   source: string | null;
-}
-export interface CardFound {
+};
+export type CardFound = {
   card: WordCard;
   source: string;
-}
+};
 
 export const lookUp = (detail: LookUp) =>
   window.dispatchEvent(new CustomEvent(LOOK_UP_EVENT, { detail }));

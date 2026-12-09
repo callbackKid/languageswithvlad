@@ -1,4 +1,4 @@
-import { type FormEvent, useRef, useState } from 'react';
+import { type FC, type FormEvent, useRef, useState } from 'react';
 
 import { type Language, useSettings } from '@/shared/config';
 import { learning, useTranslation, wordActions } from '@/shared/i18n';
@@ -7,7 +7,7 @@ import { Button, Input, Select } from '@/shared/ui/controls';
 import { cleanSelection, lookUp, menuPlace } from '../model/wordActions';
 import styles from './LookUpWord.module.css';
 
-const LookUpWord = () => {
+const LookUpWord: FC = () => {
   const { t } = useTranslation(wordActions);
   const names = useTranslation(learning);
   const { studying } = useSettings();

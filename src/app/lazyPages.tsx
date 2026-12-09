@@ -1,10 +1,10 @@
-import { type ComponentType, lazy } from 'react';
+import { type ComponentType, type FC, lazy } from 'react';
 
 import { type Section, parsePath } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
 import { Button, Spinner } from '@/shared/ui/controls';
 
-const PageUnavailable = () => {
+const PageUnavailable: FC = () => {
   const { t } = useTranslation(common);
   return (
     <div className="note err" role="alert">
@@ -14,7 +14,11 @@ const PageUnavailable = () => {
   );
 };
 
-export const PageLoading = ({ title }: { title: string }) => (
+type PageLoadingProps = {
+  title: string;
+};
+
+export const PageLoading: FC<PageLoadingProps> = ({ title }) => (
   <p className="hint" role="status">
     <Spinner /> {title}…
   </p>
@@ -92,11 +96,12 @@ export const Discuss = lazy(() =>
   )
 );
 
+const FeedbackUnavailable: FC = () => null;
 const loadFeedback = () => import('@/widgets/feedback');
 export const Feedback = lazy<ComponentType<{ docTitle: string }>>(() =>
   loadFeedback().then(
     ({ Feedback }) => ({ default: Feedback }),
-    () => ({ default: () => null })
+    () => ({ default: FeedbackUnavailable })
   )
 );
 

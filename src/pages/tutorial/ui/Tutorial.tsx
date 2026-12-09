@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect } from 'react';
+import { type FC, type ReactNode, useEffect } from 'react';
 
 import { type Section, GUIDES, SECTIONS, useTeacher } from '@/shared/config';
 import { app, exercises, pages, paper, useTranslation } from '@/shared/i18n';
@@ -15,12 +15,27 @@ import styles from './Tutorial.module.css';
 
 type TutorialKey = keyof (typeof tutorial)['en'];
 
-const Button = ({ children, primary }: { children: ReactNode; primary?: boolean }) => (
+type ButtonProps = {
+  children: ReactNode;
+  primary?: boolean;
+};
+
+const Button: FC<ButtonProps> = ({ children, primary }) => (
   <span className={styles['mock-btn'] + (primary ? ' primary' : '')}>{children}</span>
 );
-const Key = ({ children }: { children: ReactNode }) => <kbd className={styles.key}>{children}</kbd>;
 
-const OpenLink = ({ section, children }: { section: Section; children?: ReactNode }) => {
+type KeyProps = {
+  children: ReactNode;
+};
+
+const Key: FC<KeyProps> = ({ children }) => <kbd className={styles.key}>{children}</kbd>;
+
+type OpenLinkProps = {
+  section: Section;
+  children?: ReactNode;
+};
+
+const OpenLink: FC<OpenLinkProps> = ({ section, children }) => {
   const { t } = useTranslation(tutorial);
   const sectionName = useTranslation(app).t(`section.${section}`);
   const entry = SECTIONS.find((candidate) => candidate.id === section);
@@ -53,7 +68,11 @@ const TAGS: Record<string, (chunk: ReactNode) => ReactNode> = {
 const QUICK_START = [1, 2, 3, 4];
 const range = (count: number) => Array.from({ length: count }, (_value, index) => index + 1);
 
-const MockBody = ({ id }: { id: string }) => {
+type MockBodyProps = {
+  id: string;
+};
+
+const MockBody: FC<MockBodyProps> = ({ id }) => {
   const { t: appText, rich: appRich } = useTranslation(app);
   const exercise = useTranslation(exercises).t;
   const page = useTranslation(pages).t;
@@ -175,7 +194,7 @@ const MockBody = ({ id }: { id: string }) => {
   }
 };
 
-const Tutorial = () => {
+const Tutorial: FC = () => {
   const { t, rich } = useTranslation(tutorial);
   const text = (key: string) => rich(key as TutorialKey, TAGS);
   const plain = (key: string) => t(key as TutorialKey);

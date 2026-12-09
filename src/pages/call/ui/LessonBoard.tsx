@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { type FC, lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 import { type BoardPeer, type BoardServer, loadBoardSharing } from '@/shared/api';
 import { isDark, useSettings } from '@/shared/config';
@@ -15,17 +15,15 @@ const RELEASE_AFTER = 1000;
 
 const BoardCanvas = lazy(() => import('./BoardCanvas'));
 
-const LessonBoard = ({
-  storageKey,
-  room,
-  server,
-}: {
+type LessonBoardProps = {
   storageKey: string;
   // the shared room's name: the same for everyone on this document's board today
   room: string;
   // where the board is shared (Supabase), or null when it isn't set up
   server: BoardServer | null;
-}) => {
+};
+
+const LessonBoard: FC<LessonBoardProps> = ({ storageKey, room, server }) => {
   const { t, language } = useTranslation(call);
   const settings = useSettings();
   const dark = isDark(settings);

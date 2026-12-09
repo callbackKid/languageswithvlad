@@ -13,13 +13,13 @@ import { shuffle } from '@/shared/lib/util';
 
 import { readConjugation } from './bank';
 
-export interface FormQuestion {
+export type FormQuestion = {
   inf: string;
   t: Tense;
   p: string;
   f: string;
   negative?: boolean;
-}
+};
 export type QuizItem =
   | { kind: 'pick-ru'; word: Word; choices: string[] }
   | { kind: 'pick-fr'; word: Word; choices: string[] }

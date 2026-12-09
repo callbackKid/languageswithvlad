@@ -12,7 +12,7 @@ import type {
   ExcalidrawImperativeAPI,
   SocketId,
 } from '@excalidraw/excalidraw/types';
-import { useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { asPointer, asPointerButton, asSharedElements, asSharedFiles } from '@/entities/board';
 import { type BoardConnection, type BoardPeer, type BoardServer, connectBoard } from '@/shared/api';
@@ -41,22 +41,13 @@ const POINTER_EVERY = 60;
 
 type RemoteElements = Parameters<typeof reconcileElements>[1];
 
-export interface BoardHandle {
+export type BoardHandle = {
   // the drawing as a PNG, or null when the board is empty
   picture: () => Promise<Blob | null>;
   clear: () => void;
-}
+};
 
-const BoardCanvas = ({
-  storageKey,
-  language,
-  dark,
-  server,
-  room,
-  name,
-  onReady,
-  onPeers,
-}: {
+type BoardCanvasProps = {
   storageKey: string;
   language: UiLanguage;
   dark: boolean;
@@ -68,6 +59,17 @@ const BoardCanvas = ({
   name: string;
   onReady: (handle: BoardHandle) => void;
   onPeers: (peers: BoardPeer[]) => void;
+};
+
+const BoardCanvas: FC<BoardCanvasProps> = ({
+  storageKey,
+  language,
+  dark,
+  server,
+  room,
+  name,
+  onReady,
+  onPeers,
 }) => {
   const api = useRef<ExcalidrawImperativeAPI | null>(null);
   // Wait for Excalidraw to mount before joining the room so initial syncs never race api.current.

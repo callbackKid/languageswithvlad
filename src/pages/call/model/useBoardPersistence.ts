@@ -19,10 +19,10 @@ const MAX_BACKGROUND_PREVIEW_SCENE_BYTES = 400_000;
 const MAX_BACKGROUND_PREVIEW_PIXELS = 2_000_000;
 const BACKGROUND_PREVIEW_PADDING = 10;
 
-interface SavedScene {
+type SavedScene = {
   elements: readonly ExcalidrawElement[];
   files: BinaryFiles;
-}
+};
 
 export const useBoardPersistence = (storageKey: string) => {
   const initial = useRef(loadChecked(storageKey, asSavedBoard));

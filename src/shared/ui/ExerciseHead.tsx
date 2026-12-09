@@ -1,21 +1,18 @@
-import type { ReactNode } from 'react';
+import type { FC, ReactNode } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
 
 import { Button } from './controls';
 import styles from './ExerciseHead.module.css';
 
-const ExerciseHead = ({
-  title,
-  children,
-  onClose,
-  closeLabel,
-}: {
+type ExerciseHeadProps = {
   title: string;
   children?: ReactNode;
   onClose?: () => void;
   closeLabel?: string;
-}) => {
+};
+
+const ExerciseHead: FC<ExerciseHeadProps> = ({ title, children, onClose, closeLabel }) => {
   const { t } = useTranslation(common);
   return (
     <div className={styles['ex-head']}>

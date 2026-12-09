@@ -73,10 +73,10 @@ const rememberKey = (key: string): boolean => {
 
 export class ClaudeError extends HttpError {}
 
-export interface ImageInput {
+export type ImageInput = {
   mediaType: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif';
   data: string;
-}
+};
 
 const MEDIA_TYPES = new Set<string>(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 // The app shrinks photos before sending them; Vercel refuses bodies over 4.5 MB anyway.

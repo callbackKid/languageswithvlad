@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import {
   type VerbRef,
@@ -14,23 +14,12 @@ import InlineConfirm from '@/shared/ui/InlineConfirm';
 
 import styles from './VerbsTab.module.css';
 
-export interface VerbSection {
+export type VerbSection = {
   group: number | null;
   verbs: VerbRef[];
-}
+};
 
-const VerbList = ({
-  sections,
-  hasGroups,
-  showSort,
-  sort,
-  onSort,
-  currentVerb,
-  canRemove,
-  translationOf,
-  onOpen,
-  onRemove,
-}: {
+type VerbListProps = {
   sections: VerbSection[];
   hasGroups: boolean;
   showSort: boolean;
@@ -41,6 +30,19 @@ const VerbList = ({
   translationOf: (language: Language | undefined) => UiLanguage;
   onOpen: (verb: VerbRef) => void;
   onRemove: (verb: VerbRef) => void;
+};
+
+const VerbList: FC<VerbListProps> = ({
+  sections,
+  hasGroups,
+  showSort,
+  sort,
+  onSort,
+  currentVerb,
+  canRemove,
+  translationOf,
+  onOpen,
+  onRemove,
 }) => {
   const { t } = useTranslation(exercises);
   const [removing, setRemoving] = useState<string | null>(null);

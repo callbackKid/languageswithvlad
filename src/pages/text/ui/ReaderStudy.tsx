@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type FC, useState } from 'react';
 
 import { type Analysis } from '@/entities/lesson';
 import { type Language, useTranslationLanguage } from '@/shared/config';
@@ -13,13 +13,12 @@ import { type ReaderText, type TextStudy } from '../model/types';
 import { type Busy } from '../model/useReaderTexts';
 import styles from './ReaderStudy.module.css';
 
-const TrueFalse = ({
-  statements,
-  language,
-}: {
+type TrueFalseProps = {
   statements: TextStudy['statements'];
   language: Language;
-}) => {
+};
+
+const TrueFalse: FC<TrueFalseProps> = ({ statements, language }) => {
   const { t } = useTranslation(reader);
   const translationOf = useTranslationLanguage();
   const [answers, setAnswers] = useState<Record<number, boolean>>({});
@@ -70,19 +69,15 @@ const TrueFalse = ({
   );
 };
 
-const ReaderStudy = ({
-  current,
-  language,
-  hasClaude,
-  studying,
-  onStudy,
-}: {
+type ReaderStudyProps = {
   current: ReaderText;
   language: Language;
   hasClaude: boolean;
   studying: Busy;
   onStudy: () => void;
-}) => {
+};
+
+const ReaderStudy: FC<ReaderStudyProps> = ({ current, language, hasClaude, studying, onStudy }) => {
   const { t } = useTranslation(reader);
   const translationOf = useTranslationLanguage();
   const studyAnalysis: Analysis | null = current.study

@@ -29,14 +29,14 @@ export const LOCALES: Record<UiLanguage, string> = {
 
 // A text, or its plural forms picked by {count}: "1 lesson", "2 урока", "5 уроков".
 export type Message = string | PluralMessage;
-export interface PluralMessage {
+export type PluralMessage = {
   zero?: string;
   one?: string;
   two?: string;
   few?: string;
   many?: string;
   other: string;
-}
+};
 export type Params = Record<string, string | number>;
 
 /* The chosen language lives here and in the browser, so every component sees the same one
@@ -164,7 +164,7 @@ const richText = (
   return parts.map((part, index) => <Fragment key={index}>{part}</Fragment>);
 };
 
-export interface Translator<Keys extends string> {
+export type Translator<Keys extends string> = {
   // the plain text, with {placeholders} filled in
   t: (key: Keys, params?: Params) => string;
   // the text as React, for <b>bold</b>, links and other markup inside it
@@ -175,7 +175,7 @@ export interface Translator<Keys extends string> {
   ) => ReactNode;
   language: UiLanguage;
   locale: string;
-}
+};
 
 // One translator per dictionary and language, so t and rich keep their identity between
 // renders and are safe in dependency lists.
