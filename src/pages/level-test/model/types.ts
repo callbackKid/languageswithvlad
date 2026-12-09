@@ -6,6 +6,7 @@ export const TEST_KINDS = [
   'grammar-a1',
   'grammar-a2',
   'vocabulary-a1',
+  'vocabulary-a2',
 ] as const;
 export type TestKind = (typeof TEST_KINDS)[number];
 
@@ -164,12 +165,43 @@ export type VocabularyA1ThemeId =
   | 'va1_celebrations_invitations'
   | 'va1_media_post_admin';
 
+export type VocabularyA2ThemeId =
+  | 'va2_consumption_ecommerce'
+  | 'va2_everyday_connected_objects'
+  | 'va2_health_remedies'
+  | 'va2_gastronomy_cooking'
+  | 'va2_tastes_diets'
+  | 'va2_sports_wellbeing'
+  | 'va2_education_training'
+  | 'va2_job_search_cv'
+  | 'va2_workplace_new_work'
+  | 'va2_family_relationships'
+  | 'va2_personality_behaviour'
+  | 'va2_emotions_attitudes'
+  | 'va2_opinions_debate'
+  | 'va2_city_province_housing'
+  | 'va2_services_admin'
+  | 'va2_mobility_carpooling'
+  | 'va2_tourism_accommodation'
+  | 'va2_hygiene_cosmetics'
+  | 'va2_shopping_quantities'
+  | 'va2_cinema_series_shows'
+  | 'va2_music_art_culture'
+  | 'va2_books_reading_bd'
+  | 'va2_media_news'
+  | 'va2_faits_divers_safety'
+  | 'va2_environment_ecology'
+  | 'va2_volunteering_society'
+  | 'va2_surveys_statistics'
+  | 'va2_biography_memories';
+
 export type ThemeId =
   | GrammarThemeId
   | VocabularyThemeId
   | GrammarA1ThemeId
   | GrammarA2ThemeId
-  | VocabularyA1ThemeId;
+  | VocabularyA1ThemeId
+  | VocabularyA2ThemeId;
 
 export interface ThemeMeta {
   id: ThemeId;

@@ -6,6 +6,7 @@ import {
   type TestLevel,
   type ThemeMeta,
   type VocabularyA1ThemeId,
+  type VocabularyA2ThemeId,
   type VocabularyThemeId,
 } from './types';
 
@@ -170,6 +171,37 @@ const VOCABULARY_A1_THEME_LIST: readonly { id: VocabularyA1ThemeId; level: TestL
   { id: 'va1_media_post_admin', level: 'A1' },
 ];
 
+const VOCABULARY_A2_THEME_LIST: readonly { id: VocabularyA2ThemeId; level: TestLevel }[] = [
+  { id: 'va2_consumption_ecommerce', level: 'A2' },
+  { id: 'va2_everyday_connected_objects', level: 'A2' },
+  { id: 'va2_health_remedies', level: 'A2' },
+  { id: 'va2_gastronomy_cooking', level: 'A2' },
+  { id: 'va2_tastes_diets', level: 'A2' },
+  { id: 'va2_sports_wellbeing', level: 'A2' },
+  { id: 'va2_education_training', level: 'A2' },
+  { id: 'va2_job_search_cv', level: 'A2' },
+  { id: 'va2_workplace_new_work', level: 'A2' },
+  { id: 'va2_family_relationships', level: 'A2' },
+  { id: 'va2_personality_behaviour', level: 'A2' },
+  { id: 'va2_emotions_attitudes', level: 'A2' },
+  { id: 'va2_opinions_debate', level: 'A2' },
+  { id: 'va2_city_province_housing', level: 'A2' },
+  { id: 'va2_services_admin', level: 'A2' },
+  { id: 'va2_mobility_carpooling', level: 'A2' },
+  { id: 'va2_tourism_accommodation', level: 'A2' },
+  { id: 'va2_hygiene_cosmetics', level: 'A2' },
+  { id: 'va2_shopping_quantities', level: 'A2' },
+  { id: 'va2_cinema_series_shows', level: 'A2' },
+  { id: 'va2_music_art_culture', level: 'A2' },
+  { id: 'va2_books_reading_bd', level: 'A2' },
+  { id: 'va2_media_news', level: 'A2' },
+  { id: 'va2_faits_divers_safety', level: 'A2' },
+  { id: 'va2_environment_ecology', level: 'A2' },
+  { id: 'va2_volunteering_society', level: 'A2' },
+  { id: 'va2_surveys_statistics', level: 'A2' },
+  { id: 'va2_biography_memories', level: 'A2' },
+];
+
 export const themesForKind = (kind: TestKind): ThemeMeta[] => {
   switch (kind) {
     case 'grammar':
@@ -182,5 +214,7 @@ export const themesForKind = (kind: TestKind): ThemeMeta[] => {
       return GRAMMAR_A2_THEME_LIST.map((entry) => ({ ...entry, kind: 'grammar-a2' }));
     case 'vocabulary-a1':
       return VOCABULARY_A1_THEME_LIST.map((entry) => ({ ...entry, kind: 'vocabulary-a1' }));
+    case 'vocabulary-a2':
+      return VOCABULARY_A2_THEME_LIST.map((entry) => ({ ...entry, kind: 'vocabulary-a2' }));
   }
 };

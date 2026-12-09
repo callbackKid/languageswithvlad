@@ -53,6 +53,19 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'Level test: added a Complete A2 vocabulary test with 56 questions covering all 28 A2 vocabulary themes (2 questions per theme), with weak-theme breakdown and a copyable report for your teacher.',
+          ru: 'Тест на уровень: добавлен «Полный тест по лексике A2» — 56 вопросов по всем 28 темам лексики A2 (по 2 вопроса на тему), с разбором слабых тем и отчётом для преподавателя, который можно скопировать.',
+          fr: 'Test de niveau : ajout d’un « Test complet de vocabulaire A2 » de 56 questions couvrant les 28 thèmes de vocabulaire A2 (2 questions par thème), avec le détail des thèmes à revoir et un rapport à copier pour votre professeur.',
+          de: 'Einstufungstest: Neuer „Vollständiger A2-Wortschatztest“ mit 56 Fragen zu allen 28 A2-Wortschatzthemen (je 2 Fragen pro Thema), mit Übersicht der schwachen Themen und einem kopierbaren Bericht für deine Lehrkraft.',
+          es: 'Prueba de nivel: se ha añadido una «Prueba completa de vocabulario A2» de 56 preguntas que cubre los 28 temas de vocabulario A2 (2 preguntas por tema), con desglose de temas flojos y un informe listo para copiar y enviar a tu profesor.',
+          pt: 'Teste de nível: adicionado um «Teste completo de vocabulário A2» com 56 perguntas que cobrem todos os 28 temas de vocabulário A2 (2 perguntas por tema), com detalhe dos temas fracos e um relatório pronto a copiar para o seu professor.',
+          it: 'Test di livello: aggiunto un «Test completo di lessico A2» con 56 domande che coprono tutti i 28 temi di lessico A2 (2 domande per tema), con dettaglio dei temi deboli e un resoconto pronto da copiare per l’insegnante.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'Level test: added a Complete A1 vocabulary test with 64 questions covering all 32 A1 vocabulary themes (2 questions per theme), with weak-theme breakdown and a copyable report for your teacher.',
           ru: 'Тест на уровень: добавлен «Полный тест по лексике A1» — 64 вопроса по всем 32 темам лексики A1 (по 2 вопроса на тему), с разбором слабых тем и отчётом для преподавателя, который можно скопировать.',
           fr: 'Test de niveau : ajout d’un « Test complet de vocabulaire A1 » de 64 questions couvrant les 32 thèmes de vocabulaire A1 (2 questions par thème), avec le détail des thèmes à revoir et un rapport à copier pour votre professeur.',

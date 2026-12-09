@@ -22,6 +22,9 @@ export const levelTest = defineMessages({
     'vocabulary-a1.title': 'Complete A1 vocabulary test',
     'vocabulary-a1.summary':
       'All 32 A1 vocabulary themes (2 questions each): identity, family, body, health, daily routine, home, food, shopping, transport, travel, leisure and communication.',
+    'vocabulary-a2.title': 'Complete A2 vocabulary test',
+    'vocabulary-a2.summary':
+      'All 28 A2 vocabulary themes (2 questions each): consumption, health, gastronomy, work, relationships, housing, mobility, culture, media, ecology and society.',
     questionCount: '{count} questions · A1–B1',
     questionCountA1: '{count} questions · A1',
     questionCountA2: '{count} questions · A2',
@@ -241,6 +244,36 @@ export const levelTest = defineMessages({
     'theme.va1_culture_arts': 'Arts, cinema, theatre, music & outings',
     'theme.va1_celebrations_invitations': 'Celebrations, holidays & invitations',
     'theme.va1_media_post_admin': 'Communication, Internet, post office & administration',
+    // Complete A2 vocabulary themes (28)
+    'theme.va2_consumption_ecommerce': 'E-commerce, responsible consumption & recycling',
+    'theme.va2_everyday_connected_objects':
+      'Everyday & connected objects (function, shape & material)',
+    'theme.va2_health_remedies': 'Health, symptoms, consultations & natural remedies',
+    'theme.va2_gastronomy_cooking': 'Gastronomy, cooking methods, recipes & utensils',
+    'theme.va2_tastes_diets': 'Tastes, textures, diets & eating habits',
+    'theme.va2_sports_wellbeing': 'Sports, parasport, fitness & fair play',
+    'theme.va2_education_training': 'Schooling, university, Erasmus & online training',
+    'theme.va2_job_search_cv': 'Job search, CV, cover letters & interviews',
+    'theme.va2_workplace_new_work': 'Workplace, telework, start-ups & career change',
+    'theme.va2_family_relationships': 'Family, friendships, neighbours & romantic encounters',
+    'theme.va2_personality_behaviour': 'Personality, strengths, flaws & everyday behaviour',
+    'theme.va2_emotions_attitudes': 'Emotions, feelings, regrets & reactions',
+    'theme.va2_opinions_debate': 'Expressing opinions, agreement, disagreement & persuasion',
+    'theme.va2_city_province_housing': 'City vs provinces, housing & neighbourhood life',
+    'theme.va2_services_admin': 'Administrative formalities, public services & etiquette',
+    'theme.va2_mobility_carpooling': 'Mobility, carpooling, air travel & getting around',
+    'theme.va2_tourism_accommodation': 'Tourism, green/unusual travel & bookings',
+    'theme.va2_hygiene_cosmetics': 'Hygiene, cosmetics, toiletries & vintage shopping',
+    'theme.va2_shopping_quantities': 'Shopping, bulk buying, containers & pricing',
+    'theme.va2_cinema_series_shows': 'Cinema, TV series, live shows & reviews',
+    'theme.va2_music_art_culture': 'Music, art, museums, festivals & cultural access',
+    'theme.va2_books_reading_bd': 'Books, reading, comics (BD) & literature',
+    'theme.va2_media_news': 'Traditional & digital media, news & fake news',
+    'theme.va2_faits_divers_safety': 'News incidents (faits divers), theft & safety rules',
+    'theme.va2_environment_ecology': 'Environment, ecology, nature protection & disasters',
+    'theme.va2_volunteering_society': 'Volunteering, associations, citizen engagement & inclusion',
+    'theme.va2_surveys_statistics': 'Surveys, percentages, age groups & trends',
+    'theme.va2_biography_memories': 'Life stories, biographies, memories & cultural stereotypes',
   },
   ru: {
     title: 'Тест на уровень французского (A1–B1)',
@@ -263,6 +296,9 @@ export const levelTest = defineMessages({
     'vocabulary-a1.title': 'Полный тест по лексике A1',
     'vocabulary-a1.summary':
       'Все 32 темы лексики A1 (по 2 вопроса на тему): знакомство, семья, тело, здоровье, распорядок дня, дом, еда, покупки, транспорт, путешествия, досуг и общение.',
+    'vocabulary-a2.title': 'Полный тест по лексике A2',
+    'vocabulary-a2.summary':
+      'Все 28 тем лексики A2 (по 2 вопроса на тему): потребление, здоровье, гастрономия, работа, отношения, жильё, мобильность, культура, медиа, экология и общество.',
     questionCount: {
       one: '{count} вопрос · A1–B1',
       few: '{count} вопроса · A1–B1',
@@ -505,6 +541,37 @@ export const levelTest = defineMessages({
     'theme.va1_culture_arts': 'Искусство, кино, театр, музыка и выходы в свет',
     'theme.va1_celebrations_invitations': 'Праздники, торжества и приглашения',
     'theme.va1_media_post_admin': 'Общение, интернет, почта и администрация',
+    // Complete A2 vocabulary themes (28)
+    'theme.va2_consumption_ecommerce': 'Онлайн-покупки, ответственное потребление и переработка',
+    'theme.va2_everyday_connected_objects':
+      'Повседневные и умные предметы (назначение, форма и материал)',
+    'theme.va2_health_remedies': 'Здоровье, симптомы, приём у врача и натуральные средства',
+    'theme.va2_gastronomy_cooking': 'Гастрономия, способы готовки, рецепты и кухонная утварь',
+    'theme.va2_tastes_diets': 'Вкусы, текстуры, диеты и пищевые привычки',
+    'theme.va2_sports_wellbeing': 'Спорт, параспорт, фитнес и честная игра',
+    'theme.va2_education_training': 'Учёба, университет, Erasmus и онлайн-обучение',
+    'theme.va2_job_search_cv': 'Поиск работы, резюме, мотивационные письма и собеседования',
+    'theme.va2_workplace_new_work': 'Рабочее место, удалённая работа, стартапы и смена профессии',
+    'theme.va2_family_relationships': 'Семья, дружба, соседи и романтические знакомства',
+    'theme.va2_personality_behaviour': 'Характер, достоинства, недостатки и повседневное поведение',
+    'theme.va2_emotions_attitudes': 'Эмоции, чувства, сожаления и реакции',
+    'theme.va2_opinions_debate': 'Выражение мнения, согласие, несогласие и убеждение',
+    'theme.va2_city_province_housing': 'Город и провинция, жильё и жизнь в районе',
+    'theme.va2_services_admin': 'Административные формальности, госуслуги и этикет',
+    'theme.va2_mobility_carpooling': 'Мобильность, совместные поездки, авиаперелёты и передвижение',
+    'theme.va2_tourism_accommodation': 'Туризм, эко- и необычные путешествия и бронирование',
+    'theme.va2_hygiene_cosmetics': 'Гигиена, косметика, средства ухода и винтажные покупки',
+    'theme.va2_shopping_quantities': 'Покупки, товары на развес, упаковка и цены',
+    'theme.va2_cinema_series_shows': 'Кино, сериалы, живые выступления и отзывы',
+    'theme.va2_music_art_culture': 'Музыка, искусство, музеи, фестивали и доступ к культуре',
+    'theme.va2_books_reading_bd': 'Книги, чтение, комиксы (BD) и литература',
+    'theme.va2_media_news': 'Традиционные и цифровые медиа, новости и фейковые новости',
+    'theme.va2_faits_divers_safety': 'Происшествия (faits divers), кражи и правила безопасности',
+    'theme.va2_environment_ecology': 'Окружающая среда, экология, защита природы и катастрофы',
+    'theme.va2_volunteering_society': 'Волонтёрство, ассоциации, гражданская активность и инклюзия',
+    'theme.va2_surveys_statistics': 'Опросы, проценты, возрастные группы и тенденции',
+    'theme.va2_biography_memories':
+      'Истории жизни, биографии, воспоминания и культурные стереотипы',
   },
   fr: {
     title: 'Test de niveau de français (A1–B1)',
@@ -527,6 +594,9 @@ export const levelTest = defineMessages({
     'vocabulary-a1.title': 'Test complet de vocabulaire A1',
     'vocabulary-a1.summary':
       'Les 32 thèmes de vocabulaire A1 (2 questions chacun) : identité, famille, corps, santé, vie quotidienne, logement, alimentation, achats, transports, voyages, loisirs et communication.',
+    'vocabulary-a2.title': 'Test complet de vocabulaire A2',
+    'vocabulary-a2.summary':
+      'Les 28 thèmes de vocabulaire A2 (2 questions chacun) : consommation, santé, gastronomie, travail, relations, logement, mobilité, culture, médias, écologie et société.',
     questionCount: {
       one: '{count} question · A1–B1',
       other: '{count} questions · A1–B1',
@@ -761,6 +831,39 @@ export const levelTest = defineMessages({
     'theme.va1_culture_arts': 'Arts, cinéma, théâtre, musique et sorties',
     'theme.va1_celebrations_invitations': 'Fêtes, célébrations et invitations',
     'theme.va1_media_post_admin': 'Communication, Internet, poste et administration',
+    // Complete A2 vocabulary themes (28)
+    'theme.va2_consumption_ecommerce': 'E-commerce, consommation responsable et recyclage',
+    'theme.va2_everyday_connected_objects':
+      'Objets du quotidien et objets connectés (fonction, forme et matière)',
+    'theme.va2_health_remedies': 'Santé, symptômes, consultations et remèdes naturels',
+    'theme.va2_gastronomy_cooking': 'Gastronomie, modes de cuisson, recettes et ustensiles',
+    'theme.va2_tastes_diets': 'Goûts, textures, régimes et habitudes alimentaires',
+    'theme.va2_sports_wellbeing': 'Sport, handisport, forme physique et fair-play',
+    'theme.va2_education_training': 'Scolarité, université, Erasmus et formation en ligne',
+    'theme.va2_job_search_cv': 'Recherche d’emploi, CV, lettres de motivation et entretiens',
+    'theme.va2_workplace_new_work': 'Monde du travail, télétravail, start-up et reconversion',
+    'theme.va2_family_relationships': 'Famille, amitiés, voisins et rencontres amoureuses',
+    'theme.va2_personality_behaviour':
+      'Personnalité, qualités, défauts et comportements quotidiens',
+    'theme.va2_emotions_attitudes': 'Émotions, sentiments, regrets et réactions',
+    'theme.va2_opinions_debate': 'Exprimer son opinion, accord, désaccord et persuasion',
+    'theme.va2_city_province_housing': 'Ville et province, logement et vie de quartier',
+    'theme.va2_services_admin': 'Démarches administratives, services publics et savoir-vivre',
+    'theme.va2_mobility_carpooling': 'Mobilité, covoiturage, avion et déplacements',
+    'theme.va2_tourism_accommodation': 'Tourisme, voyages écologiques ou insolites et réservations',
+    'theme.va2_hygiene_cosmetics': 'Hygiène, cosmétiques, produits de toilette et achats vintage',
+    'theme.va2_shopping_quantities': 'Achats, vrac, contenants et prix',
+    'theme.va2_cinema_series_shows': 'Cinéma, séries, spectacles vivants et critiques',
+    'theme.va2_music_art_culture': 'Musique, art, musées, festivals et accès à la culture',
+    'theme.va2_books_reading_bd': 'Livres, lecture, bande dessinée (BD) et littérature',
+    'theme.va2_media_news': 'Médias traditionnels et numériques, actualités et infox',
+    'theme.va2_faits_divers_safety': 'Faits divers, vols et règles de sécurité',
+    'theme.va2_environment_ecology':
+      'Environnement, écologie, protection de la nature et catastrophes',
+    'theme.va2_volunteering_society': 'Bénévolat, associations, engagement citoyen et inclusion',
+    'theme.va2_surveys_statistics': 'Sondages, pourcentages, tranches d’âge et tendances',
+    'theme.va2_biography_memories':
+      'Récits de vie, biographies, souvenirs et stéréotypes culturels',
   },
   de: {
     title: 'Französisch-Einstufungstest (A1–B1)',
@@ -783,6 +886,9 @@ export const levelTest = defineMessages({
     'vocabulary-a1.title': 'Vollständiger A1-Wortschatztest',
     'vocabulary-a1.summary':
       'Alle 32 A1-Wortschatzthemen (je 2 Fragen): Identität, Familie, Körper, Gesundheit, Alltag, Wohnen, Essen, Einkaufen, Verkehr, Reisen, Freizeit und Kommunikation.',
+    'vocabulary-a2.title': 'Vollständiger A2-Wortschatztest',
+    'vocabulary-a2.summary':
+      'Alle 28 A2-Wortschatzthemen (je 2 Fragen): Konsum, Gesundheit, Gastronomie, Arbeit, Beziehungen, Wohnen, Mobilität, Kultur, Medien, Ökologie und Gesellschaft.',
     questionCount: {
       one: '{count} Frage · A1–B1',
       other: '{count} Fragen · A1–B1',
@@ -1013,6 +1119,39 @@ export const levelTest = defineMessages({
     'theme.va1_culture_arts': 'Kunst, Kino, Theater, Musik und Ausgehen',
     'theme.va1_celebrations_invitations': 'Feste, Feiertage und Einladungen',
     'theme.va1_media_post_admin': 'Kommunikation, Internet, Post und Behörden',
+    // Complete A2 vocabulary themes (28)
+    'theme.va2_consumption_ecommerce': 'Online-Shopping, bewusster Konsum und Recycling',
+    'theme.va2_everyday_connected_objects':
+      'Alltags- und vernetzte Gegenstände (Funktion, Form und Material)',
+    'theme.va2_health_remedies': 'Gesundheit, Symptome, Arztbesuche und Naturheilmittel',
+    'theme.va2_gastronomy_cooking': 'Gastronomie, Zubereitungsarten, Rezepte und Küchenutensilien',
+    'theme.va2_tastes_diets': 'Geschmack, Konsistenzen, Ernährungsformen und Essgewohnheiten',
+    'theme.va2_sports_wellbeing': 'Sport, Parasport, Fitness und Fairplay',
+    'theme.va2_education_training': 'Schule, Universität, Erasmus und Online-Weiterbildung',
+    'theme.va2_job_search_cv': 'Jobsuche, Lebenslauf, Anschreiben und Vorstellungsgespräche',
+    'theme.va2_workplace_new_work': 'Arbeitsplatz, Homeoffice, Start-ups und Berufswechsel',
+    'theme.va2_family_relationships': 'Familie, Freundschaften, Nachbarn und Partnersuche',
+    'theme.va2_personality_behaviour': 'Persönlichkeit, Stärken, Schwächen und Alltagsverhalten',
+    'theme.va2_emotions_attitudes': 'Emotionen, Gefühle, Bedauern und Reaktionen',
+    'theme.va2_opinions_debate': 'Meinungsäußerung, Zustimmung, Ablehnung und Überzeugen',
+    'theme.va2_city_province_housing': 'Stadt und Land, Wohnen und Nachbarschaftsleben',
+    'theme.va2_services_admin': 'Behördengänge, öffentliche Dienste und Umgangsformen',
+    'theme.va2_mobility_carpooling': 'Mobilität, Fahrgemeinschaften, Flugreisen und Fortbewegung',
+    'theme.va2_tourism_accommodation':
+      'Tourismus, nachhaltiges/ungewöhnliches Reisen und Buchungen',
+    'theme.va2_hygiene_cosmetics': 'Hygiene, Kosmetik, Pflegeprodukte und Vintage-Shopping',
+    'theme.va2_shopping_quantities': 'Einkaufen, Unverpackt-Kauf, Behälter und Preise',
+    'theme.va2_cinema_series_shows': 'Kino, Serien, Live-Veranstaltungen und Kritiken',
+    'theme.va2_music_art_culture': 'Musik, Kunst, Museen, Festivals und Kulturzugang',
+    'theme.va2_books_reading_bd': 'Bücher, Lesen, Comics (BD) und Literatur',
+    'theme.va2_media_news': 'Traditionelle und digitale Medien, Nachrichten und Fake News',
+    'theme.va2_faits_divers_safety':
+      'Kurzmeldungen (faits divers), Diebstahl und Sicherheitsregeln',
+    'theme.va2_environment_ecology': 'Umwelt, Ökologie, Naturschutz und Naturkatastrophen',
+    'theme.va2_volunteering_society': 'Ehrenamt, Vereine, Bürgerengagement und Inklusion',
+    'theme.va2_surveys_statistics': 'Umfragen, Prozentsätze, Altersgruppen und Trends',
+    'theme.va2_biography_memories':
+      'Lebensgeschichten, Biografien, Erinnerungen und kulturelle Klischees',
   },
   es: {
     title: 'Prueba de nivel de francés (A1–B1)',
@@ -1035,6 +1174,9 @@ export const levelTest = defineMessages({
     'vocabulary-a1.title': 'Prueba completa de vocabulario A1',
     'vocabulary-a1.summary':
       'Los 32 temas de vocabulario A1 (2 preguntas por tema): identidad, familia, cuerpo, salud, rutina diaria, casa, comida, compras, transporte, viajes, ocio y comunicación.',
+    'vocabulary-a2.title': 'Prueba completa de vocabulario A2',
+    'vocabulary-a2.summary':
+      'Los 28 temas de vocabulario A2 (2 preguntas por tema): consumo, salud, gastronomía, trabajo, relaciones, vivienda, movilidad, cultura, medios, ecología y sociedad.',
     questionCount: {
       one: '{count} pregunta · A1–B1',
       other: '{count} preguntas · A1–B1',
@@ -1270,6 +1412,39 @@ export const levelTest = defineMessages({
     'theme.va1_culture_arts': 'Artes, cine, teatro, música y salidas',
     'theme.va1_celebrations_invitations': 'Celebraciones, fiestas e invitaciones',
     'theme.va1_media_post_admin': 'Comunicación, Internet, correos y administración',
+    // Complete A2 vocabulary themes (28)
+    'theme.va2_consumption_ecommerce': 'Comercio electrónico, consumo responsable y reciclaje',
+    'theme.va2_everyday_connected_objects':
+      'Objetos cotidianos y conectados (función, forma y material)',
+    'theme.va2_health_remedies': 'Salud, síntomas, consultas y remedios naturales',
+    'theme.va2_gastronomy_cooking': 'Gastronomía, métodos de cocción, recetas y utensilios',
+    'theme.va2_tastes_diets': 'Sabores, texturas, dietas y hábitos alimentarios',
+    'theme.va2_sports_wellbeing': 'Deporte, deporte adaptado, forma física y juego limpio',
+    'theme.va2_education_training': 'Escolaridad, universidad, Erasmus y formación en línea',
+    'theme.va2_job_search_cv': 'Búsqueda de empleo, CV, cartas de motivación y entrevistas',
+    'theme.va2_workplace_new_work': 'Entorno laboral, teletrabajo, start-ups y cambio profesional',
+    'theme.va2_family_relationships': 'Familia, amistades, vecinos y encuentros amorosos',
+    'theme.va2_personality_behaviour': 'Personalidad, cualidades, defectos y comportamiento diario',
+    'theme.va2_emotions_attitudes': 'Emociones, sentimientos, arrepentimientos y reacciones',
+    'theme.va2_opinions_debate': 'Expresar opiniones, acuerdo, desacuerdo y persuasión',
+    'theme.va2_city_province_housing': 'Ciudad y provincia, vivienda y vida de barrio',
+    'theme.va2_services_admin': 'Trámites administrativos, servicios públicos y normas de cortesía',
+    'theme.va2_mobility_carpooling':
+      'Movilidad, coche compartido, viajes en avión y desplazamientos',
+    'theme.va2_tourism_accommodation': 'Turismo, viajes ecológicos o insólitos y reservas',
+    'theme.va2_hygiene_cosmetics': 'Higiene, cosmética, productos de aseo y compras vintage',
+    'theme.va2_shopping_quantities': 'Compras, compra a granel, envases y precios',
+    'theme.va2_cinema_series_shows': 'Cine, series, espectáculos en directo y críticas',
+    'theme.va2_music_art_culture': 'Música, arte, museos, festivales y acceso a la cultura',
+    'theme.va2_books_reading_bd': 'Libros, lectura, cómics (BD) y literatura',
+    'theme.va2_media_news': 'Medios tradicionales y digitales, noticias y noticias falsas',
+    'theme.va2_faits_divers_safety': 'Sucesos (faits divers), robos y normas de seguridad',
+    'theme.va2_environment_ecology': 'Medio ambiente, ecología, protección natural y catástrofes',
+    'theme.va2_volunteering_society':
+      'Voluntariado, asociaciones, compromiso ciudadano e inclusión',
+    'theme.va2_surveys_statistics': 'Encuestas, porcentajes, franjas de edad y tendencias',
+    'theme.va2_biography_memories':
+      'Relatos de vida, biografías, recuerdos y estereotipos culturales',
   },
   pt: {
     title: 'Teste de nível de francês (A1–B1)',
@@ -1292,6 +1467,9 @@ export const levelTest = defineMessages({
     'vocabulary-a1.title': 'Teste completo de vocabulário A1',
     'vocabulary-a1.summary':
       'Todos os 32 temas de vocabulário A1 (2 perguntas por tema): identidade, família, corpo, saúde, rotina diária, casa, comida, compras, transportes, viagens, tempos livres e comunicação.',
+    'vocabulary-a2.title': 'Teste completo de vocabulário A2',
+    'vocabulary-a2.summary':
+      'Todos os 28 temas de vocabulário A2 (2 perguntas por tema): consumo, saúde, gastronomia, trabalho, relações, habitação, mobilidade, cultura, média, ecologia e sociedade.',
     questionCount: {
       one: '{count} pergunta · A1–B1',
       other: '{count} perguntas · A1–B1',
@@ -1526,6 +1704,39 @@ export const levelTest = defineMessages({
     'theme.va1_culture_arts': 'Artes, cinema, teatro, música e saídas',
     'theme.va1_celebrations_invitations': 'Festas, celebrações e convites',
     'theme.va1_media_post_admin': 'Comunicação, Internet, correios e administração',
+    // Complete A2 vocabulary themes (28)
+    'theme.va2_consumption_ecommerce': 'Comércio eletrónico, consumo responsável e reciclagem',
+    'theme.va2_everyday_connected_objects':
+      'Objetos do dia a dia e conectados (função, forma e material)',
+    'theme.va2_health_remedies': 'Saúde, sintomas, consultas e remédios naturais',
+    'theme.va2_gastronomy_cooking': 'Gastronomia, métodos de confeção, receitas e utensílios',
+    'theme.va2_tastes_diets': 'Sabores, texturas, dietas e hábitos alimentares',
+    'theme.va2_sports_wellbeing': 'Desporto, desporto adaptado, boa forma e fair-play',
+    'theme.va2_education_training': 'Escolaridade, universidade, Erasmus e formação online',
+    'theme.va2_job_search_cv': 'Procura de emprego, CV, cartas de motivação e entrevistas',
+    'theme.va2_workplace_new_work':
+      'Local de trabalho, teletrabalho, start-ups e mudança de carreira',
+    'theme.va2_family_relationships': 'Família, amizades, vizinhos e encontros amorosos',
+    'theme.va2_personality_behaviour': 'Personalidade, qualidades, defeitos e comportamento diário',
+    'theme.va2_emotions_attitudes': 'Emoções, sentimentos, arrependimentos e reações',
+    'theme.va2_opinions_debate': 'Expressar opiniões, acordo, desacordo e persuasão',
+    'theme.va2_city_province_housing': 'Cidade e província, habitação e vida de bairro',
+    'theme.va2_services_admin': 'Formalidades administrativas, serviços públicos e etiqueta',
+    'theme.va2_mobility_carpooling':
+      'Mobilidade, boleia partilhada, viagens de avião e deslocações',
+    'theme.va2_tourism_accommodation': 'Turismo, viagens ecológicas ou insólitas e reservas',
+    'theme.va2_hygiene_cosmetics': 'Higiene, cosmética, produtos de higiene e compras vintage',
+    'theme.va2_shopping_quantities': 'Compras, compra a granel, recipientes e preços',
+    'theme.va2_cinema_series_shows': 'Cinema, séries, espetáculos ao vivo e críticas',
+    'theme.va2_music_art_culture': 'Música, arte, museus, festivais e acesso à cultura',
+    'theme.va2_books_reading_bd': 'Livros, leitura, banda desenhada (BD) e literatura',
+    'theme.va2_media_news': 'Média tradicionais e digitais, notícias e notícias falsas',
+    'theme.va2_faits_divers_safety': 'Ocorrências (faits divers), furtos e regras de segurança',
+    'theme.va2_environment_ecology': 'Ambiente, ecologia, proteção da natureza e catástrofes',
+    'theme.va2_volunteering_society': 'Voluntariado, associações, cidadania ativa e inclusão',
+    'theme.va2_surveys_statistics': 'Sondagens, percentagens, faixas etárias e tendências',
+    'theme.va2_biography_memories':
+      'Histórias de vida, biografias, memórias e estereótipos culturais',
   },
   it: {
     title: 'Test di livello di francese (A1–B1)',
@@ -1548,6 +1759,9 @@ export const levelTest = defineMessages({
     'vocabulary-a1.title': 'Test completo di lessico A1',
     'vocabulary-a1.summary':
       'Tutti i 32 temi di lessico A1 (2 domande ciascuno): identità, famiglia, corpo, salute, routine quotidiana, casa, cibo, acquisti, trasporti, viaggi, tempo libero e comunicazione.',
+    'vocabulary-a2.title': 'Test completo di lessico A2',
+    'vocabulary-a2.summary':
+      'Tutti i 28 temi di lessico A2 (2 domande ciascuno): consumi, salute, gastronomia, lavoro, relazioni, abitazione, mobilità, cultura, media, ecologia e società.',
     questionCount: {
       one: '{count} domanda · A1–B1',
       other: '{count} domande · A1–B1',
@@ -1781,5 +1995,36 @@ export const levelTest = defineMessages({
     'theme.va1_culture_arts': 'Arti, cinema, teatro, musica e uscite',
     'theme.va1_celebrations_invitations': 'Feste, ricorrenze e inviti',
     'theme.va1_media_post_admin': 'Comunicazione, Internet, posta e amministrazione',
+    // Complete A2 vocabulary themes (28)
+    'theme.va2_consumption_ecommerce': 'E-commerce, consumo responsabile e riciclo',
+    'theme.va2_everyday_connected_objects':
+      'Oggetti quotidiani e connessi (funzione, forma e materiale)',
+    'theme.va2_health_remedies': 'Salute, sintomi, visite mediche e rimedi naturali',
+    'theme.va2_gastronomy_cooking': 'Gastronomia, metodi di cottura, ricette e utensili',
+    'theme.va2_tastes_diets': 'Sapori, consistenze, diete e abitudini alimentari',
+    'theme.va2_sports_wellbeing': 'Sport, sport paralimpico, fitness e fair play',
+    'theme.va2_education_training': 'Scuola, università, Erasmus e formazione online',
+    'theme.va2_job_search_cv': 'Ricerca di lavoro, CV, lettere di presentazione e colloqui',
+    'theme.va2_workplace_new_work':
+      'Ambiente di lavoro, lavoro da remoto, start-up e cambio carriera',
+    'theme.va2_family_relationships': 'Famiglia, amicizie, vicini e incontri sentimentali',
+    'theme.va2_personality_behaviour': 'Personalità, pregi, difetti e comportamenti quotidiani',
+    'theme.va2_emotions_attitudes': 'Emozioni, sentimenti, rimpianti e reazioni',
+    'theme.va2_opinions_debate': 'Esprimere opinioni, accordo, disaccordo e persuasione',
+    'theme.va2_city_province_housing': 'Città e provincia, abitazione e vita di quartiere',
+    'theme.va2_services_admin': 'Pratiche amministrative, servizi pubblici e galateo',
+    'theme.va2_mobility_carpooling': 'Mobilità, car pooling, viaggi in aereo e spostamenti',
+    'theme.va2_tourism_accommodation': 'Turismo, viaggi sostenibili o insoliti e prenotazioni',
+    'theme.va2_hygiene_cosmetics': 'Igiene, cosmetici, prodotti per la cura e acquisti vintage',
+    'theme.va2_shopping_quantities': 'Acquisti, spesa sfusa, contenitori e prezzi',
+    'theme.va2_cinema_series_shows': 'Cinema, serie TV, spettacoli dal vivo e recensioni',
+    'theme.va2_music_art_culture': 'Musica, arte, musei, festival e accesso alla cultura',
+    'theme.va2_books_reading_bd': 'Libri, lettura, fumetti (BD) e letteratura',
+    'theme.va2_media_news': 'Media tradizionali e digitali, notizie e fake news',
+    'theme.va2_faits_divers_safety': 'Cronaca (faits divers), furti e regole di sicurezza',
+    'theme.va2_environment_ecology': 'Ambiente, ecologia, tutela della natura e catastrofi',
+    'theme.va2_volunteering_society': 'Volontariato, associazioni, impegno civico e inclusione',
+    'theme.va2_surveys_statistics': 'Sondaggi, percentuali, fasce d’età e tendenze',
+    'theme.va2_biography_memories': 'Storie di vita, biografie, ricordi e stereotipi culturali',
   },
 });
