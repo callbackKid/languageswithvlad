@@ -1,5 +1,6 @@
 import {
   type GrammarA1ThemeId,
+  type GrammarA2ThemeId,
   type GrammarThemeId,
   type TestKind,
   type TestLevel,
@@ -100,6 +101,39 @@ const GRAMMAR_A1_THEME_LIST: readonly { id: GrammarA1ThemeId; level: TestLevel }
   { id: 'a1_complex_passive', level: 'A1' },
 ];
 
+const GRAMMAR_A2_THEME_LIST: readonly { id: GrammarA2ThemeId; level: TestLevel }[] = [
+  { id: 'a2_nouns_adjectives', level: 'A2' },
+  { id: 'a2_articles_omission', level: 'A2' },
+  { id: 'a2_demonstrative_pronouns', level: 'A2' },
+  { id: 'a2_possessive_pronouns', level: 'A2' },
+  { id: 'a2_cod_coi_pronouns', level: 'A2' },
+  { id: 'a2_y_en_pronouns', level: 'A2' },
+  { id: 'a2_double_pronouns', level: 'A2' },
+  { id: 'a2_present_er_ir', level: 'A2' },
+  { id: 'a2_present_re_oir', level: 'A2' },
+  { id: 'a2_passe_compose_agreement', level: 'A2' },
+  { id: 'a2_imparfait_vs_pc', level: 'A2' },
+  { id: 'a2_plus_que_parfait', level: 'A2' },
+  { id: 'a2_futur_simple', level: 'A2' },
+  { id: 'a2_si_future', level: 'A2' },
+  { id: 'a2_imperative_pronouns', level: 'A2' },
+  { id: 'a2_subjunctive_forms', level: 'A2' },
+  { id: 'a2_subjunctive_vs_infinitive', level: 'A2' },
+  { id: 'a2_conditional_present', level: 'A2' },
+  { id: 'a2_passive_voice', level: 'A2' },
+  { id: 'a2_verbal_constructions', level: 'A2' },
+  { id: 'a2_adverbs', level: 'A2' },
+  { id: 'a2_interrogation', level: 'A2' },
+  { id: 'a2_negation_advanced', level: 'A2' },
+  { id: 'a2_relatives_qui_que_ou', level: 'A2' },
+  { id: 'a2_relative_dont', level: 'A2' },
+  { id: 'a2_reported_speech', level: 'A2' },
+  { id: 'a2_time_expressions', level: 'A2' },
+  { id: 'a2_cause_consequence_purpose', level: 'A2' },
+  { id: 'a2_opposition_concession', level: 'A2' },
+  { id: 'a2_comparison_superlative', level: 'A2' },
+];
+
 export const themesForKind = (kind: TestKind): ThemeMeta[] => {
   switch (kind) {
     case 'grammar':
@@ -108,5 +142,7 @@ export const themesForKind = (kind: TestKind): ThemeMeta[] => {
       return VOCABULARY_THEME_LIST.map((entry) => ({ ...entry, kind: 'vocabulary' }));
     case 'grammar-a1':
       return GRAMMAR_A1_THEME_LIST.map((entry) => ({ ...entry, kind: 'grammar-a1' }));
+    case 'grammar-a2':
+      return GRAMMAR_A2_THEME_LIST.map((entry) => ({ ...entry, kind: 'grammar-a2' }));
   }
 };

@@ -1,6 +1,6 @@
 /* Domain types for the French A1–B1 diagnostic grammar and vocabulary tests. */
 
-export const TEST_KINDS = ['grammar', 'vocabulary', 'grammar-a1'] as const;
+export const TEST_KINDS = ['grammar', 'vocabulary', 'grammar-a1', 'grammar-a2'] as const;
 export type TestKind = (typeof TEST_KINDS)[number];
 
 export const TEST_LEVELS = ['A1', 'A2', 'B1'] as const;
@@ -92,7 +92,39 @@ export type GrammarA1ThemeId =
   | 'a1_negation'
   | 'a1_complex_passive';
 
-export type ThemeId = GrammarThemeId | VocabularyThemeId | GrammarA1ThemeId;
+export type GrammarA2ThemeId =
+  | 'a2_nouns_adjectives'
+  | 'a2_articles_omission'
+  | 'a2_demonstrative_pronouns'
+  | 'a2_possessive_pronouns'
+  | 'a2_cod_coi_pronouns'
+  | 'a2_y_en_pronouns'
+  | 'a2_double_pronouns'
+  | 'a2_present_er_ir'
+  | 'a2_present_re_oir'
+  | 'a2_passe_compose_agreement'
+  | 'a2_imparfait_vs_pc'
+  | 'a2_plus_que_parfait'
+  | 'a2_futur_simple'
+  | 'a2_si_future'
+  | 'a2_imperative_pronouns'
+  | 'a2_subjunctive_forms'
+  | 'a2_subjunctive_vs_infinitive'
+  | 'a2_conditional_present'
+  | 'a2_passive_voice'
+  | 'a2_verbal_constructions'
+  | 'a2_adverbs'
+  | 'a2_interrogation'
+  | 'a2_negation_advanced'
+  | 'a2_relatives_qui_que_ou'
+  | 'a2_relative_dont'
+  | 'a2_reported_speech'
+  | 'a2_time_expressions'
+  | 'a2_cause_consequence_purpose'
+  | 'a2_opposition_concession'
+  | 'a2_comparison_superlative';
+
+export type ThemeId = GrammarThemeId | VocabularyThemeId | GrammarA1ThemeId | GrammarA2ThemeId;
 
 export interface ThemeMeta {
   id: ThemeId;

@@ -144,7 +144,18 @@ export const evaluateTest = (
   const a1Share = share(levelTotals.A1.correct, levelTotals.A1.total);
   const a2Share = share(levelTotals.A2.correct, levelTotals.A2.total);
   const b1Share = share(levelTotals.B1.correct, levelTotals.B1.total);
-  const estimatedLevel = estimateCefrLevel(a1Share, a2Share, b1Share);
+  let estimatedLevel: EstimatedLevel;
+  if (levelTotals.A1.total === 0 && levelTotals.A2.total > 0 && levelTotals.B1.total === 0) {
+    if (a2Share >= MASTERY_THRESHOLD) {
+      estimatedLevel = 'A2';
+    } else if (a2Share >= EMERGING_THRESHOLD) {
+      estimatedLevel = 'A1+';
+    } else {
+      estimatedLevel = 'A1';
+    }
+  } else {
+    estimatedLevel = estimateCefrLevel(a1Share, a2Share, b1Share);
+  }
 
   const themes: ThemeScore[] = Array.from(themeTotals.entries()).map(([theme, bucket]) => {
     const weakMaxRight = bucket.total <= 2 ? 0 : WEAK_THEME_MAX_RIGHT;

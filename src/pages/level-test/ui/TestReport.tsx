@@ -6,30 +6,50 @@ import { Button, Input } from '@/shared/ui/controls';
 
 import { levelTest } from '../i18n/levelTest';
 import { type ReportLabels, formatDiagnosticReport } from '../model/evaluate';
-import { type TestEvaluation } from '../model/types';
+import { type TestEvaluation, type TestKind } from '../model/types';
 import styles from './LevelTest.module.css';
 import { formatTestDate } from './TestOverviewCard';
 
 // Matches the profile student name limit in Settings.
 export const MAX_STUDENT_NAME_LENGTH = 60;
 
-export const useReportLabels = (isA1Complete = false): ReportLabels => {
+const NO_WEAK_THEMES_KEY: Record<TestKind, 'noWeakThemes' | 'noWeakThemesA1' | 'noWeakThemesA2'> = {
+  grammar: 'noWeakThemes',
+  vocabulary: 'noWeakThemes',
+  'grammar-a1': 'noWeakThemesA1',
+  'grammar-a2': 'noWeakThemesA2',
+};
+
+const WEAK_THEMES_HINT_KEY: Record<
+  TestKind,
+  'weakThemesHint' | 'weakThemesHintA1' | 'weakThemesHintA2'
+> = {
+  grammar: 'weakThemesHint',
+  vocabulary: 'weakThemesHint',
+  'grammar-a1': 'weakThemesHintA1',
+  'grammar-a2': 'weakThemesHintA2',
+};
+
+const isTwoPerThemeKind = (kind: TestKind) => kind === 'grammar-a1' || kind === 'grammar-a2';
+
+export const useReportLabels = (kind: TestKind = 'grammar'): ReportLabels => {
   const { t } = useTranslation(levelTest);
+  const isTwoPerTheme = isTwoPerThemeKind(kind);
   return {
     heading: t('reportHeading'),
     studentPrefix: t('reportStudent'),
     datePrefix: t('reportDate'),
-    kindTitle: (kind) => t(`${kind}.title`),
+    kindTitle: (entryKind) => t(`${entryKind}.title`),
     levelLabel: (level) => t(`level.${level}`),
     scoreSummary: (correct, total, percent, wrong, dontKnow) =>
       t('reportScore', { correct, total, percent, wrong, dontKnow }),
     byLevelPrefix: t('reportByLevel'),
     weakThemesHeading: t('reportWeakThemes'),
-    noWeakThemes: t(isA1Complete ? 'noWeakThemesA1' : 'noWeakThemes'),
+    noWeakThemes: t(NO_WEAK_THEMES_KEY[kind]),
     borderlineThemesHeading: t(
-      isA1Complete ? 'reportBorderlineThemesA1' : 'reportBorderlineThemes'
+      isTwoPerTheme ? 'reportBorderlineThemesA1' : 'reportBorderlineThemes'
     ),
-    solidThemesHeading: t(isA1Complete ? 'reportSolidThemesA1' : 'reportSolidThemes'),
+    solidThemesHeading: t(isTwoPerTheme ? 'reportSolidThemesA1' : 'reportSolidThemes'),
     themeBreakdown: (correct, total, wrong, dontKnow) =>
       t('reportThemeBreakdown', { correct, total, wrong, dontKnow }),
     mistakesHeading: (count) => t('reportMistakesHeading', { count }),
@@ -55,8 +75,8 @@ const TestReport = ({
   onBack: () => void;
 }) => {
   const { t, locale } = useTranslation(levelTest);
-  const isA1Complete = evaluation.kind === 'grammar-a1';
-  const labels = useReportLabels(isA1Complete);
+  const isTwoPerTheme = isTwoPerThemeKind(evaluation.kind);
+  const labels = useReportLabels(evaluation.kind);
   const { isCopied, copy } = useCopyFeedback();
   const [hasMistakesIncluded, setHasMistakesIncluded] = useState(true);
 
@@ -125,7 +145,7 @@ const TestReport = ({
         <h2>{t('weakThemesTitle')}</h2>
         {evaluation.weakThemes.length > 0 ? (
           <>
-            <p className="hint">{t(isA1Complete ? 'weakThemesHintA1' : 'weakThemesHint')}</p>
+            <p className="hint">{t(WEAK_THEMES_HINT_KEY[evaluation.kind])}</p>
             <ul className={styles['theme-list']}>
               {evaluation.weakThemes.map((entry) => (
                 <li key={entry.theme} className={styles['theme-row']}>
@@ -144,13 +164,13 @@ const TestReport = ({
             </ul>
           </>
         ) : (
-          <p className="feedback ok">{t(isA1Complete ? 'noWeakThemesA1' : 'noWeakThemes')}</p>
+          <p className="feedback ok">{t(NO_WEAK_THEMES_KEY[evaluation.kind])}</p>
         )}
       </section>
 
       {evaluation.borderlineThemes.length > 0 && (
         <section className={styles.panel}>
-          <h2>{t(isA1Complete ? 'borderlineThemesTitleA1' : 'borderlineThemesTitle')}</h2>
+          <h2>{t(isTwoPerTheme ? 'borderlineThemesTitleA1' : 'borderlineThemesTitle')}</h2>
           <ul className={styles['theme-list']}>
             {evaluation.borderlineThemes.map((entry) => (
               <li key={entry.theme} className={styles['theme-row']}>

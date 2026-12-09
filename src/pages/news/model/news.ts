@@ -53,6 +53,24 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'Level test: added a Complete A2 grammar test with 60 questions covering all 30 A2 grammar themes (2 questions per theme), with weak-theme breakdown and a copyable report for your teacher.',
+          ru: 'Тест на уровень: добавлен «Полный тест по грамматике A2» — 60 вопросов по всем 30 темам грамматики A2 (по 2 вопроса на тему), с разбором слабых тем и отчётом для преподавателя, который можно скопировать.',
+          fr: 'Test de niveau : ajout d’un « Test complet de grammaire A2 » de 60 questions couvrant les 30 thèmes de grammaire A2 (2 questions par thème), avec le détail des thèmes à revoir et un rapport à copier pour votre professeur.',
+          de: 'Einstufungstest: Neuer „Vollständiger A2-Grammatiktest“ mit 60 Fragen zu allen 30 A2-Grammatikthemen (je 2 Fragen pro Thema), mit Übersicht der schwachen Themen und einem kopierbaren Bericht für deine Lehrkraft.',
+          es: 'Prueba de nivel: se ha añadido una «Prueba completa de gramática A2» de 60 preguntas que cubre los 30 temas de gramática A2 (2 preguntas por tema), con desglose de temas flojos y un informe listo para copiar y enviar a tu profesor.',
+          pt: 'Teste de nível: adicionado um «Teste completo de gramática A2» com 60 perguntas que cobrem todos os 30 temas de gramática A2 (2 perguntas por tema), com detalhe dos temas fracos e um relatório pronto a copiar para o seu professor.',
+          it: 'Test di livello: aggiunto un «Test completo di grammatica A2» con 60 domande che coprono tutti i 30 temi di grammatica A2 (2 domande per tema), con dettaglio dei temi deboli e un resoconto pronto da copiare per l’insegnante.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-09',
+    items: [
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'Level test: added a Complete A1 grammar test with 90 questions covering all 45 A1 grammar themes (2 questions per theme), with weak-theme breakdown and a copyable report for your teacher.',
           ru: 'Тест на уровень: добавлен «Полный тест по грамматике A1» — 90 вопросов по всем 45 темам грамматики A1 (по 2 вопроса на тему), с разбором слабых тем и отчётом для преподавателя, который можно скопировать.',
           fr: 'Test de niveau : ajout d’un « Test complet de grammaire A1 » de 90 questions couvrant les 45 thèmes de grammaire A1 (2 questions par thème), avec le détail des thèmes à revoir et un rapport à copier pour votre professeur.',

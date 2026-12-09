@@ -14,6 +14,16 @@ import {
 } from '../model/types';
 import styles from './LevelTest.module.css';
 
+const QUESTION_COUNT_KEY: Record<
+  TestKind,
+  'questionCount' | 'questionCountA1' | 'questionCountA2'
+> = {
+  grammar: 'questionCount',
+  vocabulary: 'questionCount',
+  'grammar-a1': 'questionCountA1',
+  'grammar-a2': 'questionCountA2',
+};
+
 export const formatTestDate = (timestamp: number, locale: string) =>
   new Intl.DateTimeFormat(locale, {
     day: 'numeric',
@@ -86,7 +96,7 @@ const TestOverviewCard = ({
       </div>
       <p className={styles['card-summary']}>{t(`${kind}.summary`)}</p>
       <p className={styles['card-meta']}>
-        {t(kind === 'grammar-a1' ? 'questionCountA1' : 'questionCount', { count: total })}
+        {t(QUESTION_COUNT_KEY[kind], { count: total })}
         {' · '}
         {draft && t('inProgress', { answered, total })}
         {!draft && result && t('completedOn', { date: formatTestDate(result.completedAt, locale) })}
