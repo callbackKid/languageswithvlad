@@ -1,6 +1,6 @@
 ---
 name: global-audit
-description: Exhaustive full-project audit of languageswithvlad checking all possible flaws in one pass — build and bundle budget, lint/types/FSD/dead-code, exercise and storage logic probes, 7-language interface texts, security (api/, headers, client sinks, dependencies), accessibility (axe-core + a11y code review), UI/UX in light and dark themes at phone and desktop widths, speech playback, paid-API caching, and CODE_STYLE.md / REVIEW.md compliance. Use when asked to run a global audit, full check for all flaws, or pre-release health check.
+description: Exhaustive full-project audit of languageswithvlad checking all possible flaws in one pass — build, bundle budget, performance/optimization, SEO/shareability, lint/types/FSD/dead-code, exercise and storage logic probes, 7-language interface texts, security (api/, headers, client sinks, dependencies), accessibility (axe-core + a11y code review), UI/UX in light and dark themes at phone and desktop widths, speech playback, paid-API caching, and CODE_STYLE.md / REVIEW.md compliance. Use when asked to run a global audit, full check for all flaws, or pre-release health check.
 ---
 
 An exhaustive, read-only pass over the entire project that combines `audit-app`, `check-a11y`, `security-review`, and build/performance checks into a single ranked report. It **finds and reports; it fixes nothing** unless the owner asks afterwards (it may write the report to a markdown file if the owner asks for one). All paths are relative to the repo root.
@@ -86,7 +86,17 @@ Also run:
 
 Stop only the dev server port you started when finished.
 
-## Phase 6. Optional translation naturalness review
+## Phase 6. Optimization, performance & SEO
+
+1. **Bundle & chunk splitting (`dist/assets/`):** beyond `yarn perf:budget` (entry JS + CSS + largest catalog), list the largest lazy chunks and flag oversized bundles (e.g. multiple large question banks bundled together instead of lazy-loaded per test, or accidental static imports of `@excalidraw/excalidraw`, `@zoom/meetingsdk`, `pdf-lib`).
+2. **Core Web Vitals & media:** check for CLS risks (images, avatars, board drawings without explicit `width`/`height` or `aspect-ratio`), `loading="lazy"` / `decoding="async"` on non-critical images, and main-thread lag (INP) on word filtering, typing, or crossword generation.
+3. **React render & network efficiency:** check `useSyncExternalStore` snapshot stability, `useMemo` on heavy derivations (word bank, statistics) vs unnecessary memoization on trivial work, request deduplication (`inflight`), avoiding request waterfalls, and `Cache-Control` headers in `vercel.json` / `api/` responses.
+4. **SEO & shareability (`index.html`, `public/`):**
+   - Check `<meta name="description">`, dynamic per-route `document.title`, canonical URL, and `<html lang>` staying synced with the active UI language.
+   - Check Open Graph (`og:title`, `og:description`, `og:type`, `og:image`) and Twitter Card tags for shareable public links (such as `/level-test`).
+   - Check crawlability: `public/robots.txt`, `sitemap.xml` (for public routes) vs `noindex` on private student document views, plus semantic landmarks (`<main>`, single `<h1>` per page).
+
+## Phase 7. Optional translation naturalness review
 
 Do **not** launch the `translator` subagent unasked. Offer it at the end of the report if the owner wants a human-like naturalness review across all 7 languages (`en`, `ru`, `fr`, `de`, `es`, `pt`, `it`).
 
@@ -94,7 +104,7 @@ Do **not** launch the `translator` subagent unasked. Offer it at the end of the 
 
 Write in the owner's language. Present a single unified summary with:
 
-1. **Scorecard** (one short block): `yarn verify`, `build` + `perf:budget`, `check-texts`, `axe-core` (light/dark), runtime vs dev `yarn audit`, browser tours (console errors / sideways scroll / return-visit caching).
+1. **Scorecard** (one short block): `yarn verify`, `build` + `perf:budget`, `check-texts`, `axe-core` (light/dark), runtime vs dev `yarn audit`, browser tours (console errors / sideways scroll / return-visit caching), plus optimization & SEO status.
 2. **Ranked findings** grouped by severity:
    - **Critical / High** — security flaws, data loss, wrong grading, broken core flows, a11y critical/serious violations.
    - **Medium** — rarer-path bugs, security hardening (CSP, rate-limit gaps), multi-language edge cases, noticeable UX/layout issues.
