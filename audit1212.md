@@ -1,50 +1,38 @@
-# Audit Report — 2026-12-12
+# Global Audit Report — 2026-12-12
 
-## 1. Full App Audit (`/audit-app`)
+## Scorecard
 
-**Baseline:** `yarn verify` (`eslint`, `stylelint`, `prettier --check`, `tsc`, `steiger`, `knip`, `vitest`) passed with 0 errors; `check-texts.ts` reported 0 findings across all 7 languages; all 4 browser tours (mobile 390 px light/dark, desktop 1280 px light/dark, DE/RU, bad-input) passed with 0 console errors and 0 sideways scroll; speech playback locales and return-visit API caching (Grammar, Phonetics) verified.
-
-### Bugs students hit
-
-- **Word progress collides across languages for identically spelled words** — `src/entities/word/model/progress.ts:122-123`, `src/entities/word/model/progress.ts:232-260` _(reading)_. `recordWord` and `setHard` key `progress.words` by `wordKey(word.fr)` without language, so in a multi-language document words spelled the same (`casa` ES/IT, `partir` FR/ES/PT) overwrite each other's translation, language, streak, and `hard` flag. **Fix:** read/write by `wordIdentity` with a fallback to legacy `wordKey` entries on read.
-
-### Bugs in rarer paths
-
-- **A note line starting with a next-lesson label without a date cancels an earlier valid date** — `src/entities/lesson/lib/nextLesson.ts:113-124` _(confirmed by probe)_. `parseNextLesson('Le cours prochain: 15.05.2026 18h\nNext lesson: about travel')` returns `'unconfirmed'` because the last matching label line always overrides earlier dates. **Fix:** only return `'unconfirmed'` when no valid date exists or when the trailing line matches an explicit unconfirmed phrase (`à confirmer`, `TBD`, etc.).
-- **Impossible lesson date keeps the un-clamped string in `lesson.key`** — `src/entities/lesson/lib/document.ts:48-85` _(confirmed by probe)_. `31.02.2026 1 Leçon` clamps `lesson.date` to `28.02.2026`, but `lesson.key` remains `'2026-02-31_1'`. **Fix:** build `key` from the clamped date if keys are ever parsed back as dates.
-
-### UX and design
-
-- **Phone Homework action buttons stretch wide with left-aligned labels** — `src/pages/home/ui/HomeworkCard.tsx`, `src/shared/ui/HomeworkList.css` _(confirmed in `home-light.png` / `home-dark.png`)_. At 390 px, `Conjugate`, `Practise the words`, and `Write` render as wide boxes below each task with left-aligned text. **Fix:** center button text or keep them intrinsic-width.
-- **Lesson tab strip clips without a scroll cue on phone and orphans `Original` on desktop** — `src/widgets/lesson-view/ui/LessonView.tsx`, `src/shared/ui/controls/Tabs.css` _(confirmed in `de-lesson-words-light.png` / `desk-lessons-column-light.png`)_. At 390 px in German, `Aussprache` clips mid-word (`Aussprac`) with no fade cue for the 4 tabs off-screen; at 1280 px, 7 tabs fit on row 1 and `Original` wraps alone onto row 2. **Fix:** add a subtle right-edge scroll fade on mobile and tighter tab gap/padding on desktop so all 8 fit on one row.
-
-### Code rules and docs
-
-- **Single-use dependency `lucide-react`** — `package.json:30` _(confirmed)_. Used only in `src/shared/ui/InlineConfirm.tsx` while other icons use `src/app/ButtonIcon.tsx` or Unicode glyphs. Decide whether to standardize on `lucide-react` or remove it (`CODE_STYLE.md`).
-- **Duplicated helper `comparable`** — `src/widgets/word-list/model/normalize.ts` and `src/entities/lesson/lib/document.ts` _(confirmed)_. Extract to `src/shared/lib`.
-- **Skipped `REVIEW.md` items:** none (`REVIEW.md` is already tailored to this project's stack).
+- **Static & tests (`yarn verify`):** PASS (`eslint`, `stylelint`, `prettier --check`, `tsc` src+api, `steiger`, `knip`, `vitest`: 2/2).
+- **Build & startup budget (`yarn build` + `yarn perf:budget`):** PASS — startup JS + largest catalog `161.3 kB` / `176 kB` gzip, CSS `8.6 kB` / `13 kB` gzip. Heavy libs (Zoom, Excalidraw, `pdf-lib`) stay out of the entry chunk.
+- **Texts & level tests:** `check-texts.ts` **0 findings** across 7 languages; **360/360** level-test questions across all 6 banks (`grammar`, `vocabulary`, `grammar-a1`, `grammar-a2`, `vocabulary-a1`, `vocabulary-a2`) passed integrity + `evaluateTest` (0%/50%/100%) probes; legacy analysis/conjugation migrations & `QuotaExceededError` / corrupt JSON resilience passed.
+- **Accessibility (`/check-a11y`):** **0 axe-core violations** across all 22 pages and lesson tabs in both light and dark themes at 390 px (44 checks); **0** a11y code findings (`role="group"` without `aria-label`, non-iframe `title=`). (`/document` and `/call` third-party frames are excluded by design.)
+- **Security (`/security-review`):** **0** Critical/High issues; **0** runtime dependency advisories (`yarn audit --groups dependencies --level moderate`); **351** dev-only advisories; **0** unsafe client sinks (`dangerouslySetInnerHTML`, `innerHTML`, `eval`, `new Function`, `javascript:`); all `api/*` endpoints enforce method checks, `checkAccess` (`timingSafeEqual`), `checkRateLimit`, strict ID regexes + `encodeURIComponent`, named limits, and `fail()`.
+- **Browser tours & runtime checks:** All 4 tours (mobile light/dark, desktop 1280 px, DE/RU, bad-input) + cold-start `/level-test` (no connected document) passed with **0 console errors** and **0 sideways scroll**; speech locales, `URL.createObjectURL` ↔ `revokeObjectURL` cleanup, and return-visit API caching (0 `/api/` calls on Grammar & Phonetics revisits) verified; PWA `manifest.webmanifest` & icons intact; `.github/workflows/ci.yml`, `.husky/pre-commit`, and `TESTING.md` aligned.
 
 ---
 
-## 2. Accessibility Audit (`/check-a11y`)
+## Ranked Findings
 
-- **axe-core automated sweep (`all-pages.steps`):** **0 violations** across all 22 pages and lesson tabs in both **light** and **dark** themes at 390 px (44 checks, 0 console errors, 0 sideways scroll).
-- **Code review checks:**
-  - `role="group"` without `aria-label`: **0 findings**.
-  - `title=` on non-`<iframe>` elements: **0 findings**.
-  - Notes: `/document` (Google Docs embed) and `/call` (Zoom/Jitsi/Excalidraw third-party frames) are excluded from `all-pages.steps` by design.
+### Critical / High
 
----
+- **None.**
 
-## 3. Security Review (`/security-review`)
+### Medium
 
-- **Critical:** None.
-- **High:** None (`yarn audit --groups dependencies --level moderate` reported **0 vulnerabilities** in production runtime dependencies).
-- **Medium:**
-  - **CSP is in Report-Only mode and allows `'unsafe-inline'` scripts** — `vercel.json:15-16`. `Content-Security-Policy-Report-Only` does not block injected scripts/frames (and has no reporting endpoint), and `script-src` includes `'unsafe-inline'`. **Mitigation:** verify zero CSP violations in production (including Zoom, Jitsi, and Excalidraw), remove `'unsafe-inline'` from `script-src` if not needed, and switch to enforcing `Content-Security-Policy`.
-  - **Failed teacher-code guesses on `POST /api/analyze` (`action: 'make-homework'`) bypass the tight `teacher-guess` rate limit** — `api/_lib/http.ts:131-137`, `api/analyze.ts:130`. `api/health.ts` caps failed teacher-code guesses at 5 per 10 min, whereas `checkTeacher` in `api/analyze.ts` only inherits the 40/10 min `ai` bucket once a caller has the class access code. **Mitigation:** rate-limit failed guesses inside `checkTeacher` using the `teacher-guess` bucket.
-  - **Dev-only dependency advisories (`yarn audit`)** — `package.json`, `yarn.lock`. `yarn audit --level moderate` reports 351 advisories (5 Critical, 204 High, 120 Moderate, 22 Low), **all in `devDependencies`** (`vite`, `esbuild`, `vercel`, `@vercel/node`), with **0 in runtime `dependencies`**. **Mitigation:** upgrade `vite`, `vercel`, and `@vercel/node` when convenient.
-- **Low & structural limits:**
-  - **All `api/*.ts` endpoints** enforce method checks, `checkAccess` (`timingSafeEqual`), `checkRateLimit`, strict ID regexes + `encodeURIComponent`, named input limits, and `fail(response, error)` without leaking stack traces or upstream bodies.
-  - **Client sinks:** 0 occurrences of `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `eval(`, `new Function`, or `javascript:` URLs; all `target="_blank"` links include `rel="noopener noreferrer"`; `CallBar` links are regex-restricted to `https?://meet.google.com/...` and `https?://*.zoom.us/...`.
-  - **Structural limits (not code bugs):** in-memory rate limits (`api/_lib/http.ts:70`) are per serverless instance and reset on cold starts; class/teacher codes are shared static secrets sent via headers.
+1. **Security — CSP is Report-Only and allows `'unsafe-inline'` scripts** — `vercel.json:15-16` _(confirmed by reading)_. `Content-Security-Policy-Report-Only` does not block injected scripts/frames and has no reporting endpoint. **Fix:** verify zero CSP violations in production (including Zoom, Jitsi, and Excalidraw), remove `'unsafe-inline'` from `script-src` if not needed, and switch to enforcing `Content-Security-Policy`.
+2. **Security — `checkTeacher` on `POST /api/analyze` lacks the tight `teacher-guess` rate limit** — `api/_lib/http.ts:131-137`, `api/analyze.ts:130` _(confirmed by reading)_. `api/health.ts` caps failed teacher-code guesses at 5 per 10 min, whereas `POST /api/analyze` (`action: 'make-homework'`) only inherits the 40/10 min `ai` bucket once a caller has the class access code. **Fix:** throttle failed guesses inside `checkTeacher` with the `teacher-guess` bucket.
+3. **Bug — Word progress collides across languages for identically spelled words** — `src/entities/word/model/progress.ts:122-123`, `src/entities/word/model/progress.ts:232-260` _(from reading)_. `recordWord` and `setHard` key `progress.words` by `wordKey(word.fr)` without language, so in a multi-language document words spelled the same (`casa` ES/IT, `partir` FR/ES/PT) overwrite each other's translation, language, streak, and `hard` flag. **Fix:** read/write by `wordIdentity` with a fallback to legacy `wordKey` entries on read.
+4. **Bug (rare path) — A trailing note line starting with a next-lesson label cancels an earlier valid date** — `src/entities/lesson/lib/nextLesson.ts:113-124` _(confirmed by probe)_. `parseNextLesson('Le cours prochain: 15.05.2026 18h\nNext lesson: about travel')` returns `'unconfirmed'` because the last matching label line overrides earlier dates. **Fix:** only return `'unconfirmed'` when no valid date exists or when the trailing line matches an explicit unconfirmed phrase (`à confirmer`, `TBD`, etc.).
+5. **UX — Phone Homework action buttons stretch wide with left-aligned labels** — `src/pages/home/ui/HomeworkCard.tsx`, `src/shared/ui/HomeworkList.css` _(confirmed in `home-light.png` / `home-dark.png`)_. At 390 px, `Conjugate`, `Practise the words`, and `Write` render as wide boxes below each task with left-aligned text. **Fix:** center button labels or keep intrinsic button width.
+6. **UX — Lesson tab strip clips without a scroll cue on phone and orphans `Original` on desktop** — `src/widgets/lesson-view/ui/LessonView.tsx`, `src/shared/ui/controls/Tabs.css` _(confirmed in `de-lesson-words-light.png` / `desk-lessons-column-light.png`)_. At 390 px in German, `Aussprache` clips mid-word (`Aussprac`) with no fade cue for the 4 tabs off-screen; at 1280 px, 7 tabs fit on row 1 and `Original` wraps alone onto row 2. **Fix:** add a subtle right-edge scroll fade on mobile and slightly tighter tab spacing on desktop so all 8 fit on one row.
+7. **SEO & Shareability — Missing meta description, Open Graph/Twitter cards, per-route `document.title`, and `robots.txt`** — `index.html` _(confirmed by reading & browser probe)_. Every route (including the shareable public `/level-test` link) shows static `Cahier de français` with no description or link-preview tags. **Fix:** add `<meta name="description">`, `og:*`/`twitter:*` tags, `public/robots.txt`, and update `document.title` on route changes.
+
+### Low / Optimization / Code & Docs
+
+8. **Optimization — Oversized lazy chunks (`tutorial` 182 kB, `news` 171 kB, `level-test` 110 kB)** — `src/pages/level-test/model/banks.ts`, `src/pages/news/model/news.ts`, `src/pages/tutorial/i18n/tutorial.ts` _(confirmed by `vite build`)_. `tutorial` and `news` bundle all 7 languages inline instead of splitting per language, and `level-test` loads all 6 question banks (360 questions) upfront instead of dynamic-importing the chosen test bank.
+9. **Optimization / Dependency — Single-use `lucide-react` transforms 2,000+ icon modules during build** — `package.json:30`, `src/shared/ui/InlineConfirm.tsx` _(confirmed by `vite build`)_. Used only for `Check` and `X` while other icons use `src/app/ButtonIcon.tsx` or Unicode glyphs. **Fix:** either standardize icons on `lucide-react` (or direct icon imports) or replace with inline SVGs and drop the dependency (`CODE_STYLE.md`).
+10. **Security (dev-only) — 351 `yarn audit` advisories in `devDependencies`** — `package.json`, `yarn.lock` _(confirmed by `yarn audit`)_. 5 Critical, 204 High, 120 Moderate, 22 Low — **all in `devDependencies`** (`vite`, `esbuild`, `vercel`, `@vercel/node`), **0 in runtime `dependencies`**. **Fix:** upgrade `vite` (5 → 6+), `vercel`, and `@vercel/node` when convenient.
+11. **Bug (rare path) — Impossible lesson date keeps the un-clamped string in `lesson.key`** — `src/entities/lesson/lib/document.ts:48-85` _(confirmed by probe)_. `31.02.2026 1 Leçon` clamps `lesson.date` to `28.02.2026`, while `lesson.key` stays `'2026-02-31_1'`. **Fix:** format `key` from the clamped date if keys are ever parsed back as dates.
+12. **Code quality & test coverage** — duplicated helper `comparable` in `src/widgets/word-list/model/normalize.ts` and `src/entities/lesson/lib/document.ts` (extract to `src/shared/lib`); only `src/shared/lib/grade.test.ts` exists so far (`negate`, `homework`, `nextLesson`, and `level-test/evaluate` are good next unit tests per `TESTING.md`).
+13. **Structural limits (not code bugs):** in-memory rate limits (`api/_lib/http.ts:70`) are per serverless instance and reset on cold starts; class/teacher codes are shared static secrets sent via headers.
+14. **Skipped `REVIEW.md` items:** none (`REVIEW.md` is already tailored to this project's stack).
