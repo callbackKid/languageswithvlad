@@ -15,7 +15,7 @@ yarn -s build && yarn -s perf:budget              # production bundle build and 
 npx tsx .agents/skills/audit-app/check-texts.ts   # all 7 interface languages + News entries
 ```
 
-Check dependency hygiene (`CODE_STYLE.md`: every dependency needs a reason, exact pinned versions with no `^`/`~`):
+Check dependency hygiene (`CODE_STYLE.md`: every dependency needs a reason, exact pinned versions with no `^`/`~`) and bundle/CI/test parity:
 
 ```bash
 for dep in $(node -p "Object.keys(require('./package.json').dependencies).join(' ')"); do
@@ -23,7 +23,10 @@ for dep in $(node -p "Object.keys(require('./package.json').dependencies).join('
 done
 ```
 
-Flag unused or single-use runtime dependencies (note `zoom-react` / `zoom-react-dom` are wired via `build-tools/zoomRuntime.ts`).
+- Flag unused or single-use runtime dependencies (note `zoom-react` / `zoom-react-dom` are wired via `build-tools/zoomRuntime.ts`).
+- Verify heavy libraries (`@excalidraw/excalidraw`, `@zoom/meetingsdk`, `pdf-lib`) stay out of the entry bundle chunk (`dist/assets/`).
+- Check `public/manifest.webmanifest` icon files and `index.html` meta tags exist and match.
+- Check that `.github/workflows/ci.yml`, `.husky/pre-commit`, and `TESTING.md` stay aligned with `yarn verify`, `check-texts.ts`, and `perf:budget`, and note high-risk pure logic still missing unit tests.
 
 ## Phase 2. Exercise, language & storage logic (probe, don't just read)
 
@@ -36,9 +39,10 @@ Follow **Step 2 of `audit-app`** (`.agents/skills/audit-app/SKILL.md`): write a 
 5. `splitLessons` & `localParse` across heading words, impossible dates (`31.02.2026`), and non-French lessons without Claude.
 6. `wordsForGroupExercise` / `canMakeGroupExercise` agreement across multi-language mixes, ties, >30 words, and missing translations.
 7. `normalizeWordGroups`, `normalizePhonetics`, `normalizeExercise` idempotency, missing fields, mismatched options, and apostrophe/case differences.
-8. Storage readers (`readListView`, `readListOpen`, `readListenPause`, `asProgress`, `sanitize` settings) with corrupted/unknown values.
+8. Storage readers (`readListView`, `readListOpen`, `readListenPause`, `asProgress`, `sanitize` settings) with corrupted/unknown values, **legacy saved shapes** (`an2:`, `conj:`, `progress:`, `extras:`, `phonetics:`), and `QuotaExceededError` / disabled `localStorage` resilience.
 9. `forSpeech` and `translationLanguage` (never translating a word into its own language).
-10. Multi-language identity collisions (`wordKey` vs `wordIdentity`, `verbKey` vs `verbIdentity`, cache keys) and French-only leftovers (`grep -rn "'fr'\|French" src --include='*.ts' --include='*.tsx' | grep -v i18n`).
+10. Multi-language identity collisions (`wordKey` vs `wordIdentity`, `verbKey` vs `verbIdentity`, cache keys) and cross-document isolation (switching documents never leaks state), plus French-only leftovers (`grep -rn "'fr'\|French" src --include='*.ts' --include='*.tsx' | grep -v i18n`).
+11. **Level-test bank & scoring integrity** (`src/pages/level-test/`): mechanically verify every test bank for duplicate IDs/prompts, duplicate options within a question, answer missing from options, invalid CEFR levels or theme IDs, missing explanations, and `evaluate` / report generation edge cases (0%, 50%, 100%, incomplete).
 
 ## Phase 3. Security audit (`security-review`)
 
@@ -55,7 +59,7 @@ Follow **Step 4 of `audit-app`** (`.agents/skills/audit-app/SKILL.md`):
 
 1. Read `CODE_STYLE.md` and `REVIEW.md` and run `bash .agents/skills/audit-app/check-rules.sh > "$TMPDIR/rules.txt"`.
 2. Inspect every candidate in `rules.txt` (naming, `as` casts without proving checks, bare limits, heavy top-level imports, unawaited promises, missing `WaitingFact`, unchecked `load<T>`, logic in components, unnormalized AI answers, `eslint-disable` reasons, CSS variables/breakpoints/reduced-motion/unused classes, duplicated helpers, missing `guide` or README rows).
-3. Check React purity & effect safety: no side effects inside `setState((previous) => …)` updaters, and every async `useEffect` guarded against unmount/stale responses (`alive`, `cancelled`, `AbortController`, or request counter).
+3. Check React purity, effect safety, and resource leaks: no side effects inside `setState((previous) => …)` updaters; every async `useEffect` guarded against unmount/stale responses (`alive`, `cancelled`, `AbortController`, or request counter); every `URL.createObjectURL` matched with `URL.revokeObjectURL`; timers, event listeners, and `speechSynthesis.cancel()` cleaned up on unmount or navigation.
 4. Review key exercise components (`WordQuiz`, `VerbsTab`, `GapFill`, `WordBlitz`, `Match`, `Flashcards`, `Listen`, `ExerciseRound`, `PhoneticsTab`, `QuizGame`, `WarmUp`, `HomeworkCard`, `WritingTask`) for grading accuracy, `lang` attributes, 0/1/2-word edge cases, and audio-question guards.
 
 ## Phase 5. Live browser UI/UX & accessibility (`run-languageswithvlad` + `check-a11y`)
@@ -77,8 +81,8 @@ Run all five browser suites against `BASE_URL=http://localhost:5174`:
 Also run:
 
 - **a11y code review** (`.agents/skills/check-a11y/SKILL.md` §2): `role="group"` without `aria-label`, icon button `aria-label` + `data-tooltip` (never `title`), keyboard/focus flow, `role="status"` / `role="alert"`, `lang` attributes, `prefers-reduced-motion`.
-- **Visual screenshot inspection:** read the generated screenshots across light/dark, mobile/desktop, and DE/RU for clipping, awkward wrapping, contrast, unreadable states, and inconsistent labels.
-- **Behavioral checks:** speech playback locales (`speechSynthesis.speak` wrapper), `translateTo` separate from UI language, and **return-visit paid API caching** (0 `/api/` calls when revisiting Grammar, Phonetics, etc.).
+- **Visual screenshot inspection:** read the generated screenshots across light/dark, mobile/desktop, and DE/RU for clipping, awkward wrapping, contrast, unreadable states, touch-target sizing on 390 px, and inconsistent labels.
+- **Behavioral & degraded-state checks:** speech playback locales (`speechSynthesis.speak` wrapper), `translateTo` separate from UI language, **return-visit paid API caching** (0 `/api/` calls when revisiting Grammar, Phonetics, etc.), `ai: false` (no Claude) graceful hiding/guidance, `/api/health` failure recovery, cold-start `/level-test` without a connected document, and `ErrorBoundary` / `PageUnavailable` lazy-chunk fallbacks.
 
 Stop only the dev server port you started when finished.
 
