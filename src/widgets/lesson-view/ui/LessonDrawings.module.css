@@ -5,6 +5,9 @@
   margin: 16px 0 8px;
   font-size: 16px;
 }
+:where(.lesson-drawings) :global(.board-picture) {
+  min-height: 160px;
+}
 /* at its own size, smaller only when it doesn't fit */
 :where(.lesson-drawings) :global(.board-picture) svg,
 :where(.lesson-drawings) :global(.board-picture) img {

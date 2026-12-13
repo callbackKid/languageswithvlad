@@ -252,7 +252,11 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
               <div className={styles.pictures}>
                 {pictures.map((picture, index) => (
                   <figure key={picture.preview}>
-                    <img src={picture.preview} alt={t('attachedPicture', { count: index + 1 })} />
+                    <img
+                      src={picture.preview}
+                      alt={t('attachedPicture', { count: index + 1 })}
+                      decoding="async"
+                    />
                     <IconButton
                       className={styles.remove}
                       label={t('removePicture', { count: index + 1 })}

@@ -36,6 +36,7 @@ const BoardPicture: FC<BoardPictureProps> = ({ boardKey, board, dark, label }) =
       if (cached) {
         const image = new Image();
         image.alt = label;
+        image.decoding = 'async';
         imageUrl = URL.createObjectURL(cached);
         image.src = imageUrl;
         try {

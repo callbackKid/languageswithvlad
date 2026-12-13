@@ -142,6 +142,7 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
                     className={styles['photo-preview']}
                     src={url}
                     alt={t('photoYouSent', { n: index + 1 })}
+                    decoding="async"
                   />
                 ))}
               </div>

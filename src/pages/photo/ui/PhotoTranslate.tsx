@@ -147,6 +147,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
                   className={pickerStyles['photo-preview']}
                   src={preview}
                   alt={t('photoYouSent', { n: 1 })}
+                  decoding="async"
                 />
               </div>
             )}
