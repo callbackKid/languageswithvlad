@@ -20,10 +20,33 @@ import { hash } from '@/shared/lib/util';
 /** The label, in the app's languages, also with an article or "my" ("les devoirs:", "my homework:").
     Only spaces or a list mark may come before it, so a line of the student's report (it starts
     with an emoji) is never read as homework. */
-const LABEL_NAME = String.raw`(?:(?:les|mes|the|my|die|meine|los|las|la|mis|i|miei|os|as|meus|minhas)\s+)?(?:devoirs?|homework|hausaufgaben?|deberes|tareas?|trabalhos? de casa|tpc|compiti|д\/?з|домашнее задание|домашка)`;
-const LABEL = new RegExp(String.raw`^\s*(?:[-•*]\s*)?${LABEL_NAME}\s*(?::|—|–|-)\s*`, 'iu');
+const LABEL_ARTICLE = String.raw`(?:les|mes|the|my|die|meine|los|las|la|mis|i|miei|os|as|meus|minhas)`;
+// Singular "devoir" (French verb "to have to") and "hausaufgabe" only match with a colon,
+// never as a dash-separated vocabulary line ("devoir – [dəvwaʁ] – быть должным").
+const LABEL_WORD_STRICT = String.raw`(?:devoirs|homework|hausaufgaben|deberes|tareas?|trabalhos? de casa|tpc|compiti|д\/?з|домашнее задание|домашка)`;
+const LABEL_WORD = String.raw`(?:devoirs?|homework|hausaufgaben?|deberes|tareas?|trabalhos? de casa|tpc|compiti|д\/?з|домашнее задание|домашка)`;
+const LABEL_NAME = String.raw`(?:${LABEL_ARTICLE}\s+)?${LABEL_WORD}`;
+const LABEL_COLON = new RegExp(String.raw`^\s*(?:[-•*]\s*)?${LABEL_NAME}\s*:\s*`, 'iu');
+const LABEL_DASH = new RegExp(
+  String.raw`^\s*(?:[-•*]\s*)?(${LABEL_ARTICLE}\s+)?${LABEL_WORD_STRICT}\s*(?:—|–|-)\s*`,
+  'iu'
+);
+const LABEL = new RegExp(
+  String.raw`^\s*(?:[-•*]\s*)?(?:${LABEL_NAME}\s*:|(?:${LABEL_ARTICLE}\s+)?${LABEL_WORD_STRICT}\s*(?:—|–|-))\s*`,
+  'iu'
+);
 // The label alone on its line, as a heading over a list of tasks ("Les devoirs", "ДЗ").
-const LABEL_HEADING = new RegExp(String.raw`^\s*${LABEL_NAME}\s*$`, 'iu');
+const LABEL_HEADING = new RegExp(
+  String.raw`^\s*(?:${LABEL_ARTICLE}\s+)?${LABEL_WORD_STRICT}\s*$`,
+  'iu'
+);
+// Vocabulary entries that start with a homework word: a transcription or a bare dictionary gloss.
+const TRANSCRIPTION_START = /^\s*(?:\[[^\]]+\]|\/[^/]+\/)/;
+const DICTIONARY_GLOSS_PART = String.raw`(?:(?:домашн\S+\s+)?(?:задани\S+|работ\S+)|домашка|задач\S+|долг|обязанност\S+|homeworks?|assignments?|tasks?|dut(?:y|ies)|devoirs?|hausaufgaben?|deberes|tareas?|compiti|trabalhos? de casa)`;
+const DICTIONARY_GLOSS = new RegExp(
+  String.raw`^\s*${DICTIONARY_GLOSS_PART}(?:\s*[,;/]\s*${DICTIONARY_GLOSS_PART})*\s*[.]?$`,
+  'iu'
+);
 const LIST_ITEM = /^\s*(?:[-•*]|\d{1,2}[.)])\s+/;
 
 export type HomeworkKind = 'words' | 'gaps' | 'verbs' | 'writing' | 'other';
@@ -245,7 +268,9 @@ export const homeworkItems = (body: string): string[] => {
   let items: string[] = [];
   lines.forEach((line, index) => {
     const isHeading = LABEL_HEADING.test(line);
-    if (!isHeading && !LABEL.test(line)) {
+    const isColon = !isHeading && LABEL_COLON.test(line);
+    const dashMatch = !isHeading && !isColon ? LABEL_DASH.exec(line) : null;
+    if (!isHeading && !isColon && !dashMatch) {
       return;
     }
     const listed: string[] = [];
@@ -262,11 +287,18 @@ export const homeworkItems = (body: string): string[] => {
     if (isHeading && !listed.length) {
       return;
     }
+    const rest = isHeading ? '' : line.replace(isColon ? LABEL_COLON : LABEL_DASH, '');
+    if (!isHeading && TRANSCRIPTION_START.test(rest)) {
+      return;
+    }
+    // Article + noun + dash without a task list ("les devoirs — ...", "la tarea — ...") is a vocabulary entry.
+    if (dashMatch && !listed.length && (dashMatch[1] || DICTIONARY_GLOSS.test(rest))) {
+      return;
+    }
     // a newer block in the same lesson replaces an older one
     const inline = isHeading
       ? []
-      : line
-          .replace(LABEL, '')
+      : rest
           .split(';')
           .map((item) => item.trim())
           .filter(Boolean);
