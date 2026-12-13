@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
 import { type Grade, grade } from '@/shared/lib/grade';
@@ -10,6 +10,13 @@ import Speak from '@/shared/ui/Speak';
 import { makeExerciseText } from '../i18n/makeExercise';
 import { type ExerciseQuestion, type MadeExercise } from '../model/types';
 import styles from './MakeExercise.module.css';
+
+const FEEDBACK_TONE: Record<Grade, string> = {
+  ok: 'ok',
+  accent: 'warn',
+  bad: 'bad',
+  empty: 'bad',
+};
 
 // How an answer compares with the right one and the others just as right: the best of them.
 const gradeAnswer = (input: string, question: ExerciseQuestion): Grade => {
@@ -44,8 +51,19 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
   // the translation would give the answer away: folded until the student opens it or answers
   const [showRu, setShowRu] = useState(false);
   const [score, setScore] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
   const { language } = exercise;
   const question = questions[index];
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, [index, questions]);
+  useEffect(() => {
+    if (result) {
+      nextButtonRef.current?.focus();
+    }
+  }, [result]);
 
   const answer = (given: string) => {
     if (!question) {
@@ -174,6 +192,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
           }}
         >
           <Input
+            ref={inputRef}
             lang={language}
             value={typed}
             readOnly={!!result}
@@ -193,7 +212,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
       )}
 
       {result && (
-        <div className={'feedback ' + (result === 'bad' ? 'bad' : 'ok')} role="status">
+        <div className={`feedback ${FEEDBACK_TONE[result]}`} role="status">
           <p>
             {result === 'ok'
               ? commonText.t('right')
@@ -204,7 +223,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
                 )}
           </p>
           {question.explanation && <p lang={exercise.translatedTo}>{question.explanation}</p>}
-          <Button variant="primary" onClick={next}>
+          <Button ref={nextButtonRef} variant="primary" onClick={next}>
             {index + 1 < questions.length ? commonText.t('next') : commonText.t('seeScore')}
           </Button>
         </div>
