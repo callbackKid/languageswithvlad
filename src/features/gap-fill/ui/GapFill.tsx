@@ -130,7 +130,7 @@ export const GapRound: FC<GapRoundProps> = ({
     return (
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} />
-        <div className="note err">
+        <div className="note err" role="alert">
           <p>{error}</p>
           <Button onClick={onRestart}>{commonText.t('tryAgain')}</Button>
         </div>

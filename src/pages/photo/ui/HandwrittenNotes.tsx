@@ -289,7 +289,7 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
         </WaitingFact>
       )}
       {state === 'error' && (
-        <div className="note err">
+        <div className="note err" role="alert">
           <p>{error}</p>
         </div>
       )}

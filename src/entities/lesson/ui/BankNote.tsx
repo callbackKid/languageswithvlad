@@ -21,7 +21,7 @@ const BankNote: FC<BankNoteProps> = ({ bank }) => {
   }
   if (bank.failed) {
     return (
-      <div className="note err">
+      <div className="note err" role="alert">
         <p>{t('failedLessons', { count: bank.failed })}</p>
       </div>
     );

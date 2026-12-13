@@ -152,7 +152,7 @@ const LessonView: FC<LessonViewProps> = ({
     note = <WaitingFact language={analysis?.language}>{t('preparing')}</WaitingFact>;
   } else if (state === 'error') {
     note = (
-      <div className="note err">
+      <div className="note err" role="alert">
         <p>{error}</p>
         <Button onClick={retryAnalysis}>{commonText.t('tryAgain')}</Button>
       </div>
