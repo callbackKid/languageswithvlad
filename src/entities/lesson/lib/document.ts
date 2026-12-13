@@ -80,17 +80,15 @@ export const splitLessons = (text: string): Lesson[] => {
     const baseKey = `${mark.year}-${pad(mark.month)}-${pad(mark.day)}_${mark.number}`;
     const repeats = (seenKeys.get(baseKey) ?? 0) + 1;
     seenKeys.set(baseKey, repeats);
+    const month = Math.min(12, Math.max(1, mark.month));
+    const day = Math.min(new Date(mark.year, month, 0).getDate(), Math.max(1, mark.day));
     return {
       key: repeats === 1 ? baseKey : `${baseKey}-${repeats}`,
       n: mark.number,
       word: mark.word,
-      // "31.02.2026" is a typo for the end of February, not 3 March; the key keeps what was
-      // written, since the server finds the heading by it
-      date: new Date(
-        mark.year,
-        mark.month - 1,
-        Math.min(mark.day, new Date(mark.year, mark.month, 0).getDate())
-      ),
+      // "31.02.2026" is a typo for the end of February, not 3 March, and invalid months/days
+      // stay in the written year; the key keeps what was written, since the server finds the heading by it
+      date: new Date(mark.year, month - 1, day),
       body,
       // hash only the teaching content so appending a student report never invalidates cached analyses
       hash: hash(teachingContent(body)),
