@@ -9,25 +9,10 @@ import { speak } from '@/shared/lib/speech';
 import { Button, Input } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 
+import { type QuizResult, gradeWord } from '../model/gradeWord';
 import QuizChoiceQuestion from './QuizChoiceQuestion';
-import QuizFeedback, { type QuizResult } from './QuizFeedback';
+import QuizFeedback from './QuizFeedback';
 import QuizSummary, { type MissedQuizItem } from './QuizSummary';
-
-// A noun typed without its leading article is treated as a near miss rather than a mistake.
-const ARTICLE =
-  /^(?:(?:le|la|les|un|une|des|der|die|das|ein|eine|el|los|las|una|o|a|os|as|um|uma|il|lo|i|gli|uno)\s+|(?:l|un)['’]\s*)/i;
-
-const gradeWord = (typed: string, answer: string): QuizResult | null => {
-  const result = grade(typed, answer);
-  if (result === 'empty') {
-    return null;
-  }
-  if (result !== 'bad') {
-    return result;
-  }
-  const bare = answer.replace(ARTICLE, '');
-  return bare !== answer && grade(typed, bare) !== 'bad' ? 'article' : 'bad';
-};
 
 type WordQuizProps = {
   title: string;
@@ -240,7 +225,7 @@ const WordQuiz: FC<WordQuizProps> = ({
     const grading =
       question.kind === 'form'
         ? grade(typed, question.form.f, question.form.p)
-        : gradeWord(typed, question.word.fr);
+        : gradeWord(typed, question.word.fr, language, question.kind !== 'listen');
     if (grading && grading !== 'empty') {
       finish(grading);
     }

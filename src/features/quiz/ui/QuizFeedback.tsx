@@ -7,7 +7,7 @@ import { common, useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
-export type QuizResult = 'ok' | 'bad' | 'accent' | 'article';
+import { type QuizResult } from '../model/gradeWord';
 
 type QuizFeedbackProps = {
   question: QuizItem;

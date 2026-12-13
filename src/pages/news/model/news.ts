@@ -51,6 +51,24 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'When you type a French noun from its translation, the other article of the same gender is now accepted too: un paquet for le paquet, des enfants for les enfants. Dictation still asks for the article you hear.',
+          ru: 'Когда вы пишете французское существительное по его переводу, теперь засчитывается и другой артикль того же рода: un paquet вместо le paquet, des enfants вместо les enfants. В диктанте по-прежнему нужен тот артикль, который вы слышите.',
+          fr: 'Quand vous écrivez un nom français à partir de sa traduction, l’autre article du même genre est maintenant accepté aussi : un paquet pour le paquet, des enfants pour les enfants. La dictée demande toujours l’article que vous entendez.',
+          de: 'Wenn du ein französisches Nomen nach seiner Übersetzung schreibst, zählt jetzt auch der andere Artikel desselben Geschlechts: un paquet statt le paquet, des enfants statt les enfants. Beim Diktat ist weiterhin der Artikel gefragt, den du hörst.',
+          es: 'Cuando escribes un sustantivo francés a partir de su traducción, ahora también se acepta el otro artículo del mismo género: un paquet por le paquet, des enfants por les enfants. El dictado sigue pidiendo el artículo que oyes.',
+          pt: 'Quando escreve um substantivo francês a partir da sua tradução, agora também é aceite o outro artigo do mesmo género: un paquet em vez de le paquet, des enfants em vez de les enfants. O ditado continua a pedir o artigo que ouve.',
+          it: 'Quando scrivi un sostantivo francese partendo dalla sua traduzione, ora viene accettato anche l’altro articolo dello stesso genere: un paquet per le paquet, des enfants per les enfants. Il dettato continua a chiedere l’articolo che senti.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-13',
+    items: [
+      {
+        kind: 'better',
         text: {
           en: 'Removed the Export for Anki button from word lists to keep the page simpler.',
           ru: 'Кнопка «Экспорт в Anki» убрана из списков слов, чтобы сделать страницу проще.',
