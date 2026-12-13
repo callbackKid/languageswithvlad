@@ -12,16 +12,17 @@
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 4px;
-  padding: 0 12px;
+  column-gap: 2px;
+  padding: 0 10px;
   border-bottom: 1px solid var(--line);
 }
 
 .tab {
   background: none;
   border: 0;
-  padding: 14px 10px 12px;
+  padding: 13px 8px 11px;
   cursor: pointer;
+  font-size: 14px;
   font-weight: 500;
   color: var(--muted);
   border-bottom: 2px solid transparent;
@@ -55,11 +56,12 @@ a.tab {
     padding: 16px;
   }
 
-  /* one row that scrolls sideways, instead of three or four rows of tabs */
+  /* one row that scrolls sideways, with a right-edge fade hinting at off-screen tabs */
   .tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    padding: 0 8px;
+    padding: 0 24px 0 8px;
+    mask-image: linear-gradient(to right, var(--ink) calc(100% - 28px), transparent 100%);
   }
 }
