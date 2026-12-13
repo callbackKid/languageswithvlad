@@ -198,8 +198,6 @@ const WordQuiz: FC<WordQuizProps> = ({
     answer = `${question.form.p} ${question.form.f}`;
   } else if (question.kind === 'pick-ru') {
     answer = question.word.ru;
-  } else if (question.kind === 'gap') {
-    answer = question.answer;
   } else {
     answer = question.word.fr;
   }
@@ -216,7 +214,7 @@ const WordQuiz: FC<WordQuizProps> = ({
     />
   );
 
-  if (question.kind === 'pick-ru' || question.kind === 'pick-fr' || question.kind === 'gap') {
+  if (question.kind === 'pick-ru' || question.kind === 'pick-fr') {
     return shell(
       <>
         <QuizChoiceQuestion
@@ -224,7 +222,6 @@ const WordQuiz: FC<WordQuizProps> = ({
           language={language}
           rightAnswer={answer}
           picked={picked}
-          result={result}
           onPick={(choice) => {
             setPicked(choice);
             finish(choice === answer ? 'ok' : 'bad');
@@ -272,15 +269,7 @@ const WordQuiz: FC<WordQuizProps> = ({
           </p>
         </>
       )}
-      {question.kind === 'define' && (
-        <>
-          <p className="quiz-definition" lang={language}>
-            {question.definition}
-          </p>
-          <p className="ru-line">{tx('guessFromDefinition')}</p>
-        </>
-      )}
-      {question.kind !== 'form' && question.kind !== 'listen' && question.kind !== 'define' && (
+      {question.kind !== 'form' && question.kind !== 'listen' && (
         <>
           <p className="quiz-word ru" lang={translationOf(question.word.language)}>
             {question.word.ru}

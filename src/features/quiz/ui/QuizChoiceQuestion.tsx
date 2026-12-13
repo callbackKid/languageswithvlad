@@ -7,16 +7,13 @@ import { exercises, learning, useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
-import { type QuizResult } from './QuizFeedback';
-
-type ChoiceQuizItem = Extract<QuizItem, { kind: 'pick-ru' | 'pick-fr' | 'gap' }>;
+type ChoiceQuizItem = Extract<QuizItem, { kind: 'pick-ru' | 'pick-fr' }>;
 
 type QuizChoiceQuestionProps = {
   question: ChoiceQuizItem;
   language: Language;
   rightAnswer: string;
   picked: string | null;
-  result: QuizResult | null;
   onPick: (choice: string) => void;
 };
 
@@ -25,35 +22,17 @@ const QuizChoiceQuestion: FC<QuizChoiceQuestionProps> = ({
   language,
   rightAnswer,
   picked,
-  result,
   onPick,
 }) => {
   const { t: tx } = useTranslation(exercises);
   const names = useTranslation(learning);
   const translationOf = useTranslationLanguage();
 
-  let gapState = '';
-  if (result != null) {
-    gapState = result === 'ok' ? ' ok' : ' bad';
-  }
-  let promptLabel: string;
-  if (question.kind === 'pick-ru') {
-    promptLabel = tx('pickTranslation');
-  } else if (question.kind === 'gap') {
-    promptLabel = tx('pickForGap');
-  } else {
-    promptLabel = names.t(`pickWord.${language}`);
-  }
+  const promptLabel =
+    question.kind === 'pick-ru' ? tx('pickTranslation') : names.t(`pickWord.${language}`);
 
   return (
     <>
-      {question.kind === 'gap' && (
-        <p className="sentence" lang={language}>
-          {question.before}{' '}
-          <span className={'gap' + gapState}>{result == null ? '\u00a0' : question.answer}</span>{' '}
-          {question.after}
-        </p>
-      )}
       {question.kind === 'pick-ru' && (
         <p className="quiz-word">
           <span lang={language}>{question.word.fr}</span>

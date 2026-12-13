@@ -6,21 +6,12 @@ import { Button } from '@/shared/ui/controls';
 
 import styles from './WordsTab.module.css';
 
-export type WordExerciseKind =
-  | 'quiz'
-  | 'cards'
-  | 'match'
-  | 'syn'
-  | 'gap'
-  | 'blitz'
-  | 'dictation'
-  | 'listen';
+export type WordExerciseKind = 'quiz' | 'cards' | 'match' | 'syn' | 'gap' | 'dictation' | 'listen';
 
 type WordExerciseBarProps = {
   pickedCount: number;
   shownCount: number;
   dictationCount: number;
-  hasTranslations: boolean;
   hasPairs: boolean;
   hidePairs?: boolean;
   hasClaude: boolean;
@@ -31,7 +22,6 @@ const WordExerciseBar: FC<WordExerciseBarProps> = ({
   pickedCount,
   shownCount,
   dictationCount,
-  hasTranslations,
   hasPairs,
   hidePairs,
   hasClaude,
@@ -61,9 +51,6 @@ const WordExerciseBar: FC<WordExerciseBarProps> = ({
       )}
       <Button disabled={pickedCount < 1 || !hasClaude} onClick={() => onStart('gap')}>
         {t('fillGap')}
-      </Button>
-      <Button disabled={!hasClaude || !hasTranslations} onClick={() => onStart('blitz')}>
-        {t('blitz')}
       </Button>
       {canSpeak && (
         <Button disabled={!dictationCount} onClick={() => onStart('dictation')}>

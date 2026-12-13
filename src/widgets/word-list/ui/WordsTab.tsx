@@ -142,10 +142,8 @@ const WordsTab: FC<WordsTabProps> = ({
       />
     );
   }
-  if (exercise === 'gap' || exercise === 'blitz') {
-    return (
-      <GeneratedWordRound key={run} kind={exercise} words={selection.picked} onClose={close} />
-    );
+  if (exercise === 'gap') {
+    return <GeneratedWordRound key={run} words={selection.picked} onClose={close} />;
   }
   if (exercise === 'group' && groupRound) {
     return (
@@ -166,7 +164,6 @@ const WordsTab: FC<WordsTabProps> = ({
         pickedCount={selection.picked.length}
         shownCount={selection.shown.length}
         dictationCount={selection.dictationWords.length}
-        hasTranslations={selection.picked.some((word) => word.ru)}
         hasPairs={hasPairs}
         hidePairs={hidePairs}
         hasClaude={hasClaude}

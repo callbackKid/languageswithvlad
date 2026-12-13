@@ -81,22 +81,18 @@ const QuizFeedback: FC<QuizFeedbackProps> = ({
             },
             { answer }
           )}
-          {/* A gap answer is an inflected form, so the base word's transcription would not match it. */}
-          {question.kind !== 'form' &&
-            question.kind !== 'pick-ru' &&
-            question.kind !== 'gap' &&
-            question.word.tr && (
-              <>
-                {' '}
-                <Transcription tr={question.word.tr} />
-              </>
-            )}
+          {question.kind !== 'form' && question.kind !== 'pick-ru' && question.word.tr && (
+            <>
+              {' '}
+              <Transcription tr={question.word.tr} />
+            </>
+          )}
           {listen}
         </p>
       )}
-      {(question.kind === 'listen' || question.kind === 'define' || question.kind === 'gap') && (
+      {question.kind === 'listen' && (
         <p className="ru-line" lang={translationOf(question.word.language)}>
-          {question.kind === 'gap' ? question.ru : question.word.ru}
+          {question.word.ru}
         </p>
       )}
       <div className="row-actions">

@@ -115,7 +115,7 @@ A call next to the `setState` call is fine; one inside the `(previous) => …` f
 
 ### Exercise components
 
-Read the exercise components the student uses most: `WordQuiz`, `VerbsTab`, `GapFill`, `WordBlitz`, `Match`, `Flashcards`, `Listen`, `ExerciseRound` with `RoundLoader` (Create an exercise, a group's Exercise, the Phonetics tab's Practise), `PhoneticsTab`, `QuizGame`, the warm-up, `HomeworkCard`, `WritingTask`. In each: what is recorded as right or wrong (a grading bug becomes a false "mistake" in Stats, Mistakes, the warm-up and the report to the teacher), the `lang` of shown words, what happens with 0, 1 or 2 words. A picked option must be graded exactly (an accent-only difference is a wrong answer, not "almost"); a question that needs sound must not be shown where the browser has no voice, and its 🔊 label must not say the answer.
+Read the exercise components the student uses most: `WordQuiz`, `VerbsTab`, `GapFill`, `Match`, `Flashcards`, `Listen`, `ExerciseRound` with `RoundLoader` (Create an exercise, a group's Exercise, the Phonetics tab's Practise), `PhoneticsTab`, `QuizGame`, the warm-up, `HomeworkCard`, `WritingTask`. In each: what is recorded as right or wrong (a grading bug becomes a false "mistake" in Stats, Mistakes, the warm-up and the report to the teacher), the `lang` of shown words, what happens with 0, 1 or 2 words. A picked option must be graded exactly (an accent-only difference is a wrong answer, not "almost"); a question that needs sound must not be shown where the browser has no voice, and its 🔊 label must not say the answer.
 
 ## 5. UI and UX in the browser
 

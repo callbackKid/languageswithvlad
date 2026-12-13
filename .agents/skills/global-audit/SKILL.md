@@ -60,7 +60,7 @@ Follow **Step 4 of `audit-app`** (`.agents/skills/audit-app/SKILL.md`):
 1. Read `CODE_STYLE.md` and `REVIEW.md` and run `bash .agents/skills/audit-app/check-rules.sh > "$TMPDIR/rules.txt"`.
 2. Inspect every candidate in `rules.txt` (naming, `as` casts without proving checks, bare limits, heavy top-level imports, unawaited promises, missing `WaitingFact`, unchecked `load<T>`, logic in components, unnormalized AI answers, `eslint-disable` reasons, CSS variables/breakpoints/reduced-motion/unused classes, duplicated helpers, missing `guide` or README rows).
 3. Check React purity, effect safety, and resource leaks: no side effects inside `setState((previous) => …)` updaters; every async `useEffect` guarded against unmount/stale responses (`alive`, `cancelled`, `AbortController`, or request counter); every `URL.createObjectURL` matched with `URL.revokeObjectURL`; timers, event listeners, and `speechSynthesis.cancel()` cleaned up on unmount or navigation.
-4. Review key exercise components (`WordQuiz`, `VerbsTab`, `GapFill`, `WordBlitz`, `Match`, `Flashcards`, `Listen`, `ExerciseRound`, `PhoneticsTab`, `QuizGame`, `WarmUp`, `HomeworkCard`, `WritingTask`) for grading accuracy, `lang` attributes, 0/1/2-word edge cases, and audio-question guards.
+4. Review key exercise components (`WordQuiz`, `VerbsTab`, `GapFill`, `Match`, `Flashcards`, `Listen`, `ExerciseRound`, `PhoneticsTab`, `QuizGame`, `WarmUp`, `HomeworkCard`, `WritingTask`) for grading accuracy, `lang` attributes, 0/1/2-word edge cases, and audio-question guards.
 
 ## Phase 5. Live browser UI/UX & accessibility (`run-languageswithvlad` + `check-a11y`)
 

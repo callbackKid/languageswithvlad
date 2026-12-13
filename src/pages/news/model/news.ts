@@ -52,6 +52,23 @@ export const NEWS: NewsDay[] = [
       {
         kind: 'better',
         text: {
+          en: 'Removed Vocabulary blitz from the Words tab to keep practice simpler — Quiz and Fill the gap already cover those exercises.',
+          ru: '«Словарный блиц» убран со вкладки «Слова», чтобы сделать практику проще — эти задания уже есть в упражнениях «Тест» и «Вставьте слово».',
+          fr: '« Vocabulaire éclair » a été retiré de l’onglet Mots pour simplifier l’entraînement : « Quiz » et « Texte à trous » couvrent déjà ces exercices.',
+          de: '„Vokabelblitz“ wurde aus dem Tab Wörter entfernt, damit das Üben einfacher bleibt: „Quiz“ und „Lückentext“ decken diese Übungen bereits ab.',
+          es: 'Se ha quitado «Vocabulario relámpago» de la pestaña Palabras para que la práctica sea más sencilla: «Test» y «Rellena el hueco» ya cubren esos ejercicios.',
+          pt: '«Vocabulário relâmpago» foi retirado do separador Palavras para manter a prática mais simples: «Teste» e «Preencha a lacuna» já cobrem esses exercícios.',
+          it: '«Vocabolario lampo» è stato rimosso dalla scheda Parole per rendere la pratica più semplice: «Quiz» e «Completa la frase» coprono già quegli esercizi.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-10',
+    items: [
+      {
+        kind: 'better',
+        text: {
           en: 'Confirmation buttons now use clearer check and cancel icons.',
           ru: 'На кнопках подтверждения теперь более чёткие значки галочки и отмены.',
           fr: 'Les boutons de confirmation utilisent désormais des icônes de validation et d’annulation plus claires.',

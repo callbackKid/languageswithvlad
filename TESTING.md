@@ -113,7 +113,6 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `wordsForGroupExercise` / `canMakeGroupExercise` (`src/features/make-exercise/model/groupWords.ts`): 2 French + 2 German words → not allowed; 3 + 2 → the three French ones; more than 30 words → 30; words without a translation.
 - [ ] `groupWords` (`src/widgets/word-list/model/wordGroups.ts`).
 - [ ] `warmUpRound`, `prepareRound`, `previousLesson` (`src/entities/lesson/model/warmUp.ts`): identically spelled words in two different languages (e.g. French and Spanish `partir`) both appear.
-- [ ] `buildBlitz` (`src/widgets/word-list/model/blitz.ts`).
 - [ ] `verbGroup` / `sortVerbs` (`src/entities/verb/lib/verbGroups.ts`), `futurProche` (`src/entities/verb/lib/futurProche.ts`), `tensesForLevel` (`src/entities/verb/lib/tenses.ts`).
 
 **Progress and time:**
@@ -134,7 +133,7 @@ Vitest with React Testing Library (`@testing-library/react`, `@testing-library/u
 - [ ] An exercise (`WordQuiz`, `GapFill`, `WritingTask`): type an answer, press Check, see “right” or “wrong” and the correct answer.
 - [ ] A component that asks Codex: shows `WaitingFact` while it waits, and an error with “Try again” when the request fails (mock `fetch`).
 - [ ] A ✕ button that asks in place (`InlineConfirm`): the question appears under the row, “no” leaves the item, “yes” removes it.
-- [ ] Interactive practice widgets: `CrosswordWidget` (typing, arrow navigation, check), `Flashcards`, `Match`, `WordBlitz`, `LookUpWord` selection popup.
+- [ ] Interactive practice widgets: `CrosswordWidget` (typing, arrow navigation, check), `Flashcards`, `Match`, `LookUpWord` selection popup.
 - [ ] Gating and resilience: `CodeGate`, teacher-only controls (`useTeacher`), `ErrorBoundary` fallback.
 - [ ] Custom hooks: `useTabs`, `useDocumentSync`, `useVerbConjugations`, `useWordGroups`.
 
