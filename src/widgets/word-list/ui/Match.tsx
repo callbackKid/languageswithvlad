@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, Fragment, useState } from 'react';
 
 import { type Word, recordWord } from '@/entities/word';
 import { type Language, useTranslationLanguage } from '@/shared/config';
@@ -137,7 +137,7 @@ const Match: FC<MatchProps> = ({ pairs, mode, language: defaultLanguage, onClose
     return (
       <Button
         variant="unstyled"
-        key={id}
+        key={`${side}:${id}`}
         className={tileClass}
         disabled={isDone}
         onClick={() => choose(side, id)}
@@ -154,8 +154,15 @@ const Match: FC<MatchProps> = ({ pairs, mode, language: defaultLanguage, onClose
   };
   const grid = (
     <div className={styles.match}>
-      <div className={styles.col}>{leftIds.map((id) => tile('left', id))}</div>
-      <div className={styles.col}>{rightIds.map((id) => tile('right', id))}</div>
+      {leftIds.map((leftId, index) => {
+        const rightId = rightIds[index];
+        return (
+          <Fragment key={leftId}>
+            {tile('left', leftId)}
+            {rightId && tile('right', rightId)}
+          </Fragment>
+        );
+      })}
     </div>
   );
 
