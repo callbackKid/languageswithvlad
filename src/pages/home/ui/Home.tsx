@@ -6,6 +6,7 @@ import {
   type Lesson,
   BankNote,
   buildQuiz,
+  languageOfLesson,
   pickForms,
   pickWords,
 } from '@/entities/lesson';
@@ -52,7 +53,8 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
   const previous = lessons[lessons.length - 2];
   const crosswordLessons = new Set([newest?.key, previous?.key]);
   const crosswordLanguage =
-    bank.words.find((word) => word.lesson === newest?.key)?.language ?? 'fr';
+    bank.words.find((word) => word.lesson === newest?.key)?.language ??
+    (newest ? languageOfLesson(newest) : 'fr');
   const crosswordWords = bank.words.filter(
     (word) =>
       word.lesson !== undefined &&

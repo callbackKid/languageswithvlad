@@ -16,6 +16,7 @@ import {
   type Lesson,
   buildQuiz,
   fetchConjugation,
+  languageOfLesson,
   lessonWords,
   parseNextLesson,
   pickWords,
@@ -244,7 +245,8 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
       [...lessons].reverse().find((candidate) => candidate.n === item.lessonNumber)) ||
     homework.lesson;
   // a verbs task conjugates in a language with verb tables (all but English); otherwise it opens the lesson
-  const lessonLanguage = readLessonLanguage(homework.lesson.hash) ?? 'fr';
+  const lessonLanguage =
+    readLessonLanguage(homework.lesson.hash) ?? languageOfLesson(homework.lesson);
   const verbLanguage = isVerbLanguage(lessonLanguage) ? lessonLanguage : null;
   const action = (item: HomeworkItem): string | null => {
     if (item.kind === 'words') {

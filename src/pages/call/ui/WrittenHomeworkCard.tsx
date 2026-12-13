@@ -7,7 +7,7 @@ import {
   readItem,
   writingKey,
 } from '@/entities/homework';
-import { type Lesson, readLessonLanguage } from '@/entities/lesson';
+import { type Lesson, languageOfLesson, readLessonLanguage } from '@/entities/lesson';
 import { WritingResult } from '@/features/writing-task';
 import { homework as homeworkText, useTranslation } from '@/shared/i18n';
 import { loadChecked } from '@/shared/lib/storage';
@@ -27,7 +27,7 @@ const WrittenHomeworkCard: FC<WrittenHomeworkCardProps> = ({ lesson, docId }) =>
   if (!lesson) {
     return null;
   }
-  const language = readLessonLanguage(lesson.hash) ?? 'fr';
+  const language = readLessonLanguage(lesson.hash) ?? languageOfLesson(lesson);
   const written = homeworkItems(lesson.body)
     .map(readItem)
     .filter((item) => item.kind === 'writing')
