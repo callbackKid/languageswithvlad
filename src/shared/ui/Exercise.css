@@ -26,6 +26,10 @@
   text-align: center;
   color: var(--ink);
 }
+.gap.ok,
+.gap.bad {
+  min-width: 0;
+}
 .gap.ok {
   color: var(--ok);
   border-color: var(--ok);

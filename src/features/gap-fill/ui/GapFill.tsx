@@ -10,6 +10,7 @@ import { Button } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
+import { formatGapSentence } from '../model/elision';
 import { normalizeGaps } from '../model/normalize';
 import { type GapItem } from '../model/types';
 import styles from './GapFill.module.css';
@@ -165,6 +166,7 @@ export const GapRound: FC<GapRoundProps> = ({
   if (picked != null) {
     gapState = right ? ' ok' : ' bad';
   }
+  const sentence = formatGapSentence(item, language, picked != null);
   return (
     <div className="ex">
       <ExerciseHead title={title} onClose={onClose}>
@@ -173,9 +175,11 @@ export const GapRound: FC<GapRoundProps> = ({
         </span>
       </ExerciseHead>
       <p className="sentence" lang={language}>
-        {item.before}{' '}
-        <span className={'gap' + gapState}>{picked == null ? '\u00a0' : item.answer}</span>{' '}
-        {item.after}
+        {sentence.before}
+        {sentence.spaceBefore ? ' ' : ''}
+        <span className={'gap' + gapState}>{picked == null ? '\u00a0' : item.answer}</span>
+        {sentence.spaceAfter ? ' ' : ''}
+        {sentence.after}
       </p>
       {/* folded so it doesn't give the answer away; it opens by itself once the student answers */}
       <details

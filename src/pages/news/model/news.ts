@@ -50,6 +50,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'fixed',
+        languages: ['fr'],
+        text: {
+          en: 'Gap sentences in French now elide words like je, le, de and ne (J’ai instead of Je ai) without leaving a space after the apostrophe.',
+          ru: 'В предложениях с пропусками на французском слова вроде je, le, de и ne теперь сокращаются (J’ai вместо Je ai), и после апострофа не остаётся пробела.',
+          fr: 'Dans les phrases à trous en français, les mots comme je, le, de et ne s’élident désormais (J’ai au lieu de Je ai), sans espace après l’apostrophe.',
+          de: 'In französischen Lückensätzen werden Wörter wie je, le, de und ne jetzt verkürzt (J’ai statt Je ai), ohne Leerzeichen nach dem Apostroph.',
+          es: 'En las frases con huecos en francés, ahora se eliden palabras como je, le, de y ne (J’ai en lugar de Je ai), sin dejar espacio después del apóstrofo.',
+          pt: 'As frases com lacunas em francês fazem agora a elisão de palavras como je, le, de e ne (J’ai em vez de Je ai), sem deixar espaço depois do apóstrofo.',
+          it: 'Nelle frasi con spazi vuoti in francese, parole come je, le, de e ne ora si elidono (J’ai invece di Je ai), senza spazio dopo l’apostrofo.',
+        },
+      },
+      {
         kind: 'better',
         text: {
           en: 'Translation questions in exercises now highlight right, accent and wrong words in colour, show a tip and let you edit and check your answer again.',
