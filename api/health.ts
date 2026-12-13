@@ -8,6 +8,7 @@ import {
   clientIp,
   fail,
   hasAccess,
+  isFailedAccessRateLimited,
   isRateLimited,
   isTeacher,
 } from './_lib/http.js';
@@ -25,6 +26,9 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
   response.setHeader('Cache-Control', 'no-store');
   try {
     const authorized = hasAccess(request);
+    if (!authorized && isFailedAccessRateLimited(request)) {
+      return response.status(429).json({ error: 'too_many' });
+    }
     const givenTeacherCode = request.headers['x-teacher-code'];
     const teacher = authorized && isTeacher(request);
     if (typeof givenTeacherCode === 'string' && givenTeacherCode && !teacher) {

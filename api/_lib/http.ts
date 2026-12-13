@@ -36,16 +36,20 @@ export const hasAccess = (request: VercelRequest): boolean => {
   return typeof given === 'string' && sameSecret(given, code);
 };
 
+export const isFailedAccessRateLimited = (request: VercelRequest): boolean => {
+  const given = request.headers['x-access-code'];
+  return (
+    typeof given === 'string' &&
+    !!given &&
+    isRateLimited(ACCESS_GUESS_BUCKET, clientIp(request), MAX_ACCESS_GUESSES, RATE_LIMIT_WINDOW_MS)
+  );
+};
+
 export const checkAccess = (request: VercelRequest, response: VercelResponse): boolean => {
   if (hasAccess(request)) {
     return true;
   }
-  const given = request.headers['x-access-code'];
-  if (
-    typeof given === 'string' &&
-    given &&
-    isRateLimited('access-guess', clientIp(request), MAX_ACCESS_GUESSES, RATE_LIMIT_WINDOW_MS)
-  ) {
+  if (isFailedAccessRateLimited(request)) {
     response.status(429).json({ error: 'too_many' });
     return false;
   }
@@ -72,6 +76,7 @@ const rateLimitBuckets = new Map<string, Map<string, number[]>>();
 const MAX_RATE_LIMIT_ENTRIES = 5_000;
 // Failed class-code guesses allowed per visitor within one window before returning 429.
 const MAX_ACCESS_GUESSES = 10;
+const ACCESS_GUESS_BUCKET = 'access-guess';
 // Failed teacher-code guesses allowed per visitor within one window before returning 429.
 export const MAX_TEACHER_GUESSES = 5;
 export const TEACHER_GUESS_BUCKET = 'teacher-guess';
