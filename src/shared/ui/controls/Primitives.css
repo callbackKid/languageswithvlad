@@ -85,3 +85,12 @@
   flex-wrap: wrap;
   gap: 16px;
 }
+
+.example {
+  font-family: var(--serif);
+  font-style: normal;
+  color: var(--text);
+  background: var(--soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+}

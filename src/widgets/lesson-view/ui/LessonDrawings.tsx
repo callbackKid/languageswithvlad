@@ -7,6 +7,7 @@ import { dayKey } from '@/shared/lib/dates';
 import { loadChecked, loadText } from '@/shared/lib/storage';
 
 import styles from './LessonDrawings.module.css';
+import lessonStyles from './LessonView.module.css';
 
 const BoardPicture = lazy(() => import('./BoardPicture'));
 
@@ -47,7 +48,7 @@ const LessonDrawings: FC<LessonDrawingsProps> = ({ docId, date }) => {
       {callNotes.trim() && (
         <>
           <h3>{t('callNotesOfLesson')}</h3>
-          <pre className="source">{callNotes}</pre>
+          <pre className={lessonStyles.source}>{callNotes}</pre>
         </>
       )}
     </section>

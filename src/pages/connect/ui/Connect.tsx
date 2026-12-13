@@ -28,8 +28,8 @@ const Connect: FC<ConnectProps> = ({ current, onConnect, onCancel }) => {
           'connectIntro',
           {},
           {
-            leçon: <span className={styles.example}>14.10.2026 1 Leçon</span>,
-            lesson: <span className={styles.example}>14.10.2026 1 Lesson</span>,
+            leçon: <span className="example">14.10.2026 1 Leçon</span>,
+            lesson: <span className="example">14.10.2026 1 Lesson</span>,
           }
         )}
       </p>
