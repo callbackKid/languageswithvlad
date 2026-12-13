@@ -51,26 +51,31 @@ const VerbsTab: FC<VerbsTabProps> = ({
 }) => {
   const { t, rich, language: uiLanguage } = useTranslation(exercises);
   const commonText = useTranslation(common);
+
   const { lookup, load: loadTable, translationOf } = useVerbConjugations(verbs, hasClaude);
+
   const [currentVerb, setCurrentVerb] = useState<string | null>(null);
   const [tense, setTense] = useState<Tense>('présent');
   const [isNegative, setIsNegative] = useState(false);
   const [mode, setMode] = useState<'table' | 'drill' | 'quiz'>('table');
   const [sort, setSort] = useState<VerbSort>(savedSort);
-  const removedVerbs = removedCount(useRemoved(), 'verbs', lessonKey ? [lessonKey] : []);
 
+  const openedFirst = useRef(false);
+  const requestedTable = useRef<string | null>(null);
+
+  const removedVerbs = removedCount(useRemoved(), 'verbs', lessonKey ? [lessonKey] : []);
   const currentReference = verbs.find((verb) => verbIdentity(verb) === currentVerb);
   const currentTable = currentReference ? lookup(currentReference) : null;
   const shownConjugation = currentTable?.table;
   const request = currentTable?.request;
-  const openedFirst = useRef(false);
-  const requestedTable = useRef<string | null>(null);
+
   useEffect(() => {
     if (openFirst && !openedFirst.current && verbs[0]) {
       openedFirst.current = true;
       setCurrentVerb(verbIdentity(verbs[0]));
     }
   }, [openFirst, verbs]);
+
   useEffect(() => {
     const key = currentReference
       ? `${verbIdentity(currentReference)}:${translationOf(verbLanguageOf(currentReference))}`
@@ -97,6 +102,7 @@ const VerbsTab: FC<VerbsTabProps> = ({
       </Button>
     </p>
   );
+
   if (!verbs.length) {
     return waiting ? null : (
       <>
