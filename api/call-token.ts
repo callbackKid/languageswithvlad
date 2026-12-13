@@ -1,6 +1,14 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { checkAccess, checkRateLimit, fail, isTeacher, onlyPost, text } from './_lib/http.js';
+import {
+  checkAccess,
+  checkRateLimit,
+  fail,
+  isFailedTeacherRateLimited,
+  isTeacher,
+  onlyPost,
+  text,
+} from './_lib/http.js';
 import { jitsiAppId, jitsiToken } from './_lib/jitsi.js';
 import { zoomSignature } from './_lib/zoom.js';
 
@@ -38,8 +46,12 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
       if (!JITSI_ROOM.test(room)) {
         return response.status(400).json({ error: 'bad_room' });
       }
+      const moderator = isTeacher(request);
+      if (!moderator && isFailedTeacherRateLimited(request)) {
+        return response.status(429).json({ error: 'too_many' });
+      }
       const name = text(body.name, MAX_NAME_LENGTH) || 'Guest';
-      const token = jitsiToken({ room, name, moderator: isTeacher(request) });
+      const token = jitsiToken({ room, name, moderator });
       return response.status(200).json({ token, roomName: `${appId}/${room}` });
     }
 

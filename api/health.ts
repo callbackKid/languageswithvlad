@@ -2,14 +2,10 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { serviceAccount } from './_lib/google.js';
 import {
-  MAX_TEACHER_GUESSES,
-  RATE_LIMIT_WINDOW_MS,
-  TEACHER_GUESS_BUCKET,
-  clientIp,
   fail,
   hasAccess,
   isFailedAccessRateLimited,
-  isRateLimited,
+  isFailedTeacherRateLimited,
   isTeacher,
 } from './_lib/http.js';
 import { jitsiAppId } from './_lib/jitsi.js';
@@ -29,19 +25,9 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
     if (!authorized && isFailedAccessRateLimited(request)) {
       return response.status(429).json({ error: 'too_many' });
     }
-    const givenTeacherCode = request.headers['x-teacher-code'];
     const teacher = authorized && isTeacher(request);
-    if (typeof givenTeacherCode === 'string' && givenTeacherCode && !teacher) {
-      if (
-        isRateLimited(
-          TEACHER_GUESS_BUCKET,
-          clientIp(request),
-          MAX_TEACHER_GUESSES,
-          RATE_LIMIT_WINDOW_MS
-        )
-      ) {
-        return response.status(429).json({ error: 'too_many' });
-      }
+    if (!teacher && isFailedTeacherRateLimited(request)) {
+      return response.status(429).json({ error: 'too_many' });
     }
 
     return response.status(200).json({

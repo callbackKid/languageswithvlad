@@ -58,7 +58,7 @@ export const checkAccess = (request: VercelRequest, response: VercelResponse): b
 };
 
 // Best-effort client IP for rate limiting, preferring Vercel's trusted headers over x-forwarded-for.
-export const clientIp = (request: VercelRequest): string => {
+const clientIp = (request: VercelRequest): string => {
   const direct = request.headers['x-real-ip'] ?? request.headers['x-vercel-forwarded-for'];
   if (typeof direct === 'string' && direct.trim()) {
     return direct.split(',')[0]?.trim() || 'unknown';
@@ -78,14 +78,14 @@ const MAX_RATE_LIMIT_ENTRIES = 5_000;
 const MAX_ACCESS_GUESSES = 10;
 const ACCESS_GUESS_BUCKET = 'access-guess';
 // Failed teacher-code guesses allowed per visitor within one window before returning 429.
-export const MAX_TEACHER_GUESSES = 5;
-export const TEACHER_GUESS_BUCKET = 'teacher-guess';
+const MAX_TEACHER_GUESSES = 5;
+const TEACHER_GUESS_BUCKET = 'teacher-guess';
 // Default rate limit for paid AI endpoints (generous for real lessons, caps runaway loops).
-export const AI_RATE_LIMIT = 40;
-export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const AI_RATE_LIMIT = 40;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 
 // Records one hit for a visitor in a bucket and returns true once the limit is exceeded.
-export const isRateLimited = (
+const isRateLimited = (
   bucket: string,
   visitor: string,
   limit: number,
@@ -136,21 +136,25 @@ export const isTeacher = (request: VercelRequest): boolean => {
   return !!code && typeof given === 'string' && sameSecret(given, code);
 };
 
-export const checkTeacher = (request: VercelRequest, response: VercelResponse): boolean => {
-  if (isTeacher(request)) {
-    return true;
-  }
+export const isFailedTeacherRateLimited = (request: VercelRequest): boolean => {
   const given = request.headers['x-teacher-code'];
-  if (
+  return (
     typeof given === 'string' &&
-    given &&
+    !!given &&
     isRateLimited(
       TEACHER_GUESS_BUCKET,
       clientIp(request),
       MAX_TEACHER_GUESSES,
       RATE_LIMIT_WINDOW_MS
     )
-  ) {
+  );
+};
+
+export const checkTeacher = (request: VercelRequest, response: VercelResponse): boolean => {
+  if (isTeacher(request)) {
+    return true;
+  }
+  if (isFailedTeacherRateLimited(request)) {
     response.status(429).json({ error: 'too_many' });
     return false;
   }
