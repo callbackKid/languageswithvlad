@@ -28,26 +28,9 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="Cahier" />
     <!-- The colour of the browser bar and the phone's status bar: the page background (--bg),
-         set by the script below and by applyTheme in settings.ts -->
+         set by theme-init.js and by applyTheme in settings.ts -->
     <meta name="theme-color" content="#ffffff" />
-    <script>
-      // The theme, set before the first paint so a dark screen never flashes white.
-      // src/shared/config/settings.ts keeps it up to date afterwards; keep the two in step.
-      (() => {
-        let theme;
-        try {
-          theme = (JSON.parse(localStorage.getItem('cahier-fr:settings')) || {}).theme;
-        } catch (error) {
-          // unreadable settings: follow the system
-        }
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const dark = theme === 'dark' || (theme !== 'light' && systemDark);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        document
-          .querySelector('meta[name="theme-color"]')
-          .setAttribute('content', dark ? '#191919' : '#ffffff');
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
