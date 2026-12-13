@@ -21,36 +21,44 @@ export const useAppHealth = (section: Section, docId: string | null) => {
     return () => window.removeEventListener('cahier:need-code', onCode);
   }, []);
 
+  const skipHealth = needsCode || (section === 'level-test' && !docId);
   useEffect(() => {
-    if (needsCode || (section === 'level-test' && !docId)) {
+    if (skipHealth) {
       return;
     }
     let alive = true;
-    api
-      .health()
-      .then((health) => {
-        if (!alive) {
-          return;
-        }
-        setHasClaude(health.ai);
-        setDocWriter(health.docWriter ?? null);
-        setHasFeedback(!!health.feedback);
-        setZoomReady(!!health.zoom);
-        setJitsiAppId(health.jitsi ?? null);
-        setNotionReady(!!health.notion);
-        setBoardServer(health.board ?? null);
-        applyTeacherHealth(!!health.teacherCode, !!health.teacher);
-        if (health.needsCode && !loadText('code')) {
-          setNeedsCode(true);
-        }
-      })
-      .catch(() => {
-        // keep defaults
-      });
+    const load = () => {
+      api
+        .health()
+        .then((health) => {
+          if (!alive) {
+            return;
+          }
+          setHasClaude(health.ai);
+          setDocWriter(health.docWriter ?? null);
+          setHasFeedback(!!health.feedback);
+          setZoomReady(!!health.zoom);
+          setJitsiAppId(health.jitsi ?? null);
+          setNotionReady(!!health.notion);
+          setBoardServer(health.board ?? null);
+          applyTeacherHealth(!!health.teacherCode, !!health.teacher);
+          if (health.needsCode && !loadText('code')) {
+            setNeedsCode(true);
+          }
+        })
+        .catch(() => {
+          if (alive) {
+            // Retry once if the browser regains connectivity after a failed check.
+            window.addEventListener('online', load, { once: true });
+          }
+        });
+    };
+    load();
     return () => {
       alive = false;
+      window.removeEventListener('online', load);
     };
-  }, [needsCode, section, docId]);
+  }, [skipHealth, docId]);
 
   return {
     needsCode,
