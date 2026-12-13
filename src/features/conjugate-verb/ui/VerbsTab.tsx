@@ -169,7 +169,7 @@ const VerbsTab: FC<VerbsTabProps> = ({
 
       {!currentVerb && <p className="empty">{t('pickVerb')}</p>}
       {request?.state === 'loading' && (
-        <WaitingFact>
+        <WaitingFact language={language}>
           {rich(
             'conjugating',
             { i: (chunk) => <i lang={language}>{chunk}</i> },
