@@ -6,7 +6,15 @@ import { Button } from '@/shared/ui/controls';
 
 import styles from './WordsTab.module.css';
 
-export type WordExerciseKind = 'quiz' | 'cards' | 'match' | 'syn' | 'gap' | 'dictation' | 'listen';
+export type WordExerciseKind =
+  | 'quiz'
+  | 'cards'
+  | 'match'
+  | 'syn'
+  | 'gap'
+  | 'phrase'
+  | 'dictation'
+  | 'listen';
 
 type WordExerciseBarProps = {
   pickedCount: number;
@@ -51,6 +59,9 @@ const WordExerciseBar: FC<WordExerciseBarProps> = ({
       )}
       <Button disabled={pickedCount < 1 || !hasClaude} onClick={() => onStart('gap')}>
         {t('fillGap')}
+      </Button>
+      <Button disabled={pickedCount < 1 || !hasClaude} onClick={() => onStart('phrase')}>
+        {t('buildPhrase')}
       </Button>
       {canSpeak && (
         <Button disabled={!dictationCount} onClick={() => onStart('dictation')}>

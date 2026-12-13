@@ -589,6 +589,22 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
     return DISCUSSION;
   }
   if (path === '/api/gaps') {
+    if (body?.kind === 'phrases') {
+      return [
+        {
+          sentence: 'Je vais à la boulangerie le matin.',
+          words: ['Je', 'vais', 'à', 'la', 'boulangerie', 'le', 'matin'],
+          ru: 'Утром я иду в пекарню.',
+          word: 'la boulangerie',
+        },
+        {
+          sentence: "J'aime le pain chaud.",
+          words: ["J'aime", 'le', 'pain', 'chaud'],
+          ru: 'Я люблю тёплый хлеб.',
+          word: 'le pain',
+        },
+      ];
+    }
     return GAPS;
   }
   if (path === '/api/append') {

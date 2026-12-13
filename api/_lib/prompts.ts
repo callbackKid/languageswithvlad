@@ -181,6 +181,25 @@ Words:
 ${list}`;
 };
 
+export const phraseBuilderPrompt = (
+  words: { fr: string; ru: string }[],
+  count: number,
+  language: LearnLanguage,
+  level = 'A1',
+  translateTo: ExplainLanguage = 'ru'
+): string => {
+  const list = words.map((word) => `- ${word.fr} = ${word.ru}`).join('\n');
+  return `Write ${count} short, natural ${LANGUAGE_NAMES[language]} sentences at CEFR level ${level} (A0 means a complete beginner: very short sentences of 4 to 6 words) for a word-order exercise. Each sentence uses one word from the list below (each with its meaning; a meaning may be in another language). Use each word at most once; reuse words only if the list is shorter than ${count}. Keep sentences between 4 and 9 words so the learner can arrange the word tiles cleanly.
+Reply with only a JSON array of objects: {"sentence": string, "words": [string], "ru": string, "word": string}.
+- sentence: the complete, natural ${LANGUAGE_NAMES[language]} sentence with normal punctuation.
+- words: the exact tiles in the right order to build sentence (4 to 9 items, no extra distractor words). Keep elided or hyphenated units together as one tile (e.g. "J'ai", "l'école", "d'eau", "n'est", "est-ce", "peut-être") and omit trailing sentence punctuation (. ! ? ,) from tiles so punctuation does not give away the order.
+- ru: a natural ${EXPLAIN_NAMES[translateTo]} translation of sentence.
+- word: the exact list entry the sentence practises.
+
+Words:
+${list}`;
+};
+
 // How one word or phrase the learner marked is described: shared by the photo and the reader.
 const MARKED_ITEM_RULES = `- fr: the marked text exactly as it is written (a single marked phrase stays one item).
 - context: the clause it appears in, copied from the text, at most about 12 words.

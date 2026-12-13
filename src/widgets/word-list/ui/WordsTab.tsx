@@ -142,8 +142,10 @@ const WordsTab: FC<WordsTabProps> = ({
       />
     );
   }
-  if (exercise === 'gap') {
-    return <GeneratedWordRound key={run} words={selection.picked} onClose={close} />;
+  if (exercise === 'gap' || exercise === 'phrase') {
+    return (
+      <GeneratedWordRound key={run} kind={exercise} words={selection.picked} onClose={close} />
+    );
   }
   if (exercise === 'group' && groupRound) {
     return (

@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { FAST_MODEL, claudeJSON } from './_lib/claude.js';
 import { asLevel, checkAccess, checkRateLimit, fail, onlyPost, text } from './_lib/http.js';
-import { asExplainLanguage, asLanguage, gapPrompt } from './_lib/prompts.js';
+import { asExplainLanguage, asLanguage, gapPrompt, phraseBuilderPrompt } from './_lib/prompts.js';
 
 // at most this many words get sentences in one request, each word and translation this long
 const MAX_WORDS = 30;
@@ -40,7 +40,10 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
   const level = asLevel(request.body?.level) ?? 'A1';
   // already resolved by the app: never the language of the words
   const translateTo = asExplainLanguage(request.body?.translateTo);
-  const prompt = gapPrompt(words, count, language, level, translateTo);
+  const prompt =
+    request.body?.kind === 'phrases'
+      ? phraseBuilderPrompt(words, count, language, level, translateTo)
+      : gapPrompt(words, count, language, level, translateTo);
   try {
     // Fresh sentences every time, so no caching.
     return response.status(200).json(

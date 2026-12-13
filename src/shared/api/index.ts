@@ -401,4 +401,15 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ words, language, level, translateTo: translationLanguage(language) }),
     }),
+  phrases: (words: { fr: string; ru: string }[], language: Language, level: string) =>
+    request<unknown>('/api/gaps', {
+      method: 'POST',
+      body: JSON.stringify({
+        kind: 'phrases',
+        words,
+        language,
+        level,
+        translateTo: translationLanguage(language),
+      }),
+    }),
 };

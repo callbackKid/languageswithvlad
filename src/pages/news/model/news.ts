@@ -50,6 +50,18 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        text: {
+          en: 'Build the phrase, a new exercise on the Words tab: see a translated sentence and drag or tap the shuffled words into the right order.',
+          ru: '«Соберите фразу», новое упражнение на вкладке «Слова»: вы видите перевод предложения и расставляете перемешанные слова в правильном порядке — перетаскиванием или нажатием.',
+          fr: '« Construire la phrase », un nouvel exercice dans l’onglet Mots : vous voyez une phrase traduite et vous remettez les mots mélangés dans le bon ordre en les faisant glisser ou en les touchant.',
+          de: '„Satz bauen“, eine neue Übung im Tab Wörter: Du siehst einen übersetzten Satz und bringst die durcheinandergewürfelten Wörter durch Ziehen oder Antippen in die richtige Reihenfolge.',
+          es: '«Construye la frase», un nuevo ejercicio en la pestaña Palabras: ves una frase traducida y arrastras o tocas las palabras desordenadas para ponerlas en el orden correcto.',
+          pt: '«Construa a frase», um novo exercício no separador Palavras: vê uma frase traduzida e arrasta as palavras baralhadas ou toca nelas para as colocar na ordem certa.',
+          it: '«Costruisci la frase», un nuovo esercizio nella scheda Parole: vedi una frase tradotta e trascini o tocchi le parole mescolate per metterle nell’ordine giusto.',
+        },
+      },
+      {
         kind: 'fixed',
         languages: ['fr'],
         text: {
