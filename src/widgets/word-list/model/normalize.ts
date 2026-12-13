@@ -38,22 +38,30 @@ export const normalizeWordGroups = (raw: unknown, sent: string[]): Map<string, s
 // a definition longer than this is cut (the prompt asks for about 15 words)
 const MAX_DEFINITION_LENGTH = 300;
 
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /** Claude's definitions for the blitz, each matched to its word (spelling compared without regard
-    to case). A definition that contains the word itself gives the answer away and is left out;
-    throws when none is left. */
+    to case or apostrophe style). A definition that contains the word itself gives the answer away
+    and is left out; throws when none is left. */
 export const normalizeDefinitions = (
   raw: unknown,
   words: Word[]
 ): { word: Word; definition: string }[] => {
-  const wanted = new Map(words.map((word) => [word.fr.toLowerCase(), word]));
+  const wanted = new Map(words.map((word) => [normalizeWordText(word.fr), word]));
   const found = new Map<Word, string>();
   for (const item of asArray(raw).map(asObject)) {
-    const word = wanted.get(asText(item.word).toLowerCase());
+    const word = wanted.get(normalizeWordText(asText(item.word)));
     const definition = asText(item.definition).slice(0, MAX_DEFINITION_LENGTH);
     if (!word || !definition || found.has(word)) {
       continue;
     }
-    if (definition.toLowerCase().includes(bareWord(word.fr).toLowerCase())) {
+    const bare = normalizeWordText(bareWord(word.fr));
+    if (
+      bare &&
+      new RegExp(`(?<!\\p{L})${escapeRegExp(bare)}(?!\\p{L})`, 'u').test(
+        normalizeWordText(definition)
+      )
+    ) {
       continue;
     }
     found.set(word, definition);
