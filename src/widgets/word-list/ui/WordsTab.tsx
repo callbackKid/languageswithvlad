@@ -14,7 +14,6 @@ import { type Word, LEARNED_STREAK, getProgress } from '@/entities/word';
 import { MIN_GROUP_WORDS, GroupExercise, makeExerciseText } from '@/features/make-exercise';
 import { WordQuiz } from '@/features/quiz';
 import { common, exercises, useTranslation } from '@/shared/i18n';
-import { downloadText } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
 
 import { useWordSelection } from '../model/useWordSelection';
@@ -30,12 +29,6 @@ import WordGroupSection from './WordGroupSection';
 import styles from './WordsTab.module.css';
 
 type Exercise = null | WordExerciseKind | 'group';
-
-// Tab-separated text Anki imports as cards: word, translation, transcription.
-const ankiText = (words: Analysis['words']): string => {
-  const clean = (text: string) => text.replace(/[\t\r\n]+/g, ' ').trim();
-  return words.map((word) => [word.fr, word.ru, word.tr].map(clean).join('\t')).join('\n') + '\n';
-};
 
 type WordsTabProps = {
   analysis: Analysis;
@@ -267,27 +260,20 @@ const WordsTab: FC<WordsTabProps> = ({
           {showProgress ? t('progressLegend', { total: LEARNED_STREAK }) : t('starLegend')}
         </p>
       )}
-      <p className="legend legend-actions">
-        {selection.picked.length > 0 && (
-          <Button
-            variant="ghost"
-            onClick={() => downloadText('words.txt', ankiText(selection.picked))}
-            data-tooltip={t('ankiTitle')}
-          >
-            {t('ankiExport', { count: selection.picked.length })}
-          </Button>
-        )}
-        {lessonKey && removedWords > 0 && (
-          <Button variant="ghost" onClick={() => restore('words', [lessonKey])}>
-            {t('restoreWords', { count: removedWords })}
-          </Button>
-        )}
-        {onRefresh && (
-          <Button variant="ghost" onClick={onRefresh} data-tooltip={t('refreshTitle')}>
-            {t('refresh')}
-          </Button>
-        )}
-      </p>
+      {((lessonKey && removedWords > 0) || onRefresh) && (
+        <p className="legend legend-actions">
+          {lessonKey && removedWords > 0 && (
+            <Button variant="ghost" onClick={() => restore('words', [lessonKey])}>
+              {t('restoreWords', { count: removedWords })}
+            </Button>
+          )}
+          {onRefresh && (
+            <Button variant="ghost" onClick={onRefresh} data-tooltip={t('refreshTitle')}>
+              {t('refresh')}
+            </Button>
+          )}
+        </p>
+      )}
     </>
   );
 };

@@ -50,6 +50,18 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        text: {
+          en: 'Removed the Export for Anki button from word lists to keep the page simpler.',
+          ru: 'Кнопка «Экспорт в Anki» убрана из списков слов, чтобы сделать страницу проще.',
+          fr: 'Le bouton « Exporter pour Anki » a été retiré des listes de mots pour simplifier la page.',
+          de: 'Die Schaltfläche „Für Anki exportieren“ wurde aus den Wortlisten entfernt, damit die Seite einfacher bleibt.',
+          es: 'Se ha quitado el botón «Exportar para Anki» de las listas de palabras para que la página sea más sencilla.',
+          pt: 'O botão «Exportar para o Anki» foi retirado das listas de palavras para manter a página mais simples.',
+          it: 'Il pulsante «Esporta per Anki» è stato rimosso dagli elenchi di parole per rendere la pagina più semplice.',
+        },
+      },
+      {
         kind: 'new',
         text: {
           en: 'Build the phrase, a new exercise on the Words tab: see a translated sentence and drag or tap the shuffled words into the right order.',

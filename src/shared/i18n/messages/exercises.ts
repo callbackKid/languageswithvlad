@@ -71,8 +71,6 @@ export const exercises = defineMessages({
     },
     progressLegend:
       '●●○ shows right answers in a row, in any exercise. After {total} the word is learned and leaves the list; a mistake starts the count again.',
-    ankiTitle: 'Tab-separated: word, translation, transcription. In Anki: File → Import.',
-    ankiExport: { one: 'Export {count} word for Anki', other: 'Export {count} words for Anki' },
     refreshTitle: 'Reads the lesson with Claude again and replaces the saved words',
     refresh: 'Prepare this lesson again',
     // quiz
@@ -207,13 +205,6 @@ export const exercises = defineMessages({
     },
     progressLegend:
       '●●○ — верные ответы подряд в любом упражнении. Когда их {total}, слово считается выученным и уходит из списка; после ошибки счёт начинается заново.',
-    ankiTitle: 'Через табуляцию: слово, перевод, транскрипция. В Anki: Файл → Импорт.',
-    ankiExport: {
-      one: 'Экспорт {count} слова в Anki',
-      few: 'Экспорт {count} слов в Anki',
-      many: 'Экспорт {count} слов в Anki',
-      other: 'Экспорт {count} слова в Anki',
-    },
     refreshTitle: 'Claude прочитает урок заново и заменит сохранённые слова',
     refresh: 'Подготовить урок заново',
     nothingToPractise: 'Пока нечего тренировать.',
@@ -335,9 +326,6 @@ export const exercises = defineMessages({
     },
     progressLegend:
       '●●○ indique les bonnes réponses d’affilée, dans n’importe quel exercice. Au bout de {total}, le mot est appris et quitte la liste ; une erreur remet le compteur à zéro.',
-    ankiTitle:
-      'Séparé par des tabulations : mot, traduction, transcription. Dans Anki : Fichier → Importer.',
-    ankiExport: { one: 'Exporter {count} mot pour Anki', other: 'Exporter {count} mots pour Anki' },
     refreshTitle: 'Claude relit la leçon et remplace les mots enregistrés',
     refresh: 'Préparer de nouveau cette leçon',
     nothingToPractise: 'Rien à travailler pour l’instant.',
@@ -457,11 +445,6 @@ export const exercises = defineMessages({
     },
     progressLegend:
       '●●○ zeigt die richtigen Antworten in Folge, in jeder Übung. Bei {total} gilt das Wort als gelernt und verlässt die Liste; ein Fehler setzt die Zählung zurück.',
-    ankiTitle: 'Tabulatorgetrennt: Wort, Übersetzung, Lautschrift. In Anki: Datei → Importieren.',
-    ankiExport: {
-      one: '{count} Wort für Anki exportieren',
-      other: '{count} Wörter für Anki exportieren',
-    },
     refreshTitle: 'Claude liest die Lektion neu und ersetzt die gespeicherten Wörter',
     refresh: 'Lektion neu vorbereiten',
     nothingToPractise: 'Noch nichts zu üben.',
@@ -581,12 +564,6 @@ export const exercises = defineMessages({
     },
     progressLegend:
       '●●○ muestra los aciertos seguidos, en cualquier ejercicio. Al llegar a {total}, la palabra se da por aprendida y sale de la lista; un fallo reinicia la cuenta.',
-    ankiTitle:
-      'Separado por tabuladores: palabra, traducción, transcripción. En Anki: Archivo → Importar.',
-    ankiExport: {
-      one: 'Exportar {count} palabra para Anki',
-      other: 'Exportar {count} palabras para Anki',
-    },
     refreshTitle: 'Vuelve a leer la lección con Claude y sustituye las palabras guardadas',
     refresh: 'Preparar de nuevo esta lección',
     nothingToPractise: 'Aún no hay nada que practicar.',
@@ -706,12 +683,6 @@ export const exercises = defineMessages({
     },
     progressLegend:
       '●●○ mostra as respostas certas seguidas, em qualquer exercício. Ao chegar a {total}, a palavra fica aprendida e sai da lista; um erro recomeça a contagem.',
-    ankiTitle:
-      'Separado por tabulações: palavra, tradução, transcrição. No Anki: Ficheiro → Importar.',
-    ankiExport: {
-      one: 'Exportar {count} palavra para o Anki',
-      other: 'Exportar {count} palavras para o Anki',
-    },
     refreshTitle: 'Volta a ler a lição com o Claude e substitui as palavras guardadas',
     refresh: 'Preparar esta lição de novo',
     nothingToPractise: 'Ainda não há nada para praticar.',
@@ -831,12 +802,6 @@ export const exercises = defineMessages({
     },
     progressLegend:
       '●●○ mostra le risposte giuste di fila, in qualsiasi esercizio. Arrivati a {total}, la parola è imparata ed esce dalla lista; un errore fa ripartire il conteggio.',
-    ankiTitle:
-      'Separato da tabulazioni: parola, traduzione, trascrizione. In Anki: File → Importa.',
-    ankiExport: {
-      one: 'Esporta {count} parola per Anki',
-      other: 'Esporta {count} parole per Anki',
-    },
     refreshTitle: 'Rilegge la lezione con Claude e sostituisce le parole salvate',
     refresh: 'Prepara di nuovo questa lezione',
     nothingToPractise: 'Ancora niente su cui esercitarsi.',

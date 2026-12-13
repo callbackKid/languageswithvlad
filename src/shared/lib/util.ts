@@ -1,8 +1,5 @@
 import { type UiLanguage } from '@/shared/i18n';
 
-// the download has started by then, so the file's address can be let go (milliseconds)
-const RELEASE_AFTER = 1000;
-
 /** A lesson's topic as shown: Claude writes it in English only, so with another interface
     language it is left out rather than shown in English. */
 export const shownTopic = (topic: string, uiLanguage: UiLanguage): string =>
@@ -40,14 +37,3 @@ export const normalizeWordText = (text: string): string =>
 /** Keeps "levé(e)(s)" on one line: browsers may break before "(", so a word joiner (U+2060) glues it
     to the letter before. For display only; grading and speech use the plain form. */
 export const keepBracketsTogether = (text: string): string => text.replace(/(\S)\(/g, '$1⁠(');
-
-export const downloadText = (filename: string, text: string, type = 'text/plain') => {
-  const url = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), RELEASE_AFTER);
-};

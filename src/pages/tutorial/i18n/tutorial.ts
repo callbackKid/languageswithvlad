@@ -90,7 +90,7 @@ export const tutorial = defineMessages({
     'lessons.tip2':
       '<b>Flashcards</b>: <key>Space</key> flips the card, <key>←</key> means “again”, <key>→</key> means “I know it”. The toggle on top switches the direction.',
     'lessons.tip3':
-      'At the bottom: <b>Export words for Anki</b> saves the ticked words as a file (in Anki: File → Import), and <b>Prepare this lesson again</b> asks Claude to re-read an edited lesson.',
+      'At the bottom, <b>Prepare this lesson again</b> asks Claude to re-read an edited lesson.',
     'lessons.tip4':
       '<b>My notes</b> is your notepad for the lesson, saved as you type. <b>Original</b> shows the lesson exactly as written.',
     'lessons.tip5':
@@ -371,7 +371,7 @@ export const tutorial = defineMessages({
     'lessons.tip2':
       '<b>Карточки</b>: <key>Пробел</key> переворачивает карточку, <key>←</key> — «ещё раз», <key>→</key> — «знаю». Переключатель сверху меняет направление.',
     'lessons.tip3':
-      'Внизу: <b>Экспорт слов в Anki</b> сохраняет отмеченные слова в файл (в Anki: Файл → Импорт), а <b>Подготовить урок заново</b> просит Claude перечитать изменённый урок.',
+      'Внизу кнопка <b>Подготовить урок заново</b> просит Claude перечитать изменённый урок.',
     'lessons.tip4':
       '<b>Мои заметки</b> — ваш блокнот к уроку, сохраняется по мере набора. <b>Оригинал</b> показывает урок так, как он записан.',
     'lessons.tip5':
@@ -651,7 +651,7 @@ export const tutorial = defineMessages({
     'lessons.tip2':
       '<b>Cartes</b> : <key>Espace</key> retourne la carte, <key>←</key> veut dire « encore », <key>→</key> « je sais ». Le bouton du haut change le sens.',
     'lessons.tip3':
-      'En bas : <b>Exporter les mots pour Anki</b> enregistre les mots cochés dans un fichier (dans Anki : Fichier → Importer), et <b>Préparer de nouveau cette leçon</b> demande à Claude de relire une leçon modifiée.',
+      'En bas, <b>Préparer de nouveau cette leçon</b> demande à Claude de relire une leçon modifiée.',
     'lessons.tip4':
       '<b>Mes notes</b> est votre bloc-notes pour la leçon, enregistré pendant la saisie. <b>Original</b> montre la leçon telle qu’elle est écrite.',
     'lessons.tip5':
@@ -937,7 +937,7 @@ export const tutorial = defineMessages({
     'lessons.tip2':
       '<b>Karteikarten</b>: <key>Leertaste</key> dreht die Karte um, <key>←</key> heißt „nochmal“, <key>→</key> „weiß ich“. Der Schalter oben ändert die Richtung.',
     'lessons.tip3':
-      'Unten: <b>Wörter für Anki exportieren</b> speichert die angehakten Wörter als Datei (in Anki: Datei → Importieren), und <b>Lektion neu vorbereiten</b> lässt Claude eine geänderte Lektion neu lesen.',
+      'Unten: <b>Lektion neu vorbereiten</b> lässt Claude eine geänderte Lektion neu lesen.',
     'lessons.tip4':
       '<b>Meine Notizen</b> ist dein Notizblock zur Lektion, wird beim Tippen gespeichert. <b>Original</b> zeigt die Lektion so, wie sie geschrieben ist.',
     'lessons.tip5':
@@ -1220,7 +1220,7 @@ export const tutorial = defineMessages({
     'lessons.tip2':
       '<b>Tarjetas</b>: <key>Espacio</key> gira la tarjeta, <key>←</key> significa «otra vez», <key>→</key> significa «me la sé». El interruptor de arriba cambia la dirección.',
     'lessons.tip3':
-      'Abajo: <b>Exportar palabras para Anki</b> guarda las palabras marcadas en un archivo (en Anki: Archivo → Importar), y <b>Preparar de nuevo esta lección</b> pide a Claude que vuelva a leer una lección editada.',
+      'Abajo, <b>Preparar de nuevo esta lección</b> pide a Claude que vuelva a leer una lección editada.',
     'lessons.tip4':
       '<b>Mis notas</b> es tu bloc de notas de la lección, se guarda mientras escribes. <b>Original</b> muestra la lección tal como está escrita.',
     'lessons.tip5':
@@ -1504,7 +1504,7 @@ export const tutorial = defineMessages({
     'lessons.tip2':
       '<b>Cartões</b>: <key>Espaço</key> vira o cartão, <key>←</key> quer dizer «outra vez», <key>→</key> quer dizer «já sei». O botão em cima muda o sentido.',
     'lessons.tip3':
-      'Em baixo: <b>Exportar palavras para o Anki</b> guarda as palavras marcadas num ficheiro (no Anki: Ficheiro → Importar), e <b>Preparar esta lição de novo</b> pede ao Claude que volte a ler uma lição editada.',
+      'Em baixo, <b>Preparar esta lição de novo</b> pede ao Claude que volte a ler uma lição editada.',
     'lessons.tip4':
       '<b>As minhas notas</b> é o seu bloco de notas da lição, guardado enquanto escreve. <b>Original</b> mostra a lição exatamente como está escrita.',
     'lessons.tip5':
@@ -1788,7 +1788,7 @@ export const tutorial = defineMessages({
     'lessons.tip2':
       '<b>Flashcard</b>: <key>Spazio</key> gira la carta, <key>←</key> vuol dire «ancora», <key>→</key> vuol dire «la so». L’interruttore in alto cambia la direzione.',
     'lessons.tip3':
-      'In fondo: <b>Esporta le parole per Anki</b> salva le parole spuntate in un file (in Anki: File → Importa), e <b>Prepara di nuovo questa lezione</b> chiede a Claude di rileggere una lezione modificata.',
+      'In fondo, <b>Prepara di nuovo questa lezione</b> chiede a Claude di rileggere una lezione modificata.',
     'lessons.tip4':
       '<b>I miei appunti</b> è il tuo blocco note per la lezione, salvato mentre scrivi. <b>Originale</b> mostra la lezione esattamente com’è scritta.',
     'lessons.tip5':
