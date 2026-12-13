@@ -52,6 +52,18 @@ export const NEWS: NewsDay[] = [
       {
         kind: 'better',
         text: {
+          en: 'Translation questions in exercises now highlight right, accent and wrong words in colour, show a tip and let you edit and check your answer again.',
+          ru: 'В упражнениях вопросы на перевод теперь выделяют цветом верные слова, ошибки в диакритике и неверные слова, показывают подсказку, а ответ можно исправить и проверить ещё раз.',
+          fr: 'Dans les exercices, les questions de traduction surlignent désormais en couleur les mots justes, les erreurs d’accent et les mots faux, affichent un indice et vous permettent de modifier votre réponse puis de la vérifier à nouveau.',
+          de: 'Übersetzungsfragen in Übungen markieren richtige Wörter, Akzentfehler und falsche Wörter jetzt farbig und zeigen einen Tipp. Du kannst deine Antwort bearbeiten und erneut prüfen.',
+          es: 'En los ejercicios, las preguntas de traducción resaltan ahora en color las palabras correctas, los errores de acento y las palabras incorrectas, muestran una pista y te permiten editar tu respuesta y volver a comprobarla.',
+          pt: 'Nos exercícios, as perguntas de tradução destacam agora a cores as palavras certas, os erros de acento e as palavras erradas, mostram uma pista e permitem-lhe editar a resposta e verificá-la de novo.',
+          it: 'Negli esercizi, le domande di traduzione ora evidenziano a colori le parole giuste, gli errori di accento e le parole sbagliate, mostrano un suggerimento e ti permettono di modificare la tua risposta e controllarla di nuovo.',
+        },
+      },
+      {
+        kind: 'better',
+        text: {
           en: 'Homework exercises now open right below the task list, both on Home and directly on a lesson’s Homework tab — no need to switch pages.',
           ru: 'Упражнения из домашнего задания теперь открываются прямо под списком заданий — и на Главной, и сразу на вкладке «Домашнее задание» урока. Переходить на другую страницу не нужно.',
           fr: 'Les exercices des devoirs s’ouvrent désormais juste sous la liste des tâches, aussi bien sur l’Accueil que directement dans l’onglet « Devoirs » d’une leçon : plus besoin de changer de page.',

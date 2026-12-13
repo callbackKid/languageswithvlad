@@ -50,3 +50,48 @@
   font-family: var(--serif);
   font-size: 20px;
 }
+
+.translate-diff {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  margin: 12px 0 8px;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.5;
+}
+.word-ok {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--ok-soft);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ok);
+}
+.word-accent {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--warn-soft);
+  color: var(--ink);
+  border-bottom: 2px dashed var(--warn);
+}
+.word-bad {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bad-soft);
+  color: var(--ink);
+  border-bottom: 2px solid var(--bad);
+}
+.word-missing {
+  padding: 1px 8px;
+  border-radius: 5px;
+  border: 1px dashed var(--margin);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+.translate-tip {
+  margin: 6px 0 10px;
+  font-size: 14px;
+  color: var(--text);
+}
