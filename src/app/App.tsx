@@ -68,6 +68,39 @@ const App: FC<AppProps> = ({ initialDocId }) => {
     const appTitle = 'Cahier de français';
     document.title = section === 'home' ? appTitle : `${t(`section.${section}`)} — ${appTitle}`;
   }, [section, t]);
+
+  // Only the public landing and standalone level test should be indexed; connected student notebooks stay noindex.
+  const indexable =
+    !docId && !needsCode && !unknownPath && (section === 'home' || section === 'level-test');
+  useEffect(() => {
+    const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (indexable) {
+      robots?.remove();
+    } else if (robots) {
+      robots.content = 'noindex';
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'robots';
+      meta.content = 'noindex';
+      document.head.appendChild(meta);
+    }
+
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (indexable) {
+      const canonicalPath = section === 'level-test' ? '/level-test' : '/';
+      const href = `${window.location.origin}${canonicalPath}`;
+      if (canonical) {
+        canonical.href = href;
+      } else {
+        const link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = href;
+        document.head.appendChild(link);
+      }
+    } else {
+      canonical?.remove();
+    }
+  }, [indexable, section]);
   useEffect(() => {
     const onVisibility = () => {
       if (document.hidden) {
