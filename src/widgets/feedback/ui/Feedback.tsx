@@ -83,7 +83,9 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
 
   // previews are object URLs; let them go when the form is done with them
   const previews = useRef<string[]>([]);
-  previews.current = pictures.map((picture) => picture.preview);
+  useEffect(() => {
+    previews.current = pictures.map((picture) => picture.preview);
+  }, [pictures]);
   useEffect(() => () => previews.current.forEach((url) => URL.revokeObjectURL(url)), []);
 
   const addFiles = async (files: File[]) => {
