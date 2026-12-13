@@ -11,7 +11,7 @@ import {
   TENSES_BY_LANGUAGE,
   VERB_LANGUAGES,
 } from './languages';
-import { type Section } from './routes';
+import { type Section, SECTIONS } from './routes';
 
 /* The student's settings, saved in this browser. The interface language has its own store
    (src/shared/i18n/core.tsx); everything else lives here. */
@@ -26,6 +26,13 @@ export const DAILY_GOALS = [10, 20, 30, 50] as const;
 
 // Sections that can't be hidden: the way back to everything else.
 export const ALWAYS_SHOWN: Section[] = ['home'];
+const HIDEABLE_SECTIONS = new Set<Section>(
+  SECTIONS.filter((entry) => entry.inMenu !== false && !ALWAYS_SHOWN.includes(entry.id)).map(
+    (entry) => entry.id
+  )
+);
+// Only raster data URLs produced by the avatar picker may render in <img src>.
+const AVATAR_DATA_URL = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
 
 export const LESSON_TABS = [
   'words',
@@ -104,6 +111,10 @@ const sanitize = (raw: Partial<Settings> | null, missingTranslateTo: UiLanguage)
   const studying = (Array.isArray(value.studying) ? value.studying : []).filter((language) =>
     LANGUAGES.includes(language)
   );
+  const hidden = (Array.isArray(value.hidden) ? value.hidden : []).filter(
+    (section): section is Section =>
+      typeof section === 'string' && HIDEABLE_SECTIONS.has(section as Section)
+  );
   const hiddenTabs = (Array.isArray(value.hiddenTabs) ? value.hiddenTabs : []).filter((tab) =>
     LESSON_TABS.includes(tab)
   );
@@ -120,12 +131,13 @@ const sanitize = (raw: Partial<Settings> | null, missingTranslateTo: UiLanguage)
     levels,
     theme: THEMES.includes(value.theme) ? value.theme : DEFAULTS.theme,
     name: typeof value.name === 'string' ? value.name : '',
-    avatar: typeof value.avatar === 'string' ? value.avatar : '',
+    avatar:
+      typeof value.avatar === 'string' && AVATAR_DATA_URL.test(value.avatar) ? value.avatar : '',
     dailyGoal: DAILY_GOALS.includes(value.dailyGoal as (typeof DAILY_GOALS)[number])
       ? value.dailyGoal
       : DEFAULTS.dailyGoal,
     speechSpeed: SPEECH_SPEEDS.includes(value.speechSpeed) ? value.speechSpeed : 'normal',
-    hidden: Array.isArray(value.hidden) ? value.hidden : [],
+    hidden,
     hiddenTabs: hiddenTabs.length < LESSON_TABS.length ? hiddenTabs : [],
     tenses: sanitizeTenses(value.tenses),
     translateTo: isUiLanguage(raw?.translateTo) ? raw.translateTo : missingTranslateTo,
