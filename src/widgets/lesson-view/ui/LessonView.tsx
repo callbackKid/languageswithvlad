@@ -1,6 +1,6 @@
 import { type FC, type ReactNode, Fragment, useEffect, useMemo, useRef, useState } from 'react';
 
-import { homeworkItems, homeworkKey } from '@/entities/homework';
+import { type HomeworkItem, homeworkItems, homeworkKey } from '@/entities/homework';
 import {
   type Analysis,
   type Lesson,
@@ -8,9 +8,11 @@ import {
   useRemoved,
   withoutRemoved,
 } from '@/entities/lesson';
+import { type Word } from '@/entities/word';
 import { VerbsTab } from '@/features/conjugate-verb';
 import { MakeHomework } from '@/features/make-homework';
 import {
+  type Language,
   type LessonTab,
   LESSON_TABS,
   isVerbLanguage,
@@ -47,15 +49,23 @@ export type LessonWordsProps = {
   onRefresh?: () => void;
 };
 
+type LessonHomeworkExerciseProps = {
+  item: HomeworkItem;
+  language: Language;
+  words: Word[];
+  onClose: () => void;
+  onDone: () => void;
+};
+
 type LessonViewProps = {
   lesson: Lesson;
   docId: string;
   hasClaude: boolean;
   docWriter?: boolean;
   onAnalysis?: LessonAnalysisCallback;
-  isNewest?: boolean;
-  // Provided by the page because FSD forbids one widget (lesson-view) from importing another (word-list).
+  // Provided by the page because FSD forbids one widget (lesson-view) from importing another (word-list / homework-exercise).
   renderWords: (props: LessonWordsProps) => ReactNode;
+  renderHomeworkExercise?: (props: LessonHomeworkExerciseProps) => ReactNode;
 };
 
 const LessonView: FC<LessonViewProps> = ({
@@ -64,8 +74,8 @@ const LessonView: FC<LessonViewProps> = ({
   hasClaude,
   docWriter,
   onAnalysis,
-  isNewest = false,
   renderWords,
+  renderHomeworkExercise,
 }) => {
   const { t, locale, language: uiLanguage } = useTranslation(paper);
   const commonText = useTranslation(common);
@@ -255,7 +265,17 @@ const LessonView: FC<LessonViewProps> = ({
               tasks={homework}
               storageKey={homeworkKey(docId, lesson.key)}
               language={extras?.language ?? analysis?.language ?? headingLanguage}
-              onHome={isNewest && hasTeacherHomework}
+              hasClaude={hasClaude}
+              renderExercise={
+                renderHomeworkExercise
+                  ? (props) =>
+                      renderHomeworkExercise({
+                        ...props,
+                        language: extras?.language ?? analysis?.language ?? headingLanguage,
+                        words: tagged?.words ?? [],
+                      })
+                  : undefined
+              }
             />
           )}
           {tab === 'homework' && isTeacher && hasClaude && docWriter !== undefined && tagged && (

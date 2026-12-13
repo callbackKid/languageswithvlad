@@ -33,3 +33,40 @@
   color: var(--muted);
   text-decoration: line-through;
 }
+
+.homework-actions li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.homework-actions li > label {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+/* one width for every action, so the tasks line up */
+.homework-actions li > .btn,
+.homework-actions li > .open-link {
+  flex: 0 0 170px;
+  justify-content: center;
+  text-align: center;
+}
+
+.homework-exercise {
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .homework-actions li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .homework-actions li > label {
+    flex: 0 0 auto;
+  }
+  .homework-actions li > .btn,
+  .homework-actions li > .open-link {
+    flex: 0 0 auto;
+    align-self: flex-start;
+  }
+}

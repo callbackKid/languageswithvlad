@@ -4,6 +4,7 @@ export {
   type Homework,
   type HomeworkItem,
   findHomework,
+  homeworkAction,
   homeworkItems,
   homeworkKey,
   homeworkLeft,

@@ -1,59 +1,38 @@
 import { type FC, useState } from 'react';
 
-import { type Lesson } from '@/entities/lesson';
 import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
 import { api, ApiError } from '@/shared/api';
 import { common, paper, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { asObjectText } from '@/shared/lib/json';
 import { MAX_PDF_PAGES, extractPages, pdfPageCount } from '@/shared/lib/pdf';
-import { asFields, asList, load, save } from '@/shared/lib/storage';
+import { save } from '@/shared/lib/storage';
 import { hash } from '@/shared/lib/util';
 import { Button, Input, Select } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 import WaitingFact from '@/shared/ui/WaitingFact';
+import { HomeworkExercise } from '@/widgets/homework-exercise';
 import { LessonView } from '@/widgets/lesson-view';
 import { WordsTab } from '@/widgets/word-list';
 
+import {
+  type HandwrittenLesson,
+  type PaperSource,
+  PAPER_SOURCES,
+  loadHandwrittenLessons,
+  toHandwrittenLesson,
+} from '../model/handwritten';
 import styles from './HandwrittenNotes.module.css';
 import PdfPageRangeForm from './PdfPageRangeForm';
 import pickerStyles from './PhotoPicker.module.css';
 import TranscriptDraftEditor from './TranscriptDraftEditor';
 
-export type PaperSource = 'handwritten' | 'textbook';
-
-const SOURCES: Record<PaperSource, { storageKey: string; keyPrefix: string }> = {
-  handwritten: { storageKey: 'handwritten', keyPrefix: 'hw-' },
-  textbook: { storageKey: 'textbook', keyPrefix: 'tb-' },
-};
 // the pages that go to Claude in one request; keep in step with MAX_HANDWRITTEN_PAGES in api/paper.ts
 const PAGES_PER_REQUEST = 4;
 // a long lesson's notes: read PAGES_PER_REQUEST at a time, in order, and joined into one text
 const MAX_PAGES = 10;
 // smaller than for a book page: several pages have to fit in one upload
 const MAX_SIDE = 1600;
-
-type HandwrittenLesson = {
-  id: string;
-  title: string;
-  text: string;
-  at: number;
-};
-
-const toLesson = (
-  entry: HandwrittenLesson,
-  position: number,
-  source: PaperSource,
-  name: string
-): Lesson => ({
-  key: SOURCES[source].keyPrefix + entry.id,
-  n: position + 1,
-  word: 'Leçon',
-  date: new Date(entry.at),
-  body: entry.text,
-  hash: hash(entry.text),
-  title: entry.title || `${name} ${position + 1}`,
-});
 
 type HandwrittenNotesProps = {
   hasClaude: boolean;
@@ -64,13 +43,11 @@ type HandwrittenNotesProps = {
 const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
-  const { storageKey } = SOURCES[source];
+  const { storageKey } = PAPER_SOURCES[source];
   const name = t(`name.${source}`);
   const reading = t(`reading.${source}`);
   const [entries, setEntries] = useState<HandwrittenLesson[]>(() =>
-    asList(load<unknown>(storageKey), (raw) =>
-      asFields(raw, { id: 'string', title: 'string', text: 'string', at: 'number' })
-    )
+    loadHandwrittenLessons(storageKey)
   );
   const [pdf, setPdf] = useState<{ file: File; pageCount: number } | null>(null);
   const [firstPage, setFirstPage] = useState(1);
@@ -331,13 +308,36 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
               target={target}
               lines={current.text.split('\n')}
             />
-            <LessonView
-              key={current.id + hash(current.text)}
-              lesson={toLesson(current, entries.length - 1 - currentIndex, source, name)}
-              docId={storageKey}
-              hasClaude={hasClaude}
-              renderWords={(props) => <WordsTab grouped {...props} />}
-            />
+            {(() => {
+              const entryLesson = toHandwrittenLesson(
+                current,
+                entries.length - 1 - currentIndex,
+                source,
+                name
+              );
+              return (
+                <LessonView
+                  key={current.id + hash(current.text)}
+                  lesson={entryLesson}
+                  docId={storageKey}
+                  hasClaude={hasClaude}
+                  renderWords={(props) => <WordsTab grouped {...props} />}
+                  renderHomeworkExercise={({ item, language, words, onClose, onDone }) => (
+                    <HomeworkExercise
+                      key={item.text}
+                      item={item}
+                      lesson={entryLesson}
+                      fallbackWords={words}
+                      language={language}
+                      docId={storageKey}
+                      hasClaude={hasClaude}
+                      onClose={onClose}
+                      onDone={onDone}
+                    />
+                  )}
+                />
+              );
+            })()}
           </>
         ))}
     </>

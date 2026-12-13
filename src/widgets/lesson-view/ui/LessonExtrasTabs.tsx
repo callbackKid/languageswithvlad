@@ -1,6 +1,15 @@
-import { type FC, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useRef, useState } from 'react';
 
-import { isTaskDone, loadDone, sameTask, saveDone, useHomeworkDone } from '@/entities/homework';
+import {
+  type HomeworkItem,
+  homeworkAction,
+  isTaskDone,
+  loadDone,
+  readItem,
+  sameTask,
+  saveDone,
+  useHomeworkDone,
+} from '@/entities/homework';
 import {
   type GrammarRule,
   type HomeworkTask,
@@ -10,9 +19,8 @@ import {
 import { GapRound } from '@/features/gap-fill';
 import { BookImport } from '@/features/import-book';
 import { api } from '@/shared/api';
-import { type Language, getSettings } from '@/shared/config';
-import { getUiLanguage, paper, useTranslation } from '@/shared/i18n';
-import { followLink, hrefFor } from '@/shared/lib/router';
+import { type Language, getSettings, isVerbLanguage } from '@/shared/config';
+import { getUiLanguage, homework as homeworkText, paper, useTranslation } from '@/shared/i18n';
 import { Button, Input } from '@/shared/ui/controls';
 
 import styles from './LessonExtrasTabs.module.css';
@@ -87,59 +95,105 @@ type HomeworkTabProps = {
   tasks: HomeworkTask[];
   storageKey: string;
   language: Language;
-  // Home shows these tasks too, each with its exercise: a link there
-  onHome?: boolean;
+  hasClaude: boolean;
+  renderExercise?: (props: {
+    item: HomeworkItem;
+    onClose: () => void;
+    onDone: () => void;
+  }) => ReactNode;
 };
 
 export const HomeworkTab: FC<HomeworkTabProps> = ({
   tasks,
   storageKey,
   language,
-  onHome = false,
+  hasClaude,
+  renderExercise,
 }) => {
   const { t } = useTranslation(paper);
+  const hwText = useTranslation(homeworkText);
   // the tasks done, by their text, so a task stays ticked when the lesson is edited around it;
   // read on every render, since the store re-renders the tab when ticks are saved (on Home too)
   useHomeworkDone();
   const done = loadDone(storageKey);
+  const [open, setOpen] = useState<HomeworkItem | null>(null);
+  const exerciseRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setOpen(null);
+  }, [storageKey]);
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    exerciseRef.current?.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
+  }, [open]);
+
   if (!tasks.length) {
     return <p className="empty">{t('noHomework')}</p>;
   }
-  const toggle = (task: string) => {
-    saveDone(
-      storageKey,
-      isTaskDone(done, task) ? done.filter((item) => !sameTask(item, task)) : [...done, task]
-    );
+  // read from the device, not from state: an exercise that finishes calls this from an older render
+  const mark = (task: string, value: boolean) => {
+    const saved = loadDone(storageKey);
+    if (isTaskDone(saved, task) === value) {
+      return;
+    }
+    saveDone(storageKey, value ? [...saved, task] : saved.filter((item) => !sameTask(item, task)));
   };
+  const hasVerbs = isVerbLanguage(language);
+  const entries = tasks.map((task) => {
+    const item = readItem(task.task);
+    const actionKey = renderExercise ? homeworkAction(item, { hasClaude, hasVerbs }) : null;
+    return { task, item, actionKey };
+  });
+  const hasExercises = entries.some((entry) => entry.actionKey !== null);
   const doneCount = tasks.filter((task) => isTaskDone(done, task.task)).length;
   return (
     <>
       <p className="hint">
-        {t('homeworkHint')} {t('homeworkProgress', { done: doneCount, total: tasks.length })}
+        {hasExercises ? hwText.t('hint') : t('homeworkHint')}{' '}
+        {t('homeworkProgress', { done: doneCount, total: tasks.length })}
       </p>
-      <ul className="homework">
-        {tasks.map((task) => (
-          <li key={task.task} className={isTaskDone(done, task.task) ? 'done' : undefined}>
-            <label>
-              <Input
-                type="checkbox"
-                checked={isTaskDone(done, task.task)}
-                onChange={() => toggle(task.task)}
-              />
-              <span>
-                <span lang={language}>{task.task}</span>
-                {task.meaning && <span className="meaning">{task.meaning}</span>}
-              </span>
-            </label>
-          </li>
-        ))}
+      <ul className={'homework' + (hasExercises ? ' homework-actions' : '')}>
+        {entries.map(({ task, item, actionKey }) => {
+          const isOpen = open?.text === item.text;
+          return (
+            <li key={task.task} className={isTaskDone(done, task.task) ? 'done' : undefined}>
+              <label>
+                <Input
+                  type="checkbox"
+                  checked={isTaskDone(done, task.task)}
+                  onChange={(event) => mark(task.task, event.target.checked)}
+                />
+                <span>
+                  <span lang={language}>{task.task}</span>
+                  {task.meaning && <span className="meaning">{task.meaning}</span>}
+                </span>
+              </label>
+              {actionKey && (
+                <Button
+                  variant={isOpen ? 'primary' : undefined}
+                  aria-pressed={isOpen}
+                  onClick={() => setOpen(isOpen ? null : item)}
+                >
+                  {hwText.t(actionKey)}
+                </Button>
+              )}
+            </li>
+          );
+        })}
       </ul>
-      {onHome && (
-        <p>
-          <a className="btn" href={hrefFor('/')} onClick={(event) => followLink(event, '/')}>
-            {t('homeworkOnHome')}
-          </a>
-        </p>
+      {open && renderExercise && (
+        <div className="homework-exercise" ref={exerciseRef}>
+          {renderExercise({
+            item: open,
+            onClose: () => setOpen(null),
+            onDone: () => mark(open.text, true),
+          })}
+        </div>
       )}
     </>
   );

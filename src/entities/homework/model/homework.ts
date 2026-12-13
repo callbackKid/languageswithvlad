@@ -50,6 +50,7 @@ const DICTIONARY_GLOSS = new RegExp(
 const LIST_ITEM = /^\s*(?:[-•*]|\d{1,2}[.)])\s+/;
 
 export type HomeworkKind = 'words' | 'gaps' | 'verbs' | 'writing' | 'other';
+type HomeworkAction = 'practiseWords' | 'fillGaps' | 'conjugate' | 'write';
 export type HomeworkItem = {
   // as the teacher wrote it
   text: string;
@@ -260,6 +261,26 @@ export const readItem = (text: string): HomeworkItem => {
     return { text, kind: 'words', lessonNumber };
   }
   return { text, kind: 'other' };
+};
+
+// Which exercise button a homework item gets, or null when it is done outside an exercise.
+export const homeworkAction = (
+  item: HomeworkItem,
+  { hasClaude, hasVerbs }: { hasClaude: boolean; hasVerbs: boolean }
+): HomeworkAction | null => {
+  if (item.kind === 'words') {
+    return 'practiseWords';
+  }
+  if (item.kind === 'writing') {
+    return 'write';
+  }
+  if (item.kind === 'gaps' && hasClaude) {
+    return 'fillGaps';
+  }
+  if (item.kind === 'verbs' && hasVerbs) {
+    return 'conjugate';
+  }
+  return null;
 };
 
 // The items of the last homework block in a lesson's text; none when it has no block.

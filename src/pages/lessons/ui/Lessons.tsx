@@ -6,6 +6,7 @@ import { lessonPath } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
 import { IconButton } from '@/shared/ui/controls';
+import { HomeworkExercise } from '@/widgets/homework-exercise';
 import { LessonView } from '@/widgets/lesson-view';
 import { WordsTab } from '@/widgets/word-list';
 
@@ -230,8 +231,21 @@ const Lessons: FC<LessonsProps> = ({
                 hasClaude={hasClaude}
                 docWriter={canWrite}
                 onAnalysis={bank.put}
-                isNewest={lesson.key === lessons[lessons.length - 1]?.key}
                 renderWords={(props) => <WordsTab grouped {...props} />}
+                renderHomeworkExercise={({ item, language, onClose, onDone }) => (
+                  <HomeworkExercise
+                    key={item.text}
+                    item={item}
+                    lesson={lesson}
+                    lessons={lessons}
+                    bank={bank}
+                    language={language}
+                    docId={docId}
+                    hasClaude={hasClaude}
+                    onClose={onClose}
+                    onDone={onDone}
+                  />
+                )}
               />
             )}
           </main>

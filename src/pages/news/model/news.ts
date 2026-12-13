@@ -52,6 +52,18 @@ export const NEWS: NewsDay[] = [
       {
         kind: 'better',
         text: {
+          en: 'Homework exercises now open right below the task list, both on Home and directly on a lesson’s Homework tab — no need to switch pages.',
+          ru: 'Упражнения из домашнего задания теперь открываются прямо под списком заданий — и на Главной, и сразу на вкладке «Домашнее задание» урока. Переходить на другую страницу не нужно.',
+          fr: 'Les exercices des devoirs s’ouvrent désormais juste sous la liste des tâches, aussi bien sur l’Accueil que directement dans l’onglet « Devoirs » d’une leçon : plus besoin de changer de page.',
+          de: 'Die Übungen zu den Hausaufgaben öffnen sich jetzt gleich unter der Aufgabenliste, sowohl auf der Startseite als auch direkt im Tab „Hausaufgaben“ einer Lektion: Du musst die Seite nicht mehr wechseln.',
+          es: 'Los ejercicios de los deberes se abren ahora justo debajo de la lista de tareas, tanto en Inicio como directamente en la pestaña «Deberes» de una lección: no hace falta cambiar de página.',
+          pt: 'Os exercícios dos trabalhos de casa passam a abrir logo por baixo da lista de tarefas, tanto no Início como diretamente no separador «Trabalhos de casa» de uma lição: não é preciso mudar de página.',
+          it: 'Gli esercizi dei compiti ora si aprono subito sotto la lista dei compiti, sia nella Home sia direttamente nella scheda «Compiti» di una lezione: non serve cambiare pagina.',
+        },
+      },
+      {
+        kind: 'better',
+        text: {
           en: 'Removed Vocabulary blitz from the Words tab to keep practice simpler — Quiz and Fill the gap already cover those exercises.',
           ru: '«Словарный блиц» убран со вкладки «Слова», чтобы сделать практику проще — эти задания уже есть в упражнениях «Тест» и «Вставьте слово».',
           fr: '« Vocabulaire éclair » a été retiré de l’onglet Mots pour simplifier l’entraînement : « Quiz » et « Texte à trous » couvrent déjà ces exercices.',

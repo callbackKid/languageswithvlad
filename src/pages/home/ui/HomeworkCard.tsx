@@ -1,48 +1,32 @@
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useEffect, useRef, useState } from 'react';
 
 import {
   type Homework,
   type HomeworkItem,
+  homeworkAction,
   homeworkKey,
   isTaskDone,
   loadDone,
   sameTask,
   saveDone,
   useHomeworkDone,
-  writingKey,
 } from '@/entities/homework';
 import {
   type Bank,
   type Lesson,
-  buildQuiz,
-  fetchConjugation,
   languageOfLesson,
-  lessonWords,
   parseNextLesson,
-  pickWords,
-  readConjugation,
   readLessonLanguage,
-  usePreparedLesson,
-  verbForms,
 } from '@/entities/lesson';
-import { type Conjugation } from '@/entities/verb';
-import { getProgress } from '@/entities/word';
-import { GapFill } from '@/features/gap-fill';
-import { WordQuiz } from '@/features/quiz';
 import { SendToTeacher } from '@/features/send-to-teacher';
-import { WritingTask } from '@/features/writing-task';
-import { type VerbLanguage, isVerbLanguage, languageOfTense, lessonPath } from '@/shared/config';
+import { isVerbLanguage, lessonPath } from '@/shared/config';
 import { homework as homeworkText, useTranslation } from '@/shared/i18n';
 import { daysBetween } from '@/shared/lib/dates';
 import { followLink, hrefFor } from '@/shared/lib/router';
-import { shuffle } from '@/shared/lib/util';
 import { Button, Input } from '@/shared/ui/controls';
-import WaitingFact from '@/shared/ui/WaitingFact';
+import { HomeworkExercise } from '@/widgets/homework-exercise';
 
 import styles from './HomeworkCard.module.css';
-
-const ROUND = 10;
-const VERB_FORMS = 12;
 
 type DueLineProps = {
   docText: string;
@@ -65,140 +49,6 @@ const DueLine: FC<DueLineProps> = ({ docText }) => {
     label = t('dueIn', { count: days });
   }
   return <span className={styles['homework-due']}>{label}</span>;
-};
-
-type WordsExerciseProps = {
-  lesson: Lesson;
-  gaps: boolean;
-  bank: Bank;
-  hasClaude: boolean;
-  onClose: () => void;
-  onDone: () => void;
-};
-
-const WordsExercise: FC<WordsExerciseProps> = ({
-  lesson,
-  gaps,
-  bank,
-  hasClaude,
-  onClose,
-  onDone,
-}) => {
-  const { t } = useTranslation(homeworkText);
-  const preparing = usePreparedLesson(lesson, bank, hasClaude);
-  const [round, setRound] = useState(0);
-  const words = lessonWords(lesson, bank, hasClaude);
-  const title = gaps ? t('gapsTitle', { n: lesson.n }) : t('wordsTitle', { n: lesson.n });
-  if (preparing) {
-    return (
-      <WaitingFact language={words[0]?.language}>{t('preparing', { n: lesson.n })}</WaitingFact>
-    );
-  }
-  if (gaps && words.length) {
-    return (
-      <GapFill
-        key={round}
-        words={words}
-        onClose={onClose}
-        onRestart={() => setRound((previous) => previous + 1)}
-        onRoundEnd={onDone}
-      />
-    );
-  }
-  return (
-    <WordQuiz
-      title={title}
-      closeLabel={t('backToHomework')}
-      onClose={onClose}
-      empty={t('noWords', { n: lesson.n })}
-      onRoundEnd={onDone}
-      // wrong answers come from every lesson, so a short lesson still gets four choices
-      make={() =>
-        buildQuiz(
-          pickWords(words, getProgress(), ROUND),
-          bank.words.length >= 4 ? bank.words : words
-        )
-      }
-    />
-  );
-};
-
-type VerbsExerciseProps = {
-  item: HomeworkItem;
-  language: VerbLanguage;
-  hasClaude: boolean;
-  onClose: () => void;
-  onDone: () => void;
-};
-
-/** "verbes être, avoir — présent": forms of those verbs in that tense (in every tense when none
-    is named). Tables the device doesn't have are asked from Claude. */
-const VerbsExercise: FC<VerbsExerciseProps> = ({ item, language, hasClaude, onClose, onDone }) => {
-  const { t } = useTranslation(homeworkText);
-  const verbs = item.verbs ?? [];
-  // "presente" names a tense in three languages: only the lesson's counts
-  const tenses = (item.tenses ?? []).filter((name) => languageOfTense(name) === language);
-  const [tables, setTables] = useState<Conjugation[] | null>(null);
-  const [failed, setFailed] = useState<string[]>([]);
-
-  // one text, so the effect sees the same verbs as the same value on every render
-  const verbList = verbs.join('\n');
-  useEffect(() => {
-    let alive = true;
-    void Promise.all(
-      verbList.split('\n').map(async (verb) => {
-        // without Claude only a saved table can be used
-        if (!hasClaude) {
-          return readConjugation(verb, language) ?? verb;
-        }
-        try {
-          return await fetchConjugation({ inf: verb, ru: '', language });
-        } catch {
-          return verb;
-        }
-      })
-    ).then((results) => {
-      if (!alive) {
-        return;
-      }
-      setTables(results.filter((result): result is Conjugation => typeof result !== 'string'));
-      setFailed(results.filter((result): result is string => typeof result === 'string'));
-    });
-    return () => {
-      alive = false;
-    };
-  }, [verbList, hasClaude, language]);
-
-  if (!tables) {
-    return <WaitingFact language={language}>{t('loadingVerbs')}</WaitingFact>;
-  }
-
-  return (
-    <>
-      {failed.length > 0 && (
-        <p className="field-error" role="alert">
-          {t('verbsFailed', { verbs: failed.join(', ') })}
-        </p>
-      )}
-      <WordQuiz
-        title={t('verbsTitle', { verbs: verbs.join(', ') })}
-        closeLabel={t('backToHomework')}
-        onClose={onClose}
-        onRoundEnd={onDone}
-        make={() =>
-          buildQuiz(
-            [],
-            [],
-            shuffle(
-              tables
-                .flatMap((table) => verbForms(table, tenses.length ? tenses : undefined))
-                .filter((form) => !form.negative)
-            ).slice(0, VERB_FORMS)
-          )
-        }
-      />
-    </>
-  );
 };
 
 type HomeworkCardProps = {
@@ -226,10 +76,21 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
   useHomeworkDone();
   const done = loadDone(storageKey);
   const [open, setOpen] = useState<HomeworkItem | null>(null);
+  const exerciseRef = useRef<HTMLDivElement>(null);
   // another lesson's homework (after a sync) closes the open exercise
   useEffect(() => {
     setOpen(null);
   }, [storageKey]);
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    exerciseRef.current?.scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
+  }, [open]);
 
   // read from the device, not from state: an exercise that finishes calls this from an older render
   const mark = (task: string, value: boolean) => {
@@ -239,70 +100,10 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
     }
     saveDone(storageKey, value ? [...saved, task] : saved.filter((item) => !sameTask(item, task)));
   };
-  // "mots de la leçon 5": the newest lesson with that number; otherwise the homework's own
-  const lessonOf = (item: HomeworkItem) =>
-    (item.lessonNumber !== undefined &&
-      [...lessons].reverse().find((candidate) => candidate.n === item.lessonNumber)) ||
-    homework.lesson;
   // a verbs task conjugates in a language with verb tables (all but English); otherwise it opens the lesson
   const lessonLanguage =
     readLessonLanguage(homework.lesson.hash) ?? languageOfLesson(homework.lesson);
-  const verbLanguage = isVerbLanguage(lessonLanguage) ? lessonLanguage : null;
-  const action = (item: HomeworkItem): string | null => {
-    if (item.kind === 'words') {
-      return t('practiseWords');
-    }
-    if (item.kind === 'writing') {
-      return t('write');
-    }
-    if (item.kind === 'gaps' && hasClaude) {
-      return t('fillGaps');
-    }
-    if (item.kind === 'verbs' && verbLanguage) {
-      return t('conjugate');
-    }
-    return null;
-  };
-
-  if (open) {
-    const close = () => setOpen(null);
-    const finished = () => mark(open.text, true);
-    let content = (
-      <WordsExercise
-        lesson={lessonOf(open)}
-        gaps={open.kind === 'gaps'}
-        bank={bank}
-        hasClaude={hasClaude}
-        onClose={close}
-        onDone={finished}
-      />
-    );
-    if (open.kind === 'writing') {
-      content = (
-        <WritingTask
-          task={open.text}
-          language={lessonLanguage}
-          storageKey={writingKey(docId, homework.lesson.key, open.text)}
-          hasClaude={hasClaude}
-          onClose={close}
-          onChecked={finished}
-        />
-      );
-    } else if (open.kind === 'verbs' && verbLanguage) {
-      content = (
-        <VerbsExercise
-          item={open}
-          // the lesson's language: a tense name alone can mislead ("condicional" is Spanish
-          // and Portuguese)
-          language={verbLanguage}
-          hasClaude={hasClaude}
-          onClose={close}
-          onDone={finished}
-        />
-      );
-    }
-    return <section className={`${styles['homework-card']} exercise`}>{content}</section>;
-  }
+  const hasVerbs = isVerbLanguage(lessonLanguage);
 
   const doneCount = homework.items.filter((item) => isTaskDone(done, item.text)).length;
   const path = lessonPath(homework.lesson.key);
@@ -316,9 +117,10 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
         </span>
       </div>
       <p className="hint">{t('hint')}</p>
-      <ul className={`homework ${styles['home-homework']}`}>
+      <ul className="homework homework-actions">
         {homework.items.map((item) => {
-          const label = action(item);
+          const actionKey = homeworkAction(item, { hasClaude, hasVerbs });
+          const isOpen = open?.text === item.text;
           return (
             <li key={item.text} className={isTaskDone(done, item.text) ? 'done' : undefined}>
               <label>
@@ -329,8 +131,14 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
                 />
                 <span lang={lessonLanguage}>{item.text}</span>
               </label>
-              {label ? (
-                <Button onClick={() => setOpen(item)}>{label}</Button>
+              {actionKey ? (
+                <Button
+                  variant={isOpen ? 'primary' : undefined}
+                  aria-pressed={isOpen}
+                  onClick={() => setOpen(isOpen ? null : item)}
+                >
+                  {t(actionKey)}
+                </Button>
               ) : (
                 <a
                   className="open-link"
@@ -344,6 +152,22 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
           );
         })}
       </ul>
+      {open && (
+        <div className="homework-exercise" ref={exerciseRef}>
+          <HomeworkExercise
+            key={open.text}
+            item={open}
+            lesson={homework.lesson}
+            lessons={lessons}
+            bank={bank}
+            language={lessonLanguage}
+            docId={docId}
+            hasClaude={hasClaude}
+            onClose={() => setOpen(null)}
+            onDone={() => mark(open.text, true)}
+          />
+        </div>
+      )}
       <SendToTeacher lessons={lessons} docId={docId} canWrite={canWrite} />
     </section>
   );
