@@ -9,7 +9,7 @@ import {
   pickForms,
   pickWords,
 } from '@/entities/lesson';
-import { dailyStats, getProgress, isLearned, useProgress, wordKey } from '@/entities/word';
+import { dailyStats, getProgress, isLearned, useProgress, wordStatOf } from '@/entities/word';
 import { WordQuiz } from '@/features/quiz';
 import { isStudied, useSettings } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
@@ -40,7 +40,7 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
   const { t } = useTranslation(pages);
   const progress = useProgress();
   const { dailyGoal } = useSettings();
-  const learned = bank.words.filter((word) => isLearned(progress.words[wordKey(word.fr)])).length;
+  const learned = bank.words.filter((word) => isLearned(wordStatOf(progress, word))).length;
   const hard = Object.values(progress.words).filter(
     (stat) => stat.hard && isStudied(stat.language)
   ).length;

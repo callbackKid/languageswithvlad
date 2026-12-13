@@ -5,7 +5,13 @@ import {
   negate,
   verbLanguageOf,
 } from '@/entities/verb/@x/lesson';
-import { type Progress, type Word, formKey, isLearned, wordKey } from '@/entities/word/@x/lesson';
+import {
+  type Progress,
+  type Word,
+  formKey,
+  isLearned,
+  wordStatOf,
+} from '@/entities/word/@x/lesson';
 import { type Tense, translationLanguage } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 import { hasReadyVoice } from '@/shared/lib/speech';
@@ -74,7 +80,7 @@ const weighted = <T>(items: T[], weight: (item: T) => number, count: number): T[
 export const pickWords = (words: Word[], progress: Progress, count: number): Word[] => {
   const now = Date.now();
   const weight = (word: Word) => {
-    const stat = progress.words[wordKey(word.fr)];
+    const stat = wordStatOf(progress, word);
     if (!stat) {
       return 2;
     }

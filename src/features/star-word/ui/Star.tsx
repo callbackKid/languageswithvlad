@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { type Word, setHard, useProgressValue, wordKey } from '@/entities/word';
+import { type Word, setHard, useProgressValue, wordStatOf } from '@/entities/word';
 import { common, useTranslation } from '@/shared/i18n';
 import { IconButton } from '@/shared/ui/controls';
 
@@ -10,8 +10,7 @@ type StarProps = {
 
 const Star: FC<StarProps> = ({ word }) => {
   const { t } = useTranslation(common);
-  const identity = wordKey(word.fr);
-  const isStarred = useProgressValue(({ words }) => words[identity]?.hard === true);
+  const isStarred = useProgressValue((progress) => wordStatOf(progress, word)?.hard === true);
   return (
     <IconButton
       className={'star' + (isStarred ? ' on' : '')}

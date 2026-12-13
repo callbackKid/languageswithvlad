@@ -15,7 +15,7 @@ export {
   useProgress,
   useProgressValue,
   wordIdentity,
-  wordKey,
+  wordStatOf,
 } from './model/progress';
 export { type Word } from './model/types';
 export { type PhotoItem, type WordCard } from './model/wordCard';

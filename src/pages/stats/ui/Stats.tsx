@@ -1,7 +1,7 @@
 import { type FC, useMemo } from 'react';
 
 import { type Bank, type Lesson, BankNote } from '@/entities/lesson';
-import { isLearned, MistakeList, topMistakes, useProgress, wordKey } from '@/entities/word';
+import { isLearned, MistakeList, topMistakes, useProgress, wordStatOf } from '@/entities/word';
 import { SendToTeacher } from '@/features/send-to-teacher';
 import { TENSES_BY_LANGUAGE, isStudied, isVerbLanguage, useSettings } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
@@ -127,7 +127,7 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
     let learned = 0;
     const countsByLesson = new Map<string, { total: number; learned: number }>();
     for (const word of bank.words) {
-      const learnedWord = Number(isLearned(progress.words[wordKey(word.fr)]));
+      const learnedWord = Number(isLearned(wordStatOf(progress, word)));
       learned += learnedWord;
       if (word.lesson === undefined) {
         continue;

@@ -7,6 +7,7 @@ export {
   statWord,
   wordIdentity,
   wordKey,
+  wordStatOf,
 } from '../model/progress';
 export { type Pair, type Word } from '../model/types';
 export { default as Transcription } from '../ui/Transcription';

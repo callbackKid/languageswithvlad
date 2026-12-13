@@ -5,7 +5,7 @@ import {
   LEARNED_STREAK,
   Transcription,
   useProgressValue,
-  wordKey,
+  wordStatOf,
 } from '@/entities/word';
 import { Star } from '@/features/star-word';
 import { type UiLanguage, exercises, useTranslation } from '@/shared/i18n';
@@ -23,9 +23,8 @@ type LearnProgressProps = {
 // How close a word on Words to learn is to leaving it: ●●○ for 2 right answers in a row of the 3 needed.
 const LearnProgress: FC<LearnProgressProps> = ({ word }) => {
   const { t } = useTranslation(exercises);
-  const identity = wordKey(word.fr);
-  const streak = useProgressValue(({ words }) =>
-    Math.min(words[identity]?.streak ?? 0, LEARNED_STREAK)
+  const streak = useProgressValue((progress) =>
+    Math.min(wordStatOf(progress, word)?.streak ?? 0, LEARNED_STREAK)
   );
   const label = t('learnProgress', { count: streak, total: LEARNED_STREAK });
   return (

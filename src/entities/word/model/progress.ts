@@ -124,6 +124,27 @@ export const wordKey = (fr: string) =>
 // Language-scoped word identity so identically spelled words in different languages stay distinct.
 export const wordIdentity = (word: Pick<Word, 'fr' | 'language'>) =>
   `${word.language ?? 'fr'}:${wordKey(word.fr)}`;
+// French keeps its legacy unprefixed key; other languages prefix with the code so identically
+// spelled words (casa ES/IT, partir FR/ES/PT) never overwrite each other in saved progress.
+const wordProgressKey = (word: Pick<Word, 'fr' | 'language'>) =>
+  (word.language ?? 'fr') === 'fr' ? wordKey(word.fr) : wordIdentity(word);
+// Reads a word's saved progress, falling back to an older unprefixed entry of the same language.
+export const wordStatOf = (
+  progress: Progress,
+  word: Pick<Word, 'fr' | 'language'>
+): WordStat | undefined => {
+  const language = word.language ?? 'fr';
+  const key = wordProgressKey(word);
+  const direct = progress.words[key];
+  if (direct && (direct.language ?? 'fr') === language) {
+    return direct;
+  }
+  if (language === 'fr') {
+    return undefined;
+  }
+  const legacy = progress.words[wordKey(word.fr)];
+  return legacy && legacy.language === language ? legacy : undefined;
+};
 // A verb form's key in saved progress. Saved in students' browsers: never change it.
 export const formKey = (infinitive: string, tense: string, person: string, negative = false) =>
   `${infinitive.toLowerCase()}|${tense}|${person}${negative ? '|ne' : ''}`;
@@ -228,12 +249,33 @@ const baseStat = (word: Word, old?: WordStat): WordStat => {
   };
 };
 
+const withWordStat = (current: Progress, word: Word, stat: WordStat): Progress => {
+  const language = word.language ?? 'fr';
+  const key = wordProgressKey(word);
+  const legacyKey = wordKey(word.fr);
+  const nextWords = { ...current.words };
+  const displaced = nextWords[key];
+  if (
+    key === legacyKey &&
+    displaced &&
+    displaced.language &&
+    displaced.language !== 'fr' &&
+    language === 'fr'
+  ) {
+    nextWords[wordIdentity(displaced)] = displaced;
+  }
+  nextWords[key] = stat;
+  if (key !== legacyKey && nextWords[legacyKey]?.language === language) {
+    delete nextWords[legacyKey];
+  }
+  return { ...current, words: nextWords };
+};
+
 // Counts an answer on a word; a wrong one puts the word on Words to learn.
 export const recordWord = (word: Word, ok: boolean) => {
-  const identity = wordKey(word.fr);
   const answeredAt = Date.now();
   commit((current) => {
-    const stat = baseStat(word, current.words[identity]);
+    const stat = baseStat(word, wordStatOf(current, word));
     if (ok) {
       stat.right++;
       stat.streak++;
@@ -246,20 +288,19 @@ export const recordWord = (word: Word, ok: boolean) => {
       stat.hard = true;
     }
     stat.last = answeredAt;
-    return withAnswer({ ...current, words: { ...current.words, [identity]: stat } }, answeredAt);
+    return withAnswer(withWordStat(current, word, stat), answeredAt);
   });
 };
 
 export const setHard = (word: Word, hard: boolean) => {
-  const identity = wordKey(word.fr);
   commit((current) => {
-    const stat = baseStat(word, current.words[identity]);
+    const stat = baseStat(word, wordStatOf(current, word));
     stat.hard = hard;
     // starring a learned word means the student wants to review it again
     if (hard && stat.streak >= LEARNED_STREAK) {
       stat.streak = 0;
     }
-    return { ...current, words: { ...current.words, [identity]: stat } };
+    return withWordStat(current, word, stat);
   });
 };
 
