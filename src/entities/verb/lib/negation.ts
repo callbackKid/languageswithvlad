@@ -3,8 +3,9 @@ import { type Tense } from '@/shared/config';
 import { type Form } from '../model/types';
 
 const VOWEL = /^[aeiouyàâäéèêëîïôöûùüœæh]/i;
-// verbs whose h is aspirated keep a full "ne": je ne hais pas
-const ASPIRATED_H = /^(ha[iï]|hurl|hach|hauss|heurt|hiss|hant|harcel|hât|hu[eé])/i;
+// verbs whose h is aspirated keep a full "ne": je ne hais pas, je ne hoche pas
+const ASPIRATED_H =
+  /^(ha[iï]|hurl|hach|hauss|heurt|hiss|hant|harc[eè]l|hât|hu[eé]|hoch|hasard|hériss|hal[eè]t|happ|harang|harass|harnach|h[eéè]l|henni|hoqu[eè]t|handicap|hum(?!il|an|id))/i;
 // object and reflexive pronouns stand between ne and the verb: ne me lève pas, n'y vais pas
 const PRONOUNS = /^(?:(?:me|te|se|nous|vous|le|la|les|lui|leur|y|en)\s+|[lmts]['’]\s*)*/i;
 // lève-toi → ne te lève pas, va-t'en → ne t'en va pas
