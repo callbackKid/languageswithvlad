@@ -22,6 +22,6 @@ export const notionIdFrom = (input: string): string | null => {
 
 export const sourceUrl = (id: string): string => {
   return isNotion(id)
-    ? `https://www.notion.so/${id.slice(NOTION_PREFIX.length)}`
+    ? `https://www.notion.so/${encodeURIComponent(id.slice(NOTION_PREFIX.length))}`
     : `https://docs.google.com/document/d/${encodeURIComponent(id)}/edit`;
 };

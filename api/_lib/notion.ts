@@ -135,7 +135,7 @@ const children = async (blockId: string): Promise<Block[]> => {
   const blocks: Block[] = [];
   let cursor: string | null = null;
   do {
-    const query = `page_size=${PAGE_SIZE}${cursor ? `&start_cursor=${cursor}` : ''}`;
+    const query = `page_size=${PAGE_SIZE}${cursor ? `&start_cursor=${encodeURIComponent(cursor)}` : ''}`;
     const page: List<Block> = await notion(`/blocks/${blockId}/children?${query}`);
     blocks.push(...page.results);
     cursor = page.has_more ? page.next_cursor : null;
