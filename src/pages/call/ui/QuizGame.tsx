@@ -7,7 +7,7 @@ import {
   buildChoiceQuiz,
   lessonWords,
 } from '@/entities/lesson';
-import { type Word, recordWord } from '@/entities/word';
+import { type Word, recordWord, wordIdentity } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
 import { asFields, asList, load, save } from '@/shared/lib/storage';
@@ -60,11 +60,11 @@ export const gameWords = (lessons: Lesson[], bank: Bank, hasClaude: boolean): Wo
   if (words.length >= GAME_QUESTIONS || !before) {
     return words;
   }
-  const seen = new Set(words.map((word) => word.fr.toLowerCase()));
+  const seen = new Set(words.map(wordIdentity));
   return [
     ...words,
     ...lessonWords(before, bank, hasClaude).filter(
-      (word) => word.ru && !seen.has(word.fr.toLowerCase())
+      (word) => word.ru && !seen.has(wordIdentity(word))
     ),
   ];
 };
