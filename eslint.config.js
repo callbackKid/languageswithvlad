@@ -33,6 +33,8 @@ export default [
       ...jsxA11y.flatConfigs.recommended.rules,
       // dialogs, quiz questions and drills intentionally move focus with autoFocus (check-a11y/SKILL.md)
       'jsx-a11y/no-autofocus': 'off',
+      // a word row's label keeps the word and its translation in one wrapping block, one level deeper
+      'jsx-a11y/label-has-associated-control': ['error', { depth: 3 }],
     },
   },
   {

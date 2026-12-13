@@ -65,29 +65,31 @@ const WordRow: FC<WordRowProps> = ({
     <li className={styles['word-row']}>
       <label className={styles.word}>
         <Input type="checkbox" checked={picked} onChange={onToggle} />
-        <span className="fr" lang={word.language ?? 'fr'}>
-          {word.fr}
-          {word.key && (
-            <>
-              {' '}
-              <KeyBadge />
-            </>
-          )}
-          {word.tr && (
-            <>
-              {' '}
-              <Transcription tr={word.tr} />
-            </>
-          )}
-        </span>
-        <span className="ru" data-no-word-actions lang={translationLanguage}>
-          {word.ru || '—'}
-          {word.added && (
-            <span className="added" data-tooltip={t('addedByClaude')}>
-              {' '}
-              ✱
-            </span>
-          )}
+        <span className={styles['word-text']}>
+          <span className="fr" lang={word.language ?? 'fr'}>
+            {word.fr}
+            {word.key && (
+              <>
+                {' '}
+                <KeyBadge />
+              </>
+            )}
+            {word.tr && (
+              <>
+                {' '}
+                <Transcription tr={word.tr} />
+              </>
+            )}
+          </span>
+          <span className="ru" data-no-word-actions lang={translationLanguage}>
+            {word.ru || '—'}
+            {word.added && (
+              <span className="added" data-tooltip={t('addedByClaude')}>
+                {' '}
+                ✱
+              </span>
+            )}
+          </span>
         </span>
       </label>
       {showProgress && <LearnProgress word={word} />}

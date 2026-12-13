@@ -50,6 +50,18 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'fixed',
+        text: {
+          en: 'Words to learn and the Words tab: the translation now sits right next to the word, and a group with a single word no longer stretches it across the whole page.',
+          ru: '«Слова на изучении» и вкладка «Слова»: перевод теперь стоит сразу рядом со словом, а группа из одного слова больше не растягивает его на всю страницу.',
+          fr: '« Mots à apprendre » et l’onglet Mots : la traduction est maintenant juste à côté du mot, et un groupe d’un seul mot ne l’étire plus sur toute la largeur de la page.',
+          de: '„Lernwörter“ und der Tab Wörter: Die Übersetzung steht jetzt direkt neben dem Wort, und eine Gruppe mit nur einem Wort zieht es nicht mehr über die ganze Seite.',
+          es: '«Palabras por aprender» y la pestaña Palabras: la traducción aparece ahora justo al lado de la palabra, y un grupo de una sola palabra ya no la estira por toda la página.',
+          pt: '«Palavras por aprender» e o separador Palavras: a tradução fica agora mesmo ao lado da palavra, e um grupo com uma só palavra já não a estica por toda a página.',
+          it: '«Parole da imparare» e la scheda Parole: la traduzione ora sta subito accanto alla parola, e un gruppo con una sola parola non la allarga più su tutta la pagina.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['fr'],
         text: {

@@ -91,9 +91,11 @@
   margin: 0 0 10px;
 }
 
+/* auto-fill keeps the empty tracks, so every group has the same columns and a group of one word
+   stays in the first column instead of stretching its translation to the far edge */
 .words {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   column-gap: 28px;
   list-style: none;
   margin: 0;
@@ -120,11 +122,18 @@
   font-family: var(--serif);
   font-size: 17px;
 }
+/* the word and its translation: side by side, the translation goes under the word when both don't fit */
+.word-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  min-width: 0;
+}
+/* the translation stays next to the word; the progress and buttons keep to the right edge */
 .word :global(.ru) {
   color: var(--muted);
   font-size: 14px;
-  margin-left: auto;
-  text-align: right;
 }
 .word :global(.added) {
   color: var(--margin);
@@ -147,6 +156,7 @@
 /* on Words to learn: right answers in a row towards leaving the list (●●○) */
 .learn-progress {
   flex: none;
+  margin-left: auto;
   color: var(--accent-text);
   font-size: 12px;
   letter-spacing: 2px;
