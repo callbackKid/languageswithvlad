@@ -63,10 +63,13 @@ export const normalizePhonetics = (raw: unknown): LessonPhonetics => {
   };
 };
 
+// Core lexical classes that must match on both sides of a synonym/antonym pair.
+const STRICT_PAIR_KINDS = new Set(['noun', 'verb', 'adjective', 'adverb']);
+
 // A lesson's words, pairs and verbs from Claude's answer or the device's copy; throws when the words are missing.
 export const normalizeAnalysis = (raw: unknown): Analysis => {
   const data = asObject(raw);
-  const seen = new Set<string>();
+  const wordsByKey = new Map<string, Word>();
   const words: Word[] = asArray(data.words)
     .map(asObject)
     .map((word) =>
@@ -82,16 +85,39 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
     )
     .filter((word) => {
       const key = wordKey(word.fr);
-      return word.fr && !seen.has(key) && !!seen.add(key);
+      if (!word.fr || wordsByKey.has(key)) {
+        return false;
+      }
+      wordsByKey.set(key, word);
+      return true;
     });
-  const pairs: Pair[] = asArray(data.pairs)
-    .map(asObject)
-    .map((pair) => ({
-      a: asText(pair.a),
-      b: asText(pair.b),
-      kind: pair.kind === 'synonym' ? ('synonym' as const) : ('antonym' as const),
-    }))
-    .filter((pair) => pair.a && pair.b && pair.a !== pair.b);
+  const usedInPair = new Set<string>();
+  const pairs: Pair[] = [];
+  for (const item of asArray(data.pairs).map(asObject)) {
+    if (item.kind !== 'synonym' && item.kind !== 'antonym') {
+      continue;
+    }
+    const keyA = wordKey(asText(item.a));
+    const keyB = wordKey(asText(item.b));
+    if (!keyA || !keyB || keyA === keyB || usedInPair.has(keyA) || usedInPair.has(keyB)) {
+      continue;
+    }
+    const wordA = wordsByKey.get(keyA);
+    const wordB = wordsByKey.get(keyB);
+    if (!wordA || !wordB) {
+      continue;
+    }
+    if (
+      STRICT_PAIR_KINDS.has(wordA.kind) &&
+      STRICT_PAIR_KINDS.has(wordB.kind) &&
+      wordA.kind !== wordB.kind
+    ) {
+      continue;
+    }
+    usedInPair.add(keyA);
+    usedInPair.add(keyB);
+    pairs.push({ a: wordA.fr, b: wordB.fr, kind: item.kind });
+  }
   const seenVerbs = new Set<string>();
   const verbs: VerbRef[] = asArray(data.verbs)
     .map(asObject)

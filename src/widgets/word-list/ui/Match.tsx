@@ -22,8 +22,9 @@ const ROUND = 5;
 type Side = 'left' | 'right';
 
 /** The next few pairs, and the ones left for later rounds. No text appears twice in a round:
-    two tiles reading the same (two words with one translation) can't be told apart. */
-const makeRound = (pool: MatchPair[]) => {
+    two tiles reading the same (two words with one translation, or a word reused across pairs)
+    can't be told apart. */
+const makeRound = (pool: MatchPair[], mode: 'words' | 'syn') => {
   const round: MatchPair[] = [];
   const rest: MatchPair[] = [];
   const seenLeft = new Set<string>();
@@ -31,7 +32,11 @@ const makeRound = (pool: MatchPair[]) => {
   for (const pair of pool) {
     const leftText = pair.a.toLowerCase();
     const rightText = pair.b.toLowerCase();
-    if (round.length < ROUND && !seenLeft.has(leftText) && !seenRight.has(rightText)) {
+    const collides =
+      seenLeft.has(leftText) ||
+      seenRight.has(rightText) ||
+      (mode === 'syn' && (seenLeft.has(rightText) || seenRight.has(leftText)));
+    if (round.length < ROUND && !collides) {
       seenLeft.add(leftText);
       seenRight.add(rightText);
       round.push(pair);
@@ -62,10 +67,10 @@ const Match: FC<MatchProps> = ({ pairs, mode, language: defaultLanguage, onClose
   // key words of the lesson (★) in the first rounds
   const [{ round, rest, leftIds, rightIds }, setRound] = useState(() => {
     const shuffled = shuffle(pairs);
-    return makeRound([
-      ...shuffled.filter((pair) => pair.word?.key),
-      ...shuffled.filter((pair) => !pair.word?.key),
-    ]);
+    return makeRound(
+      [...shuffled.filter((pair) => pair.word?.key), ...shuffled.filter((pair) => !pair.word?.key)],
+      mode
+    );
   });
   const [done, setDone] = useState<Set<string>>(new Set());
   const [pick, setPick] = useState<Record<Side, string | null>>({ left: null, right: null });
@@ -106,7 +111,7 @@ const Match: FC<MatchProps> = ({ pairs, mode, language: defaultLanguage, onClose
     setPick({ left: null, right: null });
   };
   const nextRound = () => {
-    setRound(makeRound(rest));
+    setRound(makeRound(rest, mode));
     setDone(new Set());
     setPick({ left: null, right: null });
     setWrong(null);

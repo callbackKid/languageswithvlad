@@ -89,6 +89,9 @@ export const withoutRemoved = (
   return {
     ...analysis,
     words: analysis.words.filter((word) => !words.includes(wordKey(word.fr))),
+    pairs: analysis.pairs.filter(
+      (pair) => !words.includes(wordKey(pair.a)) && !words.includes(wordKey(pair.b))
+    ),
     verbs: analysis.verbs.filter((verb) => !verbs.includes(verbKey(verb.inf))),
   };
 };

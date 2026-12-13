@@ -4,7 +4,7 @@ import { type Analysis, type Bank, BankNote } from '@/entities/lesson';
 import { VerbsTab } from '@/features/conjugate-verb';
 import { app, pages, useTranslation } from '@/shared/i18n';
 import { useTabs } from '@/shared/lib/useTabs';
-import { shownTopic } from '@/shared/lib/util';
+import { normalizeWordText, shownTopic } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 import { WordsTab } from '@/widgets/word-list';
@@ -34,18 +34,29 @@ const Practice: FC<PracticeProps> = ({ bank, hasClaude }) => {
       ? selectVocabulary(selectedLessons)
       : { words: allWords, verbs: allVerbs };
     const chosenWords = new Set(words.map((word) => word.fr));
+    const seenPairs = new Set<string>();
+    const uniquePairs = pairs.filter((pair) => {
+      if (
+        (selectedLessons && !selectedLessons.has(pair.lesson)) ||
+        !chosenWords.has(pair.a) ||
+        !chosenWords.has(pair.b)
+      ) {
+        return false;
+      }
+      const key = [normalizeWordText(pair.a), normalizeWordText(pair.b)].sort().join('\0');
+      if (seenPairs.has(key)) {
+        return false;
+      }
+      seenPairs.add(key);
+      return true;
+    });
     return {
       // lessons can mix languages; each word also carries its own
       language: words[0]?.language ?? 'fr',
       topic: '',
       words,
       local: !hasClaude,
-      pairs: pairs.filter(
-        (pair) =>
-          (!selectedLessons || selectedLessons.has(pair.lesson)) &&
-          chosenWords.has(pair.a) &&
-          chosenWords.has(pair.b)
-      ),
+      pairs: uniquePairs,
       verbs,
     };
   }, [allWords, allVerbs, pairs, selectVocabulary, selectedLessons, hasClaude]);
