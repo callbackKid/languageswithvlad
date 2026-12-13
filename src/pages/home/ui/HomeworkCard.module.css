@@ -44,5 +44,21 @@
 .home-homework li > :global(.btn),
 .home-homework li > :global(.open-link) {
   flex: 0 0 170px;
+  justify-content: center;
   text-align: center;
+}
+
+@media (max-width: 760px) {
+  .home-homework li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .home-homework li > label {
+    flex: 0 0 auto;
+  }
+  .home-homework li > :global(.btn),
+  .home-homework li > :global(.open-link) {
+    flex: 0 0 auto;
+    align-self: flex-start;
+  }
 }
