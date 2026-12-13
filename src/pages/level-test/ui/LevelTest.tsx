@@ -1,4 +1,4 @@
-import { type FC, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useState } from 'react';
 
 import { useSettings } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
@@ -8,10 +8,11 @@ import LanguagePicker from '@/shared/ui/LanguagePicker';
 import PageHead from '@/shared/ui/PageHead';
 
 import { levelTest } from '../i18n/levelTest';
-import { bankForKind } from '../model/banks';
+import { loadBank } from '../model/banks';
 import { buildSessionItems, evaluateTest } from '../model/evaluate';
 import {
   clearTestDraft,
+  hasStoredTest,
   loadTestDraft,
   loadTestResult,
   saveTestDraft,
@@ -21,7 +22,9 @@ import {
   type AnswerValue,
   type SavedTestResult,
   type TestDraft,
+  type TestEvaluation,
   type TestKind,
+  type TestQuestion,
   TEST_KINDS,
 } from '../model/types';
 import CombinedReportPanel from './CombinedReportPanel';
@@ -39,6 +42,15 @@ type LevelTestProps = {
   standalone?: boolean;
 };
 
+const emptyRecord = <Value,>(): Record<TestKind, Value | null> => ({
+  grammar: null,
+  vocabulary: null,
+  'grammar-a1': null,
+  'grammar-a2': null,
+  'vocabulary-a1': null,
+  'vocabulary-a2': null,
+});
+
 /** French A1–B1 diagnostic tests (Grammar and Vocabulary, 45 mixed questions each). Works inside
     the app and as a standalone direct link at /level-test without a connected document. */
 const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
@@ -47,60 +59,84 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
 
   const [studentName, setStudentName] = useState(() => settings.name);
   const [view, setView] = useState<View>({ screen: 'overview' });
-  const [results, setResults] = useState<Record<TestKind, SavedTestResult | null>>(() => ({
-    grammar: loadTestResult('grammar', bankForKind('grammar')),
-    vocabulary: loadTestResult('vocabulary', bankForKind('vocabulary')),
-    'grammar-a1': loadTestResult('grammar-a1', bankForKind('grammar-a1')),
-    'grammar-a2': loadTestResult('grammar-a2', bankForKind('grammar-a2')),
-    'vocabulary-a1': loadTestResult('vocabulary-a1', bankForKind('vocabulary-a1')),
-    'vocabulary-a2': loadTestResult('vocabulary-a2', bankForKind('vocabulary-a2')),
-  }));
-  const [drafts, setDrafts] = useState<Record<TestKind, TestDraft | null>>(() => ({
-    grammar: loadTestDraft('grammar', bankForKind('grammar')),
-    vocabulary: loadTestDraft('vocabulary', bankForKind('vocabulary')),
-    'grammar-a1': loadTestDraft('grammar-a1', bankForKind('grammar-a1')),
-    'grammar-a2': loadTestDraft('grammar-a2', bankForKind('grammar-a2')),
-    'vocabulary-a1': loadTestDraft('vocabulary-a1', bankForKind('vocabulary-a1')),
-    'vocabulary-a2': loadTestDraft('vocabulary-a2', bankForKind('vocabulary-a2')),
-  }));
+  const [banks, setBanks] = useState<Record<TestKind, readonly TestQuestion[] | null>>(emptyRecord);
+  const [results, setResults] = useState<Record<TestKind, SavedTestResult | null>>(emptyRecord);
+  const [drafts, setDrafts] = useState<Record<TestKind, TestDraft | null>>(emptyRecord);
+  const [loadingKind, setLoadingKind] = useState<TestKind | null>(null);
   const { isCopied: isLinkCopied, copy: copyLink } = useCopyFeedback();
 
-  const evaluations = useMemo(
-    () => ({
-      grammar: results.grammar
-        ? evaluateTest('grammar', bankForKind('grammar'), results.grammar.answers)
-        : null,
-      vocabulary: results.vocabulary
-        ? evaluateTest('vocabulary', bankForKind('vocabulary'), results.vocabulary.answers)
-        : null,
-      'grammar-a1': results['grammar-a1']
-        ? evaluateTest('grammar-a1', bankForKind('grammar-a1'), results['grammar-a1'].answers)
-        : null,
-      'grammar-a2': results['grammar-a2']
-        ? evaluateTest('grammar-a2', bankForKind('grammar-a2'), results['grammar-a2'].answers)
-        : null,
-      'vocabulary-a1': results['vocabulary-a1']
-        ? evaluateTest(
-            'vocabulary-a1',
-            bankForKind('vocabulary-a1'),
-            results['vocabulary-a1'].answers
-          )
-        : null,
-      'vocabulary-a2': results['vocabulary-a2']
-        ? evaluateTest(
-            'vocabulary-a2',
-            bankForKind('vocabulary-a2'),
-            results['vocabulary-a2'].answers
-          )
-        : null,
-    }),
-    [results]
-  );
+  // Only load banks for tests that already have saved progress or results on this device.
+  useEffect(() => {
+    const storedKinds = TEST_KINDS.filter(hasStoredTest);
+    if (!storedKinds.length) {
+      return;
+    }
+    let alive = true;
+    void Promise.all(storedKinds.map(async (kind) => [kind, await loadBank(kind)] as const)).then(
+      (loaded) => {
+        if (!alive) {
+          return;
+        }
+        setBanks((previous) => {
+          const next = { ...previous };
+          for (const [kind, bank] of loaded) {
+            next[kind] = bank;
+          }
+          return next;
+        });
+        setResults((previous) => {
+          const next = { ...previous };
+          for (const [kind, bank] of loaded) {
+            next[kind] = loadTestResult(kind, bank);
+          }
+          return next;
+        });
+        setDrafts((previous) => {
+          const next = { ...previous };
+          for (const [kind, bank] of loaded) {
+            next[kind] = loadTestDraft(kind, bank);
+          }
+          return next;
+        });
+      }
+    );
+    return () => {
+      alive = false;
+    };
+  }, []);
 
-  const startFresh = (kind: TestKind) => {
+  const evaluations = useMemo<Record<TestKind, TestEvaluation | null>>(() => {
+    const next = emptyRecord<TestEvaluation>();
+    for (const kind of TEST_KINDS) {
+      const result = results[kind];
+      const bank = banks[kind];
+      if (result && bank) {
+        next[kind] = evaluateTest(kind, bank, result.answers);
+      }
+    }
+    return next;
+  }, [banks, results]);
+
+  const ensureBank = async (kind: TestKind): Promise<readonly TestQuestion[]> => {
+    const existing = banks[kind];
+    if (existing) {
+      return existing;
+    }
+    setLoadingKind(kind);
+    try {
+      const loaded = await loadBank(kind);
+      setBanks((previous) => ({ ...previous, [kind]: loaded }));
+      return loaded;
+    } finally {
+      setLoadingKind((current) => (current === kind ? null : current));
+    }
+  };
+
+  const startFresh = async (kind: TestKind) => {
+    const bank = await ensureBank(kind);
     const draft: TestDraft = {
       kind,
-      items: buildSessionItems(bankForKind(kind)),
+      items: buildSessionItems(bank),
       answers: {},
       index: 0,
       startedAt: Date.now(),
@@ -110,11 +146,12 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
     setView({ screen: 'running', kind });
   };
 
-  const resume = (kind: TestKind) => {
+  const resume = async (kind: TestKind) => {
     if (!drafts[kind]) {
-      startFresh(kind);
+      await startFresh(kind);
       return;
     }
+    await ensureBank(kind);
     setView({ screen: 'running', kind });
   };
 
@@ -171,17 +208,20 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
   let body;
   if (view.screen === 'running') {
     const activeDraft = drafts[view.kind];
-    body = activeDraft ? (
-      <TestRunner
-        draft={activeDraft}
-        onAnswer={(questionId, answer, advance) =>
-          recordAnswer(view.kind, questionId, answer, advance)
-        }
-        onNavigate={(nextIndex) => navigateRunner(view.kind, nextIndex)}
-        onFinish={() => finishTest(view.kind)}
-        onExit={() => setView({ screen: 'overview' })}
-      />
-    ) : null;
+    const activeBank = banks[view.kind];
+    body =
+      activeDraft && activeBank ? (
+        <TestRunner
+          draft={activeDraft}
+          bank={activeBank}
+          onAnswer={(questionId, answer, advance) =>
+            recordAnswer(view.kind, questionId, answer, advance)
+          }
+          onNavigate={(nextIndex) => navigateRunner(view.kind, nextIndex)}
+          onFinish={() => finishTest(view.kind)}
+          onExit={() => setView({ screen: 'overview' })}
+        />
+      ) : null;
   } else if (view.screen === 'report') {
     const activeResult = results[view.kind];
     const activeEvaluation = evaluations[view.kind];
@@ -192,7 +232,7 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
           completedAt={activeResult.completedAt}
           studentName={studentName}
           onStudentNameChange={setStudentName}
-          onRetake={() => startFresh(view.kind)}
+          onRetake={() => void startFresh(view.kind)}
           onBack={() => setView({ screen: 'overview' })}
         />
       ) : null;
@@ -212,8 +252,9 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
               draft={drafts[kind]}
               result={results[kind]}
               evaluation={evaluations[kind]}
-              onStartFresh={startFresh}
-              onResume={resume}
+              isLoading={loadingKind === kind}
+              onStartFresh={(chosen) => void startFresh(chosen)}
+              onResume={(chosen) => void resume(chosen)}
               onViewReport={(chosen) => setView({ screen: 'report', kind: chosen })}
             />
           ))}

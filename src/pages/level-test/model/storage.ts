@@ -1,4 +1,4 @@
-import { loadChecked, remove, trySave } from '@/shared/lib/storage';
+import { load, loadChecked, remove, trySave } from '@/shared/lib/storage';
 
 import {
   type AnswerValue,
@@ -107,6 +107,9 @@ const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): Te
   const boundedIndex = Math.max(0, Math.min(Math.floor(data.index), items.length - 1));
   return { kind, items, answers, index: boundedIndex, startedAt: data.startedAt };
 };
+
+export const hasStoredTest = (kind: TestKind): boolean =>
+  load<unknown>(resultKey(kind)) !== null || load<unknown>(draftKey(kind)) !== null;
 
 export const loadTestResult = (
   kind: TestKind,

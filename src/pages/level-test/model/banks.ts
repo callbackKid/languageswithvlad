@@ -1,24 +1,44 @@
-import { GRAMMAR_A1_BANK } from './grammarA1Bank';
-import { GRAMMAR_A2_BANK } from './grammarA2Bank';
-import { GRAMMAR_BANK } from './grammarBank';
 import { type TestKind, type TestQuestion } from './types';
-import { VOCABULARY_A1_BANK } from './vocabularyA1Bank';
-import { VOCABULARY_A2_BANK } from './vocabularyA2Bank';
-import { VOCABULARY_BANK } from './vocabularyBank';
 
-export const bankForKind = (kind: TestKind): readonly TestQuestion[] => {
+// Keep in step with each bank's length so the overview cards need not download every question bank.
+export const BANK_LENGTHS: Record<TestKind, number> = {
+  grammar: 45,
+  vocabulary: 45,
+  'grammar-a1': 90,
+  'grammar-a2': 60,
+  'vocabulary-a1': 64,
+  'vocabulary-a2': 56,
+};
+
+const loadedBanks: Partial<Record<TestKind, readonly TestQuestion[]>> = {};
+
+// Loads one test bank on demand and keeps it cached in memory for the session.
+export const loadBank = async (kind: TestKind): Promise<readonly TestQuestion[]> => {
+  const cached = loadedBanks[kind];
+  if (cached) {
+    return cached;
+  }
+  let bank: readonly TestQuestion[];
   switch (kind) {
     case 'grammar':
-      return GRAMMAR_BANK;
+      bank = (await import('./grammarBank')).GRAMMAR_BANK;
+      break;
     case 'vocabulary':
-      return VOCABULARY_BANK;
+      bank = (await import('./vocabularyBank')).VOCABULARY_BANK;
+      break;
     case 'grammar-a1':
-      return GRAMMAR_A1_BANK;
+      bank = (await import('./grammarA1Bank')).GRAMMAR_A1_BANK;
+      break;
     case 'grammar-a2':
-      return GRAMMAR_A2_BANK;
+      bank = (await import('./grammarA2Bank')).GRAMMAR_A2_BANK;
+      break;
     case 'vocabulary-a1':
-      return VOCABULARY_A1_BANK;
+      bank = (await import('./vocabularyA1Bank')).VOCABULARY_A1_BANK;
+      break;
     case 'vocabulary-a2':
-      return VOCABULARY_A2_BANK;
+      bank = (await import('./vocabularyA2Bank')).VOCABULARY_A2_BANK;
+      break;
   }
+  loadedBanks[kind] = bank;
+  return bank;
 };

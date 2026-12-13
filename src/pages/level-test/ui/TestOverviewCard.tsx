@@ -5,7 +5,7 @@ import { Button } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 
 import { levelTest } from '../i18n/levelTest';
-import { bankForKind } from '../model/banks';
+import { BANK_LENGTHS } from '../model/banks';
 import {
   type SavedTestResult,
   type TestDraft,
@@ -38,6 +38,7 @@ type TestOverviewCardProps = {
   draft: TestDraft | null;
   result: SavedTestResult | null;
   evaluation: TestEvaluation | null;
+  isLoading: boolean;
   onStartFresh: (kind: TestKind) => void;
   onResume: (kind: TestKind) => void;
   onViewReport: (kind: TestKind) => void;
@@ -48,28 +49,30 @@ const TestOverviewCard: FC<TestOverviewCardProps> = ({
   draft,
   result,
   evaluation,
+  isLoading,
   onStartFresh,
   onResume,
   onViewReport,
 }) => {
   const { t, locale } = useTranslation(levelTest);
   const [isConfirmingRetake, setIsConfirmingRetake] = useState(false);
-  const total = bankForKind(kind).length;
+  const total = BANK_LENGTHS[kind];
   const answered = draft ? Object.keys(draft.answers).length : 0;
 
   let actions = (
-    <Button variant="primary" onClick={() => onStartFresh(kind)}>
+    <Button variant="primary" disabled={isLoading} onClick={() => onStartFresh(kind)}>
       {t('startTest')}
     </Button>
   );
   if (draft) {
     actions = (
       <>
-        <Button variant="primary" onClick={() => onResume(kind)}>
+        <Button variant="primary" disabled={isLoading} onClick={() => onResume(kind)}>
           {t('resumeTest')}
         </Button>
         <Button
           variant="ghost"
+          disabled={isLoading}
           aria-expanded={isConfirmingRetake}
           onClick={() => setIsConfirmingRetake(!isConfirmingRetake)}
         >
@@ -80,10 +83,10 @@ const TestOverviewCard: FC<TestOverviewCardProps> = ({
   } else if (result) {
     actions = (
       <>
-        <Button variant="primary" onClick={() => onViewReport(kind)}>
+        <Button variant="primary" disabled={isLoading} onClick={() => onViewReport(kind)}>
           {t('viewReport')}
         </Button>
-        <Button variant="ghost" onClick={() => onStartFresh(kind)}>
+        <Button variant="ghost" disabled={isLoading} onClick={() => onStartFresh(kind)}>
           {t('retakeTest')}
         </Button>
       </>

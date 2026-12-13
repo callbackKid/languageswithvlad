@@ -4,23 +4,34 @@ import { useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
 import { levelTest } from '../i18n/levelTest';
-import { bankForKind } from '../model/banks';
-import { type AnswerValue, type OptionIndex, type TestDraft } from '../model/types';
+import {
+  type AnswerValue,
+  type OptionIndex,
+  type TestDraft,
+  type TestQuestion,
+} from '../model/types';
 import styles from './LevelTest.module.css';
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 
 type TestRunnerProps = {
   draft: TestDraft;
+  bank: readonly TestQuestion[];
   onAnswer: (questionId: string, answer: AnswerValue, advance: boolean) => void;
   onNavigate: (nextIndex: number) => void;
   onFinish: () => void;
   onExit: () => void;
 };
 
-const TestRunner: FC<TestRunnerProps> = ({ draft, onAnswer, onNavigate, onFinish, onExit }) => {
+const TestRunner: FC<TestRunnerProps> = ({
+  draft,
+  bank,
+  onAnswer,
+  onNavigate,
+  onFinish,
+  onExit,
+}) => {
   const { t, locale } = useTranslation(levelTest);
-  const bank = bankForKind(draft.kind);
   const byId = new Map(bank.map((question) => [question.id, question]));
   const total = draft.items.length;
   const currentItem = draft.items[draft.index];
