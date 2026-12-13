@@ -8,6 +8,9 @@ const LINE =
 const DATE_TIME =
   /^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)(?:[\s,à@at]+(\d{1,2})\s*[:hH.]\s*(\d{2})?)?(.*)$/;
 const SCHEDULE_SEPARATOR = /^[:–—-]\s*/;
+// Explicit unconfirmed markers (or blank / "?" / "—") that intentionally cancel an earlier date.
+const UNCONFIRMED =
+  /^(?:[?—–-]+|tbd|tba|to\s+be\s+(?:confirmed|decided|agreed)|unconfirmed|(?:à|a)\s+(?:confirmer|décider|voir|fixer|préciser)|non\s+confirmé|por\s+confirmar|a\s+confirmar|da\s+confermare|noch\s+(?:offen|nicht\s+fest)|unbestätigt|пока\s+(?:неизвестно|нет)|не\s+подтверждено|уточним|позже)(?:[\s.,!?:;—–-].*)?$/i;
 
 // cities a time may be given in, in the spellings of the app's languages
 const ZONES: [RegExp, string][] = [
@@ -104,17 +107,28 @@ const scheduleText = (line: string): string | undefined => {
   return DATE_TIME.test(afterLabel) ? afterLabel : undefined;
 };
 
-// null when the document never mentions the next lesson; "unconfirmed" when its newest mention has no usable date.
+// null when the document has no schedule entry; "unconfirmed" when its newest schedule entry has no usable date.
 export const parseNextLesson = (
   text: string,
   now = new Date()
 ): NextLesson | 'unconfirmed' | null => {
-  // "le cours prochain: à confirmer" cancels an older date.
-  const afterLabel = text
+  // "le cours prochain: à confirmer" cancels an older date, while a topic note like "Next lesson: travel" does not.
+  const entries = text
     .split('\n')
     .reverse()
     .map(scheduleText)
-    .find((entry) => entry !== undefined);
+    .filter((entry): entry is string => entry !== undefined);
+  let afterLabel: string | undefined;
+  for (const entry of entries) {
+    const trimmed = entry.trim();
+    if (!trimmed || UNCONFIRMED.test(trimmed)) {
+      return 'unconfirmed';
+    }
+    if (DATE_TIME.test(trimmed)) {
+      afterLabel = trimmed;
+      break;
+    }
+  }
   if (afterLabel === undefined) {
     return null;
   }
