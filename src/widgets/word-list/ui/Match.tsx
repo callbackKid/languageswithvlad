@@ -1,7 +1,7 @@
 import { type FC, useState } from 'react';
 
 import { type Word, recordWord } from '@/entities/word';
-import { useTranslationLanguage } from '@/shared/config';
+import { type Language, useTranslationLanguage } from '@/shared/config';
 import { exercises, learning, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
@@ -50,13 +50,15 @@ const makeRound = (pool: MatchPair[]) => {
 type MatchProps = {
   pairs: MatchPair[];
   mode: 'words' | 'syn';
+  language?: Language;
   onClose: () => void;
   onRestart: () => void;
 };
 
-const Match: FC<MatchProps> = ({ pairs, mode, onClose, onRestart }) => {
+const Match: FC<MatchProps> = ({ pairs, mode, language: defaultLanguage, onClose, onRestart }) => {
   const { t } = useTranslation(exercises);
   const names = useTranslation(learning);
+  const translationOf = useTranslationLanguage();
   // key words of the lesson (★) in the first rounds
   const [{ round, rest, leftIds, rightIds }, setRound] = useState(() => {
     const shuffled = shuffle(pairs);
@@ -71,8 +73,7 @@ const Match: FC<MatchProps> = ({ pairs, mode, onClose, onRestart }) => {
   const [cleared, setCleared] = useState(0);
   const [mistakes, setMistakes] = useState(0);
 
-  const language = pairs[0]?.word?.language ?? 'fr';
-  const translation = useTranslationLanguage()(language);
+  const language = defaultLanguage ?? pairs[0]?.word?.language ?? 'fr';
   const byId = Object.fromEntries(round.map((pair) => [pair.id, pair]));
   const roundDone = round.length > 0 && done.size === round.length;
   const title = mode === 'syn' ? t('synonyms') : t('matchTranslations');
@@ -126,6 +127,8 @@ const Match: FC<MatchProps> = ({ pairs, mode, onClose, onRestart }) => {
     ]
       .filter(Boolean)
       .join(' ');
+    const pairLanguage = pair.word?.language ?? language;
+    const pairTranslation = translationOf(pairLanguage);
     return (
       <Button
         variant="unstyled"
@@ -133,7 +136,7 @@ const Match: FC<MatchProps> = ({ pairs, mode, onClose, onRestart }) => {
         className={tileClass}
         disabled={isDone}
         onClick={() => choose(side, id)}
-        lang={side === 'left' || mode === 'syn' ? language : translation}
+        lang={side === 'left' || mode === 'syn' ? pairLanguage : pairTranslation}
       >
         {side === 'left' ? pair.a : pair.b}
         {side === 'right' && isDone && mode === 'syn' && (

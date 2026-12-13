@@ -19,16 +19,17 @@ type FlashcardsProps = {
 const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
   const { t } = useTranslation(exercises);
   const [deck, setDeck] = useState(() => shuffle(words));
-  // "fr" direction means from the language being learned into the translation language
-  const language = words[0]?.language ?? 'fr';
-  const translation = useTranslationLanguage()(language);
-  const code = language.toUpperCase();
-  const translationCode = translation.toUpperCase();
+  const translationOf = useTranslationLanguage();
   const [done, setDone] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  // "fr" direction means from the language being learned into the translation language
   const [direction, setDirection] = useState<'fr' | 'ru'>('fr');
 
   const currentCard = deck[0];
+  const cardLanguage = currentCard?.language ?? words[0]?.language ?? 'fr';
+  const cardTranslation = translationOf(cardLanguage);
+  const code = cardLanguage.toUpperCase();
+  const translationCode = cardTranslation.toUpperCase();
   const know = useCallback(() => {
     if (currentCard) {
       recordWord(currentCard, true);
@@ -56,7 +57,7 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
       if (event.metaKey || event.ctrlKey || event.altKey) {
         return;
       }
-      if ((event.target as HTMLElement).matches('input, textarea')) {
+      if (event.target instanceof HTMLElement && event.target.matches('input, textarea')) {
         return;
       }
       if (event.key === ' ') {
@@ -127,12 +128,12 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
         onClick={() => setFlipped((previous) => !previous)}
         aria-label={t('flipCard')}
       >
-        <span className={styles.face} lang={direction === 'fr' ? language : translation}>
+        <span className={styles.face} lang={direction === 'fr' ? cardLanguage : cardTranslation}>
           {front}
         </span>
         {direction === 'fr' && card.tr && <Transcription tr={card.tr} />}
         {flipped ? (
-          <span className={styles.back} lang={direction === 'fr' ? translation : language}>
+          <span className={styles.back} lang={direction === 'fr' ? cardTranslation : cardLanguage}>
             {back}
             {direction === 'ru' && card.tr && (
               <>
@@ -146,7 +147,7 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
         )}
       </Button>
       <div className={styles['card-actions']}>
-        <Speak text={card.fr} language={language} />
+        <Speak text={card.fr} language={cardLanguage} />
         <Button className="big" onClick={again}>
           {t('again')}
         </Button>

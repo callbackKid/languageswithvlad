@@ -136,6 +136,7 @@ const WordsTab: FC<WordsTabProps> = ({
         key={run}
         pairs={pairs}
         mode={exercise === 'syn' ? 'syn' : 'words'}
+        language={analysis.language}
         onClose={close}
         onRestart={() => start(exercise)}
       />
