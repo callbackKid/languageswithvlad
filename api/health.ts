@@ -2,7 +2,9 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { serviceAccount } from './_lib/google.js';
 import {
+  MAX_TEACHER_GUESSES,
   RATE_LIMIT_WINDOW_MS,
+  TEACHER_GUESS_BUCKET,
   clientIp,
   fail,
   hasAccess,
@@ -13,9 +15,6 @@ import { jitsiAppId } from './_lib/jitsi.js';
 import { notionConfigured } from './_lib/notion.js';
 import { telegramConfigured } from './_lib/telegram.js';
 import { zoomConfigured } from './_lib/zoom.js';
-
-// Limit failed teacher-code guesses per visitor (in memory per instance).
-const MAX_TEACHER_GUESSES = 5;
 
 // Lets the app know whether it should ask students for an access code, and what the server can do.
 const handler = (request: VercelRequest, response: VercelResponse) => {
@@ -30,7 +29,12 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
     const teacher = authorized && isTeacher(request);
     if (typeof givenTeacherCode === 'string' && givenTeacherCode && !teacher) {
       if (
-        isRateLimited('teacher-guess', clientIp(request), MAX_TEACHER_GUESSES, RATE_LIMIT_WINDOW_MS)
+        isRateLimited(
+          TEACHER_GUESS_BUCKET,
+          clientIp(request),
+          MAX_TEACHER_GUESSES,
+          RATE_LIMIT_WINDOW_MS
+        )
       ) {
         return response.status(429).json({ error: 'too_many' });
       }

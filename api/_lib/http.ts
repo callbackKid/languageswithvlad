@@ -72,6 +72,9 @@ const rateLimitBuckets = new Map<string, Map<string, number[]>>();
 const MAX_RATE_LIMIT_ENTRIES = 5_000;
 // Failed class-code guesses allowed per visitor within one window before returning 429.
 const MAX_ACCESS_GUESSES = 10;
+// Failed teacher-code guesses allowed per visitor within one window before returning 429.
+export const MAX_TEACHER_GUESSES = 5;
+export const TEACHER_GUESS_BUCKET = 'teacher-guess';
 // Default rate limit for paid AI endpoints (generous for real lessons, caps runaway loops).
 export const AI_RATE_LIMIT = 40;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -131,6 +134,20 @@ export const isTeacher = (request: VercelRequest): boolean => {
 export const checkTeacher = (request: VercelRequest, response: VercelResponse): boolean => {
   if (isTeacher(request)) {
     return true;
+  }
+  const given = request.headers['x-teacher-code'];
+  if (
+    typeof given === 'string' &&
+    given &&
+    isRateLimited(
+      TEACHER_GUESS_BUCKET,
+      clientIp(request),
+      MAX_TEACHER_GUESSES,
+      RATE_LIMIT_WINDOW_MS
+    )
+  ) {
+    response.status(429).json({ error: 'too_many' });
+    return false;
   }
   response.status(403).json({ error: 'teacher_code' });
   return false;
