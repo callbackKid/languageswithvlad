@@ -2,9 +2,17 @@ import { type FC, useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { useSettings } from '@/shared/config';
-import { type UiLanguage, UI_LANGUAGES, common, paper, useTranslation } from '@/shared/i18n';
+import {
+  type UiLanguage,
+  UI_LANGUAGES,
+  common,
+  paper,
+  translator,
+  useTranslation,
+} from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { loadChecked, save } from '@/shared/lib/storage';
+import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
 import { Button, Input, Note, Select } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -27,12 +35,13 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
   const settings = useSettings();
   const [targetLanguage, setTargetLanguage] = useState<UiLanguage>(settings.translateTo);
   const [preview, setPreview] = useState<string | null>(null);
+  const [lastFile, setLastFile] = useState<File | null>(null);
   const [result, setResult] = useState<PhotoTranslation | null>(() =>
     loadChecked(LAST_KEY, (raw) => normalizePhotoTranslation(raw, settings.translateTo))
   );
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
   const [error, setError] = useState('');
-  const [isCopied, setCopied] = useState(false);
+  const { isCopied, copy } = useCopyFeedback();
 
   const previewUrl = useRef<string | null>(null);
   const reading = useRef(0);
@@ -57,9 +66,9 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
   const translate = async (file: File, target: UiLanguage) => {
     reading.current += 1;
     const current = reading.current;
+    setLastFile(file);
     setState('loading');
     setError('');
-    setCopied(false);
     try {
       const answer = await api.translatePhoto(await shrinkImage(file, MAX_SIDE), target);
       if (reading.current !== current) {
@@ -68,7 +77,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
       const normalized = normalizePhotoTranslation(answer, target);
       if (!normalized) {
         setResult(null);
-        setError(t('noPhotoText'));
+        setError(translator(paper).t('noPhotoText'));
         setState('error');
         return;
       }
@@ -80,21 +89,16 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
       if (reading.current !== current) {
         return;
       }
-      setError(failure instanceof ApiError ? failure.message : t('photosFailed'));
+      setError(failure instanceof ApiError ? failure.message : translator(paper).t('photosFailed'));
       setState('error');
     }
   };
 
-  const copyTranslation = async () => {
+  const copyTranslation = () => {
     if (!result?.translation.length) {
       return;
     }
-    try {
-      await navigator.clipboard.writeText(result.translation.join('\n\n'));
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
+    void copy(result.translation.join('\n\n'));
   };
 
   return (
@@ -152,6 +156,11 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
           {state === 'error' && (
             <Note tone="err" role="alert">
               <p>{error}</p>
+              {lastFile && (
+                <Button onClick={() => void translate(lastFile, targetLanguage)}>
+                  {commonText.t('tryAgain')}
+                </Button>
+              )}
             </Note>
           )}
 
@@ -179,7 +188,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
                 </section>
               </div>
               <div className="row-actions">
-                <Button variant="ghost" onClick={() => void copyTranslation()}>
+                <Button variant="ghost" onClick={copyTranslation}>
                   {isCopied ? t('copied') : t('copyTranslation')}
                 </Button>
               </div>
