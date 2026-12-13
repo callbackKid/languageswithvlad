@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /level-test
+Disallow: /api/
