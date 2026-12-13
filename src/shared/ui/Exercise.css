@@ -19,6 +19,22 @@
   margin: 4px 0 6px;
 }
 
+.gap {
+  display: inline-block;
+  min-width: 90px;
+  border-bottom: 2px solid var(--ink);
+  text-align: center;
+  color: var(--ink);
+}
+.gap.ok {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+.gap.bad {
+  color: var(--bad-text);
+  border-color: var(--bad);
+}
+
 .ru-line {
   color: var(--muted);
   font-size: 15px;

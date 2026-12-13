@@ -174,7 +174,7 @@ export const GapRound: FC<GapRoundProps> = ({
       </ExerciseHead>
       <p className="sentence" lang={language}>
         {item.before}{' '}
-        <span className={styles.gap + gapState}>{picked == null ? ' ' : item.answer}</span>{' '}
+        <span className={'gap' + gapState}>{picked == null ? '\u00a0' : item.answer}</span>{' '}
         {item.after}
       </p>
       {/* folded so it doesn't give the answer away; it opens by itself once the student answers */}
