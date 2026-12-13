@@ -29,6 +29,14 @@ export const hash = (text: string): string => {
 };
 export const asText = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
+// Lowercase text with unified straight apostrophes and collapsed whitespace for matching.
+export const normalizeWordText = (text: string): string =>
+  text
+    .toLowerCase()
+    .replace(/[’‘ʼ`]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+
 /** Keeps "levé(e)(s)" on one line: browsers may break before "(", so a word joiner (U+2060) glues it
     to the letter before. For display only; grading and speech use the plain form. */
 export const keepBracketsTogether = (text: string): string => text.replace(/(\S)\(/g, '$1⁠(');

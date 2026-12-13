@@ -1,6 +1,6 @@
 import { type Word, splitTranscription } from '@/entities/word/@x/lesson';
 import { type Language } from '@/shared/config';
-import { hash } from '@/shared/lib/util';
+import { hash, normalizeWordText } from '@/shared/lib/util';
 
 import { type Analysis, type Lesson, type LessonWord } from '../model/types';
 import { notionIdFrom } from './source';
@@ -138,13 +138,7 @@ const KEY_MARKS = /[★⭐]\uFE0F?/gu;
 const LEADING_ARTICLE =
   /^(?:(?:le|la|les|un|une|der|die|das|ein|eine|el|los|las|una|o|a|os|as|um|uma|il|lo|i|gli|uno|the|to)\s+|(?:l|un)')/;
 
-const comparable = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/[’`ʼ]/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(LEADING_ARTICLE, '');
+const wordWithoutArticle = (text: string) => normalizeWordText(text).replace(LEADING_ARTICLE, '');
 
 // The words the teacher starred in a lesson, as written before the translation or transcription.
 const starredWords = (body: string): Set<string> => {
@@ -157,7 +151,7 @@ const starredWords = (body: string): Set<string> => {
       .replace(KEY_MARKS, '')
       .replace(/^\s*[-*•]\s*/, '')
       .trim();
-    const head = comparable(text.split(/\s+[-—–=]\s+|\s*\[/)[0] ?? '');
+    const head = wordWithoutArticle(text.split(/\s+[-—–=]\s+|\s*\[/)[0] ?? '');
     if (head) {
       starred.add(head);
     }
@@ -173,7 +167,7 @@ export const markKeyWords = (words: Word[], body: string): Word[] => {
     return words;
   }
   return words.map((word) =>
-    word.key || !starred.has(comparable(word.fr)) ? word : { ...word, key: true }
+    word.key || !starred.has(wordWithoutArticle(word.fr)) ? word : { ...word, key: true }
   );
 };
 

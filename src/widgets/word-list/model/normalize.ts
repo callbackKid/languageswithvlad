@@ -1,6 +1,6 @@
 import { type Word } from '@/entities/word';
 import { asArray, asObject } from '@/shared/lib/json';
-import { asText } from '@/shared/lib/util';
+import { asText, normalizeWordText } from '@/shared/lib/util';
 
 // an article at the start of a noun, in the learned languages (le, l', der, el, o, il…)
 const ARTICLE =
@@ -8,9 +8,6 @@ const ARTICLE =
 
 // a group name from Claude is cut to this length, like the names sent back to it (api/analyze.ts)
 const MAX_GROUP_NAME_LENGTH = 60;
-
-// A word as it is matched with Claude's copy of it: any case, and any apostrophe (l'école = l’école).
-const comparable = (word: string) => word.toLowerCase().replace(/[’‘ʼ`]/g, "'");
 
 /** Claude's groups by meaning for the words sent: each word (as sent) to its group's name, its
     spelling matched without regard to case or the kind of apostrophe. Words left out aren't in the map, even when that is
@@ -21,7 +18,7 @@ export const normalizeWordGroups = (raw: unknown, sent: string[]): Map<string, s
   if (!Array.isArray(groups)) {
     throw new Error('no_groups');
   }
-  const wanted = new Map(sent.map((word) => [comparable(word), word]));
+  const wanted = new Map(sent.map((word) => [normalizeWordText(word), word]));
   const found = new Map<string, string>();
   for (const group of asArray(groups).map(asObject)) {
     const name = asText(group.name).slice(0, MAX_GROUP_NAME_LENGTH);
@@ -29,7 +26,7 @@ export const normalizeWordGroups = (raw: unknown, sent: string[]): Map<string, s
       continue;
     }
     for (const listed of asArray(group.words).map(asText)) {
-      const word = wanted.get(comparable(listed));
+      const word = wanted.get(normalizeWordText(listed));
       if (word && !found.has(word)) {
         found.set(word, name);
       }
