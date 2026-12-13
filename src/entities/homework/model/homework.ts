@@ -55,7 +55,7 @@ const VERB_WORDS =
 const TRAILING_PREPOSITION = /\s+(?:au|aux|à|en|in|im|the|no|na|al|nel|в)\s*$/iu;
 // between two verbs: "être et avoir", "ser y estar", "глаголы être и avoir"; \b knows only Latin
 // letters, so the bounds are written out
-const VERB_SEPARATOR = /,|(?<!\p{L})(?:et|and|und|y|e|и)(?!\p{L})/u;
+const VERB_SEPARATOR = /,|(?<!\p{L})(?:et|and|und|y|e|и)(?!\p{L})/iu;
 
 /** The names a teacher may write for each tense, short ones too ("futur", "presente"), all
     lowercase; they are compared without accents, so "passe compose" counts. */
@@ -164,7 +164,9 @@ const WRITING =
 const WORDS =
   /\b(?:mots|words|wörter|vokabeln|palabras|palavras|parole|vocaboli)\b|vocabula|vokabular|лексик|слова/iu;
 const WORDS_FIRST = new RegExp(`^\\s*(?:${WORDS.source})`, 'iu');
-// An explicit translation instruction can name verbs without asking for conjugation.
+// An explicit writing or translation instruction can name verbs without asking for conjugation.
+const WRITING_FIRST =
+  /^\s*(?:(?:\d+\s+)?(?:phrases?|sentences?|\bsätze\b|\bsatz\b|frases?|frasi|предложени\S*)|écri\S*|rédig\S*|write|schreib\S*|escrib\S*|escrev\S*|scriv\S*|напис\S*|сочин\S*|décri\S*|describe\S*|beschreib\S*|descriv\S*|descrev\S*|опиши\S*)(?!\p{L})/iu;
 const TRANSLATION_FIRST =
   /^\s*(?:tradu(?:ire|is|isez|ction|cir|ce|zca|cci[oó]n|zir|za|[çc][ãa]o|rre|ci|cete|zione)|translate|translation|(?:ü|ue)bersetz(?:en|e|t|ung)|перев(?:ести|еди(?:те)?|од))(?!\p{L})/iu;
 const VOCABULARY_TO_TRANSLATE = new RegExp(
@@ -211,7 +213,11 @@ export const readItem = (text: string): HomeworkItem => {
   if (GAPS.test(text)) {
     return { text, kind: 'gaps', lessonNumber };
   }
-  if (TRANSLATION_FIRST.test(text) || VOCABULARY_TO_TRANSLATE.test(text)) {
+  if (
+    WRITING_FIRST.test(text) ||
+    TRANSLATION_FIRST.test(text) ||
+    VOCABULARY_TO_TRANSLATE.test(text)
+  ) {
     return { text, kind: 'writing' };
   }
   if (VERBS.test(text)) {
