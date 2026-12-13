@@ -153,9 +153,9 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 
 ### 5. CI on GitHub Actions
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request (`yarn verify`, `yarn test`, and `yarn perf:budget`, which also runs Vite's build in memory).
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request (`yarn verify`, `check-texts.ts`, and `yarn perf:budget`, which also runs Vite's build in memory).
 
-- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `yarn test`, and `yarn perf:budget`.
+- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `npx --yes tsx .agents/skills/audit-app/check-texts.ts`, and `yarn perf:budget`.
 - [ ] Later in the same workflow: the Playwright tests (install Chrome with `npx playwright install --with-deps chromium`).
 - [x] No secrets are needed: the tests use fixtures, never the real API.
 
