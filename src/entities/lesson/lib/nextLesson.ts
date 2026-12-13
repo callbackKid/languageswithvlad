@@ -4,9 +4,9 @@
    the last such line in the document says when the next lesson is. */
 
 const LINE =
-  /^\s*(?:(?:l[ae]\s+)?(?:cours|leçon)\s+prochain(?:e)?|(?:l[ae]\s+)?prochain(?:e)?\s+(?:cours|leçon)|next\s+lesson|n(?:ä|ae)chste\s+(?:stunde|lektion|unterricht)|n(?:ä|ae)chster\s+unterricht|pr[óo]xim[ao]\s+(?:clase|lecci[óo]n|aula|li[çc][ãa]o)|prossim[ao]\s+lezione)(?=\s|[:–—-]|$)\s*/i;
+  /^\s*(?:(?:l[ae]\s+)?(?:cours|leçon)\s+prochain(?:e)?|(?:l[ae]\s+)?prochain(?:e)?\s+(?:cours|leçon)|next\s+lesson|n(?:ä|ae)chste\s+(?:stunde|lektion|unterricht)|n(?:ä|ae)chster\s+unterricht|pr[óo]xim[ao]\s+(?:clase|lecci[óo]n|aula|li[çc][ãa]o)|prossim[ao]\s+lezione|следующий\s+урок|следующее\s+занятие)(?=\s|[:–—-]|$)\s*/iu;
 const DATE_TIME =
-  /^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)(?:[\s,à@at]+(\d{1,2})\s*[:hH.]\s*(\d{2})?)?(.*)$/;
+  /^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)(?:(?:[\s,]+(?:(?:a\s+las|a\s+la|at|à|a|um|às|alle|в)\s+)?|[\s,]*@\s*)(\d{1,2})(?:\s*[:hH.]\s*(\d{2})?|\s+uhr\b))?(.*)$/iu;
 const SCHEDULE_SEPARATOR = /^[:–—-]\s*/;
 // Explicit unconfirmed markers (or blank / "?" / "—") that intentionally cancel an earlier date.
 const UNCONFIRMED =
