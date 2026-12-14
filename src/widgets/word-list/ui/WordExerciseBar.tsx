@@ -13,6 +13,7 @@ export type WordExerciseKind =
   | 'syn'
   | 'gap'
   | 'phrase'
+  | 'translate'
   | 'dictation'
   | 'listen';
 
@@ -62,6 +63,9 @@ const WordExerciseBar: FC<WordExerciseBarProps> = ({
       </Button>
       <Button disabled={pickedCount < 1 || !hasClaude} onClick={() => onStart('phrase')}>
         {t('buildPhrase')}
+      </Button>
+      <Button disabled={pickedCount < 1 || !hasClaude} onClick={() => onStart('translate')}>
+        {t('translateSentence')}
       </Button>
       {canSpeak && (
         <Button disabled={!dictationCount} onClick={() => onStart('dictation')}>

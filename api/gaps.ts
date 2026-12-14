@@ -2,7 +2,14 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { FAST_MODEL, claudeJSON } from './_lib/claude.js';
 import { asLevel, checkAccess, checkRateLimit, fail, onlyPost, text } from './_lib/http.js';
-import { asExplainLanguage, asLanguage, gapPrompt, phraseBuilderPrompt } from './_lib/prompts.js';
+import {
+  asExplainLanguage,
+  asLanguage,
+  gapPrompt,
+  phraseBuilderPrompt,
+  translateCheckPrompt,
+  translateSentencePrompt,
+} from './_lib/prompts.js';
 
 // at most this many words get sentences in one request, each word and translation this long
 const MAX_WORDS = 30;
@@ -13,8 +20,55 @@ const MAX_TRANSLATION_LENGTH = 120;
 // the sentences in a round: one a word, between these
 const MIN_SENTENCES = 4;
 const MAX_SENTENCES = 8;
+// a translation to check: the sentence, its accepted translations and the learner's answer
+const MAX_SENTENCE_LENGTH = 300;
+const MAX_ACCEPTED = 5;
+const CHECK_TOKENS = 600;
 
-// Sentences with a gap for some of the lesson's words, at the student's level.
+const promptFor = (request: VercelRequest, words: { fr: string; ru: string }[]) => {
+  const count = Math.min(MAX_SENTENCES, Math.max(MIN_SENTENCES, words.length));
+  const language = asLanguage(request.body?.language);
+  const level = asLevel(request.body?.level) ?? 'A1';
+  // already resolved by the app: never the language of the words
+  const translateTo = asExplainLanguage(request.body?.translateTo);
+  switch (request.body?.kind) {
+    case 'phrases':
+      return phraseBuilderPrompt(words, count, language, level, translateTo);
+    case 'translate':
+      return translateSentencePrompt(words, count, language, level, translateTo);
+    default:
+      return gapPrompt(words, count, language, level, translateTo);
+  }
+};
+
+// Whether the learner's translation of one sentence is right, with a tip when it isn't.
+const checkTranslation = async (request: VercelRequest, response: VercelResponse) => {
+  const source = text(request.body?.source, MAX_SENTENCE_LENGTH);
+  const answer = text(request.body?.answer, MAX_SENTENCE_LENGTH);
+  const raw: unknown[] = Array.isArray(request.body?.accepted) ? request.body.accepted : [];
+  const accepted = raw
+    .slice(0, MAX_ACCEPTED)
+    .map((item) => text(item, MAX_SENTENCE_LENGTH))
+    .filter(Boolean);
+  if (!source || !answer || !accepted.length) {
+    return response.status(400).json({ error: 'nothing_sent' });
+  }
+  const prompt = translateCheckPrompt({
+    source,
+    accepted,
+    answer,
+    language: asLanguage(request.body?.language),
+    level: asLevel(request.body?.level) ?? 'A1',
+    explainIn: asExplainLanguage(request.body?.explainIn),
+  });
+  // the same answer to the same sentence gets the same verdict, so it may come from the cache
+  return response
+    .status(200)
+    .json(await claudeJSON(prompt, { model: FAST_MODEL, maxTokens: CHECK_TOKENS }));
+};
+
+// Sentences for some of the lesson's words, at the student's level: with a gap, to put in order
+// or to translate; and the check of one translated sentence.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
   if (
     !onlyPost(request, response) ||
@@ -23,31 +77,25 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
   ) {
     return;
   }
-  const raw: unknown[] = Array.isArray(request.body?.words) ? request.body.words : [];
-  const words = raw
-    .slice(0, MAX_WORDS)
-    .map((word) => (word && typeof word === 'object' ? (word as Record<string, unknown>) : {}))
-    .map((word) => ({
-      fr: text(word.fr, MAX_WORD_LENGTH),
-      ru: text(word.ru, MAX_TRANSLATION_LENGTH),
-    }))
-    .filter((word) => word.fr);
-  if (!words.length) {
-    return response.status(400).json({ error: 'nothing_sent' });
-  }
-  const count = Math.min(MAX_SENTENCES, Math.max(MIN_SENTENCES, words.length));
-  const language = asLanguage(request.body?.language);
-  const level = asLevel(request.body?.level) ?? 'A1';
-  // already resolved by the app: never the language of the words
-  const translateTo = asExplainLanguage(request.body?.translateTo);
-  const prompt =
-    request.body?.kind === 'phrases'
-      ? phraseBuilderPrompt(words, count, language, level, translateTo)
-      : gapPrompt(words, count, language, level, translateTo);
   try {
+    if (request.body?.kind === 'translate-check') {
+      return await checkTranslation(request, response);
+    }
+    const raw: unknown[] = Array.isArray(request.body?.words) ? request.body.words : [];
+    const words = raw
+      .slice(0, MAX_WORDS)
+      .map((word) => (word && typeof word === 'object' ? (word as Record<string, unknown>) : {}))
+      .map((word) => ({
+        fr: text(word.fr, MAX_WORD_LENGTH),
+        ru: text(word.ru, MAX_TRANSLATION_LENGTH),
+      }))
+      .filter((word) => word.fr);
+    if (!words.length) {
+      return response.status(400).json({ error: 'nothing_sent' });
+    }
     // Fresh sentences every time, so no caching.
     return response.status(200).json(
-      await claudeJSON(prompt, {
+      await claudeJSON(promptFor(request, words), {
         model: FAST_MODEL,
         maxTokens: GAPS_TOKENS,
         cache: false,

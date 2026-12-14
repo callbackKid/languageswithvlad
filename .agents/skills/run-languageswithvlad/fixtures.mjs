@@ -605,6 +605,33 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
         },
       ];
     }
+    if (body?.kind === 'translate') {
+      return [
+        {
+          source: 'I wake up early in the morning.',
+          sentence: 'Je me lève tôt le matin.',
+          accepted: ['Le matin, je me lève tôt.'],
+          word: 'se lever',
+        },
+        {
+          source: 'I love warm bread.',
+          sentence: "J'aime le pain chaud.",
+          accepted: [],
+          word: 'le pain',
+        },
+      ];
+    }
+    if (body?.kind === 'translate-check') {
+      const answer = String(body?.answer ?? '');
+      if (/lève/i.test(answer) && /tôt/i.test(answer)) {
+        return { correct: true, corrected: answer, tip: '' };
+      }
+      return {
+        correct: false,
+        corrected: body?.accepted?.[0] ?? 'Je me lève tôt le matin.',
+        tip: 'se lever is reflexive: je me lève (with a grave accent).',
+      };
+    }
     return GAPS;
   }
   if (path === '/api/append') {

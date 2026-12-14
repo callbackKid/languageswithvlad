@@ -50,6 +50,18 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        text: {
+          en: 'Words tab and Words to learn: new Translate the sentence exercise. Type a translation of each sentence, see word-by-word marks and a tutor tip on mistakes, and get progressive hints on retries.',
+          ru: 'Вкладка «Слова» и «Слова на изучении»: новое упражнение «Переведите предложение». Пишите перевод каждого предложения, смотрите пословные отметки и совет преподавателя при ошибках, а при повторных попытках получайте постепенные подсказки.',
+          fr: 'Onglet Mots et « Mots à apprendre » : nouvel exercice « Traduire la phrase ». Écrivez la traduction de chaque phrase, voyez la correction mot par mot et un conseil du professeur en cas d’erreur, et obtenez des indices progressifs à chaque nouvel essai.',
+          de: 'Tab Wörter und „Lernwörter“: neue Übung „Satz übersetzen“. Schreib die Übersetzung jedes Satzes, sieh dir die Wort-für-Wort-Markierungen und einen Tipp der Lehrkraft bei Fehlern an und erhalte bei weiteren Versuchen schrittweise Hinweise.',
+          es: 'Pestaña Palabras y «Palabras por aprender»: nuevo ejercicio «Traduce la frase». Escribe la traducción de cada frase, ve las marcas palabra por palabra y un consejo del profesor cuando fallas, y recibe pistas progresivas en los siguientes intentos.',
+          pt: 'Separador Palavras e «Palavras por aprender»: novo exercício «Traduza a frase». Escreva a tradução de cada frase, veja as marcas palavra a palavra e um conselho do professor quando errar, e receba pistas progressivas nas tentativas seguintes.',
+          it: 'Scheda Parole e «Parole da imparare»: nuovo esercizio «Traduci la frase». Scrivi la traduzione di ogni frase, vedi i segni parola per parola e un consiglio dell’insegnante sugli errori, e ricevi suggerimenti graduali ai tentativi successivi.',
+        },
+      },
+      {
         kind: 'fixed',
         text: {
           en: 'Words to learn and the Words tab: the translation now sits right next to the word, and a group with a single word no longer stretches it across the whole page.',

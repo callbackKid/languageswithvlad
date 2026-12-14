@@ -412,4 +412,32 @@ export const api = {
         translateTo: translationLanguage(language),
       }),
     }),
+  // sentences in the translation language to translate into the language of the words
+  translateSentences: (words: { fr: string; ru: string }[], language: Language, level: string) =>
+    request<unknown>('/api/gaps', {
+      method: 'POST',
+      body: JSON.stringify({
+        kind: 'translate',
+        words,
+        language,
+        level,
+        translateTo: translationLanguage(language),
+      }),
+    }),
+  // whether a translation that matched none of the accepted ones is right after all, with a tip
+  checkTranslation: (input: {
+    source: string;
+    accepted: string[];
+    answer: string;
+    language: Language;
+    level: string;
+  }) =>
+    request<unknown>('/api/gaps', {
+      method: 'POST',
+      body: JSON.stringify({
+        kind: 'translate-check',
+        ...input,
+        explainIn: translationLanguage(input.language),
+      }),
+    }),
 };

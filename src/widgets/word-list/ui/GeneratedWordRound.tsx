@@ -8,9 +8,19 @@ import { Button } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 
 import BuildPhrase from './BuildPhrase';
+import TranslateSentence from './TranslateSentence';
+
+type GeneratedWordRoundKind = 'gap' | 'phrase' | 'translate';
+
+const ROUND_TITLE: Record<GeneratedWordRoundKind, 'fillGap' | 'buildPhrase' | 'translateSentence'> =
+  {
+    gap: 'fillGap',
+    phrase: 'buildPhrase',
+    translate: 'translateSentence',
+  };
 
 type GeneratedWordRoundProps = {
-  kind: 'gap' | 'phrase';
+  kind: GeneratedWordRoundKind;
   words: Word[];
   onClose: () => void;
 };
@@ -43,12 +53,17 @@ const GeneratedWordRound: FC<GeneratedWordRoundProps> = ({ kind, words, onClose 
     if (kind === 'phrase') {
       return <BuildPhrase key={round} words={selected} onClose={onClose} onRestart={restart} />;
     }
+    if (kind === 'translate') {
+      return (
+        <TranslateSentence key={round} words={selected} onClose={onClose} onRestart={restart} />
+      );
+    }
     return <GapFill key={round} words={selected} onClose={onClose} onRestart={restart} />;
   }
 
   return (
     <div className="ex">
-      <ExerciseHead title={t(kind === 'phrase' ? 'buildPhrase' : 'fillGap')} onClose={onClose} />
+      <ExerciseHead title={t(ROUND_TITLE[kind])} onClose={onClose} />
       <p id={choiceLabel}>{t(byLanguage.size ? 'chooseRoundLanguage' : 'noVocabulary')}</p>
       {byLanguage.size > 0 && (
         <div className="row-actions" role="group" aria-labelledby={choiceLabel}>

@@ -200,6 +200,63 @@ Words:
 ${list}`;
 };
 
+// How long a sentence to translate is, in words, at each level; B1 and above share the last.
+const TRANSLATE_LENGTHS: Record<string, string> = {
+  A0: '4 to 7',
+  A1: '5 to 10',
+  A2: '7 to 12',
+};
+const TRANSLATE_LENGTH_ABOVE = '8 to 15';
+
+export const translateSentencePrompt = (
+  words: { fr: string; ru: string }[],
+  count: number,
+  language: LearnLanguage,
+  level = 'A1',
+  translateTo: ExplainLanguage = 'ru'
+): string => {
+  const list = words.map((word) => `- ${word.fr} = ${word.ru}`).join('\n');
+  const target = LANGUAGE_NAMES[language];
+  const source = EXPLAIN_NAMES[translateTo];
+  return `Write ${count} short, natural ${source} sentences for a learner of ${target} at CEFR level ${level} (A0 means a complete beginner) to translate into ${target}. Each sentence is ${TRANSLATE_LENGTHS[level] ?? TRANSLATE_LENGTH_ABOVE} words long in ${target}, uses only grammar and vocabulary a learner at that level knows, and practises one word from the list below (each with its meaning; a meaning may be in another language). Use each word at most once; reuse words only if the list is shorter than ${count}.
+Reply with only a JSON array of objects: {"source": string, "sentence": string, "accepted": [string], "word": string}.
+- source: the ${source} sentence the learner sees.
+- sentence: the ${target} translation a learner at that level would most likely write, with normal punctuation.
+- accepted: up to 4 other fully correct ${target} translations that differ in wording or word order (another common verb, the other article where both fit, inversion or est-ce que in a question); [] when there is no other natural one. Never a translation that changes the meaning, the tense or the person.
+- word: the exact list entry the sentence practises.
+
+Words:
+${list}`;
+};
+
+export const translateCheckPrompt = ({
+  source,
+  accepted,
+  answer,
+  language,
+  level,
+  explainIn,
+}: {
+  source: string;
+  accepted: string[];
+  answer: string;
+  language: LearnLanguage;
+  level: string;
+  explainIn: ExplainLanguage;
+}): string => {
+  const target = LANGUAGE_NAMES[language];
+  const explainName = EXPLAIN_NAMES[explainIn];
+  return `A learner of ${target} at CEFR level ${level} translates a ${explainName} sentence into ${target}.
+Sentence: """${source}"""
+Correct translations: ${accepted.map((item) => `"""${item}"""`).join(', ')}
+The learner's answer: """${answer}"""
+
+Decide whether the learner's answer is a correct, natural translation: the meaning, tense and person are kept, and the grammar, spelling, accents and agreement are right. Capital letters and the final punctuation don't matter. Another correct wording than the ones above counts as correct.
+Reply with only a JSON object: {"correct": boolean, "corrected": string, "tip": string}.
+- corrected: when correct, the answer as it is; otherwise the learner's answer with only the mistakes fixed, keeping their wording where it is right (one of the correct translations above when the answer is too far off to fix).
+- tip: when correct, ""; otherwise one short sentence in ${explainName} that names the rule behind the first mistake (route is feminine, so it takes la; aller takes à before a place), the way a tutor would hint at it. Never write out the whole corrected sentence.`;
+};
+
 // How one word or phrase the learner marked is described: shared by the photo and the reader.
 const MARKED_ITEM_RULES = `- fr: the marked text exactly as it is written (a single marked phrase stays one item).
 - context: the clause it appears in, copied from the text, at most about 12 words.
