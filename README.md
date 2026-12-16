@@ -9,6 +9,7 @@ React + TypeScript + Vite in the browser, small Vercel serverless functions in `
 - [Features](#features)
 - [How to write the lesson document](#how-to-write-the-lesson-document)
 - [Deploy](#deploy)
+- [Infrastructure as code (planned)](#infrastructure-as-code-planned)
 - [Using it with students](#using-it-with-students)
 - [Optional: adding lessons from photos to the Google Doc](#optional-adding-lessons-from-photos-to-the-google-doc)
 - [Optional: feedback from students in Telegram](#optional-feedback-from-students-in-telegram)
@@ -108,6 +109,14 @@ About 10 minutes.
    | `NOTION_TOKEN`                                   | no          | Reads lessons from Notion pages instead of a Google Doc (setup below).                                                                                    |
 
 5. **Deploy**, then redeploy once after adding variables so the functions pick them up.
+
+## Infrastructure as code (planned)
+
+Vercel continues to host the app and serverless functions. [`vercel.json`](vercel.json) and the [CI workflow](.github/workflows/ci.yml) describe existing deployment configuration and checks. Terraform is a proposed addition, not a requirement for running the app.
+
+- Learn the workflow in a local [Terraform lab](https://developer.hashicorp.com/terraform/cli/run) using the built-in `terraform_data` resource. Review the plan, inspect the state, and remove the lab cleanly without touching cloud resources.
+- Once the local lab is complete, evaluate a separate sandbox for the infrastructure behind [lesson search](RAG.md), using synthetic data only. If the selected provider supports it, Terraform can manage the sandbox project and its infrastructure settings; keep Postgres schema, RLS policies, and indexes in versioned SQL migrations.
+- Commit HCL and the provider lock file, not state, saved plans, or credentials. Before any shared deployment, use protected remote state, separate staging and production, and review the plan in a pull request before an approved apply.
 
 ## Using it with students
 
