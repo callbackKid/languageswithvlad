@@ -3,6 +3,8 @@ import { defineMessages } from '../core';
 // The app shell: top bar, sections, the first screens and the next-lesson badge.
 export const app = defineMessages({
   en: {
+    'section.everyday-french': 'Everyday French',
+    everydayFrenchUnavailable: 'This section is available when you’re studying French.',
     'section.home': 'Home',
     'section.lessons': 'Lesson history',
     'section.practice': 'Downloaded lessons',
@@ -78,6 +80,8 @@ export const app = defineMessages({
     yourTime: '({written}, {time} your time)',
   },
   ru: {
+    'section.everyday-french': 'Французский на каждый день',
+    everydayFrenchUnavailable: 'Этот раздел доступен, если вы изучаете французский.',
     'section.home': 'Главная',
     'section.lessons': 'История уроков',
     'section.practice': 'Загруженные уроки',
@@ -155,6 +159,8 @@ export const app = defineMessages({
     yourTime: '({written}, у вас {time})',
   },
   fr: {
+    'section.everyday-french': 'Le français au quotidien',
+    everydayFrenchUnavailable: 'Cette rubrique est disponible si vous apprenez le français.',
     'section.home': 'Accueil',
     'section.lessons': 'Historique des leçons',
     'section.practice': 'Leçons téléchargées',
@@ -232,6 +238,8 @@ export const app = defineMessages({
     yourTime: '({written}, {time} chez vous)',
   },
   de: {
+    'section.everyday-french': 'Französisch im Alltag',
+    everydayFrenchUnavailable: 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'section.home': 'Startseite',
     'section.lessons': 'Lektionsverlauf',
     'section.practice': 'Geladene Lektionen',
@@ -308,6 +316,8 @@ export const app = defineMessages({
     yourTime: '({written}, bei dir {time})',
   },
   es: {
+    'section.everyday-french': 'Francés para el día a día',
+    everydayFrenchUnavailable: 'Esta sección está disponible si estás aprendiendo francés.',
     'section.home': 'Inicio',
     'section.lessons': 'Historial de lecciones',
     'section.practice': 'Lecciones descargadas',
@@ -384,6 +394,8 @@ export const app = defineMessages({
     yourTime: '({written}, {time} en tu zona horaria)',
   },
   pt: {
+    'section.everyday-french': 'Francês do dia a dia',
+    everydayFrenchUnavailable: 'Esta secção está disponível se estiveres a aprender francês.',
     'section.home': 'Início',
     'section.lessons': 'Histórico de lições',
     'section.practice': 'Lições descarregadas',
@@ -460,6 +472,8 @@ export const app = defineMessages({
     yourTime: '({written}, {time} no seu fuso horário)',
   },
   it: {
+    'section.everyday-french': 'Francese di tutti i giorni',
+    everydayFrenchUnavailable: 'Questa sezione è disponibile se stai studiando francese.',
     'section.home': 'Home',
     'section.lessons': 'Cronologia lezioni',
     'section.practice': 'Lezioni scaricate',

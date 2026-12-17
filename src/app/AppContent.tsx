@@ -11,6 +11,7 @@ import { app, useTranslation } from '@/shared/i18n';
 import ErrorBoundary from './ErrorBoundary';
 import {
   Discuss,
+  EverydayFrench,
   LessonDocument,
   LessonMode,
   LevelTest,
@@ -155,6 +156,11 @@ const AppContent: FC<AppContentProps> = ({
                     docText={doc?.text ?? ''}
                     canWrite={!!docTarget.docWriter}
                   />
+                )}
+                {section === 'everyday-french' && (
+                  <Suspense fallback={<PageLoading title={t('section.everyday-french')} />}>
+                    <EverydayFrench />
+                  </Suspense>
                 )}
                 {section === 'mine' && (
                   <Suspense fallback={<PageLoading title={t('section.mine')} />}>

@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { type Section, SECTIONS } from '@/shared/config';
+import { type Section, SECTIONS, isStudied, useSettings } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
 import { IconButton } from '@/shared/ui/controls';
@@ -31,6 +31,7 @@ const AppSidebar: FC<AppSidebarProps> = ({
   onClosePhone,
 }) => {
   const { t } = useTranslation(app);
+  const settings = useSettings();
 
   return (
     <aside className="sidebar">
@@ -55,7 +56,10 @@ const AppSidebar: FC<AppSidebarProps> = ({
           hidden={!menuOpen}
         >
           {SECTIONS.filter(
-            (entry) => entry.inMenu !== false && !hiddenSections.includes(entry.id)
+            (entry) =>
+              entry.inMenu !== false &&
+              !hiddenSections.includes(entry.id) &&
+              (entry.studyLanguage === undefined || isStudied(entry.studyLanguage, settings))
           ).map((entry, index, shown) => (
             <a
               key={entry.id}

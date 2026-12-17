@@ -1,6 +1,13 @@
 import { type FC, type ReactNode, useEffect } from 'react';
 
-import { type Section, GUIDES, SECTIONS, useTeacher } from '@/shared/config';
+import {
+  type Section,
+  GUIDES,
+  SECTIONS,
+  isStudied,
+  useSettings,
+  useTeacher,
+} from '@/shared/config';
 import { app, exercises, pages, paper, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
 import PageHead from '@/shared/ui/PageHead';
@@ -199,6 +206,10 @@ const Tutorial: FC = () => {
   const text = (key: string) => rich(key as TutorialKey, TAGS);
   const plain = (key: string) => t(key as TutorialKey);
   const { isTeacher } = useTeacher();
+  const isStudyingFrench = isStudied('fr', useSettings());
+  const visibleGuides = GUIDES.filter(
+    (guide) => guide.id !== 'everyday-french' || isStudyingFrench
+  );
   // opened from a page's "?" (/tutorial#guide-verbs): go straight to that card
   useEffect(() => {
     const part = window.location.hash.slice(1);
@@ -226,7 +237,7 @@ const Tutorial: FC = () => {
       <section className={styles['tutorial-block']} aria-labelledby="map">
         <h2 id="map">{t('map')}</h2>
         <div className={styles['guide-map']}>
-          {GUIDES.map((guide) => (
+          {visibleGuides.map((guide) => (
             <a key={guide.id} className={styles['guide-card']} href={'#guide-' + guide.id}>
               <span className="icon" aria-hidden="true">
                 {guide.icon}
@@ -238,7 +249,7 @@ const Tutorial: FC = () => {
         </div>
       </section>
 
-      {GUIDES.map((guide) => (
+      {visibleGuides.map((guide) => (
         <section key={guide.id} id={'guide-' + guide.id} className={styles.guide}>
           <header className={styles['guide-head']}>
             <h2>

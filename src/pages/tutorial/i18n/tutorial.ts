@@ -5,6 +5,12 @@ import { defineMessages } from '@/shared/i18n';
    <lessons> / <mine> / <home> a link that opens that section. */
 export const tutorial = defineMessages({
   en: {
+    'everyday-french.title': 'Everyday French',
+    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.intro': 'This section is available when you’re studying French.',
+    'everyday-french.step1': 'Open Everyday French and choose “Commander une boisson”.',
+    'everyday-french.step2':
+      'Read the essential phrases, then open a dialogue and take turns playing the customer and the server.',
     title: 'Tutorial',
     intro: 'How the app works, in a few minutes. Every section below has a link that opens it.',
     quickStart: 'Quick start',
@@ -281,6 +287,13 @@ export const tutorial = defineMessages({
       'New and improved features are on <b>What’s new</b>, bug fixes on <b>Bug fixes</b>. If you learn several languages, pick one under <b>Language</b>: you see its news and the news for every language.',
   },
   ru: {
+    'everyday-french.title': 'Французский на каждый день',
+    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.intro': 'Этот раздел доступен, если вы изучаете французский.',
+    'everyday-french.step1':
+      'Откройте раздел «Французский на каждый день» и выберите «Commander une boisson».',
+    'everyday-french.step2':
+      'Прочитайте полезные фразы, затем откройте диалог и по очереди сыграйте посетителя и официанта.',
     title: 'Инструкция',
     intro:
       'Как устроено приложение — за пару минут. У каждого раздела ниже есть ссылка, чтобы его открыть.',
@@ -562,6 +575,13 @@ export const tutorial = defineMessages({
       'Новые и улучшенные возможности — во вкладке <b>Что нового</b>, исправленные ошибки — во вкладке <b>Исправления ошибок</b>. Если вы изучаете несколько языков, выберите один в поле <b>Язык</b>: вы увидите его новости и новости для всех языков.',
   },
   fr: {
+    'everyday-french.title': 'Le français au quotidien',
+    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.intro': 'Cette rubrique est disponible si vous apprenez le français.',
+    'everyday-french.step1':
+      'Ouvrez « Le français au quotidien », puis choisissez « Commander une boisson ».',
+    'everyday-french.step2':
+      'Lisez les expressions utiles, puis ouvrez un dialogue et jouez à tour de rôle le client et le serveur.',
     title: 'Guide',
     intro:
       'Comment marche l’application, en quelques minutes. Chaque section ci-dessous a un lien pour l’ouvrir.',
@@ -847,6 +867,12 @@ export const tutorial = defineMessages({
       'Les fonctions nouvelles et améliorées sont dans <b>Quoi de neuf</b>, les corrections de bugs dans <b>Corrections de bugs</b>. Si vous apprenez plusieurs langues, choisissez-en une sous <b>Langue</b> : vous voyez ses nouveautés et celles qui concernent toutes les langues.',
   },
   de: {
+    'everyday-french.title': 'Französisch im Alltag',
+    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
+    'everyday-french.step1': 'Öffne „Französisch im Alltag“ und wähle „Commander une boisson“.',
+    'everyday-french.step2':
+      'Lies die wichtigsten Wendungen, öffne dann einen Dialog und wechselt euch in den Rollen von Gast und Bedienung ab.',
     title: 'Anleitung',
     intro:
       'So funktioniert die App, in ein paar Minuten. Jeder Bereich unten hat einen Link, der ihn öffnet.',
@@ -1131,6 +1157,12 @@ export const tutorial = defineMessages({
       'Neue und verbesserte Funktionen stehen unter <b>Was ist neu</b>, Fehlerbehebungen unter <b>Fehlerbehebungen</b>. Wenn du mehrere Sprachen lernst, wähle unter <b>Sprache</b> eine aus: Du siehst ihre Neuigkeiten und die für alle Sprachen.',
   },
   es: {
+    'everyday-french.title': 'Francés para el día a día',
+    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.intro': 'Esta sección está disponible si estás aprendiendo francés.',
+    'everyday-french.step1': 'Abre «Francés para el día a día» y elige «Commander une boisson».',
+    'everyday-french.step2':
+      'Lee las frases útiles, abre un diálogo y turnaos para hacer de cliente y de camarero.',
     title: 'Guía',
     intro:
       'Cómo funciona la aplicación, en pocos minutos. Cada sección de abajo tiene un enlace que la abre.',
@@ -1415,6 +1447,12 @@ export const tutorial = defineMessages({
       'Las funciones nuevas y mejoradas están en <b>Qué hay de nuevo</b>, y los errores corregidos, en <b>Errores corregidos</b>. Si aprendes varios idiomas, elige uno en <b>Idioma</b>: verás sus novedades y las de todos los idiomas.',
   },
   pt: {
+    'everyday-french.title': 'Francês do dia a dia',
+    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.intro': 'Esta secção está disponível se estiveres a aprender francês.',
+    'everyday-french.step1': 'Abre «Francês do dia a dia» e escolhe «Commander une boisson».',
+    'everyday-french.step2':
+      'Lê as expressões úteis, abre um diálogo e alternem os papéis de cliente e de empregado de mesa.',
     title: 'Guia',
     intro:
       'Como funciona a aplicação, em poucos minutos. Cada secção abaixo tem uma ligação que a abre.',
@@ -1699,6 +1737,12 @@ export const tutorial = defineMessages({
       'As funcionalidades novas e melhoradas estão em <b>O que há de novo</b> e as correções de erros em <b>Correções de erros</b>. Se aprende várias línguas, escolha uma em <b>Língua</b>: vê as novidades dessa língua e as de todas as línguas.',
   },
   it: {
+    'everyday-french.title': 'Francese di tutti i giorni',
+    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.intro': 'Questa sezione è disponibile se stai studiando francese.',
+    'everyday-french.step1': 'Apri «Francese di tutti i giorni» e scegli «Commander une boisson».',
+    'everyday-french.step2':
+      'Leggi le espressioni essenziali, poi apri un dialogo e interpretate a turno il cliente e il cameriere.',
     title: 'Guida',
     intro: 'Come funziona l’app, in pochi minuti. Ogni sezione qui sotto ha un link che la apre.',
     quickStart: 'Per iniziare',

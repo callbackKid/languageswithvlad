@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { ALWAYS_SHOWN, SECTIONS, updateSettings, useSettings } from '@/shared/config';
+import { ALWAYS_SHOWN, SECTIONS, isStudied, updateSettings, useSettings } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { Input } from '@/shared/ui/controls';
 
@@ -24,7 +24,11 @@ const MenuVisibilityCard: FC = () => {
       <h2>{t('menu')}</h2>
       <p className="hint">{t('menuHint')}</p>
       <ul className={styles.sections}>
-        {SECTIONS.filter((entry) => entry.inMenu !== false).map((entry) => {
+        {SECTIONS.filter(
+          (entry) =>
+            entry.inMenu !== false &&
+            (entry.studyLanguage === undefined || isStudied(entry.studyLanguage, settings))
+        ).map((entry) => {
           const fixed = ALWAYS_SHOWN.includes(entry.id);
           return (
             <li key={entry.id}>

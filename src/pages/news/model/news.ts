@@ -51,6 +51,24 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'New Everyday French section: “Commander une boisson” gives you essential café phrases and short dialogues to practise ordering, fixing a mistake and paying.',
+          fr: 'Nouvelle rubrique « Le français au quotidien » : la leçon « Commander une boisson » propose des expressions utiles au café et de courts dialogues pour s’entraîner à commander, à signaler une erreur et à payer.',
+          ru: 'Новый раздел «Французский на каждый день»: в уроке «Commander une boisson» вы найдёте полезные фразы для кафе и короткие диалоги, чтобы потренироваться делать заказ, сообщать об ошибке и расплачиваться.',
+          de: 'Neu: Französisch im Alltag. In der Lektion „Commander une boisson“ findest du wichtige Wendungen fürs Café und kurze Dialoge, um das Bestellen, das Ansprechen eines Fehlers und das Bezahlen zu üben.',
+          es: 'Nueva sección «Francés para el día a día»: en «Commander une boisson» encontrarás frases útiles para la cafetería y diálogos breves para practicar cómo pedir, señalar un error y pagar.',
+          pt: 'Nova secção «Francês do dia a dia»: em «Commander une boisson», encontras expressões úteis para usar num café e diálogos curtos para praticares como fazer um pedido, chamar a atenção para um engano e pagar.',
+          it: 'Nuova sezione «Francese di tutti i giorni»: in «Commander une boisson» trovi espressioni utili al bar e brevi dialoghi per esercitarti a ordinare, segnalare un errore e pagare.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-14',
+    items: [
+      {
+        kind: 'new',
         text: {
           en: 'Words tab and Words to learn: new Translate the sentence exercise. Type a translation of each sentence, see word-by-word marks and a tutor tip on mistakes, and get progressive hints on retries.',
           ru: 'Вкладка «Слова» и «Слова на изучении»: новое упражнение «Переведите предложение». Пишите перевод каждого предложения, смотрите пословные отметки и совет преподавателя при ошибках, а при повторных попытках получайте постепенные подсказки.',

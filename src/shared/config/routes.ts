@@ -1,7 +1,10 @@
+import type { Language } from './languages';
+
 export type Section =
   | 'home'
   | 'lessons'
   | 'practice'
+  | 'everyday-french'
   | 'mine'
   | 'mistakes'
   | 'stats'
@@ -18,12 +21,16 @@ export type Section =
 // The menu's groups, drawn with a line between them.
 export type SectionGroup = 'start' | 'lessons' | 'words' | 'tools' | 'help';
 
+export const EVERYDAY_FRENCH_PATH = '/everyday-french';
+export const ORDER_A_DRINK_PATH = EVERYDAY_FRENCH_PATH + '/commander-une-boisson';
+
 // Every page of the app, in menu order. Their names are translated: app.ts, "section.<id>".
 export const SECTIONS: {
   id: Section;
   path: string;
   group: SectionGroup;
   inMenu?: false;
+  studyLanguage?: Language;
   // a page shown as a tab of another section, whose menu link stays current on it
   tabOf?: Section;
 }[] = [
@@ -31,6 +38,7 @@ export const SECTIONS: {
   { id: 'lessons', path: '/lessons', group: 'lessons' },
   // the second tab of Lesson history
   { id: 'practice', path: '/all-lessons', group: 'lessons', inMenu: false, tabOf: 'lessons' },
+  { id: 'everyday-french', path: EVERYDAY_FRENCH_PATH, group: 'lessons', studyLanguage: 'fr' },
   // hidden from everyone until it is redone; /document still opens it
   { id: 'document', path: '/document', group: 'lessons', inMenu: false },
   { id: 'mine', path: '/my-words', group: 'words' },
@@ -66,6 +74,9 @@ export const parsePath = (path: string): { section: Section; lessonKey: string |
   }
   const [first = '', second] = segments;
   const entry = SECTIONS.find((candidate) => candidate.path === '/' + first);
+  if (entry?.id === 'everyday-french' && '/' + segments.join('/') === ORDER_A_DRINK_PATH) {
+    return { section: entry.id, lessonKey: null };
+  }
   if (!entry || (second && entry.id !== 'lessons')) {
     return null;
   }
