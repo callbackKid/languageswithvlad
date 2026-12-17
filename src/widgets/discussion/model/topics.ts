@@ -1,7 +1,7 @@
 import { type Language } from '@/shared/config';
 
 export const CUSTOM = '__custom';
-// the student's own topic; the server cuts it at the same length (api/discussion.ts)
+// the student's own topic; the server cuts it at the same length (api/analyze.ts)
 export const MAX_TOPIC_LENGTH = 120;
 
 export const TOPICS: Record<Language, string[]> = {

@@ -3,7 +3,6 @@ import { type FC, Suspense } from 'react';
 import { type Bank, type Lesson } from '@/entities/lesson';
 import { type DocTarget } from '@/features/add-to-doc';
 import { Home } from '@/pages/home';
-import { Lessons } from '@/pages/lessons';
 import { type BoardServer } from '@/shared/api';
 import { type Section, NEEDS_LESSONS } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
@@ -14,6 +13,7 @@ import {
   EverydayFrench,
   LessonDocument,
   LessonMode,
+  Lessons,
   LevelTest,
   Mistakes,
   MyWords,
@@ -127,16 +127,18 @@ const AppContent: FC<AppContentProps> = ({
             </main>
           )}
           {(section === 'lessons' || section === 'practice') && (
-            <Lessons
-              tab={section}
-              lessons={lessons}
-              lesson={lesson}
-              missedLesson={missedLesson}
-              bank={bank}
-              docId={docId}
-              hasClaude={hasClaude}
-              canWrite={!!docTarget.docWriter}
-            />
+            <Suspense fallback={<PageLoading title={t(`section.${section}`)} />}>
+              <Lessons
+                tab={section}
+                lessons={lessons}
+                lesson={lesson}
+                missedLesson={missedLesson}
+                bank={bank}
+                docId={docId}
+                hasClaude={hasClaude}
+                canWrite={!!docTarget.docWriter}
+              />
+            </Suspense>
           )}
           {section !== 'document' &&
             section !== 'call' &&

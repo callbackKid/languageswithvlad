@@ -24,6 +24,14 @@ export const PageLoading: FC<PageLoadingProps> = ({ title }) => (
   </p>
 );
 
+const loadLessons = () => import('@/pages/lessons');
+export const Lessons = lazy(() =>
+  loadLessons().then(
+    ({ Lessons }) => ({ default: Lessons }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
 const loadEverydayFrench = () => import('@/pages/everyday-french');
 export const EverydayFrench = lazy(() =>
   loadEverydayFrench().then(
@@ -150,12 +158,14 @@ const SECONDARY_LOADERS: Partial<Record<Section, () => Promise<unknown>>> = {
   discuss: loadDiscuss,
   document: loadLessonDocument,
   'everyday-french': loadEverydayFrench,
+  lessons: loadLessons,
   verbs: loadVerbsPage,
   'level-test': loadLevelTest,
   mine: loadMyWords,
   mistakes: loadMistakes,
   news: loadNews,
   photo: loadPhotoSection,
+  practice: loadLessons,
   settings: loadSettings,
   stats: loadStats,
   text: loadReader,

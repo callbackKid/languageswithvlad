@@ -278,9 +278,16 @@ export const api = {
     translateTo: UiLanguage,
     fresh = false
   ) =>
-    request<unknown>('/api/conjugate', {
+    request<unknown>('/api/analyze', {
       method: 'POST',
-      body: JSON.stringify({ inf: infinitive, ru, language, translateTo, fresh }),
+      body: JSON.stringify({
+        action: 'conjugate',
+        inf: infinitive,
+        ru,
+        language,
+        translateTo,
+        fresh,
+      }),
     }),
   photo: (image: ImagePayload) =>
     request<unknown>('/api/paper', {
@@ -308,9 +315,13 @@ export const api = {
     grammar: string;
     explainIn: string;
   }) =>
-    request<unknown>('/api/discussion', {
+    request<unknown>('/api/analyze', {
       method: 'POST',
-      body: JSON.stringify({ ...options, translateTo: translationLanguage(options.language) }),
+      body: JSON.stringify({
+        action: 'discussion',
+        ...options,
+        translateTo: translationLanguage(options.language),
+      }),
     }),
   textbook: (data: string) =>
     request<unknown>('/api/paper', {

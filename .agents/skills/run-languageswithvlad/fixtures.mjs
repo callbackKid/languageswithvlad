@@ -540,10 +540,13 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
   if (path === '/api/doc') {
     return { title: 'Test lesson', text: lessonText(scenario) };
   }
-  if (path === '/api/conjugate') {
-    return CONJUGATIONS[body?.inf] ?? {};
-  }
   if (path === '/api/analyze') {
+    if (body?.action === 'conjugate') {
+      return CONJUGATIONS[body?.inf] ?? {};
+    }
+    if (body?.action === 'discussion') {
+      return DISCUSSION;
+    }
     if (!body?.action || body.action === 'words') {
       if (body?.body?.includes('aufstehen')) {
         return GERMAN_ANALYSIS;
@@ -584,9 +587,6 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
       return /l[eè]v/.test(body.selection ?? '') ? VERB_CARD : WORD_CARD;
     }
     return {};
-  }
-  if (path === '/api/discussion') {
-    return DISCUSSION;
   }
   if (path === '/api/gaps') {
     if (body?.kind === 'phrases') {

@@ -314,13 +314,13 @@ api/                serverless functions (Vercel)
   _lib/jitsi.ts     signing Jitsi (JaaS) call tokens
   _lib/notion.ts    reading a Notion page as lesson text, adding lessons to it
   _lib/lessons.ts   finding one lesson's heading in a document, to write under it
+  _lib/tts.ts       Google Cloud Text-to-Speech WaveNet synthesis and cache
   doc.ts            reads the Google Doc (or the Notion page)
-  analyze.ts        prepares a lesson: words, pairs, verbs
-  conjugate.ts      a verb’s tables
+  analyze.ts        prepares a lesson (words, pairs, verbs, extras, phonetics, homework, exercises, groups), verb tables and discussion questions
   gaps.ts           fill-the-gap sentences
   paper.ts          from paper: underlined words on a photo, handwritten notes, textbook pages
   text.ts           a selected word's card (the word menu); a pasted text translated, exercises
-  discussion.ts     a discussion question for the start of a lesson
+  speech.ts         synthesizes MP3 speech audio via Google Cloud WaveNet
   append.ts         adds a lesson to the Google Doc
   feedback.ts       bug reports and ideas from students, to Telegram
   call-token.ts     a Zoom signature or a Jitsi (JaaS) token for joining a call inside the app

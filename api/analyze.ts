@@ -16,6 +16,9 @@ import {
   asExplainLanguage,
   asLanguage,
   asTranslationRequest,
+  asVerbLanguage,
+  conjugationPrompt,
+  discussionPrompt,
   exercisePrompt,
   grammarPracticePrompt,
   homeworkPrompt,
@@ -40,6 +43,12 @@ const PHONETICS_PRACTICE_TOKENS = 12000;
 const HOMEWORK_TOKENS = 3000;
 const EXERCISE_TOKENS = 6000;
 const GROUPS_TOKENS = 4000;
+const CONJUGATION_TOKENS = 3000;
+const DISCUSSION_TOKENS = 5000;
+const MAX_INFINITIVE_LENGTH = 60;
+const MAX_CONJUGATION_TRANSLATION_LENGTH = 100;
+// Keep in step with MAX_TOPIC_LENGTH in src/widgets/discussion/model/topics.ts.
+const MAX_TOPIC_LENGTH = 120;
 // a grammar point's title and its summary, as the Grammar tab shows them
 const MAX_TITLE_LENGTH = 200;
 const MAX_SUMMARY_LENGTH = 600;
@@ -74,7 +83,9 @@ const MAX_GROUP_NAME_LENGTH = 60;
    - "practice": gap sentences on one of its grammar points;
    - "homework": homework for the next lesson, made from its words and grammar;
    - "exercise": a mixed exercise made in lesson mode, on a grammar point and/or words;
-   - "groups": a lesson's or the student's words sorted into groups by meaning. */
+   - "groups": a lesson's or the student's words sorted into groups by meaning;
+   - "conjugate": a verb's conjugation tables;
+   - "discussion": a discussion question for the start of a lesson. */
 const handler = async (request: VercelRequest, response: VercelResponse) => {
   if (
     !onlyPost(request, response) ||
@@ -85,6 +96,53 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
   }
   const action: unknown = request.body?.action ?? 'words';
   try {
+    if (action === 'conjugate') {
+      const infinitive = typeof request.body?.inf === 'string' ? request.body.inf.trim() : '';
+      const ru = text(request.body?.ru, MAX_CONJUGATION_TRANSLATION_LENGTH);
+      if (!infinitive || infinitive.length > MAX_INFINITIVE_LENGTH) {
+        return response.status(400).json({ error: 'bad_request' });
+      }
+      // an app from before German verb tables sends no language: its verbs are French
+      const language =
+        request.body?.language === undefined ? 'fr' : asVerbLanguage(request.body.language);
+      if (!language) {
+        return response.status(400).json({ error: 'bad_request' });
+      }
+      const fresh = request.body?.fresh === true;
+      return response
+        .status(200)
+        .json(
+          await claudeJSON(
+            conjugationPrompt(
+              infinitive,
+              ru,
+              language,
+              asExplainLanguage(request.body?.translateTo)
+            ),
+            { model: MODEL, maxTokens: CONJUGATION_TOKENS, cache: !fresh }
+          )
+        );
+    }
+    if (action === 'discussion') {
+      const level = asLevel(request.body?.level);
+      if (!level) {
+        return response.status(400).json({ error: 'bad_request' });
+      }
+      const prompt = discussionPrompt({
+        language: asLanguage(request.body?.language),
+        level,
+        topic: text(request.body?.topic, MAX_TOPIC_LENGTH),
+        grammar: text(request.body?.grammar, MAX_TOPIC_LENGTH),
+        explainIn: asExplainLanguage(request.body?.explainIn),
+        translateTo: asExplainLanguage(request.body?.translateTo),
+      });
+      // a new question every time, so no caching
+      return response
+        .status(200)
+        .json(
+          await claudeJSON(prompt, { model: MODEL, maxTokens: DISCUSSION_TOKENS, cache: false })
+        );
+    }
     if (action === 'practice') {
       const title = text(request.body?.title, MAX_TITLE_LENGTH);
       if (!title) {

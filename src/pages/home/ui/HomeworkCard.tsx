@@ -1,4 +1,4 @@
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 import {
   type Homework,
@@ -23,10 +23,15 @@ import { isVerbLanguage, lessonPath } from '@/shared/config';
 import { homework as homeworkText, useTranslation } from '@/shared/i18n';
 import { daysBetween } from '@/shared/lib/dates';
 import { followLink, hrefFor } from '@/shared/lib/router';
-import { Button, Input } from '@/shared/ui/controls';
-import { HomeworkExercise } from '@/widgets/homework-exercise';
+import { Button, Input, Spinner } from '@/shared/ui/controls';
 
 import styles from './HomeworkCard.module.css';
+
+const HomeworkExercise = lazy(() =>
+  import('@/widgets/homework-exercise').then(({ HomeworkExercise }) => ({
+    default: HomeworkExercise,
+  }))
+);
 
 type DueLineProps = {
   docText: string;
@@ -154,18 +159,26 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
       </ul>
       {open && (
         <div className="homework-exercise" ref={exerciseRef}>
-          <HomeworkExercise
-            key={open.text}
-            item={open}
-            lesson={homework.lesson}
-            lessons={lessons}
-            bank={bank}
-            language={lessonLanguage}
-            docId={docId}
-            hasClaude={hasClaude}
-            onClose={() => setOpen(null)}
-            onDone={() => mark(open.text, true)}
-          />
+          <Suspense
+            fallback={
+              <p className="hint" role="status">
+                <Spinner />
+              </p>
+            }
+          >
+            <HomeworkExercise
+              key={open.text}
+              item={open}
+              lesson={homework.lesson}
+              lessons={lessons}
+              bank={bank}
+              language={lessonLanguage}
+              docId={docId}
+              hasClaude={hasClaude}
+              onClose={() => setOpen(null)}
+              onDone={() => mark(open.text, true)}
+            />
+          </Suspense>
         </div>
       )}
       <SendToTeacher lessons={lessons} docId={docId} canWrite={canWrite} />
