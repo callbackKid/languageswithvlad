@@ -53,6 +53,19 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'New Verbs section below Everyday French: study aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir and first-group (-er) verbs in the present tense, with five built-in exercises for each verb.',
+          ru: 'Новый раздел «Глаголы» под «Французским на каждый день»: изучайте aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir и глаголы первой группы (-er) в настоящем времени — для каждого глагола есть пять встроенных упражнений.',
+          fr: 'Nouvelle rubrique « Verbes » sous « Le français au quotidien » : étudiez aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir et les verbes du premier groupe (-er) au présent, avec cinq exercices intégrés pour chaque verbe.',
+          de: 'Neuer Bereich „Verben“ unter „Französisch im Alltag“: Lerne aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir und Verben der ersten Gruppe (-er) im Präsens — mit fünf integrierten Übungen zu jedem Verb.',
+          es: 'Nueva sección «Verbos» debajo de «Francés para el día a día»: estudia aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir y los verbos del primer grupo (-er) en presente, con cinco ejercicios integrados para cada verbo.',
+          pt: 'Nova secção «Verbos» por baixo de «Francês do dia a dia»: estude aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir e os verbos do primeiro grupo (-er) no presente, com cinco exercícios integrados para cada verbo.',
+          it: 'Nuova sezione «Verbi» sotto «Francese di tutti i giorni»: studia aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir e i verbi del primo gruppo (-er) al presente, con cinque esercizi integrati per ogni verbo.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'New Everyday French section: “Commander une boisson” gives you essential café phrases and short dialogues to practise ordering, fixing a mistake and paying.',
           fr: 'Nouvelle rubrique « Le français au quotidien » : la leçon « Commander une boisson » propose des expressions utiles au café et de courts dialogues pour s’entraîner à commander, à signaler une erreur et à payer.',
           ru: 'Новый раздел «Французский на каждый день»: в уроке «Commander une boisson» вы найдёте полезные фразы для кафе и короткие диалоги, чтобы потренироваться делать заказ, сообщать об ошибке и расплачиваться.',

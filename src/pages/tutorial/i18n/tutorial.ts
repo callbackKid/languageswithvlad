@@ -11,6 +11,13 @@ export const tutorial = defineMessages({
     'everyday-french.step1': 'Open Everyday French and choose “Commander une boisson”.',
     'everyday-french.step2':
       'Read the essential phrases, then open a dialogue and take turns playing the customer and the server.',
+    'verbs-section.title': 'Verbs',
+    'verbs-section.summary': 'Core French verbs in the present tense',
+    'verbs-section.intro': 'This section is available when you’re studying French.',
+    'verbs-section.step1':
+      'Open Verbs and pick a verb (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) or first-group (-er) verbs.',
+    'verbs-section.step2':
+      'Review the present-tense table (affirmative and negative) with audio, then practise with the five built-in exercises.',
     title: 'Tutorial',
     intro: 'How the app works, in a few minutes. Every section below has a link that opens it.',
     quickStart: 'Quick start',
@@ -294,6 +301,13 @@ export const tutorial = defineMessages({
       'Откройте раздел «Французский на каждый день» и выберите «Commander une boisson».',
     'everyday-french.step2':
       'Прочитайте полезные фразы, затем откройте диалог и по очереди сыграйте посетителя и официанта.',
+    'verbs-section.title': 'Глаголы',
+    'verbs-section.summary': 'Основные французские глаголы в настоящем времени',
+    'verbs-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
+    'verbs-section.step1':
+      'Откройте раздел «Глаголы» и выберите глагол (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) или глаголы первой группы (-er).',
+    'verbs-section.step2':
+      'Изучите таблицу настоящего времени (утверждение и отрицание) с озвучкой, затем потренируйтесь с помощью пяти встроенных упражнений.',
     title: 'Инструкция',
     intro:
       'Как устроено приложение — за пару минут. У каждого раздела ниже есть ссылка, чтобы его открыть.',
@@ -582,6 +596,13 @@ export const tutorial = defineMessages({
       'Ouvrez « Le français au quotidien », puis choisissez « Commander une boisson ».',
     'everyday-french.step2':
       'Lisez les expressions utiles, puis ouvrez un dialogue et jouez à tour de rôle le client et le serveur.',
+    'verbs-section.title': 'Verbes',
+    'verbs-section.summary': 'Les verbes essentiels du français au présent',
+    'verbs-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
+    'verbs-section.step1':
+      'Ouvrez « Verbes » et choisissez un verbe (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) ou les verbes du premier groupe (-er).',
+    'verbs-section.step2':
+      'Consultez le tableau au présent (forme affirmative et négative) avec l’audio, puis entraînez-vous avec les cinq exercices intégrés.',
     title: 'Guide',
     intro:
       'Comment marche l’application, en quelques minutes. Chaque section ci-dessous a un lien pour l’ouvrir.',
@@ -873,6 +894,13 @@ export const tutorial = defineMessages({
     'everyday-french.step1': 'Öffne „Französisch im Alltag“ und wähle „Commander une boisson“.',
     'everyday-french.step2':
       'Lies die wichtigsten Wendungen, öffne dann einen Dialog und wechselt euch in den Rollen von Gast und Bedienung ab.',
+    'verbs-section.title': 'Verben',
+    'verbs-section.summary': 'Wichtige französische Verben im Präsens',
+    'verbs-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
+    'verbs-section.step1':
+      'Öffne „Verben“ und wähle ein Verb (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) oder Verben der ersten Gruppe (-er).',
+    'verbs-section.step2':
+      'Sieh dir die Präsenstabelle (bejaht und verneint) mit Audio an und übe dann mit den fünf integrierten Übungen.',
     title: 'Anleitung',
     intro:
       'So funktioniert die App, in ein paar Minuten. Jeder Bereich unten hat einen Link, der ihn öffnet.',
@@ -1163,6 +1191,13 @@ export const tutorial = defineMessages({
     'everyday-french.step1': 'Abre «Francés para el día a día» y elige «Commander une boisson».',
     'everyday-french.step2':
       'Lee las frases útiles, abre un diálogo y turnaos para hacer de cliente y de camarero.',
+    'verbs-section.title': 'Verbos',
+    'verbs-section.summary': 'Verbos esenciales del francés en presente',
+    'verbs-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
+    'verbs-section.step1':
+      'Abre «Verbos» y elige un verbo (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) o los verbos del primer grupo (-er).',
+    'verbs-section.step2':
+      'Repasa la tabla de presente (afirmativa y negativa) con audio y practica después con los cinco ejercicios integrados.',
     title: 'Guía',
     intro:
       'Cómo funciona la aplicación, en pocos minutos. Cada sección de abajo tiene un enlace que la abre.',
@@ -1453,6 +1488,13 @@ export const tutorial = defineMessages({
     'everyday-french.step1': 'Abre «Francês do dia a dia» e escolhe «Commander une boisson».',
     'everyday-french.step2':
       'Lê as expressões úteis, abre um diálogo e alternem os papéis de cliente e de empregado de mesa.',
+    'verbs-section.title': 'Verbos',
+    'verbs-section.summary': 'Verbos essenciais do francês no presente',
+    'verbs-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
+    'verbs-section.step1':
+      'Abra «Verbos» e escolha um verbo (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) ou os verbos do primeiro grupo (-er).',
+    'verbs-section.step2':
+      'Consulte a tabela do presente (afirmativa e negativa) com áudio e pratique depois com os cinco exercícios integrados.',
     title: 'Guia',
     intro:
       'Como funciona a aplicação, em poucos minutos. Cada secção abaixo tem uma ligação que a abre.',
@@ -1743,6 +1785,13 @@ export const tutorial = defineMessages({
     'everyday-french.step1': 'Apri «Francese di tutti i giorni» e scegli «Commander une boisson».',
     'everyday-french.step2':
       'Leggi le espressioni essenziali, poi apri un dialogo e interpretate a turno il cliente e il cameriere.',
+    'verbs-section.title': 'Verbi',
+    'verbs-section.summary': 'I verbi fondamentali del francese al presente',
+    'verbs-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
+    'verbs-section.step1':
+      'Apri «Verbi» e scegli un verbo (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) o i verbi del primo gruppo (-er).',
+    'verbs-section.step2':
+      'Ripassa la tabella del presente (affermativa e negativa) con l’audio, poi esercitati con i cinque esercizi integrati.',
     title: 'Guida',
     intro: 'Come funziona l’app, in pochi minuti. Ogni sezione qui sotto ha un link che la apre.',
     quickStart: 'Per iniziare',

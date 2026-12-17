@@ -4,6 +4,7 @@ import { defineMessages } from '../core';
 export const app = defineMessages({
   en: {
     'section.everyday-french': 'Everyday French',
+    'section.verbs': 'Verbs',
     everydayFrenchUnavailable: 'This section is available when you’re studying French.',
     'section.home': 'Home',
     'section.lessons': 'Lesson history',
@@ -81,6 +82,7 @@ export const app = defineMessages({
   },
   ru: {
     'section.everyday-french': 'Французский на каждый день',
+    'section.verbs': 'Глаголы',
     everydayFrenchUnavailable: 'Этот раздел доступен, если вы изучаете французский.',
     'section.home': 'Главная',
     'section.lessons': 'История уроков',
@@ -160,6 +162,7 @@ export const app = defineMessages({
   },
   fr: {
     'section.everyday-french': 'Le français au quotidien',
+    'section.verbs': 'Verbes',
     everydayFrenchUnavailable: 'Cette rubrique est disponible si vous apprenez le français.',
     'section.home': 'Accueil',
     'section.lessons': 'Historique des leçons',
@@ -239,6 +242,7 @@ export const app = defineMessages({
   },
   de: {
     'section.everyday-french': 'Französisch im Alltag',
+    'section.verbs': 'Verben',
     everydayFrenchUnavailable: 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'section.home': 'Startseite',
     'section.lessons': 'Lektionsverlauf',
@@ -317,6 +321,7 @@ export const app = defineMessages({
   },
   es: {
     'section.everyday-french': 'Francés para el día a día',
+    'section.verbs': 'Verbos',
     everydayFrenchUnavailable: 'Esta sección está disponible si estás aprendiendo francés.',
     'section.home': 'Inicio',
     'section.lessons': 'Historial de lecciones',
@@ -395,6 +400,7 @@ export const app = defineMessages({
   },
   pt: {
     'section.everyday-french': 'Francês do dia a dia',
+    'section.verbs': 'Verbos',
     everydayFrenchUnavailable: 'Esta secção está disponível se estiveres a aprender francês.',
     'section.home': 'Início',
     'section.lessons': 'Histórico de lições',
@@ -473,6 +479,7 @@ export const app = defineMessages({
   },
   it: {
     'section.everyday-french': 'Francese di tutti i giorni',
+    'section.verbs': 'Verbi',
     everydayFrenchUnavailable: 'Questa sezione è disponibile se stai studiando francese.',
     'section.home': 'Home',
     'section.lessons': 'Cronologia lezioni',

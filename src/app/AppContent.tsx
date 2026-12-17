@@ -24,6 +24,7 @@ import {
   Settings,
   Stats,
   Tutorial,
+  VerbsPage,
 } from './lazyPages';
 import { type CachedDocument, type SyncStatus } from './model/useDocumentSync';
 
@@ -160,6 +161,11 @@ const AppContent: FC<AppContentProps> = ({
                 {section === 'everyday-french' && (
                   <Suspense fallback={<PageLoading title={t('section.everyday-french')} />}>
                     <EverydayFrench />
+                  </Suspense>
+                )}
+                {section === 'verbs' && (
+                  <Suspense fallback={<PageLoading title={t('section.verbs')} />}>
+                    <VerbsPage />
                   </Suspense>
                 )}
                 {section === 'mine' && (

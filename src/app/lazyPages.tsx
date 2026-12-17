@@ -32,6 +32,14 @@ export const EverydayFrench = lazy(() =>
   )
 );
 
+const loadVerbsPage = () => import('@/pages/verbs');
+export const VerbsPage = lazy(() =>
+  loadVerbsPage().then(
+    ({ VerbsPage }) => ({ default: VerbsPage }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
 const loadNews = () => import('@/pages/news');
 export const News = lazy(() =>
   loadNews().then(
@@ -142,6 +150,7 @@ const SECONDARY_LOADERS: Partial<Record<Section, () => Promise<unknown>>> = {
   discuss: loadDiscuss,
   document: loadLessonDocument,
   'everyday-french': loadEverydayFrench,
+  verbs: loadVerbsPage,
   'level-test': loadLevelTest,
   mine: loadMyWords,
   mistakes: loadMistakes,

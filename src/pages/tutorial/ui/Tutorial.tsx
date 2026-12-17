@@ -208,7 +208,7 @@ const Tutorial: FC = () => {
   const { isTeacher } = useTeacher();
   const isStudyingFrench = isStudied('fr', useSettings());
   const visibleGuides = GUIDES.filter(
-    (guide) => guide.id !== 'everyday-french' || isStudyingFrench
+    (guide) => (guide.id !== 'everyday-french' && guide.id !== 'verbs-section') || isStudyingFrench
   );
   // opened from a page's "?" (/tutorial#guide-verbs): go straight to that card
   useEffect(() => {
