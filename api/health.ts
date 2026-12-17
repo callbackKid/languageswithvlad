@@ -11,6 +11,7 @@ import {
 import { jitsiAppId } from './_lib/jitsi.js';
 import { notionConfigured } from './_lib/notion.js';
 import { telegramConfigured } from './_lib/telegram.js';
+import { ttsConfigured } from './_lib/tts.js';
 import { zoomConfigured } from './_lib/zoom.js';
 
 // Lets the app know whether it should ask students for an access code, and what the server can do.
@@ -44,6 +45,7 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
       // the JaaS AppID when video calls on Jitsi can run inside the app (it is part of every call's address)
       jitsi: authorized ? jitsiAppId() : null,
       notion: notionConfigured(),
+      speech: ttsConfigured(),
       // where the lesson board is shared live (Supabase Realtime); the key is the project's
       // public one, made to be used in browsers
       board:

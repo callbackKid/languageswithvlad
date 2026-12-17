@@ -3,6 +3,8 @@ import { useSyncExternalStore } from 'react';
 import { type SpeechSpeed, getSettings } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 
+import { loadText } from './storage';
+
 // the learned languages and the translation languages (Russian too), for the browser's voices
 const LOCALES: Record<UiLanguage, string> = {
   fr: 'fr-FR',
@@ -14,7 +16,10 @@ const LOCALES: Record<UiLanguage, string> = {
   ru: 'ru-RU',
 };
 
-export const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
+const hasBrowserSpeech = typeof window !== 'undefined' && 'speechSynthesis' in window;
+const hasAudioElement = typeof window !== 'undefined' && typeof Audio !== 'undefined';
+
+export const canSpeak = hasBrowserSpeech || hasAudioElement;
 
 // Safari's Audio Session API (16.4 and later), not yet in TypeScript's DOM types.
 declare global {
@@ -40,6 +45,9 @@ const RATES: Record<SpeechSpeed, number> = { normal: 1, slow: 0.55 };
 const voiceLanguage = (locale: string) => locale.toLowerCase().split(/[-_]/)[0];
 
 const voiceFor = (language: UiLanguage): SpeechSynthesisVoice | undefined => {
+  if (!hasBrowserSpeech) {
+    return undefined;
+  }
   const locale = LOCALES[language];
   const voices = window.speechSynthesis.getVoices();
   return (
@@ -93,9 +101,24 @@ export const dismissSpeechProblem = () => {
   setProblem(null);
 };
 
+// Whether /api/speech (Google Cloud WaveNet) is configured on the server; updated by /api/health.
+let serverSpeech = false;
+const serverSpeechListeners = new Set<() => void>();
+
+export const setServerSpeech = (enabled: boolean) => {
+  if (serverSpeech === enabled) {
+    return;
+  }
+  serverSpeech = enabled;
+  if (enabled) {
+    setProblem(null);
+  }
+  serverSpeechListeners.forEach((listener) => listener());
+};
+
 // Says so when the voices are known and none reads the language (Chrome fills the list late).
 const checkVoice = (language: UiLanguage) => {
-  if (window.speechSynthesis.getVoices().length && !voiceFor(language)) {
+  if (hasBrowserSpeech && window.speechSynthesis.getVoices().length && !voiceFor(language)) {
     setProblem({ kind: 'noVoice', language });
   }
 };
@@ -160,7 +183,7 @@ const watch = (utterance: SpeechSynthesisUtterance, language: UiLanguage) => {
 
 // The text as an utterance in the language's voice at the speed from Settings; null when empty.
 const utteranceFor = (text: string, language: UiLanguage): SpeechSynthesisUtterance | null => {
-  if (!canSpeak) {
+  if (!hasBrowserSpeech) {
     return null;
   }
   const spoken = forSpeech(text);
@@ -177,8 +200,219 @@ const utteranceFor = (text: string, language: UiLanguage): SpeechSynthesisUttera
   return utterance;
 };
 
-// Reads text aloud in the browser's own voice for the language; nothing is sent to a server.
-export const speak = (text: string, language: UiLanguage = 'fr') => {
+const TTS_CACHE_NAME = 'cahier-fr-tts-v1';
+const MAX_MEMORY_URLS = 200;
+const memoryAudioUrls = new Map<string, string>();
+const inflightAudio = new Map<string, Promise<string>>();
+
+// 44-byte silent PCM WAV so iOS Safari unlocks the reused HTMLAudioElement on a tap (blob: URL
+// stays inside media-src 'self' blob: in vercel.json).
+const SILENT_WAV_BYTES = new Uint8Array([
+  82, 73, 70, 70, 36, 0, 0, 0, 87, 65, 86, 69, 102, 109, 116, 32, 16, 0, 0, 0, 1, 0, 1, 0, 68, 172,
+  0, 0, 136, 88, 1, 0, 2, 0, 16, 0, 100, 97, 116, 97, 0, 0, 0, 0,
+]);
+
+let audioPlayer: HTMLAudioElement | null = null;
+let audioUnlocked = false;
+let silentWavUrl: string | null = null;
+let activeFetch: AbortController | null = null;
+let finishActiveAudio: (() => void) | null = null;
+let playbackToken = 0;
+
+const getAudioPlayer = (): HTMLAudioElement | null => {
+  if (!hasAudioElement) {
+    return null;
+  }
+  if (!audioPlayer) {
+    audioPlayer = new Audio();
+    audioPlayer.preload = 'auto';
+  }
+  return audioPlayer;
+};
+
+const unlockAudioElement = () => {
+  const player = getAudioPlayer();
+  if (!player || audioUnlocked) {
+    return;
+  }
+  if (!silentWavUrl) {
+    silentWavUrl = URL.createObjectURL(new Blob([SILENT_WAV_BYTES], { type: 'audio/wav' }));
+  }
+  audioUnlocked = true;
+  player.src = silentWavUrl;
+  void player.play().catch(() => {
+    audioUnlocked = false;
+  });
+};
+
+const rememberAudioUrl = (key: string, url: string) => {
+  if (memoryAudioUrls.has(key)) {
+    memoryAudioUrls.delete(key);
+  } else if (memoryAudioUrls.size >= MAX_MEMORY_URLS) {
+    const oldestKey = memoryAudioUrls.keys().next().value;
+    if (oldestKey !== undefined) {
+      const oldestUrl = memoryAudioUrls.get(oldestKey);
+      memoryAudioUrls.delete(oldestKey);
+      if (oldestUrl) {
+        URL.revokeObjectURL(oldestUrl);
+      }
+    }
+  }
+  memoryAudioUrls.set(key, url);
+};
+
+const cacheRequestFor = (key: string) =>
+  new Request(`${window.location.origin}/__tts_cache__/${encodeURIComponent(key)}`);
+
+const readCachedAudioBlob = async (key: string): Promise<Blob | null> => {
+  if (!('caches' in window)) {
+    return null;
+  }
+  try {
+    const store = await caches.open(TTS_CACHE_NAME);
+    const cached = await store.match(cacheRequestFor(key));
+    return cached ? await cached.blob() : null;
+  } catch {
+    return null;
+  }
+};
+
+const writeCachedAudioBlob = async (key: string, blob: Blob): Promise<void> => {
+  if (!('caches' in window)) {
+    return;
+  }
+  try {
+    const store = await caches.open(TTS_CACHE_NAME);
+    await store.put(
+      cacheRequestFor(key),
+      new Response(blob, { headers: { 'content-type': 'audio/mpeg' } })
+    );
+  } catch {
+    // Private browsing or quota errors: keep playing from the in-memory object URL.
+  }
+};
+
+const fetchServerAudioUrl = (
+  spoken: string,
+  language: UiLanguage,
+  speed: SpeechSpeed,
+  signal: AbortSignal
+): Promise<string> => {
+  const key = `${language}:${speed}:${spoken}`;
+  const inMemory = memoryAudioUrls.get(key);
+  if (inMemory) {
+    rememberAudioUrl(key, inMemory);
+    return Promise.resolve(inMemory);
+  }
+  let pending = inflightAudio.get(key);
+  if (!pending) {
+    pending = (async () => {
+      const cachedBlob = await readCachedAudioBlob(key);
+      if (cachedBlob) {
+        const cachedUrl = URL.createObjectURL(cachedBlob);
+        rememberAudioUrl(key, cachedUrl);
+        return cachedUrl;
+      }
+      const headers: Record<string, string> = { 'content-type': 'application/json' };
+      const code = loadText('code');
+      if (code) {
+        headers['x-access-code'] = code;
+      }
+      const response = await fetch('/api/speech', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ text: spoken, language, speed }),
+        signal,
+      });
+      if (response.status === 401) {
+        window.dispatchEvent(new Event('cahier:need-code'));
+        throw new Error('access_code');
+      }
+      const contentType = response.headers.get('content-type') ?? '';
+      if (!response.ok || !contentType.startsWith('audio/')) {
+        throw new Error(`speech_${response.status}`);
+      }
+      const blob = await response.blob();
+      void writeCachedAudioBlob(key, blob);
+      const url = URL.createObjectURL(blob);
+      rememberAudioUrl(key, url);
+      return url;
+    })().finally(() => {
+      inflightAudio.delete(key);
+    });
+    inflightAudio.set(key, pending);
+  }
+  return pending;
+};
+
+const stopAudioElement = () => {
+  if (activeFetch) {
+    activeFetch.abort();
+    activeFetch = null;
+  }
+  if (finishActiveAudio) {
+    const finish = finishActiveAudio;
+    finishActiveAudio = null;
+    finish();
+  }
+  if (audioPlayer) {
+    audioPlayer.pause();
+    audioPlayer.onended = null;
+    audioPlayer.onerror = null;
+  }
+};
+
+const playAudioUrl = (url: string, token: number): Promise<void> => {
+  const player = getAudioPlayer();
+  if (!player || token !== playbackToken) {
+    return Promise.resolve();
+  }
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const done = () => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      player.onended = null;
+      player.onerror = null;
+      if (finishActiveAudio === done) {
+        finishActiveAudio = null;
+      }
+      resolve();
+    };
+    finishActiveAudio = done;
+    player.onended = done;
+    player.onerror = () => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      player.onended = null;
+      player.onerror = null;
+      if (finishActiveAudio === done) {
+        finishActiveAudio = null;
+      }
+      reject(new Error('audio_playback_failed'));
+    };
+    player.src = url;
+    player.currentTime = 0;
+    void player.play().catch((error: unknown) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      player.onended = null;
+      player.onerror = null;
+      if (finishActiveAudio === done) {
+        finishActiveAudio = null;
+      }
+      reject(error instanceof Error ? error : new Error('audio_playback_failed'));
+    });
+  });
+};
+
+const speakWithBrowser = (text: string, language: UiLanguage) => {
   const utterance = utteranceFor(text, language);
   if (!utterance) {
     return;
@@ -190,38 +424,83 @@ export const speak = (text: string, language: UiLanguage = 'fr') => {
   window.speechSynthesis.speak(utterance);
 };
 
-/** Whether the browser can read the language. True while its list of voices is still empty
-    (Chrome fills it a moment after the page opens): it is then worth trying. */
-export const hasVoice = (language: UiLanguage): boolean => {
-  if (!canSpeak) {
-    return false;
+// Reads text aloud via server TTS when configured (with browser voice fallback when offline).
+export const speak = (text: string, language: UiLanguage = 'fr') => {
+  const spoken = forSpeech(text);
+  if (!spoken) {
+    return;
   }
-  return !window.speechSynthesis.getVoices().length || voiceFor(language) !== undefined;
+  if (!serverSpeech || !hasAudioElement) {
+    speakWithBrowser(text, language);
+    return;
+  }
+  const speed = getSettings().speechSpeed;
+  const token = ++playbackToken;
+  stopAudioElement();
+  if (hasBrowserSpeech) {
+    stopWatching();
+    window.speechSynthesis.cancel();
+  }
+  playEvenWhenSilenced();
+  // Unlock on the tap before awaiting the network, so Safari permits playback when the MP3 arrives.
+  if (!memoryAudioUrls.has(`${language}:${speed}:${spoken}`)) {
+    unlockAudioElement();
+  }
+  const controller = new AbortController();
+  activeFetch = controller;
+  void fetchServerAudioUrl(spoken, language, speed, controller.signal)
+    .then((url) => {
+      if (token !== playbackToken) {
+        return;
+      }
+      return playAudioUrl(url, token);
+    })
+    .then(() => {
+      if (token === playbackToken && problem) {
+        setProblem(null);
+      }
+    })
+    .catch(() => {
+      if (token !== playbackToken) {
+        return;
+      }
+      speakWithBrowser(text, language);
+    });
 };
 
-// Exercises require an installed voice before they can depend on audio.
+// Exercises require server TTS or an installed browser voice before they can depend on audio.
 export const hasReadyVoice = (language: UiLanguage): boolean =>
-  canSpeak && voiceFor(language) !== undefined;
+  (serverSpeech && hasAudioElement) || (hasBrowserSpeech && voiceFor(language) !== undefined);
 
 const subscribeToVoices = (notify: () => void) => {
-  if (!canSpeak) {
-    return () => undefined;
+  serverSpeechListeners.add(notify);
+  if (hasBrowserSpeech) {
+    window.speechSynthesis.addEventListener('voiceschanged', notify);
   }
-  window.speechSynthesis.addEventListener('voiceschanged', notify);
-  return () => window.speechSynthesis.removeEventListener('voiceschanged', notify);
+  return () => {
+    serverSpeechListeners.delete(notify);
+    if (hasBrowserSpeech) {
+      window.speechSynthesis.removeEventListener('voiceschanged', notify);
+    }
+  };
 };
-const voiceLanguages = () =>
-  canSpeak
+const voiceLanguages = () => {
+  const browserVoices = hasBrowserSpeech
     ? window.speechSynthesis
         .getVoices()
         .map((voice) => voice.lang)
         .join(',')
     : '';
+  return `${serverSpeech ? 'server:' : ''}${browserVoices}`;
+};
 
-// Re-render controls when the browser loads or changes its voices.
+// Re-render controls when server speech turns on or the browser loads/changes its voices.
 export const useVoiceAvailability = () => {
-  const voices = useSyncExternalStore(subscribeToVoices, voiceLanguages, () => '');
-  const languages = new Set(voices.split(',').map(voiceLanguage));
+  const snapshot = useSyncExternalStore(subscribeToVoices, voiceLanguages, () => '');
+  if (snapshot.startsWith('server:')) {
+    return () => true;
+  }
+  const languages = new Set(snapshot.split(',').map(voiceLanguage));
   return (language: UiLanguage) => languages.has(language);
 };
 
@@ -231,14 +510,17 @@ let reading: SpeechSynthesisUtterance | null = null;
 const MS_PER_LETTER = 120;
 const MIN_READ_MS = 1500;
 
-/** Reads text aloud and resolves when the voice has finished, or was stopped. Resolves at once
-    when there is nothing to read or no voice for the language (the text is then only shown). */
-export const speakAndWait = (text: string, language: UiLanguage): Promise<void> => {
+const speakAndWaitWithBrowser = (text: string, language: UiLanguage): Promise<void> => {
   const utterance = utteranceFor(text, language);
   if (!utterance) {
     return Promise.resolve();
   }
-  if (!hasVoice(language)) {
+  if (!hasBrowserSpeech) {
+    return Promise.resolve();
+  }
+  const hasBrowserVoice =
+    !window.speechSynthesis.getVoices().length || voiceFor(language) !== undefined;
+  if (!hasBrowserVoice) {
     checkVoice(language);
     return Promise.resolve();
   }
@@ -267,13 +549,54 @@ export const speakAndWait = (text: string, language: UiLanguage): Promise<void> 
   });
 };
 
-/** A silent utterance on the tap that starts a read-through: iPhone Safari speaks from a timer
-    only after the page has spoken once in answer to a tap. */
-export const unlockSpeech = () => {
-  if (!canSpeak) {
+/** Reads text aloud and resolves when the voice has finished, or was stopped. Resolves at once
+    when there is nothing to read or no voice for the language (the text is then only shown). */
+export const speakAndWait = async (text: string, language: UiLanguage): Promise<void> => {
+  const spoken = forSpeech(text);
+  if (!spoken) {
     return;
   }
+  if (!serverSpeech || !hasAudioElement) {
+    return speakAndWaitWithBrowser(text, language);
+  }
+  const speed = getSettings().speechSpeed;
+  const token = ++playbackToken;
+  stopAudioElement();
+  if (hasBrowserSpeech) {
+    stopWatching();
+    window.speechSynthesis.cancel();
+  }
   playEvenWhenSilenced();
+  const controller = new AbortController();
+  activeFetch = controller;
+  try {
+    const url = await fetchServerAudioUrl(spoken, language, speed, controller.signal);
+    if (token !== playbackToken) {
+      return;
+    }
+    await playAudioUrl(url, token);
+    if (token === playbackToken && problem) {
+      setProblem(null);
+    }
+  } catch {
+    if (token !== playbackToken) {
+      return;
+    }
+    await speakAndWaitWithBrowser(text, language);
+  }
+};
+
+/** Unlocks audio playback on the tap that starts a read-through: iPhone Safari plays from a timer
+    only after the page has played once in answer to a tap. */
+export const unlockSpeech = () => {
+  playEvenWhenSilenced();
+  if (serverSpeech && hasAudioElement) {
+    unlockAudioElement();
+    return;
+  }
+  if (!hasBrowserSpeech) {
+    return;
+  }
   const silent = new SpeechSynthesisUtterance(' ');
   silent.volume = 0;
   window.speechSynthesis.speak(silent);
@@ -282,11 +605,12 @@ export const unlockSpeech = () => {
 /** Stops whatever is being read aloud: on leaving a page and when the tab is hidden, so no word
     goes on playing over a page that has nothing to do with it. */
 export const stopSpeaking = () => {
-  if (!canSpeak) {
-    return;
+  playbackToken += 1;
+  stopAudioElement();
+  if (hasBrowserSpeech) {
+    stopWatching();
+    window.speechSynthesis.cancel();
   }
-  stopWatching();
-  window.speechSynthesis.cancel();
 };
 
 // "il/elle/on se lève" → "il se lève", "allé(e)s" → "allés": read one natural form, not the notation.

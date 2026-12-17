@@ -187,6 +187,7 @@ type Health = {
   // the JaaS AppID when Jitsi calls run inside the app
   jitsi?: string | null;
   notion?: boolean;
+  speech?: boolean;
   board?: BoardServer | null;
 };
 

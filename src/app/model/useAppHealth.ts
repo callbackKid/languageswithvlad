@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { type BoardServer, api } from '@/shared/api';
 import { type Section, applyTeacherHealth } from '@/shared/config';
+import { setServerSpeech } from '@/shared/lib/speech';
 import { loadText } from '@/shared/lib/storage';
 
 export const useAppHealth = (section: Section, docId: string | null) => {
@@ -40,6 +41,7 @@ export const useAppHealth = (section: Section, docId: string | null) => {
           setZoomReady(!!health.zoom);
           setJitsiAppId(health.jitsi ?? null);
           setNotionReady(!!health.notion);
+          setServerSpeech(!!health.speech);
           setBoardServer(health.board ?? null);
           applyTeacherHealth(!!health.teacherCode, !!health.teacher);
           if (health.needsCode && !loadText('code')) {
