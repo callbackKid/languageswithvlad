@@ -65,7 +65,10 @@ const EverydayFrench: FC = () => {
               <dl className={styles.words}>
                 {DRINK_WORDS.map(({ word, meaning }) => (
                   <div className={styles.word} key={word}>
-                    <dt>{word}</dt>
+                    <dt className={styles['word-term']}>
+                      <span>{word}</span>
+                      <Speak text={word} language="fr" />
+                    </dt>
                     <dd>{meaning}</dd>
                   </div>
                 ))}
@@ -99,7 +102,10 @@ const EverydayFrench: FC = () => {
                       {turns.map(({ who, text }) => (
                         <div className={styles.turn} key={text}>
                           <dt>{who}</dt>
-                          <dd>{text}</dd>
+                          <dd className={styles['turn-line']}>
+                            <span>{text}</span>
+                            <Speak text={text} language="fr" />
+                          </dd>
                         </div>
                       ))}
                     </dl>

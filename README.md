@@ -104,7 +104,7 @@ About 10 minutes.
    | `CLAUDE_MODEL`, `CLAUDE_FAST_MODEL`              | no          | Model overrides.                                                                                                                                          |
    | `CLAUDE_METRICS`                                 | no          | Set to `1` to log Claude request durations, outcomes and token counts without logging lesson content.                                                     |
    | `GOOGLE_SERVICE_ACCOUNT`                         | no          | Lets the app add lessons to the Google Doc (setup below).                                                                                                 |
-   | `GOOGLE_TTS_API_KEY`                             | no          | Synthesizes speech via Google Cloud Text-to-Speech WaveNet (`/api/speech`); without it, the app uses browser voices.                                      |
+   | `GOOGLE_TTS_API_KEY`                             | no          | Synthesizes speech via Google Cloud Text-to-Speech WaveNet (`/api/speech`, setup below); without it, the app uses browser voices.                         |
    | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`         | no          | Sends students’ bug reports and ideas to your Telegram (setup below).                                                                                     |
    | `ZOOM_SDK_KEY`, `ZOOM_SDK_SECRET`                | no          | Runs Zoom calls inside the app, in the lesson space (setup below).                                                                                        |
    | `JAAS_APP_ID`, `JAAS_KEY_ID`, `JAAS_PRIVATE_KEY` | no          | Video calls on Jitsi inside the app, in the lesson space, with nothing to install (setup below).                                                          |
@@ -141,6 +141,18 @@ The **Photo parsing** section can append what it read (underlined words, handwri
 5. Copy the account’s email (`…@….iam.gserviceaccount.com`; the app also shows it if something is missing) and **Share** the lesson document with it as **Editor**.
 
 The key can edit only documents shared with that email. Keep the JSON file private and never commit it.
+
+## Optional: high-quality voices (Google Cloud Text-to-Speech)
+
+With `GOOGLE_TTS_API_KEY` set, every 🔊 button, Listen read-through and read-aloud exercise uses Google Cloud WaveNet voices across all seven languages (4 million characters/month free, $4 per million after). Each phrase is cached in the browser and in serverless memory so it is only synthesized once.
+
+1. Open [console.cloud.google.com](https://console.cloud.google.com) (you can reuse the same project as Google Docs) and make sure a billing account is linked (Google requires one even for the free tier).
+2. Open **APIs & Services → Library**, search for **Cloud Text-to-Speech API**, and press **Enable**.
+3. Open **APIs & Services → Credentials → + Create credentials → API key**.
+4. Click the new key → **API restrictions → Restrict key** → choose only **Cloud Text-to-Speech API**, then **Save**.
+5. In Vercel (**Project → Settings → Environment Variables**), add `GOOGLE_TTS_API_KEY` with that key (and optionally to `.env.local` for local `yarn start`), then redeploy.
+
+Keep the key private and never commit it. Without it, the app automatically falls back to browser voices.
 
 ## Optional: feedback from students in Telegram
 

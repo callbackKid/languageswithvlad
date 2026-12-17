@@ -94,11 +94,16 @@
   list-style: none;
 }
 
+.word-term,
+.turn-line,
 .phrase-group li {
   display: flex;
   gap: 6px;
   align-items: flex-start;
   justify-content: space-between;
+}
+
+.phrase-group li {
   padding-block: 6px;
 }
 
