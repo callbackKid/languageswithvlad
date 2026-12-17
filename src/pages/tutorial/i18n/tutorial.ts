@@ -6,7 +6,7 @@ import { defineMessages } from '@/shared/i18n';
 export const tutorial = defineMessages({
   en: {
     'everyday-french.title': 'Everyday French',
-    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.summary': 'Ordering a drink',
     'everyday-french.intro': 'This section is available when you’re studying French.',
     'everyday-french.step1': 'Open Everyday French and choose “Commander une boisson”.',
     'everyday-french.step2':
@@ -288,7 +288,7 @@ export const tutorial = defineMessages({
   },
   ru: {
     'everyday-french.title': 'Французский на каждый день',
-    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.summary': 'Как заказать напиток',
     'everyday-french.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'everyday-french.step1':
       'Откройте раздел «Французский на каждый день» и выберите «Commander une boisson».',
@@ -868,7 +868,7 @@ export const tutorial = defineMessages({
   },
   de: {
     'everyday-french.title': 'Französisch im Alltag',
-    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.summary': 'Ein Getränk bestellen',
     'everyday-french.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'everyday-french.step1': 'Öffne „Französisch im Alltag“ und wähle „Commander une boisson“.',
     'everyday-french.step2':
@@ -1158,7 +1158,7 @@ export const tutorial = defineMessages({
   },
   es: {
     'everyday-french.title': 'Francés para el día a día',
-    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.summary': 'Pedir una bebida',
     'everyday-french.intro': 'Esta sección está disponible si estás aprendiendo francés.',
     'everyday-french.step1': 'Abre «Francés para el día a día» y elige «Commander une boisson».',
     'everyday-french.step2':
@@ -1448,7 +1448,7 @@ export const tutorial = defineMessages({
   },
   pt: {
     'everyday-french.title': 'Francês do dia a dia',
-    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.summary': 'Pedir uma bebida',
     'everyday-french.intro': 'Esta secção está disponível se estiveres a aprender francês.',
     'everyday-french.step1': 'Abre «Francês do dia a dia» e escolhe «Commander une boisson».',
     'everyday-french.step2':
@@ -1738,7 +1738,7 @@ export const tutorial = defineMessages({
   },
   it: {
     'everyday-french.title': 'Francese di tutti i giorni',
-    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.summary': 'Ordinare una bevanda',
     'everyday-french.intro': 'Questa sezione è disponibile se stai studiando francese.',
     'everyday-french.step1': 'Apri «Francese di tutti i giorni» e scegli «Commander une boisson».',
     'everyday-french.step2':
