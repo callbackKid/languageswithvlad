@@ -4,6 +4,12 @@
   min-width: 0;
 }
 
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+}
+
 .lesson,
 .intro {
   display: grid;
@@ -14,14 +20,20 @@
   padding: clamp(14px, 3vw, 22px);
   background: var(--surface);
   color: var(--ink);
+  min-width: 0;
 }
 
 .lesson {
   text-decoration: none;
+  align-content: start;
 }
 
 .lesson:hover {
   background: var(--soft);
+}
+
+.lesson-summary {
+  color: var(--muted);
 }
 
 .lesson strong,

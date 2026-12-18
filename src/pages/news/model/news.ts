@@ -50,6 +50,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'New topic in Everyday French: open “Aller au marché aux puces” for flea market vocabulary, bargaining phrases with audio, and five short dialogues.',
+          ru: 'Новая тема в разделе «Французский на каждый день»: откройте «Aller au marché aux puces» — в ней собраны лексика для блошиного рынка, фразы для торга с озвучкой и пять коротких диалогов.',
+          fr: 'Nouveau thème dans « Le français au quotidien » : ouvrez « Aller au marché aux puces » pour découvrir le vocabulaire du marché aux puces, des expressions pour marchander avec l’audio et cinq courts dialogues.',
+          de: 'Neues Thema in „Französisch im Alltag“: Öffne „Aller au marché aux puces“ — dort findest du Wortschatz rund um den Flohmarkt, Wendungen zum Feilschen mit Audio und fünf kurze Dialoge.',
+          es: 'Nuevo tema en «Francés para el día a día»: abre «Aller au marché aux puces» y encontrarás vocabulario de mercadillo, frases para regatear con audio y cinco diálogos breves.',
+          pt: 'Novo tema em «Francês do dia a dia»: abra «Aller au marché aux puces» para encontrar vocabulário de feiras de velharias, expressões para regatear com áudio e cinco diálogos curtos.',
+          it: 'Nuovo tema in «Francese di tutti i giorni»: apri «Aller au marché aux puces» per scoprire il lessico del mercatino delle pulci, espressioni per contrattare con l’audio e cinque brevi dialoghi.',
+        },
+      },
+      {
         kind: 'better',
         text: {
           en: 'Clearer, more natural voices: every 🔊 button, Listen read-through and read-aloud exercise now uses high-quality studio voices across all languages — including on phones in silent mode — and caches each phrase so it replays instantly.',

@@ -6,11 +6,12 @@ import { defineMessages } from '@/shared/i18n';
 export const tutorial = defineMessages({
   en: {
     'everyday-french.title': 'Everyday French',
-    'everyday-french.summary': 'Ordering a drink',
+    'everyday-french.summary': 'Ordering a drink and visiting a flea market',
     'everyday-french.intro': 'This section is available when you’re studying French.',
-    'everyday-french.step1': 'Open Everyday French and choose “Commander une boisson”.',
+    'everyday-french.step1':
+      'Open Everyday French and choose a topic (“Commander une boisson” or “Aller au marché aux puces”).',
     'everyday-french.step2':
-      'Read the essential phrases, then open a dialogue and take turns playing the customer and the server.',
+      'Read the essential words and phrases with audio, then open a dialogue and practise both roles.',
     'verbs-section.title': 'Verbs',
     'verbs-section.summary': 'Core French verbs in the present tense',
     'verbs-section.intro': 'This section is available when you’re studying French.',
@@ -295,12 +296,12 @@ export const tutorial = defineMessages({
   },
   ru: {
     'everyday-french.title': 'Французский на каждый день',
-    'everyday-french.summary': 'Как заказать напиток',
+    'everyday-french.summary': 'Как заказать напиток и сходить на блошиный рынок',
     'everyday-french.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'everyday-french.step1':
-      'Откройте раздел «Французский на каждый день» и выберите «Commander une boisson».',
+      'Откройте раздел «Французский на каждый день» и выберите тему («Commander une boisson» или «Aller au marché aux puces»).',
     'everyday-french.step2':
-      'Прочитайте полезные фразы, затем откройте диалог и по очереди сыграйте посетителя и официанта.',
+      'Прочитайте основные слова и фразы с озвучкой, затем откройте диалог и потренируйтесь в обеих ролях.',
     'verbs-section.title': 'Глаголы',
     'verbs-section.summary': 'Основные французские глаголы в настоящем времени',
     'verbs-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
@@ -590,12 +591,12 @@ export const tutorial = defineMessages({
   },
   fr: {
     'everyday-french.title': 'Le français au quotidien',
-    'everyday-french.summary': 'Commander une boisson',
+    'everyday-french.summary': 'Commander une boisson et aller au marché aux puces',
     'everyday-french.intro': 'Cette rubrique est disponible si vous apprenez le français.',
     'everyday-french.step1':
-      'Ouvrez « Le français au quotidien », puis choisissez « Commander une boisson ».',
+      'Ouvrez « Le français au quotidien » et choisissez un thème (« Commander une boisson » ou « Aller au marché aux puces »).',
     'everyday-french.step2':
-      'Lisez les expressions utiles, puis ouvrez un dialogue et jouez à tour de rôle le client et le serveur.',
+      'Lisez les mots et expressions essentiels avec l’audio, puis ouvrez un dialogue et entraînez-vous dans les deux rôles.',
     'verbs-section.title': 'Verbes',
     'verbs-section.summary': 'Les verbes essentiels du français au présent',
     'verbs-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
@@ -889,11 +890,12 @@ export const tutorial = defineMessages({
   },
   de: {
     'everyday-french.title': 'Französisch im Alltag',
-    'everyday-french.summary': 'Ein Getränk bestellen',
+    'everyday-french.summary': 'Ein Getränk bestellen und einen Flohmarkt besuchen',
     'everyday-french.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
-    'everyday-french.step1': 'Öffne „Französisch im Alltag“ und wähle „Commander une boisson“.',
+    'everyday-french.step1':
+      'Öffne „Französisch im Alltag“ und wähle ein Thema („Commander une boisson“ oder „Aller au marché aux puces“).',
     'everyday-french.step2':
-      'Lies die wichtigsten Wendungen, öffne dann einen Dialog und wechselt euch in den Rollen von Gast und Bedienung ab.',
+      'Lies die wichtigsten Wörter und Wendungen mit Audio, öffne dann einen Dialog und übe beide Rollen.',
     'verbs-section.title': 'Verben',
     'verbs-section.summary': 'Wichtige französische Verben im Präsens',
     'verbs-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
@@ -1186,11 +1188,12 @@ export const tutorial = defineMessages({
   },
   es: {
     'everyday-french.title': 'Francés para el día a día',
-    'everyday-french.summary': 'Pedir una bebida',
+    'everyday-french.summary': 'Pedir una bebida y visitar un mercadillo',
     'everyday-french.intro': 'Esta sección está disponible si estás aprendiendo francés.',
-    'everyday-french.step1': 'Abre «Francés para el día a día» y elige «Commander une boisson».',
+    'everyday-french.step1':
+      'Abre «Francés para el día a día» y elige un tema («Commander une boisson» o «Aller au marché aux puces»).',
     'everyday-french.step2':
-      'Lee las frases útiles, abre un diálogo y turnaos para hacer de cliente y de camarero.',
+      'Lee las palabras y frases esenciales con audio, abre un diálogo y practica los dos papeles.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos esenciales del francés en presente',
     'verbs-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
@@ -1483,11 +1486,12 @@ export const tutorial = defineMessages({
   },
   pt: {
     'everyday-french.title': 'Francês do dia a dia',
-    'everyday-french.summary': 'Pedir uma bebida',
+    'everyday-french.summary': 'Pedir uma bebida e visitar uma feira de velharias',
     'everyday-french.intro': 'Esta secção está disponível se estiver a aprender francês.',
-    'everyday-french.step1': 'Abra «Francês do dia a dia» e escolha «Commander une boisson».',
+    'everyday-french.step1':
+      'Abra «Francês do dia a dia» e escolha um tema («Commander une boisson» ou «Aller au marché aux puces»).',
     'everyday-french.step2':
-      'Leia as expressões úteis, abra um diálogo e alternem os papéis de cliente e de empregado de mesa.',
+      'Leia as palavras e expressões essenciais com áudio, depois abra um diálogo e pratique os dois papéis.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos essenciais do francês no presente',
     'verbs-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
@@ -1780,11 +1784,12 @@ export const tutorial = defineMessages({
   },
   it: {
     'everyday-french.title': 'Francese di tutti i giorni',
-    'everyday-french.summary': 'Ordinare una bevanda',
+    'everyday-french.summary': 'Ordinare una bevanda e visitare un mercatino delle pulci',
     'everyday-french.intro': 'Questa sezione è disponibile se stai studiando francese.',
-    'everyday-french.step1': 'Apri «Francese di tutti i giorni» e scegli «Commander une boisson».',
+    'everyday-french.step1':
+      'Apri «Francese di tutti i giorni» e scegli un tema («Commander une boisson» o «Aller au marché aux puces»).',
     'everyday-french.step2':
-      'Leggi le espressioni essenziali, poi apri un dialogo e interpretate a turno il cliente e il cameriere.',
+      'Leggi le parole e le espressioni essenziali con l’audio, poi apri un dialogo ed esercitati in entrambi i ruoli.',
     'verbs-section.title': 'Verbi',
     'verbs-section.summary': 'I verbi fondamentali del francese al presente',
     'verbs-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
