@@ -401,7 +401,7 @@ export const app = defineMessages({
   pt: {
     'section.everyday-french': 'Francês do dia a dia',
     'section.verbs': 'Verbos',
-    everydayFrenchUnavailable: 'Esta secção está disponível se estiveres a aprender francês.',
+    everydayFrenchUnavailable: 'Esta secção está disponível se estiver a aprender francês.',
     'section.home': 'Início',
     'section.lessons': 'Histórico de lições',
     'section.practice': 'Lições descarregadas',

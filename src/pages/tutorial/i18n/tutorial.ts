@@ -366,7 +366,7 @@ export const tutorial = defineMessages({
     'home.step3':
       'Отвечайте хотя бы раз в день, чтобы не прервать 🔥 серию; 20 ответов — цель на день.',
     'home.tip1':
-      'Когда преподаватель пишет в уроке домашнее задание (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), на Главной появляется чек-лист и сколько осталось до урока. <btn>Повторить слова</btn>, <btn>Вставить слова</btn> и <btn>Проспрягать</btn> открывают упражнение к заданию, а когда оно закончено, галочка ставится сама.',
+      'Когда преподаватель пишет в уроке домашнее задание (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), на Главной появляется чек-лист с напоминанием, сколько осталось до следующего урока. <btn>Повторить слова</btn>, <btn>Вставить слова</btn> и <btn>Проспрягать</btn> открывают упражнение к заданию, а когда оно закончено, галочка ставится сама.',
     'home.tip2':
       'У письменного задания (<ex>5 phrases au passé composé</ex>, перевод, «опишите свой день») есть кнопка <btn>Написать</btn>: напишите ответ и нажмите <pbtn>Проверить</pbtn>. Claude исправит ошибки, коротко объяснит каждую, как репетитор, и скажет, выполнено ли задание. В пространстве урока <b>Письменное домашнее задание</b> показывает преподавателю исправленные ответы.',
     'home.tip3':
@@ -376,7 +376,7 @@ export const tutorial = defineMessages({
     'home.tip5':
       'За сутки до урока (если в документе указано его время) Главная предлагает <pbtn>Повторить перед уроком</pbtn>: раунд по словам прошлого урока и вашим сложным словам.',
     'home.tip6':
-      '<b>Кроссворд</b> на Главной собран из слов двух последних уроков. Подсказка — это перевод слова: нажмите на неё, чтобы перейти к слову, и вводите буквы; артикли и акценты не нужны, курсор переходит дальше сам. <btn>Проверить</btn> отмечает неверные буквы, <btn>Показать ответы</btn> заполняет сетку.',
+      '<b>Кроссворд</b> на Главной собран из слов двух последних уроков. Подсказка — это перевод слова: нажмите на неё, чтобы перейти к слову, и вводите буквы; артикли и диакритика не нужны, курсор переходит дальше сам. <btn>Проверить</btn> отмечает неверные буквы, <btn>Показать ответы</btn> заполняет сетку.',
     'home.mock': 'серия и цель дня на Главной',
 
     'lessons.title': 'История уроков',
@@ -449,7 +449,7 @@ export const tutorial = defineMessages({
     'my-words.title': 'Слова на изучении',
     'my-words.summary': 'Ваш личный список слов для повторения',
     'my-words.intro':
-      'Слова, отмеченные ☆, и слова, в которых вы ошиблись в любом упражнении. Число рядом с <b>Слова на изучении</b> в меню показывает, сколько их.',
+      'Слова, отмеченные ☆, и слова, в которых вы ошиблись в любом упражнении. Число рядом с разделом <b>Слова на изучении</b> в меню показывает, сколько их.',
     'my-words.step1': 'Тренируйте их теми же упражнениями, что и в уроке.',
     'my-words.step2':
       'Слово уходит из списка после <b>3 верных ответов подряд</b> в любом упражнении (<b>Знаю</b> на карточке тоже считается) или если снять с него ★. Точки рядом со словом, например ●●○, показывают, сколько уже пройдено; после ошибки счёт начинается заново.',
@@ -541,7 +541,7 @@ export const tutorial = defineMessages({
     'call.title': 'Пространство урока',
     'call.summary': 'Звонок, заметки и слова урока на одном экране',
     'call.intro':
-      'Открывается кнопкой <b>Пространство урока</b> в виджете следующего урока наверху, если в документе есть ссылка на Google Meet или Zoom. Для самого урока.',
+      'Открывается кнопкой <b>Пространство урока</b> в виджете следующего урока наверху, если в документе есть ссылка на Google Meet или Zoom. Создано для самого урока.',
     'call.step1':
       '<b>Google Meet</b>: рядом с заголовком откройте <btn>Google Meet ▾</btn> и нажмите <pbtn>Открыть звонок в маленьком окне</pbtn>. Meet нельзя встроить в другие сайты, поэтому он открывается маленьким окном сбоку экрана.',
     'call.step2':
@@ -635,7 +635,7 @@ export const tutorial = defineMessages({
     'header.intro':
       'La barre du haut est toujours là. Elle montre quel Google Doc l’application lit et quand il a été synchronisé, ainsi que le prochain cours et l’appel vidéo.',
     'header.step1':
-      '<b>↻</b> à côté du nom du document synchronise : il relit le document. Appuyez dessus quand le professeur a ajouté une leçon. Pendant un cours (« Cours en cours »), l’application le fait seule chaque minute.',
+      '<b>↻</b> à côté du nom du document synchronise : il relit le document. Appuyez dessus quand le professeur a ajouté une leçon. Pendant un cours (« Le cours a lieu »), l’application le fait seule chaque minute.',
     'header.step2':
       '<b>Prochain cours</b> affiche la date de la ligne la plus récente comme <ex>le cours prochain: 22.11.2026 18:00 de Paris</ex>. Une heure donnée pour une ville est convertie dans la vôtre. Une fois la date passée, il est écrit « pas encore confirmée ».',
     'header.step3':
@@ -1229,7 +1229,7 @@ export const tutorial = defineMessages({
     'header.intro':
       'La barra de arriba siempre está ahí. Muestra qué Google Doc lee la aplicación y cuándo se sincronizó por última vez, además de la próxima clase y la videollamada.',
     'header.step1':
-      '<b>↻</b> junto al nombre del documento sincroniza: vuelve a leer el documento. Púlsalo cuando el profesor añada una lección. Durante la clase («Clase en curso») la app lo hace sola cada minuto.',
+      '<b>↻</b> junto al nombre del documento sincroniza: vuelve a leer el documento. Púlsalo cuando el profesor añada una lección. Durante la clase («Clase en curso») la aplicación lo hace sola cada minuto.',
     'header.step2':
       '<b>Próxima clase</b> muestra la fecha de la línea más reciente como <ex>próxima clase: 22.11.2026 18:00 Madrid</ex>. Una hora indicada para una ciudad se convierte a la tuya. Cuando la fecha ha pasado, dice «aún sin confirmar».',
     'header.step3':
@@ -1484,10 +1484,10 @@ export const tutorial = defineMessages({
   pt: {
     'everyday-french.title': 'Francês do dia a dia',
     'everyday-french.summary': 'Pedir uma bebida',
-    'everyday-french.intro': 'Esta secção está disponível se estiveres a aprender francês.',
-    'everyday-french.step1': 'Abre «Francês do dia a dia» e escolhe «Commander une boisson».',
+    'everyday-french.intro': 'Esta secção está disponível se estiver a aprender francês.',
+    'everyday-french.step1': 'Abra «Francês do dia a dia» e escolha «Commander une boisson».',
     'everyday-french.step2':
-      'Lê as expressões úteis, abre um diálogo e alternem os papéis de cliente e de empregado de mesa.',
+      'Leia as expressões úteis, abra um diálogo e alternem os papéis de cliente e de empregado de mesa.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos essenciais do francês no presente',
     'verbs-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
@@ -1526,7 +1526,7 @@ export const tutorial = defineMessages({
     'header.intro':
       'A barra de cima está sempre lá. Mostra que Google Doc a aplicação lê e quando foi sincronizado pela última vez, além da próxima aula e da videochamada.',
     'header.step1':
-      '<b>↻</b> ao lado do nome do documento sincroniza: volta a ler o documento. Carregue nele depois de o professor acrescentar uma lição. Durante a aula («Aula a decorrer») a app fá-lo sozinha a cada minuto.',
+      '<b>↻</b> ao lado do nome do documento sincroniza: volta a ler o documento. Carregue nele depois de o professor acrescentar uma lição. Durante a aula («Aula a decorrer») a aplicação fá-lo sozinha a cada minuto.',
     'header.step2':
       '<b>Próxima aula</b> mostra a data da linha mais recente como <ex>próxima aula: 22.11.2026 18:00 Lisboa</ex>. Uma hora indicada para uma cidade é convertida para a sua. Quando a data já passou, diz «ainda por confirmar».',
     'header.step3':
@@ -1552,11 +1552,11 @@ export const tutorial = defineMessages({
     'home.step3':
       'Responda pelo menos uma vez por dia para manter a série 🔥; 20 respostas cumprem o objetivo do dia.',
     'home.tip1':
-      'Quando o professor escreve o trabalho de casa na lição (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), o Início mostra-o como uma lista para marcar, com o tempo que falta para a próxima aula. <btn>Praticar as palavras</btn>, <btn>Preencher as lacunas</btn> e <btn>Conjugar</btn> abrem o exercício da tarefa, e ao terminá-lo a tarefa fica marcada.',
+      'Quando o professor escreve os trabalhos de casa na lição (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), o Início mostra-os como uma lista para marcar, com o tempo que falta para a próxima aula. <btn>Praticar as palavras</btn>, <btn>Preencher as lacunas</btn> e <btn>Conjugar</btn> abrem o exercício da tarefa, e ao terminá-lo a tarefa fica marcada.',
     'home.tip2':
-      'Uma tarefa escrita (<ex>5 phrases au passé composé</ex>, uma tradução, «descreva o seu dia») tem <btn>Escrever</btn>: escreva a resposta e carregue em <pbtn>Verificar</pbtn>. O Claude corrige os erros, explica cada um como um explicador e diz se a resposta cumpre a tarefa. No espaço de aula, <b>Trabalho de casa escrito</b> mostra as respostas corrigidas ao professor.',
+      'Uma tarefa escrita (<ex>5 phrases au passé composé</ex>, uma tradução, «descreva o seu dia») tem <btn>Escrever</btn>: escreva a resposta e carregue em <pbtn>Verificar</pbtn>. O Claude corrige os erros, explica cada um como um explicador e diz se a resposta cumpre a tarefa. No espaço de aula, <b>Trabalhos de casa escritos</b> mostra as respostas corrigidas ao professor.',
     'home.tip3':
-      '<btn>Preparar o relatório</btn> por baixo do trabalho de casa (e no fim das Estatísticas) escreve um pequeno relatório para o professor: o trabalho feito, as respostas e os erros desde a aula, as suas respostas escritas corrigidas pelo Claude. Leia-o, altere-o se quiser, e <pbtn>Acrescentar ao documento</pbtn> coloca-o por baixo da lição.',
+      '<btn>Preparar o relatório</btn> por baixo dos trabalhos de casa (e no fim das Estatísticas) escreve um pequeno relatório para o professor: os trabalhos de casa feitos, as respostas e os erros desde a aula, as suas respostas escritas corrigidas pelo Claude. Leia-o, altere-o se quiser, e <pbtn>Acrescentar ao documento</pbtn> coloca-o por baixo da lição.',
     'home.tip4':
       'No dia de uma lição e no dia seguinte, o Início resume-a: «Hoje, lição 7: 12 palavras novas, 2 verbos», as palavras (primeiro as palavras-chave) e a gramática, com <pbtn>Começar a revisão</pbtn>. ✕ oculta o cartão.',
     'home.tip5':
@@ -1574,7 +1574,7 @@ export const tutorial = defineMessages({
     'lessons.step2':
       'Fique no separador <b>Palavras</b>. Todas as palavras estão marcadas; desmarque as que não quer ou use <b>Escolher todas</b>, <b>Limpar</b> e o filtro.',
     'lessons.step3':
-      'Comece um exercício na fila de botões: <pbtn>Teste</pbtn> <btn>Cartões</btn> <btn>Ligue as traduções</btn> <btn>Sinónimos e antónimos</btn> <btn>Preencha o espaço</btn> <btn>Ditado</btn>',
+      'Comece um exercício na fila de botões: <pbtn>Teste</pbtn> <btn>Cartões</btn> <btn>Ligue as traduções</btn> <btn>Sinónimos e antónimos</btn> <btn>Preencha a lacuna</btn> <btn>Ditado</btn>',
     'lessons.step4':
       'Carregue em 🔊 para ouvir uma palavra e em ☆ para a pôr nas <b>Palavras por aprender</b>. ✕ retira uma palavra da lista da lição e dos seus exercícios (uma que o Claude apanhou por engano); <b>Repor as palavras retiradas</b>, por baixo da lista, volta a pô-las.',
     'lessons.step5':
@@ -1723,11 +1723,11 @@ export const tutorial = defineMessages({
     'settings.step2':
       '<b>Interface</b>: o idioma da aplicação (inglês, russo, francês, alemão, espanhol, português, italiano) e o tema de cores: o do sistema, claro ou escuro.',
     'settings.step3':
-      '<b>Aprendizagem</b>: as línguas que aprende, cada uma com o seu nível e os tempos que os testes pedem; <btn>+ Adicionar uma língua</btn> acrescenta outra com as mesmas escolhas, e ✕ retira uma. Os exercícios, as Palavras por aprender, os Erros, as Estatísticas e as perguntas para debate mostram então só essas línguas, e o nível é usado por defeito nas perguntas para debate e em Preencha o espaço.',
+      '<b>Aprendizagem</b>: as línguas que aprende, cada uma com o seu nível e os tempos que os testes pedem; <btn>+ Adicionar uma língua</btn> acrescenta outra com as mesmas escolhas, e ✕ retira uma. Os exercícios, as Palavras por aprender, os Erros, as Estatísticas e as perguntas para debate mostram então só essas línguas, e o nível é usado por defeito nas perguntas para debate e em Preencha a lacuna.',
     'settings.step4':
       'Também lá estão: as secções que o menu mostra, os separadores que a página de uma lição mostra e, no fim, o documento das lições.',
     'settings.tip1':
-      '«Idioma das traduções» define o idioma em que o Claude escreve as traduções, independentemente do idioma da interface; uma lição volta a ser preparada nesse idioma quando a abre.',
+      '«Idioma das traduções» define o idioma em que o Claude escreve as traduções, independentemente do idioma da interface; uma lição volta a ser preparada nesse idioma quando a abrir.',
     'call.title': 'Espaço de aula',
     'call.summary': 'A chamada, as notas e as palavras da lição num só ecrã',
     'call.intro':
@@ -1743,7 +1743,7 @@ export const tutorial = defineMessages({
     'call.step5':
       '<pbtn>Abrir o quadro</pbtn> por baixo das notas: escreva, desenhe e cole imagens. Com a partilha em direto configurada, o professor e o aluno desenham ao mesmo tempo no mesmo quadro e veem o ponteiro um do outro; caso contrário, partilhe o ecrã na chamada. <b>Ecrã inteiro</b> e <b>Guardar como imagem</b> estão por cima.',
     'call.step6':
-      'No separador <b>Aquecimento e jogos</b>, carregue em <pbtn>Começar o aquecimento</pbtn> no início da aula: cerca de 5 minutos de perguntas sobre a lição anterior e sobre os erros do aluno desde então. No fim, <b>Não ficou</b> mostra ao professor todas as respostas erradas. Faça-o no dispositivo do aluno, onde os erros ficam guardados, e partilhe o ecrã.',
+      'No separador <b>Aquecimento e jogos</b>, carregue em <pbtn>Começar o aquecimento</pbtn> no início da aula: cerca de 5 minutos de perguntas sobre a lição anterior e sobre os erros do aluno desde então. No fim, <b>Não ficou retido</b> mostra ao professor todas as respostas erradas. Faça-o no dispositivo do aluno, onde os erros ficam guardados, e partilhe o ecrã.',
     'call.step7':
       'No mesmo separador, carregue em <pbtn>Jogar</pbtn> em <b>Jogo de perguntas</b>: 10 perguntas sobre as palavras da lição, 15 segundos cada, e uma resposta certa rápida vale mais. Joguem no ecrã partilhado; as melhores rondas vão para a tabela <b>Recordes</b>.',
     'call.tip3':
@@ -1753,11 +1753,11 @@ export const tutorial = defineMessages({
     'call.tip5':
       'Carregue no título de um cartão para o recolher; um cartão recolhido fica assim neste dispositivo até o voltar a abrir. Uma chamada ou o quadro num cartão recolhido continuam a funcionar.',
     'call.tip6':
-      'Os cartões por baixo da chamada estão em dois separadores: <b>Aula</b> («Criar um exercício», o trabalho de casa escrito, as palavras da lição, o manual) e <b>Aquecimento e jogos</b> (o aquecimento, o jogo de perguntas e «Uma pergunta para debate», como na sua própria página). A chamada continua seja qual for o separador aberto, e a aplicação lembra-se do separador.',
+      'Os cartões por baixo da chamada estão em dois separadores: <b>Aula</b> («Criar um exercício», os trabalhos de casa escritos, as palavras da lição, o manual) e <b>Aquecimento e jogos</b> (o aquecimento, o jogo de perguntas e «Uma pergunta para debate», como na sua própria página). A chamada continua seja qual for o separador aberto, e a aplicação lembra-se do separador.',
     'call.tip7':
       '<b>Trabalhos de casa</b> no fim: escreva as tarefas uma por linha durante a aula; depois, <pbtn>Acrescentar por baixo de Leçon 7</pbtn> põe-nas por baixo dessa lição, e o aluno vê-as no Início como lista.',
     'call.tip8':
-      'Em <b>Criar um exercício</b>, o Claude escreve uma ronda que o aluno faz no momento. Escreva um tema de gramática e/ou marque as palavras da lição, escolha o nível e o número de perguntas. Na ronda é preciso escolher a resposta, preencher o espaço e traduzir, e cada resposta é verificada e explicada.',
+      'Em <b>Criar um exercício</b>, o Claude escreve uma ronda que o aluno faz no momento. Escreva um tema de gramática e/ou marque as palavras da lição, escolha o nível e o número de perguntas. Na ronda é preciso escolher a resposta, preencher a lacuna e traduzir, e cada resposta é verificada e explicada.',
     'call.tip1':
       'As notas ficam guardadas neste dispositivo para cada dia, por isso fechar a página não faz perder nada.',
     'call.tip2':
@@ -1851,7 +1851,7 @@ export const tutorial = defineMessages({
     'home.tip1':
       'Quando l’insegnante scrive i compiti nella lezione (<ex>Devoirs: verbes être, avoir — présent; mots de la leçon 5; 5 phrases au passé composé</ex>), la Home li mostra come lista da spuntare, con il tempo che manca alla prossima lezione. <btn>Ripassa le parole</btn>, <btn>Riempi gli spazi</btn> e <btn>Coniuga</btn> aprono l’esercizio del compito, e finirlo lo spunta.',
     'home.tip2':
-      'Un compito scritto (<ex>5 phrases au passé composé</ex>, una traduzione, «descrivi la tua giornata») ha <btn>Scrivi</btn>: scrivi la risposta e premi <pbtn>Controlla</pbtn>. Claude corregge gli errori, spiega ognuno come un insegnante privato e dice se la risposta fa ciò che chiede il compito. Nello spazio lezione, <b>Compiti scritti</b> mostra all’insegnante le risposte corrette.',
+      'Un compito scritto (<ex>5 phrases au passé composé</ex>, una traduzione, «descrivi la tua giornata») ha <btn>Scrivi</btn>: scrivi la risposta e premi <pbtn>Controlla</pbtn>. Claude corregge gli errori, spiega ognuno come un insegnante privato e dice se la risposta rispetta la consegna. Nello spazio lezione, <b>Compiti scritti</b> mostra all’insegnante le risposte corrette.',
     'home.tip3':
       '<btn>Prepara il resoconto</btn> sotto i compiti (e in fondo alle Statistiche) scrive un breve resoconto per l’insegnante: i compiti fatti, le risposte e gli errori dalla lezione, le tue risposte scritte corrette da Claude. Leggilo, cambialo se vuoi, e <pbtn>Aggiungi al documento</pbtn> lo mette sotto la lezione.',
     'home.tip4':
@@ -2041,7 +2041,7 @@ export const tutorial = defineMessages({
     'call.step5':
       '<pbtn>Apri la lavagna</pbtn> sotto gli appunti: scrivi, disegna e incolla immagini. Con la condivisione in diretta configurata, insegnante e studente disegnano insieme sulla stessa lavagna e vedono il puntatore dell’altro; altrimenti condividi lo schermo nella chiamata. <b>Schermo intero</b> e <b>Salva come immagine</b> sono sopra.',
     'call.step6':
-      'Nella scheda <b>Riscaldamento e giochi</b>, premi <pbtn>Inizia il riscaldamento</pbtn> all’inizio della lezione: circa 5 minuti di domande sulla lezione precedente e sugli errori dello studente da allora. Alla fine, <b>Non è rimasto</b> mostra all’insegnante tutte le risposte sbagliate. Fatelo sul dispositivo dello studente, dove sono salvati gli errori, e condividete lo schermo.',
+      'Nella scheda <b>Riscaldamento e giochi</b>, premi <pbtn>Inizia il riscaldamento</pbtn> all’inizio della lezione: circa 5 minuti di domande sulla lezione precedente e sugli errori dello studente da allora. Alla fine, <b>Non si è fissato</b> mostra all’insegnante tutte le risposte sbagliate. Fatelo sul dispositivo dello studente, dove sono salvati gli errori, e condividete lo schermo.',
     'call.step7':
       'Nella stessa scheda, premi <pbtn>Gioca</pbtn> in <b>Gioco a quiz</b>: 10 domande sulle parole della lezione, 15 secondi ciascuna, e una risposta giusta veloce vale di più. Giocate sullo schermo condiviso; i giri migliori finiscono nella tabella <b>Record</b>.',
     'call.tip3':

@@ -179,7 +179,7 @@ export const common = defineMessages({
       other: 'Готовлю ещё {count} урока. Их слова появятся здесь по мере готовности.',
     },
     failedLessons: {
-      one: '{count} урок не удалось подготовить. Откройте «Историю уроков», чтобы попробовать ещё раз.',
+      one: '{count} урок не удалось подготовить. Откройте его в «Истории уроков», чтобы попробовать ещё раз.',
       few: '{count} урока не удалось подготовить. Откройте их в «Истории уроков», чтобы попробовать ещё раз.',
       many: '{count} уроков не удалось подготовить. Откройте их в «Истории уроков», чтобы попробовать ещё раз.',
       other:
@@ -240,7 +240,7 @@ export const common = defineMessages({
     badRoom: 'Неверная комната звонка. Перезагрузите страницу и попробуйте ещё раз.',
     feedbackOff: 'Обратная связь ещё не настроена на сервере (TELEGRAM_BOT_TOKEN, см. README).',
     claudeOff: 'Claude ещё не настроен на сервере (ANTHROPIC_API_KEY, см. README).',
-    speechOff: 'Серверный синтез речи ещё не настроен на сервере (GOOGLE_TTS_API_KEY, см. README).',
+    speechOff: 'Синтез речи ещё не настроен на этом сервере (GOOGLE_TTS_API_KEY, см. README).',
     speechUnavailable: 'Сейчас не удалось синтезировать речь. Попробуйте ещё раз чуть позже.',
     deliveryFailed: 'Сообщение не удалось доставить. Попробуйте позже.',
     docWriterMissing:
@@ -366,7 +366,7 @@ export const common = defineMessages({
       'L’envoi d’avis n’est pas encore configuré sur ce serveur (TELEGRAM_BOT_TOKEN, voir README).',
     claudeOff: 'Claude n’est pas encore configuré sur ce serveur (ANTHROPIC_API_KEY, voir README).',
     speechOff:
-      'La synthèse vocale du serveur n’est pas encore configurée sur ce serveur (GOOGLE_TTS_API_KEY, voir README).',
+      'La synthèse vocale n’est pas encore configurée sur ce serveur (GOOGLE_TTS_API_KEY, voir README).',
     speechUnavailable:
       'Impossible de synthétiser la voix pour le moment. Réessayez dans un instant.',
     deliveryFailed: 'Le message n’a pas pu être envoyé. Réessayez plus tard.',
@@ -493,7 +493,7 @@ export const common = defineMessages({
     claudeOff:
       'Claude ist auf diesem Server noch nicht eingerichtet (ANTHROPIC_API_KEY, siehe README).',
     speechOff:
-      'Die serverseitige Sprachausgabe ist auf diesem Server noch nicht eingerichtet (GOOGLE_TTS_API_KEY, siehe README).',
+      'Die Sprachausgabe ist auf diesem Server noch nicht eingerichtet (GOOGLE_TTS_API_KEY, siehe README).',
     speechUnavailable:
       'Die Sprachausgabe konnte gerade nicht erzeugt werden. Versuch es gleich nochmal.',
     deliveryFailed: 'Die Nachricht konnte nicht zugestellt werden. Versuch es später nochmal.',
@@ -620,7 +620,7 @@ export const common = defineMessages({
       'Enviar comentarios aún no está configurado en este servidor (TELEGRAM_BOT_TOKEN, ver README).',
     claudeOff: 'Claude aún no está configurado en este servidor (ANTHROPIC_API_KEY, ver README).',
     speechOff:
-      'La síntesis de voz del servidor aún no está configurada en este servidor (GOOGLE_TTS_API_KEY, ver README).',
+      'La síntesis de voz aún no está configurada en este servidor (GOOGLE_TTS_API_KEY, ver README).',
     speechUnavailable:
       'No se ha podido sintetizar la voz ahora mismo. Inténtalo de nuevo en un momento.',
     deliveryFailed: 'No se pudo entregar el mensaje. Inténtalo más tarde.',
@@ -747,7 +747,7 @@ export const common = defineMessages({
     claudeOff:
       'O Claude ainda não está configurado neste servidor (ANTHROPIC_API_KEY, ver README).',
     speechOff:
-      'A síntese de voz no servidor ainda não está configurada neste servidor (GOOGLE_TTS_API_KEY, ver README).',
+      'A síntese de voz ainda não está configurada neste servidor (GOOGLE_TTS_API_KEY, ver README).',
     speechUnavailable:
       'Não foi possível sintetizar a voz neste momento. Tente de novo daqui a pouco.',
     deliveryFailed: 'Não foi possível entregar a mensagem. Tente mais tarde.',
@@ -872,7 +872,7 @@ export const common = defineMessages({
       'Il feedback non è ancora configurato su questo server (TELEGRAM_BOT_TOKEN, vedi README).',
     claudeOff: 'Claude non è ancora configurato su questo server (ANTHROPIC_API_KEY, vedi README).',
     speechOff:
-      'La sintesi vocale sul server non è ancora configurata su questo server (GOOGLE_TTS_API_KEY, vedi README).',
+      'La sintesi vocale non è ancora configurata su questo server (GOOGLE_TTS_API_KEY, vedi README).',
     speechUnavailable:
       'Impossibile sintetizzare la voce in questo momento. Riprova tra un momento.',
     deliveryFailed: 'Impossibile consegnare il messaggio. Riprova più tardi.',

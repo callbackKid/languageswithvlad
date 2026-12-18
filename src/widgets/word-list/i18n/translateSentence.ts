@@ -16,7 +16,7 @@ export const translateSentenceText = defineMessages({
   ru: {
     instruction: 'Переведите предложение.',
     yourTranslation: 'Ваш перевод',
-    placeholder: 'Напишите ваш перевод…',
+    placeholder: 'Напишите свой перевод…',
     checking: 'Проверяю…',
     showAnswer: 'Показать ответ',
     hintLabel: 'Подсказка:',

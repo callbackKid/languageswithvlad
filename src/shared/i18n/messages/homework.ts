@@ -434,7 +434,7 @@ export const homework = defineMessages({
     checking: 'Claude sta leggendo il tuo testo…',
     corrected: 'Versione corretta',
     mistakesTitle: { one: '{count} errore', other: '{count} errori' },
-    noMistakes: 'Nessun errore. Bravo!',
+    noMistakes: 'Nessun errore. Ben fatto!',
     checkFailed: 'Impossibile controllare il testo. Riprova.',
     editedSinceCheck: 'Il testo è cambiato da questo controllo.',
     writtenTitle: 'Compiti scritti',

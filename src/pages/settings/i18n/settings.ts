@@ -386,7 +386,7 @@ export const settingsText = defineMessages({
     tensesByLevel: 'Voltar aos tempos de {level}',
     level: 'Nível',
     levelsHint:
-      'A0 do zero · A1–A2 básico · B1–B2 independente · C1–C2 avançado. O nível é usado por defeito nas perguntas para debate e nas frases de Preencha o espaço.',
+      'A0 do zero · A1–A2 básico · B1–B2 independente · C1–C2 avançado. O nível é usado por defeito nas perguntas para debate e nas frases de Preencha a lacuna.',
     dailyGoal: 'Objetivo diário',
     goalValue: { one: '{count} resposta', other: '{count} respostas' },
     speechSpeed: 'Velocidade da voz 🔊',
@@ -402,7 +402,7 @@ export const settingsText = defineMessages({
     openSettings: 'Definições',
     teacher: 'Professor',
     teacherHint:
-      'As ferramentas do professor («Trabalho de casa a partir desta lição») são só para o professor. Introduza o código do professor uma vez no seu próprio dispositivo.',
+      'As ferramentas do professor («Trabalhos de casa a partir desta lição») são só para o professor. Introduza o código do professor uma vez no seu próprio dispositivo.',
     teacherCode: 'Código do professor',
     teacherTurnOn: 'Ativar as ferramentas do professor',
     teacherOn: 'As ferramentas do professor estão ativadas neste dispositivo.',
