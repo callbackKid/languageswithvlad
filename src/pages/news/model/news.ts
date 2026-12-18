@@ -50,6 +50,23 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        text: {
+          en: 'Clearer, more natural voices: every 🔊 button, Listen read-through and read-aloud exercise now uses high-quality studio voices across all languages — including on phones in silent mode — and caches each phrase so it replays instantly.',
+          ru: 'Более чистые и естественные голоса: каждая кнопка 🔊, режим «Прослушивание» и упражнения с озвучкой теперь используют качественные студийные голоса для всех языков — в том числе на телефонах в беззвучном режиме — и кэшируют каждую фразу для мгновенного повторного воспроизведения.',
+          fr: 'Des voix plus claires et plus naturelles : chaque bouton 🔊, le mode « Écoute » et les exercices audio utilisent désormais des voix de studio de haute qualité dans toutes les langues — même sur téléphone en mode silencieux — et mettent chaque phrase en cache pour la rejouer instantanément.',
+          de: 'Klarere, natürlichere Stimmen: Jeder 🔊-Button, das Anhören und alle Vorleseübungen nutzen jetzt hochwertige Studiostimmen in allen Sprachen — auch auf dem Handy im Lautlos-Modus — und speichern jede Phrase im Cache, damit sie sofort erneut abgespielt wird.',
+          es: 'Voces más claras y naturales: cada botón 🔊, el modo «Escuchar» y los ejercicios con audio usan ahora voces de estudio de alta calidad en todos los idiomas — incluso en el móvil en modo silencio — y guardan cada frase en caché para repetirla al instante.',
+          pt: 'Vozes mais claras e naturais: cada botão 🔊, o modo «Ouvir» e os exercícios com áudio usam agora vozes de estúdio de alta qualidade em todas as línguas — mesmo no telemóvel em modo silencioso — e guardam cada frase em cache para a repetir de imediato.',
+          it: 'Voci più chiare e naturali: ogni pulsante 🔊, la modalità «Ascolta» e gli esercizi con lettura ad alta voce ora usano voci da studio di alta qualità in tutte le lingue — anche sul telefono in modalità silenziosa — e salvano in cache ogni frase per riprodurla subito.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-17',
+    items: [
+      {
         kind: 'new',
         languages: ['fr'],
         text: {
