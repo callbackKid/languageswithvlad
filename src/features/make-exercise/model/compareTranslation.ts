@@ -1,3 +1,5 @@
+import { grade } from '@/shared/lib/grade';
+
 export type WordStatus = 'ok' | 'accent' | 'bad' | 'missing' | 'neutral';
 
 export type DiffToken = {
@@ -7,25 +9,10 @@ export type DiffToken = {
 
 type IndexedWord = {
   raw: string;
-  norm: string;
-  stripped: string;
+  hasLetters: boolean;
 };
 
-const normalizeToken = (token: string) =>
-  token
-    .normalize('NFC')
-    .toLowerCase()
-    .replace(/[’‘`ʼ]/g, "'")
-    .replace(/\p{Cf}/gu, '')
-    .replace(/[^\p{L}\p{M}\p{N}'-]/gu, '');
-
-const stripToken = (token: string) =>
-  token
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/œ/g, 'oe')
-    .replace(/æ/g, 'ae')
-    .replace(/ß/g, 'ss');
+const HAS_WORD_CHARS = /[\p{L}\p{N}]/u;
 
 // "allé(e)s" → allés, allées: expand optional parenthetical parts like grade.ts does.
 const expandVariants = (answer: string): string[] => {
@@ -43,10 +30,7 @@ const toWords = (text: string): IndexedWord[] =>
     .trim()
     .split(/\s+/)
     .filter(Boolean)
-    .map((raw) => {
-      const norm = normalizeToken(raw);
-      return { raw, norm, stripped: stripToken(norm) };
-    });
+    .map((raw) => ({ raw, hasLetters: HAS_WORD_CHARS.test(raw) }));
 
 const alignToTarget = (
   rawTokens: IndexedWord[],
@@ -56,7 +40,7 @@ const alignToTarget = (
   const studentIndices: number[] = [];
   const studentWords: IndexedWord[] = [];
   rawTokens.forEach((token, idx) => {
-    if (token.norm) {
+    if (token.hasLetters) {
       studentIndices.push(idx);
       studentWords.push(token);
     }
@@ -69,10 +53,11 @@ const alignToTarget = (
   );
 
   const matchWeight = (student: IndexedWord, target: IndexedWord): number => {
-    if (student.norm === target.norm) {
+    const result = grade(student.raw, target.raw);
+    if (result === 'ok') {
       return 3;
     }
-    if (student.stripped === target.stripped) {
+    if (result === 'accent') {
       return 2;
     }
     return 0;
@@ -115,7 +100,7 @@ const alignToTarget = (
     }
   }
 
-  const statuses: WordStatus[] = rawTokens.map((token) => (token.norm ? 'bad' : 'neutral'));
+  const statuses: WordStatus[] = rawTokens.map((token) => (token.hasLetters ? 'bad' : 'neutral'));
   for (const matched of matches) {
     const rawIdx = studentIndices[matched.studentPos];
     if (rawIdx !== undefined) {
@@ -176,14 +161,14 @@ const alignToTarget = (
 /** Word-by-word comparison of a student's translation against the closest accepted answer:
     green for matching words, amber for accent-only differences, red for wrong/extra words,
     and "…" where words were left out. */
-export const compareTranslation = (input: string, answers: string[]): DiffToken[] => {
+export const diffTranslation = (input: string, answers: string[]): DiffToken[] => {
   const rawTokens = toWords(input);
   if (!rawTokens.length) {
     return [];
   }
   const candidates = answers
     .flatMap(expandVariants)
-    .map((variant) => toWords(variant).filter((word) => word.norm));
+    .map((variant) => toWords(variant).filter((word) => word.hasLetters));
   let best: { tokens: DiffToken[]; score: number; errors: number } | null = null;
   for (const target of candidates) {
     if (!target.length) {

@@ -22,7 +22,7 @@ export type AttemptState = {
   failedTries: number;
 };
 
-/** Loads a round of sentences to translate and manages checking, hints and progress for each one. */
+// Loads a round of sentences to translate and manages checking, hints and progress for each one.
 export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
   const startingWords = useRef(words).current;
   const language = startingWords[0]?.language ?? 'fr';

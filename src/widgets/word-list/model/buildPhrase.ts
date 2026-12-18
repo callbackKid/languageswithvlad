@@ -112,7 +112,7 @@ export type PhraseLists = {
   bank: PhraseToken[];
 };
 
-/** Pure state update for moving or reordering a chip between the word bank and the answer zone. */
+// Pure state update for moving or reordering a chip between the word bank and the answer zone.
 export const moveChip = (
   lists: PhraseLists,
   chipId: string,

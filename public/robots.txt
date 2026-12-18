@@ -3,6 +3,8 @@ Allow: /level-test
 Disallow: /api/
 Disallow: /lessons
 Disallow: /all-lessons
+Disallow: /everyday-french
+Disallow: /verbs
 Disallow: /document
 Disallow: /my-words
 Disallow: /mistakes

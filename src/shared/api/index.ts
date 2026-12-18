@@ -110,6 +110,8 @@ const ERROR_TEXTS: Record<string, CommonKey> = {
   claude_busy: 'busy',
   claude_unreadable: 'unreadable',
   claude_failed: 'somethingWrong',
+  speech_off: 'speechOff',
+  speech_failed: 'speechUnavailable',
   too_many: 'tooMany',
   server_error: 'somethingWrong',
 };

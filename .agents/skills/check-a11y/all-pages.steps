@@ -28,6 +28,21 @@ click tab /^Original/
 a11y lesson-original
 nav /all-lessons
 a11y all-lessons
+nav /everyday-french
+wait-for h1
+a11y everyday-french
+nav /everyday-french/commander-une-boisson
+wait-text Les mots utiles
+a11y everyday-french-drink
+nav /verbs
+wait-for h1
+a11y verbs
+nav /verbs/aller
+wait-text Present tense
+a11y verbs-aller
+nav /verbs/premier-groupe
+wait-text Comment les conjuguer au présent
+a11y verbs-premier-groupe
 nav /discuss
 wait-for h1
 a11y discuss

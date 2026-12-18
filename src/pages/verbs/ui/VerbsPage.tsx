@@ -21,7 +21,7 @@ const VerbsPage: FC = () => {
   if (!isStudied('fr', settings)) {
     return (
       <>
-        <PageHead title={title} />
+        <PageHead title={title} guide="verbs-section" />
         <p role="status">{t('everydayFrenchUnavailable')}</p>
       </>
     );

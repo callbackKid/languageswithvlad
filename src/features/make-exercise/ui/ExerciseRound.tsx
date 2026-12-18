@@ -8,7 +8,7 @@ import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
 
 import { makeExerciseText } from '../i18n/makeExercise';
-import { type DiffToken, compareTranslation } from '../model/compareTranslation';
+import { type DiffToken, diffTranslation } from '../model/compareTranslation';
 import { type ExerciseQuestion, type MadeExercise } from '../model/types';
 import styles from './MakeExercise.module.css';
 
@@ -140,7 +140,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
 
   const diffTokens: DiffToken[] =
     isTranslate && checkedText !== null
-      ? compareTranslation(checkedText, [question.answer, ...question.accept])
+      ? diffTranslation(checkedText, [question.answer, ...question.accept])
       : [];
 
   let finishedFeedback = null;

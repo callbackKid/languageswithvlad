@@ -60,6 +60,21 @@ shot listen
 nav /all-lessons
 shot all-lessons
 ---
+nav /everyday-french
+shot everyday-french
+nav /everyday-french/commander-une-boisson
+wait-text Les mots utiles
+shot everyday-french-drink
+---
+nav /verbs
+shot verbs
+nav /verbs/aller
+wait-text Present tense
+shot verbs-aller
+nav /verbs/premier-groupe
+wait-text Comment les conjuguer au présent
+shot verbs-premier-groupe
+---
 nav /discuss
 shot discuss
 ---

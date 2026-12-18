@@ -24,7 +24,7 @@ const EverydayFrench: FC = () => {
   if (!isStudied('fr', settings)) {
     return (
       <>
-        <PageHead title={title} />
+        <PageHead title={title} guide="everyday-french" />
         <p role="status">{t('everydayFrenchUnavailable')}</p>
       </>
     );

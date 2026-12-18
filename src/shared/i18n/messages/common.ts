@@ -105,6 +105,8 @@ export const common = defineMessages({
     badRoom: 'This call room isn’t valid. Reload the page and try again.',
     feedbackOff: 'Feedback isn’t set up on this server yet (TELEGRAM_BOT_TOKEN, see README).',
     claudeOff: 'Claude isn’t set up on this server yet (ANTHROPIC_API_KEY, see README).',
+    speechOff: 'Server speech isn’t set up on this server yet (GOOGLE_TTS_API_KEY, see README).',
+    speechUnavailable: 'Couldn’t synthesise speech right now. Try again in a moment.',
     deliveryFailed: 'The message couldn’t be delivered. Try again later.',
     // adding to the Google Doc
     docWriterMissing:
@@ -238,6 +240,8 @@ export const common = defineMessages({
     badRoom: 'Неверная комната звонка. Перезагрузите страницу и попробуйте ещё раз.',
     feedbackOff: 'Обратная связь ещё не настроена на сервере (TELEGRAM_BOT_TOKEN, см. README).',
     claudeOff: 'Claude ещё не настроен на сервере (ANTHROPIC_API_KEY, см. README).',
+    speechOff: 'Серверный синтез речи ещё не настроен на сервере (GOOGLE_TTS_API_KEY, см. README).',
+    speechUnavailable: 'Сейчас не удалось синтезировать речь. Попробуйте ещё раз чуть позже.',
     deliveryFailed: 'Сообщение не удалось доставить. Попробуйте позже.',
     docWriterMissing:
       'Добавление в Google-документ ещё не настроено на сервере (GOOGLE_SERVICE_ACCOUNT, см. README).',
@@ -361,6 +365,10 @@ export const common = defineMessages({
     feedbackOff:
       'L’envoi d’avis n’est pas encore configuré sur ce serveur (TELEGRAM_BOT_TOKEN, voir README).',
     claudeOff: 'Claude n’est pas encore configuré sur ce serveur (ANTHROPIC_API_KEY, voir README).',
+    speechOff:
+      'La synthèse vocale du serveur n’est pas encore configurée sur ce serveur (GOOGLE_TTS_API_KEY, voir README).',
+    speechUnavailable:
+      'Impossible de synthétiser la voix pour le moment. Réessayez dans un instant.',
     deliveryFailed: 'Le message n’a pas pu être envoyé. Réessayez plus tard.',
     docWriterMissing:
       'L’ajout au Google Doc n’est pas encore configuré sur le serveur (GOOGLE_SERVICE_ACCOUNT, voir README).',
@@ -484,6 +492,10 @@ export const common = defineMessages({
       'Feedback ist auf diesem Server noch nicht eingerichtet (TELEGRAM_BOT_TOKEN, siehe README).',
     claudeOff:
       'Claude ist auf diesem Server noch nicht eingerichtet (ANTHROPIC_API_KEY, siehe README).',
+    speechOff:
+      'Die serverseitige Sprachausgabe ist auf diesem Server noch nicht eingerichtet (GOOGLE_TTS_API_KEY, siehe README).',
+    speechUnavailable:
+      'Die Sprachausgabe konnte gerade nicht erzeugt werden. Versuch es gleich nochmal.',
     deliveryFailed: 'Die Nachricht konnte nicht zugestellt werden. Versuch es später nochmal.',
     docWriterMissing:
       'Das Hinzufügen zum Google-Dokument ist auf dem Server noch nicht eingerichtet (GOOGLE_SERVICE_ACCOUNT, siehe README).',
@@ -607,6 +619,10 @@ export const common = defineMessages({
     feedbackOff:
       'Enviar comentarios aún no está configurado en este servidor (TELEGRAM_BOT_TOKEN, ver README).',
     claudeOff: 'Claude aún no está configurado en este servidor (ANTHROPIC_API_KEY, ver README).',
+    speechOff:
+      'La síntesis de voz del servidor aún no está configurada en este servidor (GOOGLE_TTS_API_KEY, ver README).',
+    speechUnavailable:
+      'No se ha podido sintetizar la voz ahora mismo. Inténtalo de nuevo en un momento.',
     deliveryFailed: 'No se pudo entregar el mensaje. Inténtalo más tarde.',
     docWriterMissing:
       'Añadir al Google Doc aún no está configurado en el servidor (GOOGLE_SERVICE_ACCOUNT, ver README).',
@@ -730,6 +746,10 @@ export const common = defineMessages({
       'Enviar comentários ainda não está configurado neste servidor (TELEGRAM_BOT_TOKEN, ver README).',
     claudeOff:
       'O Claude ainda não está configurado neste servidor (ANTHROPIC_API_KEY, ver README).',
+    speechOff:
+      'A síntese de voz no servidor ainda não está configurada neste servidor (GOOGLE_TTS_API_KEY, ver README).',
+    speechUnavailable:
+      'Não foi possível sintetizar a voz neste momento. Tente de novo daqui a pouco.',
     deliveryFailed: 'Não foi possível entregar a mensagem. Tente mais tarde.',
     docWriterMissing:
       'Acrescentar ao Google Doc ainda não está configurado no servidor (GOOGLE_SERVICE_ACCOUNT, ver README).',
@@ -851,6 +871,10 @@ export const common = defineMessages({
     feedbackOff:
       'Il feedback non è ancora configurato su questo server (TELEGRAM_BOT_TOKEN, vedi README).',
     claudeOff: 'Claude non è ancora configurato su questo server (ANTHROPIC_API_KEY, vedi README).',
+    speechOff:
+      'La sintesi vocale sul server non è ancora configurata su questo server (GOOGLE_TTS_API_KEY, vedi README).',
+    speechUnavailable:
+      'Impossibile sintetizzare la voce in questo momento. Riprova tra un momento.',
     deliveryFailed: 'Impossibile consegnare il messaggio. Riprova più tardi.',
     docWriterMissing:
       'L’aggiunta al Google Doc non è ancora configurata sul server (GOOGLE_SERVICE_ACCOUNT, vedi README).',

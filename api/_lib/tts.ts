@@ -82,7 +82,7 @@ export const asSpeechSpeed = (value: unknown): SpeechSpeed => {
   return 'normal';
 };
 
-/** Synthesizes spoken MP3 audio for one word or short phrase using Google Cloud WaveNet. */
+// Synthesizes spoken MP3 audio for one word or short phrase using Google Cloud WaveNet.
 export const synthesizeSpeech = async (
   spoken: string,
   language: SpeechLanguage,

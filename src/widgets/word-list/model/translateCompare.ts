@@ -26,7 +26,7 @@ export const splitWords = (text: string): string[] =>
 // An elided word is written against the next one, without a space.
 export const joinsNext = (word: string): boolean => word.endsWith("'");
 
-const gradeWord = (typed: string, expected: string): WordGrade => {
+const gradeToken = (typed: string, expected: string): WordGrade => {
   const result = grade(typed, expected);
   return result === 'ok' || result === 'accent' ? result : 'bad';
 };
@@ -37,7 +37,7 @@ const align = (typed: string[], expected: string[]): { cost: number; marks: Word
   const costs = new Array<number>((typed.length + 1) * columns).fill(0);
   const costAt = (row: number, column: number) => costs[row * columns + column] ?? 0;
   const gradeAt = (row: number, column: number) =>
-    gradeWord(typed[row - 1] ?? '', expected[column - 1] ?? '');
+    gradeToken(typed[row - 1] ?? '', expected[column - 1] ?? '');
   for (let row = 0; row <= typed.length; row++) {
     for (let column = 0; column <= expected.length; column++) {
       let best = (row + column) * GAP_COST;

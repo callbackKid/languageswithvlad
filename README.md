@@ -232,23 +232,25 @@ During local development without Supabase, two tabs of the same browser share th
 
 Every section has its own address, so links can be shared and the browser’s Back button works.
 
-| Page                      | Address                                                   |
-| ------------------------- | --------------------------------------------------------- |
-| Home                      | `/`                                                       |
-| Lesson history            | `/lessons` (newest), `/lessons/2026-11-12_7` (one lesson) |
-| Downloaded lessons        | `/all-lessons` (a tab of Lesson history)                  |
-| A question for discussion | `/discuss`                                                |
-| Level test                | `/level-test` (also works standalone without a document)  |
-| Document                  | `/document`                                               |
-| Words to learn            | `/my-words`                                               |
-| Mistakes                  | `/mistakes`                                               |
-| Stats                     | `/stats`                                                  |
-| Text analysis             | `/text`                                                   |
-| Photo parsing             | `/photo`                                                  |
-| Tutorial                  | `/tutorial`                                               |
-| News                      | `/news`                                                   |
-| Settings                  | `/settings`                                               |
-| Lesson space              | `/call` (opened by **Lesson space**, not in the menu)     |
+| Page                      | Address                                                                                   |
+| ------------------------- | ----------------------------------------------------------------------------------------- |
+| Home                      | `/`                                                                                       |
+| Lesson history            | `/lessons` (newest), `/lessons/2026-11-12_7` (one lesson)                                 |
+| Downloaded lessons        | `/all-lessons` (a tab of Lesson history)                                                  |
+| Everyday French           | `/everyday-french`, `/everyday-french/commander-une-boisson` (French café lesson)         |
+| Verbs                     | `/verbs`, `/verbs/aller`… (core French verbs in the present tense and built-in exercises) |
+| A question for discussion | `/discuss`                                                                                |
+| Level test                | `/level-test` (also works standalone without a document)                                  |
+| Document                  | `/document`                                                                               |
+| Words to learn            | `/my-words`                                                                               |
+| Mistakes                  | `/mistakes`                                                                               |
+| Stats                     | `/stats`                                                                                  |
+| Text analysis             | `/text`                                                                                   |
+| Photo parsing             | `/photo`                                                                                  |
+| Tutorial                  | `/tutorial`                                                                               |
+| News                      | `/news`                                                                                   |
+| Settings                  | `/settings`                                                                               |
+| Lesson space              | `/call` (opened by **Lesson space**, not in the menu)                                     |
 
 `vercel.json` sends every address except `/api/…` to the app, so refreshing any page works.
 
