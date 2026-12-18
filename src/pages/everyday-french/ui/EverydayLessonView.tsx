@@ -55,7 +55,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
         </div>
       </section>
       <section aria-labelledby={dialoguesId}>
-        <h3 id={dialoguesId}>Cinq dialogues pour s’entraîner</h3>
+        <h3 id={dialoguesId}>{lesson.dialoguesTitle}</h3>
         <div className={styles.dialogues}>
           {lesson.dialogues.map(({ title: dialogueTitle, turns }, index) => (
             <details className={styles.dialogue} key={dialogueTitle} open={index === 0}>

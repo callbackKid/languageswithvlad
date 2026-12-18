@@ -25,6 +25,7 @@ export type EverydayLesson = {
   title: string;
   cardSummary: string;
   intro: string;
+  dialoguesTitle: string;
   words: readonly EverydayWord[];
   phrases: readonly EverydayPhraseGroup[];
   dialogues: readonly EverydayDialogue[];

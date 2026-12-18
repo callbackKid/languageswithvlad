@@ -7,9 +7,10 @@ export const FLEA_MARKET_LESSON: EverydayLesson = {
   path: FLEA_MARKET_PATH,
   eyebrow: 'Aux puces · B1–B2',
   title: 'Aller au marché aux puces',
-  cardSummary: 'Des mots utiles et cinq dialogues, pour chiner, poser des questions et négocier.',
+  cardSummary: 'Des mots utiles et six dialogues, pour chiner, poser des questions et négocier.',
   intro:
     'Chinez sur les stands, renseignez-vous sur l’état et l’époque d’un objet, puis négociez le prix.',
+  dialoguesTitle: 'Six dialogues pour s’entraîner',
   words: [
     {
       word: 'Un marché aux puces / une brocante',
@@ -26,6 +27,27 @@ export const FLEA_MARKET_LESSON: EverydayLesson = {
     {
       word: 'Un brocanteur / une brocanteuse',
       meaning: 'Un commerçant qui achète et vend des objets anciens.',
+    },
+    {
+      word: 'Des bibelots',
+      meaning: 'De petits objets décoratifs que l’on pose sur un meuble ou une étagère.',
+    },
+    {
+      word: 'Des bagatelles',
+      meaning: 'Des petites choses sans grande importance, des petits riens.',
+    },
+    {
+      word: 'Des bijoux',
+      meaning: 'Des bagues, colliers ou bracelets, anciens ou fantaisie.',
+    },
+    {
+      word: 'Une bijouterie',
+      meaning: 'Un magasin où l’on vend des bijoux.',
+    },
+    {
+      word: 'Une carte postale',
+      meaning:
+        'Une petite carte illustrée, souvent ancienne et recherchée par les collectionneurs.',
     },
     {
       word: 'D’occasion / de seconde main',
@@ -48,6 +70,18 @@ export const FLEA_MARKET_LESSON: EverydayLesson = {
       meaning: 'Une imperfection ou un petit morceau cassé, par exemple sur de la vaisselle.',
     },
     {
+      word: 'Coûter',
+      meaning: 'Avoir un certain prix (« Ça coûte combien ? »).',
+    },
+    {
+      word: 'Bon marché',
+      meaning: 'Peu cher, à un prix abordable (expression invariable).',
+    },
+    {
+      word: 'Pas cher',
+      meaning: 'Peu coûteux, à un bon prix (« pas chère » au féminin).',
+    },
+    {
       word: 'Marchander / négocier',
       meaning: 'Discuter le prix avec le vendeur pour obtenir une réduction.',
     },
@@ -56,33 +90,44 @@ export const FLEA_MARKET_LESSON: EverydayLesson = {
       meaning: 'Accorder une petite baisse de prix au client.',
     },
     {
+      word: 'Payer',
+      meaning: 'Régler un achat, par carte ou en espèces.',
+    },
+    {
       word: 'En espèces / de la monnaie',
       meaning: 'En billets et en pièces ; souvent préféré sur les brocantes.',
     },
   ],
   phrases: [
     {
-      title: 'Se renseigner sur un objet',
+      title: 'Chercher et se renseigner',
       phrases: [
+        'Je cherche…',
+        'J’ai besoin de…',
+        'Où est-ce que je peux trouver… ?',
+        'Où pourrais-je trouver des chaussures / des bijoux ?',
         'Bonjour, je peux regarder de plus près ?',
         'Ça date de quelle époque ?',
         'Est-ce que ça fonctionne encore ?',
-        'Il y a un petit éclat ici, non ?',
       ],
     },
     {
       title: 'Demander et négocier le prix',
       phrases: [
+        'Ça coûte combien ?',
         'Vous la faites à combien, cette lampe ?',
+        'Il y a un petit éclat ici, non ?',
+        'Pourriez-vous baisser le prix ?',
         'C’est votre dernier prix ?',
         'Vous pourriez faire un petit geste ?',
         'Si je prends les deux, vous me faites un prix ?',
       ],
     },
     {
-      title: 'Conclure ou passer son chemin',
+      title: 'Conclure, payer ou passer son chemin',
       phrases: [
         'D’accord, je la prends !',
+        'Je peux payer par carte ? En espèces ?',
         'Vous prenez la carte ou seulement les espèces ?',
         'Je vais faire un tour et je réfléchis, merci.',
         'Vous avez du papier journal pour l’emballer ?',
@@ -90,6 +135,18 @@ export const FLEA_MARKET_LESSON: EverydayLesson = {
     },
   ],
   dialogues: [
+    {
+      title: 'Marchander une caméra',
+      turns: [
+        { who: 'Vendeur', text: 'Cette caméra coûte 30 euros !' },
+        {
+          who: 'Client',
+          text: 'Mais monsieur, c’est trop cher ! Je vous propose 20 euros !',
+        },
+        { who: 'Vendeur', text: 'Je vous la donne pour 25 !' },
+        { who: 'Client', text: 'D’accord, je la prends pour 25.' },
+      ],
+    },
     {
       title: 'Se renseigner sur une lampe ancienne',
       turns: [

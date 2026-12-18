@@ -7,8 +7,9 @@ export const ORDER_A_DRINK_LESSON: EverydayLesson = {
   path: ORDER_A_DRINK_PATH,
   eyebrow: 'Au café · B1–B2',
   title: 'Commander une boisson',
-  cardSummary: 'Des mots utiles et cinq dialogues, de la commande à l’addition.',
+  cardSummary: 'Des mots utiles et sept dialogues, de la commande à l’addition.',
   intro: 'Choisissez votre boisson, précisez votre commande et réglez l’addition.',
+  dialoguesTitle: 'Sept dialogues pour s’entraîner',
   words: [
     {
       word: 'Un expresso / un café serré',
@@ -120,6 +121,23 @@ export const ORDER_A_DRINK_LESSON: EverydayLesson = {
         { who: 'Serveur', text: 'Oui, bien sûr. Vous payez comment ?' },
         { who: 'Client', text: 'Par carte pour moi, et en espèces pour mon ami.' },
         { who: 'Serveur', text: 'Très bien. Merci et bonne journée !' },
+      ],
+    },
+    {
+      title: 'Au café : bière sans alcool',
+      turns: [
+        { who: 'Client', text: 'Auriez-vous une bière sans alcool ?' },
+        { who: 'Serveur', text: 'Oui.' },
+        { who: 'Client', text: 'Génial ! Une, s’il vous plaît.' },
+        { who: 'Variante', text: 'J’en prends une, s’il vous plaît.' },
+      ],
+    },
+    {
+      title: 'Au café : deuxième situation',
+      turns: [
+        { who: 'Client', text: 'Auriez-vous une bière sans alcool ?' },
+        { who: 'Serveur', text: 'Non.' },
+        { who: 'Client', text: 'Bien, dans ce cas, je prends de la vodka !' },
       ],
     },
   ],
