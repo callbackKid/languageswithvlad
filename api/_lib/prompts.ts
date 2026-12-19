@@ -433,7 +433,7 @@ export type TranslationRequest = {
 };
 // The fields a request sends for it; Russian when they are missing (an older tab).
 export const asTranslationRequest = (body: unknown): TranslationRequest => {
-  const fields = body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
+  const fields = body !== null && typeof body === 'object' ? (body as Record<string, unknown>) : {};
   return {
     language: asExplainLanguage(fields.translateTo),
     fallback: asExplainLanguage(fields.translateFallback),

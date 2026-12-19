@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { FAST_MODEL, claudeJSON } from './_lib/claude.js';
-import { asLevel, checkAccess, checkRateLimit, fail, onlyPost, text } from './_lib/http.js';
+import { asFields, asLevel, checkPost, fail, text } from './_lib/http.js';
 import {
   asExplainLanguage,
   asLanguage,
@@ -25,13 +25,13 @@ const MAX_SENTENCE_LENGTH = 300;
 const MAX_ACCEPTED = 5;
 const CHECK_TOKENS = 600;
 
-const promptFor = (request: VercelRequest, words: { fr: string; ru: string }[]) => {
+const promptFor = (fields: Record<string, unknown>, words: { fr: string; ru: string }[]) => {
   const count = Math.min(MAX_SENTENCES, Math.max(MIN_SENTENCES, words.length));
-  const language = asLanguage(request.body?.language);
-  const level = asLevel(request.body?.level) ?? 'A1';
+  const language = asLanguage(fields.language);
+  const level = asLevel(fields.level) ?? 'A1';
   // already resolved by the app: never the language of the words
-  const translateTo = asExplainLanguage(request.body?.translateTo);
-  switch (request.body?.kind) {
+  const translateTo = asExplainLanguage(fields.translateTo);
+  switch (fields.kind) {
     case 'phrases':
       return phraseBuilderPrompt(words, count, language, level, translateTo);
     case 'translate':
@@ -42,10 +42,10 @@ const promptFor = (request: VercelRequest, words: { fr: string; ru: string }[]) 
 };
 
 // Whether the learner's translation of one sentence is right, with a tip when it isn't.
-const checkTranslation = async (request: VercelRequest, response: VercelResponse) => {
-  const source = text(request.body?.source, MAX_SENTENCE_LENGTH);
-  const answer = text(request.body?.answer, MAX_SENTENCE_LENGTH);
-  const raw: unknown[] = Array.isArray(request.body?.accepted) ? request.body.accepted : [];
+const checkTranslation = async (fields: Record<string, unknown>, response: VercelResponse) => {
+  const source = text(fields.source, MAX_SENTENCE_LENGTH);
+  const answer = text(fields.answer, MAX_SENTENCE_LENGTH);
+  const raw: unknown[] = Array.isArray(fields.accepted) ? fields.accepted : [];
   const accepted = raw
     .slice(0, MAX_ACCEPTED)
     .map((item) => text(item, MAX_SENTENCE_LENGTH))
@@ -57,9 +57,9 @@ const checkTranslation = async (request: VercelRequest, response: VercelResponse
     source,
     accepted,
     answer,
-    language: asLanguage(request.body?.language),
-    level: asLevel(request.body?.level) ?? 'A1',
-    explainIn: asExplainLanguage(request.body?.explainIn),
+    language: asLanguage(fields.language),
+    level: asLevel(fields.level) ?? 'A1',
+    explainIn: asExplainLanguage(fields.explainIn),
   });
   // the same answer to the same sentence gets the same verdict, so it may come from the cache
   return response
@@ -70,21 +70,18 @@ const checkTranslation = async (request: VercelRequest, response: VercelResponse
 // Sentences for some of the lesson's words, at the student's level: with a gap, to put in order
 // or to translate; and the check of one translated sentence.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (
-    !onlyPost(request, response) ||
-    !checkAccess(request, response) ||
-    !checkRateLimit(request, response, 'ai')
-  ) {
-    return;
-  }
   try {
-    if (request.body?.kind === 'translate-check') {
-      return await checkTranslation(request, response);
+    if (!(await checkPost(request, response, 'ai'))) {
+      return;
     }
-    const raw: unknown[] = Array.isArray(request.body?.words) ? request.body.words : [];
+    const fields = asFields(request.body);
+    if (fields.kind === 'translate-check') {
+      return await checkTranslation(fields, response);
+    }
+    const raw: unknown[] = Array.isArray(fields.words) ? fields.words : [];
     const words = raw
       .slice(0, MAX_WORDS)
-      .map((word) => (word && typeof word === 'object' ? (word as Record<string, unknown>) : {}))
+      .map(asFields)
       .map((word) => ({
         fr: text(word.fr, MAX_WORD_LENGTH),
         ru: text(word.ru, MAX_TRANSLATION_LENGTH),
@@ -95,7 +92,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
     // Fresh sentences every time, so no caching.
     return response.status(200).json(
-      await claudeJSON(promptFor(request, words), {
+      await claudeJSON(promptFor(fields, words), {
         model: FAST_MODEL,
         maxTokens: GAPS_TOKENS,
         cache: false,

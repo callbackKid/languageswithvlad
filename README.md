@@ -98,22 +98,28 @@ About 10 minutes.
 3. **Import it on vercel.com** (New Project → pick the repo). Vercel detects Vite; keep the defaults.
 4. **Add environment variables** (Project → Settings → Environment Variables):
 
-   | Variable                                         | Required    | What it is                                                                                                                                                |
-   | ------------------------------------------------ | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | `ANTHROPIC_API_KEY`                              | yes         | Your Anthropic key.                                                                                                                                       |
-   | `APP_ACCESS_CODE`                                | recommended | A class code students enter once, so strangers can’t spend your credit.                                                                                   |
-   | `APP_TEACHER_CODE`                               | no          | The teacher's own code, entered once in **Settings → Teacher**; it unlocks the teacher's tools (Make homework with Claude). Without it, nobody sees them. |
-   | `CLAUDE_MODEL`, `CLAUDE_FAST_MODEL`              | no          | Model overrides.                                                                                                                                          |
-   | `CLAUDE_METRICS`                                 | no          | Set to `1` to log Claude request durations, outcomes and token counts without logging lesson content.                                                     |
-   | `GOOGLE_SERVICE_ACCOUNT`                         | no          | Lets the app add lessons to the Google Doc (setup below).                                                                                                 |
-   | `GOOGLE_TTS_API_KEY`                             | no          | Synthesizes speech via Google Cloud Text-to-Speech WaveNet (`/api/speech`, setup below); without it, the app uses browser voices.                         |
-   | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`         | no          | Sends students’ bug reports and ideas to your Telegram (setup below).                                                                                     |
-   | `ZOOM_SDK_KEY`, `ZOOM_SDK_SECRET`                | no          | Runs Zoom calls inside the app, in the lesson space (setup below).                                                                                        |
-   | `JAAS_APP_ID`, `JAAS_KEY_ID`, `JAAS_PRIVATE_KEY` | no          | Video calls on Jitsi inside the app, in the lesson space, with nothing to install (setup below).                                                          |
-   | `SUPABASE_URL`, `SUPABASE_ANON_KEY`              | no          | Shares the lesson board live between teacher and student (setup below).                                                                                   |
-   | `NOTION_TOKEN`                                   | no          | Reads lessons from Notion pages instead of a Google Doc (setup below).                                                                                    |
+   | Variable                                             | Required    | What it is                                                                                                                                                |
+   | ---------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `ANTHROPIC_API_KEY`                                  | yes         | Your Anthropic key.                                                                                                                                       |
+   | `APP_ACCESS_CODE`                                    | recommended | A class code students enter once, so strangers can’t spend your credit.                                                                                   |
+   | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | recommended | [Upstash Redis REST](https://upstash.com/docs/redis/features/restapi) endpoint and write token for shared limits.                                         |
+   | `KV_REST_API_URL`, `KV_REST_API_TOKEN`               | alternative | The equivalent pair from a Vercel integration. The Upstash pair takes priority.                                                                           |
+   | `APP_TEACHER_CODE`                                   | no          | The teacher's own code, entered once in **Settings → Teacher**; it unlocks the teacher's tools (Make homework with Claude). Without it, nobody sees them. |
+   | `CLAUDE_MODEL`, `CLAUDE_FAST_MODEL`                  | no          | Model overrides.                                                                                                                                          |
+   | `CLAUDE_METRICS`                                     | no          | Set to `1` to log Claude request durations, outcomes and token counts without logging lesson content.                                                     |
+   | `GOOGLE_SERVICE_ACCOUNT`                             | no          | Lets the app add lessons to the Google Doc (setup below).                                                                                                 |
+   | `GOOGLE_TTS_API_KEY`                                 | no          | Synthesizes speech via Google Cloud Text-to-Speech WaveNet (`/api/speech`, setup below); without it, the app uses browser voices.                         |
+   | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`             | no          | Sends students’ bug reports and ideas to your Telegram (setup below).                                                                                     |
+   | `ZOOM_SDK_KEY`, `ZOOM_SDK_SECRET`                    | no          | Runs Zoom calls inside the app, in the lesson space (setup below).                                                                                        |
+   | `JAAS_APP_ID`, `JAAS_KEY_ID`, `JAAS_PRIVATE_KEY`     | no          | Video calls on Jitsi inside the app, in the lesson space, with nothing to install (setup below).                                                          |
+   | `SUPABASE_URL`, `SUPABASE_ANON_KEY`                  | no          | Shares the lesson board live between teacher and student (setup below).                                                                                   |
+   | `NOTION_TOKEN`                                       | no          | Reads lessons from Notion pages instead of a Google Doc (setup below).                                                                                    |
 
 5. **Deploy**, then redeploy once after adding variables so the functions pick them up.
+
+All POST endpoints require JSON and a matching HTTPS Origin, with HTTP allowed on loopback for local development. Keep the class code enabled. A client outside a browser can supply its own Origin.
+
+Use one Redis database per environment across all instances. The server counts requests per IP hash over ten minutes using an atomic sliding window. AI operations share a budget of 40 requests. Speech, document access, writes, call tokens, feedback and failed code guesses have separate budgets. A partial configuration or a Redis failure returns 503 on limited requests. With both pairs absent, limits apply only within a warm instance and reset on cold starts.
 
 ## Infrastructure as code (planned)
 
@@ -202,7 +208,7 @@ Limits to know:
 - The app joins as a **participant**. Start the meeting as host from the Zoom app, or turn on **Allow participants to join before host** for the meeting. Hosting from the app would need a Zoom sign-in (OAuth), which isn’t built yet.
 - Zoom only lets an unpublished developer app join meetings of its **own account**. For students joining your meetings that’s fine; joining other people’s meetings needs Zoom’s app review.
 - The SDK is large (about 1 MB compressed), so it downloads only when someone presses **Join here**.
-- Embedded Zoom and its renderer use a dedicated, pinned React 18 runtime. The app's React version can be upgraded independently.
+- Embedded Zoom and its renderer use a dedicated, pinned React 18 runtime. Recheck the SDK’s React 19 support at each upgrade before removing the two Zoom aliases and the runtime plugin.
 
 ## Optional: video calls on Jitsi inside the app
 
@@ -280,7 +286,7 @@ In VS Code, the workspace settings in `.vscode/` format and fix files on save (n
 
 ### Code style
 
-The rules for the code are in [CODE_STYLE.md](CODE_STYLE.md). A pre-commit hook (`.husky/pre-commit`, installed by `yarn install`) enforces the checkable ones: it fixes and lints the staged files, then type-checks the whole project. A commit that fails is refused; fix what it reports, or run `yarn lint:fix`, and commit again.
+The rules for the code are in [CODE_STYLE.md](CODE_STYLE.md). A pre-commit hook (`.husky/pre-commit`, installed by `yarn install`) enforces the checkable ones: it fixes and lints the staged files, then runs the typecheck, FSD rules, Knip and unit tests. A commit that fails is refused; fix what it reports, or run `yarn lint:fix`, and commit again.
 
 ### Testing
 
@@ -290,7 +296,7 @@ What checks the code now and the plan for tests (Vitest, component tests, Playwr
 
 Agent instructions and session hygiene live in [AGENTS.md](AGENTS.md).
 
-Already set up in `.agents/` (Antigravity): hooks in `hooks.json` and `hooks/` (format after each edit, guard, typecheck and News reminder at the end of a turn, session briefing), the skills `run-languageswithvlad`, `check-a11y`, `audit-app` (a whole-app pass for bugs, exercise and text mistakes, and UI/UX problems), `commit-message` and `commit-and-push`, and the `translator` subagent (`.agents/agents/translator.md`), which fills in and reviews the seven interface languages.
+Antigravity and Codex share scripts in `.agents/hooks/` through symlinks in `.codex/hooks/`. Each keeps its own `hooks.json` and message format. The project includes hooks (format after each edit, guard, typecheck and News reminder at the end of a turn, session briefing), the skills `run-languageswithvlad`, `check-a11y`, `audit-app` (a whole-app pass for bugs, exercise and text mistakes, and UI/UX problems), `commit-message` and `commit-and-push`, and the `translator` subagent (`.agents/agents/translator.md`), which fills in and reviews the seven interface languages.
 
 Set up personally, in `~/.claude/` (not in the repo): the status line in the terminal (folder, branch, model, how full the context is, session age, the 5-hour usage limit; context and age turn yellow, then red), the session-age reminder and notifications.
 

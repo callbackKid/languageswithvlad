@@ -57,9 +57,9 @@ const cacheGet = (key: string): Buffer | undefined => {
 
 const cacheSet = (key: string, audio: Buffer) => {
   if (cache.size >= MAX_CACHE_ENTRIES) {
-    const oldest = cache.keys().next().value;
-    if (oldest !== undefined) {
-      cache.delete(oldest);
+    const first = cache.keys().next();
+    if (!first.done) {
+      cache.delete(first.value);
     }
   }
   cache.set(key, audio);

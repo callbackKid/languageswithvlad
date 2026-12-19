@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { HttpError } from './http.js';
+import type { ImageInput } from './uploads.js';
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
 export const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
@@ -61,9 +62,9 @@ const rememberKey = (key: string): boolean => {
   const seen = recentKeys.has(key);
   if (!seen) {
     if (recentKeys.size >= MAX_CACHE) {
-      const oldest = recentKeys.values().next().value;
-      if (oldest !== undefined) {
-        recentKeys.delete(oldest);
+      const first = recentKeys.values().next();
+      if (!first.done) {
+        recentKeys.delete(first.value);
       }
     }
     recentKeys.add(key);
@@ -72,46 +73,6 @@ const rememberKey = (key: string): boolean => {
 };
 
 export class ClaudeError extends HttpError {}
-
-export type ImageInput = {
-  mediaType: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif';
-  data: string;
-};
-
-const MEDIA_TYPES = new Set<string>(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
-// The app shrinks photos before sending them; Vercel refuses bodies over 4.5 MB anyway.
-const MAX_TOTAL_BASE64 = 4_000_000;
-
-// Reads up to maxCount photos from the request body ({images: [{mediaType, data}]}); an HttpError is the answer to send back.
-export const readImages = (body: unknown, maxCount: number): ImageInput[] | HttpError => {
-  const raw = (body as { images?: unknown } | null)?.images;
-  const list = Array.isArray(raw) ? raw : [];
-  if (!list.length) {
-    return new HttpError(400, 'nothing_sent');
-  }
-  if (list.length > maxCount) {
-    return new HttpError(400, 'too_many_pictures', { count: String(maxCount) });
-  }
-  const images: ImageInput[] = [];
-  let total = 0;
-  for (const entry of list) {
-    const { mediaType, data } = (entry || {}) as { mediaType?: unknown; data?: unknown };
-    if (
-      typeof data !== 'string' ||
-      !data ||
-      typeof mediaType !== 'string' ||
-      !MEDIA_TYPES.has(mediaType)
-    ) {
-      return new HttpError(400, 'picture_type');
-    }
-    total += data.length;
-    images.push({ mediaType: mediaType as ImageInput['mediaType'], data });
-  }
-  if (total > MAX_TOTAL_BASE64) {
-    return new HttpError(413, 'pictures_too_large');
-  }
-  return images;
-};
 
 // Asks Claude and returns the JSON in its answer; a warm instance answers an identical prompt from its cache or shares an in-flight call.
 export const claudeJSON = async (
@@ -332,7 +293,10 @@ export const claudeJSON = async (
 
     if (useCache) {
       if (cache.size >= MAX_CACHE) {
-        cache.delete(cache.keys().next().value as string);
+        const oldest = cache.keys().next();
+        if (!oldest.done) {
+          cache.delete(oldest.value);
+        }
       }
       cache.set(key, value);
     }

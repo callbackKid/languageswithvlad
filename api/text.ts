@@ -1,15 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { MODEL, claudeJSON } from './_lib/claude.js';
-import {
-  asLevel,
-  asLevels,
-  checkAccess,
-  checkRateLimit,
-  fail,
-  onlyPost,
-  text,
-} from './_lib/http.js';
+import { asFields, asLevel, asLevels, checkPost, fail, text } from './_lib/http.js';
 import {
   asExplainLanguage,
   asTranslationRequest,
@@ -39,15 +31,11 @@ const MAX_TASK_LENGTH = 600;
 
 // One of the four actions above, chosen by body.action.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (
-    !onlyPost(request, response) ||
-    !checkAccess(request, response) ||
-    !checkRateLimit(request, response, 'ai')
-  ) {
-    return;
-  }
-  const body = (request.body ?? {}) as Record<string, unknown>;
   try {
+    if (!(await checkPost(request, response, 'ai'))) {
+      return;
+    }
+    const body = asFields(request.body);
     if (body.action === 'word') {
       const selection = text(body.selection, MAX_SELECTION_LENGTH);
       if (!selection) {

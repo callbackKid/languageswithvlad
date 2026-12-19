@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { type LearnLanguage, LEARN_LANGUAGES } from './prompts.js';
+import { isRateLimited } from './rateLimit.js';
 
 /* What every endpoint shares: the class-code check, the method check, reading request fields
    safely, and turning errors into answers. */
@@ -36,20 +37,38 @@ export const hasAccess = (request: VercelRequest): boolean => {
   return typeof given === 'string' && sameSecret(given, code);
 };
 
-export const isFailedAccessRateLimited = (request: VercelRequest): boolean => {
+// Failed guesses and paid requests have separate per-visitor budgets.
+const MAX_ACCESS_GUESSES = 10;
+const MAX_TEACHER_GUESSES = 5;
+const AI_RATE_LIMIT = 40;
+
+const limitReached = async (request: VercelRequest, bucket: string, limit: number) => {
+  try {
+    return await isRateLimited(request, bucket, limit);
+  } catch {
+    // Never log a Redis URL, credentials or response, or bypass a configured limit.
+    console.error('Rate limit store unavailable');
+    throw new HttpError(503, 'server_error');
+  }
+};
+
+export const isFailedAccessRateLimited = async (request: VercelRequest): Promise<boolean> => {
   const given = request.headers['x-access-code'];
   return (
     typeof given === 'string' &&
     !!given &&
-    isRateLimited(ACCESS_GUESS_BUCKET, clientIp(request), MAX_ACCESS_GUESSES, RATE_LIMIT_WINDOW_MS)
+    limitReached(request, 'access-guess', MAX_ACCESS_GUESSES)
   );
 };
 
-export const checkAccess = (request: VercelRequest, response: VercelResponse): boolean => {
+export const checkAccess = async (
+  request: VercelRequest,
+  response: VercelResponse
+): Promise<boolean> => {
   if (hasAccess(request)) {
     return true;
   }
-  if (isFailedAccessRateLimited(request)) {
+  if (await isFailedAccessRateLimited(request)) {
     response.status(429).json({ error: 'too_many' });
     return false;
   }
@@ -57,71 +76,13 @@ export const checkAccess = (request: VercelRequest, response: VercelResponse): b
   return false;
 };
 
-// Best-effort client IP for rate limiting, preferring Vercel's trusted headers over x-forwarded-for.
-const clientIp = (request: VercelRequest): string => {
-  const direct = request.headers['x-real-ip'] ?? request.headers['x-vercel-forwarded-for'];
-  if (typeof direct === 'string' && direct.trim()) {
-    return direct.split(',')[0]?.trim() || 'unknown';
-  }
-  const forwarded = String(request.headers['x-forwarded-for'] ?? '')
-    .split(',')
-    .map((part) => part.trim())
-    .filter(Boolean);
-  return forwarded[forwarded.length - 1] || 'unknown';
-};
-
-// Sliding-window in-memory rate limits per serverless instance (bucket -> visitor -> timestamps).
-const rateLimitBuckets = new Map<string, Map<string, number[]>>();
-// Cap distinct visitors tracked per bucket so a spray of unique IPs cannot grow memory unbounded.
-const MAX_RATE_LIMIT_ENTRIES = 5_000;
-// Failed class-code guesses allowed per visitor within one window before returning 429.
-const MAX_ACCESS_GUESSES = 10;
-const ACCESS_GUESS_BUCKET = 'access-guess';
-// Failed teacher-code guesses allowed per visitor within one window before returning 429.
-const MAX_TEACHER_GUESSES = 5;
-const TEACHER_GUESS_BUCKET = 'teacher-guess';
-// Default rate limit for paid AI endpoints (generous for real lessons, caps runaway loops).
-const AI_RATE_LIMIT = 40;
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-
-// Records one hit for a visitor in a bucket and returns true once the limit is exceeded.
-const isRateLimited = (
-  bucket: string,
-  visitor: string,
-  limit: number,
-  windowMs: number
-): boolean => {
-  const now = Date.now();
-  let entries = rateLimitBuckets.get(bucket);
-  if (!entries) {
-    entries = new Map();
-    rateLimitBuckets.set(bucket, entries);
-  }
-  for (const [known, times] of entries) {
-    if (times.every((time) => now - time >= windowMs)) {
-      entries.delete(known);
-    }
-  }
-  if (!entries.has(visitor) && entries.size >= MAX_RATE_LIMIT_ENTRIES) {
-    const oldest = entries.keys().next().value;
-    if (oldest !== undefined) {
-      entries.delete(oldest);
-    }
-  }
-  const times = (entries.get(visitor) ?? []).filter((time) => now - time < windowMs);
-  times.push(now);
-  entries.set(visitor, times);
-  return times.length > limit;
-};
-
-export const checkRateLimit = (
+export const checkRateLimit = async (
   request: VercelRequest,
   response: VercelResponse,
   bucket: string,
-  limit = AI_RATE_LIMIT,
-  windowMs = RATE_LIMIT_WINDOW_MS
-): boolean => {
-  if (!isRateLimited(bucket, clientIp(request), limit, windowMs)) {
+  limit = AI_RATE_LIMIT
+): Promise<boolean> => {
+  if (!(await limitReached(request, bucket, limit))) {
     return true;
   }
   response.status(429).json({ error: 'too_many' });
@@ -136,25 +97,23 @@ export const isTeacher = (request: VercelRequest): boolean => {
   return !!code && typeof given === 'string' && sameSecret(given, code);
 };
 
-export const isFailedTeacherRateLimited = (request: VercelRequest): boolean => {
+export const isFailedTeacherRateLimited = async (request: VercelRequest): Promise<boolean> => {
   const given = request.headers['x-teacher-code'];
   return (
     typeof given === 'string' &&
     !!given &&
-    isRateLimited(
-      TEACHER_GUESS_BUCKET,
-      clientIp(request),
-      MAX_TEACHER_GUESSES,
-      RATE_LIMIT_WINDOW_MS
-    )
+    limitReached(request, 'teacher-guess', MAX_TEACHER_GUESSES)
   );
 };
 
-export const checkTeacher = (request: VercelRequest, response: VercelResponse): boolean => {
+export const checkTeacher = async (
+  request: VercelRequest,
+  response: VercelResponse
+): Promise<boolean> => {
   if (isTeacher(request)) {
     return true;
   }
-  if (isFailedTeacherRateLimited(request)) {
+  if (await isFailedTeacherRateLimited(request)) {
     response.status(429).json({ error: 'too_many' });
     return false;
   }
@@ -162,14 +121,40 @@ export const checkTeacher = (request: VercelRequest, response: VercelResponse): 
   return false;
 };
 
-export const onlyPost = (request: VercelRequest, response: VercelResponse): boolean => {
-  if (request.method === 'POST') {
-    return true;
+// Browser writes must come from this deployment, even when the class code is optional.
+const onlyPost = (request: VercelRequest, response: VercelResponse): boolean => {
+  if (request.method !== 'POST') {
+    response.setHeader('Allow', 'POST');
+    response.status(405).json({ error: 'method' });
+    return false;
   }
-  response.setHeader('Allow', 'POST');
-  response.status(405).json({ error: 'method' });
-  return false;
+  const { host, origin } = request.headers;
+  const local = !!host && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host);
+  if (!host || (origin !== `https://${host}` && !(local && origin === `http://${host}`))) {
+    response.status(403).json({ error: 'bad_request' });
+    return false;
+  }
+  if (request.headers['content-type']?.split(';')[0]?.trim().toLowerCase() !== 'application/json') {
+    response.status(415).json({ error: 'bad_request' });
+    return false;
+  }
+  return true;
 };
+
+export const checkPost = async (
+  request: VercelRequest,
+  response: VercelResponse,
+  bucket: string,
+  limit?: number
+): Promise<boolean> =>
+  onlyPost(request, response) &&
+  (await checkAccess(request, response)) &&
+  checkRateLimit(request, response, bucket, limit);
+
+export const asFields = (value: unknown): Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
 
 export const fail = (response: VercelResponse, error: unknown) => {
   if (error instanceof HttpError) {
@@ -195,7 +180,7 @@ export const asLevel = (value: unknown): Level | null => {
 const DEFAULT_LEVEL: Level = 'A2';
 
 export const asLevels = (value: unknown): Record<LearnLanguage, Level> => {
-  const given = value && typeof value === 'object' ? (value as Record<string, unknown>) : {};
+  const given = asFields(value);
   return Object.fromEntries(
     LEARN_LANGUAGES.map((language) => [language, asLevel(given[language]) ?? DEFAULT_LEVEL])
   ) as Record<LearnLanguage, Level>;

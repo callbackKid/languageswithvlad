@@ -1,12 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import {
-  checkAccess,
-  checkRateLimit,
+  asFields,
+  checkPost,
   fail,
   isFailedTeacherRateLimited,
   isTeacher,
-  onlyPost,
   text,
 } from './_lib/http.js';
 import { jitsiAppId, jitsiToken } from './_lib/jitsi.js';
@@ -27,16 +26,12 @@ const MAX_NAME_LENGTH = 60;
 const CALL_TOKEN_RATE_LIMIT = 20;
 
 // A signature or token for joining one call inside the app.
-const handler = (request: VercelRequest, response: VercelResponse) => {
-  if (
-    !onlyPost(request, response) ||
-    !checkAccess(request, response) ||
-    !checkRateLimit(request, response, 'call-token', CALL_TOKEN_RATE_LIMIT)
-  ) {
-    return;
-  }
-  const body = (request.body ?? {}) as Record<string, unknown>;
+const handler = async (request: VercelRequest, response: VercelResponse) => {
   try {
+    if (!(await checkPost(request, response, 'call-token', CALL_TOKEN_RATE_LIMIT))) {
+      return;
+    }
+    const body = asFields(request.body);
     if (body.kind === 'jitsi') {
       const appId = jitsiAppId();
       if (!appId) {
@@ -47,7 +42,7 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
         return response.status(400).json({ error: 'bad_room' });
       }
       const moderator = isTeacher(request);
-      if (!moderator && isFailedTeacherRateLimited(request)) {
+      if (!moderator && (await isFailedTeacherRateLimited(request))) {
         return response.status(429).json({ error: 'too_many' });
       }
       const name = text(body.name, MAX_NAME_LENGTH) || 'Guest';
@@ -60,7 +55,9 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
     if (!sdkKey || !secret) {
       return response.status(501).json({ error: 'zoom_off' });
     }
-    const meetingNumber = String(body.meetingNumber ?? '').replace(/\D/g, '');
+    const meetingNumber = (
+      typeof body.meetingNumber === 'string' ? body.meetingNumber : ''
+    ).replace(/\D/g, '');
     if (
       meetingNumber.length < MEETING_NUMBER_DIGITS.min ||
       meetingNumber.length > MEETING_NUMBER_DIGITS.max

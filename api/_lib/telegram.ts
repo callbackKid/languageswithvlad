@@ -1,4 +1,5 @@
 import { HttpError } from './http.js';
+import type { ImageInput } from './uploads.js';
 
 /* Sends messages to the teacher's Telegram through a bot.
    TELEGRAM_BOT_TOKEN comes from @BotFather; TELEGRAM_CHAT_ID is the chat the bot writes to. */
@@ -10,12 +11,6 @@ const MAX_CAPTION = 1024;
 const TELEGRAM_TIMEOUT_MS = 15_000;
 
 export class TelegramError extends HttpError {}
-
-export type TelegramPhoto = {
-  mediaType: string;
-  // base64, without the data: prefix
-  data: string;
-};
 
 export const telegramConfigured = (): boolean => {
   return !!(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
@@ -41,8 +36,8 @@ const call = async (method: string, body: FormData): Promise<void> => {
   }
 };
 
-const photoFile = (photo: TelegramPhoto) =>
-  new Blob([Buffer.from(photo.data, 'base64')], { type: photo.mediaType || 'image/jpeg' });
+const photoFile = (photo: ImageInput) =>
+  new Blob([Buffer.from(photo.data, 'base64')], { type: photo.mediaType });
 const fileName = (index: number) => `screenshot-${index + 1}.jpg`;
 
 export const sendText = async (text: string): Promise<void> => {
@@ -53,7 +48,7 @@ export const sendText = async (text: string): Promise<void> => {
 };
 
 // The text with the photos under it: as a caption when it fits, otherwise as its own message first.
-export const sendWithPhotos = async (text: string, photos: TelegramPhoto[]): Promise<void> => {
+export const sendWithPhotos = async (text: string, photos: ImageInput[]): Promise<void> => {
   if (!photos.length) {
     return sendText(text);
   }

@@ -15,7 +15,7 @@ import { ttsConfigured } from './_lib/tts.js';
 import { zoomConfigured } from './_lib/zoom.js';
 
 // Lets the app know whether it should ask students for an access code, and what the server can do.
-const handler = (request: VercelRequest, response: VercelResponse) => {
+const handler = async (request: VercelRequest, response: VercelResponse) => {
   if (request.method !== 'GET') {
     response.setHeader('Allow', 'GET');
     return response.status(405).json({ error: 'method' });
@@ -23,11 +23,11 @@ const handler = (request: VercelRequest, response: VercelResponse) => {
   response.setHeader('Cache-Control', 'no-store');
   try {
     const authorized = hasAccess(request);
-    if (!authorized && isFailedAccessRateLimited(request)) {
+    if (!authorized && (await isFailedAccessRateLimited(request))) {
       return response.status(429).json({ error: 'too_many' });
     }
     const teacher = authorized && isTeacher(request);
-    if (!teacher && isFailedTeacherRateLimited(request)) {
+    if (!teacher && (await isFailedTeacherRateLimited(request))) {
       return response.status(429).json({ error: 'too_many' });
     }
 

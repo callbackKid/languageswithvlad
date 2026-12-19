@@ -1,16 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { FAST_MODEL, MODEL, claudeJSON } from './_lib/claude.js';
-import {
-  asLevel,
-  asLevels,
-  checkAccess,
-  checkRateLimit,
-  checkTeacher,
-  fail,
-  onlyPost,
-  text,
-} from './_lib/http.js';
+import { asFields, asLevel, asLevels, checkPost, checkTeacher, fail, text } from './_lib/http.js';
 import {
   analysisPrompt,
   asExplainLanguage,
@@ -75,6 +66,8 @@ const MAX_TRANSLATION_LENGTH = 120;
 const MAX_KNOWN_GROUPS = 40;
 const MAX_GROUP_NAME_LENGTH = 60;
 
+const asList = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+
 /* Everything Claude prepares from one lesson, in one function (Vercel's free plan allows 12):
    - "words" (the default): its words with translations, synonym and antonym pairs, and verbs;
    - "extras": its grammar points, homework and exercises from the book;
@@ -87,54 +80,45 @@ const MAX_GROUP_NAME_LENGTH = 60;
    - "conjugate": a verb's conjugation tables;
    - "discussion": a discussion question for the start of a lesson. */
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (
-    !onlyPost(request, response) ||
-    !checkAccess(request, response) ||
-    !checkRateLimit(request, response, 'ai')
-  ) {
-    return;
-  }
-  const action: unknown = request.body?.action ?? 'words';
   try {
+    if (!(await checkPost(request, response, 'ai'))) {
+      return;
+    }
+    const fields = asFields(request.body);
+    const action = fields.action ?? 'words';
     if (action === 'conjugate') {
-      const infinitive = typeof request.body?.inf === 'string' ? request.body.inf.trim() : '';
-      const ru = text(request.body?.ru, MAX_CONJUGATION_TRANSLATION_LENGTH);
+      const infinitive = typeof fields.inf === 'string' ? fields.inf.trim() : '';
+      const ru = text(fields.ru, MAX_CONJUGATION_TRANSLATION_LENGTH);
       if (!infinitive || infinitive.length > MAX_INFINITIVE_LENGTH) {
         return response.status(400).json({ error: 'bad_request' });
       }
       // an app from before German verb tables sends no language: its verbs are French
-      const language =
-        request.body?.language === undefined ? 'fr' : asVerbLanguage(request.body.language);
+      const language = fields.language === undefined ? 'fr' : asVerbLanguage(fields.language);
       if (!language) {
         return response.status(400).json({ error: 'bad_request' });
       }
-      const fresh = request.body?.fresh === true;
+      const fresh = fields.fresh === true;
       return response
         .status(200)
         .json(
           await claudeJSON(
-            conjugationPrompt(
-              infinitive,
-              ru,
-              language,
-              asExplainLanguage(request.body?.translateTo)
-            ),
+            conjugationPrompt(infinitive, ru, language, asExplainLanguage(fields.translateTo)),
             { model: MODEL, maxTokens: CONJUGATION_TOKENS, cache: !fresh }
           )
         );
     }
     if (action === 'discussion') {
-      const level = asLevel(request.body?.level);
+      const level = asLevel(fields.level);
       if (!level) {
         return response.status(400).json({ error: 'bad_request' });
       }
       const prompt = discussionPrompt({
-        language: asLanguage(request.body?.language),
+        language: asLanguage(fields.language),
         level,
-        topic: text(request.body?.topic, MAX_TOPIC_LENGTH),
-        grammar: text(request.body?.grammar, MAX_TOPIC_LENGTH),
-        explainIn: asExplainLanguage(request.body?.explainIn),
-        translateTo: asExplainLanguage(request.body?.translateTo),
+        topic: text(fields.topic, MAX_TOPIC_LENGTH),
+        grammar: text(fields.grammar, MAX_TOPIC_LENGTH),
+        explainIn: asExplainLanguage(fields.explainIn),
+        translateTo: asExplainLanguage(fields.translateTo),
       });
       // a new question every time, so no caching
       return response
@@ -144,35 +128,35 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         );
     }
     if (action === 'practice') {
-      const title = text(request.body?.title, MAX_TITLE_LENGTH);
+      const title = text(fields.title, MAX_TITLE_LENGTH);
       if (!title) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
       const prompt = grammarPracticePrompt({
-        language: asLanguage(request.body?.language),
-        level: asLevel(request.body?.level) ?? 'A2',
+        language: asLanguage(fields.language),
+        level: asLevel(fields.level) ?? 'A2',
         title,
-        summary: text(request.body?.summary, MAX_SUMMARY_LENGTH),
+        summary: text(fields.summary, MAX_SUMMARY_LENGTH),
         count: PRACTICE_SENTENCES,
-        explainIn: asExplainLanguage(request.body?.explainIn),
-        translateTo: asExplainLanguage(request.body?.translateTo),
+        explainIn: asExplainLanguage(fields.explainIn),
+        translateTo: asExplainLanguage(fields.translateTo),
       });
       return response
         .status(200)
         .json(await claudeJSON(prompt, { model: MODEL, maxTokens: PRACTICE_TOKENS }));
     }
     if (action === 'phonetics-practice') {
-      const title = text(request.body?.title, MAX_TITLE_LENGTH);
+      const title = text(fields.title, MAX_TITLE_LENGTH);
       if (!title) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
       const prompt = phoneticsPracticePrompt({
-        language: asLanguage(request.body?.language),
-        level: asLevel(request.body?.level) ?? 'A2',
+        language: asLanguage(fields.language),
+        level: asLevel(fields.level) ?? 'A2',
         title,
-        summary: text(request.body?.summary, MAX_SUMMARY_LENGTH),
+        summary: text(fields.summary, MAX_SUMMARY_LENGTH),
         count: PHONETICS_QUESTIONS,
-        explainIn: asExplainLanguage(request.body?.explainIn),
+        explainIn: asExplainLanguage(fields.explainIn),
       });
       // asked again for another round: never the same questions twice
       return response.status(200).json(
@@ -185,26 +169,26 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
     if (action === 'homework') {
       // making homework is the teacher's tool
-      if (!checkTeacher(request, response)) {
+      if (!(await checkTeacher(request, response))) {
         return;
       }
-      const lesson = typeof request.body?.body === 'string' ? request.body.body : '';
+      const lesson = typeof fields.body === 'string' ? fields.body : '';
       if (!lesson.trim()) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
       if (lesson.length > MAX_LESSON_LENGTH) {
         return response.status(413).json({ error: 'lesson_too_long' });
       }
-      const keyWords = (Array.isArray(request.body?.keyWords) ? request.body.keyWords : [])
+      const keyWords = asList(fields.keyWords)
         .map((word: unknown) => text(word, MAX_KEY_WORD_LENGTH))
         .filter(Boolean)
         .slice(0, MAX_KEY_WORDS);
       const prompt = homeworkPrompt({
         body: lesson,
         keyWords,
-        level: asLevel(request.body?.level) ?? 'A2',
-        sentences: sentenceCount(request.body?.sentences),
-        translation: asTranslationRequest(request.body),
+        level: asLevel(fields.level) ?? 'A2',
+        sentences: sentenceCount(fields.sentences),
+        translation: asTranslationRequest(fields),
       });
       // asked again for another version: never the same answer twice
       return response
@@ -212,8 +196,8 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         .json(await claudeJSON(prompt, { model: MODEL, maxTokens: HOMEWORK_TOKENS, cache: false }));
     }
     if (action === 'exercise') {
-      const grammar = text(request.body?.grammar, MAX_GRAMMAR_LENGTH);
-      const words = (Array.isArray(request.body?.words) ? request.body.words : [])
+      const grammar = text(fields.grammar, MAX_GRAMMAR_LENGTH);
+      const words = asList(fields.words)
         .map((word: unknown) => text(word, MAX_KEY_WORD_LENGTH))
         .filter(Boolean)
         .slice(0, MAX_EXERCISE_WORDS);
@@ -221,13 +205,13 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         return response.status(400).json({ error: 'nothing_sent' });
       }
       const prompt = exercisePrompt({
-        language: asLanguage(request.body?.language),
-        level: asLevel(request.body?.level) ?? 'A2',
+        language: asLanguage(fields.language),
+        level: asLevel(fields.level) ?? 'A2',
         grammar,
         words,
-        count: questionCount(request.body?.count),
-        translateTo: asExplainLanguage(request.body?.translateTo),
-        explainIn: asExplainLanguage(request.body?.explainIn),
+        count: questionCount(fields.count),
+        translateTo: asExplainLanguage(fields.translateTo),
+        explainIn: asExplainLanguage(fields.explainIn),
       });
       // asked again for another exercise: never the same questions twice
       return response
@@ -235,22 +219,22 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         .json(await claudeJSON(prompt, { model: MODEL, maxTokens: EXERCISE_TOKENS, cache: false }));
     }
     if (action === 'groups') {
-      const words = (Array.isArray(request.body?.words) ? request.body.words : [])
+      const words = asList(fields.words)
         .slice(0, MAX_GROUP_WORDS)
-        .map((word: unknown) => (word && typeof word === 'object' ? word : {}))
-        .map((word: Record<string, unknown>) => ({
+        .map(asFields)
+        .map((word) => ({
           fr: text(word.fr, MAX_WORD_LENGTH),
           ru: text(word.ru, MAX_TRANSLATION_LENGTH),
         }))
-        .filter((word: { fr: string }) => word.fr);
+        .filter((word) => word.fr);
       if (!words.length) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
-      const known = (Array.isArray(request.body?.known) ? request.body.known : [])
+      const known = asList(fields.known)
         .map((name: unknown) => text(name, MAX_GROUP_NAME_LENGTH))
         .filter(Boolean)
         .slice(0, MAX_KNOWN_GROUPS);
-      const prompt = wordGroupsPrompt(words, known, asExplainLanguage(request.body?.explainIn));
+      const prompt = wordGroupsPrompt(words, known, asExplainLanguage(fields.explainIn));
       return response
         .status(200)
         .json(await claudeJSON(prompt, { model: FAST_MODEL, maxTokens: GROUPS_TOKENS }));
@@ -259,22 +243,22 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       return response.status(400).json({ error: 'bad_request' });
     }
 
-    const body = typeof request.body?.body === 'string' ? request.body.body : '';
+    const body = typeof fields.body === 'string' ? fields.body : '';
     if (!body.trim()) {
       return response.status(400).json({ error: 'nothing_sent' });
     }
     if (body.length > MAX_LESSON_LENGTH) {
       return response.status(413).json({ error: 'lesson_too_long' });
     }
-    const fresh = request.body?.fresh === true;
-    const levels = asLevels(request.body?.levels);
+    const fresh = fields.fresh === true;
+    const levels = asLevels(fields.levels);
     let prompt: string;
     if (action === 'extras') {
-      prompt = lessonExtrasPrompt(body, asExplainLanguage(request.body?.explainIn), levels);
+      prompt = lessonExtrasPrompt(body, asExplainLanguage(fields.explainIn), levels);
     } else if (action === 'phonetics') {
-      prompt = phoneticsPrompt(body, asExplainLanguage(request.body?.explainIn), levels);
+      prompt = phoneticsPrompt(body, asExplainLanguage(fields.explainIn), levels);
     } else {
-      prompt = analysisPrompt(body, levels, asTranslationRequest(request.body));
+      prompt = analysisPrompt(body, levels, asTranslationRequest(fields));
     }
     return response
       .status(200)

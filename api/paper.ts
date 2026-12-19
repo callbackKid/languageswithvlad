@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { MODEL, claudeJSON, readImages } from './_lib/claude.js';
-import { asLevels, checkAccess, checkRateLimit, fail, HttpError, onlyPost } from './_lib/http.js';
+import { MODEL, claudeJSON } from './_lib/claude.js';
+import { asFields, asLevels, checkPost, fail } from './_lib/http.js';
 import {
   type BookPart,
   BOOK_PARTS,
@@ -12,6 +12,7 @@ import {
   transcribePrompt,
   translatePhotoPrompt,
 } from './_lib/prompts.js';
+import { decodeBase64, readImages } from './_lib/uploads.js';
 
 /* Everything that starts from paper, in one function (Vercel's free plan allows 12 per project):
    - "underlined": the words a learner underlined on a photo of a book page;
@@ -31,16 +32,13 @@ const MAX_PDF_BASE64_LENGTH = 4_000_000;
 
 // From paper: underlined words on a photo, handwritten notes, textbook pages or exercises from the book (body.kind).
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (
-    !onlyPost(request, response) ||
-    !checkAccess(request, response) ||
-    !checkRateLimit(request, response, 'ai')
-  ) {
-    return;
-  }
-  const kind: unknown = request.body?.kind;
   try {
-    const data = typeof request.body?.data === 'string' ? request.body.data : '';
+    if (!(await checkPost(request, response, 'ai'))) {
+      return;
+    }
+    const fields = asFields(request.body);
+    const kind = fields.kind;
+    const data = typeof fields.data === 'string' ? fields.data : '';
     if (kind === 'textbook' || (kind === 'exercises' && data)) {
       if (!data) {
         return response.status(400).json({ error: 'nothing_sent' });
@@ -48,14 +46,13 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       if (data.length > MAX_PDF_BASE64_LENGTH) {
         return response.status(413).json({ error: 'too_long' });
       }
-      // a real PDF starts with "%PDF", which is "JVBERi" in base64
-      if (!data.startsWith('JVBERi')) {
+      if (decodeBase64(data)?.toString('latin1', 0, 5) !== '%PDF-') {
         return response.status(400).json({ error: 'not_pdf' });
       }
       const prompt =
         kind === 'textbook'
-          ? textbookPrompt(asLevels(request.body?.levels), asTranslationRequest(request.body))
-          : bookExercisesPrompt(bookParts(request.body?.parts));
+          ? textbookPrompt(asLevels(fields.levels), asTranslationRequest(fields))
+          : bookExercisesPrompt(bookParts(fields.parts));
       return response
         .status(200)
         .json(
@@ -72,19 +69,16 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
 
     const singlePhoto = kind === 'underlined' || kind === 'translate';
-    const images = readImages(request.body, singlePhoto ? 1 : MAX_HANDWRITTEN_PAGES);
-    if (images instanceof HttpError) {
-      return fail(response, images);
-    }
+    const images = readImages(fields.images, singlePhoto ? 1 : MAX_HANDWRITTEN_PAGES, 'paper');
     let prompt: string;
     if (kind === 'handwritten') {
       prompt = transcribePrompt(images.length);
     } else if (kind === 'exercises') {
-      prompt = bookExercisesPrompt(bookParts(request.body?.parts));
+      prompt = bookExercisesPrompt(bookParts(fields.parts));
     } else if (kind === 'translate') {
-      prompt = translatePhotoPrompt(asTranslationRequest(request.body));
+      prompt = translatePhotoPrompt(asTranslationRequest(fields));
     } else {
-      prompt = photoPrompt(asLevels(request.body?.levels), asTranslationRequest(request.body));
+      prompt = photoPrompt(asLevels(fields.levels), asTranslationRequest(fields));
     }
     return response.status(200).json(
       await claudeJSON(prompt, {

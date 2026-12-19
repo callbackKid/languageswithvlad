@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { GOOGLE_DOC_ID, appendToDoc, insertIntoLesson } from './_lib/google.js';
-import { checkAccess, checkRateLimit, fail, onlyPost } from './_lib/http.js';
+import { asFields, checkPost, fail } from './_lib/http.js';
 import { lessonTarget } from './_lib/lessons.js';
 import { NOTION_ID, appendToNotion, insertIntoNotionLesson } from './_lib/notion.js';
 
@@ -12,30 +12,27 @@ const APPEND_RATE_LIMIT = 30;
 /** Appends a new lesson (heading and lines, built by the app) to the end of the Google Doc or
     Notion page; or, with a lesson key, adds the lines at the end of that lesson. */
 const handler = async (request: VercelRequest, response: VercelResponse) => {
-  if (
-    !onlyPost(request, response) ||
-    !checkAccess(request, response) ||
-    !checkRateLimit(request, response, 'append', APPEND_RATE_LIMIT)
-  ) {
-    return;
-  }
-  const documentId = typeof request.body?.docId === 'string' ? request.body.docId : '';
-  const text = typeof request.body?.text === 'string' ? request.body.text : '';
-  const notionId = documentId.match(NOTION_ID)?.[1];
-  if (!notionId && !GOOGLE_DOC_ID.test(documentId)) {
-    return response.status(400).json({ error: 'bad_id' });
-  }
-  if (!text.trim()) {
-    return response.status(400).json({ error: 'nothing_sent' });
-  }
-  if (text.length > MAX_TEXT_LENGTH) {
-    return response.status(413).json({ error: 'too_long' });
-  }
-  const lesson = request.body?.lesson === undefined ? null : lessonTarget(request.body.lesson);
-  if (request.body?.lesson !== undefined && !lesson) {
-    return response.status(400).json({ error: 'bad_request' });
-  }
   try {
+    if (!(await checkPost(request, response, 'append', APPEND_RATE_LIMIT))) {
+      return;
+    }
+    const fields = asFields(request.body);
+    const documentId = typeof fields.docId === 'string' ? fields.docId : '';
+    const text = typeof fields.text === 'string' ? fields.text : '';
+    const notionId = documentId.match(NOTION_ID)?.[1];
+    if (!notionId && !GOOGLE_DOC_ID.test(documentId)) {
+      return response.status(400).json({ error: 'bad_id' });
+    }
+    if (!text.trim()) {
+      return response.status(400).json({ error: 'nothing_sent' });
+    }
+    if (text.length > MAX_TEXT_LENGTH) {
+      return response.status(413).json({ error: 'too_long' });
+    }
+    const lesson = fields.lesson === undefined ? null : lessonTarget(fields.lesson);
+    if (fields.lesson !== undefined && !lesson) {
+      return response.status(400).json({ error: 'bad_request' });
+    }
     if (lesson) {
       const found = notionId
         ? await insertIntoNotionLesson(notionId, lesson, text)
