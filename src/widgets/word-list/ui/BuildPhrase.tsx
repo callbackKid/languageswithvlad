@@ -97,7 +97,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
           setLists({ placed: [], bank: shuffleTokens(first.tokens) });
         }
       })
-      .catch((failure) => {
+      .catch((failure: unknown) => {
         if (alive) {
           setError(
             failure instanceof ApiError ? failure.message : translator(common).t('unreadable')

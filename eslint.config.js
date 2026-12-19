@@ -9,6 +9,8 @@ import typescript from 'typescript-eslint';
 
 import { importSortPlugin } from './build-tools/importSort.mjs';
 
+const typedFiles = ['src/**/*.{ts,tsx}', 'api/**/*.ts'];
+
 // The rules below are the checkable part of CODE_STYLE.md; the pre-commit hook runs them.
 export default [
   {
@@ -18,6 +20,7 @@ export default [
   },
   javascript.configs.recommended,
   ...typescript.configs.recommended,
+  ...typescript.configs.strictTypeChecked.map((config) => ({ ...config, files: typedFiles })),
   react.configs.flat.recommended,
   // React 17+ needs no `import React` for JSX
   react.configs.flat['jsx-runtime'],
@@ -75,6 +78,8 @@ export default [
   {
     files: ['src/shared/lib/storage.ts'],
     rules: {
+      // load<T> retains the caller's stored value type for existing keys.
+      '@typescript-eslint/no-unnecessary-type-parameters': 'off',
       'no-restricted-globals': 'off',
       'no-restricted-properties': 'off',
     },
@@ -151,7 +156,7 @@ export default [
     },
   },
   {
-    files: ['src/**/*.{ts,tsx}', 'api/**/*.ts'],
+    files: typedFiles,
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -159,8 +164,31 @@ export default [
       },
     },
     rules: {
-      '@typescript-eslint/await-thenable': 'error',
-      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/consistent-type-assertions': [
+        'error',
+        { assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },
+      ],
+      '@typescript-eslint/no-deprecated': 'error',
+      '@typescript-eslint/strict-boolean-expressions': [
+        'error',
+        { allowNullableString: true, allowNullableBoolean: true, allowNullableNumber: true },
+      ],
+      '@typescript-eslint/no-confusing-void-expression': [
+        'error',
+        { ignoreArrowShorthand: true, ignoreVoidOperator: true },
+      ],
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        { allowNumber: true, allowNullish: true },
+      ],
+      '@typescript-eslint/restrict-plus-operands': [
+        'error',
+        { allowNumberAndString: true, allowNullish: true },
+      ],
+      // Keep defensive checks for untrusted data and state changed by asynchronous callbacks.
+      '@typescript-eslint/no-unnecessary-condition': 'off',
+      // Record keys are removed when a learner clears an entry.
+      '@typescript-eslint/no-dynamic-delete': 'off',
       '@typescript-eslint/no-misused-promises': [
         'error',
         { checksVoidReturn: { attributes: false } },

@@ -58,7 +58,7 @@ export const cardKey = (selection: string, context: string, translation: UiLangu
 // The saved cards by key; an entry without its time is dropped (its card is checked when read).
 const savedCards = (): Record<string, SavedCard> => {
   const raw = load<unknown>(CARDS_KEY);
-  const entries = raw && typeof raw === 'object' ? Object.entries(raw) : [];
+  const entries = raw !== null && typeof raw === 'object' ? Object.entries(raw) : [];
   return Object.fromEntries(
     entries.flatMap(([key, entry]) => {
       const fields = asFields(entry, { at: 'number' });

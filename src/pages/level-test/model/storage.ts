@@ -20,11 +20,11 @@ const sanitizeAnswers = (
   raw: unknown,
   validIds: Set<string>
 ): Record<string, AnswerValue> | null => {
-  if (!raw || typeof raw !== 'object') {
+  if (raw === null || typeof raw !== 'object') {
     return null;
   }
   const clean: Record<string, AnswerValue> = {};
-  for (const [id, value] of Object.entries(raw)) {
+  for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
     if (!validIds.has(id)) {
       continue;
     }
@@ -40,7 +40,7 @@ const normalizeResult = (
   kind: TestKind,
   validIds: Set<string>
 ): SavedTestResult | null => {
-  if (!raw || typeof raw !== 'object') {
+  if (raw === null || typeof raw !== 'object') {
     return null;
   }
   const data = raw as Record<string, unknown>;
@@ -55,7 +55,7 @@ const normalizeResult = (
 };
 
 const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): TestDraft | null => {
-  if (!raw || typeof raw !== 'object') {
+  if (raw === null || typeof raw !== 'object') {
     return null;
   }
   const data = raw as Record<string, unknown>;
@@ -71,7 +71,7 @@ const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): Te
   const seen = new Set<string>();
   const items: SessionItem[] = [];
   for (const entry of data.items) {
-    if (!entry || typeof entry !== 'object') {
+    if (entry === null || typeof entry !== 'object') {
       return null;
     }
     const candidate = entry as Record<string, unknown>;

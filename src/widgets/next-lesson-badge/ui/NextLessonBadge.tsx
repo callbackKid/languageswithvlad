@@ -34,8 +34,9 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
     </div>
   );
   // no date in the document: the button alone, when there is a call to enter
-  if (!lesson) {
-    return action ? widget('', null, {}) : null;
+  if (lesson == null) {
+    const hasAction = Boolean(action);
+    return hasAction ? widget('', null, {}) : null;
   }
   if (lesson === 'unconfirmed' || lesson.state === 'past') {
     return widget(

@@ -16,6 +16,7 @@
     "no-descending-specificity": null,
     "color-named": "never",
     "color-no-hex": true,
+    "function-disallowed-list": ["/^(rgb|rgba|hsl|hsla)$/i"],
     "declaration-no-important": true,
     "value-keyword-case": [
       "lower",
@@ -28,7 +29,8 @@
     {
       "files": ["src/app/styles.css"],
       "rules": {
-        "color-no-hex": null
+        "color-no-hex": null,
+        "function-disallowed-list": null
       }
     }
   ]

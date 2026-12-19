@@ -36,7 +36,7 @@ type Draft = {
 };
 const EMPTY_DRAFT: Draft = { kind: 'bug', message: '', contact: '' };
 const asDraft = (raw: unknown): Partial<Draft> => {
-  const data = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const data = raw !== null && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   const kind = KINDS.find((known) => known === data.kind);
   return {
     ...(kind && { kind }),
@@ -88,7 +88,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
   }, [pictures]);
   useEffect(() => () => previews.current.forEach((url) => URL.revokeObjectURL(url)), []);
 
-  const addFiles = async (files: File[]) => {
+  const addFiles = (files: File[]) => {
     const images = files.filter((file) => file.type.startsWith('image/'));
     const room = MAX_PICTURES - pictures.length;
     if (!images.length) {
@@ -145,7 +145,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
     return () => element.removeEventListener('click', onBackdropClick);
   }, []);
 
-  const send = async () => {
+  const send = () => {
     setError('');
     startTransition(async () => {
       try {
@@ -177,12 +177,12 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
     const files = [...event.clipboardData.files];
     if (files.some((file) => file.type.startsWith('image/'))) {
       event.preventDefault();
-      void addFiles(files);
+      addFiles(files);
     }
   };
   const onDrop = (event: DragEvent) => {
     event.preventDefault();
-    void addFiles([...event.dataTransfer.files]);
+    addFiles([...event.dataTransfer.files]);
   };
 
   return (
@@ -216,7 +216,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
             className={styles.body}
             onSubmit={(event) => {
               event.preventDefault();
-              void send();
+              send();
             }}
           >
             <h2 id="report-title">{t('feedback')}</h2>
@@ -275,7 +275,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
                       multiple
                       hidden
                       onChange={(event) => {
-                        void addFiles([...(event.target.files ?? [])]);
+                        addFiles([...(event.target.files ?? [])]);
                         event.target.value = '';
                       }}
                     />

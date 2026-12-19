@@ -44,7 +44,7 @@ const GeneratedWordRound: FC<GeneratedWordRoundProps> = ({ kind, words, onClose 
     return groups;
   });
   const [language, setLanguage] = useState(() =>
-    byLanguage.size === 1 ? byLanguage.keys().next().value : undefined
+    byLanguage.size === 1 ? [...byLanguage.keys()][0] : undefined
   );
   const [round, setRound] = useState(0);
   const selected = language && byLanguage.get(language);

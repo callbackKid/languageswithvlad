@@ -22,7 +22,7 @@ const openPreviews = (): Promise<IDBDatabase> =>
     const request = indexedDB.open(DATABASE, 1);
     request.onupgradeneeded = () => request.result.createObjectStore(STORE);
     request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    request.onerror = () => reject(request.error ?? new Error('Cannot open board previews'));
   });
 
 const accessPreviews = async <T>(
@@ -36,7 +36,8 @@ const accessPreviews = async <T>(
         const transaction = database.transaction(STORE, mode);
         const request = access(transaction.objectStore(STORE));
         transaction.oncomplete = () => resolve(request?.result);
-        transaction.onabort = () => reject(transaction.error);
+        transaction.onabort = () =>
+          reject(transaction.error ?? new Error('Board preview transaction aborted'));
       });
     } finally {
       database.close();
@@ -56,7 +57,7 @@ export const readBoardPreview = async (
   revision: string,
   dark: boolean
 ): Promise<Blob | null> => {
-  const entry: Partial<Preview> | undefined = await accessPreviews('readonly', (store) =>
+  const entry = await accessPreviews<Partial<Preview>>('readonly', (store) =>
     store.get(previewKey(key, dark))
   );
   const image = entry?.image;

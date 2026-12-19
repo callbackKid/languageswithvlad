@@ -23,7 +23,7 @@ Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on i
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | TypeScript (`strict`, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`) | Type errors in the app and in `api/`; a text missing in one of the seven interface languages                                                                                                                | `yarn typecheck`                            |
 | ESLint (`eslint.config.js`)                                               | `any`, `var`, non-null `!`, floating/misused promises, exhaustive `switch`, `jsx-a11y`, hooks, import order, unused code, `enum`, `localStorage`, HTML `title`, `<button>` without `type`, one-letter names | `yarn lint`, fixes: `yarn lint:fix`         |
-| Stylelint (`.stylelintrc.json`)                                           | CSS and CSS Modules syntax, invalid values, duplicate selectors, redundant shorthands, hardcoded hex/named colours, `!important`                                                                            | `yarn lint:css`, fixes: `yarn lint:css:fix` |
+| Stylelint (`.stylelintrc.json`)                                           | CSS and CSS Modules syntax, invalid values, duplicate selectors, redundant shorthands, hardcoded hex, named, RGB and HSL colours, `!important`                                                              | `yarn lint:css`, fixes: `yarn lint:css:fix` |
 | Prettier (`.prettierrc.js`)                                               | Formatting                                                                                                                                                                                                  | `yarn format:check`, fixes: `yarn format`   |
 | Steiger (`steiger.config.js`)                                             | The Feature-Sliced Design layer rules: which layer and slice may import which                                                                                                                               | `yarn fsd`                                  |
 | Knip (`knip.json`)                                                        | Unused files, exports, types, and dependencies across `src/`, `api/`, and `build-tools/`                                                                                                                    | `yarn knip`                                 |
@@ -32,13 +32,13 @@ Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on i
 
 ### When they run without being asked
 
-- **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint, Stylelint with fixes, and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck`, `yarn fsd`, and `yarn test` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
+- **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint, Stylelint with fixes, and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck`, `yarn fsd`, `yarn knip` and `yarn test` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
 - **On save in VS Code** (`.vscode/settings.json`): Prettier formats the file and ESLint fixes what it can.
-- **In Antigravity sessions** (`.agents/hooks.json`, `.agents/hooks/`): ESLint and Prettier after every edit the agent makes (`format.sh`), `yarn typecheck` at the end of every turn (`typecheck.sh`).
+- **In Antigravity and Codex sessions** (shared scripts in `.agents/hooks/`): ESLint, Stylelint and Prettier after every edit the agent makes (`format.sh`), `yarn typecheck` at the end of every turn (`typecheck.sh`).
 
 ### Checks in a real browser
 
-Two agent skills drive the app in headless Google Chrome. They are not tests: nothing runs them on its own, and they report what they see instead of passing or failing. Both use `.agents/skills/run-languageswithvlad/driver.mjs` (Playwright) against `yarn dev`, with every `/api/*` call answered by a test lesson from `fixtures.mjs`, so no keys, no document and no Codex calls are needed.
+Two agent skills drive the app in headless Google Chrome. CI runs the accessibility sweep against the production preview. Both use `.agents/skills/run-languageswithvlad/driver.mjs` (Playwright) locally against `yarn dev`, with every `/api/*` call answered by a test lesson from `fixtures.mjs`, so no keys, no document and no Codex calls are needed.
 
 - **`run-languageswithvlad`**: runs steps (`nav`, `click`, `fill`, `shot`…) at 390 px in light and then dark theme, takes screenshots and reports console errors and sideways scroll. Ask the agent to “check it in the browser”, or see `.agents/skills/run-languageswithvlad/SKILL.md` for running the driver by hand.
 - **`check-a11y`**: runs axe-core (WCAG 2.1 A and AA) on every page and lesson tab (`.agents/skills/check-a11y/all-pages.steps`), in both themes. Ask the agent to “check accessibility”, or see its `SKILL.md`.
@@ -150,11 +150,19 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 - [ ] At 390 px: no page scrolls sideways.
 - [ ] axe-core in the same tests (`@axe-core/playwright`): no `critical` or `serious` violations on any page, in both themes.
 
+### API checks to add
+
+- [ ] With and without an access code, check missing, null, foreign and same-origin JSON POSTs. Confirm rejected requests make no upstream calls.
+- [ ] Try malformed Base64, mismatched image signatures, oversized uploads, a valid screenshot and a valid PDF.
+- [ ] Against a disposable Redis database, share a bucket across two handlers. Check simultaneous hits, expiry, independent visitors, code guesses and the 503 response during an outage.
+
 ### 5. CI on GitHub Actions
 
 `.github/workflows/ci.yml` runs on every push to `main` and every pull request (`yarn verify`, `check-texts.ts`, and `yarn perf:budget`, which also runs Vite's build in memory).
 
 - [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `npx --yes tsx .agents/skills/audit-app/check-texts.ts`, and `yarn perf:budget`.
+- [x] Node 22 comes from `.nvmrc`. CI requires a clean production `yarn audit`, reports development advisories separately and fails on an incomplete audit. Knip ignores the Yarn built-in `audit` as a standalone binary. Dependabot checks npm and GitHub Actions weekly.
+- [x] Pull requests list manual review candidates with `check-rules.sh`. CI builds the app and runs the fixture-based Chrome and axe-core sweep at 390 px in both themes.
 - [ ] Later in the same workflow: the Playwright tests (install Chrome with `npx playwright install --with-deps chromium`).
 - [x] No secrets are needed: the tests use fixtures, never the real API.
 

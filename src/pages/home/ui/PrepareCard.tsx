@@ -32,7 +32,8 @@ const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, d
   const { t, locale } = useTranslation(homeCards);
   const [revising, setRevising] = useState(false);
   const next = parseNextLesson(docText);
-  const upcoming = next && next !== 'unconfirmed' && next.state === 'upcoming' ? next : null;
+  const upcoming =
+    next != null && next !== 'unconfirmed' && next.state === 'upcoming' ? next : null;
   // one mark per lesson time, so the next lesson starts unmarked
   const doneKey = upcoming ? `prepared:${docId}:${upcoming.start.getTime()}` : '';
   const [done, setDone] = useState(() => !!doneKey && !!load<boolean>(doneKey));

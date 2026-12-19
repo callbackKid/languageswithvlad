@@ -29,7 +29,7 @@ const BoardPicture: FC<BoardPictureProps> = ({ boardKey, board, dark, label }) =
     const show = async () => {
       const scene = JSON.stringify(board);
       const revision = await getBoardRevision(scene);
-      const cached = revision && (await readBoardPreview(boardKey, revision, dark));
+      const cached = revision ? await readBoardPreview(boardKey, revision, dark) : null;
       if (!alive) {
         return;
       }

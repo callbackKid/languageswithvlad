@@ -80,7 +80,8 @@ const VerbQuiz: FC<VerbQuizProps> = ({ conjugations, onClose }) => {
         onSubmit={(event) => {
           event.preventDefault();
           if (result) {
-            return next();
+            next();
+            return;
           }
           const grading = grade(typed, question.f, question.p);
           if (grading === 'empty') {

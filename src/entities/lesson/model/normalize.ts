@@ -77,7 +77,7 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
         fr: asText(word.fr),
         ru: asText(word.ru),
         kind: asText(word.kind) || 'other',
-        added: !!word.added,
+        added: Boolean(word.added),
         tr: asText(word.tr),
         sense: asText(word.sense).toLowerCase() || undefined,
         ...(word.key === true && { key: true }),
@@ -124,7 +124,11 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
     .map((verb) => ({ inf: asText(verb.inf), ru: asText(verb.ru) }))
     .filter((verb) => {
       const key = verbKey(verb.inf);
-      return verb.inf && !seenVerbs.has(key) && !!seenVerbs.add(key);
+      if (!verb.inf || seenVerbs.has(key)) {
+        return false;
+      }
+      seenVerbs.add(key);
+      return true;
     });
   // An empty list is a real answer (a lesson without vocabulary); a missing one means the reply was malformed.
   if (!Array.isArray(data.words)) {

@@ -155,7 +155,7 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
         pointers.set(from, {
           pointer: asPointer(payload.pointer),
           button: asPointerButton(payload.button),
-          username: String(payload.name ?? ''),
+          username: typeof payload.name === 'string' ? payload.name : '',
           id: from,
         });
         instance.updateScene({ collaborators: new Map(pointers) });

@@ -93,7 +93,7 @@ export const asFields = <Shape extends Record<string, FieldKind>>(
   raw: unknown,
   shape: Shape
 ): Fields<Shape> | null => {
-  if (!raw || typeof raw !== 'object') {
+  if (raw === null || typeof raw !== 'object') {
     return null;
   }
   const source = raw as Record<string, unknown>;

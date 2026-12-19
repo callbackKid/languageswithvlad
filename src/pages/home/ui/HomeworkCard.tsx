@@ -41,7 +41,7 @@ type DueLineProps = {
 const DueLine: FC<DueLineProps> = ({ docText }) => {
   const { t } = useTranslation(homeworkText);
   const next = parseNextLesson(docText);
-  if (!next || next === 'unconfirmed' || next.state !== 'upcoming') {
+  if (next == null || next === 'unconfirmed' || next.state !== 'upcoming') {
     return null;
   }
   const days = daysBetween(new Date(), next.start);

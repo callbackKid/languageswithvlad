@@ -114,7 +114,7 @@ export const GapRound: FC<GapRoundProps> = ({
           setItems(normalizeGaps(response));
         }
       })
-      .catch((failure) => {
+      .catch((failure: unknown) => {
         if (alive) {
           // read at the moment of failure, so the effect doesn't depend on the language
           setError(

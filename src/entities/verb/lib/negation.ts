@@ -56,7 +56,7 @@ export const negate = (form: Form, tense: Tense): Form => {
         .join(' ')
         .replace(
           /\b(me|te|le|la) (?=[aeiouyàâäéèêëîïôöûùüœæh])/gi,
-          (part, _pronoun, index, phrase) =>
+          (part, _pronoun: string, index: number, phrase: string) =>
             ASPIRATED_H.test(phrase.slice(index + part.length)) ? part : part[0] + "'"
         );
     }

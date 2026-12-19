@@ -28,7 +28,10 @@
     "noResolve": false,
     "checkJs": false,
     "incremental": true,
-    "paths": { "@/*": ["./src/*"] }
+    "paths": {
+      "@/*": ["./src/*"],
+      "@excalidraw/utils/*": ["./node_modules/@excalidraw/excalidraw/dist/types/utils/*"]
+    }
   },
   "include": ["src/**/*"]
 }

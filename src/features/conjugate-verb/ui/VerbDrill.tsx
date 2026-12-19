@@ -78,11 +78,10 @@ const VerbDrill: FC<VerbDrillProps> = ({ inf, tense, language, isNegative, rows,
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' && index < rows.length - 1) {
                         event.preventDefault();
-                        (
-                          event.currentTarget.closest('tbody')?.querySelectorAll('input')[
-                            index + 1
-                          ] as HTMLInputElement | undefined
-                        )?.focus();
+                        event.currentTarget
+                          .closest('tbody')
+                          ?.querySelectorAll('input')
+                          [index + 1]?.focus();
                       }
                     }}
                   />

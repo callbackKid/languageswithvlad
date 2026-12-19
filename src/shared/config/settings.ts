@@ -91,7 +91,8 @@ export const defaultTranslateTo = (hasHistory: boolean, uiLanguage: UiLanguage):
 
 // Only known tenses of each language, and never an empty list (that language then follows its level).
 const sanitizeTenses = (raw: unknown): Settings['tenses'] => {
-  const stored: Partial<Record<string, unknown>> = raw && typeof raw === 'object' ? raw : {};
+  const stored: Partial<Record<string, unknown>> =
+    raw !== null && typeof raw === 'object' ? raw : {};
   const tenses: Settings['tenses'] = {};
   for (const language of VERB_LANGUAGES) {
     const list = stored[language];
@@ -112,8 +113,7 @@ const sanitize = (raw: Partial<Settings> | null, missingTranslateTo: UiLanguage)
     LANGUAGES.includes(language)
   );
   const hidden = (Array.isArray(value.hidden) ? value.hidden : []).filter(
-    (section): section is Section =>
-      typeof section === 'string' && HIDEABLE_SECTIONS.has(section as Section)
+    (section): section is Section => typeof section === 'string' && HIDEABLE_SECTIONS.has(section)
   );
   const hiddenTabs = (Array.isArray(value.hiddenTabs) ? value.hiddenTabs : []).filter((tab) =>
     LESSON_TABS.includes(tab)

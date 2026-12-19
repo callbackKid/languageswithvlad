@@ -1,4 +1,4 @@
-import { type FC, type FormEvent, type KeyboardEvent, useEffect, useRef } from 'react';
+import { type FC, type KeyboardEvent, type SubmitEvent, useEffect, useRef } from 'react';
 
 import { type Word } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
@@ -44,7 +44,7 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
     }
   }, [round.isLocked, round.item]);
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = (event: SubmitEvent) => {
     event.preventDefault();
     void round.check();
   };

@@ -86,7 +86,7 @@ export const useLessonAnalysis = ({
           setState('ready');
         }
       })
-      .catch((failure) => {
+      .catch((failure: unknown) => {
         if (alive) {
           setState('error');
           // Read at failure time so the effect does not depend on the UI translation helper.

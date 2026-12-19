@@ -1,4 +1,4 @@
-import { type FC, type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, type SubmitEvent, useEffect, useRef, useState } from 'react';
 
 import { type QuizItem, dictationForm } from '@/entities/lesson';
 import { recordForm, recordWord } from '@/entities/word';
@@ -217,10 +217,11 @@ const WordQuiz: FC<WordQuizProps> = ({
     );
   }
 
-  const check = (event: FormEvent) => {
+  const check = (event: SubmitEvent) => {
     event.preventDefault();
     if (result) {
-      return next();
+      next();
+      return;
     }
     const grading =
       question.kind === 'form'

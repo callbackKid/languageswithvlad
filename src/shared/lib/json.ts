@@ -3,10 +3,10 @@ import { asText } from './util';
 type JsonObject = Record<string, unknown>;
 
 export const isObject = (value: unknown): value is JsonObject =>
-  !!value && typeof value === 'object' && !Array.isArray(value);
+  value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export const asObject = (value: unknown): JsonObject =>
-  value && typeof value === 'object' ? (value as JsonObject) : {};
+  value !== null && typeof value === 'object' ? (value as JsonObject) : {};
 
 export const asArray = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 

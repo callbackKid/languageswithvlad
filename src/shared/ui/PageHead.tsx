@@ -15,18 +15,19 @@ type PageHeadProps = {
 /** A page's title and intro; with a guide, a "?" beside the title opens its Tutorial card. aside
     sits on the right of them on a wide screen and under them on a phone (lesson mode's call). */
 const PageHead: FC<PageHeadProps> = ({ title, guide, aside, children }) => {
+  const hasAside = Boolean(aside);
   const heading = (
     <>
       <div className="title-row">
         <h1>{title}</h1>
         {guide && <HelpLink guide={guide} />}
       </div>
-      {children && <p>{children}</p>}
+      {Boolean(children) && <p>{children}</p>}
     </>
   );
   return (
-    <section className={styles['page-head'] + (aside ? ` ${styles['with-aside']}` : '')}>
-      {aside ? (
+    <section className={styles['page-head'] + (hasAside ? ` ${styles['with-aside']}` : '')}>
+      {hasAside ? (
         <>
           <div className={styles['page-head-text']}>{heading}</div>
           <div className={styles['page-head-aside']}>{aside}</div>

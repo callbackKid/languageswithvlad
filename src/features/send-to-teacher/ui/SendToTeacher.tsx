@@ -42,9 +42,6 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
     setStep('review');
   };
   const add = async () => {
-    if (!lesson) {
-      return;
-    }
     setStep('saving');
     setError('');
     try {
@@ -60,14 +57,14 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
       setError(failure instanceof ApiError ? failure.message : commonText.t('addFailed'));
     }
   };
-  const sentDate =
-    sentAt &&
-    new Intl.DateTimeFormat(locale, {
-      day: 'numeric',
-      month: 'long',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(sentAt);
+  const sentDate = sentAt
+    ? new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'long',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(sentAt)
+    : null;
 
   return (
     <section className={styles['send-to-teacher']}>

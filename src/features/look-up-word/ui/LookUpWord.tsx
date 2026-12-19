@@ -1,4 +1,4 @@
-import { type FC, type FormEvent, useRef, useState } from 'react';
+import { type FC, type SubmitEvent, useRef, useState } from 'react';
 
 import { type Language, useSettings } from '@/shared/config';
 import { learning, useTranslation, wordActions } from '@/shared/i18n';
@@ -18,7 +18,7 @@ const LookUpWord: FC = () => {
   const language = chosen && studying.includes(chosen) ? chosen : (studying[0] ?? 'fr');
   const word = cleanSelection(typed);
 
-  const submit = (event: FormEvent) => {
+  const submit = (event: SubmitEvent) => {
     event.preventDefault();
     if (!word || !field.current) {
       return;

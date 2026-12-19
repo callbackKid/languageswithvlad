@@ -97,7 +97,7 @@ export const homeworkBlock = ({
   // gap sentences need Claude, so they are offered only when the app has it
   gaps: boolean;
 }): string => {
-  const data = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const data = (raw !== null && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const language = asLanguage(data.language);
   const phrases = PHRASES[language];
   const list = (value: unknown) =>

@@ -69,7 +69,7 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
           setItems(normalizeTranslateItems(response));
         }
       })
-      .catch((failure) => {
+      .catch((failure: unknown) => {
         if (isAlive.current) {
           setError(
             failure instanceof ApiError ? failure.message : translator(common).t('unreadable')

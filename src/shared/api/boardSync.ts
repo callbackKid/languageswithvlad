@@ -48,7 +48,7 @@ export const loadBoardSharing = () => import('@supabase/supabase-js');
 
 // A room on Supabase Realtime: works between any two devices.
 const supabaseConnection = (
-  createClient: Awaited<ReturnType<typeof loadBoardSharing>>['createClient'],
+  { createClient, REALTIME_SUBSCRIBE_STATES }: Awaited<ReturnType<typeof loadBoardSharing>>,
   server: BoardServer,
   room: string,
   name: string
@@ -105,10 +105,14 @@ const supabaseConnection = (
     },
     start: () =>
       channel.subscribe((status) => {
-        if (status === 'SUBSCRIBED') {
+        if (status === REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) {
           void channel.track({ name }).catch(() => undefined);
           statusHandler('live');
-        } else if (status === 'CLOSED' || status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+        } else if (
+          status === REALTIME_SUBSCRIBE_STATES.CLOSED ||
+          status === REALTIME_SUBSCRIBE_STATES.CHANNEL_ERROR ||
+          status === REALTIME_SUBSCRIBE_STATES.TIMED_OUT
+        ) {
           statusHandler('offline');
         }
       }),
@@ -134,13 +138,13 @@ const localConnection = (room: string, name: string): BoardConnection => {
     const { event, payload } = message.data;
     if (event === 'presence') {
       const known = peers.has(String(payload.from));
-      if (payload.leaving) {
+      if (payload.leaving === true) {
         peers.delete(String(payload.from));
       } else {
-        peers.set(String(payload.from), String(payload.name ?? ''));
+        peers.set(String(payload.from), typeof payload.name === 'string' ? payload.name : '');
       }
       // answer a newcomer, so both sides know about each other
-      if (!known && !payload.leaving) {
+      if (!known && payload.leaving !== true) {
         channel.postMessage({ event: 'presence', payload: { from: id, name } });
       }
       announcePeers();
@@ -154,12 +158,12 @@ const localConnection = (room: string, name: string): BoardConnection => {
   window.addEventListener('pagehide', leave);
   return {
     id,
-    send: async (event, payload) => {
+    send: (event, payload) => {
       try {
         channel.postMessage({ event, payload: { ...payload, from: id } });
-        return 'ok';
+        return Promise.resolve('ok');
       } catch {
-        return 'error';
+        return Promise.resolve('error');
       }
     },
     on: (event, handler) => {
@@ -192,8 +196,8 @@ export const connectBoard = async (
   signal: AbortSignal
 ): Promise<BoardConnection | null> => {
   if (server) {
-    const { createClient } = await loadBoardSharing();
-    return signal.aborted ? null : supabaseConnection(createClient, server, room, name);
+    const supabase = await loadBoardSharing();
+    return signal.aborted ? null : supabaseConnection(supabase, server, room, name);
   }
   if (import.meta.env.DEV && typeof BroadcastChannel !== 'undefined') {
     return localConnection(room, name);

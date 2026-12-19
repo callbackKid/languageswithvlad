@@ -47,7 +47,7 @@ export const isUiLanguage = (value: unknown): value is UiLanguage =>
 
 // The browser's language when the app supports it, English otherwise.
 const browserLanguage = (): UiLanguage => {
-  const preferred = typeof navigator === 'undefined' ? [] : navigator.languages || [];
+  const preferred = typeof navigator === 'undefined' ? [] : (navigator.languages ?? []);
   for (const tag of preferred) {
     const code = tag.slice(0, 2).toLowerCase();
     if (isUiLanguage(code)) {

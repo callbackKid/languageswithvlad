@@ -24,7 +24,7 @@ export type RemovedKind = keyof Removed;
 // Only lists of texts under each lesson are kept: anything else saved there is dropped.
 const asLists = (stored: unknown): Record<string, string[]> => {
   const lists: Record<string, string[]> = {};
-  if (stored && typeof stored === 'object') {
+  if (stored !== null && typeof stored === 'object') {
     for (const [lessonKey, list] of Object.entries(stored)) {
       const texts = Array.isArray(list)
         ? list.filter((item): item is string => typeof item === 'string')
@@ -38,7 +38,7 @@ const asLists = (stored: unknown): Record<string, string[]> => {
 };
 const asRemoved = (raw: unknown): Removed => {
   const stored =
-    raw && typeof raw === 'object' ? (raw as Partial<Record<RemovedKind, unknown>>) : {};
+    raw !== null && typeof raw === 'object' ? (raw as Partial<Record<RemovedKind, unknown>>) : {};
   return { words: asLists(stored.words), verbs: asLists(stored.verbs) };
 };
 

@@ -21,7 +21,7 @@ type GroupStore = Record<string, string>;
 const storageKey = (uiLanguage: UiLanguage) => 'word-groups:' + uiLanguage;
 
 const asGroupStore = (raw: unknown): GroupStore | null => {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
     return null;
   }
   return Object.fromEntries(

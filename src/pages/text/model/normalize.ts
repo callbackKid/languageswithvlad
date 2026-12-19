@@ -71,10 +71,14 @@ export const normalizeStudy = (
       sense: asText(word.sense).toLowerCase() || undefined,
       language,
     }))
-    .filter(
-      (word) =>
-        word.fr && word.ru && !seen.has(word.fr.toLowerCase()) && !!seen.add(word.fr.toLowerCase())
-    );
+    .filter((word) => {
+      const key = word.fr.toLowerCase();
+      if (!key || !word.ru || seen.has(key)) {
+        return false;
+      }
+      seen.add(key);
+      return true;
+    });
   const questions = asArray(data.questions)
     .map(asObject)
     .map((item) => ({ question: asText(item.question), ru: asText(item.ru) }))

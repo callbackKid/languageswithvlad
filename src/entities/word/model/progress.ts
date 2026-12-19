@@ -51,9 +51,9 @@ const EMPTY: Progress = { words: {}, forms: {} };
 /** Saved progress with every entry checked: a word or form with missing fields is dropped rather
     than breaking the exercises, Stats and Mistakes. */
 const asProgress = (raw: unknown): Progress => {
-  const data = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const data = raw !== null && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   const entries = (value: unknown) =>
-    Object.entries(value && typeof value === 'object' ? value : {});
+    Object.entries(value !== null && typeof value === 'object' ? value : {});
   const words: Record<string, WordStat> = {};
   for (const [key, value] of entries(data.words)) {
     const fields = asFields(value, {
@@ -223,7 +223,7 @@ const commit = (update: ProgressUpdate) => {
   }
   scheduled.add(id);
   // Re-read inside the lock. A snapshot that was current when the answer was entered can be stale.
-  if (navigator.locks) {
+  if ('locks' in navigator) {
     void navigator.locks.request(progressKey(id), () => flush(id)).catch(() => flush(id));
   } else {
     // On older browsers, still read the latest snapshot before writing and listen for changes.

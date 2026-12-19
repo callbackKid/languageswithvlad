@@ -20,8 +20,8 @@ export const normalizeGaps = (raw: unknown): GapItem[] => {
         ),
       ].slice(0, 3);
       return {
-        before: String(item.before ?? ''),
-        after: String(item.after ?? ''),
+        before: typeof item.before === 'string' ? item.before : '',
+        after: typeof item.after === 'string' ? item.after : '',
         answer,
         word: asText(item.word),
         ru: asText(item.ru),

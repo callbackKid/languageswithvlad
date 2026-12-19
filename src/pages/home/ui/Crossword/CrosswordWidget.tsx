@@ -157,6 +157,7 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
   const numberAt = (row: number, col: number) =>
     puzzle.entries.find((entry) => entry.row === row && entry.col === col)?.number;
 
+  const gridStyle: CSSProperties & { '--columns': number } = { '--columns': puzzle.columns };
   const clueLists: { direction: Direction; title: string }[] = [
     { direction: 'across', title: t('across') },
     { direction: 'down', title: t('down') },
@@ -167,7 +168,7 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
       <h2 id={titleId}>{t('title')}</h2>
       <p className={styles.hint}>{t('hint')}</p>
       <div className={styles.layout}>
-        <div className={styles.grid} style={{ '--columns': puzzle.columns } as CSSProperties}>
+        <div className={styles.grid} style={gridStyle}>
           {puzzle.cells.flatMap((cells, row) =>
             cells.map((letter, col) => {
               const key = cellKey(row, col);

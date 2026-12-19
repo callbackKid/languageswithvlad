@@ -5,5 +5,7 @@ yarn -s lint-staged
 yarn -s typecheck
 # 3. the FSD layer rules (steiger.config.js)
 yarn -s fsd
-# 4. unit tests (Vitest)
+# 4. dead code and unused dependencies
+yarn -s knip
+# 5. unit tests (Vitest)
 yarn -s test

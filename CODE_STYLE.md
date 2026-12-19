@@ -7,7 +7,7 @@ The rules for all code in this repository. Rules marked 🤖 are checked by tool
 | When               | What runs                                                                                                                                            |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                                       |
-| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck, Steiger and `yarn test`.          |
+| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck, Steiger, Knip and `yarn test`.    |
 | Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck, Steiger (FSD layers), Knip (dead code) and `yarn test` for the whole project. |
 
 A commit that breaks a 🤖 rule is refused; fix the problem and commit again. `yarn lint:fix` and `yarn format` fix everything fixable at once. Don't skip the hook with `--no-verify`.
@@ -33,7 +33,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - No `var`; use `const` by default and `let` only when reassigned (`no-var`, `prefer-const`) 🤖.
 - Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`. Use named functions where a callback needs its own name, as with `forwardRef` components.
 - `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`) or destructuring defaults.
-- No `any` 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
+- No `any` 🤖. ESLint applies `strictTypeChecked` to app and API TypeScript. Unsafe operations on `any`, deprecated APIs and object literal assertions are errors 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
 - No non-null `!` 🤖. Handle the missing case, or narrow with a check.
 - `as` only where a check on the same line or the line above proves it (`LEVELS.includes(level as Level) ? (level as Level) : …`).
 - Types are imported as types: `import type { Word }` or `import { type Word, LANGUAGES }` 🤖.
@@ -94,7 +94,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## Server (`api/`)
 
-- An endpoint is thin: check the method and the class code first (`onlyPost`, `checkAccess`), validate the input, call a helper in `api/_lib/`, answer. Logic lives in `_lib/`.
+- An endpoint is thin: check the method and the class code first (await `checkPost` for JSON writes, including origin, access code and rate limit), validate the input, call a helper in `api/_lib/`, answer. Logic lives in `_lib/`.
 - Every field of a request is read defensively (`text(value, maxLength)`, `asLevel`, `asLanguage`) and limited in size. Limits are named constants.
 - Every handler in `api/` must wrap its work in `try / catch` ending with `fail(response, error)` (including synchronous handlers that parse JSON or sign tokens) so nothing crashes unhandled. Errors are `HttpError`s (`ClaudeError`, `GoogleError`, `NotionError`, `TelegramError`). Every error the server sends is a `snake_case` code (`not_shared`, `lesson_too_long`), never an English sentence, so the student reads it in the interface language: add its text to `common.ts` and its code to `ERROR_TEXTS` in `src/shared/api/index.ts`. A value the text needs goes along in the error's `details` (`{ email }`, `{ count }`).
 - Secrets come only from environment variables, are never sent to the browser and never logged. New variables are documented in the README table.
@@ -117,7 +117,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - When extracting or moving a UI component during a refactor, move the styles it owns beside the component in the same change. Keep styles that arrange it within a page or feature with that page or feature. Shared select styles live in `src/shared/ui/controls/Select.css`.
 - Keep styles owned by a page or feature in a `.module.css` file beside its UI, as in `src/pages/settings/ui/Settings.module.css`. Use `:global(...)` for an existing shared class only under a local selector. Keep rules for the same element together and define each selector once.
 - Rules for narrow screens and for reduced motion sit at the end of the section or module they affect. There is one phone breakpoint, `max-width: 760px`. Three others are allowed, each for one layout: lesson mode folds its two columns at 860px, the top bar gives the next lesson a row of its own at 920px, and narrow phones stretch the top bar's lesson button at 440px.
-- Colours, fonts and radii only through the CSS variables at the top (`var(--accent)`, `var(--line)`…), so both themes work; hardcoded hex/named colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖. The dark values are defined once, under `:root[data-theme='dark']`; `settings.ts` and the small script in `index.html` set `data-theme`.
+- Colours, fonts and radii only through the CSS variables at the top (`var(--accent)`, `var(--line)`…), so both themes work; hardcoded hex, named, RGB and HSL colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖. The dark values are defined once, under `:root[data-theme='dark']`; `settings.ts` and the small script in `index.html` set `data-theme`.
 - Check every change in light and dark, and at phone width (390 px): nothing may scroll sideways.
 - Class names are lowercase with hyphens, named after what the element is (`lesson-link`, `next-lesson-widget`), not how it looks. A class shared by several pages has a general name (`form-field`), not the name of the first page that used it.
 - Motion respects `prefers-reduced-motion`.

@@ -55,7 +55,7 @@ const request = async <T>(path: string, init?: RequestInit, teacherCode?: string
   } catch {
     throw new ApiError(0, 'offline', translator(common).t('offline'));
   }
-  const data = await response.json().catch(() => null);
+  const data: unknown = await response.json().catch(() => null);
   // An abandoned document read must not dispatch an access-code error for the new selection.
   init?.signal?.throwIfAborted();
   // Vite alone (yarn dev) answers /api/* with index.html and a 200.
@@ -63,7 +63,8 @@ const request = async <T>(path: string, init?: RequestInit, teacherCode?: string
     throw new ApiError(response.status, 'no_api', translator(common).t('noServer'));
   }
   if (!response.ok) {
-    const fields = data && typeof data === 'object' ? (data as Record<string, unknown>) : {};
+    const fields =
+      data !== null && typeof data === 'object' ? (data as Record<string, unknown>) : {};
     const errorCode = typeof fields.error === 'string' ? fields.error : '';
     throw new ApiError(response.status, errorCode, messageFor(response.status, errorCode, fields));
   }

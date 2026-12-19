@@ -249,8 +249,9 @@ const rememberAudioUrl = (key: string, url: string) => {
   if (memoryAudioUrls.has(key)) {
     memoryAudioUrls.delete(key);
   } else if (memoryAudioUrls.size >= MAX_MEMORY_URLS) {
-    const oldestKey = memoryAudioUrls.keys().next().value;
-    if (oldestKey !== undefined) {
+    const first = memoryAudioUrls.keys().next();
+    if (!first.done) {
+      const oldestKey = first.value;
       const oldestUrl = memoryAudioUrls.get(oldestKey);
       memoryAudioUrls.delete(oldestKey);
       if (oldestUrl) {
