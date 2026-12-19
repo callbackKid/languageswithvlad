@@ -5,16 +5,57 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - name: Audit production dependencies
+        run: yarn audit --groups dependencies
+      - name: Report development advisories
+        if: success() || failure()
+        run: |
+          # Require a complete report even while development findings are advisory.
+          status=0
+          yarn audit --groups devDependencies --json > audit.jsonl || status=$?
+          jq -e 'select(.type == "auditSummary") | .data.vulnerabilities' audit.jsonl
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::Development dependencies have known vulnerabilities"
+            jq -r 'select(.type == "auditAdvisory") | .data.advisory | [.severity, .module_name, .url] | @tsv' audit.jsonl | sort -u
+          fi
+
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --frozen-lockfile
       - run: yarn verify
       - run: npx --yes tsx .agents/skills/audit-app/check-texts.ts
       - run: yarn perf:budget
+      - name: List code review candidates
+        if: github.event_name == 'pull_request'
+        run: bash .agents/skills/audit-app/check-rules.sh
+      - run: yarn build
+      - name: Check the production build in Chrome with fixture lessons
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          PLAYWRIGHT_DIR: ${{ runner.temp }}/browser
+        run: |
+          npm install --prefix "$PLAYWRIGHT_DIR" --ignore-scripts --no-save playwright-core@1.48.2 axe-core@4.10.2
+          node_modules/.bin/vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          preview=$!
+          trap 'kill "$preview"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS "$BASE_URL" -o /dev/null
+          node .agents/skills/run-languageswithvlad/driver.mjs < .agents/skills/check-a11y/all-pages.steps

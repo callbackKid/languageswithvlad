@@ -131,9 +131,8 @@ for (const theme of options.themes.split(',')) {
     try {
       if (command === 'nav') {
         await page.goto(BASE_URL + rest);
-        // Wait for lazy-loaded route chunks (<Suspense fallback={<PageLoading />}>) to settle.
-        await page.waitForFunction(() => !document.querySelector('p.hint[role="status"] .spinner'));
-        // Wait for lazy-loaded route chunks (<Suspense fallback={<PageLoading />}>) to settle.
+        // The spinner may not have mounted yet when navigation resolves.
+        await page.locator('main h1').first().waitFor();
         await page.waitForFunction(() => !document.querySelector('p.hint[role="status"] .spinner'));
       } else if (command === 'scenario') {
         if (!SCENARIOS.includes(rest)) {
