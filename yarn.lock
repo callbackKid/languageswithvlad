@@ -6299,10 +6299,10 @@ lru-cache@^6.0.0:
   dependencies:
     yallist "^4.0.0"
 
-lucide-react@1.89.0:
-  version "1.89.0"
-  resolved "https://registry.yarnpkg.com/lucide-react/-/lucide-react-1.89.0.tgz#0f001828f66d4df2c9395fd097f9e7e4d526c13c"
-  integrity sha512-yBHSg1Axuap6ebaiCNd88ZRE8hEIGyRYiX/4WdXf4bTT5kx/OkDyoILBpB1HaNuA5YvrZXH3A42aeK85mAxV9A==
+lucide-react@1.92.0:
+  version "1.92.0"
+  resolved "https://registry.yarnpkg.com/lucide-react/-/lucide-react-1.92.0.tgz#8caa4a45db0dda4b8b7768c35458aa177de81fcc"
+  integrity sha512-132BJrvYBJKRNpi7NKbtgc/Lop5ZUIHf4QgbAObkyl3BJm14dozoOuTwxqjOitOqmaPL826wo3705qgeJmbiDQ==
 
 luxon@^3.4.0:
   version "3.7.2"
