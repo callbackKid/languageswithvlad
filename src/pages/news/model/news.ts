@@ -53,6 +53,19 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'New topic in Everyday French: open “Commander et recevoir une livraison” (A2–B1) to order food or parcels, give your address, building and entry code to a courier, pick up at a parcel point, and practise with six dialogues and three exercises.',
+          ru: 'Новая тема в разделе «Французский на каждый день»: откройте «Commander et recevoir une livraison» (A2–B1), чтобы заказывать еду и посылки, диктовать курьеру адрес, корпус и код домофона, забирать заказы из пункта выдачи и тренироваться с шестью диалогами и тремя упражнениями.',
+          fr: 'Nouveau thème dans « Le français au quotidien » : ouvrez « Commander et recevoir une livraison » (A2–B1) pour commander un repas ou un colis, donner votre adresse, votre bâtiment et le digicode au livreur, retirer un colis en point relais et vous entraîner avec six dialogues et trois exercices.',
+          de: 'Neues Thema in „Französisch im Alltag“: Öffne „Commander et recevoir une livraison“ (A2–B1), um Essen oder Pakete zu bestellen, dem Boten Adresse, Gebäude und Türcode zu nennen, Sendungen im Paketshop abzuholen und mit sechs Dialogen und drei Übungen zu üben.',
+          es: 'Nuevo tema en «Francés para el día a día»: abre «Commander et recevoir une livraison» (A2–B1) para pedir comida o paquetes, dar tu dirección, edificio y código de entrada al repartidor, recoger envíos en un punto de recogida y practicar con seis diálogos y tres ejercicios.',
+          pt: 'Novo tema em «Francês do dia a dia»: abra «Commander et recevoir une livraison» (A2–B1) para pedir refeições ou encomendas, indicar a morada, o edifício e o código de entrada ao estafeta, levantar num ponto de recolha e praticar com seis diálogos e três exercícios.',
+          it: 'Nuovo tema in «Francese di tutti i giorni»: apri «Commander et recevoir une livraison» (A2–B1) per ordinare cibo o pacchi, dare indirizzo, edificio e codice del portone al corriere, ritirare in un punto di ritiro ed esercitarti con sei dialoghi e tre esercizi.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'Two new topics in Everyday French: “Se présenter et parler de soi” (A0 beginner) and “Aller au musée et au cinéma” (A2–B1), each with flippable vocabulary cards, phrases with audio, six dialogues, and three built-in exercises.',
           ru: 'Две новые темы в разделе «Французский на каждый день»: «Se présenter et parler de soi» (начальный уровень A0) и «Aller au musée et au cinéma» (A2–B1) — в каждой есть переворачиваемые карточки слов, фразы с озвучкой, шесть диалогов и три встроенных упражнения.',
           fr: 'Deux nouveaux thèmes dans « Le français au quotidien » : « Se présenter et parler de soi » (grand débutant A0) et « Aller au musée et au cinéma » (A2–B1), chacun avec des cartes de vocabulaire retournables, des expressions avec l’audio, six dialogues et trois exercices intégrés.',
