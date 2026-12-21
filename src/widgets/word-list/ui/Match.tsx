@@ -56,11 +56,19 @@ type MatchProps = {
   pairs: MatchPair[];
   mode: 'words' | 'syn';
   language?: Language;
+  closeLabel?: string;
   onClose: () => void;
   onRestart: () => void;
 };
 
-const Match: FC<MatchProps> = ({ pairs, mode, language: defaultLanguage, onClose, onRestart }) => {
+const Match: FC<MatchProps> = ({
+  pairs,
+  mode,
+  language: defaultLanguage,
+  closeLabel,
+  onClose,
+  onRestart,
+}) => {
   const { t } = useTranslation(exercises);
   const names = useTranslation(learning);
   const translationOf = useTranslationLanguage();
@@ -169,7 +177,7 @@ const Match: FC<MatchProps> = ({ pairs, mode, language: defaultLanguage, onClose
   if (roundDone && !rest.length) {
     return (
       <div className="ex">
-        <ExerciseHead title={title} onClose={onClose} />
+        <ExerciseHead title={title} onClose={onClose} closeLabel={closeLabel} />
         <p className="score">{t('pairsDone', { count: pairs.length, mistakes })}</p>
         {grid}
         <div className="row-actions">
@@ -183,7 +191,7 @@ const Match: FC<MatchProps> = ({ pairs, mode, language: defaultLanguage, onClose
 
   return (
     <div className="ex">
-      <ExerciseHead title={title} onClose={onClose}>
+      <ExerciseHead title={title} onClose={onClose} closeLabel={closeLabel}>
         <span className="progress">
           {cleared} / {pairs.length}
         </span>

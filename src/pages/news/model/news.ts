@@ -53,6 +53,24 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'Everyday French now has flippable vocabulary cards (tap the eye icon to see the translation in your chosen language) and three built-in exercises per topic: put dialogue phrases in order, complete dialogues with missing words, and match translation pairs.',
+          ru: 'В разделе «Французский на каждый день» появились переворачиваемые карточки слов (нажмите на значок глаза, чтобы увидеть перевод на выбранном языке) и три встроенных упражнения для каждой темы: собрать диалог по порядку, вставить пропущенные слова в диалог и соотнести пары переводов.',
+          fr: '« Le français au quotidien » propose désormais des cartes de vocabulaire retournables (touchez l’icône d’œil pour voir la traduction dans la langue choisie) ainsi que trois exercices intégrés par thème : remettre un dialogue dans l’ordre, compléter un dialogue avec les mots manquants et relier les paires de traductions.',
+          de: 'In „Französisch im Alltag“ gibt es jetzt wendbare Wortkarten (tippe auf das Augensymbol, um die Übersetzung in deiner gewählten Sprache zu sehen) sowie drei integrierte Übungen pro Thema: Dialogsätze in die richtige Reihenfolge bringen, Dialoge mit fehlenden Wörtern ergänzen und Übersetzungspaare zuordnen.',
+          es: '«Francés para el día a día» ahora tiene tarjetas de vocabulario que se pueden girar (pulsa el icono del ojo para ver la traducción en el idioma elegido) y tres ejercicios integrados por tema: ordenar las frases de un diálogo, completar diálogos con las palabras que faltan y relacionar pares de traducciones.',
+          pt: '«Francês do dia a dia» tem agora cartões de vocabulário que se podem virar (toque no ícone do olho para ver a tradução no idioma escolhido) e três exercícios integrados por tema: ordenar as frases de um diálogo, completar diálogos com as palavras em falta e ligar pares de traduções.',
+          it: '«Francese di tutti i giorni» ha ora schede di vocabolario girabili (tocca l’icona dell’occhio per vedere la traduzione nella lingua scelta) e tre esercizi integrati per ogni tema: mettere in ordine le battute di un dialogo, completare i dialoghi con le parole mancanti e abbinare le coppie di traduzioni.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-18',
+    items: [
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'New topic in Everyday French: open “Aller au marché aux puces” for flea market vocabulary, bargaining phrases with audio, and six short dialogues; two new dialogues were also added to “Commander une boisson”.',
           ru: 'Новая тема в разделе «Французский на каждый день»: откройте «Aller au marché aux puces» — в ней собраны лексика для блошиного рынка, фразы для торга с озвучкой и пять коротких диалогов.',
           fr: 'Nouveau thème dans « Le français au quotidien » : ouvrez « Aller au marché aux puces » pour découvrir le vocabulaire du marché aux puces, des expressions pour marchander avec l’audio et cinq courts dialogues.',

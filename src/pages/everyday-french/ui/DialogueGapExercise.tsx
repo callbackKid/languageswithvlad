@@ -1,0 +1,262 @@
+import { type FC, Fragment, useState } from 'react';
+
+import { common, exercises, useTranslation } from '@/shared/i18n';
+import { shuffle } from '@/shared/lib/util';
+import { Button } from '@/shared/ui/controls';
+import ExerciseHead from '@/shared/ui/ExerciseHead';
+import Speak from '@/shared/ui/Speak';
+
+import { everydayFrenchText } from '../i18n/everydayFrench';
+import { collectDialogueBlanks, formatCompleteTurn, gradeDialogueGaps } from '../model/gapDialogue';
+import type { EverydayGapDialogue } from '../model/types';
+import styles from './EverydayExercises.module.css';
+
+type DialogueGapExerciseProps = {
+  lessonTitle: string;
+  dialogues: readonly EverydayGapDialogue[];
+  onClose: () => void;
+};
+
+type WordChoice = {
+  id: number;
+  text: string;
+};
+
+const buildWordChoices = (dialogue: EverydayGapDialogue | undefined): WordChoice[] => {
+  if (!dialogue) {
+    return [];
+  }
+  return shuffle(dialogue.wordBank.map((text, index) => ({ id: index, text })));
+};
+
+const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialogues, onClose }) => {
+  const { t } = useTranslation(everydayFrenchText);
+  const exerciseText = useTranslation(exercises);
+  const commonText = useTranslation(common);
+  const [roundIndex, setRoundIndex] = useState(0);
+  const current = dialogues[roundIndex];
+  const blanks = current ? collectDialogueBlanks(current) : [];
+  const [choices, setChoices] = useState<WordChoice[]>(() => buildWordChoices(current));
+  // Choice id placed in each blank, or null while empty.
+  const [filledIds, setFilledIds] = useState<(number | null)[]>(() => blanks.map(() => null));
+  const [activeBlank, setActiveBlank] = useState(0);
+  const [results, setResults] = useState<boolean[] | null>(null);
+  const [totalRight, setTotalRight] = useState(0);
+  const [totalBlanks, setTotalBlanks] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  const loadRound = (nextIndex: number) => {
+    const nextDialogue = dialogues[nextIndex];
+    const nextBlanks = nextDialogue ? collectDialogueBlanks(nextDialogue) : [];
+    setRoundIndex(nextIndex);
+    setChoices(buildWordChoices(nextDialogue));
+    setFilledIds(nextBlanks.map(() => null));
+    setActiveBlank(0);
+    setResults(null);
+  };
+
+  const restart = () => {
+    setTotalRight(0);
+    setTotalBlanks(0);
+    setFinished(false);
+    loadRound(0);
+  };
+
+  if (finished || !current) {
+    return (
+      <div className="ex">
+        <ExerciseHead
+          title={`${t('gapTitle')} — ${lessonTitle}`}
+          onClose={onClose}
+          closeLabel={t('backToTopic')}
+        />
+        <p className="score">
+          {commonText.t('scoreLine', { score: totalRight, total: totalBlanks })}
+        </p>
+        <div className="row-actions">
+          <Button variant="primary" onClick={restart}>
+            {t('again')}
+          </Button>
+          <Button onClick={onClose}>{t('backToTopic')}</Button>
+        </div>
+      </div>
+    );
+  }
+
+  const choiceById = new Map(choices.map((choice) => [choice.id, choice.text]));
+  const usedIds = new Set(filledIds.filter((id): id is number => id !== null));
+  const allFilled = filledIds.every((id) => id !== null);
+
+  const pickWord = (choiceId: number) => {
+    if (results !== null || usedIds.has(choiceId)) {
+      return;
+    }
+    const target =
+      filledIds[activeBlank] === null ? activeBlank : filledIds.findIndex((id) => id === null);
+    if (target < 0) {
+      return;
+    }
+    const next = [...filledIds];
+    next[target] = choiceId;
+    setFilledIds(next);
+    const nextEmpty = next.findIndex((id) => id === null);
+    if (nextEmpty >= 0) {
+      setActiveBlank(nextEmpty);
+    }
+  };
+
+  const handleBlankClick = (globalIndex: number) => {
+    if (results !== null) {
+      return;
+    }
+    if (filledIds[globalIndex] !== null) {
+      const next = [...filledIds];
+      next[globalIndex] = null;
+      setFilledIds(next);
+    }
+    setActiveBlank(globalIndex);
+  };
+
+  const check = () => {
+    if (!allFilled || results !== null) {
+      return;
+    }
+    const filledWords = filledIds.map((id) => (id === null ? null : (choiceById.get(id) ?? null)));
+    const graded = gradeDialogueGaps(filledWords, blanks);
+    setResults(graded);
+    setTotalRight((previous) => previous + graded.filter(Boolean).length);
+    setTotalBlanks((previous) => previous + graded.length);
+  };
+
+  const advance = () => {
+    if (roundIndex + 1 >= dialogues.length) {
+      setFinished(true);
+      return;
+    }
+    loadRound(roundIndex + 1);
+  };
+
+  const roundScore = results ? results.filter(Boolean).length : 0;
+  const blankIndexMap = new Map(
+    blanks.map((blank) => [`${blank.turnIndex}:${blank.blankInTurn}`, blank])
+  );
+
+  return (
+    <div className="ex">
+      <ExerciseHead
+        title={`${t('gapTitle')} — ${lessonTitle}`}
+        onClose={onClose}
+        closeLabel={t('backToTopic')}
+      >
+        <span className="progress">
+          {t('progress', { current: roundIndex + 1, total: dialogues.length })}
+        </span>
+      </ExerciseHead>
+      <p className="hint">{t('gapHint')}</p>
+      <h3 className={styles['dialogue-title']} lang="fr">
+        {current.title}
+      </h3>
+
+      {results === null && (
+        <section aria-label={t('gapWordBank')} className={styles.block}>
+          <p className={styles.label}>{t('gapWordBank')}</p>
+          <div className={styles['word-bank']}>
+            {choices.map((choice) => {
+              const isUsed = usedIds.has(choice.id);
+              return (
+                <Button
+                  key={choice.id}
+                  variant="unstyled"
+                  className={`${styles['word-chip']} ${isUsed ? styles['word-chip-used'] : ''}`.trim()}
+                  disabled={isUsed}
+                  onClick={() => pickWord(choice.id)}
+                  lang="fr"
+                >
+                  {choice.text}
+                </Button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <dl className={styles['gap-dialogue']} lang="fr">
+        {current.turns.map((turn, turnIndex) => {
+          const fullLine = formatCompleteTurn(turn);
+          return (
+            <div key={`${turnIndex}-${turn.who}`} className={styles['gap-turn']}>
+              <dt>{turn.who}</dt>
+              <dd className={styles['gap-turn-line']}>
+                <p className={styles['gap-sentence']}>
+                  {turn.segments.map((segment, segmentIndex) => {
+                    const blank = blankIndexMap.get(`${turnIndex}:${segmentIndex}`);
+                    if (!blank) {
+                      return <Fragment key={segmentIndex}>{segment}</Fragment>;
+                    }
+                    const choiceId = filledIds[blank.globalIndex] ?? null;
+                    const value = choiceId === null ? null : (choiceById.get(choiceId) ?? null);
+                    const verdict = results?.[blank.globalIndex];
+                    let stateClass = '';
+                    if (verdict === true) {
+                      stateClass = styles['slot-ok'] ?? '';
+                    } else if (verdict === false) {
+                      stateClass = styles['slot-bad'] ?? '';
+                    } else if (activeBlank === blank.globalIndex) {
+                      stateClass = styles['slot-active'] ?? '';
+                    }
+                    return (
+                      <Fragment key={segmentIndex}>
+                        {segment}
+                        <span className={styles['slot-wrap']}>
+                          <Button
+                            variant="unstyled"
+                            className={`${styles['gap-slot']} ${stateClass}`.trim()}
+                            disabled={results !== null}
+                            onClick={() => handleBlankClick(blank.globalIndex)}
+                            aria-label={
+                              value
+                                ? t('gapClearSlot', { index: blank.globalIndex + 1 })
+                                : t('gapSlotLabel', { index: blank.globalIndex + 1 })
+                            }
+                            lang="fr"
+                          >
+                            {value ?? '___'}
+                          </Button>
+                          {verdict === false && (
+                            <span className={styles['slot-answer']}>({blank.answer})</span>
+                          )}
+                        </span>
+                      </Fragment>
+                    );
+                  })}
+                </p>
+                {results !== null && <Speak text={fullLine} language="fr" />}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+
+      {results === null ? (
+        <div className="row-actions">
+          <Button variant="primary" disabled={!allFilled} onClick={check}>
+            {exerciseText.t('checkAnswers')}
+          </Button>
+        </div>
+      ) : (
+        <div className="feedback" role="status">
+          <p className="score">
+            {commonText.t('scoreLine', { score: roundScore, total: blanks.length })}
+          </p>
+          <div className="row-actions">
+            <Button variant="primary" onClick={advance}>
+              {roundIndex + 1 < dialogues.length ? t('nextDialogue') : commonText.t('seeScore')}
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default DialogueGapExercise;

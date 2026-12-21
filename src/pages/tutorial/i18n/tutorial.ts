@@ -11,7 +11,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Open Everyday French and choose a topic (“Commander une boisson” or “Aller au marché aux puces”).',
     'everyday-french.step2':
-      'Read the essential words and phrases with audio, then open a dialogue and practise both roles.',
+      'Flip any vocabulary card with the eye icon to check its translation, read the phrases and dialogues with audio, then practise with the three built-in exercises.',
     'verbs-section.title': 'Verbs',
     'verbs-section.summary': 'Core French verbs in the present tense',
     'verbs-section.intro': 'This section is available when you’re studying French.',
@@ -301,7 +301,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Откройте раздел «Французский на каждый день» и выберите тему («Commander une boisson» или «Aller au marché aux puces»).',
     'everyday-french.step2':
-      'Прочитайте основные слова и фразы с озвучкой, затем откройте диалог и потренируйтесь в обеих ролях.',
+      'Переворачивайте карточки слов значком глаза, чтобы проверить перевод, читайте фразы и диалоги с озвучкой, затем потренируйтесь с помощью трёх встроенных упражнений.',
     'verbs-section.title': 'Глаголы',
     'verbs-section.summary': 'Основные французские глаголы в настоящем времени',
     'verbs-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
@@ -596,7 +596,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Ouvrez « Le français au quotidien » et choisissez un thème (« Commander une boisson » ou « Aller au marché aux puces »).',
     'everyday-french.step2':
-      'Lisez les mots et expressions essentiels avec l’audio, puis ouvrez un dialogue et entraînez-vous dans les deux rôles.',
+      'Retournez n’importe quelle carte de vocabulaire avec l’icône d’œil pour vérifier sa traduction, lisez les expressions et les dialogues avec l’audio, puis entraînez-vous avec les trois exercices intégrés.',
     'verbs-section.title': 'Verbes',
     'verbs-section.summary': 'Les verbes essentiels du français au présent',
     'verbs-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
@@ -895,7 +895,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Öffne „Französisch im Alltag“ und wähle ein Thema („Commander une boisson“ oder „Aller au marché aux puces“).',
     'everyday-french.step2':
-      'Lies die wichtigsten Wörter und Wendungen mit Audio, öffne dann einen Dialog und übe beide Rollen.',
+      'Drehe jede Wortkarte über das Augensymbol um, um ihre Übersetzung zu prüfen, lies die Wendungen und Dialoge mit Audio und übe dann mit den drei integrierten Übungen.',
     'verbs-section.title': 'Verben',
     'verbs-section.summary': 'Wichtige französische Verben im Präsens',
     'verbs-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
@@ -1193,7 +1193,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Abre «Francés para el día a día» y elige un tema («Commander une boisson» o «Aller au marché aux puces»).',
     'everyday-french.step2':
-      'Lee las palabras y frases esenciales con audio, abre un diálogo y practica los dos papeles.',
+      'Gira cualquier tarjeta de vocabulario con el icono del ojo para comprobar su traducción, lee las frases y los diálogos con audio y practica después con los tres ejercicios integrados.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos esenciales del francés en presente',
     'verbs-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
@@ -1491,7 +1491,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Abra «Francês do dia a dia» e escolha um tema («Commander une boisson» ou «Aller au marché aux puces»).',
     'everyday-french.step2':
-      'Leia as palavras e expressões essenciais com áudio, depois abra um diálogo e pratique os dois papéis.',
+      'Vire qualquer cartão de vocabulário com o ícone do olho para verificar a tradução, leia as expressões e os diálogos com áudio e pratique depois com os três exercícios integrados.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos essenciais do francês no presente',
     'verbs-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
@@ -1789,7 +1789,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Apri «Francese di tutti i giorni» e scegli un tema («Commander une boisson» o «Aller au marché aux puces»).',
     'everyday-french.step2':
-      'Leggi le parole e le espressioni essenziali con l’audio, poi apri un dialogo ed esercitati in entrambi i ruoli.',
+      'Gira qualsiasi scheda di vocabolario con l’icona dell’occhio per controllarne la traduzione, leggi le espressioni e i dialoghi con l’audio, poi esercitati con i tre esercizi integrati.',
     'verbs-section.title': 'Verbi',
     'verbs-section.summary': 'I verbi fondamentali del francese al presente',
     'verbs-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
