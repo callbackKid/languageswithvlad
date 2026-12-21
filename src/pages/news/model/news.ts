@@ -53,6 +53,19 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'Two new topics in Everyday French: “Se présenter et parler de soi” (A0 beginner) and “Aller au musée et au cinéma” (A2–B1), each with flippable vocabulary cards, phrases with audio, six dialogues, and three built-in exercises.',
+          ru: 'Две новые темы в разделе «Французский на каждый день»: «Se présenter et parler de soi» (начальный уровень A0) и «Aller au musée et au cinéma» (A2–B1) — в каждой есть переворачиваемые карточки слов, фразы с озвучкой, шесть диалогов и три встроенных упражнения.',
+          fr: 'Deux nouveaux thèmes dans « Le français au quotidien » : « Se présenter et parler de soi » (grand débutant A0) et « Aller au musée et au cinéma » (A2–B1), chacun avec des cartes de vocabulaire retournables, des expressions avec l’audio, six dialogues et trois exercices intégrés.',
+          de: 'Zwei neue Themen in „Französisch im Alltag“: „Se présenter et parler de soi“ (Anfänger A0) und „Aller au musée et au cinéma“ (A2–B1) — jeweils mit wendbaren Wortkarten, Wendungen mit Audio, sechs Dialogen und drei integrierten Übungen.',
+          es: 'Dos nuevos temas en «Francés para el día a día»: «Se présenter et parler de soi» (principiante A0) y «Aller au musée et au cinéma» (A2–B1), cada uno con tarjetas de vocabulario giratorias, frases con audio, seis diálogos y tres ejercicios integrados.',
+          pt: 'Dois novos temas em «Francês do dia a dia»: «Se présenter et parler de soi» (iniciante A0) e «Aller au musée et au cinéma» (A2–B1), cada um com cartões de vocabulário que se podem virar, expressões com áudio, seis diálogos e três exercícios integrados.',
+          it: 'Due nuovi temi in «Francese di tutti i giorni»: «Se présenter et parler de soi» (principiante A0) e «Aller au musée et au cinéma» (A2–B1), ciascuno con schede di vocabolario girabili, espressioni con l’audio, sei dialoghi e tre esercizi integrati.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'New topic in Everyday French: open “Saluer, prendre congé et être poli” for greetings, goodbyes, asking how someone is, politeness formulas, six dialogues, flippable cards, and three exercises.',
           ru: 'Новая тема в разделе «Французский на каждый день»: откройте «Saluer, prendre congé et être poli» — приветствия, прощания, вопросы о делах, формулы вежливости, шесть диалогов, переворачиваемые карточки и три упражнения.',
           fr: 'Nouveau thème dans « Le français au quotidien » : ouvrez « Saluer, prendre congé et être poli » pour les salutations, les formules pour prendre congé, demander des nouvelles, les formules de politesse, six dialogues, des cartes retournables et trois exercices.',

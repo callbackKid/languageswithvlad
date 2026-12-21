@@ -26,12 +26,16 @@ export const EVERYDAY_FRENCH_PATH = '/everyday-french';
 export const ORDER_A_DRINK_PATH = EVERYDAY_FRENCH_PATH + '/commander-une-boisson';
 export const FLEA_MARKET_PATH = EVERYDAY_FRENCH_PATH + '/aller-au-marche-aux-puces';
 export const POLITENESS_PATH = EVERYDAY_FRENCH_PATH + '/saluer-et-etre-poli';
+export const MUSEUM_CINEMA_PATH = EVERYDAY_FRENCH_PATH + '/aller-au-musee-et-au-cinema';
+export const INTRODUCE_YOURSELF_PATH = EVERYDAY_FRENCH_PATH + '/se-presenter-et-parler-de-soi';
 export const VERBS_PATH = '/verbs';
 
 const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
   ORDER_A_DRINK_PATH,
   FLEA_MARKET_PATH,
   POLITENESS_PATH,
+  MUSEUM_CINEMA_PATH,
+  INTRODUCE_YOURSELF_PATH,
 ];
 
 // Every page of the app, in menu order. Their names are translated: app.ts, "section.<id>".
