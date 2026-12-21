@@ -1,6 +1,6 @@
 import { type FC, lazy, Suspense } from 'react';
 
-import { findHomework } from '@/entities/homework';
+import { findHomework, homeworkKey } from '@/entities/homework';
 import {
   type Bank,
   type Lesson,
@@ -128,7 +128,7 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
       {homework && (
         // the summary and the homework are often of the same lesson: their keys must differ
         <HomeworkCard
-          key={'homework' + homework.lesson.key}
+          key={homeworkKey(docId, homework.lesson.key)}
           homework={homework}
           lessons={lessons}
           bank={bank}

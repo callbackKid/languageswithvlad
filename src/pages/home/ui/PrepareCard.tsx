@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import {
   type Bank,
@@ -31,7 +31,12 @@ type PrepareCardProps = {
 const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, docId }) => {
   const { t, locale } = useTranslation(homeCards);
   const [revising, setRevising] = useState(false);
-  const next = parseNextLesson(docText);
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const next = parseNextLesson(docText, now);
   const upcoming =
     next != null && next !== 'unconfirmed' && next.state === 'upcoming' ? next : null;
   // one mark per lesson time, so the next lesson starts unmarked
@@ -40,7 +45,7 @@ const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, d
   if (!upcoming || !upcoming.hasTime) {
     return null;
   }
-  const until = upcoming.start.getTime() - Date.now();
+  const until = upcoming.start.getTime() - now.getTime();
   if (until <= 0 || until > AHEAD) {
     return null;
   }
@@ -66,7 +71,7 @@ const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, d
   const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(
     upcoming.start
   );
-  const today = upcoming.start.toDateString() === new Date().toDateString();
+  const today = upcoming.start.toDateString() === now.toDateString();
   return (
     <section className={`${styles['home-card']} prepare-card`}>
       <div className={styles['home-card-head']}>

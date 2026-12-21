@@ -14,7 +14,7 @@ import { CodeGate } from '@/pages/code-gate';
 import { Connect } from '@/pages/connect';
 import { SECTIONS, isStudied, parsePath, useSettings } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
-import { navigate, usePath } from '@/shared/lib/router';
+import { navigate, usePath, useRouteNotice } from '@/shared/lib/router';
 import { stopSpeaking } from '@/shared/lib/speech';
 import { load, remove, save } from '@/shared/lib/storage';
 import SpeechNote from '@/shared/ui/SpeechNote';
@@ -48,7 +48,13 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   // a page that is a tab of another section keeps that section's menu link current
   const menuSection = SECTIONS.find((entry) => entry.id === section)?.tabOf ?? section;
   const unknownPath = !route;
-  const [missedPath, setMissedPath] = useState<string | null>(null);
+  const noticedPath = useRouteNotice('missedPath');
+  let missedPath: string | null = null;
+  if (unknownPath) {
+    missedPath = path;
+  } else if (path === '/') {
+    missedPath = noticedPath;
+  }
 
   const {
     needsCode,
@@ -113,10 +119,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
 
   useEffect(() => {
     if (unknownPath) {
-      setMissedPath(path);
-      navigate('/', { replace: true });
-    } else if (path !== '/') {
-      setMissedPath(null);
+      navigate('/', { replace: true, state: { missedPath: path } });
     }
   }, [unknownPath, path]);
 
@@ -160,15 +163,13 @@ const App: FC<AppProps> = ({ initialDocId }) => {
     : null;
   const missingLessonKey =
     lessons.length > 0 && requestedLessonKey !== null && !matchedLesson ? requestedLessonKey : null;
-  const [missedLesson, setMissedLesson] = useState<string | null>(null);
+  const noticedLesson = useRouteNotice('missedLesson');
+  const missedLesson = missingLessonKey ?? (path === '/lessons' ? noticedLesson : null);
   useEffect(() => {
     if (missingLessonKey) {
-      setMissedLesson(missingLessonKey);
-      navigate('/lessons', { replace: true });
-    } else if (path !== '/lessons') {
-      setMissedLesson(null);
+      navigate('/lessons', { replace: true, state: { missedLesson: missingLessonKey } });
     }
-  }, [missingLessonKey, path]);
+  }, [missingLessonKey]);
   const lesson = matchedLesson ?? lessons[lessons.length - 1] ?? null;
   const currentLessonKey = lesson?.key ?? null;
 

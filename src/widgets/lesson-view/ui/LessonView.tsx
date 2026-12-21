@@ -118,6 +118,7 @@ const LessonView: FC<LessonViewProps> = ({
     refresh: refreshExtras,
   } = useLessonExtras({ lesson, wantsExtras, hasClaude, uiLanguage });
 
+  const homeworkStorageKey = homeworkKey(docId, lesson.key);
   const homework = homeworkTasks(lesson.body, extras?.homework ?? null);
   const hasTeacherHomework = homeworkItems(lesson.body).length > 0;
 
@@ -252,9 +253,9 @@ const LessonView: FC<LessonViewProps> = ({
           {tab === 'grammar' && extras && <GrammarTab key={extrasKey} extras={extras} />}
           {tab === 'phonetics' && (
             <PhoneticsTab
-              key={lesson.hash}
+              key={phoneticsStorageKey}
               body={lesson.body}
-              hash={lesson.hash}
+              storageKey={phoneticsStorageKey}
               language={analysis?.language ?? headingLanguage}
               hasClaude={hasClaude}
               onRead={(count) => setPhoneticsFound({ key: phoneticsStorageKey, count })}
@@ -262,8 +263,9 @@ const LessonView: FC<LessonViewProps> = ({
           )}
           {tab === 'homework' && homework && (
             <HomeworkTab
+              key={homeworkStorageKey}
               tasks={homework}
-              storageKey={homeworkKey(docId, lesson.key)}
+              storageKey={homeworkStorageKey}
               language={extras?.language ?? analysis?.language ?? headingLanguage}
               hasClaude={hasClaude}
               renderExercise={

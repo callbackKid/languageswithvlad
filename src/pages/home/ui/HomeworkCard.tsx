@@ -82,10 +82,6 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
   const done = loadDone(storageKey);
   const [open, setOpen] = useState<HomeworkItem | null>(null);
   const exerciseRef = useRef<HTMLDivElement>(null);
-  // another lesson's homework (after a sync) closes the open exercise
-  useEffect(() => {
-    setOpen(null);
-  }, [storageKey]);
   useEffect(() => {
     if (!open) {
       return;

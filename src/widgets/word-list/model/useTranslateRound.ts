@@ -24,7 +24,7 @@ export type AttemptState = {
 
 // Loads a round of sentences to translate and manages checking, hints and progress for each one.
 export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
-  const startingWords = useRef(words).current;
+  const [startingWords] = useState(words);
   const language = startingWords[0]?.language ?? 'fr';
 
   const [items, setItems] = useState<TranslateItem[] | null>(null);

@@ -133,7 +133,6 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
   const [left, setLeft] = useState(GAME_SECONDS * 1000);
   const [finished, setFinished] = useState<GameRecord | null>(null);
   const [records, setRecords] = useState(() => readRecords(docId));
-  const startedAt = useRef(Date.now());
   const nextButton = useRef<HTMLButtonElement>(null);
 
   const question = questions[index];
@@ -160,10 +159,9 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
     if (!question || answer) {
       return;
     }
-    startedAt.current = Date.now();
-    setLeft(GAME_SECONDS * 1000);
+    const startedAt = Date.now();
     const timer = window.setInterval(() => {
-      const remaining = Math.max(0, GAME_SECONDS * 1000 - (Date.now() - startedAt.current));
+      const remaining = Math.max(0, GAME_SECONDS * 1000 - (Date.now() - startedAt));
       setLeft(remaining);
       if (remaining === 0) {
         window.clearInterval(timer);
@@ -194,10 +192,19 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
     setFinished(record);
   };
   const restart = () => {
+    setLeft(GAME_SECONDS * 1000);
     setQuestions(make());
     setIndex(0);
     setAnswers([]);
     setFinished(null);
+  };
+  const advance = () => {
+    if (index + 1 === questions.length) {
+      finish();
+      return;
+    }
+    setLeft(GAME_SECONDS * 1000);
+    setIndex(index + 1);
   };
   const title = t('round', { n: lessonNumber });
 
@@ -296,11 +303,7 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
             })()}
           </p>
           <div className="row-actions">
-            <Button
-              ref={nextButton}
-              variant="primary"
-              onClick={() => (index + 1 < questions.length ? setIndex(index + 1) : finish())}
-            >
+            <Button ref={nextButton} variant="primary" onClick={advance}>
               {index + 1 < questions.length ? t('next') : t('finish')}
             </Button>
           </div>

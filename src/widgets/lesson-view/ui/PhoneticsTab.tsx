@@ -16,11 +16,11 @@ import { save } from '@/shared/lib/storage';
 import { Button } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
-import { phoneticsKey, readPhonetics } from '../model/phonetics';
+import { readPhonetics } from '../model/phonetics';
 
 type PhoneticsTabProps = {
   body: string;
-  hash: string;
+  storageKey: string;
   // the language the lesson teaches, while Claude's answer hasn't said it yet
   language: Language;
   hasClaude: boolean;
@@ -31,10 +31,9 @@ type PhoneticsTabProps = {
 /** The lesson's pronunciation points (sounds, reading rules, liaison, stress), each explained like
     a grammar rule with a round of questions. Read by Claude the first time the tab opens, apart
     from the Grammar tab's reading, and kept for this lesson text and interface language. */
-const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, hash, language, hasClaude, onRead }) => {
-  const { t, language: uiLanguage } = useTranslation(paper);
+const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasClaude, onRead }) => {
+  const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
-  const storageKey = phoneticsKey(hash, uiLanguage);
   const [phonetics, setPhonetics] = useState<LessonPhonetics | null>(() =>
     readPhonetics(storageKey)
   );
@@ -43,21 +42,16 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, hash, language, hasClaude, 
   useEffect(() => {
     latestOnRead.current = onRead;
   });
-  const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [practising, setPractising] = useState<GrammarRule | null>(null);
   const [round, setRound] = useState(0);
 
   useEffect(() => {
-    const cached = readPhonetics(storageKey);
-    setPhonetics(cached);
-    setState('idle');
-    if (cached || !hasClaude) {
+    if (phonetics || !hasClaude) {
       return;
     }
     let alive = true;
-    setState('loading');
     requestOnce(storageKey, () => api.lessonPhonetics(body, getUiLanguage()))
       .then((raw) => {
         const read = normalizePhonetics(raw);
@@ -67,14 +61,12 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, hash, language, hasClaude, 
         latestOnRead.current?.(read.topics.length);
         if (alive) {
           setPhonetics(read);
-          setState('idle');
         }
       })
       .catch((failure: unknown) => {
         if (!alive) {
           return;
         }
-        setState('error');
         setError(
           failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
         );
@@ -82,7 +74,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, hash, language, hasClaude, 
     return () => {
       alive = false;
     };
-  }, [storageKey, body, hasClaude, attempt]);
+  }, [storageKey, body, hasClaude, attempt, phonetics]);
 
   const lessonLanguage = phonetics?.language ?? language;
   if (practising) {
@@ -125,21 +117,23 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, hash, language, hasClaude, 
   if (!phonetics && !hasClaude) {
     return <p className="empty">{commonText.t('needsClaude')}</p>;
   }
-  if (state === 'loading') {
-    return <WaitingFact language={lessonLanguage}>{t('readingPhonetics')}</WaitingFact>;
-  }
-  if (state === 'error') {
+  if (error) {
     return (
       <div className="note err" role="alert">
         <p>{error}</p>
-        <Button onClick={() => setAttempt((previous) => previous + 1)}>
+        <Button
+          onClick={() => {
+            setError('');
+            setAttempt((previous) => previous + 1);
+          }}
+        >
           {commonText.t('tryAgain')}
         </Button>
       </div>
     );
   }
   if (!phonetics) {
-    return null;
+    return <WaitingFact language={lessonLanguage}>{t('readingPhonetics')}</WaitingFact>;
   }
   if (!phonetics.topics.length) {
     return <p className="empty">{t('noPhonetics')}</p>;

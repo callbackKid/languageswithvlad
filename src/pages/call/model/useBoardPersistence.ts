@@ -1,7 +1,7 @@
 import { exportToBlob, getCommonBounds } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { BinaryFiles } from '@excalidraw/excalidraw/types';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   type SavedBoard,
@@ -25,7 +25,7 @@ type SavedScene = {
 };
 
 export const useBoardPersistence = (storageKey: string) => {
-  const initial = useRef(loadChecked(storageKey, asSavedBoard));
+  const [initialData] = useState(() => loadChecked(storageKey, asSavedBoard));
   const timer = useRef<number>(undefined);
   // the newest drawing not written to storage yet (saving waits for a pause in drawing)
   const unsaved = useRef<SavedScene | null>(null);
@@ -92,5 +92,5 @@ export const useBoardPersistence = (storageKey: string) => {
     [flush]
   );
 
-  return { initialData: initial.current, scheduleSave };
+  return { initialData, scheduleSave };
 };

@@ -119,9 +119,6 @@ export const HomeworkTab: FC<HomeworkTabProps> = ({
   const [open, setOpen] = useState<HomeworkItem | null>(null);
   const exerciseRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    setOpen(null);
-  }, [storageKey]);
-  useEffect(() => {
     if (!open) {
       return;
     }

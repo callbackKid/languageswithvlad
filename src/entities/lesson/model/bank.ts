@@ -168,59 +168,83 @@ export type Bank = {
   ) => void;
 };
 
+const buildBankSnapshot = (
+  lessons: Lesson[],
+  hasClaude: boolean,
+  translateTo: UiLanguage,
+  uiLanguage: UiLanguage,
+  isSameLanguage: boolean,
+  previousShown: Record<string, Analysis>
+) => {
+  const analyses: Record<string, Analysis> = {};
+  const stale: Record<string, Analysis> = {};
+  const auto = new Set(lessons.slice(-AUTO_PREPARE).map((lesson) => lesson.key));
+  for (const lesson of lessons) {
+    const analysis =
+      readAnalysis(lesson.hash, translateTo, uiLanguage) ||
+      (hasClaude ? null : localParse(lesson.body, languageOfLesson(lesson)));
+    const before = previousShown[lesson.key];
+    if (analysis) {
+      analyses[lesson.key] = analysis;
+    }
+    // only lessons that are prepared again right away, in the language they were in
+    else if (hasClaude && isSameLanguage && auto.has(lesson.key) && before) {
+      stale[lesson.key] = before;
+    }
+  }
+  return { analyses, stale };
+};
+
 // Every prepared lesson's words, verbs and pairs, newest lesson first. The newest lessons are prepared one at a time if missing.
 export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
   const { studying, translateTo } = useSettings();
   const uiLanguage = useUiLanguage();
-  const [analyses, setAnalyses] = useState<Record<string, Analysis>>({});
+  // The translation settings of the analyses shown, so a switch keeps no words in the old target.
+  const languageIdentity = `${translateTo}:${uiLanguage}`;
+  const [inputs, setInputs] = useState({ lessons, hasClaude, languageIdentity });
+  const [analyses, setAnalyses] = useState<Record<string, Analysis>>(
+    () => buildBankSnapshot(lessons, hasClaude, translateTo, uiLanguage, false, {}).analyses
+  );
   // The words of a newest lesson the teacher has just edited, kept from before the edit while
   // Claude reads it again, so they don't drop out of the exercises for those seconds (during a
   // lesson the document is read every minute).
   const [stale, setStale] = useState<Record<string, Analysis>>({});
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
+  if (
+    inputs.lessons !== lessons ||
+    inputs.hasClaude !== hasClaude ||
+    inputs.languageIdentity !== languageIdentity
+  ) {
+    const isSameLanguage = inputs.languageIdentity === languageIdentity;
+    const snapshot = buildBankSnapshot(
+      lessons,
+      hasClaude,
+      translateTo,
+      uiLanguage,
+      isSameLanguage,
+      {
+        ...stale,
+        ...analyses,
+      }
+    );
+    setInputs({ lessons, hasClaude, languageIdentity });
+    setAnalyses(snapshot.analyses);
+    setStale(snapshot.stale);
+    setFailed(new Set());
+  }
   const shown = useMemo(() => ({ ...stale, ...analyses }), [stale, analyses]);
-  const latestShown = useRef(shown);
-  useEffect(() => {
-    latestShown.current = shown;
-  }, [shown]);
-  const [failed, setFailed] = useState<Set<string>>(new Set());
   const [tick, setTick] = useState(0);
   const busy = useRef(false);
-  // Bumped when the document changes, so answers for the old one are dropped.
+  // Bumped when the document or translation settings change, so answers for the old inputs are dropped.
   const generation = useRef(0);
   const currentLessons = useRef(lessons);
   useLayoutEffect(() => {
     currentLessons.current = lessons;
   }, [lessons]);
 
-  // The translation settings of the analyses shown, so a switch keeps no words in the old target.
-  const languageIdentity = `${translateTo}:${uiLanguage}`;
-  const shownLanguage = useRef(languageIdentity);
-
-  // Pick up cached lessons whenever the document or the translation settings change.
   useEffect(() => {
     generation.current++;
-    const isSameLanguage = shownLanguage.current === languageIdentity;
-    shownLanguage.current = languageIdentity;
-    const out: Record<string, Analysis> = {};
-    const kept: Record<string, Analysis> = {};
-    const auto = new Set(lessons.slice(-AUTO_PREPARE).map((lesson) => lesson.key));
-    for (const lesson of lessons) {
-      const analysis =
-        readAnalysis(lesson.hash, translateTo, uiLanguage) ||
-        (hasClaude ? null : localParse(lesson.body, languageOfLesson(lesson)));
-      const before = latestShown.current[lesson.key];
-      if (analysis) {
-        out[lesson.key] = analysis;
-      }
-      // only lessons that are prepared again right away, in the language they were in
-      else if (hasClaude && isSameLanguage && auto.has(lesson.key) && before) {
-        kept[lesson.key] = before;
-      }
-    }
-    setAnalyses(out);
-    setStale(kept);
-    setFailed(new Set());
-  }, [lessons, hasClaude, translateTo, uiLanguage, languageIdentity]);
+  }, [lessons, hasClaude, languageIdentity]);
 
   useEffect(() => {
     if (!hasClaude || busy.current) {
@@ -347,14 +371,15 @@ export const usePreparedLesson = (
     !lesson ||
     bank.lessons.some((info) => info.key === lesson.key && info.ready) ||
     !!readAnalysis(lesson.hash, translateTo, uiLanguage);
-  const [preparing, setPreparing] = useState(false);
+  const requestKey = lesson ? `${lesson.hash}:${translateTo}:${uiLanguage}` : null;
+  const [settledKey, setSettledKey] = useState<string | null>(null);
+  const shouldPrepare = !!lesson && !ready && hasClaude && settledKey !== requestKey;
   const { put } = bank;
   useEffect(() => {
-    if (!lesson || ready || !hasClaude) {
+    if (!lesson || !requestKey || !shouldPrepare) {
       return;
     }
     let alive = true;
-    setPreparing(true);
     api
       .analyze(lesson.body)
       .then((raw) => {
@@ -372,14 +397,14 @@ export const usePreparedLesson = (
       .catch(() => {})
       .finally(() => {
         if (alive) {
-          setPreparing(false);
+          setSettledKey(requestKey);
         }
       });
     return () => {
       alive = false;
     };
-  }, [lesson, ready, hasClaude, put, translateTo, uiLanguage]);
-  return preparing;
+  }, [lesson, requestKey, shouldPrepare, put, translateTo, uiLanguage]);
+  return shouldPrepare;
 };
 
 /** One lesson's own words, with their lesson and language, key words (★) marked, without those

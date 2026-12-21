@@ -27,7 +27,7 @@ const GapFill: FC<GapFillProps> = ({ words, onClose, onRestart, onRoundEnd }) =>
   // Asked for once, with the words the exercise started with: the parent may hand over a new
   // list while it runs (another lesson finishes preparing), and that must not restart it or
   // pay for a second set of sentences. A new round remounts the exercise.
-  const startingWords = useRef(words).current;
+  const [startingWords] = useState(words);
   const language = startingWords[0]?.language ?? 'fr';
   return (
     <GapRound
@@ -94,7 +94,7 @@ export const GapRound: FC<GapRoundProps> = ({
   const [picked, setPicked] = useState<string | null>(null);
   const [showRu, setShowRu] = useState(false);
   const [score, setScore] = useState(0);
-  const loadOnce = useRef(load).current;
+  const [loadOnce] = useState(() => load);
   const over = !!items?.length && index >= items.length;
   const latestRoundEnd = useRef(onRoundEnd);
   useEffect(() => {

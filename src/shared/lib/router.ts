@@ -14,8 +14,22 @@ const subscribe = (listener: () => void) => {
   };
 };
 
+const readHistoryNote = (key: string): string | null => {
+  const state: unknown = window.history.state;
+  if (typeof state !== 'object' || state === null) {
+    return null;
+  }
+  const value: unknown = Object.getOwnPropertyDescriptor(state, key)?.value;
+  return typeof value === 'string' ? value : null;
+};
+
 export const usePath = (): string => {
   return useSyncExternalStore(subscribe, () => window.location.pathname);
+};
+
+// Reads a string note attached to the current history entry (e.g. a redirected path).
+export const useRouteNotice = (key: string): string | null => {
+  return useSyncExternalStore(subscribe, () => readHistoryNote(key));
 };
 
 /** The href for a path, keeping ?doc=… so a copied link still opens the same document. A #part
@@ -27,16 +41,22 @@ export const hrefFor = (path: string) => {
 
 /** Goes to a path inside the app; replace swaps the current history entry instead of adding one.
     A path with a #part keeps it, and the page it opens scrolls to that part itself. */
-export const navigate = (path: string, { replace = false } = {}) => {
+export const navigate = (
+  path: string,
+  {
+    replace = false,
+    state = null,
+  }: { replace?: boolean; state?: Record<string, string> | null } = {}
+) => {
   const part = path.split('#')[1];
-  if (path === window.location.pathname) {
+  if (path === window.location.pathname && state === null) {
     return;
   }
   const url = hrefFor(path);
   if (replace) {
-    window.history.replaceState(null, '', url);
+    window.history.replaceState(state, '', url);
   } else {
-    window.history.pushState(null, '', url);
+    window.history.pushState(state, '', url);
   }
   if (!part) {
     window.scrollTo(0, 0);

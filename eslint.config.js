@@ -25,8 +25,7 @@ export default [
   // React 17+ needs no `import React` for JSX
   react.configs.flat['jsx-runtime'],
   {
-    plugins: { 'react-hooks': reactHooks },
-    rules: reactHooks.configs.recommended.rules,
+    ...reactHooks.configs.flat['recommended-latest'],
     settings: { react: { version: 'detect' } },
   },
   {

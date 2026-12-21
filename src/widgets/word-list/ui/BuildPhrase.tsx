@@ -45,7 +45,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
   const exerciseText = useTranslation(exercises);
   const commonText = useTranslation(common);
   const translationOf = useTranslationLanguage();
-  const startingWords = useRef(words).current;
+  const [startingWords] = useState(words);
   const language = startingWords[0]?.language ?? 'fr';
 
   const [items, setItems] = useState<PhraseItem[] | null>(null);

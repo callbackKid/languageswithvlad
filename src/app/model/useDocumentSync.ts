@@ -43,22 +43,17 @@ export const initializeDocumentId = (): string | null => {
 export const useDocumentSync = (initialId: string | null) => {
   const [docId, setDocId] = useState(initialId);
   const [doc, setDoc] = useState(() => (initialId ? readCachedDocument(initialId) : null));
-  const [sync, setSync] = useState<SyncStatus>({ state: 'idle' });
+  const [sync, setSync] = useState<SyncStatus>(() => ({
+    state: initialId ? 'loading' : 'idle',
+  }));
   // Update the selection in the event handler so a request can start before React renders it.
   const selectedId = useRef(initialId);
   const pending = useRef<AbortController | null>(null);
 
-  const syncDocument = useCallback(async (quiet = false) => {
-    const id = selectedId.current;
-    if (!id || (quiet && pending.current)) {
-      return;
-    }
+  const fetchDocument = useCallback(async (id: string, quiet: boolean) => {
     pending.current?.abort();
     const controller = new AbortController();
     pending.current = controller;
-    if (!quiet) {
-      setSync({ state: 'loading' });
-    }
     try {
       const fetched = await api.doc(id, controller.signal);
       if (controller.signal.aborted) {
@@ -83,10 +78,27 @@ export const useDocumentSync = (initialId: string | null) => {
     }
   }, []);
 
+  const syncDocument = useCallback(
+    (quiet = false) => {
+      const id = selectedId.current;
+      if (!id || (quiet && pending.current)) {
+        return Promise.resolve();
+      }
+      if (!quiet) {
+        setSync({ state: 'loading' });
+      }
+      return fetchDocument(id, quiet);
+    },
+    [fetchDocument]
+  );
+
   useEffect(() => {
-    void syncDocument();
+    const id = selectedId.current;
+    if (id) {
+      void fetchDocument(id, false);
+    }
     return () => pending.current?.abort();
-  }, [syncDocument]);
+  }, [fetchDocument]);
 
   const selectDocument = (id: string) => {
     if (selectedId.current !== id) {
