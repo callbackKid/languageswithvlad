@@ -53,6 +53,19 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'Two new shopping topics in Everyday French: “Faire les courses” (A1–A2, bakery, market and supermarket) and “Acheter des vêtements” (A1–B1, sizes, fitting rooms and exchanges), each with 18 flippable cards, six dialogues, and three exercises.',
+          ru: 'Две новые темы о покупках в разделе «Французский на каждый день»: «Faire les courses» (A1–A2 — пекарня, рынок и супермаркет) и «Acheter des vêtements» (A1–B1 — размеры, примерочные и обмен) — в каждой 18 переворачиваемых карточек, шесть диалогов и три упражнения.',
+          fr: 'Deux nouveaux thèmes shopping dans « Le français au quotidien » : « Faire les courses » (A1–A2, boulangerie, marché et supermarché) et « Acheter des vêtements » (A1–B1, tailles, cabines d’essayage et échanges), chacun avec 18 cartes retournables, six dialogues et trois exercices.',
+          de: 'Zwei neue Einkaufsthemen in „Französisch im Alltag“: „Faire les courses“ (A1–A2, Bäckerei, Markt und Supermarkt) und „Acheter des vêtements“ (A1–B1, Größen, Umkleidekabinen und Umtausch) — jeweils mit 18 wendbaren Wortkarten, sechs Dialogen und drei Übungen.',
+          es: 'Dos nuevos temas de compras en «Francés para el día a día»: «Faire les courses» (A1–A2, panadería, mercado y supermercado) y «Acheter des vêtements» (A1–B1, tallas, probadores y cambios), cada uno con 18 tarjetas giratorias, seis diálogos y tres ejercicios.',
+          pt: 'Dois novos temas de compras em «Francês do dia a dia»: «Faire les courses» (A1–A2, padaria, mercado e supermercado) e «Acheter des vêtements» (A1–B1, tamanhos, provadores e trocas), cada um com 18 cartões que se podem virar, seis diálogos e três exercícios.',
+          it: 'Due nuovi temi sugli acquisti in «Francese di tutti i giorni»: «Faire les courses» (A1–A2, panetteria, mercato e supermercato) e «Acheter des vêtements» (A1–B1, taglie, camerini e cambi), ciascuno con 18 schede girabili, sei dialoghi e tre esercizi.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'New topic in Everyday French: open “Commander et recevoir une livraison” (A2–B1) to order food or parcels, give your address, building and entry code to a courier, pick up at a parcel point, and practise with six dialogues and three exercises.',
           ru: 'Новая тема в разделе «Французский на каждый день»: откройте «Commander et recevoir une livraison» (A2–B1), чтобы заказывать еду и посылки, диктовать курьеру адрес, корпус и код домофона, забирать заказы из пункта выдачи и тренироваться с шестью диалогами и тремя упражнениями.',
           fr: 'Nouveau thème dans « Le français au quotidien » : ouvrez « Commander et recevoir une livraison » (A2–B1) pour commander un repas ou un colis, donner votre adresse, votre bâtiment et le digicode au livreur, retirer un colis en point relais et vous entraîner avec six dialogues et trois exercices.',
