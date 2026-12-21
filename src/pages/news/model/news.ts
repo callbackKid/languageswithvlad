@@ -53,6 +53,19 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'New topic in Everyday French: open “Saluer, prendre congé et être poli” for greetings, goodbyes, asking how someone is, politeness formulas, six dialogues, flippable cards, and three exercises.',
+          ru: 'Новая тема в разделе «Французский на каждый день»: откройте «Saluer, prendre congé et être poli» — приветствия, прощания, вопросы о делах, формулы вежливости, шесть диалогов, переворачиваемые карточки и три упражнения.',
+          fr: 'Nouveau thème dans « Le français au quotidien » : ouvrez « Saluer, prendre congé et être poli » pour les salutations, les formules pour prendre congé, demander des nouvelles, les formules de politesse, six dialogues, des cartes retournables et trois exercices.',
+          de: 'Neues Thema in „Französisch im Alltag“: Öffne „Saluer, prendre congé et être poli“ für Begrüßungen, Abschiede, Fragen nach dem Befinden, Höflichkeitsformeln, sechs Dialoge, wendbare Wortkarten und drei Übungen.',
+          es: 'Nuevo tema en «Francés para el día a día»: abre «Saluer, prendre congé et être poli» para aprender saludos, despedidas, cómo preguntar qué tal, fórmulas de cortesía, seis diálogos, tarjetas giratorias y tres ejercicios.',
+          pt: 'Novo tema em «Francês do dia a dia»: abra «Saluer, prendre congé et être poli» para encontrar cumprimentos, despedidas, formas de perguntar como alguém está, fórmulas de cortesia, seis diálogos, cartões que se podem virar e três exercícios.',
+          it: 'Nuovo tema in «Francese di tutti i giorni»: apri «Saluer, prendre congé et être poli» per saluti, commiati, come chiedere come va, formule di cortesia, sei dialoghi, schede girabili e tre esercizi.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'Everyday French now has flippable vocabulary cards (tap the eye icon to see the translation in your chosen language) and three built-in exercises per topic: put dialogue phrases in order, complete dialogues with missing words, and match translation pairs.',
           ru: 'В разделе «Французский на каждый день» появились переворачиваемые карточки слов (нажмите на значок глаза, чтобы увидеть перевод на выбранном языке) и три встроенных упражнения для каждой темы: собрать диалог по порядку, вставить пропущенные слова в диалог и соотнести пары переводов.',
           fr: '« Le français au quotidien » propose désormais des cartes de vocabulaire retournables (touchez l’icône d’œil pour voir la traduction dans la langue choisie) ainsi que trois exercices intégrés par thème : remettre un dialogue dans l’ordre, compléter un dialogue avec les mots manquants et relier les paires de traductions.',

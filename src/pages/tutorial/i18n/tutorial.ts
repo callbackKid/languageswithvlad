@@ -6,10 +6,10 @@ import { defineMessages } from '@/shared/i18n';
 export const tutorial = defineMessages({
   en: {
     'everyday-french.title': 'Everyday French',
-    'everyday-french.summary': 'Ordering a drink and visiting a flea market',
+    'everyday-french.summary': 'Café, flea market, and everyday greetings',
     'everyday-french.intro': 'This section is available when you’re studying French.',
     'everyday-french.step1':
-      'Open Everyday French and choose a topic (“Commander une boisson” or “Aller au marché aux puces”).',
+      'Open Everyday French and choose a topic (“Commander une boisson”, “Aller au marché aux puces”, or “Saluer, prendre congé et être poli”).',
     'everyday-french.step2':
       'Flip any vocabulary card with the eye icon to check its translation, read the phrases and dialogues with audio, then practise with the three built-in exercises.',
     'verbs-section.title': 'Verbs',
@@ -296,10 +296,10 @@ export const tutorial = defineMessages({
   },
   ru: {
     'everyday-french.title': 'Французский на каждый день',
-    'everyday-french.summary': 'Как заказать напиток и сходить на блошиный рынок',
+    'everyday-french.summary': 'Кафе, блошиный рынок и повседневные приветствия',
     'everyday-french.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'everyday-french.step1':
-      'Откройте раздел «Французский на каждый день» и выберите тему («Commander une boisson» или «Aller au marché aux puces»).',
+      'Откройте раздел «Французский на каждый день» и выберите тему («Commander une boisson», «Aller au marché aux puces» или «Saluer, prendre congé et être poli»).',
     'everyday-french.step2':
       'Переворачивайте карточки слов значком глаза, чтобы проверить перевод, читайте фразы и диалоги с озвучкой, затем потренируйтесь с помощью трёх встроенных упражнений.',
     'verbs-section.title': 'Глаголы',
@@ -591,10 +591,10 @@ export const tutorial = defineMessages({
   },
   fr: {
     'everyday-french.title': 'Le français au quotidien',
-    'everyday-french.summary': 'Commander une boisson et aller au marché aux puces',
+    'everyday-french.summary': 'Café, marché aux puces et salutations du quotidien',
     'everyday-french.intro': 'Cette rubrique est disponible si vous apprenez le français.',
     'everyday-french.step1':
-      'Ouvrez « Le français au quotidien » et choisissez un thème (« Commander une boisson » ou « Aller au marché aux puces »).',
+      'Ouvrez « Le français au quotidien » et choisissez un thème (« Commander une boisson », « Aller au marché aux puces » ou « Saluer, prendre congé et être poli »).',
     'everyday-french.step2':
       'Retournez n’importe quelle carte de vocabulaire avec l’icône d’œil pour vérifier sa traduction, lisez les expressions et les dialogues avec l’audio, puis entraînez-vous avec les trois exercices intégrés.',
     'verbs-section.title': 'Verbes',
@@ -890,10 +890,10 @@ export const tutorial = defineMessages({
   },
   de: {
     'everyday-french.title': 'Französisch im Alltag',
-    'everyday-french.summary': 'Ein Getränk bestellen und einen Flohmarkt besuchen',
+    'everyday-french.summary': 'Café, Flohmarkt und Begrüßungen im Alltag',
     'everyday-french.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'everyday-french.step1':
-      'Öffne „Französisch im Alltag“ und wähle ein Thema („Commander une boisson“ oder „Aller au marché aux puces“).',
+      'Öffne „Französisch im Alltag“ und wähle ein Thema („Commander une boisson“, „Aller au marché aux puces“ oder „Saluer, prendre congé et être poli“).',
     'everyday-french.step2':
       'Drehe jede Wortkarte über das Augensymbol um, um ihre Übersetzung zu prüfen, lies die Wendungen und Dialoge mit Audio und übe dann mit den drei integrierten Übungen.',
     'verbs-section.title': 'Verben',
@@ -1188,10 +1188,10 @@ export const tutorial = defineMessages({
   },
   es: {
     'everyday-french.title': 'Francés para el día a día',
-    'everyday-french.summary': 'Pedir una bebida y visitar un mercadillo',
+    'everyday-french.summary': 'Cafetería, mercadillo y saludos cotidianos',
     'everyday-french.intro': 'Esta sección está disponible si estás aprendiendo francés.',
     'everyday-french.step1':
-      'Abre «Francés para el día a día» y elige un tema («Commander une boisson» o «Aller au marché aux puces»).',
+      'Abre «Francés para el día a día» y elige un tema («Commander une boisson», «Aller au marché aux puces» o «Saluer, prendre congé et être poli»).',
     'everyday-french.step2':
       'Gira cualquier tarjeta de vocabulario con el icono del ojo para comprobar su traducción, lee las frases y los diálogos con audio y practica después con los tres ejercicios integrados.',
     'verbs-section.title': 'Verbos',
@@ -1486,10 +1486,10 @@ export const tutorial = defineMessages({
   },
   pt: {
     'everyday-french.title': 'Francês do dia a dia',
-    'everyday-french.summary': 'Pedir uma bebida e visitar uma feira de velharias',
+    'everyday-french.summary': 'Café, feira de velharias e cumprimentos do dia a dia',
     'everyday-french.intro': 'Esta secção está disponível se estiver a aprender francês.',
     'everyday-french.step1':
-      'Abra «Francês do dia a dia» e escolha um tema («Commander une boisson» ou «Aller au marché aux puces»).',
+      'Abra «Francês do dia a dia» e escolha um tema («Commander une boisson», «Aller au marché aux puces» ou «Saluer, prendre congé et être poli»).',
     'everyday-french.step2':
       'Vire qualquer cartão de vocabulário com o ícone do olho para verificar a tradução, leia as expressões e os diálogos com áudio e pratique depois com os três exercícios integrados.',
     'verbs-section.title': 'Verbos',
@@ -1784,10 +1784,10 @@ export const tutorial = defineMessages({
   },
   it: {
     'everyday-french.title': 'Francese di tutti i giorni',
-    'everyday-french.summary': 'Ordinare una bevanda e visitare un mercatino delle pulci',
+    'everyday-french.summary': 'Bar, mercatino delle pulci e saluti di tutti i giorni',
     'everyday-french.intro': 'Questa sezione è disponibile se stai studiando francese.',
     'everyday-french.step1':
-      'Apri «Francese di tutti i giorni» e scegli un tema («Commander une boisson» o «Aller au marché aux puces»).',
+      'Apri «Francese di tutti i giorni» e scegli un tema («Commander une boisson», «Aller au marché aux puces» o «Saluer, prendre congé et être poli»).',
     'everyday-french.step2':
       'Gira qualsiasi scheda di vocabolario con l’icona dell’occhio per controllarne la traduzione, leggi le espressioni e i dialoghi con l’audio, poi esercitati con i tre esercizi integrati.',
     'verbs-section.title': 'Verbi',

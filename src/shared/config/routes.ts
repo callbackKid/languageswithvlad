@@ -25,9 +25,14 @@ export type SectionGroup = 'start' | 'lessons' | 'words' | 'tools' | 'help';
 export const EVERYDAY_FRENCH_PATH = '/everyday-french';
 export const ORDER_A_DRINK_PATH = EVERYDAY_FRENCH_PATH + '/commander-une-boisson';
 export const FLEA_MARKET_PATH = EVERYDAY_FRENCH_PATH + '/aller-au-marche-aux-puces';
+export const POLITENESS_PATH = EVERYDAY_FRENCH_PATH + '/saluer-et-etre-poli';
 export const VERBS_PATH = '/verbs';
 
-const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [ORDER_A_DRINK_PATH, FLEA_MARKET_PATH];
+const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
+  ORDER_A_DRINK_PATH,
+  FLEA_MARKET_PATH,
+  POLITENESS_PATH,
+];
 
 // Every page of the app, in menu order. Their names are translated: app.ts, "section.<id>".
 export const SECTIONS: {
