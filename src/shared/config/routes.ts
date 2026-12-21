@@ -31,6 +31,7 @@ export const INTRODUCE_YOURSELF_PATH = EVERYDAY_FRENCH_PATH + '/se-presenter-et-
 export const DELIVERY_PATH = EVERYDAY_FRENCH_PATH + '/commander-et-recevoir-une-livraison';
 export const GROCERIES_PATH = EVERYDAY_FRENCH_PATH + '/faire-les-courses';
 export const CLOTHES_SHOPPING_PATH = EVERYDAY_FRENCH_PATH + '/acheter-des-vetements';
+export const PHARMACY_PATH = EVERYDAY_FRENCH_PATH + '/a-la-pharmacie';
 export const VERBS_PATH = '/verbs';
 
 const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
@@ -42,6 +43,7 @@ const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
   DELIVERY_PATH,
   GROCERIES_PATH,
   CLOTHES_SHOPPING_PATH,
+  PHARMACY_PATH,
 ];
 
 // Every page of the app, in menu order. Their names are translated: app.ts, "section.<id>".

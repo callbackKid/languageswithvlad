@@ -53,6 +53,19 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'New topic in Everyday French: open “Aller à la pharmacie” (A2–B1) to describe symptoms, ask for medicine with or without a prescription, understand dosage instructions, and practise with 18 flippable cards, six dialogues, and three exercises.',
+          ru: 'Новая тема в разделе «Французский на каждый день»: откройте «Aller à la pharmacie» (A2–B1), чтобы описывать симптомы, просить лекарства по рецепту и без него, понимать дозировку и тренироваться с 18 переворачиваемыми карточками, шестью диалогами и тремя упражнениями.',
+          fr: 'Nouveau thème dans « Le français au quotidien » : ouvrez « Aller à la pharmacie » (A2–B1) pour décrire vos symptômes, demander un médicament avec ou sans ordonnance, comprendre la posologie et vous entraîner avec 18 cartes retournables, six dialogues et trois exercices.',
+          de: 'Neues Thema in „Französisch im Alltag“: Öffne „Aller à la pharmacie“ (A2–B1), um Symptome zu beschreiben, nach Medikamenten mit oder ohne Rezept zu fragen, die Dosierung zu verstehen und mit 18 wendbaren Wortkarten, sechs Dialogen und drei Übungen zu üben.',
+          es: 'Nuevo tema en «Francés para el día a día»: abre «Aller à la pharmacie» (A2–B1) para describir síntomas, pedir medicamentos con o sin receta, entender la posología y practicar con 18 tarjetas giratorias, seis diálogos y tres ejercicios.',
+          pt: 'Novo tema em «Francês do dia a dia»: abra «Aller à la pharmacie» (A2–B1) para descrever sintomas, pedir medicamentos com ou sem receita médica, compreender a posologia e praticar com 18 cartões que se podem virar, seis diálogos e três exercícios.',
+          it: 'Nuovo tema in «Francese di tutti i giorni»: apri «Aller à la pharmacie» (A2–B1) per descrivere i sintomi, chiedere farmaci con o senza ricetta, capire la posologia ed esercitarti con 18 schede girabili, sei dialoghi e tre esercizi.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'Two new shopping topics in Everyday French: “Faire les courses” (A1–A2, bakery, market and supermarket) and “Acheter des vêtements” (A1–B1, sizes, fitting rooms and exchanges), each with 18 flippable cards, six dialogues, and three exercises.',
           ru: 'Две новые темы о покупках в разделе «Французский на каждый день»: «Faire les courses» (A1–A2 — пекарня, рынок и супермаркет) и «Acheter des vêtements» (A1–B1 — размеры, примерочные и обмен) — в каждой 18 переворачиваемых карточек, шесть диалогов и три упражнения.',
           fr: 'Deux nouveaux thèmes shopping dans « Le français au quotidien » : « Faire les courses » (A1–A2, boulangerie, marché et supermarché) et « Acheter des vêtements » (A1–B1, tailles, cabines d’essayage et échanges), chacun avec 18 cartes retournables, six dialogues et trois exercices.',

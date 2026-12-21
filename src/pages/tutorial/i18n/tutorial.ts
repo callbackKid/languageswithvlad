@@ -9,7 +9,7 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Real-life French topics from A0 to B2',
     'everyday-french.intro': 'This section is available when you’re studying French.',
     'everyday-french.step1':
-      'Open Everyday French and choose a topic (introductions, greetings and politeness, groceries, clothes shopping, museum and cinema, ordering and delivery, café, or flea market).',
+      'Open Everyday French and choose a topic (introductions, greetings and politeness, groceries, clothes shopping, museum and cinema, ordering and delivery, pharmacy, café, or flea market).',
     'everyday-french.step2':
       'Flip any vocabulary card with the eye icon to check its translation, read the phrases and dialogues with audio, then practise with the three built-in exercises.',
     'verbs-section.title': 'Verbs',
@@ -299,7 +299,7 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Темы из повседневной жизни от A0 до B2',
     'everyday-french.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'everyday-french.step1':
-      'Откройте раздел «Французский на каждый день» и выберите тему (знакомство, приветствия и вежливость, покупки продуктов, покупка одежды, музей и кино, заказы и доставка, кафе или блошиный рынок).',
+      'Откройте раздел «Французский на каждый день» и выберите тему (знакомство, приветствия и вежливость, покупки продуктов, покупка одежды, музей и кино, заказы и доставка, аптека, кафе или блошиный рынок).',
     'everyday-french.step2':
       'Переворачивайте карточки слов значком глаза, чтобы проверить перевод, читайте фразы и диалоги с озвучкой, затем потренируйтесь с помощью трёх встроенных упражнений.',
     'verbs-section.title': 'Глаголы',
@@ -594,7 +594,7 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Des thèmes de la vie courante, de A0 à B2',
     'everyday-french.intro': 'Cette rubrique est disponible si vous apprenez le français.',
     'everyday-french.step1':
-      'Ouvrez « Le français au quotidien » et choisissez un thème (se présenter, salutations et politesse, faire les courses, acheter des vêtements, musée et cinéma, commandes et livraisons, café ou marché aux puces).',
+      'Ouvrez « Le français au quotidien » et choisissez un thème (se présenter, salutations et politesse, faire les courses, acheter des vêtements, musée et cinéma, commandes et livraisons, pharmacie, café ou marché aux puces).',
     'everyday-french.step2':
       'Retournez n’importe quelle carte de vocabulaire avec l’icône d’œil pour vérifier sa traduction, lisez les expressions et les dialogues avec l’audio, puis entraînez-vous avec les trois exercices intégrés.',
     'verbs-section.title': 'Verbes',
@@ -893,7 +893,7 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Alltagsthemen auf Französisch von A0 bis B2',
     'everyday-french.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'everyday-french.step1':
-      'Öffne „Französisch im Alltag“ und wähle ein Thema (Vorstellen, Begrüßungen und Höflichkeit, Einkaufen, Kleidung kaufen, Museum und Kino, Bestellen und Liefern, Café oder Flohmarkt).',
+      'Öffne „Französisch im Alltag“ und wähle ein Thema (Vorstellen, Begrüßungen und Höflichkeit, Einkaufen, Kleidung kaufen, Museum und Kino, Bestellen und Liefern, Apotheke, Café oder Flohmarkt).',
     'everyday-french.step2':
       'Drehe jede Wortkarte über das Augensymbol um, um ihre Übersetzung zu prüfen, lies die Wendungen und Dialoge mit Audio und übe dann mit den drei integrierten Übungen.',
     'verbs-section.title': 'Verben',
@@ -1191,7 +1191,7 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Temas de la vida cotidiana de A0 a B2',
     'everyday-french.intro': 'Esta sección está disponible si estás aprendiendo francés.',
     'everyday-french.step1':
-      'Abre «Francés para el día a día» y elige un tema (presentaciones, saludos y cortesía, hacer la compra, comprar ropa, museo y cine, pedidos y entregas, cafetería o mercadillo).',
+      'Abre «Francés para el día a día» y elige un tema (presentaciones, saludos y cortesía, hacer la compra, comprar ropa, museo y cine, pedidos y entregas, farmacia, cafetería o mercadillo).',
     'everyday-french.step2':
       'Gira cualquier tarjeta de vocabulario con el icono del ojo para comprobar su traducción, lee las frases y los diálogos con audio y practica después con los tres ejercicios integrados.',
     'verbs-section.title': 'Verbos',
@@ -1489,7 +1489,7 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Temas do dia a dia de A0 a B2',
     'everyday-french.intro': 'Esta secção está disponível se estiver a aprender francês.',
     'everyday-french.step1':
-      'Abra «Francês do dia a dia» e escolha um tema (apresentações, cumprimentos e cortesia, fazer compras, comprar roupa, museu e cinema, encomendas e entregas, café ou feira de velharias).',
+      'Abra «Francês do dia a dia» e escolha um tema (apresentações, cumprimentos e cortesia, fazer compras, comprar roupa, museu e cinema, encomendas e entregas, farmácia, café ou feira de velharias).',
     'everyday-french.step2':
       'Vire qualquer cartão de vocabulário com o ícone do olho para verificar a tradução, leia as expressões e os diálogos com áudio e pratique depois com os três exercícios integrados.',
     'verbs-section.title': 'Verbos',
@@ -1787,7 +1787,7 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Temi di vita quotidiana da A0 a B2',
     'everyday-french.intro': 'Questa sezione è disponibile se stai studiando francese.',
     'everyday-french.step1':
-      'Apri «Francese di tutti i giorni» e scegli un tema (presentazioni, saluti e cortesia, fare la spesa, comprare vestiti, museo e cinema, ordini e consegne, bar o mercatino delle pulci).',
+      'Apri «Francese di tutti i giorni» e scegli un tema (presentazioni, saluti e cortesia, fare la spesa, comprare vestiti, museo e cinema, ordini e consegne, farmacia, bar o mercatino delle pulci).',
     'everyday-french.step2':
       'Gira qualsiasi scheda di vocabolario con l’icona dell’occhio per controllarne la traduzione, leggi le espressioni e i dialoghi con l’audio, poi esercitati con i tre esercizi integrati.',
     'verbs-section.title': 'Verbi',
