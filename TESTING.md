@@ -180,6 +180,7 @@ Ideas to revisit once steps 1–5 are in place; none are required up front.
 
 **Later / optional:**
 
+- [ ] **Try TestRail for test management.** Create manual cases for lesson loading, answer grading and saved progress using the sample lesson. Run them, record the results and review the report. Decide whether to import Playwright results from GitHub Actions.
 - **Visual regression snapshots:** Playwright `toHaveScreenshot()` at 390 px and desktop in light and dark themes to catch CSS and layout regressions automatically.
 - **Coverage reporting:** `@vitest/coverage-v8` to spot untested branches in `lib/` and `model/` (without enforcing a rigid percentage gate).
 - **Lighthouse CI / Core Web Vitals:** extend `yarn perf:budget` with runtime checks (LCP, CLS, PWA installability) on the built app in CI.
