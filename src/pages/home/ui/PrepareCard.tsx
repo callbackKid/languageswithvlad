@@ -41,7 +41,8 @@ const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, d
     next != null && next !== 'unconfirmed' && next.state === 'upcoming' ? next : null;
   // one mark per lesson time, so the next lesson starts unmarked
   const doneKey = upcoming ? `prepared:${docId}:${upcoming.start.getTime()}` : '';
-  const [done, setDone] = useState(() => !!doneKey && !!load<boolean>(doneKey));
+  const [completedKey, setCompletedKey] = useState<string | null>(null);
+  const done = !!doneKey && (completedKey === doneKey || !!load<boolean>(doneKey));
   if (!upcoming || !upcoming.hasTime) {
     return null;
   }
@@ -60,7 +61,7 @@ const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, d
           onClose={() => setRevising(false)}
           onRoundEnd={() => {
             save(doneKey, true);
-            setDone(true);
+            setCompletedKey(doneKey);
           }}
           make={() => prepareRound(words, bank, getProgress())}
         />

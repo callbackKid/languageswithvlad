@@ -4,32 +4,29 @@ import { type MouseEvent, useSyncExternalStore } from 'react';
    entry, Back and Forward pop one. The query string (?doc=…) is kept on every navigation. */
 
 const CHANGE_EVENT = 'cahier:navigate';
+// One-shot notices attached to a redirect; cleared on the next navigation or Back/Forward.
+let routeNotice: Record<string, string> | null = null;
 
 const subscribe = (listener: () => void) => {
-  window.addEventListener('popstate', listener);
+  const onPopState = () => {
+    routeNotice = null;
+    listener();
+  };
+  window.addEventListener('popstate', onPopState);
   window.addEventListener(CHANGE_EVENT, listener);
   return () => {
-    window.removeEventListener('popstate', listener);
+    window.removeEventListener('popstate', onPopState);
     window.removeEventListener(CHANGE_EVENT, listener);
   };
-};
-
-const readHistoryNote = (key: string): string | null => {
-  const state: unknown = window.history.state;
-  if (typeof state !== 'object' || state === null) {
-    return null;
-  }
-  const value: unknown = Object.getOwnPropertyDescriptor(state, key)?.value;
-  return typeof value === 'string' ? value : null;
 };
 
 export const usePath = (): string => {
   return useSyncExternalStore(subscribe, () => window.location.pathname);
 };
 
-// Reads a string note attached to the current history entry (e.g. a redirected path).
+// Reads a one-shot string notice attached to the latest navigation (e.g. a redirected path).
 export const useRouteNotice = (key: string): string | null => {
-  return useSyncExternalStore(subscribe, () => readHistoryNote(key));
+  return useSyncExternalStore(subscribe, () => routeNotice?.[key] ?? null);
 };
 
 /** The href for a path, keeping ?doc=… so a copied link still opens the same document. A #part
@@ -52,11 +49,12 @@ export const navigate = (
   if (path === window.location.pathname && state === null) {
     return;
   }
+  routeNotice = state;
   const url = hrefFor(path);
   if (replace) {
-    window.history.replaceState(state, '', url);
+    window.history.replaceState(null, '', url);
   } else {
-    window.history.pushState(state, '', url);
+    window.history.pushState(null, '', url);
   }
   if (!part) {
     window.scrollTo(0, 0);
