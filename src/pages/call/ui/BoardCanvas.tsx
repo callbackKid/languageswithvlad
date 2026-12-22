@@ -119,8 +119,8 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
         if (!shared.length) {
           return;
         }
-        // checked for what reconcileElements reads (id, type, version) on the line above
-        const remote = shared as unknown as RemoteElements;
+        // Excalidraw brands incoming elements separately from the local scene.
+        const remote = shared as RemoteElements;
         delivery.noteRemoteElements(remote);
         instance.updateScene({
           elements: reconcileElements(
@@ -221,16 +221,7 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
       langCode={LANG_CODES[language]}
       theme={dark ? 'dark' : 'light'}
       isCollaborating={isCollaborating}
-      initialData={
-        initialData
-          ? {
-              // shapes (including deletion tombstones) and pictures checked by asSavedBoard
-              elements: initialData.elements as never,
-              files: initialData.files as never,
-              scrollToContent: true,
-            }
-          : null
-      }
+      initialData={initialData ? { ...initialData, scrollToContent: true } : null}
       UIOptions={{ canvasActions: { loadScene: false, saveToActiveFile: false } }}
       excalidrawAPI={(instance: ExcalidrawImperativeAPI) => {
         api.current = instance;

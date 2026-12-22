@@ -1,31 +1,53 @@
-import type { BinaryFileData, Collaborator } from '@excalidraw/excalidraw/types';
+import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
+import type { BinaryFileData, BinaryFiles, Collaborator } from '@excalidraw/excalidraw/types';
 
-import { isObject } from '@/shared/lib/json';
+import { asArray, isObject } from '@/shared/lib/json';
 
 /* What the other people on the board send (src/shared/api/boardSync.ts), checked before it reaches
    Excalidraw: a message from another device is outside data, and one malformed shape or picture
    must not break the board for everyone. Only the fields Excalidraw relies on are checked. */
 
-type JsonObject = Record<string, unknown>;
-
-// A shape as Excalidraw sends it: what has no id, type and version is dropped.
-export type SharedElement = {
-  id: string;
-  type: string;
-  version: number;
-  isDeleted?: boolean;
-  fileId?: string | null;
-} & JsonObject;
-// The shapes in a message, without the ones that aren't shapes.
-export const asSharedElements = (value: unknown): SharedElement[] => {
-  return (Array.isArray(value) ? value : []).filter(
-    (element): element is SharedElement =>
-      isObject(element) &&
-      typeof element.id === 'string' &&
-      typeof element.type === 'string' &&
-      typeof element.version === 'number'
-  );
+// The editor and both preview exporters restore older shapes and supply missing style defaults.
+const isBoardElement = (element: unknown): element is ExcalidrawElement => {
+  if (
+    !isObject(element) ||
+    typeof element.id !== 'string' ||
+    !Number.isFinite(element.version) ||
+    ![element.x, element.y, element.width, element.height].every(Number.isFinite) ||
+    (element.isDeleted !== undefined && typeof element.isDeleted !== 'boolean')
+  ) {
+    return false;
+  }
+  switch (element.type) {
+    case 'line':
+    case 'arrow':
+    case 'freedraw':
+      return (
+        Array.isArray(element.points) &&
+        element.points.every(
+          (point: unknown) =>
+            Array.isArray(point) && Number.isFinite(point[0]) && Number.isFinite(point[1])
+        )
+      );
+    case 'text':
+      return typeof element.text === 'string';
+    case 'image':
+      return element.fileId == null || typeof element.fileId === 'string';
+    case 'rectangle':
+    case 'diamond':
+    case 'ellipse':
+    case 'frame':
+    case 'magicframe':
+    case 'embeddable':
+    case 'iframe':
+      return true;
+    default:
+      return false;
+  }
 };
+
+export const asSharedElements = (value: unknown): readonly ExcalidrawElement[] =>
+  asArray(value).filter(isBoardElement);
 
 // Only visible shapes: saved scenes also keep deleted tombstones so older peers don't restore them.
 export const visibleBoardElements = <T extends { isDeleted?: unknown }>(
@@ -135,8 +157,8 @@ export const asPointerButton = (value: unknown): Collaborator['button'] =>
 /** A board as saved on this device (one a day), with its shapes (including deletion tombstones)
     and pictures checked like the ones that come from another device. */
 export type SavedBoard = {
-  elements: SharedElement[];
-  files: Record<string, BinaryFileData>;
+  elements: readonly ExcalidrawElement[];
+  files: BinaryFiles;
 };
 
 // Prepares a scene for local storage: retains deletion markers and drops unreferenced binary files.

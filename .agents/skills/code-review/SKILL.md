@@ -24,7 +24,11 @@ yarn -s verify
 npx tsx .agents/skills/audit-app/check-texts.ts
 ```
 
-Any failure here is a blocking finding.
+Any failure here is a blocking finding. `yarn verify` includes the following checks, which also run before commits and in CI.
+
+- ESLint rejects `as never` and fails on warnings (`--max-warnings=0`). Check that each remaining assertion follows a runtime guard.
+- `yarn check:api-security` checks the shared POST guard and the structure of each handler, including the GET and teacher checks. Review new actions and any changes to the checker together.
+- `yarn check:duplicates` reports both locations of blocks matching for at least 150 tokens. Also look for short or renamed copies and reuse existing helpers where the FSD layers allow it.
 
 ## 3. Check against `REVIEW.md` and `CODE_STYLE.md`
 
@@ -34,7 +38,7 @@ Walk through every changed area:
 - **React & async safety:** no side effects in render or state updaters, async effects guarded with `alive` / `AbortController` / request counter, busy states reset in `try/finally`, timers/listeners/object URLs/speech cleaned up on unmount.
 - **Storage compatibility:** cached values read through `loadChecked` / `normalizeX` / `asFields`, older browser entries handled on read (never silently break existing students' `localStorage`).
 - **Paid AI requests:** no duplicate requests on return visits or double submits; all prompts in `api/_lib/prompts.ts`; answers validated via `normalizeX`; `WaitingFact` + error "Try again" shown.
-- **Server (`api/`):** thin handler (`onlyPost`, `checkAccess`, `checkRateLimit`, `checkTeacher` for teacher tools), inputs validated with named limits, `try/catch` ending in `fail(response, error)`, `snake_case` error codes mapped in `ERROR_TEXTS`.
+- **Server (`api/`):** POST handlers return on failed `await checkPost` before reading the body. Check rate limit buckets, GET response privacy, `await checkTeacher` for teacher tools and input validation with named limits. Ensure rejected requests make no upstream calls, handlers catch errors with `fail(response, error)`, and `snake_case` error codes map to `ERROR_TEXTS`.
 - **UI, styles & a11y:** CSS variables only (both themes), `prefers-reduced-motion`, phone (`390 px`) and desktop (`1280 px`) fit with no sideways scroll, `aria-label` + `data-tooltip` (never `title`) on icon buttons, `role="group"` on toggle groups, `lang` on learned-language words and translations.
 - **Texts & docs:** all 7 interface languages updated, News entry + `LATEST_NEWS_DATE` when student-visible, `README.md` / `TESTING.md` updated when needed, unrelated changes split into separate commits.
 

@@ -142,6 +142,10 @@ export default [
           message: 'Use a union of string literals (or an as const array) instead of enum.',
         },
         {
+          selector: 'TSAsExpression[typeAnnotation.type="TSNeverKeyword"]',
+          message: 'Narrow the value or fix the receiving type instead of casting as never.',
+        },
+        {
           selector:
             "JSXOpeningElement[name.name=/^[a-z]/][name.name!='iframe'] > JSXAttribute[name.name='title']",
           message: 'Use data-tooltip instead of title on HTML elements.',

@@ -41,7 +41,8 @@ jobs:
           node-version-file: .nvmrc
           cache: yarn
       - run: yarn install --frozen-lockfile
-      - run: yarn verify
+      - name: Verify the project, including API security and duplicate code
+        run: yarn verify
       - run: npx --yes tsx .agents/skills/audit-app/check-texts.ts
       - run: yarn perf:budget
       - name: List code review candidates

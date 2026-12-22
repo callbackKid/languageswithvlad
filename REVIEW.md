@@ -1,12 +1,13 @@
 # Code review checklist
 
-Self-review and PR checklist tailored to this project (React + TypeScript + Vite + FSD in `src/`, Vercel serverless functions in `api/`). Automated rules (`eslint`, `stylelint`, `prettier`, `tsc`, `steiger`, `knip`) are covered by `yarn verify`; this checklist covers what linters cannot judge.
+Self-review and PR checklist tailored to this project (React + TypeScript + Vite + FSD in `src/`, Vercel serverless functions in `api/`). Run `yarn verify` for the automated checks. Use this checklist for the parts that need judgment.
 
 ## Code & architecture
 
 - [ ] Keep each commit/PR focused on one logical change; read every changed file top to bottom and remove dead code, redundant comments on self-explanatory code, and stale comments (prefer explicit names; comment only non-evident **why**, invariants, edge cases, or workarounds).
 - [ ] Follow the Single Responsibility Principle (SRP) and FSD layer boundaries (`shared` ← `entities` ← `features` ← `widgets` ← `pages` ← `app`): keep pages as thin orchestrators (`≤ 180` non-blank lines), pure logic in `lib/` or `model/`, and split multi-view or oversized UI files into focused subcomponents and hooks.
-- [ ] Avoid duplicating domain logic or helpers; reuse `src/shared/lib` and `src/shared/ui/controls`.
+- [ ] Check for short or renamed copies of domain logic and helpers. `yarn check:duplicates` flags matching blocks of 150 or more tokens. Review both locations and extract shared code at the appropriate FSD layer.
+- [ ] Verify the evidence behind every type assertion. ESLint rejects `as never` and fails on warnings (`--max-warnings=0`). Check for double assertions or suppressions that hide a type mismatch.
 - [ ] Load secondary pages and heavy widgets lazily with `React.lazy()` + `<Suspense fallback={<PageLoading ... />}>` and error handling so the entry bundle stays within `yarn perf:budget`.
 - [ ] Wrap fallible operations (`fetch`, `JSON.parse`, token signing, storage/media APIs) in `try/catch`; guard async effects against stale responses and unmount (`alive` flag, `AbortController`, or request counter), reset loading/disabled states in `try/finally` or `catch`, and clean up timers, listeners, object URLs, and speech playback on unmount or navigation.
 - [ ] Check security and privacy: escape user-supplied URL values with `encodeURIComponent`, reject unsafe URL schemes (like `javascript:`), avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets or student content.
@@ -16,7 +17,8 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 - [ ] Read cached data through `loadChecked` / `normalizeX` / `asFields` (with a migration on read or key version bump when shapes change), and handle storage write failures (quota or private mode) gracefully.
 - [ ] Check language identity: words, verbs, and caches do not collide across languages (French, German, Spanish, Portuguese, Italian, English) or across documents.
-- [ ] Keep all prompts in `api/_lib/prompts.ts`; validate every server input with `text()` / `asLanguage` / `asLevels` and named limits; wrap every `api/` handler in `try/catch` ending in `fail(response, error)`; check `checkTeacher` on both client and server for teacher-only tools.
+- [ ] Check that `yarn check:api-security` covers new handler patterns. POST handlers must return on failed `await checkPost`, and all handlers must catch errors with `fail(response, error)`. Review the rate limit bucket, private data in GET responses and whether rejected requests can reach an upstream service.
+- [ ] Require `useTeacher()` in the UI and `await checkTeacher` on the server for every teacher-only action. Validate inputs with `text()` / `asLanguage` / `asLevels` and named limits. Keep prompts in `api/_lib/prompts.ts`.
 - [ ] Avoid unnecessary paid AI requests: cache results where expected, guard against duplicate submits, and verify return visits do not re-fetch.
 
 ## Forms, UI & accessibility
@@ -35,6 +37,6 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 ## Final verification
 
-- [ ] Run `yarn verify` (`eslint`, `stylelint`, `prettier --check`, `typecheck`, `fsd`, `knip`) and `yarn test`; add or update unit tests (or note them in `TESTING.md`) for new pure logic or bug fixes.
+- [ ] Run `yarn verify` for lint, formatting, types, FSD, Knip, API security, duplicate code and unit tests. Record missing coverage for new logic or bug fixes in `TESTING.md`.
 - [ ] Run `yarn build` and `yarn perf:budget` when touching startup code, routes, or dependencies.
 - [ ] Check the change in the running app (and run `check-a11y` for UI changes).

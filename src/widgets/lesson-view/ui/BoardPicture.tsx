@@ -58,7 +58,7 @@ const BoardPicture: FC<BoardPictureProps> = ({ boardKey, board, dark, label }) =
         return;
       }
       const svg = await exportToSvg({
-        elements: visibleBoardElements(board.elements) as never,
+        elements: visibleBoardElements(board.elements),
         files: board.files,
         appState: { exportBackground: true, exportWithDarkMode: dark },
       });

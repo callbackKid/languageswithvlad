@@ -4,15 +4,15 @@ The rules for all code in this repository. Rules marked 🤖 are checked by tool
 
 ## How the rules are enforced
 
-| When               | What runs                                                                                                                                            |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                                       |
-| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck, Steiger, Knip and `yarn test`.    |
-| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck, Steiger (FSD layers), Knip (dead code) and `yarn test` for the whole project. |
+| When               | What runs                                                                                                                                                                          |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                                                                     |
+| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck, Steiger, Knip, API guards, duplicate detection and `yarn test`. |
+| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck, Steiger, Knip, API guards, duplicate detection and `yarn test` for the whole project.                       |
 
-A commit that breaks a 🤖 rule is refused; fix the problem and commit again. `yarn lint:fix` and `yarn format` fix everything fixable at once. Don't skip the hook with `--no-verify`.
+ESLint warnings fail the staged check and `yarn lint` (`--max-warnings=0`). A commit that breaks a 🤖 rule is refused; fix the problem and commit again. `yarn lint:fix` and `yarn format` fix everything fixable at once. Don't skip the hook with `--no-verify`.
 
-The hook is installed by `yarn install` (the `prepare` script). The checkable rules live in `eslint.config.js`, `.stylelintrc.json`, `.prettierrc.js`, `steiger.config.js`, `knip.json` and the two `tsconfig.json` files; when a rule here changes, change it there too.
+The hook is installed by `yarn install` (the `prepare` script). The checkable rules live in `eslint.config.js`, `.stylelintrc.json`, `.prettierrc.js`, `steiger.config.js`, `knip.json`, `build-tools/check-*.mjs` and the two `tsconfig.json` files; when a rule here changes, change it there too.
 
 ## Formatting 🤖
 
@@ -35,6 +35,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`) or destructuring defaults.
 - No `any` 🤖. ESLint applies `strictTypeChecked` to app and API TypeScript. Unsafe operations on `any`, deprecated APIs and object literal assertions are errors 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
 - No non-null `!` 🤖. Handle the missing case, or narrow with a check.
+- No `as never` 🤖. Narrow values at the boundary or correct the receiving type.
 - `as` only where a check on the same line or the line above proves it (`LEVELS.includes(level as Level) ? (level as Level) : …`).
 - Types are imported as types: `import type { Word }` or `import { type Word, LANGUAGES }` 🤖.
 - Use `type` aliases instead of interfaces 🤖. Interfaces are allowed only where TypeScript declaration merging is required, such as augmenting browser globals.
@@ -43,6 +44,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - `===` and `!==`; `== null` is allowed for "null or undefined" 🤖.
 - Always use `{ … }` braces on `if`, `else`, `for`, and `while` blocks (`curly: ['error', 'all']`) 🤖.
 - No nested ternary expressions (`no-nested-ternary`) 🤖 — use `if`/`else`, a lookup map, or a small helper.
+- Reuse existing helpers. `yarn check:duplicates` rejects identical blocks of at least 150 consecutive tokens in `src/` and `api/`, ignoring formatting and comments 🤖.
 - No unused variables, parameters, imports, files, exports or dependencies 🤖 (ESLint + Knip). Delete dead code instead of commenting it out.
 - Numbers with a meaning are named constants with a comment: `const MAX_LESSON_LENGTH = 20_000`.
 
@@ -94,6 +96,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 
 ## Server (`api/`)
 
+- `yarn check:api-security` checks the shared `checkPost` guard and each handler’s entry checks and error handling 🤖. See [TESTING.md](TESTING.md#static-checks) for the GET exceptions.
 - An endpoint is thin: check the method and the class code first (await `checkPost` for JSON writes, including origin, access code and rate limit), validate the input, call a helper in `api/_lib/`, answer. Logic lives in `_lib/`.
 - Every field of a request is read defensively (`text(value, maxLength)`, `asLevel`, `asLanguage`) and limited in size. Limits are named constants.
 - Every handler in `api/` must wrap its work in `try / catch` ending with `fail(response, error)` (including synchronous handlers that parse JSON or sign tokens) so nothing crashes unhandled. Errors are `HttpError`s (`ClaudeError`, `GoogleError`, `NotionError`, `TelegramError`). Every error the server sends is a `snake_case` code (`not_shared`, `lesson_too_long`), never an English sentence, so the student reads it in the interface language: add its text to `common.ts` and its code to `ERROR_TEXTS` in `src/shared/api/index.ts`. A value the text needs goes along in the error's `details` (`{ email }`, `{ count }`).

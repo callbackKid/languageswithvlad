@@ -19,16 +19,11 @@ const MAX_BACKGROUND_PREVIEW_SCENE_BYTES = 400_000;
 const MAX_BACKGROUND_PREVIEW_PIXELS = 2_000_000;
 const BACKGROUND_PREVIEW_PADDING = 10;
 
-type SavedScene = {
-  elements: readonly ExcalidrawElement[];
-  files: BinaryFiles;
-};
-
 export const useBoardPersistence = (storageKey: string) => {
   const [initialData] = useState(() => loadChecked(storageKey, asSavedBoard));
   const timer = useRef<number>(undefined);
   // the newest drawing not written to storage yet (saving waits for a pause in drawing)
-  const unsaved = useRef<SavedScene | null>(null);
+  const unsaved = useRef<SavedBoard | null>(null);
   const lastSavedScene = useRef<string>(undefined);
 
   const flush = useCallback(() => {
@@ -64,7 +59,7 @@ export const useBoardPersistence = (storageKey: string) => {
     }
     const render = (saved: SavedBoard, isDarkMode: boolean) =>
       exportToBlob({
-        elements: visibleBoardElements(saved.elements) as never,
+        elements: visibleBoardElements(saved.elements),
         files: saved.files,
         appState: { exportBackground: true, exportWithDarkMode: isDarkMode },
         exportPadding: BACKGROUND_PREVIEW_PADDING,
