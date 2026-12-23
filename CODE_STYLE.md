@@ -31,7 +31,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 ## TypeScript
 
 - No `var`; use `const` by default and `let` only when reassigned (`no-var`, `prefer-const`) 🤖.
-- Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`. Use named functions where a callback needs its own name, as with `forwardRef` components.
+- Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`.
 - `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`) or destructuring defaults.
 - `exactOptionalPropertyTypes` and `noImplicitOverride` are on 🤖. Omit absent fields. Declare `| undefined` only when explicitly passing that value is meaningful, such as forwarding native React props. Mark overrides with `override`.
 - No `any` 🤖. ESLint applies `strictTypeChecked` to the app, API and TypeScript tools. Unsafe operations on `any`, deprecated APIs and object literal assertions are errors 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
@@ -67,6 +67,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - Function components, default-exported, one main component per file; a slice's `index.ts` exports it by name (`export { default as WordsTab } from './ui/WordsTab'`). Small helper components used only by it may live in the same file.
 - Type every function component with `FC<Props>`, importing `FC` as a type from React. Declare its props type separately above the component; export shared shapes. For components without props, use `FC`.
 - List the props a component accepts. Forward props by name and avoid catch-all `...props` spreads.
+- **Prefer React 19 APIs where they simplify the code:** accept `ref` as a regular prop (no `forwardRef`), use `useTransition` (including async transitions) or `useActionState` for async actions and pending/error state instead of manual loading flags, `useDeferredValue` for expensive search/filter updates, and `useOptimistic` for immediate local feedback. Keep plain state where a React 19 hook would add indirection without benefit.
 - The rules of hooks and complete dependency lists 🤖. Don't silence `react-hooks/exhaustive-deps`: if an effect must not re-run for some value, read that value when it is needed (a ref, or `translator(messages)` for a text) instead of leaving it out of the list.
 - **Rendering and state updaters are pure.** No saving, no `URL.createObjectURL`, no requests inside `setState((previous) => …)` or in the component body: React may run them twice. Do the side effect next to the `setState` call or in an effect.
 - An effect that starts something asynchronous guards against a late answer (`let alive = true` … `return () => { alive = false }`), and cleans up what it created: timers, listeners, object URLs.
