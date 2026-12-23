@@ -3,16 +3,17 @@ import { useSyncExternalStore } from 'react';
 import { verbKey } from '@/entities/verb/@x/lesson';
 import { wordKey } from '@/entities/word/@x/lesson';
 import { asObject } from '@/shared/lib/json';
-import { load, save } from '@/shared/lib/storage';
+import { load, remove, save, trySave, watchStorage } from '@/shared/lib/storage';
 
 import { type Analysis } from './types';
 
 /* What the student took out of a lesson's lists on this device: words and verbs Claude picked up
    by mistake, or that the student doesn't want to practise. They leave the lesson's tabs and every
-   exercise, and come back with Restore. Kept by lesson key, apart from the lesson's analysis, so
-   they stay out when the teacher edits the lesson and Claude reads it again. */
+   exercise, and come back with Restore. Kept per document by lesson key, apart from the lesson's
+   analysis, so they stay out when the teacher edits the lesson and Claude reads it again. */
 
-const KEY = 'removed';
+const LEGACY_KEY = 'removed';
+const removedKey = (id: string) => `removed:${id}`;
 
 export type Removed = {
   // lesson key → wordKey of each word taken out
@@ -21,6 +22,8 @@ export type Removed = {
   verbs: Record<string, string[]>;
 };
 export type RemovedKind = keyof Removed;
+
+const EMPTY: Removed = { words: {}, verbs: {} };
 
 // Only lists of texts under each lesson are kept: anything else saved there is dropped.
 const asLists = (stored: unknown): Record<string, string[]> => {
@@ -41,14 +44,58 @@ const asRemoved = (raw: unknown): Removed => {
   const stored = asObject(raw);
   return { words: asLists(stored.words), verbs: asLists(stored.verbs) };
 };
+const hasEntries = (removed: Removed): boolean =>
+  Object.keys(removed.words).length > 0 || Object.keys(removed.verbs).length > 0;
 
-let current: Removed = asRemoved(load(KEY));
+const readRemovedForDoc = (id: string): Removed => {
+  const scoped = load(removedKey(id));
+  if (scoped !== null) {
+    return asRemoved(scoped);
+  }
+  // Older versions stored removed items globally under "removed"; migrate once to this document.
+  const legacyRaw = load(LEGACY_KEY);
+  if (legacyRaw === null) {
+    return EMPTY;
+  }
+  const legacy = asRemoved(legacyRaw);
+  if (hasEntries(legacy) && trySave(removedKey(id), legacy)) {
+    remove(LEGACY_KEY);
+  }
+  return legacy;
+};
+
+let docId: string | null = null;
+let current: Removed = EMPTY;
+let stopWatching: (() => void) | undefined;
 const listeners = new Set<() => void>();
+
+const notify = () => {
+  listeners.forEach((listener) => listener());
+};
+
+// Select the removed-items snapshot before the first render or when the user switches documents.
+export const setRemovedDoc = (id: string | null) => {
+  if (id === docId) {
+    return;
+  }
+  stopWatching?.();
+  docId = id;
+  current = id ? readRemovedForDoc(id) : EMPTY;
+  stopWatching = id
+    ? watchStorage(removedKey(id), () => {
+        current = asRemoved(load(removedKey(id)));
+        notify();
+      })
+    : undefined;
+  notify();
+};
 
 const publish = (next: Removed) => {
   current = next;
-  save(KEY, next);
-  listeners.forEach((listener) => listener());
+  if (docId) {
+    save(removedKey(docId), next);
+  }
+  notify();
 };
 
 const removeFrom = (kind: RemovedKind, lessonKey: string, key: string) => {

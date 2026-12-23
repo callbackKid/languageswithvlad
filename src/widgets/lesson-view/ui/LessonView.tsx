@@ -311,7 +311,10 @@ const LessonView: FC<LessonViewProps> = ({
           )}
           {tab === 'notes' && (
             <>
-              <Notes storageKey={`notes:${docId}:${lesson.key}`} />
+              <Notes
+                key={`notes:${docId}:${lesson.key}`}
+                storageKey={`notes:${docId}:${lesson.key}`}
+              />
               <LessonDrawings docId={docId} date={lesson.date} />
             </>
           )}

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { type Word } from '@/entities/word';
 import { api } from '@/shared/api';
 import { type UiLanguage } from '@/shared/i18n';
+import { requestOnce } from '@/shared/lib/once';
 import { loadChecked, save } from '@/shared/lib/storage';
 
 import { normalizeWordGroups } from './normalize';
@@ -89,12 +90,13 @@ export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLan
     // the names already in use, so the same topic keeps one name across lessons
     const known = [...new Set(Object.values(loadGroups(uiLanguage)).filter(Boolean))];
     let alive = true;
-    api
-      .wordGroups(
+    requestOnce(`word-groups:${uiLanguage}:${requestKey}`, () =>
+      api.wordGroups(
         batch.map((word) => ({ fr: word.fr, ru: word.ru })),
         known,
         uiLanguage
       )
+    )
       .then((raw) => {
         const found = normalizeWordGroups(
           raw,

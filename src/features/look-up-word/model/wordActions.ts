@@ -51,11 +51,21 @@ type SavedCard = {
   card: unknown;
   at: number;
 };
-/** A card's key, by the language its translations are in (already resolved for the selection's
-    language, so a change of interface language that changes the fallback asks again): Russian
-    cards keep the key they always had, so they open without Claude; another language gets its own. */
-export const cardKey = (selection: string, context: string, translation: UiLanguage) =>
+const legacyCardKey = (selection: string, context: string, translation: UiLanguage) =>
   hash(`${selection.toLowerCase()}|${context}`) + (translation === 'ru' ? '' : ':' + translation);
+
+/** A card's key, by source language and translation language: French keeps its legacy unprefixed
+    key so saved cards open without Claude, while other languages prefix their code to avoid
+    homograph collisions (German "Gift" vs English "gift", French "partir" vs Spanish "partir"). */
+export const cardKey = (
+  selection: string,
+  context: string,
+  translation: UiLanguage,
+  language: Language = 'fr'
+) => {
+  const base = legacyCardKey(selection, context, translation);
+  return language === 'fr' ? base : `${language}:${base}`;
+};
 // The saved cards by key; an entry without its time is dropped (its card is checked when read).
 const savedCards = (): Record<string, SavedCard> => {
   const entries = Object.entries(asObject(load(CARDS_KEY)));
@@ -72,21 +82,34 @@ const savedCards = (): Record<string, SavedCard> => {
 export const readWordCard = (
   selection: string,
   context: string,
-  translation: UiLanguage
+  translation: UiLanguage,
+  language: Language = 'fr'
 ): WordCard | null => {
-  const saved = savedCards()[cardKey(selection, context, translation)];
-  return saved ? normalizeWordCard(saved.card, selection) : null;
+  const cards = savedCards();
+  const saved = cards[cardKey(selection, context, translation, language)];
+  if (saved) {
+    return normalizeWordCard(saved.card, selection);
+  }
+  if (language !== 'fr') {
+    const legacy = cards[legacyCardKey(selection, context, translation)];
+    const card = legacy ? normalizeWordCard(legacy.card, selection) : null;
+    if (card?.language === language) {
+      return card;
+    }
+  }
+  return null;
 };
 
 export const saveWordCard = (
   selection: string,
   context: string,
   card: WordCard,
-  translation: UiLanguage
+  translation: UiLanguage,
+  language: Language = 'fr'
 ): void => {
   const entries = Object.entries({
     ...savedCards(),
-    [cardKey(selection, context, translation)]: { card, at: Date.now() },
+    [cardKey(selection, context, translation, language)]: { card, at: Date.now() },
   })
     .sort(([, a], [, b]) => b.at - a.at)
     .slice(0, MAX_CARDS);

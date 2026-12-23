@@ -7,6 +7,7 @@ import '@/shared/ui/Exercise.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { setRemovedDoc } from '@/entities/lesson';
 import { setProgressDoc } from '@/entities/word';
 import { getUiStartupError, prepareUiLanguage } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
@@ -23,6 +24,7 @@ if (!root) {
 const appRoot = createRoot(root);
 const docId = initializeDocumentId();
 setProgressDoc(docId);
+setRemovedDoc(docId);
 preloadSecondaryPage(window.location.pathname);
 
 const start = async () => {

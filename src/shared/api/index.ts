@@ -372,13 +372,14 @@ export const api = {
     }),
   /** a word or phrase selected anywhere in the app: explained in its sentence, defined, with
       examples, in translation (already resolved for its language; the card is saved under it) */
-  word: (selection: string, context: string, translation: UiLanguage) =>
+  word: (selection: string, context: string, translation: UiLanguage, language?: Language) =>
     request('/api/text', {
       method: 'POST',
       body: JSON.stringify({
         action: 'word',
         selection,
         context,
+        ...(language && { language }),
         levels: getSettings().levels,
         ...translationFields(translation),
       }),

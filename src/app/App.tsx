@@ -2,6 +2,7 @@ import { type FC, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   isNotion,
+  setRemovedDoc,
   sourceUrl,
   splitLessons,
   useBank,
@@ -173,6 +174,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
 
   const connect = (id: string) => {
     setProgressDoc(id);
+    setRemovedDoc(id);
     selectDocument(id);
     setChanging(false);
     const url = new URL(window.location.href);

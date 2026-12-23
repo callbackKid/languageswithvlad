@@ -47,7 +47,9 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
   const handleSelect = useCallback((next: LookUp) => {
     pickCount.current += 1;
     setPicked(next);
-    setCard(readWordCard(next.text, next.context, translationLanguage(next.language)));
+    setCard(
+      readWordCard(next.text, next.context, translationLanguage(next.language), next.language)
+    );
     setView(null);
     setState('idle');
     setError('');
@@ -97,13 +99,13 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
     const translation = translationLanguage(picked.language);
     try {
       const answer = normalizeWordCard(
-        await api.word(picked.text, picked.context, translation),
+        await api.word(picked.text, picked.context, translation, picked.language),
         picked.text
       );
       if (!answer) {
         throw new Error('empty');
       }
-      saveWordCard(picked.text, picked.context, answer, translation);
+      saveWordCard(picked.text, picked.context, answer, translation, picked.language);
       report(answer);
       if (pick !== pickCount.current) {
         return null;

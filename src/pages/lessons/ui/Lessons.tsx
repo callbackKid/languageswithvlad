@@ -225,7 +225,7 @@ const Lessons: FC<LessonsProps> = ({
             )}
             {lesson && (
               <LessonView
-                key={lesson.key}
+                key={`${docId}:${lesson.key}`}
                 lesson={lesson}
                 docId={docId}
                 hasClaude={hasClaude}

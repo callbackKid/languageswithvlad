@@ -54,15 +54,21 @@ export const visibleBoardElements = <T extends { isDeleted?: unknown }>(
   elements: readonly T[]
 ): T[] => elements.filter((element) => element.isDeleted !== true);
 
-// A picture on the board: kept only when it is a data: URL with its id and type.
+const ALLOWED_IMAGE_MIME_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+const MAX_BOARD_FILE_DATA_URL_LENGTH = 4_000_000;
+
+// A picture on the board: kept only when it is a base64 raster data: URL within the size cap.
 export const asSharedFiles = (value: unknown): BinaryFileData[] => {
   return (Array.isArray(value) ? value : []).filter(
     (file): file is BinaryFileData =>
       isObject(file) &&
       typeof file.id === 'string' &&
+      file.id.length > 0 &&
       typeof file.mimeType === 'string' &&
+      ALLOWED_IMAGE_MIME_TYPES.has(file.mimeType) &&
       typeof file.dataURL === 'string' &&
-      file.dataURL.startsWith('data:')
+      file.dataURL.length <= MAX_BOARD_FILE_DATA_URL_LENGTH &&
+      file.dataURL.startsWith(`data:${file.mimeType};base64,`)
   );
 };
 

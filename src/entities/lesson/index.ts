@@ -45,6 +45,7 @@ export {
   removeVerb,
   removeWord,
   restore,
+  setRemovedDoc,
   useRemoved,
   withoutRemoved,
 } from './model/removed';

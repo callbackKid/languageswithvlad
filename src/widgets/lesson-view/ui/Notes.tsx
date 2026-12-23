@@ -23,6 +23,7 @@ const Notes: FC<NotesProps> = ({ storageKey }) => {
       window.clearTimeout(timer.current);
       if (pending.current !== null) {
         trySave(storageKey, pending.current);
+        pending.current = null;
       }
     },
     [storageKey]

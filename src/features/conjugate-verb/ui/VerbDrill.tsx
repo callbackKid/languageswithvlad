@@ -39,6 +39,9 @@ const VerbDrill: FC<VerbDrillProps> = ({ inf, tense, language, isNegative, rows,
     <form
       onSubmit={(event) => {
         event.preventDefault();
+        if (checked) {
+          return;
+        }
         setChecked(true);
         // blank rows and accent slips don't count either way
         rows.forEach((row, index) => {

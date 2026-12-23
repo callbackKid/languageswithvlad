@@ -84,14 +84,22 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
 
   // previews are object URLs; let them go when the form is done with them
   const previews = useRef<string[]>([]);
+  const mounted = useRef(true);
+  const pendingPictures = useRef(0);
   useEffect(() => {
     previews.current = pictures.map((picture) => picture.preview);
   }, [pictures]);
-  useEffect(() => () => previews.current.forEach((url) => URL.revokeObjectURL(url)), []);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      previews.current.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, []);
 
   const addFiles = (files: File[]) => {
     const images = files.filter((file) => file.type.startsWith('image/'));
-    const room = MAX_PICTURES - pictures.length;
+    const room = MAX_PICTURES - pictures.length - pendingPictures.current;
     if (!images.length) {
       return;
     }
@@ -99,18 +107,32 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
       setError(t('tooManyPictures', { count: MAX_PICTURES }));
       return;
     }
+    const chosen = images.slice(0, room);
+    pendingPictures.current += chosen.length;
     setError('');
     startTransition(async () => {
+      const created: string[] = [];
       try {
         const added = await Promise.all(
-          images.slice(0, room).map(async (file) => ({
-            ...(await shrinkImage(file, MAX_SIDE)),
-            preview: URL.createObjectURL(file),
-          }))
+          chosen.map(async (file) => {
+            const shrunk = await shrinkImage(file, MAX_SIDE);
+            const preview = URL.createObjectURL(file);
+            created.push(preview);
+            return { ...shrunk, preview };
+          })
         );
+        if (!mounted.current) {
+          created.forEach((url) => URL.revokeObjectURL(url));
+          return;
+        }
         setPictures((previous) => [...previous, ...added].slice(0, MAX_PICTURES));
       } catch {
-        setError(t('pictureFailed'));
+        created.forEach((url) => URL.revokeObjectURL(url));
+        if (mounted.current) {
+          setError(t('pictureFailed'));
+        }
+      } finally {
+        pendingPictures.current = Math.max(0, pendingPictures.current - chosen.length);
       }
     });
   };
