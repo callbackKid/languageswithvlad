@@ -16,7 +16,7 @@ type QuizSummaryProps = {
   score: number;
   total: number;
   missed: MissedQuizItem[];
-  review?: { title: string; none: string };
+  review: { title: string; none: string } | undefined;
   onNextRound: () => void;
 };
 

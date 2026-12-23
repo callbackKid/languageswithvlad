@@ -10,12 +10,12 @@ const VIEW_KEY = 'lessons-view';
 const OPEN_KEY = 'lessons-open';
 
 export const readListView = (): LessonListView => {
-  const stored = load<unknown>(VIEW_KEY);
+  const stored = load(VIEW_KEY);
   return LESSON_LIST_VIEWS.find((view) => view === stored) ?? 'column';
 };
 
 export const saveListView = (view: LessonListView) => save(VIEW_KEY, view);
 
-export const readListOpen = (): boolean => load<unknown>(OPEN_KEY) !== false;
+export const readListOpen = (): boolean => load(OPEN_KEY) !== false;
 
 export const saveListOpen = (open: boolean) => save(OPEN_KEY, open);

@@ -1,47 +1,42 @@
 import './Input.css';
 
-import {
-  type ChangeEventHandler,
-  type FC,
-  type HTMLAttributes,
-  type HTMLInputTypeAttribute,
-  type KeyboardEventHandler,
-  type Ref,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
-export type InputProps = {
-  ref?: Ref<HTMLInputElement>;
-  type?: HTMLInputTypeAttribute;
-  className?: string;
-  id?: string;
-  name?: string;
-  lang?: string;
-  value?: string | number | readonly string[];
-  defaultValue?: string | number | readonly string[];
-  checked?: boolean;
-  defaultChecked?: boolean;
-  placeholder?: string;
-  disabled?: boolean;
-  readOnly?: boolean;
-  required?: boolean;
-  hidden?: boolean;
-  autoFocus?: boolean;
-  autoComplete?: string;
-  autoCapitalize?: string;
-  autoCorrect?: string;
+export type InputProps = Pick<
+  ComponentProps<'input'>,
+  | 'ref'
+  | 'type'
+  | 'className'
+  | 'id'
+  | 'name'
+  | 'lang'
+  | 'value'
+  | 'defaultValue'
+  | 'checked'
+  | 'defaultChecked'
+  | 'placeholder'
+  | 'disabled'
+  | 'readOnly'
+  | 'required'
+  | 'hidden'
+  | 'autoFocus'
+  | 'autoComplete'
+  | 'autoCapitalize'
+  | 'autoCorrect'
+  | 'inputMode'
+  | 'accept'
+  | 'multiple'
+  | 'min'
+  | 'max'
+  | 'step'
+  | 'maxLength'
+  | 'minLength'
+  | 'onChange'
+  | 'onKeyDown'
+  | 'aria-label'
+  | 'aria-describedby'
+> & {
   spellCheck?: boolean;
-  inputMode?: HTMLAttributes<HTMLInputElement>['inputMode'];
-  accept?: string;
-  multiple?: boolean;
-  min?: number | string;
-  max?: number | string;
-  step?: number | string;
-  maxLength?: number;
-  minLength?: number;
-  onChange?: ChangeEventHandler<HTMLInputElement>;
-  onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
-  'aria-label'?: string;
-  'aria-describedby'?: string;
 };
 
 // Forward the ref so callers can focus the native input or open its file picker.

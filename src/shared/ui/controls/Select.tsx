@@ -1,42 +1,36 @@
 import './Select.css';
 
-import {
-  type AriaAttributes,
-  type AriaRole,
-  type ChangeEventHandler,
-  type FC,
-  type FocusEventHandler,
-  type ReactNode,
-  type Ref,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
-export type SelectProps = {
-  ref?: Ref<HTMLSelectElement>;
-  children?: ReactNode;
-  className?: string;
-  id?: string;
-  name?: string;
-  value?: string | number | readonly string[];
-  defaultValue?: string | number | readonly string[];
-  disabled?: boolean;
-  required?: boolean;
-  autoFocus?: boolean;
-  form?: string;
-  multiple?: boolean;
-  size?: number;
-  role?: AriaRole;
-  tabIndex?: number;
-  lang?: string;
-  onChange?: ChangeEventHandler<HTMLSelectElement>;
-  onFocus?: FocusEventHandler<HTMLSelectElement>;
-  onBlur?: FocusEventHandler<HTMLSelectElement>;
-  'aria-label'?: string;
-  'aria-labelledby'?: string;
-  'aria-describedby'?: string;
-  'aria-invalid'?: AriaAttributes['aria-invalid'];
-  'data-tooltip'?: string;
-  'aria-live'?: AriaAttributes['aria-live'];
-  'aria-errormessage'?: string;
+export type SelectProps = Pick<
+  ComponentProps<'select'>,
+  | 'ref'
+  | 'children'
+  | 'className'
+  | 'id'
+  | 'name'
+  | 'value'
+  | 'defaultValue'
+  | 'disabled'
+  | 'required'
+  | 'autoFocus'
+  | 'form'
+  | 'multiple'
+  | 'size'
+  | 'role'
+  | 'tabIndex'
+  | 'lang'
+  | 'onChange'
+  | 'onFocus'
+  | 'onBlur'
+  | 'aria-label'
+  | 'aria-labelledby'
+  | 'aria-describedby'
+  | 'aria-invalid'
+  | 'aria-live'
+  | 'aria-errormessage'
+> & {
+  'data-tooltip'?: string | undefined;
 };
 
 // Forward the ref to the native select so callers can focus or inspect the field.

@@ -8,9 +8,8 @@ import {
 } from '@/shared/config';
 import { type UiLanguage, common, getUiLanguage, translator } from '@/shared/i18n';
 import { type ImagePayload } from '@/shared/lib/image';
-import { loadText } from '@/shared/lib/storage';
-
-import { type BoardServer } from './boardSync';
+import { asObject } from '@/shared/lib/json';
+import { asFields, loadText } from '@/shared/lib/storage';
 
 export * from './boardSync';
 
@@ -39,7 +38,11 @@ export class ApiError extends Error {
 }
 
 // teacherCode replaces the saved one, to check a code before it is kept.
-const request = async <T>(path: string, init?: RequestInit, teacherCode?: string): Promise<T> => {
+const request = async (
+  path: string,
+  init?: RequestInit,
+  teacherCode?: string
+): Promise<unknown> => {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
   const code = loadText('code');
   if (code) {
@@ -63,12 +66,11 @@ const request = async <T>(path: string, init?: RequestInit, teacherCode?: string
     throw new ApiError(response.status, 'no_api', translator(common).t('noServer'));
   }
   if (!response.ok) {
-    const fields =
-      data !== null && typeof data === 'object' ? (data as Record<string, unknown>) : {};
+    const fields = asObject(data);
     const errorCode = typeof fields.error === 'string' ? fields.error : '';
     throw new ApiError(response.status, errorCode, messageFor(response.status, errorCode, fields));
   }
-  return data as T;
+  return data;
 };
 
 type CommonKey = keyof (typeof common)['en'];
@@ -149,8 +151,6 @@ const messageFor = (status: number, errorCode: string, fields: Record<string, un
     : t('somethingWrong');
 };
 
-// Prompts that only learn the language from what they read (a lesson, a photo, a text) get the
-// student's level in every language, from Settings.
 /** Identical analyses already on their way share one request (the lesson page and the word bank
     can ask for the same lesson at once; React's dev mode runs effects twice). The translation
     language is part of the key: an answer in Russian never stands in for one in English. Claude
@@ -162,7 +162,7 @@ const analyzeOnce = (body: string, fresh: boolean): Promise<unknown> => {
   const cacheKey = `${fresh ? 1 : 0}:${translateTo}:${translateFallback}:${body}`;
   let pending = inflight.get(cacheKey);
   if (!pending) {
-    pending = request<unknown>('/api/analyze', {
+    pending = request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({
         body,
@@ -177,56 +177,67 @@ const analyzeOnce = (body: string, fresh: boolean): Promise<unknown> => {
   return pending;
 };
 
-type Health = {
-  needsCode: boolean;
-  // a teacher code is set up on the server
-  teacherCode?: boolean;
-  // the request carried the right teacher code
-  teacher?: boolean;
-  ai: boolean;
-  docWriter?: string | null;
-  feedback?: boolean;
-  zoom?: boolean;
-  // the JaaS AppID when Jitsi calls run inside the app
-  jitsi?: string | null;
-  notion?: boolean;
-  speech?: boolean;
-  board?: BoardServer | null;
+const invalidResponse = (): never => {
+  throw new ApiError(502, 'bad_response', translator(common).t('unreadable'));
 };
+
+const health = async (teacherCode?: string) => {
+  const data = asObject(await request('/api/health', undefined, teacherCode));
+  if (typeof data.needsCode !== 'boolean' || typeof data.ai !== 'boolean') {
+    return invalidResponse();
+  }
+  return {
+    needsCode: data.needsCode,
+    teacherCode: data.teacherCode === true,
+    teacher: data.teacher === true,
+    ai: data.ai,
+    docWriter: typeof data.docWriter === 'string' ? data.docWriter : null,
+    feedback: data.feedback === true,
+    zoom: data.zoom === true,
+    jitsi: typeof data.jitsi === 'string' ? data.jitsi : null,
+    notion: data.notion === true,
+    speech: data.speech === true,
+    board: asFields(data.board, { url: 'string', key: 'string' }),
+  };
+};
+
+const confirmWrite = (data: unknown) =>
+  asObject(data).ok === true ? { ok: true } : invalidResponse();
 
 // The parts of a book page a lesson can take; keep in step with BOOK_PARTS in api/_lib/prompts.ts.
 export const BOOK_PARTS = ['exercises', 'text', 'grammar'] as const;
 export type BookPart = (typeof BOOK_PARTS)[number];
 
 export const api = {
-  health: () => request<Health>('/api/health'),
-  checkTeacher: async (teacherCode: string) =>
-    !!(await request<Health>('/api/health', undefined, teacherCode)).teacher,
+  health: () => health(),
+  checkTeacher: async (teacherCode: string) => (await health(teacherCode)).teacher,
   zoomSignature: (meetingNumber: string) =>
-    request<{ signature: string }>('/api/call-token', {
+    request('/api/call-token', {
       method: 'POST',
       body: JSON.stringify({ kind: 'zoom', meetingNumber }),
-    }),
+    }).then((data) => asFields(data, { signature: 'string' }) ?? invalidResponse()),
   // a token for one Jitsi room; the server makes the teacher its moderator
   jitsiToken: (room: string, name: string) =>
-    request<{ token: string; roomName: string }>('/api/call-token', {
+    request('/api/call-token', {
       method: 'POST',
       body: JSON.stringify({ kind: 'jitsi', room, name }),
-    }),
+    }).then((data) => asFields(data, { token: 'string', roomName: 'string' }) ?? invalidResponse()),
   feedback: (report: FeedbackReport) =>
-    request<{ ok: boolean }>('/api/feedback', { method: 'POST', body: JSON.stringify(report) }),
+    request('/api/feedback', { method: 'POST', body: JSON.stringify(report) }).then(confirmWrite),
   // adds a new lesson at the end of the document, or, with a lesson key, lines under that lesson
   append: (docId: string, text: string, lesson?: string) =>
-    request<{ ok: boolean }>('/api/append', {
+    request('/api/append', {
       method: 'POST',
       body: JSON.stringify({ docId, text, lesson }),
-    }),
+    }).then(confirmWrite),
   doc: (id: string, signal?: AbortSignal) =>
-    request<{ title: string; text: string }>(`/api/doc?id=${encodeURIComponent(id)}`, { signal }),
+    request(`/api/doc?id=${encodeURIComponent(id)}`, { signal: signal ?? null }).then(
+      (data) => asFields(data, { title: 'string', text: 'string' }) ?? invalidResponse()
+    ),
   analyze: (body: string, fresh = false) => analyzeOnce(body, fresh),
   // the grammar, homework and book exercises of a lesson, explained in the interface language
   lessonExtras: (body: string, explainIn: string, fresh = false) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({
         action: 'extras',
@@ -237,7 +248,7 @@ export const api = {
       }),
     }),
   lessonPhonetics: (body: string, explainIn: string) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({ action: 'phonetics', body, explainIn, levels: getSettings().levels }),
     }),
@@ -248,7 +259,7 @@ export const api = {
     summary: string;
     explainIn: string;
   }) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({ action: 'phonetics-practice', ...options }),
     }),
@@ -259,7 +270,7 @@ export const api = {
     summary: string;
     explainIn: string;
   }) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({
         action: 'practice',
@@ -269,7 +280,7 @@ export const api = {
     }),
   // book pages copied out for a lesson: the parts asked for, never their answers
   bookExercises: (pages: { images: ImagePayload[] } | { data: string }, parts: BookPart[]) =>
-    request<unknown>('/api/paper', {
+    request('/api/paper', {
       method: 'POST',
       body: JSON.stringify({ kind: 'exercises', parts, ...pages }),
     }),
@@ -281,7 +292,7 @@ export const api = {
     translateTo: UiLanguage,
     fresh = false
   ) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({
         action: 'conjugate',
@@ -293,7 +304,7 @@ export const api = {
       }),
     }),
   photo: (image: ImagePayload) =>
-    request<unknown>('/api/paper', {
+    request('/api/paper', {
       method: 'POST',
       body: JSON.stringify({
         kind: 'underlined',
@@ -303,7 +314,7 @@ export const api = {
       }),
     }),
   translatePhoto: (image: ImagePayload, translateTo?: UiLanguage) =>
-    request<unknown>('/api/paper', {
+    request('/api/paper', {
       method: 'POST',
       body: JSON.stringify({
         kind: 'translate',
@@ -318,7 +329,7 @@ export const api = {
     grammar: string;
     explainIn: string;
   }) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({
         action: 'discussion',
@@ -327,7 +338,7 @@ export const api = {
       }),
     }),
   textbook: (data: string) =>
-    request<unknown>('/api/paper', {
+    request('/api/paper', {
       method: 'POST',
       body: JSON.stringify({
         kind: 'textbook',
@@ -337,7 +348,7 @@ export const api = {
       }),
     }),
   transcribe: (images: ImagePayload[]) =>
-    request<unknown>('/api/paper', {
+    request('/api/paper', {
       method: 'POST',
       body: JSON.stringify({ kind: 'handwritten', images }),
     }),
@@ -349,7 +360,7 @@ export const api = {
     words: string[];
     count: number;
   }) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({
         action: 'exercise',
@@ -362,7 +373,7 @@ export const api = {
   /** a word or phrase selected anywhere in the app: explained in its sentence, defined, with
       examples, in translation (already resolved for its language; the card is saved under it) */
   word: (selection: string, context: string, translation: UiLanguage) =>
-    request<unknown>('/api/text', {
+    request('/api/text', {
       method: 'POST',
       body: JSON.stringify({
         action: 'word',
@@ -374,13 +385,13 @@ export const api = {
     }),
   // a pasted text translated, paragraph by paragraph
   translate: (text: string) =>
-    request<unknown>('/api/text', {
+    request('/api/text', {
       method: 'POST',
       body: JSON.stringify({ action: 'translate', text, ...translationFields() }),
     }),
   // vocabulary, questions and true-or-false statements built from a pasted text
   study: (text: string, levels: Record<Language, string>) =>
-    request<unknown>('/api/text', {
+    request('/api/text', {
       method: 'POST',
       body: JSON.stringify({ action: 'study', text, levels, ...translationFields() }),
     }),
@@ -396,28 +407,28 @@ export const api = {
     sentences: number;
     translateTo: UiLanguage;
   }) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({ action: 'homework', ...input, ...translationFields(translateTo) }),
     }),
   checkWriting: (input: { task: string; text: string; level: string; explainIn: string }) =>
-    request<unknown>('/api/text', {
+    request('/api/text', {
       method: 'POST',
       body: JSON.stringify({ action: 'correct', ...input }),
     }),
   // words sorted into groups by meaning, named in the interface language; known: the names in use
   wordGroups: (words: { fr: string; ru: string }[], known: string[], explainIn: string) =>
-    request<unknown>('/api/analyze', {
+    request('/api/analyze', {
       method: 'POST',
       body: JSON.stringify({ action: 'groups', words, known, explainIn }),
     }),
   gaps: (words: { fr: string; ru: string }[], language: Language, level: string) =>
-    request<unknown>('/api/gaps', {
+    request('/api/gaps', {
       method: 'POST',
       body: JSON.stringify({ words, language, level, translateTo: translationLanguage(language) }),
     }),
   phrases: (words: { fr: string; ru: string }[], language: Language, level: string) =>
-    request<unknown>('/api/gaps', {
+    request('/api/gaps', {
       method: 'POST',
       body: JSON.stringify({
         kind: 'phrases',
@@ -429,7 +440,7 @@ export const api = {
     }),
   // sentences in the translation language to translate into the language of the words
   translateSentences: (words: { fr: string; ru: string }[], language: Language, level: string) =>
-    request<unknown>('/api/gaps', {
+    request('/api/gaps', {
       method: 'POST',
       body: JSON.stringify({
         kind: 'translate',
@@ -447,7 +458,7 @@ export const api = {
     language: Language;
     level: string;
   }) =>
-    request<unknown>('/api/gaps', {
+    request('/api/gaps', {
       method: 'POST',
       body: JSON.stringify({
         kind: 'translate-check',

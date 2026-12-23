@@ -1,18 +1,24 @@
-import { type UiLanguage } from '@/shared/i18n';
+import type { UiLanguage } from '@/shared/i18n';
 
 /** A lesson's topic as shown: Claude writes it in English only, so with another interface
     language it is left out rather than shown in English. */
 export const shownTopic = (topic: string, uiLanguage: UiLanguage): string =>
   uiLanguage === 'en' ? topic : '';
 
+export const isOneOf = <const Value extends string | number>(
+  values: readonly Value[],
+  value: unknown
+): value is Value => values.some((candidate) => candidate === value);
+
 export const shuffle = <T>(items: readonly T[]): T[] => {
   const copy = items.slice();
-  for (let index = copy.length - 1; index > 0; index--) {
-    const other = Math.floor(Math.random() * (index + 1));
-    // both positions are inside the array, so neither value is missing
-    const current = copy[index] as T;
-    copy[index] = copy[other] as T;
-    copy[other] = current;
+  // Inside-out Fisher–Yates moves the displaced value to the end of the shuffled prefix.
+  for (const [index, item] of items.entries()) {
+    if (index > 0) {
+      const position = Math.floor(Math.random() * (index + 1));
+      copy.copyWithin(index, position, position + 1);
+      copy[position] = item;
+    }
   }
   return copy;
 };

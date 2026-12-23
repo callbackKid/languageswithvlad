@@ -48,7 +48,7 @@ const WordsTab: FC<WordsTabProps> = ({
   analysis,
   hasClaude,
   onRefresh,
-  hidePairs,
+  hidePairs = false,
   showProgress = false,
   grouped = false,
   lessonKey,

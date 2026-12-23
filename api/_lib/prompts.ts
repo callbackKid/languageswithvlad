@@ -1,4 +1,7 @@
-export type LearnLanguage = 'fr' | 'en' | 'de' | 'es' | 'pt' | 'it';
+import { asFields } from './http.js';
+
+const LEARN_LANGUAGES = ['fr', 'en', 'de', 'es', 'pt', 'it'] as const;
+export type LearnLanguage = (typeof LEARN_LANGUAGES)[number];
 export const LANGUAGE_NAMES: Record<LearnLanguage, string> = {
   fr: 'French',
   en: 'English',
@@ -9,11 +12,8 @@ export const LANGUAGE_NAMES: Record<LearnLanguage, string> = {
 };
 // The language a request asks for; French when it's missing or unknown.
 export const asLanguage = (value: unknown): LearnLanguage =>
-  typeof value === 'string' && Object.hasOwn(LANGUAGE_NAMES, value)
-    ? (value as LearnLanguage)
-    : 'fr';
+  LEARN_LANGUAGES.find((language) => language === value) ?? 'fr';
 
-export const LEARN_LANGUAGES = Object.keys(LANGUAGE_NAMES) as LearnLanguage[];
 const CODES = LEARN_LANGUAGES;
 // "French, English, German, Spanish, Portuguese or Italian"
 const LANGUAGE_LIST = `${CODES.slice(0, -1)
@@ -138,9 +138,12 @@ const VERB_TABLES = {
 } as const;
 
 export type VerbLanguage = keyof typeof VERB_TABLES;
+const isVerbLanguage = (value: unknown): value is VerbLanguage =>
+  typeof value === 'string' && Object.hasOwn(VERB_TABLES, value);
+
 // The language of a verb's tables; null for one without tables (English).
 export const asVerbLanguage = (value: unknown): VerbLanguage | null =>
-  typeof value === 'string' && Object.hasOwn(VERB_TABLES, value) ? (value as VerbLanguage) : null;
+  isVerbLanguage(value) ? value : null;
 
 /** The prompt for a verb's tables, in the tenses of its language. meaning is the verb's translation
     in its lesson, already in translateTo. */
@@ -159,7 +162,8 @@ Each item is {"p": string, "f": string}. ${table.rules} ru is a short ${EXPLAIN_
 };
 
 // "for French exactly one of présent, passé composé, …" for every language with verb tables.
-const TENSE_CHOICES = (Object.keys(VERB_TABLES) as VerbLanguage[])
+const TENSE_CHOICES = Object.keys(VERB_TABLES)
+  .filter(isVerbLanguage)
   .map(
     (language) =>
       `for ${LANGUAGE_NAMES[language]} exactly one of ${VERB_TABLES[language].tenses.map(([name]) => name).join(', ')} (${VERB_TABLES[language].tenses[0][0]} if none)`
@@ -409,21 +413,11 @@ export type DiscussionRequest = {
   translateTo: ExplainLanguage;
 };
 
-const EXPLAIN_NAMES = {
-  en: 'English',
-  ru: 'Russian',
-  fr: 'French',
-  de: 'German',
-  es: 'Spanish',
-  pt: 'Portuguese',
-  it: 'Italian',
-} as const;
+const EXPLAIN_NAMES = { ...LANGUAGE_NAMES, ru: 'Russian' };
 export type ExplainLanguage = keyof typeof EXPLAIN_NAMES;
 // The language to explain grammar or write translations in; Russian when it's missing or unknown.
 export const asExplainLanguage = (value: unknown): ExplainLanguage =>
-  typeof value === 'string' && Object.hasOwn(EXPLAIN_NAMES, value)
-    ? (value as ExplainLanguage)
-    : 'ru';
+  LEARN_LANGUAGES.find((language) => language === value) ?? 'ru';
 
 /** The language translations are written in, and the one used instead for a text in that very
     language (a lesson of French when translations are in French). */
@@ -433,7 +427,7 @@ export type TranslationRequest = {
 };
 // The fields a request sends for it; Russian when they are missing (an older tab).
 export const asTranslationRequest = (body: unknown): TranslationRequest => {
-  const fields = body !== null && typeof body === 'object' ? (body as Record<string, unknown>) : {};
+  const fields = asFields(body);
   return {
     language: asExplainLanguage(fields.translateTo),
     fallback: asExplainLanguage(fields.translateFallback),

@@ -36,14 +36,14 @@ export const useAppHealth = (section: Section, docId: string | null) => {
             return;
           }
           setHasClaude(health.ai);
-          setDocWriter(health.docWriter ?? null);
-          setHasFeedback(!!health.feedback);
-          setZoomReady(!!health.zoom);
-          setJitsiAppId(health.jitsi ?? null);
-          setNotionReady(!!health.notion);
-          setServerSpeech(!!health.speech);
-          setBoardServer(health.board ?? null);
-          applyTeacherHealth(!!health.teacherCode, !!health.teacher);
+          setDocWriter(health.docWriter);
+          setHasFeedback(health.feedback);
+          setZoomReady(health.zoom);
+          setJitsiAppId(health.jitsi);
+          setNotionReady(health.notion);
+          setServerSpeech(health.speech);
+          setBoardServer(health.board);
+          applyTeacherHealth(health.teacherCode, health.teacher);
           if (health.needsCode && !loadText('code')) {
             setNeedsCode(true);
           }

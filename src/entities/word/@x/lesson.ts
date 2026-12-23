@@ -3,6 +3,7 @@ export { splitTranscription, withTranscription } from '../lib/transcription';
 export {
   type Progress,
   formKey,
+  hasKnownTense,
   isLearned,
   statWord,
   wordIdentity,

@@ -2,13 +2,17 @@ import { useSyncExternalStore } from 'react';
 
 import {
   type Language,
+  type Tense,
+  TENSES_BY_LANGUAGE,
   asLanguage,
   getSettings,
   isStudied,
   languageOfTense,
 } from '@/shared/config';
 import { dayKey } from '@/shared/lib/dates';
+import { asObject } from '@/shared/lib/json';
 import { asFields, loadChecked, trySave, watchStorage } from '@/shared/lib/storage';
+import { isOneOf } from '@/shared/lib/util';
 
 import { type Word } from './types';
 
@@ -47,16 +51,20 @@ export type Progress = {
 };
 
 const EMPTY: Progress = { words: {}, forms: {} };
+const TENSES = Object.values(TENSES_BY_LANGUAGE).flat();
+
+// Keep older progress intact even if a saved tense is no longer available for practice.
+export const hasKnownTense = (stat: FormStat): stat is FormStat & { t: Tense } =>
+  isOneOf(TENSES, stat.t);
 
 /** Saved progress with every entry checked: a word or form with missing fields is dropped rather
     than breaking the exercises, Stats and Mistakes. */
 const asProgress = (raw: unknown): Progress => {
-  const data = raw !== null && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
-  const entries = (value: unknown) =>
-    Object.entries(value !== null && typeof value === 'object' ? value : {});
+  const data = asObject(raw);
   const words: Record<string, WordStat> = {};
-  for (const [key, value] of entries(data.words)) {
-    const fields = asFields(value, {
+  for (const [key, value] of Object.entries(asObject(data.words))) {
+    const stat = asObject(value);
+    const fields = asFields(stat, {
       fr: 'string',
       ru: 'string',
       right: 'number',
@@ -67,7 +75,6 @@ const asProgress = (raw: unknown): Progress => {
     if (!fields) {
       continue;
     }
-    const stat = value as Record<string, unknown>;
     words[key] = {
       ...fields,
       tr: typeof stat.tr === 'string' ? stat.tr : '',
@@ -78,7 +85,7 @@ const asProgress = (raw: unknown): Progress => {
     };
   }
   const forms: Record<string, FormStat> = {};
-  for (const [key, value] of entries(data.forms)) {
+  for (const [key, value] of Object.entries(asObject(data.forms))) {
     const fields = asFields(value, {
       inf: 'string',
       t: 'string',
@@ -89,11 +96,11 @@ const asProgress = (raw: unknown): Progress => {
       last: 'number',
     });
     if (fields) {
-      forms[key] = { ...fields, negative: (value as FormStat).negative === true };
+      forms[key] = { ...fields, negative: asObject(value).negative === true };
     }
   }
   const days: Record<string, number> = {};
-  for (const [day, count] of entries(data.days)) {
+  for (const [day, count] of Object.entries(asObject(data.days))) {
     if (typeof count === 'number') {
       days[day] = count;
     }
@@ -245,7 +252,7 @@ const baseStat = (word: Word, old?: WordStat): WordStat => {
     tr: word.tr,
     kind: word.kind,
     lesson: word.lesson || old?.lesson || '',
-    language: word.language ?? old?.language,
+    ...(word.language && { language: word.language }),
   };
 };
 
@@ -306,7 +313,7 @@ export const setHard = (word: Word, hard: boolean) => {
 
 export const recordForm = (
   infinitive: string,
-  tense: string,
+  tense: Tense,
   person: string,
   form: string,
   ok: boolean,
@@ -358,16 +365,13 @@ export const statWord = (stat: WordStat): Word => ({
   kind: stat.kind,
   added: false,
   lesson: stat.lesson,
-  language: stat.language,
+  ...(stat.language && { language: stat.language }),
 });
 
 const byMisses = <T extends { wrong: number; right: number }>(first: T, second: T) =>
   second.wrong - first.wrong || first.right - second.right;
 
-export const topMistakes = (
-  progress: Progress = state,
-  limit = 20
-): { words: WordStat[]; forms: FormStat[] } => {
+export const topMistakes = (progress: Progress = state, limit = 20) => {
   // only the languages the student learns (Settings); a verb form's tense names its language
   const settings = getSettings();
   return {
@@ -376,6 +380,7 @@ export const topMistakes = (
       .sort(byMisses)
       .slice(0, limit),
     forms: Object.values(progress.forms)
+      .filter(hasKnownTense)
       .filter((stat) => stat.wrong > 0 && isStudied(languageOfTense(stat.t), settings))
       .sort(byMisses)
       .slice(0, limit),

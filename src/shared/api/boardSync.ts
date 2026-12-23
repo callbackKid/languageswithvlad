@@ -12,6 +12,8 @@
 
 import type { RealtimeChannel } from '@supabase/supabase-js';
 
+import { asObject, isObject } from '@/shared/lib/json';
+
 // Where the board is shared: the Supabase project, from /api/health.
 export type BoardServer = {
   url: string;
@@ -64,11 +66,11 @@ const supabaseConnection = (
   let peersHandler: (peers: BoardPeer[]) => void = () => undefined;
   let statusHandler: (status: 'live' | 'offline') => void = () => undefined;
   channel.on('presence', { event: 'sync' }, () => {
-    const state = channel.presenceState<{ name: string }>();
+    const state = channel.presenceState<{ name?: unknown }>();
     peersHandler(
       Object.entries(state).map(([peerId, entries]) => ({
         id: peerId,
-        name: entries[0]?.name ?? '',
+        name: typeof entries[0]?.name === 'string' ? entries[0].name : '',
       }))
     );
   });
@@ -93,9 +95,11 @@ const supabaseConnection = (
       }
     },
     on: (event, handler) => {
-      channel.on('broadcast', { event }, (message) =>
-        handler((message.payload ?? {}) as Record<string, unknown>)
-      );
+      channel.on('broadcast', { event }, (message) => {
+        if (isObject(message.payload)) {
+          handler(message.payload);
+        }
+      });
     },
     onPeers: (handler) => {
       peersHandler = handler;
@@ -126,22 +130,23 @@ const supabaseConnection = (
 const localConnection = (room: string, name: string): BoardConnection => {
   const id = randomId();
   const channel = new BroadcastChannel('cahier-board:' + room);
-  const handlers = new Map<BoardEvent | 'presence', (payload: Record<string, unknown>) => void>();
+  const handlers = new Map<string, (payload: Record<string, unknown>) => void>();
   const peers = new Map<string, string>([[id, name]]);
   let peersHandler: (peers: BoardPeer[]) => void = () => undefined;
   let statusHandler: (status: 'live' | 'offline') => void = () => undefined;
   const announcePeers = () =>
     peersHandler([...peers].map(([peerId, peerName]) => ({ id: peerId, name: peerName })));
-  channel.onmessage = (
-    message: MessageEvent<{ event: string; payload: Record<string, unknown> }>
-  ) => {
-    const { event, payload } = message.data;
+  channel.onmessage = (message: MessageEvent<unknown>) => {
+    const { event, payload } = asObject(message.data);
+    if (typeof event !== 'string' || !isObject(payload) || typeof payload.from !== 'string') {
+      return;
+    }
     if (event === 'presence') {
-      const known = peers.has(String(payload.from));
+      const known = peers.has(payload.from);
       if (payload.leaving === true) {
-        peers.delete(String(payload.from));
+        peers.delete(payload.from);
       } else {
-        peers.set(String(payload.from), typeof payload.name === 'string' ? payload.name : '');
+        peers.set(payload.from, typeof payload.name === 'string' ? payload.name : '');
       }
       // answer a newcomer, so both sides know about each other
       if (!known && payload.leaving !== true) {
@@ -150,7 +155,7 @@ const localConnection = (room: string, name: string): BoardConnection => {
       announcePeers();
       return;
     }
-    handlers.get(event as BoardEvent)?.(payload);
+    handlers.get(event)?.(payload);
   };
   // a closed tab says goodbye too, so it leaves the others' list of people
   const leave = () =>

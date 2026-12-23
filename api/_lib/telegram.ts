@@ -1,4 +1,4 @@
-import { HttpError } from './http.js';
+import { asFields, HttpError } from './http.js';
 import type { ImageInput } from './uploads.js';
 
 /* Sends messages to the teacher's Telegram through a bot.
@@ -29,9 +29,14 @@ const call = async (method: string, body: FormData): Promise<void> => {
     signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
   });
   if (!response.ok) {
-    const answer = (await response.json().catch(() => null)) as { description?: string } | null;
+    const { description } = asFields(await response.json().catch(() => null));
     // the description says what's wrong ("chat not found", "Unauthorized"); it never contains the token
-    console.error('Telegram', method, response.status, answer?.description);
+    console.error(
+      'Telegram',
+      method,
+      response.status,
+      typeof description === 'string' ? description : ''
+    );
     throw new TelegramError(502, 'delivery_failed');
   }
 };

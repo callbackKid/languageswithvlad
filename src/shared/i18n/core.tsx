@@ -193,12 +193,13 @@ export const translator = <Keys extends string>(
   }
   const cached = byLanguage[language];
   if (cached) {
-    return cached as Translator<Keys>;
+    return cached;
   }
 
-  const text = (key: Keys, params?: Params) =>
-    pickForm(messages[language]?.[key] ?? messages.en?.[key], language, params);
-  const created: Translator<Keys> = {
+  const dictionaries: Messages<string> = messages;
+  const text = (key: string, params?: Params) =>
+    pickForm(dictionaries[language]?.[key] ?? dictionaries.en?.[key], language, params);
+  const created: Translator<string> = {
     t: (key, params) => fill(text(key, params), params),
     rich: (key, tags = {}, values = {}) => {
       const count = values.count;
@@ -207,7 +208,7 @@ export const translator = <Keys extends string>(
     language,
     locale: LOCALES[language],
   };
-  byLanguage[language] = created as Translator<string>;
+  byLanguage[language] = created;
   return created;
 };
 

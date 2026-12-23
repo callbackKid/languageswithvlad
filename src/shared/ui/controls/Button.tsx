@@ -1,34 +1,28 @@
-import {
-  type AriaAttributes,
-  type AriaRole,
-  type FC,
-  type FocusEventHandler,
-  type MouseEventHandler,
-  type ReactNode,
-  type Ref,
-} from 'react';
+import type { ComponentProps, FC } from 'react';
 
-export type ButtonProps = {
-  ref?: Ref<HTMLButtonElement>;
+export type ButtonProps = Pick<
+  ComponentProps<'button'>,
+  | 'ref'
+  | 'children'
+  | 'className'
+  | 'id'
+  | 'lang'
+  | 'role'
+  | 'tabIndex'
+  | 'autoFocus'
+  | 'disabled'
+  | 'onClick'
+  | 'onFocus'
+  | 'aria-controls'
+  | 'aria-expanded'
+  | 'aria-haspopup'
+  | 'aria-label'
+  | 'aria-pressed'
+  | 'aria-selected'
+> & {
   type?: 'button' | 'submit';
-  variant?: 'primary' | 'ghost' | 'unstyled';
-  children?: ReactNode;
-  className?: string;
-  id?: string;
-  lang?: string;
-  role?: AriaRole;
-  tabIndex?: number;
-  autoFocus?: boolean;
-  disabled?: boolean;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-  onFocus?: FocusEventHandler<HTMLButtonElement>;
-  'aria-controls'?: string;
-  'aria-expanded'?: AriaAttributes['aria-expanded'];
-  'aria-haspopup'?: AriaAttributes['aria-haspopup'];
-  'aria-label'?: string;
-  'aria-pressed'?: AriaAttributes['aria-pressed'];
-  'aria-selected'?: AriaAttributes['aria-selected'];
-  'data-tooltip'?: string;
+  variant?: 'primary' | 'ghost' | 'unstyled' | undefined;
+  'data-tooltip'?: string | undefined;
 };
 
 // Forward the ref to the native button so callers can move keyboard focus to it.

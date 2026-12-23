@@ -29,7 +29,12 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
   const [step, setStep] = useState<Step>('idle');
   const [text, setText] = useState('');
   const [error, setError] = useState('');
-  const [sentAt, setSentAt] = useState(() => (sentKey ? load<number>(sentKey) : null));
+  const [sentAt, setSentAt] = useState(() => {
+    const stored = sentKey && load(sentKey);
+    return typeof stored === 'number' && Number.isFinite(new Date(stored).getTime())
+      ? stored
+      : null;
+  });
   if (!lesson) {
     return null;
   }

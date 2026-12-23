@@ -7,7 +7,7 @@ export type ListenPause = (typeof LISTEN_PAUSES)[number];
 const PAUSE_KEY = 'listen-pause';
 
 export const readListenPause = (): ListenPause => {
-  const stored = load<unknown>(PAUSE_KEY);
+  const stored = load(PAUSE_KEY);
   return LISTEN_PAUSES.find((pause) => pause === stored) ?? 2;
 };
 

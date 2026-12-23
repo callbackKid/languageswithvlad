@@ -72,17 +72,18 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
   const wordsByKey = new Map<string, Word>();
   const words: Word[] = asArray(data.words)
     .map(asObject)
-    .map((word) =>
-      withTranscription({
+    .map((word) => {
+      const sense = asText(word.sense).toLowerCase();
+      return withTranscription({
         fr: asText(word.fr),
         ru: asText(word.ru),
         kind: asText(word.kind) || 'other',
         added: Boolean(word.added),
         tr: asText(word.tr),
-        sense: asText(word.sense).toLowerCase() || undefined,
+        ...(sense && { sense }),
         ...(word.key === true && { key: true }),
-      })
-    )
+      });
+    })
     .filter((word) => {
       const key = wordKey(word.fr);
       if (!word.fr || wordsByKey.has(key)) {

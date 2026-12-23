@@ -1,9 +1,8 @@
 import { type FC, useState } from 'react';
 
-import { type Bank, type FormQuestion, buildQuiz } from '@/entities/lesson';
+import { type Bank, buildQuiz } from '@/entities/lesson';
 import { MistakeList, statWord, topMistakes, useProgress } from '@/entities/word';
 import { WordQuiz } from '@/features/quiz';
-import { type Tense } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
@@ -30,15 +29,7 @@ const Mistakes: FC<MistakesProps> = ({ bank }) => {
         make={() => {
           const mistakes = topMistakes();
           const pickedWords = shuffle(mistakes.words).slice(0, 7).map(statWord);
-          const pickedForms: FormQuestion[] = shuffle(mistakes.forms)
-            .slice(0, 10 - pickedWords.length)
-            .map((form) => ({
-              inf: form.inf,
-              t: form.t as Tense,
-              p: form.p,
-              f: form.f,
-              negative: form.negative,
-            }));
+          const pickedForms = shuffle(mistakes.forms).slice(0, 10 - pickedWords.length);
           return buildQuiz(
             pickedWords,
             bank.words.length >= 4 ? bank.words : pickedWords,

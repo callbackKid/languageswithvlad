@@ -9,6 +9,8 @@ import { registerHooks } from 'node:module';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { isObject } from '@/shared/lib/json';
+
 // Stub Vite's virtual catalog module so message files can be imported directly under tsx.
 registerHooks({
   resolve(specifier, context, nextResolve) {
@@ -24,6 +26,15 @@ registerHooks({
 
 type Message = string | Record<string, string>;
 type Dictionary = Record<string, Record<string, Message>>;
+
+const isMessage = (value: unknown): value is Message =>
+  typeof value === 'string' ||
+  (isObject(value) && Object.values(value).every((form) => typeof form === 'string'));
+
+const isDictionary = (value: Record<string, unknown>): value is Dictionary =>
+  Object.values(value).every(
+    (messages) => isObject(messages) && Object.values(messages).every(isMessage)
+  );
 
 const ROOT = process.cwd();
 // the shared texts, and the texts that belong to one slice (src/pages/call/i18n/game.ts)
@@ -193,23 +204,24 @@ for (const file of files) {
   if (only && !file.includes(only)) {
     continue;
   }
-  const module = (await import(pathToFileURL(join(ROOT, 'src', file)).href)) as Record<
-    string,
-    unknown
-  >;
+  const module: unknown = await import(pathToFileURL(join(ROOT, 'src', file)).href);
+  if (!isObject(module)) {
+    throw new Error(`Invalid message module in ${file}`);
+  }
   for (const [name, value] of Object.entries(module)) {
-    if (value && typeof value === 'object' && 'en' in value) {
-      checkDictionary(file, name, value as Dictionary);
+    if (!isObject(value) || !('en' in value)) {
+      continue;
     }
+    if (!isDictionary(value)) {
+      report(`${file} ${name}`, 'invalid dictionary');
+      continue;
+    }
+    checkDictionary(file, name, value);
   }
 }
 
 if (!only || only.includes('news')) {
-  const { NEWS } = (await import(
-    pathToFileURL(join(ROOT, 'src/pages/news/model/news.ts')).href
-  )) as {
-    NEWS: { date: string; items: { text: Record<string, string> }[] }[];
-  };
+  const { NEWS } = await import('@/pages/news/model/news');
   let previous = '9999-99-99';
   for (const day of NEWS) {
     if (day.date >= previous) {

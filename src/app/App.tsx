@@ -39,9 +39,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   const { docId, doc, sync, selectDocument, syncDocument } = useDocumentSync(initialDocId);
   const [changing, setChanging] = useState(false);
   const [unseenNews, setUnseenNews] = useState(hasUnseenNews);
-  const [menuOpen, setMenuOpen] = useState(
-    () => !onPhone() && load<boolean>('menu-open') !== false
-  );
+  const [menuOpen, setMenuOpen] = useState(() => !onPhone() && load('menu-open') !== false);
   const path = usePath();
   const route = parsePath(path);
   const section = route?.section ?? 'home';
@@ -215,7 +213,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
       <Connect
         current={docId}
         onConnect={connect}
-        onCancel={docId ? () => setChanging(false) : undefined}
+        onCancel={docId ? () => setChanging(false) : null}
       />
     );
   }

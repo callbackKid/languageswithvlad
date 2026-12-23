@@ -9,7 +9,9 @@ import typescript from 'typescript-eslint';
 
 import { importSortPlugin } from './build-tools/importSort.mjs';
 
-const typedFiles = ['src/**/*.{ts,tsx}', 'api/**/*.ts'];
+const projectFiles = ['src/**/*.{ts,tsx}', 'api/**/*.ts'];
+const toolFiles = ['vite.config.ts', 'build-tools/**/*.ts', '.agents/skills/**/*.ts'];
+const typedFiles = [...projectFiles, ...toolFiles];
 
 // The rules below are the checkable part of CODE_STYLE.md; the pre-commit hook runs them.
 export default [
@@ -77,8 +79,6 @@ export default [
   {
     files: ['src/shared/lib/storage.ts'],
     rules: {
-      // load<T> retains the caller's stored value type for existing keys.
-      '@typescript-eslint/no-unnecessary-type-parameters': 'off',
       'no-restricted-globals': 'off',
       'no-restricted-properties': 'off',
     },
@@ -151,6 +151,9 @@ export default [
           message: 'Use data-tooltip instead of title on HTML elements.',
         },
       ],
+      'no-eval': 'error',
+      'no-new-func': 'error',
+      'no-promise-executor-return': 'error',
       'no-else-return': 'error',
       'no-nested-ternary': 'error',
       'no-var': 'error',
@@ -159,14 +162,28 @@ export default [
     },
   },
   {
-    files: typedFiles,
+    files: projectFiles,
     languageOptions: {
       parserOptions: {
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
+  },
+  {
+    files: toolFiles,
+    languageOptions: {
+      parserOptions: { project: './tsconfig.tools.json', tsconfigRootDir: import.meta.dirname },
+    },
+  },
+  {
+    files: typedFiles,
     rules: {
+      '@typescript-eslint/no-unsafe-type-assertion': 'error',
+      '@typescript-eslint/use-unknown-in-catch-callback-variable': 'error',
+      '@typescript-eslint/consistent-type-exports': 'error',
+      '@typescript-eslint/no-implied-eval': 'error',
+      '@typescript-eslint/no-unsafe-unary-minus': 'error',
       '@typescript-eslint/consistent-type-assertions': [
         'error',
         { assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },

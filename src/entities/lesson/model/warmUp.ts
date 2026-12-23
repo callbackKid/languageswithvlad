@@ -1,15 +1,16 @@
 import {
   type Progress,
   type Word,
+  hasKnownTense,
   isLearned,
   statWord,
   wordIdentity,
 } from '@/entities/word/@x/lesson';
-import { type Tense, getSettings, isStudied, languageOfTense } from '@/shared/config';
+import { getSettings, isStudied, languageOfTense } from '@/shared/config';
 import { startOfDay } from '@/shared/lib/dates';
 
 import { type Bank } from './bank';
-import { type FormQuestion, type QuizItem, buildQuiz, pickWords } from './quiz';
+import { type QuizItem, buildQuiz, pickWords } from './quiz';
 import { type Lesson } from './types';
 
 // About five minutes of questions.
@@ -58,7 +59,8 @@ export const warmUpRound = (
     .slice(0, MISSED_WORDS)
     .map(statWord);
   // a verb form's tense names its language, which the student must still learn
-  const missedForms: FormQuestion[] = Object.values(progress.forms)
+  const missedForms = Object.values(progress.forms)
+    .filter(hasKnownTense)
     .filter(
       (stat) =>
         stat.wrong > 0 &&
@@ -67,14 +69,7 @@ export const warmUpRound = (
         isStudied(languageOfTense(stat.t), settings)
     )
     .sort(byMisses)
-    .slice(0, MISSED_FORMS)
-    .map((stat) => ({
-      inf: stat.inf,
-      t: stat.t as Tense,
-      p: stat.p,
-      f: stat.f,
-      negative: stat.negative,
-    }));
+    .slice(0, MISSED_FORMS);
 
   const asked = new Set(missedWords.map(wordIdentity));
   const lessonWords = lesson

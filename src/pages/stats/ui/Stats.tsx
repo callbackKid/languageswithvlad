@@ -5,7 +5,7 @@ import { isLearned, MistakeList, topMistakes, useProgress, wordStatOf } from '@/
 import { SendToTeacher } from '@/features/send-to-teacher';
 import { TENSES_BY_LANGUAGE, isStudied, isVerbLanguage, useSettings } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
-import { shownTopic } from '@/shared/lib/util';
+import { isOneOf, shownTopic } from '@/shared/lib/util';
 import PageHead from '@/shared/ui/PageHead';
 
 import styles from './Stats.module.css';
@@ -14,7 +14,7 @@ import styles from './Stats.module.css';
 const MIN_ANSWERS = 4;
 const KINDS = ['noun', 'verb', 'adjective', 'adverb', 'expression', 'other'] as const;
 type Kind = (typeof KINDS)[number];
-const asKind = (kind: string): Kind => (KINDS.includes(kind as Kind) ? (kind as Kind) : 'other');
+const asKind = (kind: string): Kind => (isOneOf(KINDS, kind) ? kind : 'other');
 
 const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
 
@@ -173,7 +173,8 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
       if (name) {
         addTo(byLesson, stat.lesson, name, stat.right, stat.wrong);
       }
-      addTo(byKind, asKind(stat.kind), t(`kind.${asKind(stat.kind)}`), stat.right, stat.wrong);
+      const kind = asKind(stat.kind);
+      addTo(byKind, kind, t(`kind.${kind}`), stat.right, stat.wrong);
     }
     // verb forms of the languages studied: each language names its tenses its own way, so a
     // form's tense tells its language (forms are kept without one)

@@ -17,7 +17,7 @@ export type HandwrittenLesson = {
 };
 
 export const loadHandwrittenLessons = (storageKey: string): HandwrittenLesson[] =>
-  asList(load<unknown>(storageKey), (raw) =>
+  asList(load(storageKey), (raw) =>
     asFields(raw, { id: 'string', title: 'string', text: 'string', at: 'number' })
   );
 

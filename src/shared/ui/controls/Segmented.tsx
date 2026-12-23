@@ -4,7 +4,7 @@ import { type FC, type ReactNode } from 'react';
 
 export type SegmentedProps = {
   label: string;
-  className?: string;
+  className?: string | undefined;
   children: ReactNode;
 };
 

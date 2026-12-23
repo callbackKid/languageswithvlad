@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from 'react';
 
 import { type UiLanguage, getUiLanguage, isUiLanguage } from '@/shared/i18n';
+import { asArray, asObject } from '@/shared/lib/json';
 import { hasSavedKey, load, save } from '@/shared/lib/storage';
+import { isOneOf } from '@/shared/lib/util';
 
 import {
   type Language,
@@ -26,11 +28,9 @@ export const DAILY_GOALS = [10, 20, 30, 50] as const;
 
 // Sections that can't be hidden: the way back to everything else.
 export const ALWAYS_SHOWN: Section[] = ['home'];
-const HIDEABLE_SECTIONS = new Set<Section>(
-  SECTIONS.filter((entry) => entry.inMenu !== false && !ALWAYS_SHOWN.includes(entry.id)).map(
-    (entry) => entry.id
-  )
-);
+const HIDEABLE_SECTIONS = SECTIONS.filter(
+  (entry) => entry.inMenu !== false && !ALWAYS_SHOWN.includes(entry.id)
+).map((entry) => entry.id);
 // Only raster data URLs produced by the avatar picker may render in <img src>.
 const AVATAR_DATA_URL = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
 
@@ -91,8 +91,7 @@ export const defaultTranslateTo = (hasHistory: boolean, uiLanguage: UiLanguage):
 
 // Only known tenses of each language, and never an empty list (that language then follows its level).
 const sanitizeTenses = (raw: unknown): Settings['tenses'] => {
-  const stored: Partial<Record<string, unknown>> =
-    raw !== null && typeof raw === 'object' ? raw : {};
+  const stored = asObject(raw);
   const tenses: Settings['tenses'] = {};
   for (const language of VERB_LANGUAGES) {
     const list = stored[language];
@@ -107,51 +106,45 @@ const sanitizeTenses = (raw: unknown): Settings['tenses'] => {
 
 /** Older or hand-edited values never break the app: anything unknown falls back to the default.
     missingTranslateTo is used when no valid translation language is saved. */
-const sanitize = (raw: Partial<Settings> | null, missingTranslateTo: UiLanguage): Settings => {
-  const value = { ...DEFAULTS, ...raw };
-  const studying = (Array.isArray(value.studying) ? value.studying : []).filter((language) =>
-    LANGUAGES.includes(language)
-  );
-  const hidden = (Array.isArray(value.hidden) ? value.hidden : []).filter(
-    (section): section is Section => typeof section === 'string' && HIDEABLE_SECTIONS.has(section)
-  );
-  const hiddenTabs = (Array.isArray(value.hiddenTabs) ? value.hiddenTabs : []).filter((tab) =>
-    LESSON_TABS.includes(tab)
-  );
-  const storedLevels: Partial<Record<Language, unknown>> = value.levels ?? {};
+const sanitize = (value: Record<string, unknown>, missingTranslateTo: UiLanguage): Settings => {
+  const studying = asArray(value.studying).filter((language) => isOneOf(LANGUAGES, language));
+  const hidden = asArray(value.hidden).filter((section) => isOneOf(HIDEABLE_SECTIONS, section));
+  const hiddenTabs = asArray(value.hiddenTabs).filter((tab) => isOneOf(LESSON_TABS, tab));
+  const storedLevels = asObject(value.levels);
   const levels = { ...DEFAULTS.levels };
   for (const language of LANGUAGES) {
     const level = storedLevels[language];
-    if (LEVELS.includes(level as Level)) {
-      levels[language] = level as Level;
+    if (isOneOf(LEVELS, level)) {
+      levels[language] = level;
     }
   }
   return {
     studying: studying.length ? studying : DEFAULTS.studying,
     levels,
-    theme: THEMES.includes(value.theme) ? value.theme : DEFAULTS.theme,
+    theme: isOneOf(THEMES, value.theme) ? value.theme : DEFAULTS.theme,
     name: typeof value.name === 'string' ? value.name : '',
     avatar:
       typeof value.avatar === 'string' && AVATAR_DATA_URL.test(value.avatar) ? value.avatar : '',
-    dailyGoal: DAILY_GOALS.includes(value.dailyGoal as (typeof DAILY_GOALS)[number])
-      ? value.dailyGoal
-      : DEFAULTS.dailyGoal,
-    speechSpeed: SPEECH_SPEEDS.includes(value.speechSpeed) ? value.speechSpeed : 'normal',
+    dailyGoal: isOneOf(DAILY_GOALS, value.dailyGoal) ? value.dailyGoal : DEFAULTS.dailyGoal,
+    speechSpeed: isOneOf(SPEECH_SPEEDS, value.speechSpeed)
+      ? value.speechSpeed
+      : DEFAULTS.speechSpeed,
     hidden,
     hiddenTabs: hiddenTabs.length < LESSON_TABS.length ? hiddenTabs : [],
     tenses: sanitizeTenses(value.tenses),
-    translateTo: isUiLanguage(raw?.translateTo) ? raw.translateTo : missingTranslateTo,
+    translateTo: isUiLanguage(value.translateTo) ? value.translateTo : missingTranslateTo,
   };
 };
 
-const stored = load<Partial<Settings>>(KEY);
+const raw = load(KEY);
+const stored = asObject(raw);
 let current = sanitize(
   stored,
-  defaultTranslateTo(stored !== null || hasSavedKey('an2:'), getUiLanguage())
+  defaultTranslateTo(raw !== null || hasSavedKey('an2:'), getUiLanguage())
 );
 // decided once: a new student's first lesson saves an an2: key, which must not make them "existing"
 // on the next visit
-if (stored?.translateTo !== current.translateTo) {
+if (stored.translateTo !== current.translateTo) {
   save(KEY, current);
 }
 const listeners = new Set<() => void>();

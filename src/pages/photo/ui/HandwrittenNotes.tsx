@@ -69,7 +69,7 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
   const current = currentIndex >= 0 ? entries[currentIndex] : null;
 
   const addEntry = (answer: unknown, nothingFound: string) => {
-    const { title, text } = asObjectText(answer, ['title', 'text']);
+    const { title, text } = asObjectText(answer);
     if (!text) {
       throw new ApiError(0, 'empty', nothingFound);
     }
@@ -131,7 +131,7 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
           setProgress({ from: start + 1, to: start + batch.length, total: files.length });
         }
         const images = await Promise.all(batch.map((file) => shrinkImage(file, MAX_SIDE)));
-        parts.push(asObjectText(await api.transcribe(images), ['title', 'text']));
+        parts.push(asObjectText(await api.transcribe(images)));
       }
       // pages are separated by an empty line, as Claude does within one request
       const text = parts

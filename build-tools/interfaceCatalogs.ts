@@ -149,6 +149,7 @@ export const interfaceCatalogs = (): Plugin => {
       if (id === VIRTUAL_MODULE) {
         return RESOLVED_MODULE;
       }
+      return null;
     },
     load(id) {
       if (id !== RESOLVED_MODULE) {

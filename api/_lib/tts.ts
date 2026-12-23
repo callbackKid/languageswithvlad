@@ -1,4 +1,5 @@
-import { HttpError } from './http.js';
+import { asFields, HttpError } from './http.js';
+import { decodeBase64 } from './uploads.js';
 
 /* Server-side speech synthesis via Google Cloud Text-to-Speech (WaveNet).
    WaveNet gives 4M characters/month free and $4 per 1M characters after, with
@@ -70,9 +71,7 @@ export const asSpeechLanguage = (value: unknown): SpeechLanguage | null => {
     return null;
   }
   const normalized = value.trim().toLowerCase();
-  return SPEECH_LANGUAGES.includes(normalized as SpeechLanguage)
-    ? (normalized as SpeechLanguage)
-    : null;
+  return SPEECH_LANGUAGES.find((language) => language === normalized) ?? null;
 };
 
 export const asSpeechSpeed = (value: unknown): SpeechSpeed => {
@@ -126,12 +125,12 @@ export const synthesizeSpeech = async (
     throw new SpeechError(502, 'speech_failed');
   }
 
-  const data = (await response.json().catch(() => null)) as { audioContent?: unknown } | null;
-  if (!data || typeof data.audioContent !== 'string' || !data.audioContent) {
+  const { audioContent } = asFields(await response.json().catch(() => null));
+  const audio = typeof audioContent === 'string' ? decodeBase64(audioContent) : null;
+  if (!audio) {
     throw new SpeechError(502, 'speech_failed');
   }
 
-  const audio = Buffer.from(data.audioContent, 'base64');
   cacheSet(key, audio);
   return audio;
 };

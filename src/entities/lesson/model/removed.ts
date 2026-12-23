@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 import { verbKey } from '@/entities/verb/@x/lesson';
 import { wordKey } from '@/entities/word/@x/lesson';
+import { asObject } from '@/shared/lib/json';
 import { load, save } from '@/shared/lib/storage';
 
 import { type Analysis } from './types';
@@ -37,12 +38,11 @@ const asLists = (stored: unknown): Record<string, string[]> => {
   return lists;
 };
 const asRemoved = (raw: unknown): Removed => {
-  const stored =
-    raw !== null && typeof raw === 'object' ? (raw as Partial<Record<RemovedKind, unknown>>) : {};
+  const stored = asObject(raw);
   return { words: asLists(stored.words), verbs: asLists(stored.verbs) };
 };
 
-let current: Removed = asRemoved(load<unknown>(KEY));
+let current: Removed = asRemoved(load(KEY));
 const listeners = new Set<() => void>();
 
 const publish = (next: Removed) => {

@@ -13,6 +13,7 @@ import {
   useTranslation,
 } from '@/shared/i18n';
 import { load, save } from '@/shared/lib/storage';
+import { isOneOf } from '@/shared/lib/util';
 import { Button, Select, Textarea } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
@@ -31,7 +32,7 @@ const DEFAULT_TRANSLATE_SENTENCES = 4;
 const TRANSLATE_TO_KEY = 'homework:translate-to';
 
 const savedTranslateTo = (): UiLanguage => {
-  return asUiLanguage(load<unknown>(TRANSLATE_TO_KEY)) ?? getSettings().translateTo;
+  return asUiLanguage(load(TRANSLATE_TO_KEY)) ?? getSettings().translateTo;
 };
 
 const SENTENCE_COUNTS = Array.from(
@@ -130,13 +131,12 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
                 <span>{t('makeLevel')}</span>
                 <Select
                   value={level}
-                  onChange={(event) =>
-                    setLevel(
-                      LEVELS.includes(event.target.value as Level)
-                        ? (event.target.value as Level)
-                        : level
-                    )
-                  }
+                  onChange={(event) => {
+                    const selected = event.target.value;
+                    if (isOneOf(LEVELS, selected)) {
+                      setLevel(selected);
+                    }
+                  }}
                 >
                   {LEVELS.map((choice) => (
                     <option key={choice} value={choice}>

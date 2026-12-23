@@ -9,7 +9,7 @@ import LanguagePicker from '@/shared/ui/LanguagePicker';
 type ConnectProps = {
   current: string | null;
   onConnect: (id: string) => void;
-  onCancel?: () => void;
+  onCancel: (() => void) | null;
 };
 
 const Connect: FC<ConnectProps> = ({ current, onConnect, onCancel }) => {

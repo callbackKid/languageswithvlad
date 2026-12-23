@@ -17,7 +17,7 @@ export const useWordSelection = ({
   grouped: boolean;
   hasClaude: boolean;
   groupOf: (word: Word) => string;
-  pageSize?: number;
+  pageSize: number | undefined;
 }) => {
   // Tracks the words left out, so words that arrive later (more lessons prepared) start picked.
   const [unpicked, setUnpicked] = useState<Set<string>>(() => new Set());

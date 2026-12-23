@@ -220,8 +220,11 @@ const LessonView: FC<LessonViewProps> = ({
                 analysis: tagged,
                 hasClaude: hasClaude && !tagged.local,
                 lessonKey: lesson.key,
-                onRefresh:
-                  hasClaude && state === 'ready' && !tagged.local ? refreshAnalysis : undefined,
+                ...(hasClaude &&
+                  state === 'ready' &&
+                  !tagged.local && {
+                    onRefresh: refreshAnalysis,
+                  }),
               })}
             </Fragment>
           )}

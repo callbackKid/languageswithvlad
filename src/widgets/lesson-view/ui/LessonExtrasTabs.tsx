@@ -96,11 +96,9 @@ type HomeworkTabProps = {
   storageKey: string;
   language: Language;
   hasClaude: boolean;
-  renderExercise?: (props: {
-    item: HomeworkItem;
-    onClose: () => void;
-    onDone: () => void;
-  }) => ReactNode;
+  renderExercise:
+    | ((props: { item: HomeworkItem; onClose: () => void; onDone: () => void }) => ReactNode)
+    | undefined;
 };
 
 export const HomeworkTab: FC<HomeworkTabProps> = ({

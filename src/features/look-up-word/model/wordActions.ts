@@ -5,6 +5,7 @@
 import { type PhotoItem, type Word, type WordCard, normalizeWordCard } from '@/entities/word';
 import { type Language, LANGUAGES } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
+import { asObject, isObject } from '@/shared/lib/json';
 import { asFields, load, save } from '@/shared/lib/storage';
 import { hash } from '@/shared/lib/util';
 
@@ -57,12 +58,13 @@ export const cardKey = (selection: string, context: string, translation: UiLangu
   hash(`${selection.toLowerCase()}|${context}`) + (translation === 'ru' ? '' : ':' + translation);
 // The saved cards by key; an entry without its time is dropped (its card is checked when read).
 const savedCards = (): Record<string, SavedCard> => {
-  const raw = load<unknown>(CARDS_KEY);
-  const entries = raw !== null && typeof raw === 'object' ? Object.entries(raw) : [];
+  const entries = Object.entries(asObject(load(CARDS_KEY)));
   return Object.fromEntries(
-    entries.flatMap(([key, entry]) => {
-      const fields = asFields(entry, { at: 'number' });
-      return fields ? [[key, { card: (entry as { card?: unknown }).card, at: fields.at }]] : [];
+    entries.flatMap(([key, entry]): [string, SavedCard][] => {
+      if (!isObject(entry) || typeof entry.at !== 'number') {
+        return [];
+      }
+      return [[key, { card: entry.card, at: entry.at }]];
     })
   );
 };
@@ -129,7 +131,7 @@ export const asLookUp = (raw: unknown): LookUp | null => {
   if (!fields || !language || !text) {
     return null;
   }
-  const source = (raw as { source?: unknown }).source;
+  const source = asObject(raw).source;
   return { ...fields, text, language, source: typeof source === 'string' ? source : null };
 };
 

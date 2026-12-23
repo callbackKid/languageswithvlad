@@ -123,7 +123,7 @@ const LearningCard: FC = () => {
                     settings.tenses[verbLanguage]
                       ? () =>
                           updateSettings({ tenses: withoutLanguage(settings.tenses, verbLanguage) })
-                      : undefined
+                      : null
                   }
                   level={level}
                 />
@@ -154,7 +154,7 @@ type TenseChoiceProps = {
   ticked: readonly Tense[];
   onChange: (ticked: Tense[]) => void;
   // shown when the tenses were ticked by hand: back to the level's
-  onFollowLevel?: () => void;
+  onFollowLevel: (() => void) | null;
 };
 
 // The tenses quizzes ask in one language, as checkboxes; one always stays ticked.
@@ -279,7 +279,7 @@ const AddLanguage: FC<AddLanguageProps> = ({ choices, onDone }) => {
           level={level}
           ticked={tenses ?? tensesForLevel(verbLanguage, level)}
           onChange={setTenses}
-          onFollowLevel={tenses ? () => setTenses(null) : undefined}
+          onFollowLevel={tenses ? () => setTenses(null) : null}
         />
       )}
       <div className="row-actions">

@@ -6,6 +6,7 @@ import {
   asLanguage,
   isVerbLanguage,
 } from '@/shared/config';
+import { asObject, asTexts } from '@/shared/lib/json';
 import { asText } from '@/shared/lib/util';
 
 /* The "Devoirs:" block for homework Claude made from a lesson, in the lesson's language and in
@@ -97,11 +98,10 @@ export const homeworkBlock = ({
   // gap sentences need Claude, so they are offered only when the app has it
   gaps: boolean;
 }): string => {
-  const data = (raw !== null && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const data = asObject(raw);
   const language = asLanguage(data.language);
   const phrases = PHRASES[language];
-  const list = (value: unknown) =>
-    (Array.isArray(value) ? value : []).map(asText).map(oneTask).filter(Boolean);
+  const list = (value: unknown) => asTexts(value).map(oneTask).filter(Boolean);
   const keyWords = words
     .filter((word) => word.key)
     .slice(0, KEY_WORDS_SHOWN)

@@ -1,9 +1,11 @@
+import { isObject } from './json';
+
 const PREFIX = 'cahier-fr:';
-// A saved value as it was stored, or null. Only a cast: check anything but plain values (loadChecked).
-export const load = <T>(key: string): T | null => {
+// A raw value still needs validation. Use loadChecked for structured values.
+export const load = (key: string): unknown => {
   try {
     const stored = localStorage.getItem(PREFIX + key);
-    return stored ? (JSON.parse(stored) as T) : null;
+    return stored ? JSON.parse(stored) : null;
   } catch {
     return null;
   }
@@ -57,13 +59,13 @@ export const hasSavedKey = (prefix: string): boolean => {
 
 // A saved text; null when there is none or what is kept there isn't a text (damaged, or another shape).
 export const loadText = (key: string): string | null => {
-  const stored = load<unknown>(key);
+  const stored = load(key);
   return typeof stored === 'string' ? stored : null;
 };
 
 // A saved list of texts (ticked homework tasks): anything else in it is dropped.
 export const loadTexts = (key: string): string[] => {
-  const stored = load<unknown>(key);
+  const stored = load(key);
   return Array.isArray(stored)
     ? stored.filter((item): item is string => typeof item === 'string')
     : [];
@@ -72,7 +74,7 @@ export const loadTexts = (key: string): string[] => {
 /** A saved value passed through a check (a normalizeX or asX function): null when nothing is
     saved, or when what is saved can't be used (an older shape, a value edited by hand). */
 export const loadChecked = <T>(key: string, check: (raw: unknown) => T | null): T | null => {
-  const stored = load<unknown>(key);
+  const stored = load(key);
   if (stored == null) {
     return null;
   }
@@ -87,25 +89,24 @@ type FieldKind = 'string' | 'number';
 type Fields<Shape extends Record<string, FieldKind>> = {
   [Key in keyof Shape]: Shape[Key] extends 'string' ? string : number;
 };
+
+const hasFields = <Shape extends Record<string, FieldKind>>(
+  value: Record<string, unknown>,
+  shape: Shape
+): value is Fields<Shape> =>
+  Object.entries(shape).every(([field, kind]) => typeof value[field] === kind);
+
 /** An object with these fields of these kinds ({ title: 'string', at: 'number' }), or null when
     one is missing or of another kind. Other fields are dropped. */
 export const asFields = <Shape extends Record<string, FieldKind>>(
   raw: unknown,
   shape: Shape
 ): Fields<Shape> | null => {
-  if (raw === null || typeof raw !== 'object') {
+  if (!isObject(raw)) {
     return null;
   }
-  const source = raw as Record<string, unknown>;
-  const out: Record<string, unknown> = {};
-  for (const [field, kind] of Object.entries(shape)) {
-    if (typeof source[field] !== kind) {
-      return null;
-    }
-    out[field] = source[field];
-  }
-  // every field of the shape was checked to be of its kind just above
-  return out as Fields<Shape>;
+  const fields = Object.fromEntries(Object.keys(shape).map((field) => [field, raw[field]]));
+  return hasFields(fields, shape) ? fields : null;
 };
 
 // The items of a saved list that pass the check; [] when nothing usable is saved.

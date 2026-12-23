@@ -39,7 +39,10 @@ const LANG_CODES: Record<UiLanguage, string> = {
 const SEND_EVERY = 100;
 const POINTER_EVERY = 60;
 
-type RemoteElements = Parameters<typeof reconcileElements>[1];
+type RemoteElement = Parameters<typeof reconcileElements>[1][number];
+
+const isSocketId = (value: unknown): value is SocketId =>
+  typeof value === 'string' && value.length > 0;
 
 export type BoardHandle = {
   // the drawing as a PNG, or null when the board is empty
@@ -114,13 +117,14 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
         if (!instance) {
           return;
         }
-        // shapes from the others, in Excalidraw's own format, the malformed ones left out
-        const shared = asSharedElements(payload.elements);
-        if (!shared.length) {
+        // Live reconciliation requires an ordering index, unlike restoring a saved scene.
+        const remote = asSharedElements(payload.elements).filter(
+          (element): element is RemoteElement =>
+            typeof element.index === 'string' && element.index.length > 0
+        );
+        if (!remote.length) {
           return;
         }
-        // Excalidraw brands incoming elements separately from the local scene.
-        const remote = shared as RemoteElements;
         delivery.noteRemoteElements(remote);
         instance.updateScene({
           elements: reconcileElements(
@@ -146,14 +150,13 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
       });
       connection.on('pointer', (payload) => {
         const instance = api.current;
-        const sender = typeof payload.from === 'string' ? payload.from : '';
-        if (!instance || !sender) {
+        const { from } = payload;
+        if (!instance || !isSocketId(from)) {
           return;
         }
-        // a socket id is any non-empty text, which the check above proves
-        const from = sender as SocketId;
+        const pointer = asPointer(payload.pointer);
         pointers.set(from, {
-          pointer: asPointer(payload.pointer),
+          ...(pointer && { pointer }),
           button: asPointerButton(payload.button),
           username: typeof payload.name === 'string' ? payload.name : '',
           id: from,

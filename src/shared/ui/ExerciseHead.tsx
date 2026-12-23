@@ -8,8 +8,8 @@ import styles from './ExerciseHead.module.css';
 type ExerciseHeadProps = {
   title: string;
   children?: ReactNode;
-  onClose?: () => void;
-  closeLabel?: string;
+  onClose?: (() => void) | undefined;
+  closeLabel?: string | undefined;
 };
 
 const ExerciseHead: FC<ExerciseHeadProps> = ({ title, children, onClose, closeLabel }) => {

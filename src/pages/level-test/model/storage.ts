@@ -1,3 +1,4 @@
+import { isObject } from '@/shared/lib/json';
 import { load, loadChecked, remove, trySave } from '@/shared/lib/storage';
 
 import {
@@ -20,11 +21,11 @@ const sanitizeAnswers = (
   raw: unknown,
   validIds: Set<string>
 ): Record<string, AnswerValue> | null => {
-  if (raw === null || typeof raw !== 'object') {
+  if (!isObject(raw)) {
     return null;
   }
   const clean: Record<string, AnswerValue> = {};
-  for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+  for (const [id, value] of Object.entries(raw)) {
     if (!validIds.has(id)) {
       continue;
     }
@@ -40,42 +41,32 @@ const normalizeResult = (
   kind: TestKind,
   validIds: Set<string>
 ): SavedTestResult | null => {
-  if (raw === null || typeof raw !== 'object') {
+  if (!isObject(raw) || raw.kind !== kind || typeof raw.completedAt !== 'number') {
     return null;
   }
-  const data = raw as Record<string, unknown>;
-  if (data.kind !== kind || typeof data.completedAt !== 'number') {
-    return null;
-  }
-  const answers = sanitizeAnswers(data.answers, validIds);
+  const answers = sanitizeAnswers(raw.answers, validIds);
   if (!answers) {
     return null;
   }
-  return { kind, completedAt: data.completedAt, answers };
+  return { kind, completedAt: raw.completedAt, answers };
 };
 
 const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): TestDraft | null => {
-  if (raw === null || typeof raw !== 'object') {
-    return null;
-  }
-  const data = raw as Record<string, unknown>;
   if (
-    data.kind !== kind ||
-    typeof data.index !== 'number' ||
-    typeof data.startedAt !== 'number' ||
-    !Array.isArray(data.items) ||
-    data.items.length !== validIds.size
+    !isObject(raw) ||
+    raw.kind !== kind ||
+    typeof raw.index !== 'number' ||
+    typeof raw.startedAt !== 'number' ||
+    !Array.isArray(raw.items) ||
+    raw.items.length !== validIds.size
   ) {
     return null;
   }
   const seen = new Set<string>();
   const items: SessionItem[] = [];
-  for (const entry of data.items) {
-    if (entry === null || typeof entry !== 'object') {
-      return null;
-    }
-    const candidate = entry as Record<string, unknown>;
+  for (const candidate of raw.items) {
     if (
+      !isObject(candidate) ||
       typeof candidate.questionId !== 'string' ||
       !validIds.has(candidate.questionId) ||
       seen.has(candidate.questionId) ||
@@ -100,16 +91,16 @@ const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): Te
       optionOrder: [order[0], order[1], order[2], order[3]],
     });
   }
-  const answers = sanitizeAnswers(data.answers, validIds);
+  const answers = sanitizeAnswers(raw.answers, validIds);
   if (!answers) {
     return null;
   }
-  const boundedIndex = Math.max(0, Math.min(Math.floor(data.index), items.length - 1));
-  return { kind, items, answers, index: boundedIndex, startedAt: data.startedAt };
+  const boundedIndex = Math.max(0, Math.min(Math.floor(raw.index), items.length - 1));
+  return { kind, items, answers, index: boundedIndex, startedAt: raw.startedAt };
 };
 
 export const hasStoredTest = (kind: TestKind): boolean =>
-  load<unknown>(resultKey(kind)) !== null || load<unknown>(draftKey(kind)) !== null;
+  load(resultKey(kind)) !== null || load(draftKey(kind)) !== null;
 
 export const loadTestResult = (
   kind: TestKind,

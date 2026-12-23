@@ -38,7 +38,7 @@ export type GameRecord = {
 };
 const recordsKey = (docId: string) => `game-records:${docId}`;
 export const readRecords = (docId: string): GameRecord[] =>
-  asList(load<unknown>(recordsKey(docId)), (raw) =>
+  asList(load(recordsKey(docId)), (raw) =>
     asFields(raw, {
       points: 'number',
       correct: 'number',

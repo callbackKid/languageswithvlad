@@ -77,23 +77,20 @@ const RoundLoader: FC<RoundLoaderProps> = ({
     setAttempt((previous) => previous + 1);
   };
 
+  const closeText = closeLabel ?? commonText.t('close');
   if (exercise) {
     return (
       <ExerciseRound
         exercise={exercise}
         onClose={onClose}
         onAnother={again}
-        closeLabel={closeLabel}
+        closeLabel={closeText}
       />
     );
   }
   return (
     <div className="ex made-exercise">
-      <ExerciseHead
-        title={title}
-        onClose={onClose}
-        closeLabel={closeLabel ?? commonText.t('close')}
-      />
+      <ExerciseHead title={title} onClose={onClose} closeLabel={closeText} />
       {error ? (
         <div className="note err" role="alert">
           <p>{error}</p>

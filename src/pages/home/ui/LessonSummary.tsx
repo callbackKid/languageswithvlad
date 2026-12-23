@@ -39,7 +39,7 @@ type LessonSummaryProps = {
 const LessonSummary: FC<LessonSummaryProps> = ({ lesson, bank, hasClaude, docId }) => {
   const { t, language: uiLanguage } = useTranslation(homeCards);
   const hiddenKey = `summary-hidden:${docId}:${lesson.key}`;
-  const [hidden, setHidden] = useState(() => !!load<boolean>(hiddenKey));
+  const [hidden, setHidden] = useState(() => load(hiddenKey) === true);
   const [revising, setRevising] = useState(false);
   const days = daysSince(lesson);
   const analysis = readAnalysis(lesson.hash);

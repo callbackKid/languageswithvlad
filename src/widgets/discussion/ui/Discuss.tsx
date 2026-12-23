@@ -10,8 +10,9 @@ import {
   useSettings,
 } from '@/shared/config';
 import { common, learning, talk, useTranslation } from '@/shared/i18n';
+import { asObject } from '@/shared/lib/json';
 import { asFields, load, loadChecked, save } from '@/shared/lib/storage';
-import { shownTopic } from '@/shared/lib/util';
+import { isOneOf, shownTopic } from '@/shared/lib/util';
 import { Button, IconButton, Input, Note, Segmented, Select } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -114,7 +115,8 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
   const names = useTranslation(learning);
   const settings = useSettings();
   const [choice, setChoice] = useState<Choice>(() => {
-    const fields = asFields(load<unknown>('discuss:choice'), {
+    const raw = asObject(load('discuss:choice'));
+    const fields = asFields(raw, {
       level: 'string',
       topic: 'string',
       customTopic: 'string',
@@ -123,7 +125,7 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
     });
     const stored: Choice | null = fields && {
       ...fields,
-      language: asLanguage((load<unknown>('discuss:choice') as { language?: unknown }).language),
+      language: asLanguage(raw.language),
     };
     const first = settings.studying[0] ?? 'fr';
     const saved = stored
@@ -218,7 +220,10 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
               <Select
                 value={language}
                 onChange={(event) => {
-                  const next = event.target.value as Language;
+                  const next = event.target.value;
+                  if (!isOneOf(settings.studying, next)) {
+                    return;
+                  }
                   // the lists differ per language, so start them over
                   update({
                     language: next,

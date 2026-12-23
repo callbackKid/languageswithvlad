@@ -69,7 +69,7 @@ type GapRoundProps = {
   explain?: (item: GapItem) => ReactNode;
   onClose: () => void;
   onRestart: () => void;
-  onRoundEnd?: () => void;
+  onRoundEnd?: GapFillProps['onRoundEnd'];
 };
 
 /** A round of gap sentences: pick the right answer for each, then see the score. The

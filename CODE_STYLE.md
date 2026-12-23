@@ -12,7 +12,7 @@ The rules for all code in this repository. Rules marked 🤖 are checked by tool
 
 ESLint warnings fail the staged check and `yarn lint` (`--max-warnings=0`). A commit that breaks a 🤖 rule is refused; fix the problem and commit again. `yarn lint:fix` and `yarn format` fix everything fixable at once. Don't skip the hook with `--no-verify`.
 
-The hook is installed by `yarn install` (the `prepare` script). The checkable rules live in `eslint.config.js`, `.stylelintrc.json`, `.prettierrc.js`, `steiger.config.js`, `knip.json`, `build-tools/check-*.mjs` and the two `tsconfig.json` files; when a rule here changes, change it there too.
+The hook is installed by `yarn install` (the `prepare` script). The checkable rules live in `eslint.config.js`, `.stylelintrc.json`, `.prettierrc.js`, `steiger.config.js`, `knip.json`, `build-tools/check-*.mjs`, `tsconfig.json`, `api/tsconfig.json` and `tsconfig.tools.json`. When a rule here changes, update the corresponding check.
 
 ## Formatting 🤖
 
@@ -33,11 +33,13 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - No `var`; use `const` by default and `let` only when reassigned (`no-var`, `prefer-const`) 🤖.
 - Prefer arrow functions. Keep function declarations where the code relies on hoisting, overloads, or a function's own `this`. Use named functions where a callback needs its own name, as with `forwardRef` components.
 - `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax` are on 🤖. An array or record lookup may be `undefined`: handle it with a guard, a default (`?? ''`) or destructuring defaults.
-- No `any` 🤖. ESLint applies `strictTypeChecked` to app and API TypeScript. Unsafe operations on `any`, deprecated APIs and object literal assertions are errors 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
+- `exactOptionalPropertyTypes` and `noImplicitOverride` are on 🤖. Omit absent fields. Declare `| undefined` only when explicitly passing that value is meaningful, such as forwarding native React props. Mark overrides with `override`.
+- No `any` 🤖. ESLint applies `strictTypeChecked` to the app, API and TypeScript tools. Unsafe operations on `any`, deprecated APIs and object literal assertions are errors 🤖. Data from outside (Codex, the document, `localStorage`, request bodies) is `unknown` until a `normalizeX` / `asX` function has checked it.
 - No non-null `!` 🤖. Handle the missing case, or narrow with a check.
 - No `as never` 🤖. Narrow values at the boundary or correct the receiving type.
-- `as` only where a check on the same line or the line above proves it (`LEVELS.includes(level as Level) ? (level as Level) : …`).
-- Types are imported as types: `import type { Word }` or `import { type Word, LANGUAGES }` 🤖.
+- No narrowing with type assertions 🤖. Use a type guard such as `isOneOf(LEVELS, level)`. The raw `load(key)` result is `unknown`.
+- Import and re-export types explicitly with `import type { Word }`, `import { type Word, LANGUAGES }` or `export type { Word }` 🤖.
+- No `eval`, `Function` constructors or string callbacks in timers 🤖. Promise executors must not return values. Type rejection handler parameters as `unknown` and check them before use 🤖.
 - Use `type` aliases instead of interfaces 🤖. Interfaces are allowed only where TypeScript declaration merging is required, such as augmenting browser globals.
 - Unions of string literals instead of enums (`type Theme = 'system' | 'light' | 'dark'`) 🤖. When the values are also needed at runtime, derive the type from an `as const` array.
 - Exhaustive `switch` statements over union types (`@typescript-eslint/switch-exhaustiveness-check`) 🤖.

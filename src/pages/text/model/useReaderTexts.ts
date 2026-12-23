@@ -5,6 +5,7 @@ import { CARD_EVENT, cardNote } from '@/features/look-up-word';
 import { api, ApiError } from '@/shared/api';
 import { type Language, getSettings } from '@/shared/config';
 import { translator } from '@/shared/i18n';
+import { asObject } from '@/shared/lib/json';
 import { asList, load, save } from '@/shared/lib/storage';
 
 import { reader } from '../i18n/reader';
@@ -28,7 +29,7 @@ const firstWords = (text: string) => {
 
 export const useReaderTexts = () => {
   const [texts, setTexts] = useState<ReaderText[]>(() =>
-    asList(load<unknown>(STORAGE_KEY), normalizeReaderText)
+    asList(load(STORAGE_KEY), normalizeReaderText)
   );
   const [currentId, setCurrentId] = useState<string | null>(() => texts[0]?.id ?? null);
   const viewVersion = useRef(0);
@@ -49,9 +50,10 @@ export const useReaderTexts = () => {
   // every word the menu explains from this text joins its list; asked again, it moves to the top
   useEffect(() => {
     const onCard = (event: Event) => {
-      const detail: unknown = event instanceof CustomEvent ? event.detail : null;
-      const source = (detail as { source?: unknown } | null)?.source;
-      const card = normalizeWordCard((detail as { card?: unknown } | null)?.card, '');
+      const { source, card: rawCard } = asObject(
+        event instanceof CustomEvent ? event.detail : null
+      );
+      const card = normalizeWordCard(rawCard, '');
       if (typeof source !== 'string' || !source.startsWith(WORD_SOURCE) || !card) {
         return;
       }

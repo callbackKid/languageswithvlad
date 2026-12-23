@@ -17,10 +17,10 @@ import styles from './Tutorial.module.css';
 
 /* A guide for someone opening the app for the first time: a quick start, a map of the sections,
    then one card per section with what it is for, how to use it, a small picture of the screen
-   and a link that opens it. The pictures are drawings, not working controls. The texts live in
-   shared/i18n/messages/tutorial.ts; the drawings reuse the real labels of the app. */
+   and a link that opens it. The drawings reuse the app's labels for the controls. */
 
 type TutorialKey = keyof (typeof tutorial)['en'];
+const isTutorialKey = (key: string): key is TutorialKey => Object.hasOwn(tutorial.en, key);
 
 type ButtonProps = {
   children: ReactNode;
@@ -72,7 +72,7 @@ const TAGS: Record<string, (chunk: ReactNode) => ReactNode> = {
   home: (chunk) => <OpenLink section="home">{chunk}</OpenLink>,
 };
 
-const QUICK_START = [1, 2, 3, 4];
+const QUICK_START = [1, 2, 3, 4] as const;
 const range = (count: number) => Array.from({ length: count }, (_value, index) => index + 1);
 
 type MockBodyProps = {
@@ -203,8 +203,8 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
 
 const Tutorial: FC = () => {
   const { t, rich } = useTranslation(tutorial);
-  const text = (key: string) => rich(key as TutorialKey, TAGS);
-  const plain = (key: string) => t(key as TutorialKey);
+  const text = (key: string) => (isTutorialKey(key) ? rich(key, TAGS) : null);
+  const mockLabel = (key: string) => (isTutorialKey(key) ? t(key) : '');
   const { isTeacher } = useTeacher();
   const isStudyingFrench = isStudied('fr', useSettings());
   const visibleGuides = GUIDES.filter(
@@ -227,8 +227,8 @@ const Tutorial: FC = () => {
           {QUICK_START.map((step) => (
             <li key={step}>
               <span className={styles['step-number']}>{step}</span>
-              <b>{plain(`quick${step}.title`)}</b>
-              <p>{text(`quick${step}.text`)}</p>
+              <b>{t(`quick${step}.title`)}</b>
+              <p>{rich(`quick${step}.text`, TAGS)}</p>
             </li>
           ))}
         </ol>
@@ -242,8 +242,8 @@ const Tutorial: FC = () => {
               <span className="icon" aria-hidden="true">
                 {guide.icon}
               </span>
-              <b>{plain(`${guide.id}.title`)}</b>
-              <span>{plain(`${guide.id}.summary`)}</span>
+              <b>{t(`${guide.id}.title`)}</b>
+              <span>{t(`${guide.id}.summary`)}</span>
             </a>
           ))}
         </div>
@@ -256,11 +256,11 @@ const Tutorial: FC = () => {
               <span className="icon" aria-hidden="true">
                 {guide.icon}
               </span>{' '}
-              {plain(`${guide.id}.title`)}
+              {t(`${guide.id}.title`)}
             </h2>
             {guide.section && <OpenLink section={guide.section} />}
           </header>
-          <p>{text(`${guide.id}.intro`)}</p>
+          <p>{rich(`${guide.id}.intro`, TAGS)}</p>
           <div className={styles['guide-body'] + (guide.mock ? ` ${styles['with-mock']}` : '')}>
             <div>
               <h3>{t('howTo')}</h3>
@@ -285,12 +285,12 @@ const Tutorial: FC = () => {
             {guide.mock && (
               <figure
                 className={styles.mock}
-                aria-label={t('pictureOf', { label: plain(`${guide.id}.mock`) })}
+                aria-label={t('pictureOf', { label: mockLabel(`${guide.id}.mock`) })}
               >
                 <div className={styles['mock-body']} aria-hidden="true">
                   <MockBody id={guide.id} />
                 </div>
-                <figcaption>{plain(`${guide.id}.mock`)}</figcaption>
+                <figcaption>{mockLabel(`${guide.id}.mock`)}</figcaption>
               </figure>
             )}
           </div>

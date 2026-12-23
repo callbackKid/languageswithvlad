@@ -16,6 +16,7 @@ import { ApiError } from '@/shared/api';
 import { type Tense, COMPOUND_PAST, TENSES_BY_LANGUAGE } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { load, save } from '@/shared/lib/storage';
+import { isOneOf } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
@@ -28,8 +29,8 @@ import styles from './VerbsTab.module.css';
 // the order of the verb list, kept on the device for every lesson
 const SORT_KEY = 'verb-sort';
 const savedSort = (): VerbSort => {
-  const stored = load<unknown>(SORT_KEY);
-  return VERB_SORTS.includes(stored as VerbSort) ? (stored as VerbSort) : 'alphabet';
+  const stored = load(SORT_KEY);
+  return isOneOf(VERB_SORTS, stored) ? stored : 'alphabet';
 };
 
 type VerbsTabProps = {

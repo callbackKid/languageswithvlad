@@ -7,7 +7,7 @@ import styles from './PageHead.module.css';
 
 type PageHeadProps = {
   title: string;
-  guide?: GuideId;
+  guide?: GuideId | undefined;
   aside?: ReactNode;
   children?: ReactNode;
 };

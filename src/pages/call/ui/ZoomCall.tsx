@@ -2,6 +2,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { type UiLanguage, call, getUiLanguage, translator, useTranslation } from '@/shared/i18n';
+import { asObject } from '@/shared/lib/json';
 import { Button } from '@/shared/ui/controls';
 
 import styles from './CallProviders.module.css';
@@ -71,9 +72,7 @@ const ZoomCall: FC<ZoomCallProps> = ({ meetingNumber, passcode, userName, onLeav
       setState('error');
       // the SDK rejects with { reason, errorCode }; our API with ApiError
       const reason =
-        failure instanceof ApiError
-          ? failure.message
-          : String((failure as { reason?: string } | null)?.reason ?? failure);
+        failure instanceof ApiError ? failure.message : String(asObject(failure).reason ?? failure);
       setError(translator(call).t('zoomFailed', { reason }));
     });
     return () => {

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-import { load, remove, save } from '@/shared/lib/storage';
+import { loadText, remove, save } from '@/shared/lib/storage';
 
 /* Whether this device has the teacher's tools on. The teacher enters the teacher code
    (APP_TEACHER_CODE on the server) once in Settings and it is kept here. The server checks the
@@ -15,8 +15,7 @@ export type TeacherState = {
   isTeacher: boolean;
 };
 
-const stored = load<unknown>(KEY);
-let code: string | null = typeof stored === 'string' && stored ? stored : null;
+let code = loadText(KEY) || null;
 // a saved code counts until the server says otherwise at start-up
 let current: TeacherState = { available: false, isTeacher: !!code };
 const listeners = new Set<() => void>();

@@ -151,7 +151,7 @@ export const asPointer = (value: unknown): Collaborator['pointer'] => {
 };
 
 // Whether that person is pressing: Excalidraw draws the pointer differently.
-export const asPointerButton = (value: unknown): Collaborator['button'] =>
+export const asPointerButton = (value: unknown): NonNullable<Collaborator['button']> =>
   value === 'down' ? 'down' : 'up';
 
 /** A board as saved on this device (one a day), with its shapes (including deletion tombstones)

@@ -47,7 +47,7 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
     setStep('reading');
     setError('');
     try {
-      const { text: copied } = asObjectText(await api.bookExercises(pages, parts), ['text']);
+      const { text: copied } = asObjectText(await api.bookExercises(pages, parts));
       if (!copied) {
         throw new Error('empty');
       }

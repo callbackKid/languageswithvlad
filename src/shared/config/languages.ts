@@ -1,11 +1,12 @@
+import { isOneOf } from '@/shared/lib/util';
+
 /** The language a lesson teaches; translations go into the language chosen in Settings
     (translation.ts). Its name in each interface language is in shared/i18n/messages/common.ts
     ("name.<code>"). */
 export type Language = 'fr' | 'en' | 'de' | 'es' | 'pt' | 'it';
 export const LANGUAGES: Language[] = ['fr', 'en', 'de', 'es', 'pt', 'it'];
 // A lesson's language from outside data; French when it isn't one.
-export const asLanguage = (value: unknown): Language =>
-  LANGUAGES.includes(value as Language) ? (value as Language) : 'fr';
+export const asLanguage = (value: unknown): Language => (isOneOf(LANGUAGES, value) ? value : 'fr');
 
 /** The languages with verb tables, and their tenses in the order the tabs show them. The names
     differ between languages, so a tense alone tells which language a saved form is in. The
@@ -55,12 +56,10 @@ export const COMPOUND_PAST: Partial<Record<VerbLanguage, Tense>> = {
   es: 'pretérito perfecto compuesto',
   it: 'passato prossimo',
 };
-export const VERB_LANGUAGES = Object.keys(TENSES_BY_LANGUAGE) as VerbLanguage[];
-export const isVerbLanguage = (language: Language | undefined): language is VerbLanguage =>
-  VERB_LANGUAGES.some((verbLanguage) => verbLanguage === language);
+export const isVerbLanguage = (language: string | undefined): language is VerbLanguage =>
+  language !== undefined && Object.hasOwn(TENSES_BY_LANGUAGE, language);
+export const VERB_LANGUAGES = Object.keys(TENSES_BY_LANGUAGE).filter(isVerbLanguage);
 /** The language a tense belongs to: "Perfekt" → German. Takes a plain string too, as saved progress
     keeps it; an unknown name counts as French. */
 export const languageOfTense = (tense: string): VerbLanguage =>
-  VERB_LANGUAGES.find((language) =>
-    (TENSES_BY_LANGUAGE[language] as readonly string[]).includes(tense)
-  ) ?? 'fr';
+  VERB_LANGUAGES.find((language) => isOneOf(TENSES_BY_LANGUAGE[language], tense)) ?? 'fr';

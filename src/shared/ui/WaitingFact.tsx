@@ -30,7 +30,7 @@ const LABELS: Record<Language, string> = {
 
 type WaitingFactProps = {
   children: ReactNode;
-  language?: Language;
+  language?: Language | undefined;
 };
 
 const WaitingFact: FC<WaitingFactProps> = ({ children, language = 'fr' }) => {

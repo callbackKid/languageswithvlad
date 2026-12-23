@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { HttpError } from './http.js';
+import { asFields, HttpError } from './http.js';
 import type { ImageInput } from './uploads.js';
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
@@ -41,6 +41,20 @@ const isTimeoutError = (error: unknown): boolean =>
   error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
 
 const isRetryableStatus = (status: number): boolean => status === 429 || status === 529;
+
+const asTokenCount = (value: unknown) =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
+
+const asUsage = (data: Record<string, unknown>) => {
+  const usage = asFields(data.usage);
+  return {
+    stopReason: typeof data.stop_reason === 'string' ? data.stop_reason : undefined,
+    inputTokens: asTokenCount(usage.input_tokens),
+    outputTokens: asTokenCount(usage.output_tokens),
+    cacheCreationInputTokens: asTokenCount(usage.cache_creation_input_tokens),
+    cacheReadInputTokens: asTokenCount(usage.cache_read_input_tokens),
+  };
+};
 
 // Respects Retry-After seconds when present; falls back to exponential backoff with small jitter.
 const retryDelayMs = (attempt: number, retryAfterHeader: string | null): number => {
@@ -125,15 +139,8 @@ export const claudeJSON = async (
 
   const report = (
     outcome: ClaudeOutcome,
-    details: {
-      duplicate: boolean;
-      status?: number;
-      stopReason?: string;
-      inputTokens?: number;
-      outputTokens?: number;
-      cacheCreationInputTokens?: number;
-      cacheReadInputTokens?: number;
-    }
+    details: { duplicate: boolean; status?: number },
+    usage?: ReturnType<typeof asUsage>
   ) => {
     if (process.env.CLAUDE_METRICS !== '1') {
       return;
@@ -149,6 +156,7 @@ export const claudeJSON = async (
         attachments: attachments.length,
         keyHash,
         ...details,
+        ...usage,
       })}\n`
     );
   };
@@ -250,44 +258,31 @@ export const claudeJSON = async (
       }
       throw new ClaudeError(502, 'claude_failed');
     }
-    const data = (await apiResponse.json().catch((error: unknown) => {
-      if (isTimeoutError(error)) {
-        report('timeout', { duplicate, status: apiResponse.status });
-        console.warn('Claude API body timeout', timeoutMs);
-        throw new ClaudeError(504, 'claude_busy');
-      }
-      report('unreadable', { duplicate, status: apiResponse.status });
-      throw new ClaudeError(502, 'claude_unreadable');
-    })) as {
-      content?: { type: string; text?: string; name?: string; input?: unknown }[];
-      stop_reason?: string;
-      usage?: {
-        input_tokens?: number;
-        output_tokens?: number;
-        cache_creation_input_tokens?: number;
-        cache_read_input_tokens?: number;
-      };
-    };
-    const usage = {
-      stopReason: data.stop_reason,
-      inputTokens: data.usage?.input_tokens,
-      outputTokens: data.usage?.output_tokens,
-      cacheCreationInputTokens: data.usage?.cache_creation_input_tokens,
-      cacheReadInputTokens: data.usage?.cache_read_input_tokens,
-    };
-    const blocks = data.content || [];
+    const data = asFields(
+      await apiResponse.json().catch((error: unknown) => {
+        if (isTimeoutError(error)) {
+          report('timeout', { duplicate, status: apiResponse.status });
+          console.warn('Claude API body timeout', timeoutMs);
+          throw new ClaudeError(504, 'claude_busy');
+        }
+        report('unreadable', { duplicate, status: apiResponse.status });
+        throw new ClaudeError(502, 'claude_unreadable');
+      })
+    );
+    const usage = asUsage(data);
+    const blocks = Array.isArray(data.content) ? data.content.map(asFields) : [];
     const toolBlock = options.schema
       ? blocks.find((block) => block.type === 'tool_use' && block.name === STRUCTURED_TOOL_NAME)
       : undefined;
     const text = blocks
       .filter((block) => block.type === 'text')
-      .map((block) => block.text || '')
+      .map((block) => (typeof block.text === 'string' ? block.text : ''))
       .join('\n');
     const value = toolBlock ? toolBlock.input : extractJSON(text);
     if (value === undefined) {
-      report('unreadable', { duplicate, ...usage });
+      report('unreadable', { duplicate }, usage);
       // an answer cut off at max_tokens (thinking counts towards it) ends mid-JSON: say so in the log
-      console.warn('Claude answer unreadable', data.stop_reason, data.usage?.output_tokens);
+      console.warn('Claude answer unreadable', usage.stopReason, usage.outputTokens);
       throw new ClaudeError(502, 'claude_unreadable');
     }
 
@@ -300,7 +295,7 @@ export const claudeJSON = async (
       }
       cache.set(key, value);
     }
-    report('ok', { duplicate, ...usage });
+    report('ok', { duplicate }, usage);
     return value;
   };
 

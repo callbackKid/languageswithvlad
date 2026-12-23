@@ -42,7 +42,7 @@ const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, d
   // one mark per lesson time, so the next lesson starts unmarked
   const doneKey = upcoming ? `prepared:${docId}:${upcoming.start.getTime()}` : '';
   const [completedKey, setCompletedKey] = useState<string | null>(null);
-  const done = !!doneKey && (completedKey === doneKey || !!load<boolean>(doneKey));
+  const done = !!doneKey && (completedKey === doneKey || load(doneKey) === true);
   if (!upcoming || !upcoming.hasTime) {
     return null;
   }

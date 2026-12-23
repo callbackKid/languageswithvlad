@@ -12,7 +12,7 @@ type CallCardProps = {
   id: string;
   title: string;
   actions?: ReactNode;
-  className?: string;
+  className?: string | undefined;
   children: ReactNode;
 };
 

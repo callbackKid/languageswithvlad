@@ -10,6 +10,7 @@ import {
   translationLanguage,
 } from '@/shared/config';
 import { common, translator, useTranslation } from '@/shared/i18n';
+import { asObject } from '@/shared/lib/json';
 import { loadChecked, save } from '@/shared/lib/storage';
 import { Button, Input, Select } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -29,17 +30,7 @@ const DEFAULT_COUNT = 8;
 const MAX_GRAMMAR_LENGTH = 200;
 
 const readLast = (): MadeExercise | null =>
-  loadChecked(LAST_KEY, (raw) => {
-    try {
-      return normalizeExercise(
-        raw,
-        asLanguage((raw as { language?: unknown } | null)?.language),
-        'ru'
-      );
-    } catch {
-      return null;
-    }
-  });
+  loadChecked(LAST_KEY, (raw) => normalizeExercise(raw, asLanguage(asObject(raw).language), 'ru'));
 
 type MakeExerciseProps = {
   language: Language;

@@ -33,6 +33,7 @@ export default defineConfig({
           if (usedByRenderer) {
             return 'excalidraw-worker-runtime';
           }
+          return undefined;
         },
       },
     },

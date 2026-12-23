@@ -273,7 +273,7 @@ yarn start   # the UI and the api/ functions together (vercel dev)
 | `yarn start`                        | Runs the app with its API functions (needs `.env.local`).                                            |
 | `yarn dev`                          | UI only (Vite); documents won’t load without the API.                                                |
 | `yarn build`                        | Type-checks and builds into `dist/`.                                                                 |
-| `yarn typecheck`                    | Type-checks the app and the API functions.                                                           |
+| `yarn typecheck`                    | Checks the app, API, Vite config, build tools and TypeScript skill scripts.                          |
 | `yarn lint` / `yarn lint:fix`       | ESLint includes Prettier and fails on warnings. `:fix` repairs what it can.                          |
 | `yarn format` / `yarn format:check` | Prettier on every file, or only a check.                                                             |
 | `yarn check:api-security`           | Checks API handler guards and error handling against the conventions in [TESTING.md](TESTING.md).    |

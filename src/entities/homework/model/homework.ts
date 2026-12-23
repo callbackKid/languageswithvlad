@@ -233,9 +233,10 @@ const readVerbs = (text: string): { verbs: string[]; tenses: Tense[] } => {
 
 export const readItem = (text: string): HomeworkItem => {
   const reference = LESSON_REFERENCE.exec(text.normalize('NFC'));
-  const lessonNumber = Number(reference?.[1] ?? reference?.[2]) || undefined;
+  const lessonNumber = Number(reference?.[1] ?? reference?.[2]);
+  const lesson = lessonNumber ? { lessonNumber } : {};
   if (GAPS.test(text)) {
-    return { text, kind: 'gaps', lessonNumber };
+    return { text, kind: 'gaps', ...lesson };
   }
   if (
     WRITING_FIRST.test(text) ||
@@ -252,13 +253,13 @@ export const readItem = (text: string): HomeworkItem => {
   }
   // "mots de la leçon 6 — surtout : la phrase": a words task, whatever its words are
   if (WORDS_FIRST.test(text)) {
-    return { text, kind: 'words', lessonNumber };
+    return { text, kind: 'words', ...lesson };
   }
   if (WRITING.test(text)) {
     return { text, kind: 'writing' };
   }
   if (WORDS.test(text)) {
-    return { text, kind: 'words', lessonNumber };
+    return { text, kind: 'words', ...lesson };
   }
   return { text, kind: 'other' };
 };

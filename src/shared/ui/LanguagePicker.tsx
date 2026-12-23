@@ -14,8 +14,8 @@ import styles from './LanguagePicker.module.css';
 
 type LanguagePickerProps = {
   id?: string;
-  className?: string;
-  errorClassName?: string;
+  className?: string | undefined;
+  errorClassName?: string | undefined;
   showTooltip?: boolean;
 };
 

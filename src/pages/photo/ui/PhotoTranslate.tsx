@@ -6,6 +6,7 @@ import {
   type UiLanguage,
   UI_LANGUAGES,
   common,
+  isUiLanguage,
   paper,
   translator,
   useTranslation,
@@ -131,7 +132,11 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
                 <span>{t('translateInto')}</span>
                 <Select
                   value={targetLanguage}
-                  onChange={(event) => setTargetLanguage(event.target.value as UiLanguage)}
+                  onChange={(event) => {
+                    if (isUiLanguage(event.target.value)) {
+                      setTargetLanguage(event.target.value);
+                    }
+                  }}
                 >
                   {UI_LANGUAGES.map((option) => (
                     <option key={option.id} value={option.id}>

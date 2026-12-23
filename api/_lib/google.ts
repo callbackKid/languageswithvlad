@@ -1,6 +1,6 @@
 import { createSign } from 'node:crypto';
 
-import { HttpError } from './http.js';
+import { asFields, HttpError, isRecord } from './http.js';
 import { type LessonTarget, findLesson } from './lessons.js';
 
 /* Writing to Google Docs as a service account: a robot Google account whose key lives in
@@ -30,9 +30,9 @@ export const serviceAccount = (): ServiceAccount | null => {
     return null;
   }
   try {
-    const parsed = JSON.parse(raw) as Partial<ServiceAccount>;
-    return parsed.client_email && parsed.private_key
-      ? { client_email: parsed.client_email, private_key: parsed.private_key }
+    const { client_email: email, private_key: privateKey } = asFields(JSON.parse(raw));
+    return typeof email === 'string' && email && typeof privateKey === 'string' && privateKey
+      ? { client_email: email, private_key: privateKey }
       : null;
   } catch {
     return null;
@@ -80,14 +80,52 @@ const accessToken = async (account: ServiceAccount): Promise<string> => {
     );
     throw new GoogleError(500, 'google_key');
   }
-  const data = (await tokenResponse.json()) as { access_token: string; expires_in: number };
-  cachedToken = { value: data.access_token, expiresAt: Date.now() + data.expires_in * 1000 };
-  return data.access_token;
+  const { access_token: token, expires_in: expiresIn } = asFields(
+    await tokenResponse.json().catch(() => null)
+  );
+  if (
+    typeof token !== 'string' ||
+    !token ||
+    typeof expiresIn !== 'number' ||
+    !Number.isFinite(expiresIn) ||
+    expiresIn <= 0
+  ) {
+    throw new GoogleError(500, 'google_key');
+  }
+  cachedToken = { value: token, expiresAt: Date.now() + expiresIn * 1000 };
+  return token;
 };
 
-type DocParagraph = {
-  startIndex?: number;
-  paragraph?: { elements?: { textRun?: { content?: string } }[] };
+const normalizeParagraph = (value: unknown) => {
+  if (!isRecord(value)) {
+    throw new GoogleError(502, 'google_unreachable');
+  }
+  const { startIndex, paragraph } = value;
+  if (paragraph === undefined) {
+    return null;
+  }
+  const { elements } = asFields(paragraph);
+  if (
+    !Array.isArray(elements) ||
+    (startIndex !== undefined &&
+      (typeof startIndex !== 'number' || !Number.isSafeInteger(startIndex) || startIndex < 0))
+  ) {
+    throw new GoogleError(502, 'google_unreachable');
+  }
+  const line = elements
+    .map((part: unknown) => {
+      const { textRun } = asFields(part);
+      if (textRun === undefined) {
+        return '';
+      }
+      const { content } = asFields(textRun);
+      if (typeof content !== 'string') {
+        throw new GoogleError(502, 'google_unreachable');
+      }
+      return content;
+    })
+    .join('');
+  return { startIndex, line };
 };
 
 /** Inserts the text at the end of one lesson: just before the next lesson's heading, or at the
@@ -113,16 +151,23 @@ export const insertIntoLesson = async (
     }
     throw new GoogleError(502, 'google_unreachable');
   }
-  const { body } = (await documentResponse.json()) as { body?: { content?: DocParagraph[] } };
-  const paragraphs = (body?.content ?? []).filter((element) => element.paragraph);
-  const lines = paragraphs.map((element) =>
-    (element.paragraph?.elements ?? []).map((part) => part.textRun?.content ?? '').join('')
+  const { body } = asFields(await documentResponse.json().catch(() => null));
+  const { content } = asFields(body);
+  if (!Array.isArray(content)) {
+    throw new GoogleError(502, 'google_unreachable');
+  }
+  const paragraphs = content.map(normalizeParagraph).filter((paragraph) => paragraph !== null);
+  const lesson = findLesson(
+    paragraphs.map((paragraph) => paragraph.line),
+    target
   );
-  const lesson = findLesson(lines, target);
   if (!lesson) {
     return false;
   }
   const nextStart = lesson.next === null ? undefined : paragraphs[lesson.next]?.startIndex;
+  if (lesson.next !== null && !nextStart) {
+    throw new GoogleError(502, 'google_unreachable');
+  }
   // Just before the newline that ends the lesson's last line: the new lines take that line's
   // plain style instead of the next heading's.
   const location =

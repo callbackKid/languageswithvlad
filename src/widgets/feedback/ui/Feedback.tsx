@@ -12,6 +12,7 @@ import { type FeedbackKind, api, ApiError } from '@/shared/api';
 import { getSettings, isDark } from '@/shared/config';
 import { common, talk, useTranslation } from '@/shared/i18n';
 import { type ImagePayload, shrinkImage } from '@/shared/lib/image';
+import { asObject } from '@/shared/lib/json';
 import { load, save } from '@/shared/lib/storage';
 import { Button, IconButton, Input, Textarea } from '@/shared/ui/controls';
 
@@ -36,7 +37,7 @@ type Draft = {
 };
 const EMPTY_DRAFT: Draft = { kind: 'bug', message: '', contact: '' };
 const asDraft = (raw: unknown): Partial<Draft> => {
-  const data = raw !== null && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const data = asObject(raw);
   const kind = KINDS.find((known) => known === data.kind);
   return {
     ...(kind && { kind }),
@@ -67,7 +68,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
     ...EMPTY_DRAFT,
     // the name from Settings, until the student writes another contact here
     contact: getSettings().name,
-    ...asDraft(load<unknown>(DRAFT_KEY)),
+    ...asDraft(load(DRAFT_KEY)),
   }));
   const [pictures, setPictures] = useState<Picture[]>([]);
   const [state, setState] = useState<'sent' | 'error'>('error');

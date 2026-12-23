@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { type LearnLanguage, LEARN_LANGUAGES } from './prompts.js';
+import type { LearnLanguage } from './prompts.js';
 import { isRateLimited } from './rateLimit.js';
 
 /* What every endpoint shares: the class-code check, the method check, reading request fields
@@ -151,10 +151,10 @@ export const checkPost = async (
   (await checkAccess(request, response)) &&
   checkRateLimit(request, response, bucket, limit);
 
-export const asFields = (value: unknown): Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {};
+export const isRecord = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value);
+
+export const asFields = (value: unknown): Record<string, unknown> => (isRecord(value) ? value : {});
 
 export const fail = (response: VercelResponse, error: unknown) => {
   if (error instanceof HttpError) {
@@ -174,14 +174,19 @@ const LEVEL_LENGTH = 2;
 
 export const asLevel = (value: unknown): Level | null => {
   const level = text(value, LEVEL_LENGTH).toUpperCase();
-  return LEVELS.includes(level as Level) ? (level as Level) : null;
+  return LEVELS.find((candidate) => candidate === level) ?? null;
 };
 
 const DEFAULT_LEVEL: Level = 'A2';
 
 export const asLevels = (value: unknown): Record<LearnLanguage, Level> => {
   const given = asFields(value);
-  return Object.fromEntries(
-    LEARN_LANGUAGES.map((language) => [language, asLevel(given[language]) ?? DEFAULT_LEVEL])
-  ) as Record<LearnLanguage, Level>;
+  return {
+    fr: asLevel(given.fr) ?? DEFAULT_LEVEL,
+    en: asLevel(given.en) ?? DEFAULT_LEVEL,
+    de: asLevel(given.de) ?? DEFAULT_LEVEL,
+    es: asLevel(given.es) ?? DEFAULT_LEVEL,
+    pt: asLevel(given.pt) ?? DEFAULT_LEVEL,
+    it: asLevel(given.it) ?? DEFAULT_LEVEL,
+  };
 };

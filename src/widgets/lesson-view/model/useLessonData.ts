@@ -35,7 +35,7 @@ export const useLessonAnalysis = ({
   hasClaude: boolean;
   translateTo: UiLanguage;
   uiLanguage: UiLanguage;
-  onAnalysis?: LessonAnalysisCallback;
+  onAnalysis: LessonAnalysisCallback | undefined;
 }) => {
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');

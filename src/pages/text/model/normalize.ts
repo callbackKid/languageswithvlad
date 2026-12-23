@@ -62,15 +62,18 @@ export const normalizeStudy = (
   const seen = new Set<string>();
   const words: Word[] = asArray(data.words)
     .map(asObject)
-    .map((word) => ({
-      fr: asText(word.fr),
-      ru: asText(word.ru),
-      tr: '',
-      kind: asText(word.kind) || 'other',
-      added: false,
-      sense: asText(word.sense).toLowerCase() || undefined,
-      language,
-    }))
+    .map((word) => {
+      const sense = asText(word.sense).toLowerCase();
+      return {
+        fr: asText(word.fr),
+        ru: asText(word.ru),
+        tr: '',
+        kind: asText(word.kind) || 'other',
+        added: false,
+        ...(sense && { sense }),
+        language,
+      };
+    })
     .filter((word) => {
       const key = word.fr.toLowerCase();
       if (!key || !word.ru || seen.has(key)) {

@@ -48,7 +48,7 @@ const HomeworkNotesCard: FC<HomeworkNotesCardProps> = ({ docId, target, lessons 
         target={target}
         lines={tasks.length ? [`${label}:`, ...tasks.map((task) => `- ${task}`)] : []}
         lessons={lessons}
-        defaultLesson={newest?.key}
+        defaultLesson={newest?.key ?? ''}
       />
     </CallCard>
   );

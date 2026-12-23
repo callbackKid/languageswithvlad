@@ -11,7 +11,7 @@ type RequestState =
   | { state: 'error'; error: unknown; fresh: boolean };
 
 type Entry = {
-  table?: Conjugation;
+  table: Conjugation | undefined;
   request?: RequestState;
 };
 
@@ -52,7 +52,8 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
 
   const lookup = (verb: VerbRef): Entry => {
     const key = tableIdentity(verb, translationOf(verbLanguageOf(verb)));
-    return { table: entries[key]?.table ?? cached.get(key), request: entries[key]?.request };
+    const entry = entries[key];
+    return { ...entry, table: entry?.table ?? cached.get(key) };
   };
 
   const load = useCallback(
@@ -63,7 +64,8 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
       if (pending.current.has(key)) {
         return;
       }
-      const cached = entries[key]?.table ?? readConjugation(verb.inf, language, translation);
+      const cached =
+        entries[key]?.table ?? readConjugation(verb.inf, language, translation) ?? undefined;
       if (!fresh && cached) {
         if (!entries[key]?.table || entries[key]?.request) {
           setEntries((previous) => ({ ...previous, [key]: { table: cached } }));
@@ -73,14 +75,14 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
       if (!hasClaude) {
         setEntries((previous) => ({
           ...previous,
-          [key]: { table: cached ?? undefined, request: { state: 'unavailable' } },
+          [key]: { table: cached, request: { state: 'unavailable' } },
         }));
         return;
       }
       pending.current.add(key);
       setEntries((previous) => ({
         ...previous,
-        [key]: { table: cached ?? undefined, request: { state: 'loading' } },
+        [key]: { table: cached, request: { state: 'loading' } },
       }));
       try {
         const table = await fetchConjugation(verb, fresh, translation);
@@ -91,7 +93,7 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
         if (isMounted.current) {
           setEntries((previous) => ({
             ...previous,
-            [key]: { table: cached ?? undefined, request: { state: 'error', error, fresh } },
+            [key]: { table: cached, request: { state: 'error', error, fresh } },
           }));
         }
       } finally {

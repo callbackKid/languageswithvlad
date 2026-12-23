@@ -7,7 +7,8 @@ import { docLine } from '@/features/look-up-word';
 import { api, ApiError } from '@/shared/api';
 import { common, paper, translator, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
-import { asFields, loadChecked, save } from '@/shared/lib/storage';
+import { isObject } from '@/shared/lib/json';
+import { loadChecked, save } from '@/shared/lib/storage';
 import { Button, Input, Note } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 import { WordNotesTable } from '@/widgets/word-notes';
@@ -39,9 +40,11 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
   const [previews, setPreviews] = useState<string[]>([]);
   const [scan, setScan] = useState<LastScan | null>(() =>
     loadChecked(LAST_KEY, (raw) => {
-      const fields = asFields(raw, { at: 'number' });
-      const items = normalizePhotoItems((raw as { items?: unknown }).items);
-      return fields && items.length ? { at: fields.at, items } : null;
+      if (!isObject(raw) || typeof raw.at !== 'number') {
+        return null;
+      }
+      const items = normalizePhotoItems(raw.items);
+      return items.length ? { at: raw.at, items } : null;
     })
   );
   const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
