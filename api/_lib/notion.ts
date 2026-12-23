@@ -51,16 +51,22 @@ const notion = async (path: string, init: NotionRequest = {}): Promise<Record<st
     throw new NotionError(501, 'notion_off');
   }
   for (let attempt = 0; ; attempt++) {
-    const response = await fetch(API_URL + path, {
-      method: init.method ?? 'GET',
-      signal: AbortSignal.timeout(NOTION_TIMEOUT_MS),
-      headers: {
-        authorization: `Bearer ${token}`,
-        'notion-version': NOTION_VERSION,
-        'content-type': 'application/json',
-      },
-      body: init.body === undefined ? null : JSON.stringify(init.body),
-    });
+    let response: Response;
+    try {
+      response = await fetch(API_URL + path, {
+        method: init.method ?? 'GET',
+        signal: AbortSignal.timeout(NOTION_TIMEOUT_MS),
+        headers: {
+          authorization: `Bearer ${token}`,
+          'notion-version': NOTION_VERSION,
+          'content-type': 'application/json',
+        },
+        body: init.body === undefined ? null : JSON.stringify(init.body),
+      });
+    } catch (error) {
+      console.error('Notion network error', path, error instanceof Error ? error.name : 'unknown');
+      throw new NotionError(502, 'notion_unreachable');
+    }
     // Notion allows about 3 requests a second; wait as long as it asks (clamped), twice at most
     if (response.status === 429 && attempt < 2) {
       await response.body?.cancel().catch(() => {});

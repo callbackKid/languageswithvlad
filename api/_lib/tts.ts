@@ -99,19 +99,28 @@ export const synthesizeSpeech = async (
   }
 
   const voice = VOICES[language];
-  const response = await fetch(`${TTS_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
-    method: 'POST',
-    signal: AbortSignal.timeout(TTS_TIMEOUT_MS),
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      input: { text: spoken },
-      voice: { languageCode: voice.languageCode, name: voice.name },
-      audioConfig: {
-        audioEncoding: 'MP3',
-        speakingRate: RATES[speed],
+  let response: Response;
+  try {
+    response = await fetch(TTS_ENDPOINT, {
+      method: 'POST',
+      signal: AbortSignal.timeout(TTS_TIMEOUT_MS),
+      headers: {
+        'content-type': 'application/json',
+        'x-goog-api-key': apiKey,
       },
-    }),
-  });
+      body: JSON.stringify({
+        input: { text: spoken },
+        voice: { languageCode: voice.languageCode, name: voice.name },
+        audioConfig: {
+          audioEncoding: 'MP3',
+          speakingRate: RATES[speed],
+        },
+      }),
+    });
+  } catch (error) {
+    console.error('Google TTS network error', error instanceof Error ? error.name : 'unknown');
+    throw new SpeechError(502, 'speech_failed');
+  }
 
   if (!response.ok) {
     console.error(

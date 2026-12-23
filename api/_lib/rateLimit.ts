@@ -21,11 +21,14 @@ const clientIp = (request: VercelRequest): string => {
   return request.socket?.remoteAddress || 'unknown';
 };
 
-const localLimit = (key: string, limit: number): boolean => {
+const localLimit = (key: string, limit: number, record: boolean): boolean => {
   const now = Date.now();
   const recent = (localHits.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
   if (recent.length >= limit) {
     return true;
+  }
+  if (!record) {
+    return false;
   }
   localHits.delete(key);
   if (localHits.size >= MAX_LOCAL_VISITORS) {
@@ -52,10 +55,22 @@ redis.call('PEXPIRE', key, window)
 return 0
 `;
 
-export const isRateLimited = async (
+// Read-only check so blocked visitors are rejected before evaluating secrets, without charging valid requests.
+const SLIDING_WINDOW_CHECK = `
+local key = KEYS[1]
+local window = tonumber(ARGV[1])
+local now = redis.call('TIME')
+local milliseconds = now[1] * 1000 + math.floor(now[2] / 1000)
+redis.call('ZREMRANGEBYSCORE', key, '-inf', milliseconds - window)
+if redis.call('ZCARD', key) >= tonumber(ARGV[2]) then return 1 end
+return 0
+`;
+
+const runRateLimit = async (
   request: VercelRequest,
   bucket: string,
-  limit: number
+  limit: number,
+  record: boolean
 ): Promise<boolean> => {
   const visitor = createHash('sha256').update(clientIp(request)).digest('hex');
   const key = `cahier:limit:${bucket}:${visitor}`;
@@ -66,16 +81,19 @@ export const isRateLimited = async (
       ? [UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN]
       : [KV_REST_API_URL, KV_REST_API_TOKEN];
   if (!url && !token) {
-    return localLimit(key, limit);
+    return localLimit(key, limit, record);
   }
   if (!url?.startsWith('https://') || !token) {
     throw new Error('Incomplete Redis configuration');
   }
+  const command = record
+    ? ['EVAL', SLIDING_WINDOW, 1, key, WINDOW_MS, limit, randomUUID()]
+    : ['EVAL', SLIDING_WINDOW_CHECK, 1, key, WINDOW_MS, limit];
   const response = await fetch(url, {
     method: 'POST',
     redirect: 'error',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(['EVAL', SLIDING_WINDOW, 1, key, WINDOW_MS, limit, randomUUID()]),
+    body: JSON.stringify(command),
     signal: AbortSignal.timeout(REDIS_TIMEOUT_MS),
   });
   const reply: unknown = response.ok ? await response.json() : null;
@@ -86,3 +104,15 @@ export const isRateLimited = async (
   }
   throw new Error('Invalid Redis response');
 };
+
+export const isRateLimited = (
+  request: VercelRequest,
+  bucket: string,
+  limit: number
+): Promise<boolean> => runRateLimit(request, bucket, limit, true);
+
+export const isRateLimitBlocked = (
+  request: VercelRequest,
+  bucket: string,
+  limit: number
+): Promise<boolean> => runRateLimit(request, bucket, limit, false);

@@ -63,15 +63,21 @@ const accessToken = async (account: ServiceAccount): Promise<string> => {
   signer.update(`${header}.${claims}`);
   const assertion = `${header}.${claims}.${base64Url(signer.sign(account.private_key))}`;
 
-  const tokenResponse = await fetch(TOKEN_URL, {
-    method: 'POST',
-    signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion,
-    }),
-  });
+  let tokenResponse: Response;
+  try {
+    tokenResponse = await fetch(TOKEN_URL, {
+      method: 'POST',
+      signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+        assertion,
+      }),
+    });
+  } catch (error) {
+    console.error('Google token network error', error instanceof Error ? error.name : 'unknown');
+    throw new GoogleError(500, 'google_key');
+  }
   if (!tokenResponse.ok) {
     console.error(
       'Google token error',
@@ -141,10 +147,19 @@ export const insertIntoLesson = async (
   }
   const token = await accessToken(account);
   const url = `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}`;
-  const documentResponse = await fetch(`${url}?fields=body.content(startIndex,paragraph)`, {
-    headers: { authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
-  });
+  let documentResponse: Response;
+  try {
+    documentResponse = await fetch(`${url}?fields=body.content(startIndex,paragraph)`, {
+      headers: { authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
+    });
+  } catch (error) {
+    console.error(
+      'Google Docs read network error',
+      error instanceof Error ? error.name : 'unknown'
+    );
+    throw new GoogleError(502, 'google_unreachable');
+  }
   if (!documentResponse.ok) {
     if (documentResponse.status === 403 || documentResponse.status === 404) {
       throw new GoogleError(403, 'google_no_edit', { email: account.client_email });
@@ -172,14 +187,23 @@ export const insertIntoLesson = async (
   // plain style instead of the next heading's.
   const location =
     nextStart === undefined ? { endOfSegmentLocation: {} } : { location: { index: nextStart - 1 } };
-  const docsResponse = await fetch(`${url}:batchUpdate`, {
-    method: 'POST',
-    signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-    body: JSON.stringify({
-      requests: [{ insertText: { ...location, text: `\n${text.trim()}\n` } }],
-    }),
-  });
+  let docsResponse: Response;
+  try {
+    docsResponse = await fetch(`${url}:batchUpdate`, {
+      method: 'POST',
+      signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        requests: [{ insertText: { ...location, text: `\n${text.trim()}\n` } }],
+      }),
+    });
+  } catch (error) {
+    console.error(
+      'Google Docs update network error',
+      error instanceof Error ? error.name : 'unknown'
+    );
+    throw new GoogleError(502, 'google_rejected');
+  }
   if (!docsResponse.ok) {
     throw new GoogleError(502, 'google_rejected');
   }
@@ -192,15 +216,24 @@ export const appendToDoc = async (documentId: string, text: string): Promise<voi
     throw new GoogleError(501, 'google_off');
   }
   const token = await accessToken(account);
-  const docsResponse = await fetch(
-    `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}:batchUpdate`,
-    {
-      method: 'POST',
-      signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-      body: JSON.stringify({ requests: [{ insertText: { endOfSegmentLocation: {}, text } }] }),
-    }
-  );
+  let docsResponse: Response;
+  try {
+    docsResponse = await fetch(
+      `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}:batchUpdate`,
+      {
+        method: 'POST',
+        signal: AbortSignal.timeout(GOOGLE_API_TIMEOUT_MS),
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+        body: JSON.stringify({ requests: [{ insertText: { endOfSegmentLocation: {}, text } }] }),
+      }
+    );
+  } catch (error) {
+    console.error(
+      'Google Docs append network error',
+      error instanceof Error ? error.name : 'unknown'
+    );
+    throw new GoogleError(502, 'google_rejected');
+  }
   if (docsResponse.ok) {
     return;
   }

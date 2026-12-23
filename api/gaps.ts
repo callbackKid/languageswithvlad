@@ -78,6 +78,14 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (fields.kind === 'translate-check') {
       return await checkTranslation(fields, response);
     }
+    if (
+      fields.kind !== undefined &&
+      fields.kind !== 'gaps' &&
+      fields.kind !== 'phrases' &&
+      fields.kind !== 'translate'
+    ) {
+      return response.status(400).json({ error: 'bad_request' });
+    }
     const raw: unknown[] = Array.isArray(fields.words) ? fields.words : [];
     const words = raw
       .slice(0, MAX_WORDS)

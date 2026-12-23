@@ -4,6 +4,7 @@ import { MODEL, claudeJSON } from './_lib/claude.js';
 import { asFields, asLevel, asLevels, checkPost, fail, text } from './_lib/http.js';
 import {
   asExplainLanguage,
+  asOptionalLanguage,
   asTranslationRequest,
   studyPrompt,
   translatePrompt,
@@ -45,7 +46,8 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         selection,
         text(body.context, MAX_CONTEXT_LENGTH),
         asLevels(body.levels),
-        asTranslationRequest(body)
+        asTranslationRequest(body),
+        asOptionalLanguage(body.language)
       );
       return response
         .status(200)

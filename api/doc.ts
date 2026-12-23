@@ -66,7 +66,10 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       }
       return response.status(200).json({ title, text });
     } catch (error) {
-      console.error(error);
+      console.error(
+        'Google Docs export network error',
+        error instanceof Error ? error.name : 'unknown'
+      );
       return response.status(502).json({ error: 'unreachable' });
     }
   } catch (error) {

@@ -1,9 +1,9 @@
-import { timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import type { LearnLanguage } from './prompts.js';
-import { isRateLimited } from './rateLimit.js';
+import { isRateLimitBlocked, isRateLimited } from './rateLimit.js';
 
 /* What every endpoint shares: the class-code check, the method check, reading request fields
    safely, and turning errors into answers. */
@@ -21,14 +21,13 @@ export class HttpError extends Error {
   }
 }
 
-// Compares in constant time, so the answer's timing doesn't leak how much of a guess was right.
-const sameSecret = (given: string, expected: string): boolean => {
-  const givenBytes = Buffer.from(given);
-  const expectedBytes = Buffer.from(expected);
-  return givenBytes.length === expectedBytes.length && timingSafeEqual(givenBytes, expectedBytes);
-};
+const secretDigest = (value: string) => createHash('sha256').update(value).digest();
 
-export const hasAccess = (request: VercelRequest): boolean => {
+// Compares SHA-256 digests in constant time so neither length nor content leaks via timing.
+const sameSecret = (given: string, expected: string): boolean =>
+  timingSafeEqual(secretDigest(given), secretDigest(expected));
+
+const hasAccess = (request: VercelRequest): boolean => {
   const code = process.env.APP_ACCESS_CODE;
   if (!code) {
     return true;
@@ -42,9 +41,9 @@ const MAX_ACCESS_GUESSES = 10;
 const MAX_TEACHER_GUESSES = 5;
 const AI_RATE_LIMIT = 40;
 
-const limitReached = async (request: VercelRequest, bucket: string, limit: number) => {
+const runLimitCheck = async (check: Promise<boolean>): Promise<boolean> => {
   try {
-    return await isRateLimited(request, bucket, limit);
+    return await check;
   } catch {
     // Never log a Redis URL, credentials or response, or bypass a configured limit.
     console.error('Rate limit store unavailable');
@@ -52,12 +51,42 @@ const limitReached = async (request: VercelRequest, bucket: string, limit: numbe
   }
 };
 
-export const isFailedAccessRateLimited = async (request: VercelRequest): Promise<boolean> => {
-  const given = request.headers['x-access-code'];
-  return (
-    typeof given === 'string' &&
-    !!given &&
-    limitReached(request, 'access-guess', MAX_ACCESS_GUESSES)
+const limitReached = (request: VercelRequest, bucket: string, limit: number) =>
+  runLimitCheck(isRateLimited(request, bucket, limit));
+
+const isBlocked = (request: VercelRequest, bucket: string, limit: number) =>
+  runLimitCheck(isRateLimitBlocked(request, bucket, limit));
+
+export type SecretCheck = 'ok' | 'invalid' | 'limited';
+
+// Reject already-blocked visitors before checking a secret so 429 vs 200 cannot be used as an oracle.
+const checkSecretGuess = async (
+  request: VercelRequest,
+  header: 'x-access-code' | 'x-teacher-code',
+  bucket: string,
+  limit: number,
+  matches: () => boolean
+): Promise<SecretCheck> => {
+  const given = request.headers[header];
+  const hasGuess = typeof given === 'string' && !!given;
+  if (hasGuess && (await isBlocked(request, bucket, limit))) {
+    return 'limited';
+  }
+  if (matches()) {
+    return 'ok';
+  }
+  if (hasGuess && (await limitReached(request, bucket, limit))) {
+    return 'limited';
+  }
+  return 'invalid';
+};
+
+export const verifyAccess = (request: VercelRequest): Promise<SecretCheck> => {
+  if (!process.env.APP_ACCESS_CODE) {
+    return Promise.resolve('ok');
+  }
+  return checkSecretGuess(request, 'x-access-code', 'access-guess', MAX_ACCESS_GUESSES, () =>
+    hasAccess(request)
   );
 };
 
@@ -65,10 +94,11 @@ export const checkAccess = async (
   request: VercelRequest,
   response: VercelResponse
 ): Promise<boolean> => {
-  if (hasAccess(request)) {
+  const status = await verifyAccess(request);
+  if (status === 'ok') {
     return true;
   }
-  if (await isFailedAccessRateLimited(request)) {
+  if (status === 'limited') {
     response.status(429).json({ error: 'too_many' });
     return false;
   }
@@ -91,29 +121,26 @@ export const checkRateLimit = async (
 
 /** True when the request carries the teacher code (APP_TEACHER_CODE), which unlocks the teacher's
     tools; without the variable nobody is a teacher. */
-export const isTeacher = (request: VercelRequest): boolean => {
+const isTeacher = (request: VercelRequest): boolean => {
   const code = process.env.APP_TEACHER_CODE;
   const given = request.headers['x-teacher-code'];
   return !!code && typeof given === 'string' && sameSecret(given, code);
 };
 
-export const isFailedTeacherRateLimited = async (request: VercelRequest): Promise<boolean> => {
-  const given = request.headers['x-teacher-code'];
-  return (
-    typeof given === 'string' &&
-    !!given &&
-    limitReached(request, 'teacher-guess', MAX_TEACHER_GUESSES)
+export const verifyTeacher = (request: VercelRequest): Promise<SecretCheck> =>
+  checkSecretGuess(request, 'x-teacher-code', 'teacher-guess', MAX_TEACHER_GUESSES, () =>
+    isTeacher(request)
   );
-};
 
 export const checkTeacher = async (
   request: VercelRequest,
   response: VercelResponse
 ): Promise<boolean> => {
-  if (isTeacher(request)) {
+  const status = await verifyTeacher(request);
+  if (status === 'ok') {
     return true;
   }
-  if (await isFailedTeacherRateLimited(request)) {
+  if (status === 'limited') {
     response.status(429).json({ error: 'too_many' });
     return false;
   }

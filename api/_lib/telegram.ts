@@ -23,11 +23,21 @@ const call = async (method: string, body: FormData): Promise<void> => {
     throw new TelegramError(501, 'feedback_off');
   }
   body.set('chat_id', chatId);
-  const response = await fetch(`${API_URL}${token}/${method}`, {
-    method: 'POST',
-    body,
-    signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${token}/${method}`, {
+      method: 'POST',
+      body,
+      signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
+    });
+  } catch (error) {
+    console.error(
+      'Telegram network error',
+      method,
+      error instanceof Error ? error.name : 'unknown'
+    );
+    throw new TelegramError(502, 'delivery_failed');
+  }
   if (!response.ok) {
     const { description } = asFields(await response.json().catch(() => null));
     // the description says what's wrong ("chat not found", "Unauthorized"); it never contains the token

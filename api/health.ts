@@ -1,18 +1,15 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { serviceAccount } from './_lib/google.js';
-import {
-  fail,
-  hasAccess,
-  isFailedAccessRateLimited,
-  isFailedTeacherRateLimited,
-  isTeacher,
-} from './_lib/http.js';
+import { checkRateLimit, fail, verifyAccess, verifyTeacher } from './_lib/http.js';
 import { jitsiAppId } from './_lib/jitsi.js';
 import { notionConfigured } from './_lib/notion.js';
 import { telegramConfigured } from './_lib/telegram.js';
 import { ttsConfigured } from './_lib/tts.js';
 import { zoomConfigured } from './_lib/zoom.js';
+
+// Generous limit per visitor per 10-minute window for app startup and settings checks.
+const HEALTH_RATE_LIMIT = 60;
 
 // Lets the app know whether it should ask students for an access code, and what the server can do.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
@@ -22,14 +19,19 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
   }
   response.setHeader('Cache-Control', 'no-store');
   try {
-    const authorized = hasAccess(request);
-    if (!authorized && (await isFailedAccessRateLimited(request))) {
+    if (!(await checkRateLimit(request, response, 'health', HEALTH_RATE_LIMIT))) {
+      return;
+    }
+    const accessCheck = await verifyAccess(request);
+    if (accessCheck === 'limited') {
       return response.status(429).json({ error: 'too_many' });
     }
-    const teacher = authorized && isTeacher(request);
-    if (!teacher && (await isFailedTeacherRateLimited(request))) {
+    const authorized = accessCheck === 'ok';
+    const teacherCheck = authorized ? await verifyTeacher(request) : 'invalid';
+    if (teacherCheck === 'limited') {
       return response.status(429).json({ error: 'too_many' });
     }
+    const teacher = teacherCheck === 'ok';
 
     return response.status(200).json({
       needsCode: !!process.env.APP_ACCESS_CODE,

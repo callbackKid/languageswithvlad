@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { MODEL, claudeJSON } from './_lib/claude.js';
+import { type StructuredPrompt, MODEL, claudeJSON } from './_lib/claude.js';
 import { asFields, asLevels, checkPost, fail } from './_lib/http.js';
 import {
   type BookPart,
@@ -70,7 +70,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
 
     const singlePhoto = kind === 'underlined' || kind === 'translate';
     const images = readImages(fields.images, singlePhoto ? 1 : MAX_HANDWRITTEN_PAGES, 'paper');
-    let prompt: string;
+    let prompt: StructuredPrompt;
     if (kind === 'handwritten') {
       prompt = transcribePrompt(images.length);
     } else if (kind === 'exercises') {

@@ -88,9 +88,15 @@ const rememberKey = (key: string): boolean => {
 
 export class ClaudeError extends HttpError {}
 
+export type StructuredPrompt = {
+  system: string;
+  user: string;
+  schema?: Record<string, unknown>;
+};
+
 // Asks Claude and returns the JSON in its answer; a warm instance answers an identical prompt from its cache or shares an in-flight call.
 export const claudeJSON = async (
-  prompt: string,
+  input: string | StructuredPrompt,
   options: {
     model?: string;
     maxTokens?: number;
@@ -105,6 +111,9 @@ export const claudeJSON = async (
     pdfs?: string[];
   } = {}
 ): Promise<unknown> => {
+  const prompt = typeof input === 'string' ? input : input.user;
+  const system = typeof input === 'string' ? options.system : (options.system ?? input.system);
+  const schema = typeof input === 'string' ? options.schema : (options.schema ?? input.schema);
   const model = options.model || MODEL;
   const maxTokens = options.maxTokens ?? DEFAULT_MAX_TOKENS;
   const timeoutMs = Math.max(MIN_TIMEOUT_MS, options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
@@ -125,14 +134,7 @@ export const claudeJSON = async (
   const useCache = options.cache !== false && !attachments.length;
   const key = createHash('sha256')
     .update(
-      JSON.stringify([
-        model,
-        maxTokens,
-        options.system ?? '',
-        options.schema ?? null,
-        prompt,
-        attachments.length,
-      ])
+      JSON.stringify([model, maxTokens, system ?? '', schema ?? null, prompt, attachments.length])
     )
     .digest('hex');
   const keyHash = key.slice(0, KEY_HASH_LENGTH);
@@ -196,17 +198,15 @@ export const claudeJSON = async (
       },
     ],
   };
-  if (options.system) {
-    requestBody.system = [
-      { type: 'text', text: options.system, cache_control: { type: 'ephemeral' } },
-    ];
+  if (system) {
+    requestBody.system = [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }];
   }
-  if (options.schema) {
+  if (schema) {
     requestBody.tools = [
       {
         name: STRUCTURED_TOOL_NAME,
         description: 'Return the structured JSON response.',
-        input_schema: options.schema,
+        input_schema: schema,
       },
     ];
     requestBody.tool_choice = { type: 'tool', name: STRUCTURED_TOOL_NAME };
@@ -271,7 +271,7 @@ export const claudeJSON = async (
     );
     const usage = asUsage(data);
     const blocks = Array.isArray(data.content) ? data.content.map(asFields) : [];
-    const toolBlock = options.schema
+    const toolBlock = schema
       ? blocks.find((block) => block.type === 'tool_use' && block.name === STRUCTURED_TOOL_NAME)
       : undefined;
     const text = blocks

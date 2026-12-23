@@ -84,6 +84,20 @@ const checkSharedGuard = () => {
       'checkPost must enforce onlyPost, checkAccess and checkRateLimit in order.'
     );
   }
+  const secretGuard = findFunction(source, 'checkSecretGuess');
+  const secretStatements = secretGuard?.body?.statements ?? [];
+  if (
+    !matches(
+      secretStatements[2],
+      `if (hasGuess && (await isBlocked(request, bucket, limit))) { return 'limited'; }`
+    ) ||
+    !matches(secretStatements[3], `if (matches()) { return 'ok'; }`)
+  ) {
+    report(
+      secretGuard ?? source,
+      'checkSecretGuess must reject blocked visitors before evaluating the secret.'
+    );
+  }
 };
 
 const checkPost = (statement, file) => {
@@ -112,8 +126,8 @@ const checkPost = (statement, file) => {
   }
 };
 
-const failedGuessGuard = (flag, role) =>
-  `if (!${flag} && (await isFailed${role}RateLimited(request))) {
+const limitedGuard = (name) =>
+  `if (${name} === 'limited') {
     return response.status(429).json({ error: 'too_many' });
   }`;
 
@@ -129,19 +143,26 @@ const checkEntry = (file, block, requireHelpers) => {
     return;
   }
   if (file === 'api/health.ts') {
-    requireHelpers(
-      'hasAccess',
-      'isTeacher',
-      'isFailedAccessRateLimited',
-      'isFailedTeacherRateLimited'
-    );
+    requireHelpers('checkRateLimit', 'verifyAccess', 'verifyTeacher');
     if (
-      !matches(statements[0], 'const authorized = hasAccess(request);') ||
-      !matches(statements[1], failedGuessGuard('authorized', 'Access')) ||
-      !matches(statements[2], 'const teacher = authorized && isTeacher(request);') ||
-      !matches(statements[3], failedGuessGuard('teacher', 'Teacher'))
+      !matches(
+        statements[0],
+        `if (!(await checkRateLimit(request, response, 'health', HEALTH_RATE_LIMIT))) { return; }`
+      ) ||
+      !matches(statements[1], 'const accessCheck = await verifyAccess(request);') ||
+      !matches(statements[2], limitedGuard('accessCheck')) ||
+      !matches(statements[3], "const authorized = accessCheck === 'ok';") ||
+      !matches(
+        statements[4],
+        "const teacherCheck = authorized ? await verifyTeacher(request) : 'invalid';"
+      ) ||
+      !matches(statements[5], limitedGuard('teacherCheck')) ||
+      !matches(statements[6], "const teacher = teacherCheck === 'ok';")
     ) {
-      report(block, 'Check access and teacher status and rate-limit both failed guesses.');
+      report(
+        block,
+        'Rate-limit health checks and verify access and teacher status before replying.'
+      );
     }
     return;
   }
@@ -159,15 +180,19 @@ const checkEntry = (file, block, requireHelpers) => {
     }
   }
   if (file === 'api/call-token.ts') {
-    requireHelpers('isTeacher', 'isFailedTeacherRateLimited');
+    requireHelpers('verifyTeacher');
     const jitsi = branch(statements, "body.kind === 'jitsi'") ?? [];
-    const moderator = jitsi.findIndex((node) =>
-      matches(node, 'const moderator = isTeacher(request);')
+    const teacher = jitsi.findIndex((node) =>
+      matches(node, 'const teacherCheck = await verifyTeacher(request);')
     );
-    if (moderator < 0 || !matches(jitsi[moderator + 1], failedGuessGuard('moderator', 'Teacher'))) {
+    if (
+      teacher < 0 ||
+      !matches(jitsi[teacher + 1], limitedGuard('teacherCheck')) ||
+      !matches(jitsi[teacher + 2], "const moderator = teacherCheck === 'ok';")
+    ) {
       report(
-        jitsi[moderator] ?? block,
-        'Check Jitsi moderator status and rate-limit failed teacher guesses.'
+        jitsi[teacher] ?? block,
+        'Verify Jitsi moderator status via verifyTeacher and reject rate-limited guesses.'
       );
     }
   }
@@ -206,6 +231,12 @@ const checkHandler = (source) => {
     ) {
       report(handler, 'Disable caching for access and teacher status.');
     }
+  }
+  if (
+    file === 'api/call-token.ts' &&
+    !matches(preamble.shift(), "response.setHeader('Cache-Control', 'no-store');")
+  ) {
+    report(handler, 'Disable caching for call tokens and signatures.');
   }
   if (preamble.length || !guarded || !ts.isTryStatement(guarded) || guarded.finallyBlock) {
     report(handler, 'Wrap all handler work in a top-level try/catch.');

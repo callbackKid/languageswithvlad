@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { FAST_MODEL, MODEL, claudeJSON } from './_lib/claude.js';
+import { type StructuredPrompt, FAST_MODEL, MODEL, claudeJSON } from './_lib/claude.js';
 import { asFields, asLevel, asLevels, checkPost, checkTeacher, fail, text } from './_lib/http.js';
 import {
   analysisPrompt,
@@ -180,9 +180,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         return response.status(413).json({ error: 'lesson_too_long' });
       }
       const keyWords = asList(fields.keyWords)
+        .slice(0, MAX_KEY_WORDS)
         .map((word: unknown) => text(word, MAX_KEY_WORD_LENGTH))
-        .filter(Boolean)
-        .slice(0, MAX_KEY_WORDS);
+        .filter(Boolean);
       const prompt = homeworkPrompt({
         body: lesson,
         keyWords,
@@ -198,9 +198,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (action === 'exercise') {
       const grammar = text(fields.grammar, MAX_GRAMMAR_LENGTH);
       const words = asList(fields.words)
+        .slice(0, MAX_EXERCISE_WORDS)
         .map((word: unknown) => text(word, MAX_KEY_WORD_LENGTH))
-        .filter(Boolean)
-        .slice(0, MAX_EXERCISE_WORDS);
+        .filter(Boolean);
       if (!grammar && !words.length) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
@@ -231,9 +231,9 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         return response.status(400).json({ error: 'nothing_sent' });
       }
       const known = asList(fields.known)
+        .slice(0, MAX_KNOWN_GROUPS)
         .map((name: unknown) => text(name, MAX_GROUP_NAME_LENGTH))
-        .filter(Boolean)
-        .slice(0, MAX_KNOWN_GROUPS);
+        .filter(Boolean);
       const prompt = wordGroupsPrompt(words, known, asExplainLanguage(fields.explainIn));
       return response
         .status(200)
@@ -252,7 +252,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
     const fresh = fields.fresh === true;
     const levels = asLevels(fields.levels);
-    let prompt: string;
+    let prompt: StructuredPrompt;
     if (action === 'extras') {
       prompt = lessonExtrasPrompt(body, asExplainLanguage(fields.explainIn), levels);
     } else if (action === 'phonetics') {
