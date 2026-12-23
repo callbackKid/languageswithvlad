@@ -16,6 +16,7 @@ import QuizSummary, { type MissedQuizItem } from './QuizSummary';
 
 type WordQuizProps = {
   title: string;
+  isPageTitle?: boolean;
   make: () => QuizItem[];
   onClose?: () => void;
   closeLabel?: string;
@@ -29,6 +30,7 @@ type WordQuizProps = {
 
 const WordQuiz: FC<WordQuizProps> = ({
   title,
+  isPageTitle = false,
   make,
   onClose,
   closeLabel,
@@ -106,7 +108,12 @@ const WordQuiz: FC<WordQuizProps> = ({
 
   const shell = (body: ReactNode) => (
     <div className="ex">
-      <ExerciseHead title={title} onClose={onClose} closeLabel={closeLabel}>
+      <ExerciseHead
+        title={title}
+        isPageTitle={isPageTitle}
+        onClose={onClose}
+        closeLabel={closeLabel}
+      >
         {questions.length > 0 && (
           <span className="progress">
             {Math.min(index + 1, questions.length)} / {questions.length}

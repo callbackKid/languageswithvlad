@@ -50,6 +50,23 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'fixed',
+        text: {
+          en: 'During practice, you can now use your screen reader’s level-one heading shortcut to jump to “Practise mistakes”.',
+          ru: 'Теперь во время тренировки можно перейти к заголовку «Работа над ошибками» с помощью команды экранного диктора для перехода к заголовкам первого уровня.',
+          fr: 'Pendant l’exercice, vous pouvez désormais accéder au titre « Travailler les erreurs » avec le raccourci de votre lecteur d’écran pour les titres de niveau 1.',
+          de: 'In der Übung kannst du jetzt mit dem Tastenkürzel deines Screenreaders für Überschriften der Ebene 1 direkt zur Überschrift „Fehler üben“ springen.',
+          es: 'En el ejercicio, ya puedes saltar al encabezado «Practicar los errores» con el atajo de teclado de tu lector de pantalla para los encabezados de nivel 1.',
+          pt: 'Durante o exercício, já pode ir diretamente para o título «Praticar os erros» com o atalho do leitor de ecrã para títulos de nível 1.',
+          it: 'Durante l’esercizio, ora puoi passare direttamente al titolo «Esercitati sugli errori» con la scorciatoia del lettore di schermo per i titoli di livello 1.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-21',
+    items: [
+      {
         kind: 'new',
         languages: ['fr'],
         text: {

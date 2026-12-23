@@ -24,6 +24,7 @@ const Mistakes: FC<MistakesProps> = ({ bank }) => {
     return (
       <WordQuiz
         title={t('practiseMistakesTitle')}
+        isPageTitle
         closeLabel={t('backToMistakes')}
         onClose={() => setPractising(false)}
         make={() => {

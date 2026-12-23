@@ -140,6 +140,7 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 Vitest with React Testing Library (`@testing-library/react`, `@testing-library/user-event`) and `jsdom`: render one component or hook, act like a student, check what they would see.
 
 - [ ] An exercise (`WordQuiz`, `GapFill`, `WritingTask`): type an answer, press Check, see “right” or “wrong” and the correct answer.
+- [ ] Open “Practise my mistakes” and check that the quiz title is the only `h1`. In a lesson, the quiz title stays an `h2` under the lesson title.
 - [ ] A component that asks Codex: shows `WaitingFact` while it waits, and an error with “Try again” when the request fails (mock `fetch`).
 - [ ] A ✕ button that asks in place (`InlineConfirm`): the question appears under the row, “no” leaves the item, “yes” removes it.
 - [ ] Interactive practice widgets: `CrosswordWidget` (typing, arrow navigation, check), `Flashcards`, `Match`, `LookUpWord` selection popup.

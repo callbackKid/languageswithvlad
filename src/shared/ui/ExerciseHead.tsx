@@ -7,16 +7,24 @@ import styles from './ExerciseHead.module.css';
 
 type ExerciseHeadProps = {
   title: string;
+  isPageTitle?: boolean;
   children?: ReactNode;
   onClose?: (() => void) | undefined;
   closeLabel?: string | undefined;
 };
 
-const ExerciseHead: FC<ExerciseHeadProps> = ({ title, children, onClose, closeLabel }) => {
+const ExerciseHead: FC<ExerciseHeadProps> = ({
+  title,
+  isPageTitle,
+  children,
+  onClose,
+  closeLabel,
+}) => {
   const { t } = useTranslation(common);
+  const Heading = isPageTitle ? 'h1' : 'h2';
   return (
     <div className={styles['ex-head']}>
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
       {children}
       {onClose && (
         <Button variant="ghost" onClick={onClose}>
