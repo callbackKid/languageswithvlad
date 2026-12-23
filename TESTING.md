@@ -152,6 +152,7 @@ Vitest with React Testing Library (`@testing-library/react`, `@testing-library/u
 The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most of the work (a test lesson, mocked `/api/*`); turn the main flows into `@playwright/test` tests that pass or fail.
 
 - [ ] Open a lesson, go through its tabs, do one exercise.
+- [ ] Open the board in Lesson space in both development and production builds. Check that Excalidraw registers its keyboard reset on `pagehide`, leaves `unload` unused and removes the listener when you navigate to Settings.
 - [ ] Onboarding, `CodeGate`, and teacher-mode toggle.
 - [ ] Core pages beyond lessons: Crossword on Home, Photo modes (words, notes, translate), Reader (`pages/text`), and Practice / Mistakes / My Words / Stats persistence across reload.
 - [ ] Switch the theme and the interface language.
