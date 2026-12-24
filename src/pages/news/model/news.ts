@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'Verbs now shows four cards per row on wider screens, matching Vocabulary and Phonetics.',
+          ru: 'Раздел «Глаголы» теперь показывает по четыре карточки в ряду на широких экранах — как «Лексика» и «Фонетика».',
+          fr: 'La section « Verbes » affiche désormais quatre cartes par ligne sur les écrans plus larges, comme « Vocabulaire » et « Phonétique ».',
+          de: 'Der Bereich „Verben“ zeigt auf breiteren Bildschirmen jetzt vier Karten pro Zeile, genau wie „Wortschatz“ und „Aussprache“.',
+          es: 'La sección «Verbos» muestra ahora cuatro tarjetas por fila en pantallas más anchas, igual que «Vocabulario» y «Fonética».',
+          pt: 'A secção «Verbos» mostra agora quatro cartões por linha em ecrãs mais largos, tal como «Vocabulário» e «Fonética».',
+          it: 'La sezione «Verbi» mostra ora quattro schede per riga sugli schermi più larghi, come «Lessico» e «Fonetica».',
+        },
+      },
+      {
         kind: 'new',
         languages: ['fr'],
         text: {

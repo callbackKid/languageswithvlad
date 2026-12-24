@@ -152,7 +152,10 @@ const AppContent: FC<AppContentProps> = ({
             section !== 'practice' && (
               <main
                 className={
-                  section === 'mine' || section === 'everyday-french' || section === 'phonetics'
+                  section === 'mine' ||
+                  section === 'everyday-french' ||
+                  section === 'verbs' ||
+                  section === 'phonetics'
                     ? 'page wide'
                     : 'page'
                 }
