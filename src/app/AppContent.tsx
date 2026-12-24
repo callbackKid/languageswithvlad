@@ -149,7 +149,11 @@ const AppContent: FC<AppContentProps> = ({
             section !== 'call' &&
             section !== 'lessons' &&
             section !== 'practice' && (
-              <main className={section === 'mine' ? 'page wide' : 'page'}>
+              <main
+                className={
+                  section === 'mine' || section === 'everyday-french' ? 'page wide' : 'page'
+                }
+              >
                 {section === 'home' && missedPath && (
                   <Note tone="info" role="status">
                     <p>{t('unknownAddress', { path: missedPath })}</p>

@@ -5,11 +5,11 @@ import { defineMessages } from '@/shared/i18n';
    <lessons> / <mine> / <home> a link that opens that section. */
 export const tutorial = defineMessages({
   en: {
-    'everyday-french.title': 'Everyday French',
+    'everyday-french.title': 'Vocabulary',
     'everyday-french.summary': 'Real-life French topics from A0 to B2',
     'everyday-french.intro': 'This section is available when you’re studying French.',
     'everyday-french.step1':
-      'Open Everyday French and choose a topic (introductions, greetings and politeness, groceries, clothes shopping, museum and cinema, ordering and delivery, pharmacy, café, or flea market).',
+      'Open Vocabulary and choose a topic (introductions, greetings and politeness, groceries, clothes shopping, museum and cinema, ordering and delivery, pharmacy, café, or flea market).',
     'everyday-french.step2':
       'Flip any vocabulary card with the eye icon to check its translation, read the phrases and dialogues with audio, then practise with the three built-in exercises.',
     'verbs-section.title': 'Verbs',
@@ -303,11 +303,11 @@ export const tutorial = defineMessages({
       'New and improved features are on <b>What’s new</b>, bug fixes on <b>Bug fixes</b>. If you learn several languages, pick one under <b>Language</b>: you see its news and the news for every language.',
   },
   ru: {
-    'everyday-french.title': 'Французский на каждый день',
+    'everyday-french.title': 'Лексика',
     'everyday-french.summary': 'Темы из повседневной жизни от A0 до B2',
     'everyday-french.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'everyday-french.step1':
-      'Откройте раздел «Французский на каждый день» и выберите тему (знакомство, приветствия и вежливость, покупки продуктов, покупка одежды, музей и кино, заказы и доставка, аптека, кафе или блошиный рынок).',
+      'Откройте раздел «Лексика» и выберите тему (знакомство, приветствия и вежливость, покупки продуктов, покупка одежды, музей и кино, заказы и доставка, аптека, кафе или блошиный рынок).',
     'everyday-french.step2':
       'Переворачивайте карточки слов значком глаза, чтобы проверить перевод, читайте фразы и диалоги с озвучкой, затем потренируйтесь с помощью трёх встроенных упражнений.',
     'verbs-section.title': 'Глаголы',
@@ -606,11 +606,11 @@ export const tutorial = defineMessages({
       'Новые и улучшенные возможности — во вкладке <b>Что нового</b>, исправленные ошибки — во вкладке <b>Исправления ошибок</b>. Если вы изучаете несколько языков, выберите один в поле <b>Язык</b>: вы увидите его новости и новости для всех языков.',
   },
   fr: {
-    'everyday-french.title': 'Le français au quotidien',
+    'everyday-french.title': 'Vocabulaire',
     'everyday-french.summary': 'Des thèmes de la vie courante, de A0 à B2',
     'everyday-french.intro': 'Cette rubrique est disponible si vous apprenez le français.',
     'everyday-french.step1':
-      'Ouvrez « Le français au quotidien » et choisissez un thème (se présenter, salutations et politesse, faire les courses, acheter des vêtements, musée et cinéma, commandes et livraisons, pharmacie, café ou marché aux puces).',
+      'Ouvrez « Vocabulaire » et choisissez un thème (se présenter, salutations et politesse, faire les courses, acheter des vêtements, musée et cinéma, commandes et livraisons, pharmacie, café ou marché aux puces).',
     'everyday-french.step2':
       'Retournez n’importe quelle carte de vocabulaire avec l’icône d’œil pour vérifier sa traduction, lisez les expressions et les dialogues avec l’audio, puis entraînez-vous avec les trois exercices intégrés.',
     'verbs-section.title': 'Verbes',
@@ -913,11 +913,11 @@ export const tutorial = defineMessages({
       'Les fonctions nouvelles et améliorées sont dans <b>Quoi de neuf</b>, les corrections de bugs dans <b>Corrections de bugs</b>. Si vous apprenez plusieurs langues, choisissez-en une sous <b>Langue</b> : vous voyez ses nouveautés et celles qui concernent toutes les langues.',
   },
   de: {
-    'everyday-french.title': 'Französisch im Alltag',
+    'everyday-french.title': 'Wortschatz',
     'everyday-french.summary': 'Alltagsthemen auf Französisch von A0 bis B2',
     'everyday-french.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'everyday-french.step1':
-      'Öffne „Französisch im Alltag“ und wähle ein Thema (Vorstellen, Begrüßungen und Höflichkeit, Einkaufen, Kleidung kaufen, Museum und Kino, Bestellen und Liefern, Apotheke, Café oder Flohmarkt).',
+      'Öffne „Wortschatz“ und wähle ein Thema (Vorstellen, Begrüßungen und Höflichkeit, Einkaufen, Kleidung kaufen, Museum und Kino, Bestellen und Liefern, Apotheke, Café oder Flohmarkt).',
     'everyday-french.step2':
       'Drehe jede Wortkarte über das Augensymbol um, um ihre Übersetzung zu prüfen, lies die Wendungen und Dialoge mit Audio und übe dann mit den drei integrierten Übungen.',
     'verbs-section.title': 'Verben',
@@ -1219,11 +1219,11 @@ export const tutorial = defineMessages({
       'Neue und verbesserte Funktionen stehen unter <b>Was ist neu</b>, Fehlerbehebungen unter <b>Fehlerbehebungen</b>. Wenn du mehrere Sprachen lernst, wähle unter <b>Sprache</b> eine aus: Du siehst ihre Neuigkeiten und die für alle Sprachen.',
   },
   es: {
-    'everyday-french.title': 'Francés para el día a día',
+    'everyday-french.title': 'Vocabulario',
     'everyday-french.summary': 'Temas de la vida cotidiana de A0 a B2',
     'everyday-french.intro': 'Esta sección está disponible si estás aprendiendo francés.',
     'everyday-french.step1':
-      'Abre «Francés para el día a día» y elige un tema (presentaciones, saludos y cortesía, hacer la compra, comprar ropa, museo y cine, pedidos y entregas, farmacia, cafetería o mercadillo).',
+      'Abre «Vocabulario» y elige un tema (presentaciones, saludos y cortesía, hacer la compra, comprar ropa, museo y cine, pedidos y entregas, farmacia, cafetería o mercadillo).',
     'everyday-french.step2':
       'Gira cualquier tarjeta de vocabulario con el icono del ojo para comprobar su traducción, lee las frases y los diálogos con audio y practica después con los tres ejercicios integrados.',
     'verbs-section.title': 'Verbos',
@@ -1525,11 +1525,11 @@ export const tutorial = defineMessages({
       'Las funciones nuevas y mejoradas están en <b>Qué hay de nuevo</b>, y los errores corregidos, en <b>Errores corregidos</b>. Si aprendes varios idiomas, elige uno en <b>Idioma</b>: verás sus novedades y las de todos los idiomas.',
   },
   pt: {
-    'everyday-french.title': 'Francês do dia a dia',
+    'everyday-french.title': 'Vocabulário',
     'everyday-french.summary': 'Temas do dia a dia de A0 a B2',
     'everyday-french.intro': 'Esta secção está disponível se estiver a aprender francês.',
     'everyday-french.step1':
-      'Abra «Francês do dia a dia» e escolha um tema (apresentações, cumprimentos e cortesia, fazer compras, comprar roupa, museu e cinema, encomendas e entregas, farmácia, café ou feira de velharias).',
+      'Abra «Vocabulário» e escolha um tema (apresentações, cumprimentos e cortesia, fazer compras, comprar roupa, museu e cinema, encomendas e entregas, farmácia, café ou feira de velharias).',
     'everyday-french.step2':
       'Vire qualquer cartão de vocabulário com o ícone do olho para verificar a tradução, leia as expressões e os diálogos com áudio e pratique depois com os três exercícios integrados.',
     'verbs-section.title': 'Verbos',
@@ -1831,11 +1831,11 @@ export const tutorial = defineMessages({
       'As funcionalidades novas e melhoradas estão em <b>O que há de novo</b> e as correções de erros em <b>Correções de erros</b>. Se aprende várias línguas, escolha uma em <b>Língua</b>: vê as novidades dessa língua e as de todas as línguas.',
   },
   it: {
-    'everyday-french.title': 'Francese di tutti i giorni',
+    'everyday-french.title': 'Lessico',
     'everyday-french.summary': 'Temi di vita quotidiana da A0 a B2',
     'everyday-french.intro': 'Questa sezione è disponibile se stai studiando francese.',
     'everyday-french.step1':
-      'Apri «Francese di tutti i giorni» e scegli un tema (presentazioni, saluti e cortesia, fare la spesa, comprare vestiti, museo e cinema, ordini e consegne, farmacia, bar o mercatino delle pulci).',
+      'Apri «Lessico» e scegli un tema (presentazioni, saluti e cortesia, fare la spesa, comprare vestiti, museo e cinema, ordini e consegne, farmacia, bar o mercatino delle pulci).',
     'everyday-french.step2':
       'Gira qualsiasi scheda di vocabolario con l’icona dell’occhio per controllarne la traduzione, leggi le espressioni e i dialoghi con l’audio, poi esercitati con i tre esercizi integrati.',
     'verbs-section.title': 'Verbi',

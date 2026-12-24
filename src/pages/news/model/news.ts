@@ -52,6 +52,19 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'Everyday French is now simply called Vocabulary and shows four cards per row on wider screens.',
+          ru: 'Раздел «Французский на каждый день» теперь называется просто «Лексика» и показывает по четыре карточки в ряду на широких экранах.',
+          fr: '« Le français au quotidien » s’appelle désormais simplement « Vocabulaire » et affiche quatre cartes par ligne sur les écrans plus larges.',
+          de: '„Französisch im Alltag“ heißt jetzt einfach „Wortschatz“ und zeigt auf breiteren Bildschirmen vier Karten pro Zeile.',
+          es: '«Francés para el día a día» ahora se llama simplemente «Vocabulario» y muestra cuatro tarjetas por fila en pantallas más anchas.',
+          pt: '«Francês do dia a dia» chama-se agora simplesmente «Vocabulário» e mostra quatro cartões por linha em ecrãs mais largos.',
+          it: '«Francese di tutti i giorni» ora si chiama semplicemente «Lessico» e mostra quattro schede per riga sugli schermi più larghi.',
+        },
+      },
+      {
+        kind: 'better',
         text: {
           en: 'Crossword has moved off Home into its own Games section in the menu on the left, keeping Home focused on your daily round and homework.',
           ru: '«Кроссворд» переехал с Главной в отдельный раздел «Игры» в меню слева — на Главной теперь в центре внимания ваш ежедневный раунд и домашнее задание.',

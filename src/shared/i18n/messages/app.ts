@@ -3,7 +3,7 @@ import { defineMessages } from '../core';
 // The app shell: top bar, sections, the first screens and the next-lesson badge.
 export const app = defineMessages({
   en: {
-    'section.everyday-french': 'Everyday French',
+    'section.everyday-french': 'Vocabulary',
     'section.verbs': 'Verbs',
     everydayFrenchUnavailable: 'This section is available when you’re studying French.',
     'section.home': 'Home',
@@ -82,7 +82,7 @@ export const app = defineMessages({
     yourTime: '({written}, {time} your time)',
   },
   ru: {
-    'section.everyday-french': 'Французский на каждый день',
+    'section.everyday-french': 'Лексика',
     'section.verbs': 'Глаголы',
     everydayFrenchUnavailable: 'Этот раздел доступен, если вы изучаете французский.',
     'section.home': 'Главная',
@@ -163,7 +163,7 @@ export const app = defineMessages({
     yourTime: '({written}, у вас {time})',
   },
   fr: {
-    'section.everyday-french': 'Le français au quotidien',
+    'section.everyday-french': 'Vocabulaire',
     'section.verbs': 'Verbes',
     everydayFrenchUnavailable: 'Cette rubrique est disponible si vous apprenez le français.',
     'section.home': 'Accueil',
@@ -244,7 +244,7 @@ export const app = defineMessages({
     yourTime: '({written}, {time} chez vous)',
   },
   de: {
-    'section.everyday-french': 'Französisch im Alltag',
+    'section.everyday-french': 'Wortschatz',
     'section.verbs': 'Verben',
     everydayFrenchUnavailable: 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'section.home': 'Startseite',
@@ -324,7 +324,7 @@ export const app = defineMessages({
     yourTime: '({written}, bei dir {time})',
   },
   es: {
-    'section.everyday-french': 'Francés para el día a día',
+    'section.everyday-french': 'Vocabulario',
     'section.verbs': 'Verbos',
     everydayFrenchUnavailable: 'Esta sección está disponible si estás aprendiendo francés.',
     'section.home': 'Inicio',
@@ -404,7 +404,7 @@ export const app = defineMessages({
     yourTime: '({written}, {time} en tu zona horaria)',
   },
   pt: {
-    'section.everyday-french': 'Francês do dia a dia',
+    'section.everyday-french': 'Vocabulário',
     'section.verbs': 'Verbos',
     everydayFrenchUnavailable: 'Esta secção está disponível se estiver a aprender francês.',
     'section.home': 'Início',
@@ -484,7 +484,7 @@ export const app = defineMessages({
     yourTime: '({written}, {time} no seu fuso horário)',
   },
   it: {
-    'section.everyday-french': 'Francese di tutti i giorni',
+    'section.everyday-french': 'Lessico',
     'section.verbs': 'Verbi',
     everydayFrenchUnavailable: 'Questa sezione è disponibile se stai studiando francese.',
     'section.home': 'Home',
