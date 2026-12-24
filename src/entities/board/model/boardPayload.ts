@@ -38,9 +38,6 @@ const isBoardElement = (element: unknown): element is ExcalidrawElement => {
     case 'diamond':
     case 'ellipse':
     case 'frame':
-    case 'magicframe':
-    case 'embeddable':
-    case 'iframe':
       return true;
     default:
       return false;

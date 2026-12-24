@@ -244,6 +244,7 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
       theme={dark ? 'dark' : 'light'}
       isCollaborating={isCollaborating}
       initialData={initialData ? { ...initialData, scrollToContent: true } : null}
+      validateEmbeddable={false}
       UIOptions={{ canvasActions: { loadScene: false, saveToActiveFile: false } }}
       excalidrawAPI={(instance: ExcalidrawImperativeAPI) => {
         api.current = instance;

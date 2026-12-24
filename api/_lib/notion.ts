@@ -23,6 +23,15 @@ const MAX_TEXT_RUN = 2000;
 const MAX_ROWS = 500;
 
 export const NOTION_ID = /^notion-([0-9a-f]{32})$/;
+const RAW_NOTION_ID = /^[0-9a-f]{32}$/;
+
+const requireNotionId = (id: string): string => {
+  if (!RAW_NOTION_ID.test(id)) {
+    throw new NotionError(400, 'bad_id');
+  }
+
+  return encodeURIComponent(id);
+};
 
 // Ends up as the error code the app translates (notion_not_shared and so on).
 export class NotionError extends HttpError {}
@@ -338,10 +347,11 @@ const tidy = (lines: string[]) =>
     .trim();
 
 export const readNotion = async (id: string): Promise<{ title: string; text: string }> => {
+  const safeId = requireNotionId(id);
   const reader = new Reader();
 
   try {
-    const { title } = normalizePage(await notion(`/pages/${id}`));
+    const { title } = normalizePage(await notion(`/pages/${safeId}`));
 
     return { title, text: tidy(await reader.lines(await children(id), 0)) };
   } catch (error) {
@@ -353,7 +363,7 @@ export const readNotion = async (id: string): Promise<{ title: string; text: str
     }
 
     try {
-      const database = await notion(`/databases/${id}`);
+      const database = await notion(`/databases/${safeId}`);
 
       return { title: plain(database.title), text: tidy(await reader.database(id, 0)) };
     } catch (databaseError) {
@@ -385,6 +395,7 @@ export const insertIntoNotionLesson = async (
   target: LessonTarget,
   text: string
 ): Promise<boolean> => {
+  requireNotionId(id);
   const blocks = text
     .trim()
     .split('\n')
@@ -462,6 +473,7 @@ export const insertIntoNotionLesson = async (
 
 // Adds a new lesson (its heading and lines) at the end of a Notion page, or as a row of a lesson database.
 export const appendToNotion = async (id: string, text: string): Promise<void> => {
+  const safeId = requireNotionId(id);
   const lines = text.split('\n').map((line) => line.trimEnd());
   const headingIndex = lines.findIndex((line) => line.trim());
   const heading = lines[headingIndex]?.trim() ?? '';
@@ -472,7 +484,7 @@ export const appendToNotion = async (id: string, text: string): Promise<void> =>
     const blocks = [paragraph(heading, 'heading_2'), ...body.map((line) => paragraph(line))];
 
     for (let start = 0; start < blocks.length; start += BLOCKS_PER_REQUEST) {
-      await notion(`/blocks/${id}/children`, {
+      await notion(`/blocks/${safeId}/children`, {
         method: 'PATCH',
         ignoreResponse: true,
         body: { children: blocks.slice(start, start + BLOCKS_PER_REQUEST) },
@@ -483,7 +495,7 @@ export const appendToNotion = async (id: string, text: string): Promise<void> =>
       throw error;
     }
 
-    const database = await notion(`/databases/${id}`);
+    const database = await notion(`/databases/${safeId}`);
     const titleName = Object.entries(asFields(database.properties)).find(
       ([, property]) => asFields(property).type === 'title'
     )?.[0];

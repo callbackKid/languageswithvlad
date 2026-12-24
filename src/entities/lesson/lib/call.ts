@@ -51,7 +51,8 @@ export const findCall = (text: string): CallLink | null => {
       const position = match.index ?? 0;
 
       if (!newest || position > newest.position) {
-        newest = { url: match[0].replace(/[.,;]+$/, ''), kind, position };
+        const cleanUrl = match[0].replace(/[.,;]+$/, '').replace(/^http:\/\//i, 'https://');
+        newest = { url: cleanUrl, kind, position };
       }
     }
   }
@@ -72,6 +73,10 @@ export const findCall = (text: string): CallLink | null => {
  * beside it. Google Meet refuses to load inside other sites, so this is as close as it gets.
  */
 export const openCallWindow = (url: string, layout: 'small' | 'half' = 'small'): boolean => {
+  if (!url.startsWith('https://')) {
+    return false;
+  }
+
   const screen = window.screen;
   // "half": a tall window over the right half of the screen, the closest a page can get to
   // the browser's own split view (which no website can open by itself)
@@ -84,6 +89,10 @@ export const openCallWindow = (url: string, layout: 'small' | 'half' = 'small'):
     'cahier-call',
     `popup,width=${width},height=${height},left=${left},top=${top}`
   );
+
+  if (opened) {
+    opened.opener = null;
+  }
 
   return !!opened;
 };

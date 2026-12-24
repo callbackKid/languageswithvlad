@@ -1,6 +1,6 @@
 import { type FC, useActionState } from 'react';
 
-import { api } from '@/shared/api';
+import { api, ApiError } from '@/shared/api';
 import { forgetTeacherCode, saveTeacherCode, useTeacher } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
 import { Button, FormField, Input, Note, SubmitButton } from '@/shared/ui/controls';
@@ -8,7 +8,11 @@ import { Button, FormField, Input, Note, SubmitButton } from '@/shared/ui/contro
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
-type TeacherError = 'wrong' | 'offline' | null;
+type TeacherError =
+  | { kind: 'wrong' }
+  | { kind: 'offline' }
+  | { kind: 'api'; message: string }
+  | null;
 
 const TeacherCard: FC = () => {
   const { t } = useTranslation(settingsText);
@@ -31,9 +35,13 @@ const TeacherCard: FC = () => {
           return null;
         }
 
-        return 'wrong';
-      } catch {
-        return 'offline';
+        return { kind: 'wrong' };
+      } catch (failure) {
+        if (failure instanceof ApiError) {
+          return { kind: 'api', message: failure.message };
+        }
+
+        return { kind: 'offline' };
       }
     },
     null
@@ -45,10 +53,12 @@ const TeacherCard: FC = () => {
 
   let errorMessage: string | null = null;
 
-  if (error === 'wrong') {
+  if (error?.kind === 'wrong') {
     errorMessage = t('teacherWrong');
-  } else if (error === 'offline') {
+  } else if (error?.kind === 'offline') {
     errorMessage = commonText.t('offline');
+  } else if (error?.kind === 'api') {
+    errorMessage = error.message;
   }
 
   return (

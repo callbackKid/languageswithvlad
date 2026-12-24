@@ -8,6 +8,56 @@ import { NOTION_ID, readNotion } from './_lib/notion.js';
 const GOOGLE_EXPORT_TIMEOUT_MS = 15_000;
 // Generous limit per visitor per 10-minute window (covers 1-minute lesson-mode syncs).
 const DOC_RATE_LIMIT = 60;
+// Cap upstream Google Docs plain-text export size before buffering into serverless memory.
+const MAX_GOOGLE_DOC_BYTES = 2 * 1024 * 1024;
+
+const readCappedText = async (upstream: Response, maxBytes: number): Promise<string | null> => {
+  const declared = Number(upstream.headers.get('content-length') || 0);
+
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    return null;
+  }
+
+  if (!upstream.body) {
+    return '';
+  }
+
+  const reader = upstream.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+
+      if (done) {
+        break;
+      }
+
+      total += value.byteLength;
+
+      if (total > maxBytes) {
+        await reader.cancel();
+
+        return null;
+      }
+
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const merged = new Uint8Array(total);
+  let offset = 0;
+
+  for (const chunk of chunks) {
+    merged.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  return new TextDecoder('utf-8').decode(merged);
+};
 
 // Reads a Google Doc shared as "Anyone with the link can view", or a Notion page, as plain text.
 const handler = async (request: VercelRequest, response: VercelResponse) => {
@@ -16,6 +66,8 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
 
     return response.status(405).json({ error: 'method' });
   }
+
+  response.setHeader('Cache-Control', 'no-store');
 
   try {
     // the class code guards the lessons too: with Notion connected, this reads private pages
@@ -27,7 +79,6 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     }
 
     const id = typeof request.query.id === 'string' ? request.query.id : '';
-    response.setHeader('Cache-Control', 'no-store');
     const notionId = id.match(NOTION_ID)?.[1];
 
     if (notionId) {
@@ -59,7 +110,13 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         return response.status(403).json({ error: 'not_shared' });
       }
 
-      const text = (await googleResponse.text()).replace(/^\uFEFF/, '');
+      const rawText = await readCappedText(googleResponse, MAX_GOOGLE_DOC_BYTES);
+
+      if (rawText === null) {
+        return response.status(413).json({ error: 'too_long' });
+      }
+
+      const text = rawText.replace(/^\uFEFF/, '');
       const disposition = googleResponse.headers.get('content-disposition') || '';
       const match =
         disposition.match(/filename\*=UTF-8''([^;]+)/i) || disposition.match(/filename="([^"]+)"/i);

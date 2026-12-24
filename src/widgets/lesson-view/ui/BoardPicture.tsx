@@ -28,6 +28,29 @@ const BoardPicture: FC<BoardPictureProps> = ({ boardKey, board, dark, label }) =
     let alive = true;
     let imageUrl: string | undefined;
 
+    const showBlob = async (blob: Blob): Promise<boolean> => {
+      const image = new Image();
+      image.alt = label;
+      image.decoding = 'async';
+      imageUrl = URL.createObjectURL(blob);
+      image.src = imageUrl;
+
+      try {
+        await image.decode();
+
+        if (alive) {
+          element.replaceChildren(image);
+        }
+
+        return true;
+      } catch {
+        URL.revokeObjectURL(imageUrl);
+        imageUrl = undefined;
+
+        return false;
+      }
+    };
+
     const show = async () => {
       const scene = JSON.stringify(board);
       const revision = await getBoardRevision(scene);
@@ -37,55 +60,35 @@ const BoardPicture: FC<BoardPictureProps> = ({ boardKey, board, dark, label }) =
         return;
       }
 
-      if (cached) {
-        const image = new Image();
-        image.alt = label;
-        image.decoding = 'async';
-        imageUrl = URL.createObjectURL(cached);
-        image.src = imageUrl;
-
-        try {
-          await image.decode();
-
-          if (alive) {
-            element.replaceChildren(image);
-          }
-
-          return;
-        } catch {
-          URL.revokeObjectURL(imageUrl);
-          imageUrl = undefined;
-        }
+      if (cached && (await showBlob(cached))) {
+        return;
       }
 
       if (!alive) {
         return;
       }
 
-      const { exportToSvg } = await import('@excalidraw/excalidraw');
+      const { exportToBlob } = await import('@excalidraw/excalidraw');
 
       if (!alive) {
         return;
       }
 
-      const svg = await exportToSvg({
+      const blob = await exportToBlob({
         elements: visibleBoardElements(board.elements),
         files: board.files,
         appState: { exportBackground: true, exportWithDarkMode: dark },
+        mimeType: 'image/png',
       });
 
       if (!alive) {
         return;
       }
 
-      svg.setAttribute('role', 'img');
-      svg.setAttribute('aria-label', label);
-      element.replaceChildren(svg);
+      await showBlob(blob);
 
       if (revision) {
-        const markup = new XMLSerializer().serializeToString(svg);
-        const image = new Blob([markup], { type: 'image/svg+xml' });
-        void writeBoardPreview(boardKey, scene, revision, dark, image);
+        void writeBoardPreview(boardKey, scene, revision, dark, blob);
       }
     };
 

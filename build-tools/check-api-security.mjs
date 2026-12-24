@@ -255,10 +255,10 @@ const checkHandler = (source) => {
     }
 
     if (
-      file === 'api/health.ts' &&
+      (file === 'api/health.ts' || file === 'api/doc.ts') &&
       !matches(preamble.shift(), "response.setHeader('Cache-Control', 'no-store');")
     ) {
-      report(handler, 'Disable caching for access and teacher status.');
+      report(handler, 'Disable caching before auth and rate-limit checks.');
     }
   }
 
