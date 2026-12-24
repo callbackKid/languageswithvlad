@@ -5,6 +5,7 @@ import {
   type FC,
   useCallback,
   useEffect,
+  useOptimistic,
   useRef,
   useState,
   useTransition,
@@ -24,6 +25,7 @@ import {
   Input,
   Note,
   Segmented,
+  SubmitButton,
   Textarea,
 } from '@/shared/ui/controls';
 
@@ -85,11 +87,10 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
     ...asDraft(load(DRAFT_KEY)),
   }));
   const [pictures, setPictures] = useState<Picture[]>([]);
-  const [state, setState] = useState<'sent' | 'error'>('error');
-  const [showResult, setShowResult] = useState(false);
+  const [isSent, setSent] = useState(false);
   const [error, setError] = useState('');
+  const [shownError, setShownError] = useOptimistic(error);
   const [isShrinking, startShrinking] = useTransition();
-  const [isSending, startSending] = useTransition();
 
   const update = (changes: Partial<Draft>) => {
     const next = { ...draft, ...changes };
@@ -174,8 +175,8 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
   };
 
   const open = () => {
-    if (showResult) {
-      setShowResult(false);
+    if (isSent) {
+      setSent(false);
     }
 
     dialog.current?.showModal();
@@ -202,32 +203,29 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
     return () => element.removeEventListener('click', onBackdropClick);
   }, []);
 
-  const send = () => {
-    setError('');
-    startSending(async () => {
-      try {
-        await api.feedback({
-          kind: draft.kind,
-          message: draft.message,
-          contact: draft.contact,
-          images: pictures.map(({ mediaType, data }) => ({ mediaType, data })),
-          page: window.location.pathname,
-          docTitle,
-          browser: browserLine(),
-          sentAt: new Date().toLocaleString('en-GB', { timeZoneName: 'short' }),
-        });
-        pictures.forEach((picture) => URL.revokeObjectURL(picture.preview));
-        setPictures([]);
-        // the contact stays for next time; the message is done
-        update({ message: '' });
-        setState('sent');
-        setShowResult(true);
-      } catch (failure) {
-        setState('error');
-        setError(failure instanceof ApiError ? failure.message : t('sendFailed'));
-        setShowResult(true);
-      }
-    });
+  const send = async () => {
+    setShownError('');
+
+    try {
+      await api.feedback({
+        kind: draft.kind,
+        message: draft.message,
+        contact: draft.contact,
+        images: pictures.map(({ mediaType, data }) => ({ mediaType, data })),
+        page: window.location.pathname,
+        docTitle,
+        browser: browserLine(),
+        sentAt: new Date().toLocaleString('en-GB', { timeZoneName: 'short' }),
+      });
+      pictures.forEach((picture) => URL.revokeObjectURL(picture.preview));
+      setPictures([]);
+      // the contact stays for next time; the message is done
+      update({ message: '' });
+      setError('');
+      setSent(true);
+    } catch (failure) {
+      setError(failure instanceof ApiError ? failure.message : t('sendFailed'));
+    }
   };
 
   const onPaste = (event: ClipboardEvent) => {
@@ -257,7 +255,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
         onDragOver={(event) => event.preventDefault()}
         onDrop={onDrop}
       >
-        {showResult && state === 'sent' ? (
+        {isSent ? (
           <div className={styles.body}>
             <h2 id="report-title">{t('thanks')}</h2>
             <p>{t('sent')}</p>
@@ -265,7 +263,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
               <Button variant="primary" onClick={close}>
                 {tc('close')}
               </Button>
-              <Button variant="ghost" onClick={() => setShowResult(false)}>
+              <Button variant="ghost" onClick={() => setSent(false)}>
                 {t('writeAnother')}
               </Button>
             </div>
@@ -341,20 +339,20 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
 
             <p className={`hint ${styles.privacy}`}>{t('privacy')}</p>
 
-            {error && (
+            {shownError && (
               <Note tone="err" role="alert">
-                <p>{error}</p>
+                <p>{shownError}</p>
               </Note>
             )}
 
             <div className="row-actions">
-              <Button
-                type="submit"
+              <SubmitButton
                 variant="primary"
-                disabled={isSending || isShrinking || !draft.message.trim()}
+                disabled={isShrinking || !draft.message.trim()}
+                pendingChildren={t('sending')}
               >
-                {isSending ? t('sending') : t('send')}
-              </Button>
+                {t('send')}
+              </SubmitButton>
               <Button variant="ghost" onClick={close}>
                 {tc('cancel')}
               </Button>

@@ -3,7 +3,7 @@ import { type FC, useActionState } from 'react';
 import { api } from '@/shared/api';
 import { forgetTeacherCode, saveTeacherCode, useTeacher } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
-import { Button, FormField, Input, Note } from '@/shared/ui/controls';
+import { Button, FormField, Input, Note, SubmitButton } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
@@ -15,7 +15,7 @@ const TeacherCard: FC = () => {
   const commonText = useTranslation(common);
   const { available, isTeacher } = useTeacher();
 
-  const [error, submitAction, isPending] = useActionState<TeacherError, FormData>(
+  const [error, submitAction] = useActionState<TeacherError, FormData>(
     async (_previous, formData) => {
       const value = formData.get('code');
       const entered = typeof value === 'string' ? value.trim() : '';
@@ -68,9 +68,7 @@ const TeacherCard: FC = () => {
             <Input type="password" name="code" required autoComplete="off" />
           </FormField>
           <div className="row-actions">
-            <Button type="submit" variant="primary" disabled={isPending}>
-              {t('teacherTurnOn')}
-            </Button>
+            <SubmitButton variant="primary">{t('teacherTurnOn')}</SubmitButton>
           </div>
         </form>
       )}

@@ -8,5 +8,6 @@ export { default as Note } from './Note';
 export { default as Segmented } from './Segmented';
 export { default as Select } from './Select';
 export { default as Spinner } from './Spinner';
+export { default as SubmitButton } from './SubmitButton';
 export { default as Tabs, Tab, TabList, TabPanel } from './Tabs';
 export { default as Textarea } from './Textarea';

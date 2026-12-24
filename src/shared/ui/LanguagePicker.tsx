@@ -1,4 +1,4 @@
-import { type FC, useId, useState, useTransition } from 'react';
+import { type FC, useId, useOptimistic, useState, useTransition } from 'react';
 
 import {
   UI_LANGUAGES,
@@ -29,6 +29,7 @@ const LanguagePicker: FC<LanguagePickerProps> = ({
   const { t, language } = useTranslation(app);
   const commonText = useTranslation(common);
   const errorId = useId();
+  const [optimisticLanguage, setOptimisticLanguage] = useOptimistic(language);
   const [isPending, startTransition] = useTransition();
   const [hasError, setHasError] = useState(false);
 
@@ -39,6 +40,8 @@ const LanguagePicker: FC<LanguagePickerProps> = ({
 
     setHasError(false);
     startTransition(async () => {
+      setOptimisticLanguage(value);
+
       try {
         const ok = await setUiLanguage(value);
         setHasError(!ok);
@@ -53,7 +56,7 @@ const LanguagePicker: FC<LanguagePickerProps> = ({
       <Select
         id={id}
         className={className}
-        value={language}
+        value={optimisticLanguage}
         disabled={isPending}
         aria-label={t('interfaceLanguage')}
         aria-describedby={hasError ? errorId : undefined}
