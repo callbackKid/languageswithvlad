@@ -3,7 +3,7 @@ import { type FC, useState } from 'react';
 import { api } from '@/shared/api';
 import { forgetTeacherCode, saveTeacherCode, useTeacher } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
-import { Button, Input } from '@/shared/ui/controls';
+import { Button, FormField, Input, Note } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
@@ -11,10 +11,13 @@ import styles from './Settings.module.css';
 const TeacherCard: FC = () => {
   const { t } = useTranslation(settingsText);
   const commonText = useTranslation(common);
+
   const { available, isTeacher } = useTeacher();
+
   const [code, setCode] = useState('');
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
   if (!available) {
     return null;
   }
@@ -54,15 +57,14 @@ const TeacherCard: FC = () => {
             void turnOn();
           }}
         >
-          <label className="form-field">
-            <span>{t('teacherCode')}</span>
+          <FormField label={t('teacherCode')}>
             <Input
               type="password"
               value={code}
               onChange={(event) => setCode(event.target.value)}
               autoComplete="off"
             />
-          </label>
+          </FormField>
           <div className="row-actions">
             <Button type="submit" variant="primary" disabled={!code.trim() || checking}>
               {t('teacherTurnOn')}
@@ -71,9 +73,9 @@ const TeacherCard: FC = () => {
         </form>
       )}
       {error && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
-        </div>
+        </Note>
       )}
     </section>
   );

@@ -6,6 +6,7 @@ import { LookUpWord } from '@/features/look-up-word';
 import { isStudied, useSettings } from '@/shared/config';
 import { learning, pages, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
+import { Note } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 import { WordsTab } from '@/widgets/word-list';
 
@@ -47,7 +48,7 @@ const MyWords: FC<MyWordsProps> = ({ hasClaude }) => {
       </PageHead>
       {hasClaude && <LookUpWord />}
       {hidden.length > 0 && (
-        <div className="note info">
+        <Note tone="info">
           <p>
             {rich(
               'myWordsHidden',
@@ -64,7 +65,7 @@ const MyWords: FC<MyWordsProps> = ({ hasClaude }) => {
               { count: hidden.length, languages: hiddenLanguages }
             )}
           </p>
-        </div>
+        </Note>
       )}
       {words.length ? (
         <section className="panel solo">

@@ -4,6 +4,7 @@ import { type Word, getProgress } from '@/entities/word';
 import { api } from '@/shared/api';
 import { getSettings, translationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
+import { Note } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 
 import { makeExerciseText } from '../i18n/makeExercise';
@@ -34,9 +35,9 @@ const GroupExercise: FC<GroupExerciseProps> = ({ words, name, onClose }) => {
           onClose={onClose}
           closeLabel={commonText.t('backToWords')}
         />
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{t('groupTooFew', { count: MIN_GROUP_WORDS })}</p>
-        </div>
+        </Note>
       </div>
     );
   }

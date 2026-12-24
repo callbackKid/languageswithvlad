@@ -5,7 +5,7 @@ import { common, paper, translator, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { asObjectText } from '@/shared/lib/json';
 import { extractPages, pdfPageCount } from '@/shared/lib/pdf';
-import { Button, Input, Textarea } from '@/shared/ui/controls';
+import { Button, Checkbox, FileButton, Input, Textarea } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
 import styles from './BookImport.module.css';
@@ -121,57 +121,40 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
             <fieldset className={styles['book-parts']}>
               <legend>{t('takeFromPage')}</legend>
               {BOOK_PARTS.map((part) => (
-                <label key={part} className="check">
-                  <Input
-                    type="checkbox"
-                    checked={parts.includes(part)}
-                    onChange={(event) =>
-                      setParts(
-                        event.target.checked
-                          ? BOOK_PARTS.filter((kept) => kept === part || parts.includes(kept))
-                          : parts.filter((kept) => kept !== part)
-                      )
-                    }
-                  />
+                <Checkbox
+                  key={part}
+                  className="check"
+                  checked={parts.includes(part)}
+                  onChange={(checked) =>
+                    setParts(
+                      checked
+                        ? BOOK_PARTS.filter((kept) => kept === part || parts.includes(kept))
+                        : parts.filter((kept) => kept !== part)
+                    )
+                  }
+                >
                   {t(`part.${part}`)}
-                </label>
+                </Checkbox>
               ))}
               {!parts.length && <span className="hint">{t('pickPart')}</span>}
             </fieldset>
           )}
           {(step === 'idle' || step === 'done') && parts.length > 0 && (
             <div className="row-actions">
-              <label className="btn">
+              <FileButton accept="image/*" multiple onFiles={(files) => void readPhotos(files)}>
                 {t('choosePhotos')}
-                <Input
-                  type="file"
-                  accept="image/*"
-                  multiple
-                  hidden
-                  onChange={(event) => {
-                    const files = Array.from(event.target.files || []);
-                    event.target.value = '';
-                    if (files.length) {
-                      void readPhotos(files);
-                    }
-                  }}
-                />
-              </label>
-              <label className="btn">
+              </FileButton>
+              <FileButton
+                accept="application/pdf"
+                onFiles={(files) => {
+                  const file = files[0];
+                  if (file) {
+                    void openPdf(file);
+                  }
+                }}
+              >
                 {pdf ? t('anotherPdf') : t('choosePdf')}
-                <Input
-                  type="file"
-                  accept="application/pdf"
-                  hidden
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    event.target.value = '';
-                    if (file) {
-                      void openPdf(file);
-                    }
-                  }}
-                />
-              </label>
+              </FileButton>
             </div>
           )}
           {pdf && step === 'idle' && (

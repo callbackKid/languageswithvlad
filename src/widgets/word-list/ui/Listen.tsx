@@ -5,7 +5,7 @@ import { useTranslationLanguage } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { speakAndWait, stopSpeaking, unlockSpeech } from '@/shared/lib/speech';
 import { shuffle } from '@/shared/lib/util';
-import { Button, Input } from '@/shared/ui/controls';
+import { Button, Checkbox, Segmented } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 
 import { type ListenPause, LISTEN_PAUSES, readListenPause, saveListenPause } from '../model/listen';
@@ -91,7 +91,7 @@ const Listen: FC<ListenProps> = ({ words, onClose }) => {
       <span className="hint" id="listen-pause-label">
         {t('listenPause')}
       </span>
-      <span className="seg" role="group" aria-labelledby="listen-pause-label">
+      <Segmented labelledBy="listen-pause-label">
         {LISTEN_PAUSES.map((option) => (
           <Button
             variant="unstyled"
@@ -102,11 +102,10 @@ const Listen: FC<ListenProps> = ({ words, onClose }) => {
             {t('seconds', { count: option })}
           </Button>
         ))}
-      </span>
-      <label className="check">
-        <Input type="checkbox" checked={isShuffled} onChange={toggleShuffle} />
+      </Segmented>
+      <Checkbox className="check" checked={isShuffled} onChange={toggleShuffle}>
         {t('shuffle')}
-      </label>
+      </Checkbox>
     </div>
   );
 

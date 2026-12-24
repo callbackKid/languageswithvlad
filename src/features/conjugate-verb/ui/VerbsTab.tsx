@@ -17,7 +17,7 @@ import { type Tense, COMPOUND_PAST, TENSES_BY_LANGUAGE } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { load, save } from '@/shared/lib/storage';
 import { isOneOf } from '@/shared/lib/util';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
 import { useVerbConjugations } from '../model/useVerbConjugations';
@@ -185,12 +185,12 @@ const VerbsTab: FC<VerbsTabProps> = ({
         </WaitingFact>
       )}
       {request?.state === 'unavailable' && (
-        <p className="note err" role="alert">
-          {commonText.t('needsClaude')}
-        </p>
+        <Note tone="err" role="alert">
+          <p>{commonText.t('needsClaude')}</p>
+        </Note>
       )}
       {request?.state === 'error' && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>
             {request.error instanceof ApiError ? request.error.message : commonText.t('unreadable')}
           </p>
@@ -203,7 +203,7 @@ const VerbsTab: FC<VerbsTabProps> = ({
           >
             {commonText.t('tryAgain')}
           </Button>
-        </div>
+        </Note>
       )}
 
       {shownConjugation && (

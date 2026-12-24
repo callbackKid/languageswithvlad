@@ -3,7 +3,7 @@ import { type FC, useState } from 'react';
 import { type Analysis } from '@/entities/lesson';
 import { type Language, useTranslationLanguage } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
-import { Button } from '@/shared/ui/controls';
+import { Button, Segmented } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
 import { WordsTab } from '@/widgets/word-list';
@@ -38,7 +38,7 @@ const TrueFalse: FC<TrueFalseProps> = ({ statements, language }) => {
                 {statement.text} <Speak text={statement.text} language={language} />
               </p>
               {answer === undefined ? (
-                <div className="seg" role="group" aria-label={t('trueFalseTitle')}>
+                <Segmented label={t('trueFalseTitle')}>
                   {[true, false].map((choice) => (
                     <Button
                       variant="unstyled"
@@ -48,7 +48,7 @@ const TrueFalse: FC<TrueFalseProps> = ({ statements, language }) => {
                       {choice ? t('isTrue') : t('isFalse')}
                     </Button>
                   ))}
-                </div>
+                </Segmented>
               ) : (
                 <p className={'feedback ' + (isRight ? 'ok' : 'bad')}>
                   {isRight ? t('answerRight') : t('answerWrong')}{' '}

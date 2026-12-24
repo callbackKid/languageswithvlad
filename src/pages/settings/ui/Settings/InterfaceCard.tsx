@@ -2,7 +2,7 @@ import { type FC, useState } from 'react';
 
 import { THEMES, updateSettings, useSettings } from '@/shared/config';
 import { UI_LANGUAGES, useTranslation } from '@/shared/i18n';
-import { Button, Select } from '@/shared/ui/controls';
+import { Button, Segmented, Select } from '@/shared/ui/controls';
 import LanguagePicker from '@/shared/ui/LanguagePicker';
 
 import { settingsText } from '../../i18n/settings';
@@ -58,7 +58,7 @@ const InterfaceCard: FC = () => {
       </small>
       <div className={styles.row}>
         <span className={styles.label}>{t('theme')}</span>
-        <div className="seg" role="group" aria-label={t('theme')}>
+        <Segmented label={t('theme')}>
           {THEMES.map((theme) => (
             <Button
               variant="unstyled"
@@ -69,7 +69,7 @@ const InterfaceCard: FC = () => {
               {t(`theme.${theme}`)}
             </Button>
           ))}
-        </div>
+        </Segmented>
       </div>
     </section>
   );

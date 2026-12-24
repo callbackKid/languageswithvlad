@@ -4,7 +4,7 @@ import { findCall, openCallWindow } from '@/entities/lesson';
 import { getSettings } from '@/shared/config';
 import { call, useTranslation } from '@/shared/i18n';
 import { loadText, save } from '@/shared/lib/storage';
-import { Button, Input } from '@/shared/ui/controls';
+import { Button, Input, Note } from '@/shared/ui/controls';
 
 import styles from './CallBar.module.css';
 
@@ -145,9 +145,9 @@ const CallBar: FC<CallBarProps> = ({ docText, zoomReady, hasJitsi, joined, onJoi
       {link?.kind === 'zoom' && newTab(t('openInZoom'), zoomTooltip)}
       {!link && !hasJitsi && <p className="hint">{t('noCall')}</p>}
       {isBlocked && (
-        <div className={`note warn ${styles['call-bar-note']}`} role="alert">
+        <Note tone="warn" className={styles['call-bar-note']} role="alert">
           <p>{t('popupBlocked')}</p>
-        </div>
+        </Note>
       )}
     </div>
   );

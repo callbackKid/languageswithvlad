@@ -2,7 +2,7 @@ import { type FC, useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
 import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
-import { Button, Input } from '@/shared/ui/controls';
+import { Button, Checkbox, Input } from '@/shared/ui/controls';
 
 import { levelTest } from '../i18n/levelTest';
 import { formatDiagnosticReport } from '../model/evaluate';
@@ -61,14 +61,13 @@ const CombinedReportPanel: FC<CombinedReportPanelProps> = ({
         </Button>
       </div>
       {hasAnyMissed && (
-        <label className={styles['include-check']}>
-          <Input
-            type="checkbox"
-            checked={hasMistakesIncluded}
-            onChange={(event) => setHasMistakesIncluded(event.target.checked)}
-          />
+        <Checkbox
+          className={styles['include-check']}
+          checked={hasMistakesIncluded}
+          onChange={setHasMistakesIncluded}
+        >
           <span>{t('includeMistakesLabel')}</span>
-        </label>
+        </Checkbox>
       )}
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scrollable report preview needs keyboard focus (axe scrollable-region-focusable) */}
       <pre className={styles['report-preview']} tabIndex={0}>

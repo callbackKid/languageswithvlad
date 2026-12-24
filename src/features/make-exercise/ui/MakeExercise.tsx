@@ -12,7 +12,7 @@ import {
 import { common, translator, useTranslation } from '@/shared/i18n';
 import { asObject } from '@/shared/lib/json';
 import { loadChecked, save } from '@/shared/lib/storage';
-import { Button, Input, Select } from '@/shared/ui/controls';
+import { Button, Checkbox, FormField, Input, Note, Segmented, Select } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
 import { makeExerciseText } from '../i18n/makeExercise';
@@ -86,8 +86,7 @@ const MakeExercise: FC<MakeExerciseProps> = ({ language, words, lessonNumber }) 
       <form className={styles['make-exercise']} action={make}>
         <fieldset className={styles['make-exercise-what']}>
           <legend>{t('practise')}</legend>
-          <label className="form-field">
-            <span>{t('grammar')}</span>
+          <FormField label={t('grammar')}>
             <Input
               type="text"
               lang={language}
@@ -96,21 +95,20 @@ const MakeExercise: FC<MakeExerciseProps> = ({ language, words, lessonNumber }) 
               placeholder={t('grammarPlaceholder')}
               onChange={(event) => setGrammar(event.target.value)}
             />
-          </label>
-          <label className="check">
-            <Input
-              type="checkbox"
-              checked={useWords}
-              disabled={!words.length}
-              onChange={(event) => setUseWords(event.target.checked)}
-            />
+          </FormField>
+          <Checkbox
+            className="check"
+            checked={useWords}
+            disabled={!words.length}
+            onChange={setUseWords}
+          >
             {words.length && lessonNumber !== null
               ? t('words', { n: lessonNumber, count: words.length })
               : t('noWords')}
-          </label>
+          </Checkbox>
         </fieldset>
         <div className={styles['make-exercise-row']}>
-          <div className="seg" role="group" aria-label={t('level')}>
+          <Segmented label={t('level')}>
             {LEVELS.map((candidate) => (
               <Button
                 variant="unstyled"
@@ -121,7 +119,7 @@ const MakeExercise: FC<MakeExerciseProps> = ({ language, words, lessonNumber }) 
                 {candidate}
               </Button>
             ))}
-          </div>
+          </Segmented>
           <label className={styles['make-exercise-count']}>
             <span>{t('count')}</span>
             <Select value={count} onChange={(event) => setCount(Number(event.target.value))}>
@@ -147,12 +145,12 @@ const MakeExercise: FC<MakeExerciseProps> = ({ language, words, lessonNumber }) 
       </form>
       {isMaking && <WaitingFact language={language}>{t('making', { count })}</WaitingFact>}
       {error !== null && !isMaking && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
           <Button disabled={!canMake} onClick={() => startTransition(() => make())}>
             {commonText.t('tryAgain')}
           </Button>
-        </div>
+        </Note>
       )}
     </>
   );

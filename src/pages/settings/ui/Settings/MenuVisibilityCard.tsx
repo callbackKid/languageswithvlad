@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { ALWAYS_SHOWN, SECTIONS, isStudied, updateSettings, useSettings } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
-import { Input } from '@/shared/ui/controls';
+import { Checkbox } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
@@ -32,15 +32,13 @@ const MenuVisibilityCard: FC = () => {
           const fixed = ALWAYS_SHOWN.includes(entry.id);
           return (
             <li key={entry.id}>
-              <label>
-                <Input
-                  type="checkbox"
-                  checked={fixed || !settings.hidden.includes(entry.id)}
-                  disabled={fixed}
-                  onChange={() => toggleSection(entry.id)}
-                />
+              <Checkbox
+                checked={fixed || !settings.hidden.includes(entry.id)}
+                disabled={fixed}
+                onChange={() => toggleSection(entry.id)}
+              >
                 {sectionNames.t(`section.${entry.id}`)}
-              </label>
+              </Checkbox>
             </li>
           );
         })}

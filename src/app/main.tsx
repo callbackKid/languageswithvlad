@@ -10,7 +10,7 @@ import { createRoot } from 'react-dom/client';
 import { setRemovedDoc } from '@/entities/lesson';
 import { setProgressDoc } from '@/entities/word';
 import { getUiStartupError, prepareUiLanguage } from '@/shared/i18n';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 
 import App from './App';
 import ErrorBoundary from './ErrorBoundary';
@@ -34,10 +34,10 @@ const start = async () => {
     const { somethingWrong, tryAgain } = getUiStartupError();
     appRoot.render(
       <main className="page">
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{somethingWrong}</p>
           <Button onClick={() => void start()}>{tryAgain}</Button>
-        </div>
+        </Note>
       </main>
     );
     return;

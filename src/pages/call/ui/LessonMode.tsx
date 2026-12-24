@@ -19,10 +19,9 @@ import { getSettings } from '@/shared/config';
 import { call, paper, talk, useTranslation } from '@/shared/i18n';
 import { dayKey } from '@/shared/lib/dates';
 import { loadText, save } from '@/shared/lib/storage';
-import { useTabs } from '@/shared/lib/useTabs';
-import { hash } from '@/shared/lib/util';
+import { hash, isOneOf } from '@/shared/lib/util';
 import CallCard from '@/shared/ui/CallCard';
-import { Button } from '@/shared/ui/controls';
+import { Button, Tab, TabList, TabPanel, Tabs } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 import { Discuss } from '@/widgets/discussion';
 
@@ -222,7 +221,6 @@ const LessonMode: FC<LessonModeProps> = ({
   const preparing = usePreparedLesson(earlier, bank, hasClaude);
   const newest = lessons[lessons.length - 1] ?? null;
   const [tab, setTab] = useState<CallTab>(readCallTab);
-  const { tabListProps, tabProps, panelProps } = useTabs(tab);
   // the call running in the page (Jitsi or Zoom); its video sits above the tabs, so a tab never closes it
   const [joined, setJoined] = useState<JoinedCall | null>(null);
   const chooseTab = (chosen: CallTab) => {
@@ -288,42 +286,43 @@ const LessonMode: FC<LessonModeProps> = ({
           )}
           {/* under the call, so switching never closes it; both tabs stay on the page, hidden in
               turn, so an exercise or a discussion question in progress isn't lost */}
-          <div
-            className={`tabs ${styles['call-tabs']}`}
-            {...tabListProps}
-            aria-label={t('callTabs')}
+          <Tabs
+            value={tab}
+            onChange={(next) => {
+              if (isOneOf(CALL_TABS, next)) {
+                chooseTab(next);
+              }
+            }}
           >
-            {CALL_TABS.map((id) => (
-              <Button
-                variant="unstyled"
-                key={id}
-                className="tab"
-                {...tabProps(id)}
-                onClick={() => chooseTab(id)}
-              >
-                {id === 'lesson' ? t('lessonTab') : t('activitiesTab')}
-              </Button>
-            ))}
-          </div>
-          <div className={styles['call-tab-panel']} {...panelProps('lesson')}>
-            {hasClaude && <MakeExerciseCard bank={bank} lesson={newest} />}
-            <WrittenHomeworkCard lesson={earlier} docId={docId} />
-            <LessonWordsCard bank={bank} lesson={newest} />
-            {hasClaude && newest && (
-              <BookCard docId={docId} lesson={newest} canWrite={!!target.docWriter} />
-            )}
-          </div>
-          <div className={styles['call-tab-panel']} {...panelProps('activities')}>
-            {!activity && (
-              <WarmUpCard
-                lesson={earlier}
-                preparing={preparing}
-                onStart={() => setActivity('warm-up')}
-              />
-            )}
-            {!activity && newest && <GameCard docId={docId} onStart={() => setActivity('game')} />}
-            <DiscussCard bank={bank} hasClaude={hasClaude} />
-          </div>
+            <TabList label={t('callTabs')} className={styles['call-tabs']}>
+              {CALL_TABS.map((id) => (
+                <Tab key={id} id={id}>
+                  {id === 'lesson' ? t('lessonTab') : t('activitiesTab')}
+                </Tab>
+              ))}
+            </TabList>
+            <TabPanel id="lesson" className={styles['call-tab-panel']} keepMounted>
+              {hasClaude && <MakeExerciseCard bank={bank} lesson={newest} />}
+              <WrittenHomeworkCard lesson={earlier} docId={docId} />
+              <LessonWordsCard bank={bank} lesson={newest} />
+              {hasClaude && newest && (
+                <BookCard docId={docId} lesson={newest} canWrite={!!target.docWriter} />
+              )}
+            </TabPanel>
+            <TabPanel id="activities" className={styles['call-tab-panel']} keepMounted>
+              {!activity && (
+                <WarmUpCard
+                  lesson={earlier}
+                  preparing={preparing}
+                  onStart={() => setActivity('warm-up')}
+                />
+              )}
+              {!activity && newest && (
+                <GameCard docId={docId} onStart={() => setActivity('game')} />
+              )}
+              <DiscussCard bank={bank} hasClaude={hasClaude} />
+            </TabPanel>
+          </Tabs>
         </div>
         <LessonNotesCard docId={docId} target={target} />
       </div>

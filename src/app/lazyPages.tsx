@@ -2,15 +2,15 @@ import { type ComponentType, type FC, lazy } from 'react';
 
 import { type Section, parsePath } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
-import { Button, Spinner } from '@/shared/ui/controls';
+import { Button, Note, Spinner } from '@/shared/ui/controls';
 
 const PageUnavailable: FC = () => {
   const { t } = useTranslation(common);
   return (
-    <div className="note err" role="alert">
+    <Note tone="err" role="alert">
       <p>{t('somethingWrong')}</p>
       <Button onClick={() => window.location.reload()}>{t('tryAgain')}</Button>
-    </div>
+    </Note>
   );
 };
 

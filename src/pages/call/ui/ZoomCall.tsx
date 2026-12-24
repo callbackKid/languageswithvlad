@@ -3,7 +3,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 import { api, ApiError } from '@/shared/api';
 import { type UiLanguage, call, getUiLanguage, translator, useTranslation } from '@/shared/i18n';
 import { asObject } from '@/shared/lib/json';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 
 import styles from './CallProviders.module.css';
 
@@ -89,9 +89,9 @@ const ZoomCall: FC<ZoomCallProps> = ({ meetingNumber, passcode, userName, onLeav
         </p>
       )}
       {state === 'error' && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
-        </div>
+        </Note>
       )}
       <div ref={root} className={styles['zoom-root']} />
       <Button variant="ghost" onClick={onLeave}>

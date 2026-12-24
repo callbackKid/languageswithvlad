@@ -9,7 +9,7 @@ import { common, paper, translator, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { isObject } from '@/shared/lib/json';
 import { loadChecked, save } from '@/shared/lib/storage';
-import { Button, Input, Note } from '@/shared/ui/controls';
+import { Button, FileButton, Note } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 import { WordNotesTable } from '@/widgets/word-notes';
 
@@ -113,29 +113,22 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
       ) : (
         <>
           <div className={styles['photo-pick']}>
-            <label className="btn primary">
+            <FileButton
+              variant="primary"
+              accept="image/*"
+              multiple
+              disabled={!!progress}
+              onFiles={(files) => {
+                if (files.length > MAX_PHOTOS) {
+                  setError(t('tooManyPhotos', { count: MAX_PHOTOS }));
+                  return;
+                }
+                showPreviews(files);
+                void read(files, []);
+              }}
+            >
               {scan || previews.length ? t('otherPhotos') : t('choosePhotos')}
-              <Input
-                type="file"
-                accept="image/*"
-                multiple
-                hidden
-                disabled={!!progress}
-                onChange={(event) => {
-                  const files = [...(event.target.files ?? [])];
-                  event.target.value = '';
-                  if (files.length > MAX_PHOTOS) {
-                    setError(t('tooManyPhotos', { count: MAX_PHOTOS }));
-                    return;
-                  }
-                  if (!files.length) {
-                    return;
-                  }
-                  showPreviews(files);
-                  void read(files, []);
-                }}
-              />
-            </label>
+            </FileButton>
             <span className="hint">{t('photoLimit', { count: MAX_PHOTOS })}</span>
             {previews.length > 0 && (
               <div className={styles['photo-previews']}>
@@ -157,14 +150,14 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
             </WaitingFact>
           )}
           {error && !progress && (
-            <div className="note err" role="alert">
+            <Note tone="err" role="alert">
               <p>{error}</p>
               {failed.length > 0 && (
                 <Button onClick={() => void read(failed, scan?.items ?? [])}>
                   {commonText.t('tryAgain')}
                 </Button>
               )}
-            </div>
+            </Note>
           )}
           {scan &&
             !progress &&

@@ -9,7 +9,7 @@ import {
 } from '@/entities/verb';
 import { type Language } from '@/shared/config';
 import { type UiLanguage, exercises, useTranslation } from '@/shared/i18n';
-import { Button, IconButton } from '@/shared/ui/controls';
+import { Button, IconButton, Segmented } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 
 import styles from './VerbsTab.module.css';
@@ -50,7 +50,7 @@ const VerbList: FC<VerbListProps> = ({
   return (
     <>
       {hasGroups && showSort && (
-        <div className={`seg ${styles['verb-sort']}`} role="group" aria-label={t('sortVerbs')}>
+        <Segmented label={t('sortVerbs')} className={styles['verb-sort']}>
           {VERB_SORTS.map((option) => (
             <Button
               variant="unstyled"
@@ -61,7 +61,7 @@ const VerbList: FC<VerbListProps> = ({
               {t(option === 'alphabet' ? 'sortAlphabet' : 'sortByGroup')}
             </Button>
           ))}
-        </div>
+        </Segmented>
       )}
       {sections.map((section) => {
         const name = section.group ? t('verbGroup', { n: section.group }) : t('noVerbGroup');

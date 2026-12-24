@@ -3,7 +3,7 @@ import { type FC, type KeyboardEvent, type SubmitEvent, useEffect, useRef } from
 import { type Word } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -62,10 +62,10 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
     return (
       <div className="ex">
         {head}
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{round.error}</p>
           <Button onClick={onRestart}>{commonText.t('tryAgain')}</Button>
-        </div>
+        </Note>
       </div>
     );
   }
@@ -157,9 +157,9 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
       </form>
 
       {round.checkError && !round.isLocked && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{round.checkError}</p>
-        </div>
+        </Note>
       )}
 
       {round.attempt && !round.isLocked && (

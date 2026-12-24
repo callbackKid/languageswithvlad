@@ -5,7 +5,7 @@ import { type Bank, type Lesson } from '@/entities/lesson';
 import { lessonPath } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
-import { IconButton } from '@/shared/ui/controls';
+import { IconButton, Note } from '@/shared/ui/controls';
 import { HomeworkExercise } from '@/widgets/homework-exercise';
 import { LessonView } from '@/widgets/lesson-view';
 import { WordsTab } from '@/widgets/word-list';
@@ -219,9 +219,9 @@ const Lessons: FC<LessonsProps> = ({
           </div>
           <main>
             {missedLesson && (
-              <div className="note info" role="status">
+              <Note tone="info" role="status">
                 <p>{t('lessonNotFound', { key: missedLesson })}</p>
-              </div>
+              </Note>
             )}
             {lesson && (
               <LessonView

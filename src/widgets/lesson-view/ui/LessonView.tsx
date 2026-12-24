@@ -1,4 +1,4 @@
-import { type FC, type ReactNode, Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { type FC, type ReactNode, Fragment, useMemo, useState } from 'react';
 
 import { type HomeworkItem, homeworkItems, homeworkKey } from '@/entities/homework';
 import {
@@ -20,9 +20,8 @@ import {
   useTeacher,
 } from '@/shared/config';
 import { common, paper, useTranslation } from '@/shared/i18n';
-import { useTabs } from '@/shared/lib/useTabs';
-import { shownTopic } from '@/shared/lib/util';
-import { Button } from '@/shared/ui/controls';
+import { isOneOf, shownTopic } from '@/shared/lib/util';
+import { Button, Note, Tab, TabList, TabPanel, Tabs } from '@/shared/ui/controls';
 import HelpLink from '@/shared/ui/HelpLink';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
@@ -83,22 +82,7 @@ const LessonView: FC<LessonViewProps> = ({
   const shownTabs = LESSON_TABS.filter((id) => !hiddenTabs.includes(id));
   const [chosenTab, setTab] = useState<Tab>('words');
   const tab = shownTabs.includes(chosenTab) ? chosenTab : (shownTabs[0] ?? 'words');
-  const { tabListProps, tabProps, panelProps } = useTabs(tab);
   const { isTeacher } = useTeacher();
-
-  const tabList = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const list = tabList.current;
-    const open = list?.querySelector<HTMLElement>('[aria-selected="true"]');
-    if (!list || !open) {
-      return;
-    }
-    const box = list.getBoundingClientRect();
-    const own = open.getBoundingClientRect();
-    if (own.left < box.left || own.right > box.right) {
-      list.scrollLeft += own.left - box.left - (box.width - own.width) / 2;
-    }
-  }, [tab]);
 
   const {
     analysis,
@@ -150,29 +134,33 @@ const LessonView: FC<LessonViewProps> = ({
     };
   }, [analysis, lesson.key, lesson.body, removed]);
 
-  const tabButton = (id: Tab, label: string, count?: number) =>
-    shownTabs.includes(id) && (
-      <Button variant="unstyled" className="tab" {...tabProps(id)} onClick={() => setTab(id)}>
-        {label}
-        {count !== undefined && <span className="count">{count}</span>}
-      </Button>
-    );
+  const allTabs: { id: Tab; label: string; count?: number | undefined }[] = [
+    { id: 'words', label: t('words'), count: tagged?.words.length ?? 0 },
+    { id: 'verbs', label: t('verbs'), count: tagged?.verbs.length ?? 0 },
+    { id: 'grammar', label: t('grammar'), count: extras?.grammar.length },
+    { id: 'phonetics', label: t('phonetics'), count: phoneticsCount },
+    { id: 'homework', label: t('homework'), count: homework?.length },
+    { id: 'book', label: t('book'), count: extras?.book.length },
+    { id: 'notes', label: t('myNotes') },
+    { id: 'source', label: t('original') },
+  ];
+  const tabItems = allTabs.filter((item) => shownTabs.includes(item.id));
 
   let note = null;
   if (state === 'loading') {
     note = <WaitingFact language={analysis?.language}>{t('preparing')}</WaitingFact>;
   } else if (state === 'error') {
     note = (
-      <div className="note err" role="alert">
+      <Note tone="err" role="alert">
         <p>{error}</p>
         <Button onClick={retryAnalysis}>{commonText.t('tryAgain')}</Button>
-      </div>
+      </Note>
     );
   } else if (analysis?.local) {
     note = (
-      <div className="note info">
+      <Note tone="info">
         <p>{t('localOnly')}</p>
-      </div>
+      </Note>
     );
   }
 
@@ -196,130 +184,143 @@ const LessonView: FC<LessonViewProps> = ({
         )}
       </section>
       <section className="panel">
-        <div
-          className="tabs"
-          {...tabListProps}
-          aria-label={lesson.title || `${lesson.word} ${lesson.n}`}
-          ref={tabList}
+        <Tabs
+          value={tab}
+          onChange={(next) => {
+            if (isOneOf(LESSON_TABS, next)) {
+              setTab(next);
+            }
+          }}
         >
-          {tabButton('words', t('words'), tagged?.words.length ?? 0)}
-          {tabButton('verbs', t('verbs'), tagged?.verbs.length ?? 0)}
-          {tabButton('grammar', t('grammar'), extras?.grammar.length)}
-          {tabButton('phonetics', t('phonetics'), phoneticsCount)}
-          {tabButton('homework', t('homework'), homework?.length)}
-          {tabButton('book', t('book'), extras?.book.length)}
-          {tabButton('notes', t('myNotes'))}
-          {tabButton('source', t('original'))}
-        </div>
-        {shownTabs.map((id) => id !== tab && <div key={id} {...panelProps(id)} />)}
-        <div key={tab} className="body" {...panelProps(tab)}>
-          {(tab === 'words' || tab === 'verbs') && note}
-          {tab === 'words' && tagged && (
-            <Fragment key={lesson.hash + (tagged.local ? 'l' : 'c')}>
-              {renderWords({
-                analysis: tagged,
-                hasClaude: hasClaude && !tagged.local,
-                lessonKey: lesson.key,
-                ...(hasClaude &&
-                  state === 'ready' &&
-                  !tagged.local && {
-                    onRefresh: refreshAnalysis,
-                  }),
-              })}
-            </Fragment>
-          )}
-          {tab === 'verbs' && analysis && !isVerbLanguage(analysis.language) && (
-            <p className="empty">{t('noEnglishVerbTables')}</p>
-          )}
-          {tab === 'verbs' && tagged && isVerbLanguage(tagged.language) && (
-            <VerbsTab
-              key={lesson.hash}
-              verbs={tagged.verbs}
-              lessonKey={lesson.key}
-              hasClaude={hasClaude && !tagged.local}
-              waiting={state === 'loading'}
-            />
-          )}
-          {/* Teacher homework tasks show without Claude; only their explanations require it. */}
-          {wantsExtras && !hasClaude && !extras && !(tab === 'homework' && hasTeacherHomework) && (
-            <p className="empty">{commonText.t('needsClaude')}</p>
-          )}
-          {wantsExtras && extrasState === 'loading' && (
-            <WaitingFact language={analysis?.language}>{t('readingExtras')}</WaitingFact>
-          )}
-          {wantsExtras && extrasState === 'error' && (
-            <div className="note err" role="alert">
-              <p>{extrasError}</p>
-              <Button onClick={refreshExtras}>{commonText.t('tryAgain')}</Button>
-            </div>
-          )}
-          {tab === 'grammar' && extras && <GrammarTab key={extrasKey} extras={extras} />}
-          {tab === 'phonetics' && (
-            <PhoneticsTab
-              key={phoneticsStorageKey}
-              body={lesson.body}
-              storageKey={phoneticsStorageKey}
-              language={analysis?.language ?? headingLanguage}
-              hasClaude={hasClaude}
-              onRead={(count) => setPhoneticsFound({ key: phoneticsStorageKey, count })}
-            />
-          )}
-          {tab === 'homework' && homework && (
-            <HomeworkTab
-              key={homeworkStorageKey}
-              tasks={homework}
-              storageKey={homeworkStorageKey}
-              language={extras?.language ?? analysis?.language ?? headingLanguage}
-              hasClaude={hasClaude}
-              renderExercise={
-                renderHomeworkExercise
-                  ? (props) =>
-                      renderHomeworkExercise({
-                        ...props,
-                        language: extras?.language ?? analysis?.language ?? headingLanguage,
-                        words: tagged?.words ?? [],
-                      })
-                  : undefined
-              }
-            />
-          )}
-          {tab === 'homework' && isTeacher && hasClaude && docWriter !== undefined && tagged && (
-            <MakeHomework
-              lesson={lesson}
-              words={tagged.words}
-              language={tagged.language}
-              docId={docId}
-              docWriter={docWriter}
-              hasClaude={hasClaude}
-            />
-          )}
-          {tab === 'book' && extrasState !== 'loading' && (
-            <BookTab
-              extras={extras}
-              docId={docId}
-              lessonKey={lesson.key}
-              docWriter={docWriter}
-              hasClaude={hasClaude}
-            />
-          )}
-          {wantsExtras && extras && hasClaude && (
-            <p className={`row-actions ${styles['extras-refresh']}`}>
-              <Button variant="ghost" onClick={refreshExtras}>
-                {t('readAgain')}
-              </Button>
-            </p>
-          )}
-          {tab === 'notes' && (
-            <>
-              <Notes
-                key={`notes:${docId}:${lesson.key}`}
-                storageKey={`notes:${docId}:${lesson.key}`}
-              />
-              <LessonDrawings docId={docId} date={lesson.date} />
-            </>
-          )}
-          {tab === 'source' && <pre className={styles.source}>{lesson.body}</pre>}
-        </div>
+          <TabList label={lesson.title || `${lesson.word} ${lesson.n}`}>
+            {tabItems.map((item) => (
+              <Tab key={item.id} id={item.id} count={item.count}>
+                {item.label}
+              </Tab>
+            ))}
+          </TabList>
+          {tabItems.map((item) => (
+            <TabPanel key={item.id} id={item.id} className="body">
+              {item.id === tab && (
+                <>
+                  {(tab === 'words' || tab === 'verbs') && note}
+                  {tab === 'words' && tagged && (
+                    <Fragment key={lesson.hash + (tagged.local ? 'l' : 'c')}>
+                      {renderWords({
+                        analysis: tagged,
+                        hasClaude: hasClaude && !tagged.local,
+                        lessonKey: lesson.key,
+                        ...(hasClaude &&
+                          state === 'ready' &&
+                          !tagged.local && {
+                            onRefresh: refreshAnalysis,
+                          }),
+                      })}
+                    </Fragment>
+                  )}
+                  {tab === 'verbs' && analysis && !isVerbLanguage(analysis.language) && (
+                    <p className="empty">{t('noEnglishVerbTables')}</p>
+                  )}
+                  {tab === 'verbs' && tagged && isVerbLanguage(tagged.language) && (
+                    <VerbsTab
+                      key={lesson.hash}
+                      verbs={tagged.verbs}
+                      lessonKey={lesson.key}
+                      hasClaude={hasClaude && !tagged.local}
+                      waiting={state === 'loading'}
+                    />
+                  )}
+                  {/* Teacher homework tasks show without Claude; only their explanations require it. */}
+                  {wantsExtras &&
+                    !hasClaude &&
+                    !extras &&
+                    !(tab === 'homework' && hasTeacherHomework) && (
+                      <p className="empty">{commonText.t('needsClaude')}</p>
+                    )}
+                  {wantsExtras && extrasState === 'loading' && (
+                    <WaitingFact language={analysis?.language}>{t('readingExtras')}</WaitingFact>
+                  )}
+                  {wantsExtras && extrasState === 'error' && (
+                    <Note tone="err" role="alert">
+                      <p>{extrasError}</p>
+                      <Button onClick={refreshExtras}>{commonText.t('tryAgain')}</Button>
+                    </Note>
+                  )}
+                  {tab === 'grammar' && extras && <GrammarTab key={extrasKey} extras={extras} />}
+                  {tab === 'phonetics' && (
+                    <PhoneticsTab
+                      key={phoneticsStorageKey}
+                      body={lesson.body}
+                      storageKey={phoneticsStorageKey}
+                      language={analysis?.language ?? headingLanguage}
+                      hasClaude={hasClaude}
+                      onRead={(count) => setPhoneticsFound({ key: phoneticsStorageKey, count })}
+                    />
+                  )}
+                  {tab === 'homework' && homework && (
+                    <HomeworkTab
+                      key={homeworkStorageKey}
+                      tasks={homework}
+                      storageKey={homeworkStorageKey}
+                      language={extras?.language ?? analysis?.language ?? headingLanguage}
+                      hasClaude={hasClaude}
+                      renderExercise={
+                        renderHomeworkExercise
+                          ? (props) =>
+                              renderHomeworkExercise({
+                                ...props,
+                                language: extras?.language ?? analysis?.language ?? headingLanguage,
+                                words: tagged?.words ?? [],
+                              })
+                          : undefined
+                      }
+                    />
+                  )}
+                  {tab === 'homework' &&
+                    isTeacher &&
+                    hasClaude &&
+                    docWriter !== undefined &&
+                    tagged && (
+                      <MakeHomework
+                        lesson={lesson}
+                        words={tagged.words}
+                        language={tagged.language}
+                        docId={docId}
+                        docWriter={docWriter}
+                        hasClaude={hasClaude}
+                      />
+                    )}
+                  {tab === 'book' && extrasState !== 'loading' && (
+                    <BookTab
+                      extras={extras}
+                      docId={docId}
+                      lessonKey={lesson.key}
+                      docWriter={docWriter}
+                      hasClaude={hasClaude}
+                    />
+                  )}
+                  {wantsExtras && extras && hasClaude && (
+                    <p className={`row-actions ${styles['extras-refresh']}`}>
+                      <Button variant="ghost" onClick={refreshExtras}>
+                        {t('readAgain')}
+                      </Button>
+                    </p>
+                  )}
+                  {tab === 'notes' && (
+                    <>
+                      <Notes
+                        key={`notes:${docId}:${lesson.key}`}
+                        storageKey={`notes:${docId}:${lesson.key}`}
+                      />
+                      <LessonDrawings docId={docId} date={lesson.date} />
+                    </>
+                  )}
+                  {tab === 'source' && <pre className={styles.source}>{lesson.body}</pre>}
+                </>
+              )}
+            </TabPanel>
+          ))}
+        </Tabs>
       </section>
     </>
   );

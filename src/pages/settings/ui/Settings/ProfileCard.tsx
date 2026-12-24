@@ -5,7 +5,7 @@ import { useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { canSpeak, speak } from '@/shared/lib/speech';
 import Avatar from '@/shared/ui/Avatar';
-import { Button, Input } from '@/shared/ui/controls';
+import { Button, FormField, Input, Segmented } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
 import PictureMenu from './PictureMenu';
@@ -55,8 +55,7 @@ const ProfileCard: FC = () => {
               {t('pictureFailed')}
             </p>
           )}
-          <label className="form-field">
-            <span>{t('name')}</span>
+          <FormField label={t('name')}>
             <Input
               type="text"
               maxLength={MAX_NAME_LENGTH}
@@ -64,13 +63,13 @@ const ProfileCard: FC = () => {
               placeholder={t('namePlaceholder')}
               onChange={(event) => updateSettings({ name: event.target.value })}
             />
-          </label>
+          </FormField>
           <small className="hint">{t('nameHint')}</small>
         </div>
       </div>
       <div className={styles.row}>
         <span className={styles.label}>{t('dailyGoal')}</span>
-        <div className={`seg ${styles['goal-choice']}`} role="group" aria-label={t('dailyGoal')}>
+        <Segmented label={t('dailyGoal')} className={styles['goal-choice']}>
           {DAILY_GOALS.map((goal) => (
             <Button
               variant="unstyled"
@@ -81,12 +80,12 @@ const ProfileCard: FC = () => {
               {t('goalValue', { count: goal })}
             </Button>
           ))}
-        </div>
+        </Segmented>
       </div>
       {canSpeak && (
         <div className={styles.row}>
           <span className={styles.label}>{t('speechSpeed')}</span>
-          <div className="seg" role="group" aria-label={t('speechSpeed')}>
+          <Segmented label={t('speechSpeed')}>
             {SPEECH_SPEEDS.map((speed) => (
               <Button
                 variant="unstyled"
@@ -97,7 +96,7 @@ const ProfileCard: FC = () => {
                 {t(`speed.${speed}`)}
               </Button>
             ))}
-          </div>
+          </Segmented>
           <Button
             variant="ghost"
             onClick={() => {

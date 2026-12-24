@@ -3,8 +3,8 @@ import { type FC, useEffect, useState } from 'react';
 import { markNewsSeen } from '@/entities/news';
 import { type Language, useSettings, useTeacher } from '@/shared/config';
 import { app, learning, useTranslation } from '@/shared/i18n';
-import { useTabs } from '@/shared/lib/useTabs';
-import { Button, Select } from '@/shared/ui/controls';
+import { isOneOf } from '@/shared/lib/util';
+import { Button, Segmented, Select, Tab, TabList, TabPanel, Tabs } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 
 import { newsText } from '../i18n/news';
@@ -29,7 +29,6 @@ const News: FC<NewsProps> = ({ onSeen }) => {
   const { isTeacher } = useTeacher();
   const { studying } = useSettings();
   const [tab, setTab] = useState<NewsTab>('new');
-  const { tabListProps, tabProps, panelProps } = useTabs(tab);
   // a student of one language sees that language's news at once
   const [chosenLanguage, setLanguage] = useState<Language | 'all'>(() =>
     studying.length === 1 ? (studying[0] ?? 'all') : 'all'
@@ -86,7 +85,7 @@ const News: FC<NewsProps> = ({ onSeen }) => {
           </label>
         )}
         {isTeacher && (
-          <div className="seg" role="group" aria-label={t('filterAudience')}>
+          <Segmented label={t('filterAudience')}>
             {NEWS_AUDIENCES.map((shown) => (
               <Button
                 variant="unstyled"
@@ -97,65 +96,65 @@ const News: FC<NewsProps> = ({ onSeen }) => {
                 {t(`audience.${shown}`)}
               </Button>
             ))}
-          </div>
+          </Segmented>
         )}
       </div>
-      <div
-        className={`tabs ${styles['news-tabs']}`}
-        {...tabListProps}
-        aria-label={sectionNames.t('section.news')}
+      <Tabs
+        value={tab}
+        onChange={(next) => {
+          if (isOneOf(NEWS_TABS, next)) {
+            setTab(next);
+          }
+        }}
       >
+        <TabList label={sectionNames.t('section.news')} className={styles['news-tabs']}>
+          {NEWS_TABS.map((shown) => (
+            <Tab key={shown} id={shown} count={countOf(shown)}>
+              {t(`tab.${shown}`)}
+            </Tab>
+          ))}
+        </TabList>
         {NEWS_TABS.map((shown) => (
-          <Button
-            variant="unstyled"
-            key={shown}
-            className="tab"
-            {...tabProps(shown)}
-            onClick={() => setTab(shown)}
-          >
-            {t(`tab.${shown}`)}
-            <span className="count">{countOf(shown)}</span>
-          </Button>
-        ))}
-      </div>
-      {NEWS_TABS.map((shown) => shown !== tab && <div key={shown} {...panelProps(shown)} />)}
-      <div key={tab} {...panelProps(tab)}>
-        {days.length ? (
-          <ol className={styles.news}>
-            {days.map((day) => (
-              <li key={day.date} className={styles['news-day']}>
-                <h2>
-                  <time dateTime={day.date}>{dateFormat.format(dateOf(day.date))}</time>
-                </h2>
-                <ul>
-                  {day.items.map((item) => (
-                    <li key={item.text.en} className={styles['news-item']}>
-                      {/* on the fixes tab every item is a fix: the label would say nothing */}
-                      {tab === 'new' && (
-                        <span className={`${styles['news-kind']} ${styles[item.kind]}`}>
-                          {t(`kind.${item.kind}`)}
-                        </span>
-                      )}
-                      <span>
-                        {item.text[uiLanguage]}
-                        {item.languages && shownLanguage === 'all' && (
-                          <span className={styles['news-languages']}>
-                            {item.languages
-                              .map((language) => names.t(`name.${language}`))
-                              .join(', ')}
-                          </span>
-                        )}
-                      </span>
+          <TabPanel key={shown} id={shown}>
+            {shown === tab &&
+              (days.length ? (
+                <ol className={styles.news}>
+                  {days.map((day) => (
+                    <li key={day.date} className={styles['news-day']}>
+                      <h2>
+                        <time dateTime={day.date}>{dateFormat.format(dateOf(day.date))}</time>
+                      </h2>
+                      <ul>
+                        {day.items.map((item) => (
+                          <li key={item.text.en} className={styles['news-item']}>
+                            {/* on the fixes tab every item is a fix: the label would say nothing */}
+                            {tab === 'new' && (
+                              <span className={`${styles['news-kind']} ${styles[item.kind]}`}>
+                                {t(`kind.${item.kind}`)}
+                              </span>
+                            )}
+                            <span>
+                              {item.text[uiLanguage]}
+                              {item.languages && shownLanguage === 'all' && (
+                                <span className={styles['news-languages']}>
+                                  {item.languages
+                                    .map((language) => names.t(`name.${language}`))
+                                    .join(', ')}
+                                </span>
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
                     </li>
                   ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p className="empty">{t('empty')}</p>
-        )}
-      </div>
+                </ol>
+              ) : (
+                <p className="empty">{t('empty')}</p>
+              ))}
+          </TabPanel>
+        ))}
+      </Tabs>
     </>
   );
 };

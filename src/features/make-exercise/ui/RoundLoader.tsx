@@ -3,7 +3,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/shared/api';
 import { type Language } from '@/shared/config';
 import { common, translator, useTranslation } from '@/shared/i18n';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
@@ -92,10 +92,10 @@ const RoundLoader: FC<RoundLoaderProps> = ({
     <div className="ex made-exercise">
       <ExerciseHead title={title} onClose={onClose} closeLabel={closeText} />
       {error ? (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
           <Button onClick={again}>{commonText.t('tryAgain')}</Button>
-        </div>
+        </Note>
       ) : (
         <WaitingFact language={language}>{waiting}</WaitingFact>
       )}

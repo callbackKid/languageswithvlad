@@ -40,7 +40,8 @@
   padding-left: 8px;
   padding-right: 8px;
 }
-.btn[disabled] {
+.btn[disabled],
+.btn[data-disabled='true'] {
   opacity: 0.45;
   cursor: not-allowed;
 }

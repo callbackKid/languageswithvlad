@@ -21,7 +21,7 @@ import { BookImport } from '@/features/import-book';
 import { api } from '@/shared/api';
 import { type Language, getSettings, isVerbLanguage } from '@/shared/config';
 import { getUiLanguage, homework as homeworkText, paper, useTranslation } from '@/shared/i18n';
-import { Button, Input } from '@/shared/ui/controls';
+import { Button, Checkbox } from '@/shared/ui/controls';
 
 import styles from './LessonExtrasTabs.module.css';
 
@@ -157,17 +157,15 @@ export const HomeworkTab: FC<HomeworkTabProps> = ({
           const isOpen = open?.text === item.text;
           return (
             <li key={task.task} className={isTaskDone(done, task.task) ? 'done' : undefined}>
-              <label>
-                <Input
-                  type="checkbox"
-                  checked={isTaskDone(done, task.task)}
-                  onChange={(event) => mark(task.task, event.target.checked)}
-                />
+              <Checkbox
+                checked={isTaskDone(done, task.task)}
+                onChange={(checked) => mark(task.task, checked)}
+              >
                 <span>
                   <span lang={language}>{task.task}</span>
                   {task.meaning && <span className="meaning">{task.meaning}</span>}
                 </span>
-              </label>
+              </Checkbox>
               {actionKey && (
                 <Button
                   variant={isOpen ? 'primary' : undefined}

@@ -6,7 +6,7 @@ import { api, ApiError } from '@/shared/api';
 import { type Language, getSettings, useTranslationLanguage } from '@/shared/config';
 import { common, exercises, translator, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
@@ -131,10 +131,10 @@ export const GapRound: FC<GapRoundProps> = ({
     return (
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} />
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
           <Button onClick={onRestart}>{commonText.t('tryAgain')}</Button>
-        </div>
+        </Note>
       </div>
     );
   }

@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
+import { Note, Spinner } from '@/shared/ui/controls';
 
 import { type Bank } from '../model/bank';
 
@@ -13,24 +14,24 @@ const BankNote: FC<BankNoteProps> = ({ bank }) => {
   const { t } = useTranslation(common);
   if (bank.pending) {
     return (
-      <div className="note info">
-        <span className="spinner" />
+      <Note tone="info">
+        <Spinner />
         <p>{t('preparingMore', { count: bank.pending })}</p>
-      </div>
+      </Note>
     );
   }
   if (bank.failed) {
     return (
-      <div className="note err" role="alert">
+      <Note tone="err" role="alert">
         <p>{t('failedLessons', { count: bank.failed })}</p>
-      </div>
+      </Note>
     );
   }
   if (bank.waiting) {
     return (
-      <div className="note info">
+      <Note tone="info">
         <p>{t('waitingLessons', { count: bank.waiting })}</p>
-      </div>
+      </Note>
     );
   }
   return null;

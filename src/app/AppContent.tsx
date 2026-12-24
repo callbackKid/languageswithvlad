@@ -6,6 +6,7 @@ import { Home } from '@/pages/home';
 import { type BoardServer } from '@/shared/api';
 import { type Section, NEEDS_LESSONS } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
+import { Note } from '@/shared/ui/controls';
 
 import ErrorBoundary from './ErrorBoundary';
 import {
@@ -146,9 +147,9 @@ const AppContent: FC<AppContentProps> = ({
             section !== 'practice' && (
               <main className={section === 'mine' ? 'page wide' : 'page'}>
                 {section === 'home' && missedPath && (
-                  <div className="note info" role="status">
+                  <Note tone="info" role="status">
                     <p>{t('unknownAddress', { path: missedPath })}</p>
-                  </div>
+                  </Note>
                 )}
                 {section === 'home' && (
                   <Home

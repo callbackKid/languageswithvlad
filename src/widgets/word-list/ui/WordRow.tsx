@@ -9,7 +9,7 @@ import {
 } from '@/entities/word';
 import { Star } from '@/features/star-word';
 import { type UiLanguage, exercises, useTranslation } from '@/shared/i18n';
-import { IconButton, Input } from '@/shared/ui/controls';
+import { Checkbox, IconButton } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 import Speak from '@/shared/ui/Speak';
 
@@ -63,8 +63,7 @@ const WordRow: FC<WordRowProps> = ({
 
   return (
     <li className={styles['word-row']}>
-      <label className={styles.word}>
-        <Input type="checkbox" checked={picked} onChange={onToggle} />
+      <Checkbox className={styles.word} checked={picked} onChange={onToggle}>
         <span className={styles['word-text']}>
           <span className="fr" lang={word.language ?? 'fr'}>
             {word.fr}
@@ -91,7 +90,7 @@ const WordRow: FC<WordRowProps> = ({
             )}
           </span>
         </span>
-      </label>
+      </Checkbox>
       {showProgress && <LearnProgress word={word} />}
       <Speak text={word.fr} language={word.language ?? 'fr'} />
       <Star word={word} />

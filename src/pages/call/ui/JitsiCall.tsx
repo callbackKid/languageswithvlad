@@ -2,7 +2,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { call, getUiLanguage, translator, useTranslation } from '@/shared/i18n';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 
 import styles from './CallProviders.module.css';
 
@@ -100,9 +100,9 @@ const JitsiCall: FC<JitsiCallProps> = ({ appId, room, userName, onLeave }) => {
         </p>
       )}
       {state === 'error' && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
-        </div>
+        </Note>
       )}
       <div ref={root} className={styles['jitsi-root'] + (state === 'in' ? ` ${styles.in}` : '')} />
       <Button variant="ghost" onClick={onLeave}>

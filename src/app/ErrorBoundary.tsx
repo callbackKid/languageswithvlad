@@ -1,7 +1,7 @@
 import { type ErrorInfo, type ReactNode, Component } from 'react';
 
 import { common, translator } from '@/shared/i18n';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 
 type ErrorBoundaryProps = {
   children: ReactNode;
@@ -38,10 +38,10 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     const { t } = translator(common);
     return (
       <main className="page">
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{t('somethingWrong')}</p>
           <Button onClick={this.handleRetry}>{t('tryAgain')}</Button>
-        </div>
+        </Note>
       </main>
     );
   }

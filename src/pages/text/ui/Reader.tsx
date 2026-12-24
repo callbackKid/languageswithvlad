@@ -3,7 +3,7 @@ import { type FC, type MouseEvent, useMemo } from 'react';
 import { lookUp, menuPlace, sentenceAround } from '@/features/look-up-word';
 import { useTranslationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
-import { Button, Select, Textarea } from '@/shared/ui/controls';
+import { Button, FormField, Note, Select, Textarea } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 import PageHead from '@/shared/ui/PageHead';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -101,8 +101,7 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
             addText();
           }}
         >
-          <label className="form-field">
-            <span>{t('pasteLabel')}</span>
+          <FormField label={t('pasteLabel')}>
             <Textarea
               rows={10}
               value={draft}
@@ -112,7 +111,7 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
                 setError('');
               }}
             />
-          </label>
+          </FormField>
           <div className="row-actions">
             <Button type="submit" variant="primary" disabled={!draft.trim()}>
               {t('read')}
@@ -237,9 +236,9 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
               </div>
 
               {error && (
-                <div className="note err" role="alert">
+                <Note tone="err" role="alert">
                   <p>{error}</p>
-                </div>
+                </Note>
               )}
 
               {current.notes.length > 0 && (
@@ -261,9 +260,9 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
         </>
       )}
       {!current && error && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
-        </div>
+        </Note>
       )}
     </>
   );

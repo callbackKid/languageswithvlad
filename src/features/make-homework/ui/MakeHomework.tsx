@@ -14,7 +14,7 @@ import {
 } from '@/shared/i18n';
 import { load, save } from '@/shared/lib/storage';
 import { isOneOf } from '@/shared/lib/util';
-import { Button, Select, Textarea } from '@/shared/ui/controls';
+import { Button, FormField, Select, Textarea } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
 import {
@@ -114,8 +114,7 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
           <p className="hint">{t('makeHint', { label: homeworkLabel(language) })}</p>
           {(step === 'idle' || step === 'done' || step === 'review') && (
             <div className={styles['make-homework-options']}>
-              <label className="form-field">
-                <span>{t('makeSentences')}</span>
+              <FormField label={t('makeSentences')}>
                 <Select
                   value={sentences}
                   onChange={(event) => setSentences(Number(event.target.value))}
@@ -126,9 +125,8 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
                     </option>
                   ))}
                 </Select>
-              </label>
-              <label className="form-field">
-                <span>{t('makeLevel')}</span>
+              </FormField>
+              <FormField label={t('makeLevel')}>
                 <Select
                   value={level}
                   onChange={(event) => {
@@ -144,9 +142,8 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
                     </option>
                   ))}
                 </Select>
-              </label>
-              <label className="form-field">
-                <span>{t('makeTranslateTo')}</span>
+              </FormField>
+              <FormField label={t('makeTranslateTo')}>
                 <Select
                   value={translateTo}
                   onChange={(event) => {
@@ -164,7 +161,7 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
                     </option>
                   ))}
                 </Select>
-              </label>
+              </FormField>
             </div>
           )}
           {(step === 'idle' || step === 'done') && (

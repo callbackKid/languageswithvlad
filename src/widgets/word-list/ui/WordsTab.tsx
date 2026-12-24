@@ -14,7 +14,7 @@ import { type Word, LEARNED_STREAK, getProgress } from '@/entities/word';
 import { MIN_GROUP_WORDS, GroupExercise, makeExerciseText } from '@/features/make-exercise';
 import { WordQuiz } from '@/features/quiz';
 import { common, exercises, useTranslation } from '@/shared/i18n';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 
 import { useWordSelection } from '../model/useWordSelection';
 import { groupWords, useWordGroups } from '../model/wordGroups';
@@ -185,10 +185,10 @@ const WordsTab: FC<WordsTabProps> = ({
         </p>
       )}
       {grouping.state === 'error' && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{t('groupingFailed')}</p>
           <Button onClick={grouping.retry}>{commonText.t('tryAgain')}</Button>
-        </div>
+        </Note>
       )}
       {selection.pageCount > 1 && (
         <div className={styles['word-list-pages']} role="group" aria-label={t('wordListPages')}>

@@ -8,7 +8,7 @@ import { asObjectText } from '@/shared/lib/json';
 import { MAX_PDF_PAGES, extractPages, pdfPageCount } from '@/shared/lib/pdf';
 import { save } from '@/shared/lib/storage';
 import { hash } from '@/shared/lib/util';
-import { Button, Input, Select } from '@/shared/ui/controls';
+import { Button, FileButton, Note, Select } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 import WaitingFact from '@/shared/ui/WaitingFact';
 import { HomeworkExercise } from '@/widgets/homework-exercise';
@@ -186,44 +186,31 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
         </p>
       )}
       <div className={pickerStyles['photo-pick']}>
-        <label className="btn primary">
-          {(() => {
-            if (source === 'textbook') {
-              return pdf ? t('anotherPdf') : t('choosePdf');
-            }
-            return entries.length ? t('newNotes') : t('choosePhotos');
-          })()}
-          {source === 'textbook' ? (
-            <Input
-              type="file"
-              accept="application/pdf"
-              hidden
-              disabled={state === 'loading'}
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                event.target.value = '';
-                if (file) {
-                  void openPdf(file);
-                }
-              }}
-            />
-          ) : (
-            <Input
-              type="file"
-              accept="image/*"
-              multiple
-              hidden
-              disabled={state === 'loading'}
-              onChange={(event) => {
-                const files = Array.from(event.target.files || []);
-                event.target.value = '';
-                if (files.length) {
-                  void read(files);
-                }
-              }}
-            />
-          )}
-        </label>
+        {source === 'textbook' ? (
+          <FileButton
+            variant="primary"
+            accept="application/pdf"
+            disabled={state === 'loading'}
+            onFiles={(files) => {
+              const file = files[0];
+              if (file) {
+                void openPdf(file);
+              }
+            }}
+          >
+            {pdf ? t('anotherPdf') : t('choosePdf')}
+          </FileButton>
+        ) : (
+          <FileButton
+            variant="primary"
+            accept="image/*"
+            multiple
+            disabled={state === 'loading'}
+            onFiles={(files) => void read(files)}
+          >
+            {entries.length ? t('newNotes') : t('choosePhotos')}
+          </FileButton>
+        )}
         {entries.length > 1 && (
           <Select
             aria-label={t('savedNotes')}
@@ -266,9 +253,9 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
         </WaitingFact>
       )}
       {state === 'error' && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
-        </div>
+        </Note>
       )}
 
       {current &&

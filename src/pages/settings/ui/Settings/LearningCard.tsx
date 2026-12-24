@@ -15,7 +15,7 @@ import {
   useSettings,
 } from '@/shared/config';
 import { common, learning, useTranslation } from '@/shared/i18n';
-import { Button, IconButton, Input, Select } from '@/shared/ui/controls';
+import { Button, Checkbox, FormField, IconButton, Select } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
@@ -175,20 +175,19 @@ const TenseChoice: FC<TenseChoiceProps> = ({
           const isLastOne = isTicked && ticked.length === 1;
           return (
             <li key={tense}>
-              <label data-tooltip={isLastOne ? t('atLeastOneTense') : undefined}>
-                <Input
-                  type="checkbox"
-                  checked={isTicked}
-                  disabled={isLastOne}
-                  onChange={() => {
-                    const next = withToggled(language, ticked, tense);
-                    if (next) {
-                      onChange(next);
-                    }
-                  }}
-                />
+              <Checkbox
+                checked={isTicked}
+                disabled={isLastOne}
+                data-tooltip={isLastOne ? t('atLeastOneTense') : undefined}
+                onChange={() => {
+                  const next = withToggled(language, ticked, tense);
+                  if (next) {
+                    onChange(next);
+                  }
+                }}
+              >
                 <span lang={language}>{tense}</span>
-              </label>
+              </Checkbox>
             </li>
           );
         })}
@@ -233,8 +232,7 @@ const AddLanguage: FC<AddLanguageProps> = ({ choices, onDone }) => {
   return (
     <div className={styles['add-language']}>
       <div className={styles['add-fields']}>
-        <label className="form-field">
-          <span>{t('newLanguage')}</span>
+        <FormField label={t('newLanguage')}>
           <Select
             value={language}
             onChange={(event) => {
@@ -253,9 +251,8 @@ const AddLanguage: FC<AddLanguageProps> = ({ choices, onDone }) => {
               </option>
             ))}
           </Select>
-        </label>
-        <label className="form-field">
-          <span>{t('level')}</span>
+        </FormField>
+        <FormField label={t('level')}>
           <Select
             value={level}
             onChange={(event) => {
@@ -271,7 +268,7 @@ const AddLanguage: FC<AddLanguageProps> = ({ choices, onDone }) => {
               </option>
             ))}
           </Select>
-        </label>
+        </FormField>
       </div>
       {verbLanguage && (
         <TenseChoice

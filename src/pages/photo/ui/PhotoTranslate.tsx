@@ -14,7 +14,7 @@ import {
 import { shrinkImage } from '@/shared/lib/image';
 import { loadChecked, save } from '@/shared/lib/storage';
 import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
-import { Button, Input, Note, Select } from '@/shared/ui/controls';
+import { Button, FileButton, Note, Select } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
@@ -111,23 +111,20 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
         <>
           <div className={pickerStyles['photo-picker']}>
             <div className={styles.controls}>
-              <label className="btn primary">
+              <FileButton
+                variant="primary"
+                accept="image/*"
+                onFiles={(files) => {
+                  const file = files[0];
+                  if (!file) {
+                    return;
+                  }
+                  showPreview(file);
+                  void translate(file, targetLanguage);
+                }}
+              >
                 {result ? t('anotherPhoto') : t('choosePhoto')}
-                <Input
-                  type="file"
-                  accept="image/*"
-                  hidden
-                  onChange={(event) => {
-                    const file = event.target.files?.[0];
-                    event.target.value = '';
-                    if (!file) {
-                      return;
-                    }
-                    showPreview(file);
-                    void translate(file, targetLanguage);
-                  }}
-                />
-              </label>
+              </FileButton>
               <label className={styles.target}>
                 <span>{t('translateInto')}</span>
                 <Select

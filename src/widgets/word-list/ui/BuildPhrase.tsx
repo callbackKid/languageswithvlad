@@ -6,7 +6,7 @@ import { api, ApiError } from '@/shared/api';
 import { getSettings, useTranslationLanguage } from '@/shared/config';
 import { common, exercises, translator, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -213,10 +213,10 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     return (
       <div className="ex">
         {head}
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
           <Button onClick={onRestart}>{commonText.t('tryAgain')}</Button>
-        </div>
+        </Note>
       </div>
     );
   }

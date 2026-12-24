@@ -14,7 +14,16 @@ import { common, talk, useTranslation } from '@/shared/i18n';
 import { type ImagePayload, shrinkImage } from '@/shared/lib/image';
 import { asObject } from '@/shared/lib/json';
 import { load, save } from '@/shared/lib/storage';
-import { Button, IconButton, Input, Textarea } from '@/shared/ui/controls';
+import {
+  Button,
+  FileButton,
+  FormField,
+  IconButton,
+  Input,
+  Note,
+  Segmented,
+  Textarea,
+} from '@/shared/ui/controls';
 
 import styles from './Feedback.module.css';
 
@@ -245,7 +254,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
             <h2 id="report-title">{t('feedback')}</h2>
             <p className="hint">{t('feedbackIntro')}</p>
 
-            <div className={`seg ${styles.kinds}`} role="group" aria-label={t('whatAbout')}>
+            <Segmented label={t('whatAbout')} className={styles.kinds}>
               {KINDS.map((entry) => (
                 <Button
                   variant="unstyled"
@@ -256,10 +265,9 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
                   {t(`kind.${entry}`)}
                 </Button>
               ))}
-            </div>
+            </Segmented>
 
-            <label className="form-field">
-              <span>{t('message')}</span>
+            <FormField label={t('message')}>
               <Textarea
                 required
                 rows={5}
@@ -268,10 +276,13 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
                 placeholder={t(`placeholder.${draft.kind}`)}
                 onChange={(event) => update({ message: event.target.value })}
               />
-            </label>
+            </FormField>
 
-            <div className="form-field">
-              <span>{t('pictures')}</span>
+            <FormField
+              as="div"
+              label={t('pictures')}
+              hint={t('picturesHint', { count: MAX_PICTURES })}
+            >
               <div className={styles.pictures}>
                 {pictures.map((picture, index) => (
                   <figure key={picture.preview}>
@@ -290,26 +301,14 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
                   </figure>
                 ))}
                 {pictures.length < MAX_PICTURES && (
-                  <label className={`btn ${styles.add}`}>
+                  <FileButton accept="image/*" multiple className={styles.add} onFiles={addFiles}>
                     {t('addPicture')}
-                    <Input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      hidden
-                      onChange={(event) => {
-                        addFiles([...(event.target.files ?? [])]);
-                        event.target.value = '';
-                      }}
-                    />
-                  </label>
+                  </FileButton>
                 )}
               </div>
-              <small className="hint">{t('picturesHint', { count: MAX_PICTURES })}</small>
-            </div>
+            </FormField>
 
-            <label className="form-field">
-              <span>{t('contact')}</span>
+            <FormField label={t('contact')}>
               <Input
                 type="text"
                 maxLength={MAX_CONTACT_LENGTH}
@@ -317,14 +316,14 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
                 placeholder={t('contactPlaceholder')}
                 onChange={(event) => update({ contact: event.target.value })}
               />
-            </label>
+            </FormField>
 
             <p className={`hint ${styles.privacy}`}>{t('privacy')}</p>
 
             {error && (
-              <div className="note err" role="alert">
+              <Note tone="err" role="alert">
                 <p>{error}</p>
-              </div>
+              </Note>
             )}
 
             <div className="row-actions">

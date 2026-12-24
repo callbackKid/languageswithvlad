@@ -23,7 +23,7 @@ import { isVerbLanguage, lessonPath } from '@/shared/config';
 import { homework as homeworkText, useTranslation } from '@/shared/i18n';
 import { daysBetween } from '@/shared/lib/dates';
 import { followLink, hrefFor } from '@/shared/lib/router';
-import { Button, Input, Spinner } from '@/shared/ui/controls';
+import { Button, Checkbox, Spinner } from '@/shared/ui/controls';
 
 import styles from './HomeworkCard.module.css';
 
@@ -124,14 +124,12 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
           const isOpen = open?.text === item.text;
           return (
             <li key={item.text} className={isTaskDone(done, item.text) ? 'done' : undefined}>
-              <label>
-                <Input
-                  type="checkbox"
-                  checked={isTaskDone(done, item.text)}
-                  onChange={(event) => mark(item.text, event.target.checked)}
-                />
+              <Checkbox
+                checked={isTaskDone(done, item.text)}
+                onChange={(checked) => mark(item.text, checked)}
+              >
                 <span lang={lessonLanguage}>{item.text}</span>
-              </label>
+              </Checkbox>
               {actionKey ? (
                 <Button
                   variant={isOpen ? 'primary' : undefined}

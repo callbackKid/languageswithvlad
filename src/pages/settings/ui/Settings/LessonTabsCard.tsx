@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { type LessonTab, LESSON_TABS, updateSettings, useSettings } from '@/shared/config';
 import { paper, useTranslation } from '@/shared/i18n';
-import { Input } from '@/shared/ui/controls';
+import { Checkbox } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
@@ -41,16 +41,14 @@ const LessonTabsCard: FC = () => {
           const shown = !settings.hiddenTabs.includes(tab);
           return (
             <li key={tab}>
-              <label>
-                <Input
-                  type="checkbox"
-                  checked={shown}
-                  // the last tab shown stays
-                  disabled={shown && shownTabCount === 1}
-                  onChange={() => toggleTab(tab)}
-                />
+              <Checkbox
+                checked={shown}
+                // the last tab shown stays
+                disabled={shown && shownTabCount === 1}
+                onChange={() => toggleTab(tab)}
+              >
                 {tabNames.t(TAB_NAMES[tab])}
-              </label>
+              </Checkbox>
             </li>
           );
         })}

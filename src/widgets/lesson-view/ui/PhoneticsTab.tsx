@@ -13,7 +13,7 @@ import { common, getUiLanguage, paper, translator, useTranslation } from '@/shar
 import { requestOnce } from '@/shared/lib/once';
 import { hasReadyVoice } from '@/shared/lib/speech';
 import { save } from '@/shared/lib/storage';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
 import { readPhonetics } from '../model/phonetics';
@@ -119,7 +119,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
   }
   if (error) {
     return (
-      <div className="note err" role="alert">
+      <Note tone="err" role="alert">
         <p>{error}</p>
         <Button
           onClick={() => {
@@ -129,7 +129,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
         >
           {commonText.t('tryAgain')}
         </Button>
-      </div>
+      </Note>
     );
   }
   if (!phonetics) {

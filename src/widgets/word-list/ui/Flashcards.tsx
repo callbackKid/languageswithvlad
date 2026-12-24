@@ -4,7 +4,7 @@ import { type Word, recordWord, Transcription } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
 import { exercises, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';
-import { Button } from '@/shared/ui/controls';
+import { Button, Segmented } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
 
@@ -74,7 +74,7 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
   }, [deck.length, know, again]);
 
   const directionToggle = (
-    <span className="seg" role="group" aria-label={t('direction')}>
+    <Segmented label={t('direction')}>
       <Button
         variant="unstyled"
         aria-pressed={direction === 'fr'}
@@ -95,7 +95,7 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
       >
         {translationCode} → {code}
       </Button>
-    </span>
+    </Segmented>
   );
 
   const card = deck[0];

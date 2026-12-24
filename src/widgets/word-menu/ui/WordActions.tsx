@@ -15,7 +15,7 @@ import { Star } from '@/features/star-word';
 import { api, ApiError } from '@/shared/api';
 import { TENSES_BY_LANGUAGE, translationLanguage } from '@/shared/config';
 import { common, translator, useTranslation, wordActions } from '@/shared/i18n';
-import { Button, IconButton } from '@/shared/ui/controls';
+import { Button, IconButton, Note, Segmented } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
@@ -185,11 +185,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
       </div>
 
       {hasClaude ? (
-        <div
-          className={`seg ${styles['word-actions-views']}`}
-          role="group"
-          aria-label={t('actionsLabel')}
-        >
+        <Segmented label={t('actionsLabel')} className={styles['word-actions-views']}>
           {shownViews.map((candidate) => (
             <Button
               variant="unstyled"
@@ -200,7 +196,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
               {t(candidate)}
             </Button>
           ))}
-        </div>
+        </Segmented>
       ) : (
         <p className="hint">{commonText.t('needsClaude')}</p>
       )}
@@ -211,10 +207,10 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
         </WaitingFact>
       )}
       {state === 'error' && (
-        <div className="note err" role="alert">
+        <Note tone="err" role="alert">
           <p>{error}</p>
           <Button onClick={() => void cardNow()}>{commonText.t('tryAgain')}</Button>
-        </div>
+        </Note>
       )}
 
       {card && view && (
