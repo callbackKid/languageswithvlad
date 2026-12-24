@@ -1,4 +1,4 @@
-import { type FC, useId, useState } from 'react';
+import { type FC, useId, useState, useTransition } from 'react';
 
 import {
   UI_LANGUAGES,
@@ -29,16 +29,22 @@ const LanguagePicker: FC<LanguagePickerProps> = ({
   const { t, language } = useTranslation(app);
   const commonText = useTranslation(common);
   const errorId = useId();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isPending, startTransition] = useTransition();
   const [hasError, setHasError] = useState(false);
-  const choose = async (value: string) => {
+
+  const choose = (value: string) => {
     if (!isUiLanguage(value)) {
       return;
     }
-    setIsLoading(true);
     setHasError(false);
-    setHasError(!(await setUiLanguage(value)));
-    setIsLoading(false);
+    startTransition(async () => {
+      try {
+        const ok = await setUiLanguage(value);
+        setHasError(!ok);
+      } catch {
+        setHasError(true);
+      }
+    });
   };
 
   return (
@@ -47,11 +53,11 @@ const LanguagePicker: FC<LanguagePickerProps> = ({
         id={id}
         className={className}
         value={language}
-        disabled={isLoading}
+        disabled={isPending}
         aria-label={t('interfaceLanguage')}
         aria-describedby={hasError ? errorId : undefined}
         data-tooltip={showTooltip ? t('interfaceLanguage') : undefined}
-        onChange={(event) => void choose(event.target.value)}
+        onChange={(event) => choose(event.target.value)}
       >
         {UI_LANGUAGES.map((option) => (
           <option key={option.id} value={option.id}>
@@ -59,7 +65,7 @@ const LanguagePicker: FC<LanguagePickerProps> = ({
           </option>
         ))}
       </Select>
-      {isLoading && <span className="spinner" aria-hidden="true" />}
+      {isPending && <span className="spinner" aria-hidden="true" />}
       {hasError && (
         <small className={`field-error ${errorClassName ?? ''}`.trim()} id={errorId} role="alert">
           {commonText.t('somethingWrong')}

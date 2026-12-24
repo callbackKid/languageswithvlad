@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useActionState, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
 import { api, ApiError } from '@/shared/api';
@@ -13,6 +13,13 @@ export type DocTarget = {
   nextLessonNumber: number;
   docWriter: string | null;
 };
+
+type AddResult = {
+  status: 'idle' | 'done' | 'error';
+  message: string;
+};
+
+const INITIAL_RESULT: AddResult = { status: 'idle', message: '' };
 
 // "13.11.2026 8 Leçon" and the lines under it, in the format the app reads lessons from.
 export const lessonText = (lessonNumber: number, lines: string[]): string => {
@@ -35,8 +42,6 @@ type AddToDocProps = {
     picked, under that lesson; then asks the app to sync. */
 const AddToDoc: FC<AddToDocProps> = ({ target, lines, lessons = [], defaultLesson = '' }) => {
   const { t, locale } = useTranslation(common);
-  const [state, setState] = useState<'idle' | 'saving' | 'done' | 'error'>('idle');
-  const [message, setMessage] = useState('');
   // "" for a new lesson, otherwise the key of the lesson the lines go under
   const [place, setPlace] = useState(() =>
     lessons.some((lesson) => lesson.key === defaultLesson) ? defaultLesson : ''
@@ -45,33 +50,33 @@ const AddToDoc: FC<AddToDocProps> = ({ target, lines, lessons = [], defaultLesso
   const dateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
   const lessonName = (lesson: Lesson) => lesson.title ?? `${lesson.word} ${lesson.n}`;
 
+  const [result, addAction, isSaving] = useActionState<AddResult>(async () => {
+    try {
+      if (chosen) {
+        await api.append(target.docId, lines.join('\n'), chosen.key);
+        window.dispatchEvent(new Event('cahier:doc-changed'));
+        return { status: 'done', message: t('addedUnder', { lesson: lessonName(chosen) }) };
+      }
+      await api.append(target.docId, lessonText(target.nextLessonNumber, lines));
+      window.dispatchEvent(new Event('cahier:doc-changed'));
+      return { status: 'done', message: t('addedAs', { number: target.nextLessonNumber }) };
+    } catch (error) {
+      return {
+        status: 'error',
+        message: error instanceof ApiError ? error.message : t('addFailed'),
+      };
+    }
+  }, INITIAL_RESULT);
+
   if (!target.docWriter) {
     return <p className="hint">{t('docWriterMissing')}</p>;
   }
 
-  const add = async () => {
-    setState('saving');
-    try {
-      if (chosen) {
-        await api.append(target.docId, lines.join('\n'), chosen.key);
-        setMessage(t('addedUnder', { lesson: lessonName(chosen) }));
-      } else {
-        await api.append(target.docId, lessonText(target.nextLessonNumber, lines));
-        setMessage(t('addedAs', { number: target.nextLessonNumber }));
-      }
-      setState('done');
-      window.dispatchEvent(new Event('cahier:doc-changed'));
-    } catch (error) {
-      setState('error');
-      setMessage(error instanceof ApiError ? error.message : t('addFailed'));
-    }
-  };
-
   const buttonLabel = (() => {
-    if (state === 'saving') {
+    if (isSaving) {
       return t('adding');
     }
-    if (state === 'done') {
+    if (result.status === 'done') {
       return t('added');
     }
     return chosen
@@ -80,13 +85,13 @@ const AddToDoc: FC<AddToDocProps> = ({ target, lines, lessons = [], defaultLesso
   })();
 
   return (
-    <div className={`row-actions ${styles['add-to-doc']}`}>
+    <form className={`row-actions ${styles['add-to-doc']}`} action={addAction}>
       {lessons.length > 0 && (
         <label className={styles['add-to-doc-place']}>
           <span>{t('addWhere')}</span>
           <Select
             value={place}
-            disabled={state === 'saving' || state === 'done'}
+            disabled={isSaving || result.status === 'done'}
             onChange={(event) => setPlace(event.target.value)}
           >
             <option value="">{t('asNewLesson', { number: target.nextLessonNumber })}</option>
@@ -101,15 +106,15 @@ const AddToDoc: FC<AddToDocProps> = ({ target, lines, lessons = [], defaultLesso
           </Select>
         </label>
       )}
-      <Button disabled={state === 'saving' || state === 'done' || !lines.length} onClick={add}>
+      <Button type="submit" disabled={isSaving || result.status === 'done' || !lines.length}>
         {buttonLabel}
       </Button>
-      {message && (
-        <span className={'hint' + (state === 'error' ? ' err' : '')} role="status">
-          {message}
+      {result.message && !isSaving && (
+        <span className={'hint' + (result.status === 'error' ? ' err' : '')} role="status">
+          {result.message}
         </span>
       )}
-    </div>
+    </form>
   );
 };
 

@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { type FC, useState } from 'react';
+import { type FC, useActionState, useState } from 'react';
 
 import { type Bank } from '@/entities/lesson';
 import { api, ApiError } from '@/shared/api';
@@ -10,7 +10,7 @@ import {
   translationLanguage,
   useSettings,
 } from '@/shared/config';
-import { common, learning, talk, useTranslation } from '@/shared/i18n';
+import { common, learning, talk, translator, useTranslation } from '@/shared/i18n';
 import { asObject } from '@/shared/lib/json';
 import { asFields, load, loadChecked, save } from '@/shared/lib/storage';
 import { isOneOf, shownTopic } from '@/shared/lib/util';
@@ -148,8 +148,6 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
     // one saved without its translation language was made in Russian
     loadChecked('discuss:last', (raw) => normalizeDiscussion(raw, 'ru'))
   );
-  const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
-  const [error, setError] = useState('');
   const [showTranslation, setShowTranslation] = useState(false);
 
   const update = (changes: Partial<Choice>) => {
@@ -171,9 +169,7 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
   const topic = ownTopic || listTopic;
   const grammar = listGrammar === CUSTOM ? choice.customGrammar : listGrammar;
 
-  const generate = async () => {
-    setState('loading');
-    setError('');
+  const [error, generateAction, isGenerating] = useActionState<string | null>(async () => {
     try {
       const next = normalizeDiscussion(
         await api.discussion({
@@ -186,17 +182,16 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
         translationLanguage(language)
       );
       if (!next) {
-        throw new ApiError(0, 'empty', t('noQuestion'));
+        throw new ApiError(0, 'empty', translator(talk).t('noQuestion'));
       }
       setDiscussion(next);
       save('discuss:last', next);
       setShowTranslation(false);
-      setState('idle');
+      return null;
     } catch (failure) {
-      setState('error');
-      setError(failure instanceof ApiError ? failure.message : t('questionFailed'));
+      return failure instanceof ApiError ? failure.message : translator(talk).t('questionFailed');
     }
-  };
+  }, null);
 
   return (
     <>
@@ -211,10 +206,7 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
         <>
           <form
             className={styles['discuss-form'] + (embedded ? ` ${styles.embedded}` : '')}
-            onSubmit={(event) => {
-              event.preventDefault();
-              void generate();
-            }}
+            action={generateAction}
           >
             <label className={styles['discuss-field']}>
               <span>{t('language')}</span>
@@ -302,22 +294,20 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
               <small className="hint">{t('ownTopicHint')}</small>
             </div>
             <div className="row-actions">
-              <Button variant="primary" type="submit" disabled={state === 'loading'}>
+              <Button variant="primary" type="submit" disabled={isGenerating}>
                 {discussion ? t('askQuestion') : t('writeQuestion')}
               </Button>
             </div>
           </form>
 
-          {state === 'loading' && (
-            <WaitingFact language={language}>{t('writingQuestion')}</WaitingFact>
-          )}
-          {state === 'error' && (
+          {isGenerating && <WaitingFact language={language}>{t('writingQuestion')}</WaitingFact>}
+          {error !== null && !isGenerating && (
             <Note tone="err" role="alert">
               <p>{error}</p>
             </Note>
           )}
 
-          {discussion && state !== 'loading' && (
+          {discussion && !isGenerating && (
             <DiscussionView
               discussion={discussion}
               language={language}

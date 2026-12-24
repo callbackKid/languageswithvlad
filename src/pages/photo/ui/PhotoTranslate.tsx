@@ -1,4 +1,4 @@
-import { type FC, useEffect, useRef, useState } from 'react';
+import { type FC, useEffect, useRef, useState, useTransition } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { useSettings } from '@/shared/config';
@@ -40,7 +40,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
   const [result, setResult] = useState<PhotoTranslation | null>(() =>
     loadChecked(LAST_KEY, (raw) => normalizePhotoTranslation(raw, settings.translateTo))
   );
-  const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [isTranslating, startTranslating] = useTransition();
   const [error, setError] = useState('');
   const { isCopied, copy } = useCopyFeedback();
 
@@ -64,35 +64,35 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
     setPreview(previewUrl.current);
   };
 
-  const translate = async (file: File, target: UiLanguage) => {
+  const translate = (file: File, target: UiLanguage) => {
     reading.current += 1;
     const current = reading.current;
     setLastFile(file);
-    setState('loading');
     setError('');
-    try {
-      const answer = await api.translatePhoto(await shrinkImage(file, MAX_SIDE), target);
-      if (reading.current !== current) {
-        return;
+    startTranslating(async () => {
+      try {
+        const answer = await api.translatePhoto(await shrinkImage(file, MAX_SIDE), target);
+        if (reading.current !== current) {
+          return;
+        }
+        const normalized = normalizePhotoTranslation(answer, target);
+        if (!normalized) {
+          setResult(null);
+          setError(translator(paper).t('noPhotoText'));
+          return;
+        }
+        const saved: PhotoTranslation = { ...normalized, translatedTo: target };
+        setResult(saved);
+        save(LAST_KEY, saved);
+      } catch (failure) {
+        if (reading.current !== current) {
+          return;
+        }
+        setError(
+          failure instanceof ApiError ? failure.message : translator(paper).t('photosFailed')
+        );
       }
-      const normalized = normalizePhotoTranslation(answer, target);
-      if (!normalized) {
-        setResult(null);
-        setError(translator(paper).t('noPhotoText'));
-        setState('error');
-        return;
-      }
-      const saved: PhotoTranslation = { ...normalized, translatedTo: target };
-      setResult(saved);
-      save(LAST_KEY, saved);
-      setState('idle');
-    } catch (failure) {
-      if (reading.current !== current) {
-        return;
-      }
-      setError(failure instanceof ApiError ? failure.message : translator(paper).t('photosFailed'));
-      setState('error');
-    }
+    });
   };
 
   const copyTranslation = () => {
@@ -120,7 +120,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
                     return;
                   }
                   showPreview(file);
-                  void translate(file, targetLanguage);
+                  translate(file, targetLanguage);
                 }}
               >
                 {result ? t('anotherPhoto') : t('choosePhoto')}
@@ -155,19 +155,19 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
             )}
           </div>
 
-          {state === 'loading' && <WaitingFact>{t('translatingPhoto')}</WaitingFact>}
-          {state === 'error' && (
+          {isTranslating && <WaitingFact>{t('translatingPhoto')}</WaitingFact>}
+          {error && !isTranslating && (
             <Note tone="err" role="alert">
               <p>{error}</p>
               {lastFile && (
-                <Button onClick={() => void translate(lastFile, targetLanguage)}>
+                <Button onClick={() => translate(lastFile, targetLanguage)}>
                   {commonText.t('tryAgain')}
                 </Button>
               )}
             </Note>
           )}
 
-          {result && state !== 'loading' && (
+          {result && !isTranslating && (
             <>
               <Note tone="info">
                 <p>{t('parseMistakesNote')}</p>

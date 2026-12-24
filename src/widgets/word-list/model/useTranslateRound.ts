@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 
 import { keyWordsFirst } from '@/entities/lesson';
 import { type Word, recordWord } from '@/entities/word';
@@ -33,7 +33,7 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
   const [answer, setAnswer] = useState('');
   const [attempt, setAttempt] = useState<AttemptState | null>(null);
   const [checkError, setCheckError] = useState('');
-  const [isChecking, setChecking] = useState(false);
+  const [isChecking, startChecking] = useTransition();
   const [isSolved, setSolved] = useState(false);
   const [isRevealed, setRevealed] = useState(false);
   const [score, setScore] = useState(0);
@@ -100,7 +100,7 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
     setCheckError('');
   };
 
-  const check = async () => {
+  const check = () => {
     const trimmed = answer.trim();
     if (!item || !trimmed || isLocked || isChecking) {
       return;
@@ -112,49 +112,46 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
       return;
     }
     const requestId = ++checkRequest.current;
-    setChecking(true);
-    try {
-      const response = await api.checkTranslation({
-        source: item.source,
-        accepted: item.accepted,
-        answer: trimmed,
-        language,
-        level: getSettings().levels[language],
-      });
-      if (!isAlive.current || checkRequest.current !== requestId) {
-        return;
+    startChecking(async () => {
+      try {
+        const response = await api.checkTranslation({
+          source: item.source,
+          accepted: item.accepted,
+          answer: trimmed,
+          language,
+          level: getSettings().levels[language],
+        });
+        if (!isAlive.current || checkRequest.current !== requestId) {
+          return;
+        }
+        const verdict = normalizeTranslationVerdict(response);
+        if (verdict.isCorrect) {
+          markSolved(item);
+          return;
+        }
+        recordOnce(item, false);
+        const comparison = verdict.corrected
+          ? compareTranslation(trimmed, [verdict.corrected])
+          : local;
+        setAttempt((previous) => ({
+          marks: comparison.marks,
+          tip: verdict.tip,
+          failedTries: (previous?.failedTries ?? 0) + 1,
+        }));
+      } catch (failure) {
+        if (!isAlive.current || checkRequest.current !== requestId) {
+          return;
+        }
+        setCheckError(
+          failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
+        );
+        setAttempt((previous) => ({
+          marks: local.marks,
+          tip: '',
+          failedTries: (previous?.failedTries ?? 0) + 1,
+        }));
       }
-      const verdict = normalizeTranslationVerdict(response);
-      if (verdict.isCorrect) {
-        markSolved(item);
-        return;
-      }
-      recordOnce(item, false);
-      const comparison = verdict.corrected
-        ? compareTranslation(trimmed, [verdict.corrected])
-        : local;
-      setAttempt((previous) => ({
-        marks: comparison.marks,
-        tip: verdict.tip,
-        failedTries: (previous?.failedTries ?? 0) + 1,
-      }));
-    } catch (failure) {
-      if (!isAlive.current || checkRequest.current !== requestId) {
-        return;
-      }
-      setCheckError(
-        failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
-      );
-      setAttempt((previous) => ({
-        marks: local.marks,
-        tip: '',
-        failedTries: (previous?.failedTries ?? 0) + 1,
-      }));
-    } finally {
-      if (isAlive.current && checkRequest.current === requestId) {
-        setChecking(false);
-      }
-    }
+    });
   };
 
   const showAnswer = () => {
@@ -173,7 +170,6 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
     setAnswer('');
     setAttempt(null);
     setCheckError('');
-    setChecking(false);
     setSolved(false);
     setRevealed(false);
   };

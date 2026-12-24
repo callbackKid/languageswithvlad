@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useState, useTransition } from 'react';
 
 import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
 import { api, ApiError } from '@/shared/api';
@@ -55,7 +55,7 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
   const [currentId, setCurrentId] = useState<string | null>(() => entries[0]?.id ?? null);
   const [deleting, setDeleting] = useState<string | null>(null);
   const [draft, setDraft] = useState<string | null>(null);
-  const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [isLoading, startLoading] = useTransition();
   const [error, setError] = useState('');
   const [progress, setProgress] = useState<{ from: number; to: number; total: number } | null>(
     null
@@ -80,72 +80,71 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
     setDraft(text);
   };
 
-  const openPdf = async (file: File) => {
-    setState('loading');
+  const openPdf = (file: File) => {
     setError('');
-    try {
-      const pageCount = await pdfPageCount(file);
-      setPdf({ file, pageCount });
-      setFirstPage(1);
-      setLastPage(Math.min(pageCount, MAX_PDF_PAGES));
-      setState('idle');
-    } catch {
-      setState('error');
-      setError(t('pdfFailed'));
-    }
+    startLoading(async () => {
+      try {
+        const pageCount = await pdfPageCount(file);
+        setPdf({ file, pageCount });
+        setFirstPage(1);
+        setLastPage(Math.min(pageCount, MAX_PDF_PAGES));
+      } catch {
+        setError(t('pdfFailed'));
+      }
+    });
   };
 
-  const readPdf = async () => {
+  const readPdf = () => {
     if (!pdf) {
       return;
     }
-    setState('loading');
     setError('');
-    try {
-      const pages = await extractPages(pdf.file, firstPage, lastPage);
-      if ('error' in pages) {
-        throw new ApiError(0, 'pages', pages.error);
+    startLoading(async () => {
+      try {
+        const pages = await extractPages(pdf.file, firstPage, lastPage);
+        if ('error' in pages) {
+          throw new ApiError(0, 'pages', pages.error);
+        }
+        addEntry(await api.textbook(pages.data), t('noTextbookContent'));
+        setPdf(null);
+      } catch (failure) {
+        setError(failure instanceof ApiError ? failure.message : t('pagesFailed'));
       }
-      addEntry(await api.textbook(pages.data), t('noTextbookContent'));
-      setPdf(null);
-      setState('idle');
-    } catch (failure) {
-      setState('error');
-      setError(failure instanceof ApiError ? failure.message : t('pagesFailed'));
-    }
+    });
   };
 
-  const read = async (files: File[]) => {
+  const read = (files: File[]) => {
     if (files.length > MAX_PAGES) {
-      setState('error');
       setError(t('tooManyPages', { count: MAX_PAGES }));
       return;
     }
-    setState('loading');
     setError('');
-    try {
-      const parts: { title: string; text: string }[] = [];
-      for (let start = 0; start < files.length; start += PAGES_PER_REQUEST) {
-        const batch = files.slice(start, start + PAGES_PER_REQUEST);
-        if (files.length > PAGES_PER_REQUEST) {
-          setProgress({ from: start + 1, to: start + batch.length, total: files.length });
-        }
-        const images = await Promise.all(batch.map((file) => shrinkImage(file, MAX_SIDE)));
-        parts.push(asObjectText(await api.transcribe(images)));
-      }
-      // pages are separated by an empty line, as Claude does within one request
-      const text = parts
-        .map((part) => part.text)
-        .filter(Boolean)
-        .join('\n\n');
-      addEntry({ title: parts.find((part) => part.text)?.title ?? '', text }, t('noHandwriting'));
-      setState('idle');
-    } catch (failure) {
-      setState('error');
-      setError(failure instanceof ApiError ? failure.message : t('photosFailed'));
-    } finally {
-      setProgress(null);
+    if (files.length > PAGES_PER_REQUEST) {
+      setProgress({ from: 1, to: PAGES_PER_REQUEST, total: files.length });
     }
+    startLoading(async () => {
+      try {
+        const parts: { title: string; text: string }[] = [];
+        for (let start = 0; start < files.length; start += PAGES_PER_REQUEST) {
+          const batch = files.slice(start, start + PAGES_PER_REQUEST);
+          if (start > 0 && files.length > PAGES_PER_REQUEST) {
+            setProgress({ from: start + 1, to: start + batch.length, total: files.length });
+          }
+          const images = await Promise.all(batch.map((file) => shrinkImage(file, MAX_SIDE)));
+          parts.push(asObjectText(await api.transcribe(images)));
+        }
+        // pages are separated by an empty line, as Claude does within one request
+        const text = parts
+          .map((part) => part.text)
+          .filter(Boolean)
+          .join('\n\n');
+        addEntry({ title: parts.find((part) => part.text)?.title ?? '', text }, t('noHandwriting'));
+      } catch (failure) {
+        setError(failure instanceof ApiError ? failure.message : t('photosFailed'));
+      } finally {
+        setProgress(null);
+      }
+    });
   };
 
   const saveDraft = () => {
@@ -190,11 +189,11 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
           <FileButton
             variant="primary"
             accept="application/pdf"
-            disabled={state === 'loading'}
+            disabled={isLoading}
             onFiles={(files) => {
               const file = files[0];
               if (file) {
-                void openPdf(file);
+                openPdf(file);
               }
             }}
           >
@@ -205,8 +204,8 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
             variant="primary"
             accept="image/*"
             multiple
-            disabled={state === 'loading'}
-            onFiles={(files) => void read(files)}
+            disabled={isLoading}
+            onFiles={read}
           >
             {entries.length ? t('newNotes') : t('choosePhotos')}
           </FileButton>
@@ -228,7 +227,7 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
           </Select>
         )}
       </div>
-      {pdf && state !== 'loading' && (
+      {pdf && !isLoading && (
         <PdfPageRangeForm
           fileName={pdf.file.name}
           pageCount={pdf.pageCount}
@@ -236,10 +235,10 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
           lastPage={lastPage}
           onFirstPageChange={setFirstPage}
           onLastPageChange={setLastPage}
-          onSubmit={() => void readPdf()}
+          onSubmit={readPdf}
         />
       )}
-      {state === 'loading' && (
+      {isLoading && (
         <WaitingFact>
           {(() => {
             if (progress) {
@@ -252,14 +251,14 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
           })()}
         </WaitingFact>
       )}
-      {state === 'error' && (
+      {error && !isLoading && (
         <Note tone="err" role="alert">
           <p>{error}</p>
         </Note>
       )}
 
       {current &&
-        state !== 'loading' &&
+        !isLoading &&
         (draft !== null ? (
           <TranscriptDraftEditor
             source={source}

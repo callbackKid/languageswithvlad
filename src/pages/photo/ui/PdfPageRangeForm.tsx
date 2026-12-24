@@ -25,13 +25,7 @@ const PdfPageRangeForm: FC<PdfPageRangeFormProps> = ({
   const { t } = useTranslation(paper);
 
   return (
-    <form
-      className="pdf-pages"
-      onSubmit={(event) => {
-        event.preventDefault();
-        onSubmit();
-      }}
-    >
+    <form className="pdf-pages" action={onSubmit}>
       <span className="pdf-name">
         {fileName} · {t('pageCount', { count: pageCount })}
       </span>

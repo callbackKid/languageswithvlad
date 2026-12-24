@@ -3,6 +3,7 @@ import {
   type ClipboardEvent,
   type DragEvent,
   type FC,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -84,7 +85,8 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
   const [state, setState] = useState<'sent' | 'error'>('error');
   const [showResult, setShowResult] = useState(false);
   const [error, setError] = useState('');
-  const [isPending, startTransition] = useTransition();
+  const [isShrinking, startShrinking] = useTransition();
+  const [isSending, startSending] = useTransition();
 
   const update = (changes: Partial<Draft>) => {
     const next = { ...draft, ...changes };
@@ -120,7 +122,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
     const chosen = images.slice(0, room);
     pendingPictures.current += chosen.length;
     setError('');
-    startTransition(async () => {
+    startShrinking(async () => {
       const created: string[] = [];
       try {
         const added = await Promise.all(
@@ -164,8 +166,8 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
   const close = () => dialog.current?.close();
 
   // a click on the dimmed area around the form closes it (native <dialog> handles Escape)
-  useEffect(() => {
-    const element = dialog.current;
+  const dialogRef = useCallback((element: HTMLDialogElement | null) => {
+    dialog.current = element;
     if (!element) {
       return;
     }
@@ -180,7 +182,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
 
   const send = () => {
     setError('');
-    startTransition(async () => {
+    startSending(async () => {
       try {
         await api.feedback({
           kind: draft.kind,
@@ -224,7 +226,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
         {t('feedback')}
       </Button>
       <dialog
-        ref={dialog}
+        ref={dialogRef}
         className={styles.dialog}
         aria-labelledby="report-title"
         onPaste={onPaste}
@@ -245,13 +247,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
             </div>
           </div>
         ) : (
-          <form
-            className={styles.body}
-            onSubmit={(event) => {
-              event.preventDefault();
-              send();
-            }}
-          >
+          <form className={styles.body} action={send}>
             <h2 id="report-title">{t('feedback')}</h2>
             <p className="hint">{t('feedbackIntro')}</p>
 
@@ -328,8 +324,12 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
             )}
 
             <div className="row-actions">
-              <Button type="submit" variant="primary" disabled={isPending || !draft.message.trim()}>
-                {isPending ? t('sending') : t('send')}
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={isSending || isShrinking || !draft.message.trim()}
+              >
+                {isSending ? t('sending') : t('send')}
               </Button>
               <Button variant="ghost" onClick={close}>
                 {tc('cancel')}

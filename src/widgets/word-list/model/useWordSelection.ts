@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useDeferredValue, useState } from 'react';
 
 import { type Word, wordIdentity } from '@/entities/word';
 import { canMakeGroupExercise } from '@/features/make-exercise';
@@ -22,6 +22,7 @@ export const useWordSelection = ({
   // Tracks the words left out, so words that arrive later (more lessons prepared) start picked.
   const [unpicked, setUnpicked] = useState<Set<string>>(() => new Set());
   const [filter, setFilterValue] = useState('');
+  const deferredFilter = useDeferredValue(filter);
   const [requestedPage, setRequestedPage] = useState(1);
   const [chosenGroup, setChosenGroupValue] = useState<string | null>(null);
   const hasVoice = useVoiceAvailability();
@@ -46,7 +47,7 @@ export const useWordSelection = ({
   const dictationWords = picked.filter(
     (word) => word.fr.trim() && word.ru && hasVoice(word.language ?? 'fr')
   );
-  const query = filter.toLowerCase();
+  const query = deferredFilter.toLowerCase();
   const matches = query
     ? shown.filter(
         (word) => word.fr.toLowerCase().includes(query) || word.ru.toLowerCase().includes(query)

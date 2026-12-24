@@ -1,4 +1,4 @@
-import { type FC, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useRef, useState, useTransition } from 'react';
 
 import {
   type Writing,
@@ -98,7 +98,7 @@ const WritingTask: FC<WritingTaskProps> = ({
   const [writing, setWriting] = useState<Writing>(
     () => loadChecked(storageKey, normalizeWriting) ?? { task, text: '' }
   );
-  const [checking, setChecking] = useState(false);
+  const [isChecking, startChecking] = useTransition();
   const [error, setError] = useState('');
   const [saveFailed, setSaveFailed] = useState(false);
   const latestWriting = useRef(writing);
@@ -116,54 +116,53 @@ const WritingTask: FC<WritingTaskProps> = ({
     setWriting(next);
     setSaveFailed(!trySave(storageKey, next));
   };
-  const check = async () => {
+  const check = () => {
     const text = latestWriting.current.text.trim();
     if (!text) {
       return;
     }
     const version = requestVersion.current + 1;
     requestVersion.current = version;
-    setChecking(true);
     setError('');
-    try {
-      const result = normalizeWritingCheck(
-        await api.checkWriting({
-          task,
-          text,
-          level: getSettings().levels[language],
-          explainIn: getUiLanguage(),
-        })
-      );
-      if (!result) {
-        throw new Error('empty');
-      }
-      if (version !== requestVersion.current) {
-        return;
-      }
-      // match against the latest draft: the student may have edited while Claude was checking
-      const current = latestWriting.current;
-      const updated = { ...current, check: result, checkedText: text, checkedAt: Date.now() };
-      const saved = trySave(storageKey, updated);
-      latestWriting.current = updated;
-      if (mounted.current) {
-        setWriting(updated);
-        setSaveFailed(!saved);
-      }
-      if (current.text.trim() === text) {
-        onChecked?.();
-      }
-    } catch (failure) {
-      if (mounted.current && version === requestVersion.current) {
-        // read at the moment of failure, so a new interface language is used
-        setError(
-          failure instanceof ApiError ? failure.message : translator(homeworkText).t('checkFailed')
+    startChecking(async () => {
+      try {
+        const result = normalizeWritingCheck(
+          await api.checkWriting({
+            task,
+            text,
+            level: getSettings().levels[language],
+            explainIn: getUiLanguage(),
+          })
         );
+        if (!result) {
+          throw new Error('empty');
+        }
+        if (version !== requestVersion.current) {
+          return;
+        }
+        // match against the latest draft: the student may have edited while Claude was checking
+        const current = latestWriting.current;
+        const updated = { ...current, check: result, checkedText: text, checkedAt: Date.now() };
+        const saved = trySave(storageKey, updated);
+        latestWriting.current = updated;
+        if (mounted.current) {
+          setWriting(updated);
+          setSaveFailed(!saved);
+        }
+        if (current.text.trim() === text) {
+          onChecked?.();
+        }
+      } catch (failure) {
+        if (mounted.current && version === requestVersion.current) {
+          // read at the moment of failure, so a new interface language is used
+          setError(
+            failure instanceof ApiError
+              ? failure.message
+              : translator(homeworkText).t('checkFailed')
+          );
+        }
       }
-    } finally {
-      if (mounted.current && version === requestVersion.current) {
-        setChecking(false);
-      }
-    }
+    });
   };
 
   const edited = !!writing.check && writing.checkedText !== writing.text.trim();
@@ -185,14 +184,14 @@ const WritingTask: FC<WritingTaskProps> = ({
       <div className="row-actions">
         <Button
           variant="primary"
-          disabled={checking || !hasClaude || !writing.text.trim()}
+          disabled={isChecking || !hasClaude || !writing.text.trim()}
           data-tooltip={hasClaude ? undefined : commonText.t('needsClaude')}
-          onClick={() => void check()}
+          onClick={check}
         >
           {writing.check ? t('checkAgain') : t('check')}
         </Button>
       </div>
-      {checking && <WaitingFact language={language}>{t('checking')}</WaitingFact>}
+      {isChecking && <WaitingFact language={language}>{t('checking')}</WaitingFact>}
       {saveFailed && (
         <p className="field-error" role="alert">
           {commonText.t('saveFailed')}
@@ -203,7 +202,7 @@ const WritingTask: FC<WritingTaskProps> = ({
           {error}
         </p>
       )}
-      {writing.check && !checking && (
+      {writing.check && !isChecking && (
         <>
           {edited && <p className="hint">{t('editedSinceCheck')}</p>}
           <WritingResult check={writing.check} language={language} />

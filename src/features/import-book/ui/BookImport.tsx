@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useState, useTransition } from 'react';
 
 import { type BookPart, BOOK_PARTS, api, ApiError } from '@/shared/api';
 import { common, paper, translator, useTranslation } from '@/shared/i18n';
@@ -14,7 +14,7 @@ import styles from './BookImport.module.css';
 const MAX_PHOTOS = 4;
 const MAX_SIDE = 1600;
 
-type Step = 'idle' | 'reading' | 'review' | 'saving' | 'done';
+type Step = 'idle' | 'review' | 'done';
 
 type BookImportProps = {
   docId: string;
@@ -32,6 +32,8 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
   const [step, setStep] = useState<Step>('idle');
+  const [isReading, startReading] = useTransition();
+  const [isSaving, startSaving] = useTransition();
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [parts, setParts] = useState<BookPart[]>(['exercises']);
@@ -44,8 +46,6 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
     setError(failure instanceof ApiError ? failure.message : fallback);
   };
   const readPages = async (pages: Parameters<typeof api.bookExercises>[0]) => {
-    setStep('reading');
-    setError('');
     try {
       const { text: copied } = asObjectText(await api.bookExercises(pages, parts));
       if (!copied) {
@@ -58,18 +58,21 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
       failed(failure, translator(paper).t('bookFailed'));
     }
   };
-  const readPhotos = async (files: File[]) => {
+  const readPhotos = (files: File[]) => {
     if (files.length > MAX_PHOTOS) {
       setError(t('tooManyPhotos', { count: MAX_PHOTOS }));
       return;
     }
-    try {
-      await readPages({
-        images: await Promise.all(files.map((file) => shrinkImage(file, MAX_SIDE))),
-      });
-    } catch (failure) {
-      failed(failure, translator(paper).t('photosFailed'));
-    }
+    setError('');
+    startReading(async () => {
+      try {
+        await readPages({
+          images: await Promise.all(files.map((file) => shrinkImage(file, MAX_SIDE))),
+        });
+      } catch (failure) {
+        failed(failure, translator(paper).t('photosFailed'));
+      }
+    });
   };
   const openPdf = async (file: File) => {
     setError('');
@@ -82,31 +85,34 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
       setError(t('pdfFailed'));
     }
   };
-  const readPdf = async () => {
+  const readPdf = () => {
     if (!pdf) {
       return;
     }
-    const pages = await extractPages(pdf.file, firstPage, lastPage).catch(() => null);
-    if (!pages) {
-      setError(t('pdfFailed'));
-    } else if ('error' in pages) {
-      setError(pages.error);
-    } else {
-      await readPages({ data: pages.data });
-    }
-  };
-  const add = async () => {
-    setStep('saving');
     setError('');
-    try {
-      await api.append(docId, text, lessonKey);
-      setStep('done');
-      // the app syncs, and the exercises come back as part of this lesson
-      window.dispatchEvent(new Event('cahier:doc-changed'));
-    } catch (failure) {
-      setStep('review');
-      setError(failure instanceof ApiError ? failure.message : commonText.t('addFailed'));
-    }
+    startReading(async () => {
+      const pages = await extractPages(pdf.file, firstPage, lastPage).catch(() => null);
+      if (!pages) {
+        setError(t('pdfFailed'));
+      } else if ('error' in pages) {
+        setError(pages.error);
+      } else {
+        await readPages({ data: pages.data });
+      }
+    });
+  };
+  const add = () => {
+    setError('');
+    startSaving(async () => {
+      try {
+        await api.append(docId, text, lessonKey);
+        setStep('done');
+        // the app syncs, and the exercises come back as part of this lesson
+        window.dispatchEvent(new Event('cahier:doc-changed'));
+      } catch (failure) {
+        setError(failure instanceof ApiError ? failure.message : commonText.t('addFailed'));
+      }
+    });
   };
 
   return (
@@ -117,7 +123,7 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
       ) : (
         <>
           <p className="hint">{t('importBookHint', { count: MAX_PHOTOS })}</p>
-          {(step === 'idle' || step === 'done') && (
+          {!isReading && (step === 'idle' || step === 'done') && (
             <fieldset className={styles['book-parts']}>
               <legend>{t('takeFromPage')}</legend>
               {BOOK_PARTS.map((part) => (
@@ -139,9 +145,9 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
               {!parts.length && <span className="hint">{t('pickPart')}</span>}
             </fieldset>
           )}
-          {(step === 'idle' || step === 'done') && parts.length > 0 && (
+          {!isReading && (step === 'idle' || step === 'done') && parts.length > 0 && (
             <div className="row-actions">
-              <FileButton accept="image/*" multiple onFiles={(files) => void readPhotos(files)}>
+              <FileButton accept="image/*" multiple onFiles={readPhotos}>
                 {t('choosePhotos')}
               </FileButton>
               <FileButton
@@ -157,14 +163,8 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
               </FileButton>
             </div>
           )}
-          {pdf && step === 'idle' && (
-            <form
-              className="pdf-pages"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void readPdf();
-              }}
-            >
+          {pdf && !isReading && step === 'idle' && (
+            <form className="pdf-pages" action={readPdf}>
               <span className="pdf-name">
                 {pdf.file.name} · {t('pageCount', { count: pdf.pageCount })}
               </span>
@@ -193,8 +193,8 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
               </Button>
             </form>
           )}
-          {step === 'reading' && <WaitingFact>{t('readingBook')}</WaitingFact>}
-          {(step === 'review' || step === 'saving') && (
+          {isReading && <WaitingFact>{t('readingBook')}</WaitingFact>}
+          {!isReading && step === 'review' && (
             <>
               <p className="hint">{t('checkBook')}</p>
               <Textarea
@@ -204,24 +204,16 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
                 onChange={(event) => setText(event.target.value)}
               />
               <div className="row-actions">
-                <Button
-                  variant="primary"
-                  disabled={step === 'saving' || !text.trim()}
-                  onClick={() => void add()}
-                >
-                  {step === 'saving' ? commonText.t('adding') : t('addToLesson')}
+                <Button variant="primary" disabled={isSaving || !text.trim()} onClick={add}>
+                  {isSaving ? commonText.t('adding') : t('addToLesson')}
                 </Button>
-                <Button
-                  variant="ghost"
-                  disabled={step === 'saving'}
-                  onClick={() => setStep('idle')}
-                >
+                <Button variant="ghost" disabled={isSaving} onClick={() => setStep('idle')}>
                   {commonText.t('cancel')}
                 </Button>
               </div>
             </>
           )}
-          {step === 'done' && (
+          {!isReading && step === 'done' && (
             <p className="hint" role="status">
               {t('addedToLesson')}
             </p>

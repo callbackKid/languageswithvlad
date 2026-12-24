@@ -1,4 +1,4 @@
-import { type FC, type KeyboardEvent, type SubmitEvent, useEffect, useRef } from 'react';
+import { type FC, type KeyboardEvent, useEffect, useRef } from 'react';
 
 import { type Word } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
@@ -44,15 +44,10 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
     }
   }, [round.isLocked, round.item]);
 
-  const handleSubmit = (event: SubmitEvent) => {
-    event.preventDefault();
-    void round.check();
-  };
-
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
-      void round.check();
+      round.check();
     }
   };
 
@@ -116,7 +111,7 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
         {round.item.source}
       </p>
 
-      <form className={styles.form} onSubmit={handleSubmit}>
+      <form className={styles.form} action={round.check}>
         <textarea
           ref={inputRef}
           className={styles.input}

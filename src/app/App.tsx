@@ -77,35 +77,14 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   // Only the public landing and standalone level test should be indexed; connected student notebooks stay noindex.
   const indexable =
     !docId && !needsCode && !unknownPath && (section === 'home' || section === 'level-test');
-  useEffect(() => {
-    const robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    if (indexable) {
-      robots?.remove();
-    } else if (robots) {
-      robots.content = 'noindex';
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'robots';
-      meta.content = 'noindex';
-      document.head.appendChild(meta);
-    }
-
-    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (indexable) {
-      const canonicalPath = section === 'level-test' ? '/level-test' : '/';
-      const href = `${window.location.origin}${canonicalPath}`;
-      if (canonical) {
-        canonical.href = href;
-      } else {
-        const link = document.createElement('link');
-        link.rel = 'canonical';
-        link.href = href;
-        document.head.appendChild(link);
-      }
-    } else {
-      canonical?.remove();
-    }
-  }, [indexable, section]);
+  const headMetadata = indexable ? (
+    <link
+      rel="canonical"
+      href={`${window.location.origin}${section === 'level-test' ? '/level-test' : '/'}`}
+    />
+  ) : (
+    <meta name="robots" content="noindex" />
+  );
   useEffect(() => {
     const onVisibility = () => {
       if (document.hidden) {
@@ -186,6 +165,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   if (section === 'level-test' && !docId && !changing) {
     return (
       <>
+        {headMetadata}
         <ErrorBoundary key={section}>
           <Suspense fallback={<PageLoading title={t('section.level-test')} />}>
             <LevelTest standalone />
@@ -198,25 +178,31 @@ const App: FC<AppProps> = ({ initialDocId }) => {
 
   if (needsCode) {
     return (
-      <CodeGate
-        onDone={(code) => {
-          save('code', code);
-          setNeedsCode(false);
-          // the first sync was refused for the missing code
-          void syncDocument();
-        }}
-        onClear={() => remove('code')}
-      />
+      <>
+        {headMetadata}
+        <CodeGate
+          onDone={(code) => {
+            save('code', code);
+            setNeedsCode(false);
+            // the first sync was refused for the missing code
+            void syncDocument();
+          }}
+          onClear={() => remove('code')}
+        />
+      </>
     );
   }
 
   if (!docId || changing) {
     return (
-      <Connect
-        current={docId}
-        onConnect={connect}
-        onCancel={docId ? () => setChanging(false) : null}
-      />
+      <>
+        {headMetadata}
+        <Connect
+          current={docId}
+          onConnect={connect}
+          onCancel={docId ? () => setChanging(false) : null}
+        />
+      </>
     );
   }
 
@@ -244,6 +230,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
 
   return (
     <>
+      {headMetadata}
       <AppHeader
         doc={doc}
         docUrl={docUrl}

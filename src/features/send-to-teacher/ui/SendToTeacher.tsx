@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useState, useTransition } from 'react';
 
 import { findHomework } from '@/entities/homework';
 import { type Lesson } from '@/entities/lesson';
@@ -11,7 +11,7 @@ import { Button, Textarea } from '@/shared/ui/controls';
 import { buildReport } from '../model/report';
 import styles from './SendToTeacher.module.css';
 
-type Step = 'idle' | 'review' | 'saving' | 'done';
+type Step = 'idle' | 'review' | 'done';
 
 type SendToTeacherProps = {
   lessons: Lesson[];
@@ -27,6 +27,7 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
   const lesson = lessons[lessons.length - 1];
   const sentKey = lesson ? `report-sent:${docId}:${lesson.key}` : '';
   const [step, setStep] = useState<Step>('idle');
+  const [isSaving, startSaving] = useTransition();
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [sentAt, setSentAt] = useState(() => {
@@ -46,21 +47,21 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
     setError('');
     setStep('review');
   };
-  const add = async () => {
-    setStep('saving');
+  const add = () => {
     setError('');
-    try {
-      await api.append(docId, text, lesson.key);
-      const now = Date.now();
-      save(sentKey, now);
-      setSentAt(now);
-      setStep('done');
-      // the app syncs, and the teacher's document has the report under the lesson
-      window.dispatchEvent(new Event('cahier:doc-changed'));
-    } catch (failure) {
-      setStep('review');
-      setError(failure instanceof ApiError ? failure.message : commonText.t('addFailed'));
-    }
+    startSaving(async () => {
+      try {
+        await api.append(docId, text, lesson.key);
+        const now = Date.now();
+        save(sentKey, now);
+        setSentAt(now);
+        setStep('done');
+        // the app syncs, and the teacher's document has the report under the lesson
+        window.dispatchEvent(new Event('cahier:doc-changed'));
+      } catch (failure) {
+        setError(failure instanceof ApiError ? failure.message : commonText.t('addFailed'));
+      }
+    });
   };
   const sentDate = sentAt
     ? new Intl.DateTimeFormat(locale, {
@@ -85,7 +86,7 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
               {sentDate && <span className="hint">{t('lastSent', { date: sentDate })}</span>}
             </div>
           )}
-          {(step === 'review' || step === 'saving') && (
+          {step === 'review' && (
             <>
               <Textarea
                 className={`notes ${styles['report-text']}`}
@@ -94,18 +95,10 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
                 onChange={(event) => setText(event.target.value)}
               />
               <div className="row-actions">
-                <Button
-                  variant="primary"
-                  disabled={step === 'saving' || !text.trim()}
-                  onClick={() => void add()}
-                >
-                  {step === 'saving' ? commonText.t('adding') : t('addReport')}
+                <Button variant="primary" disabled={isSaving || !text.trim()} onClick={add}>
+                  {isSaving ? commonText.t('adding') : t('addReport')}
                 </Button>
-                <Button
-                  variant="ghost"
-                  disabled={step === 'saving'}
-                  onClick={() => setStep('idle')}
-                >
+                <Button variant="ghost" disabled={isSaving} onClick={() => setStep('idle')}>
                   {commonText.t('cancel')}
                 </Button>
               </div>

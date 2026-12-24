@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useState, useTransition } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
 import { type Word } from '@/entities/word';
@@ -25,7 +25,7 @@ import {
 } from '../model/makeHomework';
 import styles from './MakeHomework.module.css';
 
-type Step = 'idle' | 'making' | 'review' | 'saving' | 'done';
+type Step = 'idle' | 'review' | 'done';
 
 const DEFAULT_TRANSLATE_SENTENCES = 4;
 // The language of the sentences to translate the teacher chose last, kept on this device.
@@ -62,6 +62,8 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
   const { t } = useTranslation(homeworkText);
   const commonText = useTranslation(common);
   const [step, setStep] = useState<Step>('idle');
+  const [isMaking, startMaking] = useTransition();
+  const [isSaving, startSaving] = useTransition();
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [sentences, setSentences] = useState(DEFAULT_TRANSLATE_SENTENCES);
@@ -69,39 +71,39 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
   const [level, setLevel] = useState<Level>(() => getSettings().levels[language]);
   const [translateTo, setTranslateTo] = useState<UiLanguage>(savedTranslateTo);
 
-  const make = async () => {
-    setStep('making');
+  const make = () => {
     setError('');
-    try {
-      const raw = await api.makeHomework({
-        body: lesson.body,
-        keyWords: words.filter((word) => word.key).map((word) => word.fr),
-        level,
-        sentences,
-        translateTo,
-      });
-      setText(homeworkBlock({ raw, lessonNumber: lesson.n, words, gaps: hasClaude }));
-      setStep('review');
-    } catch (failure) {
-      setStep('idle');
-      // read at the moment of failure, so a new interface language is used
-      setError(
-        failure instanceof ApiError ? failure.message : translator(homeworkText).t('makeFailed')
-      );
-    }
+    startMaking(async () => {
+      try {
+        const raw = await api.makeHomework({
+          body: lesson.body,
+          keyWords: words.filter((word) => word.key).map((word) => word.fr),
+          level,
+          sentences,
+          translateTo,
+        });
+        setText(homeworkBlock({ raw, lessonNumber: lesson.n, words, gaps: hasClaude }));
+        setStep('review');
+      } catch (failure) {
+        // read at the moment of failure, so a new interface language is used
+        setError(
+          failure instanceof ApiError ? failure.message : translator(homeworkText).t('makeFailed')
+        );
+      }
+    });
   };
-  const add = async () => {
-    setStep('saving');
+  const add = () => {
     setError('');
-    try {
-      await api.append(docId, text, lesson.key);
-      setStep('done');
-      // the app syncs: the lesson gets its homework, and Home its checklist
-      window.dispatchEvent(new Event('cahier:doc-changed'));
-    } catch (failure) {
-      setStep('review');
-      setError(failure instanceof ApiError ? failure.message : commonText.t('addFailed'));
-    }
+    startSaving(async () => {
+      try {
+        await api.append(docId, text, lesson.key);
+        setStep('done');
+        // the app syncs: the lesson gets its homework, and Home its checklist
+        window.dispatchEvent(new Event('cahier:doc-changed'));
+      } catch (failure) {
+        setError(failure instanceof ApiError ? failure.message : commonText.t('addFailed'));
+      }
+    });
   };
 
   return (
@@ -112,7 +114,7 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
       ) : (
         <>
           <p className="hint">{t('makeHint', { label: homeworkLabel(language) })}</p>
-          {(step === 'idle' || step === 'done' || step === 'review') && (
+          {!isMaking && !isSaving && (
             <div className={styles['make-homework-options']}>
               <FormField label={t('makeSentences')}>
                 <Select
@@ -164,13 +166,13 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
               </FormField>
             </div>
           )}
-          {(step === 'idle' || step === 'done') && (
+          {!isMaking && (step === 'idle' || step === 'done') && (
             <div className="row-actions">
-              <Button onClick={() => void make()}>{t('makeButton')}</Button>
+              <Button onClick={make}>{t('makeButton')}</Button>
             </div>
           )}
-          {step === 'making' && <WaitingFact language={language}>{t('making')}</WaitingFact>}
-          {(step === 'review' || step === 'saving') && (
+          {isMaking && <WaitingFact language={language}>{t('making')}</WaitingFact>}
+          {!isMaking && step === 'review' && (
             <>
               <Textarea
                 className={`notes ${styles['homework-text']}`}
@@ -180,27 +182,19 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
                 onChange={(event) => setText(event.target.value)}
               />
               <div className="row-actions">
-                <Button
-                  variant="primary"
-                  disabled={step === 'saving' || !text.trim()}
-                  onClick={() => void add()}
-                >
-                  {step === 'saving' ? commonText.t('adding') : t('addToLesson')}
+                <Button variant="primary" disabled={isSaving || !text.trim()} onClick={add}>
+                  {isSaving ? commonText.t('adding') : t('addToLesson')}
                 </Button>
-                <Button disabled={step === 'saving'} onClick={() => void make()}>
+                <Button disabled={isSaving} onClick={make}>
                   {t('makeAgain')}
                 </Button>
-                <Button
-                  variant="ghost"
-                  disabled={step === 'saving'}
-                  onClick={() => setStep('idle')}
-                >
+                <Button variant="ghost" disabled={isSaving} onClick={() => setStep('idle')}>
                   {commonText.t('cancel')}
                 </Button>
               </div>
             </>
           )}
-          {step === 'done' && (
+          {!isMaking && step === 'done' && (
             <p className="hint" role="status">
               {t('homeworkAdded', { n: lesson.n })}
             </p>

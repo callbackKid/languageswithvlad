@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type FC, useActionState } from 'react';
 
 import { api } from '@/shared/api';
 import { forgetTeacherCode, saveTeacherCode, useTeacher } from '@/shared/config';
@@ -8,36 +8,43 @@ import { Button, FormField, Input, Note } from '@/shared/ui/controls';
 import { settingsText } from '../../i18n/settings';
 import styles from './Settings.module.css';
 
+type TeacherError = 'wrong' | 'offline' | null;
+
 const TeacherCard: FC = () => {
   const { t } = useTranslation(settingsText);
   const commonText = useTranslation(common);
-
   const { available, isTeacher } = useTeacher();
 
-  const [code, setCode] = useState('');
-  const [checking, setChecking] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, submitAction, isPending] = useActionState<TeacherError, FormData>(
+    async (_previous, formData) => {
+      const value = formData.get('code');
+      const entered = typeof value === 'string' ? value.trim() : '';
+      if (!entered) {
+        return null;
+      }
+      try {
+        if (await api.checkTeacher(entered)) {
+          saveTeacherCode(entered);
+          return null;
+        }
+        return 'wrong';
+      } catch {
+        return 'offline';
+      }
+    },
+    null
+  );
 
   if (!available) {
     return null;
   }
 
-  const turnOn = async () => {
-    setChecking(true);
-    setError(null);
-    try {
-      if (await api.checkTeacher(code.trim())) {
-        saveTeacherCode(code.trim());
-        setCode('');
-      } else {
-        setError(t('teacherWrong'));
-      }
-    } catch {
-      setError(commonText.t('offline'));
-    } finally {
-      setChecking(false);
-    }
-  };
+  let errorMessage: string | null = null;
+  if (error === 'wrong') {
+    errorMessage = t('teacherWrong');
+  } else if (error === 'offline') {
+    errorMessage = commonText.t('offline');
+  }
 
   return (
     <section className={styles.card}>
@@ -51,30 +58,20 @@ const TeacherCard: FC = () => {
           </Button>
         </div>
       ) : (
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            void turnOn();
-          }}
-        >
+        <form action={submitAction}>
           <FormField label={t('teacherCode')}>
-            <Input
-              type="password"
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-              autoComplete="off"
-            />
+            <Input type="password" name="code" required autoComplete="off" />
           </FormField>
           <div className="row-actions">
-            <Button type="submit" variant="primary" disabled={!code.trim() || checking}>
+            <Button type="submit" variant="primary" disabled={isPending}>
               {t('teacherTurnOn')}
             </Button>
           </div>
         </form>
       )}
-      {error && (
+      {!isTeacher && errorMessage && (
         <Note tone="err" role="alert">
-          <p>{error}</p>
+          <p>{errorMessage}</p>
         </Note>
       )}
     </section>
