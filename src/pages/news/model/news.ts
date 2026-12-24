@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'In Verbs, the “Complete the text” exercises now use a clear speaker-by-speaker dialogue layout with longer, coherent conversations and per-line audio.',
+          ru: 'В разделе «Глаголы» упражнения «Дополнить текст» теперь оформлены в виде наглядного диалога с указанием говорящих, более длинными связными разговорами и озвучкой каждой реплики.',
+          fr: 'Dans « Verbes », les exercices « Compléter le texte » adoptent désormais une présentation claire en dialogue, interlocuteur par interlocuteur, avec des conversations plus longues et cohérentes et l’audio pour chaque réplique.',
+          de: 'In „Verben“ nutzen die Übungen „Text ergänzen“ jetzt ein übersichtliches Dialoglayout nach Sprechern — mit längeren, zusammenhängenden Gesprächen und Audio für jede Zeile.',
+          es: 'En «Verbos», los ejercicios «Completar el texto» usan ahora un formato claro de diálogo por interlocutores, con conversaciones más largas y coherentes y audio para cada intervención.',
+          pt: 'Em «Verbos», os exercícios «Completar o texto» usam agora um formato claro de diálogo por interlocutor, com conversas mais longas e coerentes e áudio para cada fala.',
+          it: 'In «Verbi», gli esercizi «Completa il testo» usano ora un chiaro formato a dialogo, interlocutore per interlocutore, con conversazioni più lunghe e coerenti e l’audio per ogni battuta.',
+        },
+      },
+      {
         kind: 'new',
         languages: ['fr'],
         text: {

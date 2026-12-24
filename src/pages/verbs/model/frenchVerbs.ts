@@ -24,10 +24,16 @@ export type FillGapItem = {
   answer: string;
 };
 
-export type FillTextExerciseData = {
+export type FillDialogueTurn = {
+  who: string;
   // segments.length === answers.length + 1
   segments: string[];
   answers: string[];
+};
+
+export type FillTextExerciseData = {
+  title: string;
+  turns: FillDialogueTurn[];
 };
 
 export type VerbLesson = {
@@ -151,15 +157,44 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Elles ', after: ' au restaurant avec des amis.', answer: 'vont' },
     ],
     fillText: {
-      segments: [
-        '« Salut Paul ! Tu ',
-        ' bien ? — Oui, ça ',
-        ' très bien, merci ! Ce soir, je ',
-        ' au théâtre avec Claire. Et vous, où ',
-        '-vous ? — Nous ',
-        ' dîner chez mes parents. »',
+      title: 'Les projets du week-end',
+      turns: [
+        { who: 'Clara', segments: ['Salut Paul ! Tu ', ' bien ?'], answers: ['vas'] },
+        {
+          who: 'Paul',
+          segments: ['Oui, ça ', ' très bien, merci ! Ce soir, je ', ' au théâtre avec Claire.'],
+          answers: ['va', 'vais'],
+        },
+        {
+          who: 'Clara',
+          segments: ['Génial ! Vous ', ' voir quelle pièce ?'],
+          answers: ['allez'],
+        },
+        {
+          who: 'Paul',
+          segments: [
+            'On ',
+            ' voir une comédie dans le centre. Et vous, où ',
+            '-vous ce week-end, Marc et toi ?',
+          ],
+          answers: ['va', 'allez'],
+        },
+        {
+          who: 'Clara',
+          segments: ['Nous ', ' dîner chez mes parents à la campagne.'],
+          answers: ['allons'],
+        },
+        {
+          who: 'Paul',
+          segments: ['Super ! Et tes frères, ils ', ' bien ?'],
+          answers: ['vont'],
+        },
+        {
+          who: 'Clara',
+          segments: ['Oui, ils ', ' très bien, ils arrivent samedi matin !'],
+          answers: ['vont'],
+        },
       ],
-      answers: ['vas', 'va', 'vais', 'allez', 'allons'],
     },
   },
   {
@@ -244,15 +279,43 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Les enfants ', after: ' leurs devoirs après l’école.', answer: 'font' },
     ],
     fillText: {
-      segments: [
-        '« Qu’est-ce que tu ',
-        ' dimanche ? — Le matin, je ',
-        ' les courses, puis nous ',
-        ' du vélo s’il ',
-        ' beau. Et tes voisins, qu’est-ce qu’ils ',
-        ' ? »',
+      title: 'Un dimanche en famille',
+      turns: [
+        {
+          who: 'Léa',
+          segments: ['Salut Hugo ! Qu’est-ce que tu ', ' ce week-end ?'],
+          answers: ['fais'],
+        },
+        {
+          who: 'Hugo',
+          segments: ['Samedi matin, je ', ' les courses au marché, puis je ', ' un peu de sport.'],
+          answers: ['fais', 'fais'],
+        },
+        {
+          who: 'Léa',
+          segments: ['C’est chouette ! Et dimanche, qu’est-ce que vous ', ' en famille ?'],
+          answers: ['faites'],
+        },
+        {
+          who: 'Hugo',
+          segments: ['S’il ', ' beau, nous ', ' un pique-nique dans le parc.'],
+          answers: ['fait', 'faisons'],
+        },
+        {
+          who: 'Léa',
+          segments: ['Bonne idée ! Et les enfants, qu’est-ce qu’ils ', ' pendant ce temps ?'],
+          answers: ['font'],
+        },
+        {
+          who: 'Hugo',
+          segments: [
+            'Ils ',
+            ' du foot sur la pelouse, et ma sœur ',
+            ' un grand gâteau au chocolat !',
+          ],
+          answers: ['font', 'fait'],
+        },
       ],
-      answers: ['fais', 'fais', 'faisons', 'fait', 'font'],
     },
   },
   {
@@ -327,15 +390,47 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Ils ', after: ' beaucoup de travail aujourd’hui.', answer: 'ont' },
     ],
     fillText: {
-      segments: [
-        '« Bonjour ! Vous ',
-        ' une table pour deux ? — Oui, nous ',
-        ' une table libre près de la fenêtre. — Super, j’',
-        ' très faim ! Et mon ami ',
-        ' soif. Est-ce que tu ',
-        ' la carte des desserts ? »',
+      title: 'Au bistrot',
+      turns: [
+        {
+          who: 'Camille',
+          segments: ['Bonjour monsieur ! Vous ', ' une table pour deux ?'],
+          answers: ['avez'],
+        },
+        {
+          who: 'Serveur',
+          segments: ['Bonjour ! Oui, nous ', ' une belle table libre près de la fenêtre.'],
+          answers: ['avons'],
+        },
+        {
+          who: 'Camille',
+          segments: ['Merci beaucoup ! Lucas, tu ', ' faim ?'],
+          answers: ['as'],
+        },
+        {
+          who: 'Lucas',
+          segments: ['Oh oui, j’', ' très faim et j’', ' soif aussi !'],
+          answers: ['ai', 'ai'],
+        },
+        {
+          who: 'Camille',
+          segments: ['Regarde la carte : ils ', ' de la soupe à l’oignon et des tartes salées.'],
+          answers: ['ont'],
+        },
+        {
+          who: 'Serveur',
+          segments: ['Voilà une carafe d’eau. Est-ce que vous ', ' déjà choisi ?'],
+          answers: ['avez'],
+        },
+        {
+          who: 'Camille',
+          segments: [
+            'Pas encore tout à fait, mais mon ami ',
+            ' déjà très envie de la quiche du jour !',
+          ],
+          answers: ['a'],
+        },
       ],
-      answers: ['avez', 'avons', 'ai', 'a', 'as'],
     },
   },
   {
@@ -405,15 +500,44 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Elles ', after: ' en vacances en Italie.', answer: 'sont' },
     ],
     fillText: {
-      segments: [
-        '« Allô Laure ? Je ',
-        ' désolée, je ne ',
-        ' pas libre demain soir. Tu ',
-        ' disponible mercredi ? — Non, nous ',
-        ' chez mes parents, mais mes amis ',
-        ' là jeudi ! »',
+      title: 'Organiser un dîner',
+      turns: [
+        {
+          who: 'Emma',
+          segments: ['Allô Laure ? Tu ', ' libre demain soir pour dîner ?'],
+          answers: ['es'],
+        },
+        {
+          who: 'Laure',
+          segments: [
+            'Oh, je ',
+            ' désolée, je ne ',
+            ' pas disponible demain. Jeudi, c’',
+            ' possible pour toi ?',
+          ],
+          answers: ['suis', 'suis', 'est'],
+        },
+        {
+          who: 'Emma',
+          segments: ['Oui, jeudi c’est parfait ! Avec Julien, vous ', ' dans le centre-ville ?'],
+          answers: ['êtes'],
+        },
+        {
+          who: 'Laure',
+          segments: ['Oui, nous ', ' au bureau près de la gare jusqu’à 19 heures.'],
+          answers: ['sommes'],
+        },
+        {
+          who: 'Emma',
+          segments: ['Super ! Mes cousins ', ' aussi à Paris cette semaine, je les invite ?'],
+          answers: ['sont'],
+        },
+        {
+          who: 'Laure',
+          segments: ['Avec plaisir, je ', ' ravie de les revoir !'],
+          answers: ['suis'],
+        },
       ],
-      answers: ['suis', 'suis', 'es', 'sommes', 'sont'],
     },
   },
   {
@@ -498,15 +622,39 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Elles ', after: ' habiter près de la mer.', answer: 'veulent' },
     ],
     fillText: {
-      segments: [
-        '« Qu’est-ce que vous ',
-        ' faire ce soir ? — Moi, je ',
-        ' aller au concert, mais Paul ',
-        ' rester à la maison. Et tes amis, ils ',
-        ' venir ? — Oui, nous ',
-        ' tous écouter ce groupe ! »',
+      title: 'Sortir ce soir',
+      turns: [
+        {
+          who: 'Marc',
+          segments: ['Salut Sophie ! Qu’est-ce que vous ', ' faire ce soir, Paul et toi ?'],
+          answers: ['voulez'],
+        },
+        {
+          who: 'Sophie',
+          segments: ['Moi, je ', ' aller au concert de jazz, mais Paul ', ' plutôt voir un film.'],
+          answers: ['veux', 'veut'],
+        },
+        {
+          who: 'Marc',
+          segments: ['Et toi, tu ', ' vraiment écouter ce groupe ?'],
+          answers: ['veux'],
+        },
+        {
+          who: 'Sophie',
+          segments: ['Oh oui ! En plus, nos amis ', ' aussi aller au concert.'],
+          answers: ['veulent'],
+        },
+        {
+          who: 'Marc',
+          segments: ['Alors nous ', ' tous écouter du jazz ! Je réserve les places ?'],
+          answers: ['voulons'],
+        },
+        {
+          who: 'Sophie',
+          segments: ['Oui, merci ! Paul ', ' bien venir finalement si on dîne avant.'],
+          answers: ['veut'],
+        },
       ],
-      answers: ['voulez', 'veux', 'veut', 'veulent', 'voulons'],
     },
   },
   {
@@ -591,15 +739,43 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Ils ', after: ' rester jusqu’à dimanche.', answer: 'peuvent' },
     ],
     fillText: {
-      segments: [
-        '« Excusez-moi, est-ce que je ',
-        ' m’asseoir ici ? — Bien sûr, vous ',
-        ' prendre cette chaise. — Merci ! Est-ce qu’on ',
-        ' commander maintenant ? — Oui, mes collègues ',
-        ' arriver plus tard, mais nous ',
-        ' déjà choisir nos boissons. »',
+      title: 'En terrasse au café',
+      turns: [
+        {
+          who: 'Inès',
+          segments: ['Bonjour ! Est-ce qu’on ', ' s’asseoir en terrasse ?'],
+          answers: ['peut'],
+        },
+        {
+          who: 'Serveur',
+          segments: ['Bien sûr, vous ', ' prendre la table au fond.'],
+          answers: ['pouvez'],
+        },
+        {
+          who: 'Inès',
+          segments: ['Merci ! Nadia, tu ', ' regarder la carte pendant que je range mon sac ?'],
+          answers: ['peux'],
+        },
+        {
+          who: 'Nadia',
+          segments: [
+            'Oui, je ',
+            ' choisir pour nous deux. Mes collègues ne ',
+            ' pas arriver avant midi.',
+          ],
+          answers: ['peux', 'peuvent'],
+        },
+        {
+          who: 'Inès',
+          segments: ['Parfait, alors nous ', ' prendre un café maintenant et déjeuner plus tard.'],
+          answers: ['pouvons'],
+        },
+        {
+          who: 'Serveur',
+          segments: ['Très bien, je ', ' vous apporter deux expressos tout de suite.'],
+          answers: ['peux'],
+        },
       ],
-      answers: ['peux', 'pouvez', 'peut', 'peuvent', 'pouvons'],
     },
   },
   {
@@ -684,15 +860,39 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Elles ', after: ' des cours de français.', answer: 'prennent' },
     ],
     fillText: {
-      segments: [
-        '« Le matin, je ',
-        ' un grand café. Ma sœur ',
-        ' plutôt du thé. Ensemble, nous ',
-        ' le métro à 8 heures. Et vous, quel transport ',
-        '-vous ? Nos amis ',
-        ' presque toujours le vélo. »',
+      title: 'Le matin avant le travail',
+      turns: [
+        {
+          who: 'Thomas',
+          segments: ['Qu’est-ce que tu ', ' au petit déjeuner le matin ?'],
+          answers: ['prends'],
+        },
+        {
+          who: 'Chloé',
+          segments: ['En général, je ', ' un grand café noir, et mon frère ', ' plutôt du thé.'],
+          answers: ['prends', 'prend'],
+        },
+        {
+          who: 'Thomas',
+          segments: ['Et pour aller au travail, vous ', ' le bus tous les deux ?'],
+          answers: ['prenez'],
+        },
+        {
+          who: 'Chloé',
+          segments: ['Non, nous ', ' le métro à 8 heures, c’est plus rapide.'],
+          answers: ['prenons'],
+        },
+        {
+          who: 'Thomas',
+          segments: ['Et tes collègues, ils ', ' aussi les transports en commun ?'],
+          answers: ['prennent'],
+        },
+        {
+          who: 'Chloé',
+          segments: ['Beaucoup ', ' le vélo ! Moi, je ', ' parfois un taxi quand il pleut.'],
+          answers: ['prennent', 'prends'],
+        },
       ],
-      answers: ['prends', 'prend', 'prenons', 'prenez', 'prennent'],
     },
   },
   {
@@ -777,15 +977,39 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Mes parents ', after: ' passer le week-end ici.', answer: 'viennent' },
     ],
     fillText: {
-      segments: [
-        '« Salut ! Tu ',
-        ' au pique-nique ? — Oui, je ',
-        ' avec un gâteau ! Julie ',
-        ' aussi, mais ses frères ',
-        ' un peu plus tard. Et vous, à quelle heure ',
-        '-vous ? »',
+      title: 'Le pique-nique de samedi',
+      turns: [
+        {
+          who: 'Léo',
+          segments: ['Salut Manon ! Tu ', ' au pique-nique samedi ?'],
+          answers: ['viens'],
+        },
+        {
+          who: 'Manon',
+          segments: ['Oui, je ', ' avec un gâteau au citron ! Julie ', ' aussi ?'],
+          answers: ['viens', 'vient'],
+        },
+        {
+          who: 'Léo',
+          segments: ['Oui, elle ', ' vers midi, mais ses frères ', ' un peu plus tard.'],
+          answers: ['vient', 'viennent'],
+        },
+        {
+          who: 'Manon',
+          segments: ['Et avec Paul, vous ', ' en voiture ou en métro ?'],
+          answers: ['venez'],
+        },
+        {
+          who: 'Léo',
+          segments: ['Nous ', ' à pied, le parc est à dix minutes de la maison.'],
+          answers: ['venons'],
+        },
+        {
+          who: 'Manon',
+          segments: ['Parfait ! Je ', ' vous retrouver devant l’entrée à midi pile.'],
+          answers: ['viens'],
+        },
       ],
-      answers: ['viens', 'viens', 'vient', 'viennent', 'venez'],
     },
   },
   {
@@ -865,15 +1089,42 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Elles ne ', after: ' pas encore la date.', answer: 'savent' },
     ],
     fillText: {
-      segments: [
-        '« Tu ',
-        ' où est le musée d’Orsay ? — Non, je ne ',
-        ' pas exactement, mais Paul ',
-        ' très bien se repérer dans Paris. Demandons-lui : nous ',
-        ' qu’il passe souvent par là, et ses amis ',
-        ' aussi quel métro prendre. »',
+      title: 'En chemin vers le musée',
+      turns: [
+        {
+          who: 'Anna',
+          segments: ['Tu ', ' où se trouve exactement le musée d’Orsay ?'],
+          answers: ['sais'],
+        },
+        {
+          who: 'Maxime',
+          segments: ['Honnêtement, je ne ', ' pas trop… Demandons à ce monsieur !'],
+          answers: ['sais'],
+        },
+        {
+          who: 'Anna',
+          segments: ['Excusez-moi monsieur, vous ', ' par où aller au musée d’Orsay ?'],
+          answers: ['savez'],
+        },
+        {
+          who: 'Passant',
+          segments: [
+            'Oui, c’est tout droit le long de la Seine. Les visiteurs ne ',
+            ' pas toujours que c’est à dix minutes à pied.',
+          ],
+          answers: ['savent'],
+        },
+        {
+          who: 'Maxime',
+          segments: ['Merci beaucoup ! Maintenant nous ', ' exactement quel chemin prendre.'],
+          answers: ['savons'],
+        },
+        {
+          who: 'Anna',
+          segments: ['Heureusement que ce monsieur ', ' bien s’orienter dans le quartier !'],
+          answers: ['sait'],
+        },
       ],
-      answers: ['sais', 'sais', 'sait', 'savons', 'savent'],
     },
   },
   {
@@ -977,15 +1228,50 @@ export const FRENCH_VERBS: VerbLesson[] = [
       { before: 'Elles ', after: ' des croissants le dimanche. (manger)', answer: 'mangent' },
     ],
     fillText: {
-      segments: [
-        'Le matin, j’',
-        ' (écouter) un podcast en français. Mon frère ',
-        ' (travailler) à la maison. À midi, nous ',
-        ' (manger) ensemble et nous ',
-        ' (parler) de notre journée. Le soir, mes amis ',
-        ' (regarder) souvent une série.',
+      title: 'Nouvelles du quartier',
+      turns: [
+        {
+          who: 'Camille',
+          segments: ['Salut Julien ! Tu ', ' (habiter) toujours près du parc ?'],
+          answers: ['habites'],
+        },
+        {
+          who: 'Julien',
+          segments: [
+            'Oui, j’',
+            ' (aimer) beaucoup ce quartier ! Mon frère ',
+            ' (travailler) juste à côté.',
+          ],
+          answers: ['aime', 'travaille'],
+        },
+        {
+          who: 'Camille',
+          segments: ['Super ! Le midi, vous ', ' (manger) parfois ensemble ?'],
+          answers: ['mangez'],
+        },
+        {
+          who: 'Julien',
+          segments: [
+            'Oui, nous ',
+            ' (manger) souvent à la petite cantine et nous ',
+            ' (parler) de notre semaine.',
+          ],
+          answers: ['mangeons', 'parlons'],
+        },
+        {
+          who: 'Camille',
+          segments: ['Et le soir, tu ', ' (écouter) toujours des podcasts en français ?'],
+          answers: ['écoutes'],
+        },
+        {
+          who: 'Julien',
+          segments: [
+            'Oui, et mes colocataires ',
+            ' (regarder) souvent un film en version originale !',
+          ],
+          answers: ['regardent'],
+        },
       ],
-      answers: ['écoute', 'travaille', 'mangeons', 'parlons', 'regardent'],
     },
   },
 ];
