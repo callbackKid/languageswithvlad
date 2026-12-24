@@ -96,7 +96,16 @@ Stop only the dev server port you started when finished.
    - Check Open Graph (`og:title`, `og:description`, `og:type`, `og:image`) and Twitter Card tags for shareable public links (such as `/level-test`).
    - Check crawlability: `public/robots.txt`, `sitemap.xml` (for public routes) vs `noindex` on private student document views, plus semantic landmarks (`<main>`, single `<h1>` per page).
 
-## Phase 7. Optional translation naturalness review
+## Phase 7. Root-cause analysis & preventive rules
+
+After completing Phases 1–6, analyze **all found issues together** to identify recurring defect classes and systemic gaps (for example: untrusted canvas/embeddable elements, audio-only voice gates, non-idempotent normalizers, unguarded multi-`await` effects, unhandled dynamic `import()` failures, missing landmarks/live regions, CLS on previews, or route-table drift across `robots.txt` / `README.md` / `TESTING.md`).
+
+For each defect class not already prevented by a rule:
+
+1. Draft a concise, concrete preventive rule for `CODE_STYLE.md` and a matching check item for `REVIEW.md` (and note if an automated check in ESLint/Stylelint/`build-tools/` would catch it mechanically).
+2. In a read-only audit, include these proposed rules in the report under **Preventive rules for `CODE_STYLE.md` & `REVIEW.md`** so the owner can approve adding them. When the owner asks to apply fixes, update `CODE_STYLE.md` and `REVIEW.md` alongside the fixes so future development does not reintroduce the same flaws.
+
+## Phase 8. Optional translation naturalness review
 
 Do **not** launch the `translator` subagent unasked. Offer it at the end of the report if the owner wants a human-like naturalness review across all 7 languages (`en`, `ru`, `fr`, `de`, `es`, `pt`, `it`).
 
@@ -110,4 +119,5 @@ Write in the owner's language. Present a single unified summary with:
    - **Medium** — rarer-path bugs, security hardening (CSP, rate-limit gaps), multi-language edge cases, noticeable UX/layout issues.
    - **Low / Code & Docs** — `CODE_STYLE.md` / `REVIEW.md` breaks, duplicated helpers, single-use dependencies, dev-only audit advisories, stale comments/docs, structural limits.
 3. For each finding: one-line summary, `[file:line](path#Lline)`, confirmation method (_confirmed by probe / axe / screenshot / audit_ vs _from reading_), reproduction steps, and brief suggested fix.
-4. End by asking which findings the owner wants fixed (noting that fixes come with suggested test cases for the owner to write) and offering the `translator` review if relevant.
+4. **Preventive rules for `CODE_STYLE.md` & `REVIEW.md`** — concrete rule additions distilled from the root causes of the findings to prevent recurrence in future development.
+5. End by asking which findings and preventive rules the owner wants applied (noting that fixes come with suggested test cases for the owner to write) and offering the `translator` review if relevant.

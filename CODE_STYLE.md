@@ -72,7 +72,10 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 - **Prefer React 19 APIs where they simplify the code:** accept `ref` as a regular prop (no `forwardRef`), use `useTransition` (including async transitions) or `useActionState` for async actions and pending/error state instead of manual loading flags, `SubmitButton` (`useFormStatus`) for `<form action>` submit buttons, `useDeferredValue` for expensive search/filter updates, and `useOptimistic` for immediate local feedback. Keep plain state where a React 19 hook would add indirection without benefit.
 - The rules of hooks and complete dependency lists 🤖. Don't silence `react-hooks/exhaustive-deps`: if an effect must not re-run for some value, read that value when it is needed (a ref, or `translator(messages)` for a text) instead of leaving it out of the list.
 - **Rendering and state updaters are pure.** No saving, no `URL.createObjectURL`, no requests inside `setState((previous) => …)` or in the component body: React may run them twice. Do the side effect next to the `setState` call or in an effect.
-- An effect that starts something asynchronous guards against a late answer (`let alive = true` … `return () => { alive = false }`), and cleans up what it created: timers, listeners, object URLs.
+- An effect that starts something asynchronous guards against a late answer (`let alive = true` … `return () => { alive = false }`), re-checks `alive`/`cancelled` after **every** `await` step, and cleans up what it created: timers, listeners, object URLs. Dynamic `import()` / lazy data loaders catch failures and show a `<Note tone="err" role="alert">` with retry.
+- Global keyboard shortcuts (`window` `keydown` listeners) must ignore events from interactive controls (`button`, `a`, `select`, `input`, `textarea`) so `Space`/`Enter` never hijack focused buttons.
+- **Audio & exercise edge cases:** gate audio-only exercises on `useVoiceAvailability()` / `hasReadyVoice()` (never bare `canSpeak`); pass a neutral `label` to `<Speak>` when the spoken answer is hidden (e.g. unflipped flashcards); call `stopSpeaking()` when closing inline exercises; filter untranslated words for translation exercises and render an empty state rather than `0 / 0` when a round has 0 items.
+- **Multi-language keys & stats:** key word/verb lists with language-qualified identities (`wordIdentity`, `verbIdentity`) so homographs across languages never collide, and filter aggregate stats consistently by studied languages/tenses.
 - Don't store what can be computed from props or other state. `useMemo` only for work that is actually heavy (building the word bank, statistics).
 - **Avoid duplicating UI patterns:** when the same control, form pattern, card, or interaction appears in two or more places, extract a dedicated reusable UI component at the lowest FSD layer that needs it (shared controls like `SubmitButton`, `FormField`, and `FileButton` in `src/shared/ui/controls/`; domain UI in `entities/` or `features/`) instead of repeating markup and state wiring across files.
 - Put reusable controls such as buttons and selects in `src/shared/ui/controls/`. Import them from the folder's public API at `@/shared/ui/controls`.
@@ -80,14 +83,14 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 - **Icons in buttons and controls (`lucide-react` only):** render icons inside `IconButton`, `Button`, links, and disclosure controls with `lucide-react` components (`size={…}` and `aria-hidden="true"`). Never use raw Unicode characters or emoji (`×`, `✕`, `★`, `☆`, `🔊`, `⚙️`, `▾`) or hand-drawn inline `<svg>` icons in UI controls. For borderless dismiss or clear icon buttons, use `<IconButton variant="ghost">`, never ad-hoc `className="btn ghost dismiss"` overrides.
 - `Button` renders a native button with `type="button"` by default. Pass `type="submit"` for form submission.
 - A promise that is deliberately not awaited is marked: `void runSync(docId)` (`@typescript-eslint/no-floating-promises`, `no-misused-promises`, `await-thenable`) 🤖.
-- External links: `target="_blank" rel="noopener noreferrer"` 🤖.
-- No `dangerouslySetInnerHTML` and no components declared inside render (`react/no-danger`, `react/no-unstable-nested-components`) 🤖.
+- External links: `target="_blank" rel="noopener noreferrer"` 🤖. Popups opened with `window.open` require `https:` and clear `opened.opener = null`.
+- No `dangerouslySetInnerHTML`, no untrusted canvas `iframe`/`embeddable`/`magicframe` elements or unsandboxed `exportToSvg` embeddables, and no components declared inside render (`react/no-danger`, `react/no-unstable-nested-components`) 🤖.
 - Load secondary pages and heavy widgets on demand with `lazy()` and wrap them in `<Suspense fallback={<PageLoading title={…} />}>` (with a `PageUnavailable` fallback when the chunk fails to load), so the startup bundle stays within `yarn perf:budget`.
 - A component that asks Codex shows `WaitingFact` while it waits and an error with a "Try again" button when it fails.
 
 ## State and storage
 
-- `localStorage` only through `load` / `save` / `remove` in `src/shared/lib/storage.ts` 🤖. Anything read back is checked before use (see `sanitize` in `settings.ts`).
+- `localStorage` only through `load` / `save` / `remove` in `src/shared/lib/storage.ts` 🤖. Anything read back is checked before use (see `sanitize` in `settings.ts`). Every `normalizeX` function must be **idempotent** on its own output so reading raw API JSON or an already-normalized cached copy works identically.
 - Stores shared between pages (`settings.ts`, `entities/word/model/progress.ts`, `shared/i18n/core.tsx`) expose a hook built on `useSyncExternalStore` and plain getters for code outside React. Their snapshot is a new object whenever something changed.
 - Logic without UI is plain functions in the `lib/` and `model/` segments of a slice (`src/entities/verb/lib/negation.ts`), so it can be tested without a browser. Components call it; they don't contain parsing, grading or date arithmetic.
 
@@ -105,7 +108,7 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 
 - `yarn check:api-security` checks the shared `checkPost` guard and each handler’s entry checks and error handling 🤖. See [TESTING.md](TESTING.md#static-checks) for the GET exceptions.
 - An endpoint is thin: check the method and the class code first (await `checkPost` for JSON writes, including origin, access code and rate limit), validate the input, call a helper in `api/_lib/`, answer. Logic lives in `_lib/`.
-- Every field of a request is read defensively (`text(value, maxLength)`, `asLevel`, `asLanguage`) and limited in size. Limits are named constants.
+- Every field of a request is read defensively (`text(value, maxLength)`, `asLevel`, `asLanguage`) and limited in size. Limits are named constants. Cap upstream response sizes before buffering (`content-length` check + streaming byte cap), validate and `encodeURIComponent`-encode IDs inside exported external-API helpers, and set `Cache-Control: no-store` before auth/rate-limit returns on private endpoints.
 - Every handler in `api/` must wrap its work in `try / catch` ending with `fail(response, error)` (including synchronous handlers that parse JSON or sign tokens) so nothing crashes unhandled. Errors are `HttpError`s (`ClaudeError`, `GoogleError`, `NotionError`, `TelegramError`). Every error the server sends is a `snake_case` code (`not_shared`, `lesson_too_long`), never an English sentence, so the student reads it in the interface language: add its text to `common.ts` and its code to `ERROR_TEXTS` in `src/shared/api/index.ts`. A value the text needs goes along in the error's `details` (`{ email }`, `{ count }`).
 - Secrets come only from environment variables, are never sent to the browser and never logged. New variables are documented in the README table.
 - All prompts are in `api/_lib/prompts.ts`. A prompt says what JSON to return; the app never trusts that JSON without a `normalizeX` function.
@@ -130,16 +133,17 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 - Colours, fonts and radii only through the CSS variables at the top (`var(--accent)`, `var(--line)`…), so both themes work; hardcoded hex, named, RGB and HSL colours and `!important` are blocked by Stylelint outside `src/app/styles.css` 🤖. The dark values are defined once, under `:root[data-theme='dark']`; `settings.ts` and the small script in `index.html` set `data-theme`.
 - Check every change in light and dark, and at phone width (390 px): nothing may scroll sideways.
 - Class names are lowercase with hyphens, named after what the element is (`lesson-link`, `next-lesson-widget`), not how it looks. A class shared by several pages has a general name (`form-field`), not the name of the first page that used it.
-- Motion respects `prefers-reduced-motion`.
+- Motion respects `prefers-reduced-motion` (including JS `scrollIntoView({ behavior: 'smooth' })`, which must fall back to `'auto'` when reduced motion is preferred). Give preview `<img>` elements explicit dimensions or `aspect-ratio` to prevent layout shift (CLS).
 - A class that nothing uses any more is deleted with the code that used it.
 
 ## Accessibility
 
 - Static JSX accessibility checks run via `eslint-plugin-jsx-a11y` 🤖 (with `jsx-a11y/no-autofocus` off for quiz/dialog focus).
+- Every top-level screen renders a `<main>` landmark and a single `<h1>`. Use `<Spinner />` (which sets `aria-hidden="true"`) instead of raw `<span className="spinner" />`.
 - Every input has a visible label or an `aria-label`; icon-only buttons have an `aria-label` and a `data-tooltip` (the short visible hint).
 - Tooltips use `data-tooltip`, never `title` on HTML elements 🤖: `TooltipLayer` shows them styled, on hover and on keyboard focus, in both themes. `title` stays only where it names something for screen readers, such as an `<iframe>`.
-- Groups of toggle buttons use `role="group"` with a label and `aria-pressed`; the current page link has `aria-current="page"`.
-- Status messages that appear on their own use `role="status"`; errors use `role="alert"`.
+- Groups of toggle buttons use `role="group"` with a label and `aria-pressed`; selectable tiles also set `aria-pressed`; the current page link has `aria-current="page"`.
+- Status messages and exercise feedback/loading blocks that appear on their own use `role="status"`; errors use `role="alert"`. Keep `lang` accurately scoped so UI-language labels never inherit a parent learned-language `lang`.
 
 ## Dependencies
 
@@ -152,5 +156,5 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 2. Click through the changed page and the pages next to it, in both themes and at phone width.
 3. Type bad input into every changed form field.
 4. New text: all seven interface languages filled in, and it reads naturally in each.
-5. New feature: a line in the README, a guide or step in the Tutorial, and its item removed from local `DEVEL/` task notes if tracked there.
+5. New feature or route change: update `README.md` (including the Pages table), `public/robots.txt`, `TESTING.md`, a guide or step in the Tutorial, validate any dynamic sub-slugs, and remove completed items from local `DEVEL/` task notes.
 6. A change students will notice: an entry for today in `src/pages/news/model/news.ts`, so it shows on the News page.

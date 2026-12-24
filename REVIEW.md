@@ -10,24 +10,25 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Check that type guards cover the fields the code uses. ESLint rejects unsafe narrowing assertions and `as never` and fails on warnings (`--max-warnings=0`). Check for double assertions or suppressions that hide a type mismatch.
 - [ ] Load secondary pages and heavy widgets lazily with `React.lazy()` + `<Suspense fallback={<PageLoading ... />}>` and error handling so the entry bundle stays within `yarn perf:budget`.
 - [ ] Use React 19 APIs where they simplify the code: `ref` as a regular prop (no `forwardRef`), `useTransition` / `useActionState` for async actions and pending state, `SubmitButton` (`useFormStatus`) for `<form action>` submit buttons, `useDeferredValue` for heavy filtering, and `useOptimistic` when immediate local feedback fits.
-- [ ] Wrap fallible operations (`fetch`, `JSON.parse`, token signing, storage/media APIs) in `try/catch`; guard async effects against stale responses and unmount (`alive` flag, `AbortController`, or request counter), reset loading/disabled states in `try/finally` or `catch`, and clean up timers, listeners, object URLs, and speech playback on unmount or navigation.
-- [ ] Check security and privacy: escape user-supplied URL values with `encodeURIComponent`, reject unsafe URL schemes (like `javascript:`), avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links, and never log secrets or student content.
+- [ ] Wrap fallible operations (`fetch`, `JSON.parse`, dynamic `import()`, token signing, storage/media APIs) in `try/catch` with visible error + retry states; guard async effects against stale responses and unmount after **every** `await` (`alive` flag, `AbortController`, or request counter), reset loading/disabled states in `try/finally` or `catch`, and clean up timers, listeners, object URLs, and speech playback on unmount, navigation, or inline exercise close.
+- [ ] Check security and privacy: validate and `encodeURIComponent`-encode IDs inside exported server helpers, cap upstream response sizes before buffering, set `Cache-Control: no-store` before early returns on private endpoints, block untrusted canvas `iframe`/`embeddable`/`magicframe` elements and unsandboxed SVG embeddables, reject unsafe URL schemes (like `javascript:` or plain `http:` on call links), avoid `dangerouslySetInnerHTML`, add `rel="noopener noreferrer"` on `target="_blank"` links (and clear `opened.opener = null` on `window.open` popups), and never log secrets or student content.
 - [ ] Keep exact versions in `package.json` (no `^` or `~`) and justify any new dependency over built-in platform APIs.
 
 ## Storage, languages & AI requests
 
-- [ ] Read cached data through `loadChecked` / `normalizeX` / `asFields` (with a migration on read or key version bump when shapes change), and handle storage write failures (quota or private mode) gracefully.
-- [ ] Check language identity: words, verbs, and caches do not collide across languages (French, German, Spanish, Portuguese, Italian, English) or across documents.
+- [ ] Read cached data through `loadChecked` / `normalizeX` / `asFields` (with a migration on read or key version bump when shapes change), verify every `normalizeX` is **idempotent** on its own output, and handle storage write failures (quota or private mode) gracefully.
+- [ ] Check language identity: words, verbs, React `key`s (`wordIdentity`/`verbIdentity`), caches, and aggregate stats do not collide across languages (French, German, Spanish, Portuguese, Italian, English) or leak unstudied languages.
 - [ ] Check that `yarn check:api-security` covers new handler patterns. POST handlers must return on failed `await checkPost`, and all handlers must catch errors with `fail(response, error)`. Review the rate limit bucket, private data in GET responses and whether rejected requests can reach an upstream service.
 - [ ] Require `useTeacher()` in the UI and `await checkTeacher` on the server for every teacher-only action. Validate inputs with `text()` / `asLanguage` / `asLevels` and named limits. Keep prompts in `api/_lib/prompts.ts`.
 - [ ] Avoid unnecessary paid AI requests: cache results where expected, guard against duplicate submits, and verify return visits do not re-fetch.
 
 ## Forms, UI & accessibility
 
-- [ ] Test bad inputs and states: empty string, spaces only, very long text, emojis, special characters, empty lists, loading (`WaitingFact`), and failed requests ("Try again"); disable submit while a request is in flight.
-- [ ] Check changed screens and neighbours at phone (`390 px`) and desktop (`1280 px`) widths in both light and dark themes (no sideways scroll, no clipped/overflowing controls).
-- [ ] Keep styles in component `.module.css` files using theme variables (`var(--…)`), never hardcoded colours; respect `prefers-reduced-motion`.
-- [ ] Verify accessibility: visible label or `aria-label` on inputs, `aria-label` + `data-tooltip` (never `title`) on icon buttons, `role="group"` + `aria-label` on toggle groups, `lang` on learned-language text and translations, keyboard navigation works.
+- [ ] Test bad inputs and states: empty string, spaces only, very long text, emojis, special characters, untranslated words, empty (`0`-item) rounds, loading (`WaitingFact`), and failed requests ("Try again" / rate-limit `429` messages); disable submit while a request is in flight.
+- [ ] Check audio & exercise safeguards: gate audio-only exercises on `useVoiceAvailability()` / `hasReadyVoice()` (not bare `canSpeak`), pass a neutral `label` to `<Speak>` when the answer is hidden, and ensure `forSpeech` strips slash alternatives with or without spaces.
+- [ ] Check changed screens and neighbours at phone (`390 px`) and desktop (`1280 px`) widths in both light and dark themes (no sideways scroll, no clipped/overflowing controls, explicit `aspect-ratio`/dimensions on preview `<img>` elements to avoid CLS).
+- [ ] Keep styles in component `.module.css` files using theme variables (`var(--…)`), never hardcoded colours; respect `prefers-reduced-motion` in both CSS and JS `scrollIntoView`.
+- [ ] Verify accessibility: `<main>` and `<h1>` on every screen, `<Spinner />` (never raw `<span className="spinner" />` without `aria-hidden="true"`), `role="status"` on appearing feedback/loading states, visible label or `aria-label` on inputs, `aria-label` + `data-tooltip` (never `title`) on icon buttons, `role="group"` + `aria-label` on toggle groups, `aria-pressed` on toggleable tiles, accurately scoped `lang` on learned-language text vs UI labels, and global `keydown` shortcuts ignoring focused controls.
 - [ ] Require `lucide-react` icons (`size` + `aria-hidden="true"`) inside `IconButton`, `Button`, links, and disclosure controls — reject raw Unicode/emoji glyphs (`×`, `✕`, `★`, `☆`, `🔊`, `⚙️`, `▾`), hand-drawn inline `<svg>` icons, and ad-hoc overrides like `className="btn ghost dismiss"` (use `<IconButton variant="ghost">`).
 - [ ] Use `—` for empty values and `Intl` with the active UI locale for dates and numbers.
 
@@ -35,7 +36,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 
 - [ ] Add every new user-facing string to all 7 interface languages (`en`, `ru`, `fr`, `de`, `es`, `pt`, `it`) via `useTranslation()` and run `npx tsx .agents/skills/audit-app/check-texts.ts`.
 - [ ] Add a News entry in `src/pages/news/model/news.ts` (and bump `LATEST_NEWS_DATE` in `src/entities/news/model/seen.ts`) for student-visible changes.
-- [ ] Update `README.md`, `TESTING.md`, or local `DEVEL/` notes when features, commands, or open tasks change.
+- [ ] Update `README.md` (including the Pages table), `public/robots.txt`, `TESTING.md`, or local `DEVEL/` notes when features, routes, commands, or open tasks change.
 
 ## Final verification
 
