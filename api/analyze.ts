@@ -40,9 +40,13 @@ const MAX_INFINITIVE_LENGTH = 60;
 const MAX_CONJUGATION_TRANSLATION_LENGTH = 100;
 // Keep in step with MAX_TOPIC_LENGTH in src/widgets/discussion/model/topics.ts.
 const MAX_TOPIC_LENGTH = 120;
-// a grammar point's title and its summary, as the Grammar tab shows them
+// a grammar or phonetics point's title, summary, rules and examples as the tab shows them
 const MAX_TITLE_LENGTH = 200;
 const MAX_SUMMARY_LENGTH = 600;
+const MAX_PHONETICS_RULES = 8;
+const MAX_PHONETICS_RULE_LENGTH = 240;
+const MAX_PHONETICS_EXAMPLES = 8;
+const MAX_PHONETICS_EXAMPLE_LENGTH = 120;
 // the key words (★) named in made homework: at most this many, each this long
 const MAX_KEY_WORDS = 20;
 const MAX_KEY_WORD_LENGTH = 80;
@@ -168,11 +172,21 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         return response.status(400).json({ error: 'nothing_sent' });
       }
 
+      const rules = asList(fields.rules)
+        .slice(0, MAX_PHONETICS_RULES)
+        .map((rule: unknown) => text(rule, MAX_PHONETICS_RULE_LENGTH))
+        .filter(Boolean);
+      const examples = asList(fields.examples)
+        .slice(0, MAX_PHONETICS_EXAMPLES)
+        .map((example: unknown) => text(example, MAX_PHONETICS_EXAMPLE_LENGTH))
+        .filter(Boolean);
       const prompt = phoneticsPracticePrompt({
         language: asLanguage(fields.language),
         level: asLevel(fields.level) ?? 'A2',
         title,
         summary: text(fields.summary, MAX_SUMMARY_LENGTH),
+        rules,
+        examples,
         count: PHONETICS_QUESTIONS,
         explainIn: asExplainLanguage(fields.explainIn),
       });

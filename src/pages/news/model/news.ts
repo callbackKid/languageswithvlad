@@ -51,6 +51,18 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'fixed',
+        text: {
+          en: 'In a lesson’s Phonetics tab, generated practice questions no longer use misleading sound comparisons to your native language, use the lesson’s own rules and examples, and let you listen to the right answer after checking.',
+          ru: 'На вкладке «Фонетика» урока тренировочные вопросы больше не используют обманчивые сравнения звуков с вашим родным языком, опираются на правила и примеры самого урока и позволяют прослушать правильный ответ после проверки.',
+          fr: 'Dans l’onglet « Phonétique » d’une leçon, les questions d’entraînement générées n’utilisent plus de comparaisons de sons trompeuses avec votre langue maternelle, s’appuient sur les règles et les exemples de la leçon et vous permettent d’écouter la bonne réponse après vérification.',
+          de: 'Im Tab „Aussprache“ einer Lektion verzichten die erstellten Übungsfragen jetzt auf irreführende Lautvergleiche mit deiner Muttersprache, stützen sich auf die Regeln und Beispiele der Lektion selbst und lassen dich die richtige Antwort nach dem Prüfen anhören.',
+          es: 'En la pestaña «Fonética» de una lección, las preguntas de práctica generadas ya no usan comparaciones de sonidos engañosas con tu lengua materna, se basan en las reglas y los ejemplos de la propia lección y te permiten escuchar la respuesta correcta después de comprobarla.',
+          pt: 'No separador «Fonética» de uma lição, as perguntas de prática geradas já não usam comparações de sons enganadoras com a sua língua materna, baseiam-se nas regras e nos exemplos da própria lição e permitem-lhe ouvir a resposta certa depois de verificar.',
+          it: 'Nella scheda «Fonetica» di una lezione, le domande di pratica generate non usano più confronti fuorvianti con i suoni della tua lingua madre, si basano sulle regole e sugli esempi della lezione stessa e ti permettono di ascoltare la risposta giusta dopo aver controllato.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['fr'],
         text: {

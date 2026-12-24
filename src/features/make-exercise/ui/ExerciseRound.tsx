@@ -309,7 +309,17 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
 
       {finished && result && (
         <div className={`feedback ${FEEDBACK_TONE[revealed ? 'bad' : result]}`} role="status">
-          <p>{finishedFeedback}</p>
+          <p>
+            {finishedFeedback}
+            {exercise.promptIn &&
+              question.type === 'choice' &&
+              !/^\[.*\]$/.test(question.answer.trim()) && (
+                <>
+                  {' '}
+                  <Speak text={question.answer} language={language} />
+                </>
+              )}
+          </p>
           {question.explanation && <p lang={exercise.translatedTo}>{question.explanation}</p>}
           <Button ref={nextButtonRef} variant="primary" onClick={next}>
             {index + 1 < questions.length ? commonText.t('next') : commonText.t('seeScore')}

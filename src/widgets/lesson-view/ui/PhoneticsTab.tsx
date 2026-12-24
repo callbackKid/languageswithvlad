@@ -97,6 +97,10 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
               level: getSettings().levels[lessonLanguage],
               title: practising.title,
               summary: practising.summary,
+              rules: practising.formation,
+              examples: practising.examples.map((example) =>
+                example.transcription ? `${example.text} [${example.transcription}]` : example.text
+              ),
               explainIn,
             }),
             lessonLanguage,

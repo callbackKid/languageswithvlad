@@ -280,6 +280,8 @@ export const api = {
     level: string;
     title: string;
     summary: string;
+    rules?: string[];
+    examples?: string[];
     explainIn: string;
   }) =>
     request('/api/analyze', {

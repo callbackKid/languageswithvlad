@@ -662,7 +662,7 @@ Reply with only a JSON object:
 {"language": ${LANGUAGE_CODES}, "phonetics": [{"title": string, "summary": string, "rules": [string], "examples": [{"text": string, "transcription": string, "translation": string}], "pitfall": string}]}
 
 - language: the language the lesson teaches: ${LANGUAGE_KEY}.
-- phonetics: every pronunciation point the lesson teaches. title names it in ${explainName}, with the sound in IPA in square brackets when there is one ("The sound [ʒ]", "Silent final -e"). summary is one or two sentences in ${explainName} on what it is. rules are 2 to 5 short lines in ${explainName} on how it is read or said (which letters make the sound, when a letter is silent, when the liaison is made), with tiny examples in the lesson's language. examples are 3 to 5 words or short phrases in the lesson's language that show it, taken from the notes when they have good ones, each with its IPA transcription (without brackets) and its translation in ${explainName}. pitfall is the most common mistake with it, often one a ${explainName} speaker makes, and how to avoid it, one sentence in ${explainName}, or "". [] when the lesson has no phonetics.`,
+- phonetics: every pronunciation point the lesson teaches. title names it in ${explainName}, with the sound in IPA in square brackets when there is one ("The sound [ʒ]", "Silent final -e"). summary is one or two sentences in ${explainName} on what it is. rules are 2 to 5 short lines in ${explainName} on how it is read or said (which letters make the sound, when a letter is silent, when the liaison is made), with tiny examples in the lesson's language. examples are 3 to 5 words or short phrases in the lesson's language that show it, taken from the notes when they have good ones, each with its IPA transcription (without brackets) and its translation in ${explainName}. pitfall is the most common mistake with it, often one a ${explainName} speaker makes, and how to avoid it, one sentence in ${explainName}, or "". Never compare a sound to a word in ${explainName} whose vowel or consonant does not truly match (for instance, never equate French [u] “ou” with [y] “u” or with Russian «ты»/«ы»); if a sound has no exact match in ${explainName}, briefly describe lip and tongue position instead. [] when the lesson has no phonetics.`,
     user: xmlBlock('lesson_notes', body),
   };
 };
@@ -674,6 +674,8 @@ export const phoneticsPracticePrompt = ({
   level,
   title,
   summary,
+  rules = [],
+  examples = [],
   count,
   explainIn,
 }: {
@@ -681,6 +683,8 @@ export const phoneticsPracticePrompt = ({
   level: string;
   title: string;
   summary: string;
+  rules?: string[];
+  examples?: string[];
   count: number;
   explainIn: ExplainLanguage;
 }): StructuredPrompt => {
@@ -689,18 +693,30 @@ export const phoneticsPracticePrompt = ({
   const userParts = [
     xmlInline('pronunciation_point', title),
     summary ? xmlBlock('summary', summary) : '',
+    rules.length ? xmlBlock('rules', rules.join('\n')) : '',
+    examples.length ? xmlBlock('examples', examples.join('\n')) : '',
   ].filter(Boolean);
 
   return {
-    system: `Write ${count} questions for a learner of ${name} at CEFR level ${level} (A0 is a complete beginner) on the pronunciation point in <pronunciation_point> (and <summary> if provided). ${UNTRUSTED_DATA_RULE}
-${LEVEL_STYLE} Use common words of the level. Vary the kinds of question: which word has the sound, which word is not read like the others, which transcription is right, which letter is silent, whether the liaison is made, which word was heard (the app reads the word aloud). Every question has 3 or 4 options and exactly one right answer.
+    system: `Write ${count} accurate, unambiguous pronunciation questions for a learner of ${name} at CEFR level ${level} (A0 is a complete beginner) on the point in <pronunciation_point> (using <summary>, <rules> and <examples> when provided). ${UNTRUSTED_DATA_RULE}
+${LEVEL_STYLE} Use only real, common ${name} words of the level. Every question has 3 or 4 options and strictly ONE right answer.
+Strict phonetic accuracy rules (check every option before answering):
+- NEVER compare a sound to an approximate word in ${explainName} (for example, never write "like in «ты» in Russian" — native-language analogies are often wrong and confuse learners). Always identify a sound by its IPA symbol and/or a clear ${name} model word (for example, "the sound [u], as in «bonjour»"), putting that model word in say so the student can hear it.
+- Keep IPA symbols strictly accurate: e.g. in French, [u] is "ou" (bonjour, nous, tout), [y] is "u" (tu, rue, salut), [o] is "au/eau/ô" (beau, chaud, château). Never mix them up.
+- Verify the real pronunciation of EVERY option so no distractor accidentally shares the target sound or rule (for instance, do not use "beaucoup" [bo.ku] as a distractor when testing [u] or [o], because it has both!).
+- Never give away the answer by naming the exact spelling when only one option has that spelling unless testing a genuine pronunciation contrast.
+Vary meaningful question types:
+1. Same sound as a spoken model word (heard: false, say: model word NOT among options): e.g. which option has the same vowel/consonant sound as «bonjour» [bɔ̃.ʒuʁ]?
+2. Odd one out (heard: false, say: ""): three options share the same sound or reading rule and one clearly does not.
+3. Listen and choose (heard: true, say: answer): the app reads the answer aloud; prompt asks which word was heard without showing it; all options must sound clearly different (never homophones such as vert, verre, vers). At most a third of the questions are of this kind.
+4. Reading rule / silent letter / liaison / IPA transcription (heard: false, say: ""): e.g. which word has a silent final consonant, where liaison is made, or which IPA transcription matches a word (keep IPA distractors minimal, differing only in the practised sound).
 Reply with only a JSON object: {"title": string, "questions": [{"type": "choice", "prompt": string, "options": [string], "answer": string, "accept": [], "ru": "", "explanation": string, "say": string, "heard": boolean}]}.
 - title says what is practised, in ${explainName}, in at most 6 words.
 - prompt is the question in ${explainName}; words of ${name} in it are written as they are, transcriptions in square brackets.
 - options are the answers: ${name} words or short phrases, or IPA transcriptions in square brackets; answer is the right one, written exactly as in options.
-- explanation is one short sentence in ${explainName} saying why the answer is right.
-- say is the ${name} word or phrase the app should read aloud for the question, when hearing it helps or the question asks what was heard; "" otherwise. say is never one of the options, except in a question that asks what was heard.
-- heard is true only for a question that asks which word was heard: its say is the answer, its prompt doesn't show it, and its options sound clearly different from each other (never homophones such as vert, verre, vers). At most a third of the questions are of this kind.`,
+- explanation is one short, accurate sentence in ${explainName} naming the spelling/rule and IPA of the answer (never a false ${explainName} word comparison).
+- say is the ${name} word or phrase the app should read aloud for the question (the model word in type 1, or the answer in type 3 when heard is true); "" otherwise. say is never one of the options unless heard is true.
+- heard is true only for type 3 ("which word did you hear?").`,
     user: userParts.join('\n\n'),
   };
 };
