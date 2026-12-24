@@ -6,6 +6,7 @@ export type Section =
   | 'practice'
   | 'everyday-french'
   | 'verbs'
+  | 'phonetics'
   | 'mine'
   | 'mistakes'
   | 'games'
@@ -34,6 +35,7 @@ export const GROCERIES_PATH = EVERYDAY_FRENCH_PATH + '/faire-les-courses';
 export const CLOTHES_SHOPPING_PATH = EVERYDAY_FRENCH_PATH + '/acheter-des-vetements';
 export const PHARMACY_PATH = EVERYDAY_FRENCH_PATH + '/a-la-pharmacie';
 export const VERBS_PATH = '/verbs';
+export const PHONETICS_PATH = '/phonetics';
 
 const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
   ORDER_A_DRINK_PATH,
@@ -63,6 +65,7 @@ export const SECTIONS: {
   { id: 'practice', path: '/all-lessons', group: 'lessons', inMenu: false, tabOf: 'lessons' },
   { id: 'everyday-french', path: EVERYDAY_FRENCH_PATH, group: 'lessons', studyLanguage: 'fr' },
   { id: 'verbs', path: VERBS_PATH, group: 'lessons', studyLanguage: 'fr' },
+  { id: 'phonetics', path: PHONETICS_PATH, group: 'lessons', studyLanguage: 'fr' },
   // hidden from everyone until it is redone; /document still opens it
   { id: 'document', path: '/document', group: 'lessons', inMenu: false },
   { id: 'mine', path: '/my-words', group: 'words' },
@@ -110,7 +113,7 @@ export const parsePath = (path: string): { section: Section; lessonKey: string |
     return { section: entry.id, lessonKey: null };
   }
 
-  if (entry?.id === 'verbs' && second) {
+  if ((entry?.id === 'verbs' || entry?.id === 'phonetics') && second) {
     return { section: entry.id, lessonKey: null };
   }
 

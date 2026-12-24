@@ -43,6 +43,15 @@ a11y verbs-aller
 nav /verbs/premier-groupe
 wait-text Comment les conjuguer au présent
 a11y verbs-premier-groupe
+nav /phonetics
+wait-for h1
+a11y phonetics
+nav /phonetics/ou
+wait-text bonjour
+a11y phonetics-ou
+nav /phonetics/silent-final-letters
+wait-text CaReFuL
+a11y phonetics-silent
 nav /discuss
 wait-for h1
 a11y discuss

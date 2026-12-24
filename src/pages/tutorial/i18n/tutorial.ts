@@ -19,6 +19,13 @@ export const tutorial = defineMessages({
       'Open Verbs and pick a verb (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) or first-group (-er) verbs.',
     'verbs-section.step2':
       'Review the present-tense table (affirmative and negative) with audio, then practise with the five built-in exercises.',
+    'phonetics-section.title': 'Phonetics',
+    'phonetics-section.summary': 'Core French sounds and silent final letters',
+    'phonetics-section.intro': 'This section is available when you’re studying French.',
+    'phonetics-section.step1':
+      'Open Phonetics and choose a sound or reading rule (OU [u], AU / EAU [o], U [y], or silent final letters).',
+    'phonetics-section.step2':
+      'Listen to the examples, minimal pairs and practice sentences, then practise with the three built-in exercises.',
     title: 'Tutorial',
     intro: 'How the app works, in a few minutes. Every section below has a link that opens it.',
     quickStart: 'Quick start',
@@ -317,6 +324,13 @@ export const tutorial = defineMessages({
       'Откройте раздел «Глаголы» и выберите глагол (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) или глаголы первой группы (-er).',
     'verbs-section.step2':
       'Изучите таблицу настоящего времени (утверждение и отрицание) с озвучкой, затем потренируйтесь с помощью пяти встроенных упражнений.',
+    'phonetics-section.title': 'Фонетика',
+    'phonetics-section.summary': 'Основные французские звуки и немые конечные буквы',
+    'phonetics-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
+    'phonetics-section.step1':
+      'Откройте раздел «Фонетика» и выберите звук или правило чтения (OU [u], AU / EAU [o], U [y] или немые конечные буквы).',
+    'phonetics-section.step2':
+      'Послушайте примеры, минимальные пары и предложения для практики, затем потренируйтесь с помощью трёх встроенных упражнений.',
     title: 'Инструкция',
     intro:
       'Как устроено приложение — за пару минут. У каждого раздела ниже есть ссылка, чтобы его открыть.',
@@ -620,6 +634,13 @@ export const tutorial = defineMessages({
       'Ouvrez « Verbes » et choisissez un verbe (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) ou les verbes du premier groupe (-er).',
     'verbs-section.step2':
       'Consultez le tableau au présent (forme affirmative et négative) avec l’audio, puis entraînez-vous avec les cinq exercices intégrés.',
+    'phonetics-section.title': 'Phonétique',
+    'phonetics-section.summary': 'Les sons essentiels du français et les lettres finales muettes',
+    'phonetics-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
+    'phonetics-section.step1':
+      'Ouvrez « Phonétique » et choisissez un son ou une règle de lecture (OU [u], AU / EAU [o], U [y] ou les lettres finales muettes).',
+    'phonetics-section.step2':
+      'Écoutez les exemples, les paires minimales et les phrases pour pratiquer, puis entraînez-vous avec les trois exercices intégrés.',
     title: 'Guide',
     intro:
       'Comment marche l’application, en quelques minutes. Chaque section ci-dessous a un lien pour l’ouvrir.',
@@ -927,6 +948,13 @@ export const tutorial = defineMessages({
       'Öffne „Verben“ und wähle ein Verb (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) oder Verben der ersten Gruppe (-er).',
     'verbs-section.step2':
       'Sieh dir die Präsenstabelle (bejaht und verneint) mit Audio an und übe dann mit den fünf integrierten Übungen.',
+    'phonetics-section.title': 'Aussprache',
+    'phonetics-section.summary': 'Wichtige französische Laute und stumme Endbuchstaben',
+    'phonetics-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
+    'phonetics-section.step1':
+      'Öffne „Aussprache“ und wähle einen Laut oder eine Leseregel (OU [u], AU / EAU [o], U [y] oder stumme Endbuchstaben).',
+    'phonetics-section.step2':
+      'Hör dir die Beispiele, Minimalpaare und Übungssätze an und übe dann mit den drei integrierten Übungen.',
     title: 'Anleitung',
     intro:
       'So funktioniert die App, in ein paar Minuten. Jeder Bereich unten hat einen Link, der ihn öffnet.',
@@ -1233,6 +1261,13 @@ export const tutorial = defineMessages({
       'Abre «Verbos» y elige un verbo (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) o los verbos del primer grupo (-er).',
     'verbs-section.step2':
       'Repasa la tabla de presente (afirmativa y negativa) con audio y practica después con los cinco ejercicios integrados.',
+    'phonetics-section.title': 'Fonética',
+    'phonetics-section.summary': 'Sonidos esenciales del francés y letras finales mudas',
+    'phonetics-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
+    'phonetics-section.step1':
+      'Abre «Fonética» y elige un sonido o una regla de lectura (OU [u], AU / EAU [o], U [y] o las letras finales mudas).',
+    'phonetics-section.step2':
+      'Escucha los ejemplos, los pares mínimos y las frases de práctica, y practica después con los tres ejercicios integrados.',
     title: 'Guía',
     intro:
       'Cómo funciona la aplicación, en pocos minutos. Cada sección de abajo tiene un enlace que la abre.',
@@ -1539,6 +1574,13 @@ export const tutorial = defineMessages({
       'Abra «Verbos» e escolha um verbo (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) ou os verbos do primeiro grupo (-er).',
     'verbs-section.step2':
       'Consulte a tabela do presente (afirmativa e negativa) com áudio e pratique depois com os cinco exercícios integrados.',
+    'phonetics-section.title': 'Fonética',
+    'phonetics-section.summary': 'Sons essenciais do francês e letras finais mudas',
+    'phonetics-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
+    'phonetics-section.step1':
+      'Abra «Fonética» e escolha um som ou uma regra de leitura (OU [u], AU / EAU [o], U [y] ou as letras finais mudas).',
+    'phonetics-section.step2':
+      'Ouça os exemplos, os pares mínimos e as frases de prática e pratique depois com os três exercícios integrados.',
     title: 'Guia',
     intro:
       'Como funciona a aplicação, em poucos minutos. Cada secção abaixo tem uma ligação que a abre.',
@@ -1845,6 +1887,13 @@ export const tutorial = defineMessages({
       'Apri «Verbi» e scegli un verbo (aller, faire, avoir, être, vouloir, pouvoir, prendre, venir, savoir) o i verbi del primo gruppo (-er).',
     'verbs-section.step2':
       'Ripassa la tabella del presente (affermativa e negativa) con l’audio, poi esercitati con i cinque esercizi integrati.',
+    'phonetics-section.title': 'Fonetica',
+    'phonetics-section.summary': 'I suoni fondamentali del francese e le lettere finali mute',
+    'phonetics-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
+    'phonetics-section.step1':
+      'Apri «Fonetica» e scegli un suono o una regola di lettura (OU [u], AU / EAU [o], U [y] o le lettere finali mute).',
+    'phonetics-section.step2':
+      'Ascolta gli esempi, le coppie minime e le frasi di pratica, poi esercitati con i tre esercizi integrati.',
     title: 'Guida',
     intro: 'Come funziona l’app, in pochi minuti. Ogni sezione qui sotto ha un link che la apre.',
     quickStart: 'Per iniziare',

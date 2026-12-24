@@ -226,7 +226,11 @@ const Tutorial: FC = () => {
   const isStudyingFrench = isStudied('fr', useSettings());
 
   const visibleGuides = GUIDES.filter(
-    (guide) => (guide.id !== 'everyday-french' && guide.id !== 'verbs-section') || isStudyingFrench
+    (guide) =>
+      (guide.id !== 'everyday-french' &&
+        guide.id !== 'verbs-section' &&
+        guide.id !== 'phonetics-section') ||
+      isStudyingFrench
   );
 
   // opened from a page's "?" (/tutorial#guide-verbs): go straight to that card

@@ -34,6 +34,7 @@ const GUIDE_LIST = [
   { section: 'practice', id: 'all-lessons', icon: '🗂️', steps: 2, mock: true },
   { section: 'everyday-french', id: 'everyday-french', icon: '☕', steps: 2 },
   { section: 'verbs', id: 'verbs-section', icon: '🔤', steps: 2 },
+  { section: 'phonetics', id: 'phonetics-section', icon: '🗣️', steps: 2 },
   // the Document section is hidden until it is redone; its guide (document.* in tutorial.ts) comes back with it
   { section: 'mine', id: 'my-words', icon: '⭐', steps: 3, tips: 1 },
   { section: 'mistakes', id: 'mistakes', icon: '🎯', steps: 1 },

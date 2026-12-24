@@ -21,6 +21,7 @@ import {
   MyWords,
   News,
   PageLoading,
+  PhoneticsPage,
   PhotoSection,
   Reader,
   Settings,
@@ -151,7 +152,9 @@ const AppContent: FC<AppContentProps> = ({
             section !== 'practice' && (
               <main
                 className={
-                  section === 'mine' || section === 'everyday-french' ? 'page wide' : 'page'
+                  section === 'mine' || section === 'everyday-french' || section === 'phonetics'
+                    ? 'page wide'
+                    : 'page'
                 }
               >
                 {section === 'home' && missedPath && (
@@ -177,6 +180,11 @@ const AppContent: FC<AppContentProps> = ({
                 {section === 'verbs' && (
                   <Suspense fallback={<PageLoading title={t('section.verbs')} />}>
                     <VerbsPage />
+                  </Suspense>
+                )}
+                {section === 'phonetics' && (
+                  <Suspense fallback={<PageLoading title={t('section.phonetics')} />}>
+                    <PhoneticsPage />
                   </Suspense>
                 )}
                 {section === 'mine' && (

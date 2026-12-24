@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'New Phonetics section for French learners, starting with OU [u], AU / EAU [o], U [y] and silent final letters — each with audio examples, minimal pairs and three built-in exercises.',
+          ru: 'Новый раздел «Фонетика» для тех, кто изучает французский: для начала в нём OU [u], AU / EAU [o], U [y] и немые конечные буквы — в каждой теме есть примеры с озвучкой, минимальные пары и три встроенных упражнения.',
+          fr: 'Nouvelle section « Phonétique » pour ceux qui apprennent le français, à commencer par OU [u], AU / EAU [o], U [y] et les lettres finales muettes — avec, pour chaque point, des exemples audio, des paires minimales et trois exercices intégrés.',
+          de: 'Neuer Bereich „Aussprache“ für Französischlernende, zunächst mit OU [u], AU / EAU [o], U [y] und stummen Endbuchstaben — jeweils mit Audiobeispielen, Minimalpaaren und drei integrierten Übungen.',
+          es: 'Nueva sección «Fonética» para quienes aprenden francés, empezando por OU [u], AU / EAU [o], U [y] y las letras finales mudas — cada tema con ejemplos con audio, pares mínimos y tres ejercicios integrados.',
+          pt: 'Nova secção «Fonética» para quem aprende francês, a começar por OU [u], AU / EAU [o], U [y] e as letras finais mudas — cada tema com exemplos com áudio, pares mínimos e três exercícios integrados.',
+          it: 'Nuova sezione «Fonetica» per chi studia francese, a partire da OU [u], AU / EAU [o], U [y] e le lettere finali mute — ogni tema con esempi audio, coppie minime e tre esercizi integrati.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['fr'],
         text: {

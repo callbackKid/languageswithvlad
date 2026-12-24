@@ -49,6 +49,14 @@ export const VerbsPage = lazy(() =>
   )
 );
 
+const loadPhoneticsPage = () => import('@/pages/phonetics');
+export const PhoneticsPage = lazy(() =>
+  loadPhoneticsPage().then(
+    ({ PhoneticsPage }) => ({ default: PhoneticsPage }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
 const loadNews = () => import('@/pages/news');
 export const News = lazy(() =>
   loadNews().then(
@@ -169,6 +177,7 @@ const SECONDARY_LOADERS: Partial<Record<Section, () => Promise<unknown>>> = {
   'everyday-french': loadEverydayFrench,
   games: loadGames,
   lessons: loadLessons,
+  phonetics: loadPhoneticsPage,
   verbs: loadVerbsPage,
   'level-test': loadLevelTest,
   mine: loadMyWords,

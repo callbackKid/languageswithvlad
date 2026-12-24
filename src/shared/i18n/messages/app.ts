@@ -5,6 +5,7 @@ export const app = defineMessages({
   en: {
     'section.everyday-french': 'Vocabulary',
     'section.verbs': 'Verbs',
+    'section.phonetics': 'Phonetics',
     everydayFrenchUnavailable: 'This section is available when you’re studying French.',
     'section.home': 'Home',
     'section.lessons': 'Lesson history',
@@ -84,6 +85,7 @@ export const app = defineMessages({
   ru: {
     'section.everyday-french': 'Лексика',
     'section.verbs': 'Глаголы',
+    'section.phonetics': 'Фонетика',
     everydayFrenchUnavailable: 'Этот раздел доступен, если вы изучаете французский.',
     'section.home': 'Главная',
     'section.lessons': 'История уроков',
@@ -165,6 +167,7 @@ export const app = defineMessages({
   fr: {
     'section.everyday-french': 'Vocabulaire',
     'section.verbs': 'Verbes',
+    'section.phonetics': 'Phonétique',
     everydayFrenchUnavailable: 'Cette rubrique est disponible si vous apprenez le français.',
     'section.home': 'Accueil',
     'section.lessons': 'Historique des leçons',
@@ -246,6 +249,7 @@ export const app = defineMessages({
   de: {
     'section.everyday-french': 'Wortschatz',
     'section.verbs': 'Verben',
+    'section.phonetics': 'Aussprache',
     everydayFrenchUnavailable: 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'section.home': 'Startseite',
     'section.lessons': 'Lektionsverlauf',
@@ -326,6 +330,7 @@ export const app = defineMessages({
   es: {
     'section.everyday-french': 'Vocabulario',
     'section.verbs': 'Verbos',
+    'section.phonetics': 'Fonética',
     everydayFrenchUnavailable: 'Esta sección está disponible si estás aprendiendo francés.',
     'section.home': 'Inicio',
     'section.lessons': 'Historial de lecciones',
@@ -406,6 +411,7 @@ export const app = defineMessages({
   pt: {
     'section.everyday-french': 'Vocabulário',
     'section.verbs': 'Verbos',
+    'section.phonetics': 'Fonética',
     everydayFrenchUnavailable: 'Esta secção está disponível se estiver a aprender francês.',
     'section.home': 'Início',
     'section.lessons': 'Histórico de lições',
@@ -486,6 +492,7 @@ export const app = defineMessages({
   it: {
     'section.everyday-french': 'Lessico',
     'section.verbs': 'Verbi',
+    'section.phonetics': 'Fonetica',
     everydayFrenchUnavailable: 'Questa sezione è disponibile se stai studiando francese.',
     'section.home': 'Home',
     'section.lessons': 'Cronologia lezioni',

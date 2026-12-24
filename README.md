@@ -75,6 +75,8 @@ A download arrow next to a lesson in the list marks one already prepared on the 
 
 **Verbs** sits below Vocabulary in the sidebar for students studying French. It covers nine essential irregular verbs (`aller`, `faire`, `avoir`, `être`, `vouloir`, `pouvoir`, `prendre`, `venir`, `savoir`) plus first-group (`-er`) verbs in the present tense, each with affirmative/negative conjugation tables, audio, key notes, and five built-in exercises (match forms, find the wrong form, choose in a phrase, complete sentences, complete a short text).
 
+**Phonetics** (`/phonetics`) sits below Verbs in the sidebar for students studying French. It starts with four lessons — **OU [u]**, **AU / EAU [o]**, **U [y]**, and **silent final letters** (including the CaReFuL rule) — each with spelling rules, highlighted examples with IPA and audio, minimal pairs, practice sentences, and three built-in exercises (listen and choose, find the odd one out, and identify the pronunciation). The lessons ship with the app and make no AI calls of their own.
+
 ## How to write the lesson document
 
 | What           | Write in the document                                                                        | Notes                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -246,6 +248,7 @@ Every section has its own address, so links can be shared and the browser’s Ba
 | Downloaded lessons        | `/all-lessons` (a tab of Lesson history)                                                   |
 | Everyday French           | `/everyday-french`, `/everyday-french/<topic>` (nine everyday French topics from A0 to B2) |
 | Verbs                     | `/verbs`, `/verbs/aller`… (core French verbs in the present tense and built-in exercises)  |
+| Phonetics                 | `/phonetics`, `/phonetics/ou`… (core French sounds, silent final letters and exercises)    |
 | A question for discussion | `/discuss`                                                                                 |
 | Level test                | `/level-test` (also works standalone without a document)                                   |
 | Document                  | `/document`                                                                                |
