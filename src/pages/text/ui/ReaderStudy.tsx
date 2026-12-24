@@ -22,16 +22,19 @@ const TrueFalse: FC<TrueFalseProps> = ({ statements, language }) => {
   const { t } = useTranslation(reader);
   const translationOf = useTranslationLanguage();
   const [answers, setAnswers] = useState<Record<number, boolean>>({});
+
   const answered = Object.keys(answers).length;
   const score = statements.filter(
     (statement, index) => answers[index] === statement.correct
   ).length;
+
   return (
     <>
       <ol className={styles['true-false']}>
         {statements.map((statement, index) => {
           const answer = answers[index];
           const isRight = answer === statement.correct;
+
           return (
             <li key={statement.text}>
               <p lang={language}>
@@ -80,6 +83,7 @@ type ReaderStudyProps = {
 const ReaderStudy: FC<ReaderStudyProps> = ({ current, language, hasClaude, studying, onStudy }) => {
   const { t } = useTranslation(reader);
   const translationOf = useTranslationLanguage();
+
   const studyAnalysis: Analysis | null = current.study
     ? { language, topic: '', words: current.study.words, pairs: [], verbs: [], local: false }
     : null;

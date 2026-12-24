@@ -65,6 +65,7 @@ const WordQuiz: FC<WordQuizProps> = ({
 
   const current = questions[index];
   const over = questions.length > 0 && !current;
+
   const latestRoundEnd = useRef(onRoundEnd);
   useEffect(() => {
     latestRoundEnd.current = onRoundEnd;
@@ -92,6 +93,7 @@ const WordQuiz: FC<WordQuizProps> = ({
     setPicked(null);
     setResult(null);
   };
+
   const next = () => {
     setAutoSpeak(true);
     setIndex((previous) => previous + 1);
@@ -99,6 +101,7 @@ const WordQuiz: FC<WordQuizProps> = ({
     setPicked(null);
     setResult(null);
   };
+
   const skipListening = () => {
     setQuestions((previous) =>
       previous.filter((item, position) => position < index || item.kind !== 'listen')
@@ -127,6 +130,7 @@ const WordQuiz: FC<WordQuizProps> = ({
   if (!questions.length) {
     return shell(<p className="empty">{empty || tx('nothingToPractise')}</p>);
   }
+
   if (!current) {
     return shell(
       <QuizSummary
@@ -140,11 +144,14 @@ const WordQuiz: FC<WordQuizProps> = ({
   }
 
   const question = current;
+
   const finish = (outcome: QuizResult) => {
     setResult(outcome);
+
     if (outcome === 'ok') {
       setScore((previous) => previous + 1);
     }
+
     if (outcome === 'bad') {
       setMissed((previous) => [
         ...previous,
@@ -161,6 +168,7 @@ const WordQuiz: FC<WordQuizProps> = ({
             },
       ]);
     }
+
     // Near misses show the right form without counting against the student.
     if (outcome === 'ok' || outcome === 'bad') {
       if (question.kind === 'form') {
@@ -186,6 +194,7 @@ const WordQuiz: FC<WordQuizProps> = ({
       : null;
 
   let answer: string;
+
   if (question.kind === 'form') {
     answer = `${question.form.p} ${question.form.f}`;
   } else if (question.kind === 'pick-ru') {
@@ -226,14 +235,18 @@ const WordQuiz: FC<WordQuizProps> = ({
 
   const check = (event: SubmitEvent) => {
     event.preventDefault();
+
     if (result) {
       next();
+
       return;
     }
+
     const grading =
       question.kind === 'form'
         ? grade(typed, question.form.f, question.form.p)
         : gradeWord(typed, question.word.fr, language, question.kind !== 'listen');
+
     if (grading && grading !== 'empty') {
       finish(grading);
     }

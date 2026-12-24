@@ -21,7 +21,9 @@ const ExerciseHead: FC<ExerciseHeadProps> = ({
   closeLabel,
 }) => {
   const { t } = useTranslation(common);
+
   const Heading = isPageTitle ? 'h1' : 'h2';
+
   return (
     <div className={styles['ex-head']}>
       <Heading>{title}</Heading>

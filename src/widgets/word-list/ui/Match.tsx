@@ -29,6 +29,7 @@ const makeRound = (pool: MatchPair[], mode: 'words' | 'syn') => {
   const rest: MatchPair[] = [];
   const seenLeft = new Set<string>();
   const seenRight = new Set<string>();
+
   for (const pair of pool) {
     const leftText = pair.a.toLowerCase();
     const rightText = pair.b.toLowerCase();
@@ -36,6 +37,7 @@ const makeRound = (pool: MatchPair[], mode: 'words' | 'syn') => {
       seenLeft.has(leftText) ||
       seenRight.has(rightText) ||
       (mode === 'syn' && (seenLeft.has(rightText) || seenRight.has(leftText)));
+
     if (round.length < ROUND && !collides) {
       seenLeft.add(leftText);
       seenRight.add(rightText);
@@ -44,6 +46,7 @@ const makeRound = (pool: MatchPair[], mode: 'words' | 'syn') => {
       rest.push(pair);
     }
   }
+
   return {
     round,
     rest,
@@ -75,6 +78,7 @@ const Match: FC<MatchProps> = ({
   // key words of the lesson (★) in the first rounds
   const [{ round, rest, leftIds, rightIds }, setRound] = useState(() => {
     const shuffled = shuffle(pairs);
+
     return makeRound(
       [...shuffled.filter((pair) => pair.word?.key), ...shuffled.filter((pair) => !pair.word?.key)],
       mode
@@ -95,29 +99,38 @@ const Match: FC<MatchProps> = ({
     if (done.has(id)) {
       return;
     }
+
     const next = { ...pick, [side]: pick[side] === id ? null : id };
     setWrong(null);
     const { left: leftId, right: rightId } = next;
+
     if (!leftId || !rightId) {
       setPick(next);
+
       return;
     }
+
     const word = byId[leftId]?.word;
+
     if (leftId === rightId) {
       setDone((previous) => new Set(previous).add(leftId));
       setCleared((previous) => previous + 1);
+
       if (word) {
         recordWord(word, true);
       }
     } else {
       setWrong([leftId, rightId]);
       setMistakes((previous) => previous + 1);
+
       if (word) {
         recordWord(word, false);
       }
     }
+
     setPick({ left: null, right: null });
   };
+
   const nextRound = () => {
     setRound(makeRound(rest, mode));
     setDone(new Set());
@@ -127,9 +140,11 @@ const Match: FC<MatchProps> = ({
 
   const tile = (side: Side, id: string) => {
     const pair = byId[id];
+
     if (!pair) {
       return null;
     }
+
     const isDone = done.has(id);
     const tileClass = [
       styles.tile,
@@ -142,6 +157,7 @@ const Match: FC<MatchProps> = ({
       .join(' ');
     const pairLanguage = pair.word?.language ?? language;
     const pairTranslation = translationOf(pairLanguage);
+
     return (
       <Button
         variant="unstyled"
@@ -160,10 +176,12 @@ const Match: FC<MatchProps> = ({
       </Button>
     );
   };
+
   const grid = (
     <div className={styles.match}>
       {leftIds.map((leftId, index) => {
         const rightId = rightIds[index];
+
         return (
           <Fragment key={leftId}>
             {tile('left', leftId)}

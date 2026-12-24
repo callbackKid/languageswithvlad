@@ -20,6 +20,7 @@ export const translationFallback = (
   if (uiLanguage !== translateTo) {
     return uiLanguage;
   }
+
   return translateTo === 'en' ? 'ru' : 'en';
 };
 
@@ -52,5 +53,6 @@ export const translationLanguage = (learned?: Language): UiLanguage =>
 export const useTranslationLanguage = (): ((learned?: Language) => UiLanguage) => {
   const { translateTo } = useSettings();
   const uiLanguage = useUiLanguage();
+
   return (learned) => resolveTranslationLanguage(translateTo, uiLanguage, learned);
 };

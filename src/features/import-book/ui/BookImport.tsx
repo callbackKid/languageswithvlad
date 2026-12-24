@@ -45,12 +45,15 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
     setStep('idle');
     setError(failure instanceof ApiError ? failure.message : fallback);
   };
+
   const readPages = async (pages: Parameters<typeof api.bookExercises>[0]) => {
     try {
       const { text: copied } = asObjectText(await api.bookExercises(pages, parts));
+
       if (!copied) {
         throw new Error('empty');
       }
+
       setText(copied);
       setPdf(null);
       setStep('review');
@@ -58,11 +61,14 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
       failed(failure, translator(paper).t('bookFailed'));
     }
   };
+
   const readPhotos = (files: File[]) => {
     if (files.length > MAX_PHOTOS) {
       setError(t('tooManyPhotos', { count: MAX_PHOTOS }));
+
       return;
     }
+
     setError('');
     startReading(async () => {
       try {
@@ -74,8 +80,10 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
       }
     });
   };
+
   const openPdf = async (file: File) => {
     setError('');
+
     try {
       const pageCount = await pdfPageCount(file);
       setPdf({ file, pageCount });
@@ -85,13 +93,16 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
       setError(t('pdfFailed'));
     }
   };
+
   const readPdf = () => {
     if (!pdf) {
       return;
     }
+
     setError('');
     startReading(async () => {
       const pages = await extractPages(pdf.file, firstPage, lastPage).catch(() => null);
+
       if (!pages) {
         setError(t('pdfFailed'));
       } else if ('error' in pages) {
@@ -101,6 +112,7 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
       }
     });
   };
+
   const add = () => {
     setError('');
     startSaving(async () => {
@@ -154,6 +166,7 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
                 accept="application/pdf"
                 onFiles={(files) => {
                   const file = files[0];
+
                   if (file) {
                     void openPdf(file);
                   }

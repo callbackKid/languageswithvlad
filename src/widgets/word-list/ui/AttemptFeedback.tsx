@@ -26,6 +26,7 @@ const MARK_CLASS: Record<WordMark['kind'], string> = {
 const AttemptFeedback: FC<AttemptFeedbackProps> = ({ marks, failedTries, tip, language }) => {
   const { t } = useTranslation(translateSentenceText);
   const translationOf = useTranslationLanguage();
+
   const pieces = hintPieces(marks, failedTries);
 
   return (
@@ -37,6 +38,7 @@ const AttemptFeedback: FC<AttemptFeedbackProps> = ({ marks, failedTries, tip, la
           const needsSpace =
             !!next &&
             (mark.kind === 'missing' ? !joinsNext(mark.expected) : !joinsNext(mark.typed));
+
           return (
             <Fragment key={`${mark.kind}-${index}`}>
               <span
@@ -64,11 +66,13 @@ const AttemptFeedback: FC<AttemptFeedbackProps> = ({ marks, failedTries, tip, la
             {pieces.map((piece, index) => {
               const needsSpace = index < pieces.length - 1 && !joinsNext(piece.text);
               let pieceClass = '';
+
               if (piece.state === 'masked') {
                 pieceClass = styles['hint-masked'] ?? '';
               } else if (piece.state === 'revealed') {
                 pieceClass = styles['hint-revealed'] ?? '';
               }
+
               return (
                 <Fragment key={`${piece.state}-${index}`}>
                   <span className={pieceClass}>{piece.text}</span>

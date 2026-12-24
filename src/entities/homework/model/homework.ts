@@ -158,17 +158,21 @@ const findTenses = (text: string): { tenses: Tense[]; rest: string } => {
   const folded = fold(source);
   const found = new Set<Tense>();
   const spans: [number, number][] = [];
+
   for (const language of VERB_LANGUAGES) {
     const names: Record<string, Tense> = TENSE_NAMES[language];
     // within one language a name is used once: "pretérito perfecto simple" isn't also "pretérito perfecto"
     let free = folded;
+
     for (const name of Object.keys(names).sort((first, second) => second.length - first.length)) {
       const pattern = new RegExp(`(?<!\\p{L})${fold(name)}(?!\\p{L})`, 'u');
       const match = pattern.exec(free);
       const tense = names[name];
+
       if (!match || !tense) {
         continue;
       }
+
       found.add(tense);
       spans.push([match.index, match.index + match[0].length]);
       free =
@@ -177,12 +181,16 @@ const findTenses = (text: string): { tenses: Tense[]; rest: string } => {
         free.slice(match.index + match[0].length);
     }
   }
+
   let rest = source;
+
   for (const [start, end] of spans) {
     rest = rest.slice(0, start) + ' '.repeat(end - start) + rest.slice(end);
   }
+
   return { tenses: [...found], rest };
 };
+
 const WRITING =
   /phrases?|sentences?|\bsätze\b|\bsatz\b|frases?|frasi|écri|rédig|\bwrite\b|schreib|escrib|escrev|scriv|напис|сочин|предложени|décri|describe|beschreib|descriv|descrev|опиши|tradu|translat|übersetz|перев(?:ест|ед|од)/iu;
 const WORDS =
@@ -228,6 +236,7 @@ const readVerbs = (text: string): { verbs: string[]; tenses: Tense[] } => {
     )
     // one or two words: "aller", "se lever"
     .filter((verb) => verb && verb.split(/\s+/).length <= 2 && !/\d/.test(verb));
+
   return { verbs, tenses };
 };
 
@@ -235,9 +244,11 @@ export const readItem = (text: string): HomeworkItem => {
   const reference = LESSON_REFERENCE.exec(text.normalize('NFC'));
   const lessonNumber = Number(reference?.[1] ?? reference?.[2]);
   const lesson = lessonNumber ? { lessonNumber } : {};
+
   if (GAPS.test(text)) {
     return { text, kind: 'gaps', ...lesson };
   }
+
   if (
     WRITING_FIRST.test(text) ||
     TRANSLATION_FIRST.test(text) ||
@@ -245,22 +256,28 @@ export const readItem = (text: string): HomeworkItem => {
   ) {
     return { text, kind: 'writing' };
   }
+
   if (VERBS.test(text)) {
     const { verbs, tenses } = readVerbs(text);
+
     if (verbs.length) {
       return { text, kind: 'verbs', verbs, tenses };
     }
   }
+
   // "mots de la leçon 6 — surtout : la phrase": a words task, whatever its words are
   if (WORDS_FIRST.test(text)) {
     return { text, kind: 'words', ...lesson };
   }
+
   if (WRITING.test(text)) {
     return { text, kind: 'writing' };
   }
+
   if (WORDS.test(text)) {
     return { text, kind: 'words', ...lesson };
   }
+
   return { text, kind: 'other' };
 };
 
@@ -272,15 +289,19 @@ export const homeworkAction = (
   if (item.kind === 'words') {
     return 'practiseWords';
   }
+
   if (item.kind === 'writing') {
     return 'write';
   }
+
   if (item.kind === 'gaps' && hasClaude) {
     return 'fillGaps';
   }
+
   if (item.kind === 'verbs' && hasVerbs) {
     return 'conjugate';
   }
+
   return null;
 };
 
@@ -292,31 +313,41 @@ export const homeworkItems = (body: string): string[] => {
     const isHeading = LABEL_HEADING.test(line);
     const isColon = !isHeading && LABEL_COLON.test(line);
     const dashMatch = !isHeading && !isColon ? LABEL_DASH.exec(line) : null;
+
     if (!isHeading && !isColon && !dashMatch) {
       return;
     }
+
     const listed: string[] = [];
+
     for (const next of lines.slice(index + 1)) {
       if (!LIST_ITEM.test(next)) {
         break;
       }
+
       const item = next.replace(LIST_ITEM, '').trim();
+
       if (item) {
         listed.push(item);
       }
     }
+
     // a heading counts only with a list under it: a line that just says "Devoirs" is no block
     if (isHeading && !listed.length) {
       return;
     }
+
     const rest = isHeading ? '' : line.replace(isColon ? LABEL_COLON : LABEL_DASH, '');
+
     if (!isHeading && TRANSCRIPTION_START.test(rest)) {
       return;
     }
+
     // Article + noun + dash without a task list ("les devoirs — ...", "la tarea — ...") is a vocabulary entry.
     if (dashMatch && !listed.length && (dashMatch[1] || DICTIONARY_GLOSS.test(rest))) {
       return;
     }
+
     // a newer block in the same lesson replaces an older one
     const inline = isHeading
       ? []
@@ -326,6 +357,7 @@ export const homeworkItems = (body: string): string[] => {
           .filter(Boolean);
     items = [...inline, ...listed];
   });
+
   return items.map((item) => item.replace(/[.;]+$/, ''));
 };
 
@@ -355,9 +387,11 @@ export const homeworkLeft = (
   done: string[]
 ): { left: number; total: number } | null => {
   const items = homeworkItems(body);
+
   if (!items.length) {
     return null;
   }
+
   return { left: items.filter((item) => !isTaskDone(done, item)).length, total: items.length };
 };
 
@@ -365,10 +399,13 @@ export const homeworkLeft = (
     older lesson is left out, since that lesson has happened since. */
 export const findHomework = (lessons: Lesson[]): Homework | null => {
   const lesson = lessons[lessons.length - 1];
+
   if (!lesson) {
     return null;
   }
+
   const items = homeworkItems(lesson.body);
+
   return items.length ? { lesson, items: items.map(readItem) } : null;
 };
 

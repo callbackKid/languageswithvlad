@@ -46,10 +46,13 @@ type OpenLinkProps = {
 const OpenLink: FC<OpenLinkProps> = ({ section, children }) => {
   const { t } = useTranslation(tutorial);
   const sectionName = useTranslation(app).t(`section.${section}`);
+
   const entry = SECTIONS.find((candidate) => candidate.id === section);
+
   if (!entry) {
     return null;
   }
+
   return (
     <a
       className="open-link"
@@ -85,6 +88,7 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
   const exercise = useTranslation(exercises).t;
   const page = useTranslation(pages).t;
   const lessonText = useTranslation(paper).t;
+
   switch (id) {
     case 'header':
       return (
@@ -214,20 +218,26 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
 
 const Tutorial: FC = () => {
   const { t, rich } = useTranslation(tutorial);
+
   const text = (key: string) => (isTutorialKey(key) ? rich(key, TAGS) : null);
   const mockLabel = (key: string) => (isTutorialKey(key) ? t(key) : '');
+
   const { isTeacher } = useTeacher();
   const isStudyingFrench = isStudied('fr', useSettings());
+
   const visibleGuides = GUIDES.filter(
     (guide) => (guide.id !== 'everyday-french' && guide.id !== 'verbs-section') || isStudyingFrench
   );
+
   // opened from a page's "?" (/tutorial#guide-verbs): go straight to that card
   useEffect(() => {
     const part = window.location.hash.slice(1);
+
     if (part) {
       document.getElementById(part)?.scrollIntoView();
     }
   }, []);
+
   return (
     <>
       <PageHead title={t('title')}>{t('intro')}</PageHead>

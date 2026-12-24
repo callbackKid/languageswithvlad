@@ -12,6 +12,7 @@ export const isOneOf = <const Value extends string | number>(
 
 export const shuffle = <T>(items: readonly T[]): T[] => {
   const copy = items.slice();
+
   // Inside-out Fisher–Yates moves the displaced value to the end of the shuffled prefix.
   for (const [index, item] of items.entries()) {
     if (index > 0) {
@@ -20,16 +21,21 @@ export const shuffle = <T>(items: readonly T[]): T[] => {
       copy[position] = item;
     }
   }
+
   return copy;
 };
+
 // A short hash of a text (djb2): the key of a lesson's cached analysis.
 export const hash = (text: string): string => {
   let digest = 5381;
+
   for (let index = 0; index < text.length; index++) {
     digest = ((digest << 5) + digest + text.charCodeAt(index)) | 0;
   }
+
   return (digest >>> 0).toString(36);
 };
+
 export const asText = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
 // Lowercase text with unified straight apostrophes and collapsed whitespace for matching.

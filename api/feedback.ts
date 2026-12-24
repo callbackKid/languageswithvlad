@@ -27,15 +27,19 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (!(await checkPost(request, response, 'feedback', RECENT_LIMIT))) {
       return;
     }
+
     const body = asFields(request.body);
+
     if (!telegramConfigured()) {
       return response.status(501).json({ error: 'feedback_off' });
     }
 
     const message = text(body.message, MAX_MESSAGE_LENGTH);
+
     if (!message) {
       return response.status(400).json({ error: 'nothing_sent' });
     }
+
     const photos = readImages(body.images, MAX_PHOTOS, 'feedback');
 
     const details = [
@@ -57,6 +61,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     ].join('\n');
 
     await sendWithPhotos(report, photos);
+
     return response.status(200).json({ ok: true });
   } catch (error) {
     return fail(response, error);

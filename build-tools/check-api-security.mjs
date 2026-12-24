@@ -25,10 +25,12 @@ const findFunction = (source, name) => {
     if (ts.isFunctionDeclaration(statement) && statement.name?.text === name) {
       return statement;
     }
+
     if (ts.isVariableStatement(statement)) {
       const declaration = statement.declarationList.declarations.find(
         (item) => item.name.getText() === name
       );
+
       if (declaration) {
         return declaration.initializer;
       }
@@ -43,14 +45,17 @@ const defaultHandler = (source) => {
       node.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword)
   );
   const exported = source.statements.find(ts.isExportAssignment)?.expression;
+
   if (exported && ts.isIdentifier(exported)) {
     return findFunction(source, exported.text);
   }
+
   return direct ?? exported;
 };
 
 const importsFromHttp = (source) => {
   const names = new Set();
+
   for (const statement of source.statements) {
     if (
       !ts.isImportDeclaration(statement) ||
@@ -59,12 +64,14 @@ const importsFromHttp = (source) => {
     ) {
       continue;
     }
+
     for (const binding of statement.importClause?.namedBindings?.elements ?? []) {
       if (!binding.propertyName && !binding.isTypeOnly) {
         names.add(binding.name.text);
       }
     }
   }
+
   return names;
 };
 
@@ -78,14 +85,17 @@ const checkSharedGuard = () => {
   const guard = `onlyPost(request, response) &&
     (await checkAccess(request, response)) &&
     checkRateLimit(request, response, bucket, limit)`;
+
   if (!matches(helper?.body, guard)) {
     report(
       helper ?? source,
       'checkPost must enforce onlyPost, checkAccess and checkRateLimit in order.'
     );
   }
+
   const secretGuard = findFunction(source, 'checkSecretGuess');
   const secretStatements = secretGuard?.body?.statements ?? [];
+
   if (
     !matches(
       secretStatements[2],
@@ -110,6 +120,7 @@ const checkPost = (statement, file) => {
   const awaited = negated && ts.isParenthesizedExpression(negated) && negated.expression;
   const call = awaited && ts.isAwaitExpression(awaited) && awaited.expression;
   const bucket = call && ts.isCallExpression(call) && call.arguments[2];
+
   if (
     !bucket ||
     !ts.isStringLiteral(bucket) ||
@@ -133,17 +144,22 @@ const limitedGuard = (name) =>
 
 const checkEntry = (file, block, requireHelpers) => {
   const { statements } = block;
+
   if (file === 'api/doc.ts') {
     requireHelpers('checkAccess', 'checkRateLimit');
     const guard = `if (!(await checkAccess(request, response)) ||
       !(await checkRateLimit(request, response, 'doc', DOC_RATE_LIMIT))) { return; }`;
+
     if (!matches(statements[0], guard)) {
       report(block, 'Guard document reads with awaited checkAccess and checkRateLimit.');
     }
+
     return;
   }
+
   if (file === 'api/health.ts') {
     requireHelpers('checkRateLimit', 'verifyAccess', 'verifyTeacher');
+
     if (
       !matches(
         statements[0],
@@ -164,14 +180,17 @@ const checkEntry = (file, block, requireHelpers) => {
         'Rate-limit health checks and verify access and teacher status before replying.'
       );
     }
+
     return;
   }
 
   requireHelpers('checkPost');
   checkPost(statements[0] ?? block, file);
+
   if (file === 'api/analyze.ts') {
     requireHelpers('checkTeacher');
     const homework = branch(statements, "action === 'homework'");
+
     if (!matches(homework?.[0], 'if (!(await checkTeacher(request, response))) { return; }')) {
       report(
         homework?.[0] ?? block,
@@ -179,12 +198,14 @@ const checkEntry = (file, block, requireHelpers) => {
       );
     }
   }
+
   if (file === 'api/call-token.ts') {
     requireHelpers('verifyTeacher');
     const jitsi = branch(statements, "body.kind === 'jitsi'") ?? [];
     const teacher = jitsi.findIndex((node) =>
       matches(node, 'const teacherCheck = await verifyTeacher(request);')
     );
+
     if (
       teacher < 0 ||
       !matches(jitsi[teacher + 1], limitedGuard('teacherCheck')) ||
@@ -201,11 +222,15 @@ const checkEntry = (file, block, requireHelpers) => {
 const checkHandler = (source) => {
   const file = source.fileName;
   const handler = defaultHandler(source);
+
   if (!handler?.body || !ts.isBlock(handler.body)) {
     report(source, 'Expected a default-exported API handler with a block body.');
+
     return;
   }
+
   const imports = importsFromHttp(source);
+
   const requireHelpers = (...names) => {
     for (const name of names) {
       if (!imports.has(name)) {
@@ -213,18 +238,22 @@ const checkHandler = (source) => {
       }
     }
   };
+
   requireHelpers('fail');
 
   const preamble = [...handler.body.statements];
   const guarded = preamble.pop();
+
   if (file === 'api/health.ts' || file === 'api/doc.ts') {
     const method = `if (request.method !== 'GET') {
       response.setHeader('Allow', 'GET');
       return response.status(405).json({ error: 'method' });
     }`;
+
     if (!matches(preamble.shift(), method)) {
       report(handler, 'Reject non-GET requests with 405 before handling the request.');
     }
+
     if (
       file === 'api/health.ts' &&
       !matches(preamble.shift(), "response.setHeader('Cache-Control', 'no-store');")
@@ -232,18 +261,23 @@ const checkHandler = (source) => {
       report(handler, 'Disable caching for access and teacher status.');
     }
   }
+
   if (
     file === 'api/call-token.ts' &&
     !matches(preamble.shift(), "response.setHeader('Cache-Control', 'no-store');")
   ) {
     report(handler, 'Disable caching for call tokens and signatures.');
   }
+
   if (preamble.length || !guarded || !ts.isTryStatement(guarded) || guarded.finallyBlock) {
     report(handler, 'Wrap all handler work in a top-level try/catch.');
+
     return;
   }
+
   const caught = guarded.catchClause;
   const error = caught?.variableDeclaration?.name;
+
   if (
     !error ||
     !ts.isIdentifier(error) ||
@@ -254,12 +288,15 @@ const checkHandler = (source) => {
       'End the handler with catch (error) { return fail(response, error); }.'
     );
   }
+
   checkEntry(file, guarded.tryBlock, requireHelpers);
 };
 
 checkSharedGuard();
 const files = sourceFiles('api', ['**/_*/**', '**/*.test.*', '**/*.spec.*']);
+
 for (const file of files) {
   checkHandler(parseSource(file));
 }
+
 process.stdout.write(`Checked the shared POST guard and ${files.length} API handlers.\n`);

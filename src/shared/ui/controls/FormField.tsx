@@ -12,6 +12,7 @@ export type FormFieldProps = {
 
 const FormField: FC<FormFieldProps> = ({ label, as = 'label', hint, className, children }) => {
   const Tag = as;
+
   return (
     <Tag className={['form-field', className].filter(Boolean).join(' ')}>
       <span>{label}</span>

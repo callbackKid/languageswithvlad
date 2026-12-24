@@ -29,10 +29,13 @@ const sameSecret = (given: string, expected: string): boolean =>
 
 const hasAccess = (request: VercelRequest): boolean => {
   const code = process.env.APP_ACCESS_CODE;
+
   if (!code) {
     return true;
   }
+
   const given = request.headers['x-access-code'];
+
   return typeof given === 'string' && sameSecret(given, code);
 };
 
@@ -69,15 +72,19 @@ const checkSecretGuess = async (
 ): Promise<SecretCheck> => {
   const given = request.headers[header];
   const hasGuess = typeof given === 'string' && !!given;
+
   if (hasGuess && (await isBlocked(request, bucket, limit))) {
     return 'limited';
   }
+
   if (matches()) {
     return 'ok';
   }
+
   if (hasGuess && (await limitReached(request, bucket, limit))) {
     return 'limited';
   }
+
   return 'invalid';
 };
 
@@ -85,6 +92,7 @@ export const verifyAccess = (request: VercelRequest): Promise<SecretCheck> => {
   if (!process.env.APP_ACCESS_CODE) {
     return Promise.resolve('ok');
   }
+
   return checkSecretGuess(request, 'x-access-code', 'access-guess', MAX_ACCESS_GUESSES, () =>
     hasAccess(request)
   );
@@ -95,14 +103,19 @@ export const checkAccess = async (
   response: VercelResponse
 ): Promise<boolean> => {
   const status = await verifyAccess(request);
+
   if (status === 'ok') {
     return true;
   }
+
   if (status === 'limited') {
     response.status(429).json({ error: 'too_many' });
+
     return false;
   }
+
   response.status(401).json({ error: 'access_code' });
+
   return false;
 };
 
@@ -115,7 +128,9 @@ export const checkRateLimit = async (
   if (!(await limitReached(request, bucket, limit))) {
     return true;
   }
+
   response.status(429).json({ error: 'too_many' });
+
   return false;
 };
 
@@ -124,6 +139,7 @@ export const checkRateLimit = async (
 const isTeacher = (request: VercelRequest): boolean => {
   const code = process.env.APP_TEACHER_CODE;
   const given = request.headers['x-teacher-code'];
+
   return !!code && typeof given === 'string' && sameSecret(given, code);
 };
 
@@ -137,14 +153,19 @@ export const checkTeacher = async (
   response: VercelResponse
 ): Promise<boolean> => {
   const status = await verifyTeacher(request);
+
   if (status === 'ok') {
     return true;
   }
+
   if (status === 'limited') {
     response.status(429).json({ error: 'too_many' });
+
     return false;
   }
+
   response.status(403).json({ error: 'teacher_code' });
+
   return false;
 };
 
@@ -153,18 +174,25 @@ const onlyPost = (request: VercelRequest, response: VercelResponse): boolean => 
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST');
     response.status(405).json({ error: 'method' });
+
     return false;
   }
+
   const { host, origin } = request.headers;
   const local = !!host && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host);
+
   if (!host || (origin !== `https://${host}` && !(local && origin === `http://${host}`))) {
     response.status(403).json({ error: 'bad_request' });
+
     return false;
   }
+
   if (request.headers['content-type']?.split(';')[0]?.trim().toLowerCase() !== 'application/json') {
     response.status(415).json({ error: 'bad_request' });
+
     return false;
   }
+
   return true;
 };
 
@@ -187,7 +215,9 @@ export const fail = (response: VercelResponse, error: unknown) => {
   if (error instanceof HttpError) {
     return response.status(error.status).json({ ...error.details, error: error.message });
   }
+
   console.error(error);
+
   return response.status(500).json({ error: 'server_error' });
 };
 
@@ -201,6 +231,7 @@ const LEVEL_LENGTH = 2;
 
 export const asLevel = (value: unknown): Level | null => {
   const level = text(value, LEVEL_LENGTH).toUpperCase();
+
   return LEVELS.find((candidate) => candidate === level) ?? null;
 };
 
@@ -208,6 +239,7 @@ const DEFAULT_LEVEL: Level = 'A2';
 
 export const asLevels = (value: unknown): Record<LearnLanguage, Level> => {
   const given = asFields(value);
+
   return {
     fr: asLevel(given.fr) ?? DEFAULT_LEVEL,
     en: asLevel(given.en) ?? DEFAULT_LEVEL,

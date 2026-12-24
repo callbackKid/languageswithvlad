@@ -18,9 +18,11 @@ type LessonWordsCardProps = {
 const LessonWordsCard: FC<LessonWordsCardProps> = ({ bank, lesson }) => {
   const { t } = useTranslation(call);
   const translationOf = useTranslationLanguage();
+
   const words = keyWordsFirst(
     lesson ? bank.words.filter((word) => word.lesson === lesson.key) : []
   );
+
   return (
     <CallCard
       id="words"

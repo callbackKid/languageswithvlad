@@ -30,5 +30,6 @@ export const zoomSignature = (meetingNumber: string, sdkKey: string, secret: str
     })
   );
   const signature = base64url(createHmac('sha256', secret).update(`${header}.${payload}`).digest());
+
   return `${header}.${payload}.${signature}`;
 };

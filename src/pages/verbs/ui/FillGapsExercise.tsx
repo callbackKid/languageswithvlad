@@ -54,6 +54,7 @@ const FillGapsExercise: FC<FillGapsExerciseProps> = ({ verbTitle, items, onClose
           {items.map((item, index) => {
             const result = grades?.[index];
             let stateClass = '';
+
             if (result === 'ok') {
               stateClass = styles['inline-ok'] ?? '';
             } else if (result === 'accent') {
@@ -61,10 +62,12 @@ const FillGapsExercise: FC<FillGapsExerciseProps> = ({ verbTitle, items, onClose
             } else if (result) {
               stateClass = styles['inline-bad'] ?? '';
             }
+
             const sentence = `${item.before}${item.answer}${item.after}`.replace(
               /\s*\([^)]*\)$/,
               ''
             );
+
             return (
               <li key={index} className={styles['gap-row']}>
                 <div className={styles['gap-line']} lang="fr">

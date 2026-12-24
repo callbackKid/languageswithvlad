@@ -63,6 +63,7 @@ const ActivityPlace: FC<ActivityPlaceProps> = ({ children }) => {
   useEffect(() => {
     place.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
+
   return (
     <section ref={place} className={styles['warm-up']}>
       {children}
@@ -77,9 +78,11 @@ type MakeExerciseCardProps = {
 
 const MakeExerciseCard: FC<MakeExerciseCardProps> = ({ bank, lesson }) => {
   const { t } = useTranslation(makeExerciseText);
+
   const words = keyWordsFirst(lesson ? bank.words.filter((word) => word.lesson === lesson.key) : [])
     .map((word) => word.fr)
     .slice(0, MAX_EXERCISE_WORDS);
+
   return (
     <CallCard id="exercise" title={t('title')} className="exercise-card">
       <MakeExercise
@@ -100,6 +103,7 @@ type BookCardProps = {
 const BookCard: FC<BookCardProps> = ({ docId, lesson, canWrite }) => {
   const { t } = useTranslation(paper);
   const callText = useTranslation(call);
+
   return (
     <CallCard id="book" title={t('importBook')}>
       <p className="hint">
@@ -117,6 +121,7 @@ type DiscussCardProps = {
 
 const DiscussCard: FC<DiscussCardProps> = ({ bank, hasClaude }) => {
   const { t } = useTranslation(talk);
+
   return (
     <CallCard id="discuss" title={t('discussTitle')}>
       <Discuss bank={bank} hasClaude={hasClaude} embedded />
@@ -131,6 +136,7 @@ type GameCardProps = {
 
 const GameCard: FC<GameCardProps> = ({ docId, onStart }) => {
   const { t } = useTranslation(game);
+
   return (
     <CallCard id="game" title={t('title')}>
       <p className="hint">{t('hint', { count: GAME_QUESTIONS, seconds: GAME_SECONDS })}</p>
@@ -152,8 +158,10 @@ type WarmUpCardProps = {
 
 const WarmUpCard: FC<WarmUpCardProps> = ({ lesson, preparing, onStart }) => {
   const { t, locale } = useTranslation(call);
+
   const date = (value: Date) =>
     new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(value);
+
   return (
     <CallCard id="warm-up" title={t('warmUpTitle')}>
       <p className="hint">
@@ -178,6 +186,7 @@ type WarmUpProps = {
 
 const WarmUp: FC<WarmUpProps> = ({ bank, lesson, onClose }) => {
   const { t } = useTranslation(call);
+
   return (
     <ActivityPlace>
       <WordQuiz
@@ -217,12 +226,17 @@ const LessonMode: FC<LessonModeProps> = ({
 }) => {
   const { t } = useTranslation(call);
   const [activity, setActivity] = useState<'warm-up' | 'game' | null>(null);
+
   const earlier = previousLesson(lessons);
+
   const preparing = usePreparedLesson(earlier, bank, hasClaude);
+
   const newest = lessons[lessons.length - 1] ?? null;
+
   const [tab, setTab] = useState<CallTab>(readCallTab);
   // the call running in the page (Jitsi or Zoom); its video sits above the tabs, so a tab never closes it
   const [joined, setJoined] = useState<JoinedCall | null>(null);
+
   const chooseTab = (chosen: CallTab) => {
     setTab(chosen);
     save(TAB_KEY, chosen);

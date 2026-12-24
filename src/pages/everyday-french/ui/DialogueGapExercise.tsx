@@ -26,6 +26,7 @@ const buildWordChoices = (dialogue: EverydayGapDialogue | undefined): WordChoice
   if (!dialogue) {
     return [];
   }
+
   return shuffle(dialogue.wordBank.map((text, index) => ({ id: index, text })));
 };
 
@@ -34,8 +35,10 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
   const exerciseText = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [roundIndex, setRoundIndex] = useState(0);
+
   const current = dialogues[roundIndex];
   const blanks = current ? collectDialogueBlanks(current) : [];
+
   const [choices, setChoices] = useState<WordChoice[]>(() => buildWordChoices(current));
   // Choice id placed in each blank, or null while empty.
   const [filledIds, setFilledIds] = useState<(number | null)[]>(() => blanks.map(() => null));
@@ -91,15 +94,19 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
     if (results !== null || usedIds.has(choiceId)) {
       return;
     }
+
     const target =
       filledIds[activeBlank] === null ? activeBlank : filledIds.findIndex((id) => id === null);
+
     if (target < 0) {
       return;
     }
+
     const next = [...filledIds];
     next[target] = choiceId;
     setFilledIds(next);
     const nextEmpty = next.findIndex((id) => id === null);
+
     if (nextEmpty >= 0) {
       setActiveBlank(nextEmpty);
     }
@@ -109,11 +116,13 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
     if (results !== null) {
       return;
     }
+
     if (filledIds[globalIndex] !== null) {
       const next = [...filledIds];
       next[globalIndex] = null;
       setFilledIds(next);
     }
+
     setActiveBlank(globalIndex);
   };
 
@@ -121,6 +130,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
     if (!allFilled || results !== null) {
       return;
     }
+
     const filledWords = filledIds.map((id) => (id === null ? null : (choiceById.get(id) ?? null)));
     const graded = gradeDialogueGaps(filledWords, blanks);
     setResults(graded);
@@ -131,8 +141,10 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
   const advance = () => {
     if (roundIndex + 1 >= dialogues.length) {
       setFinished(true);
+
       return;
     }
+
     loadRound(roundIndex + 1);
   };
 
@@ -163,6 +175,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
           <div className={styles['word-bank']}>
             {choices.map((choice) => {
               const isUsed = usedIds.has(choice.id);
+
               return (
                 <Button
                   key={choice.id}
@@ -183,6 +196,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
       <dl className={styles['gap-dialogue']} lang="fr">
         {current.turns.map((turn, turnIndex) => {
           const fullLine = formatCompleteTurn(turn);
+
           return (
             <div key={`${turnIndex}-${turn.who}`} className={styles['gap-turn']}>
               <dt>{turn.who}</dt>
@@ -190,13 +204,16 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
                 <p className={styles['gap-sentence']}>
                   {turn.segments.map((segment, segmentIndex) => {
                     const blank = blankIndexMap.get(`${turnIndex}:${segmentIndex}`);
+
                     if (!blank) {
                       return <Fragment key={segmentIndex}>{segment}</Fragment>;
                     }
+
                     const choiceId = filledIds[blank.globalIndex] ?? null;
                     const value = choiceId === null ? null : (choiceById.get(choiceId) ?? null);
                     const verdict = results?.[blank.globalIndex];
                     let stateClass = '';
+
                     if (verdict === true) {
                       stateClass = styles['slot-ok'] ?? '';
                     } else if (verdict === false) {
@@ -204,6 +221,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
                     } else if (activeBlank === blank.globalIndex) {
                       stateClass = styles['slot-active'] ?? '';
                     }
+
                     return (
                       <Fragment key={segmentIndex}>
                         {segment}

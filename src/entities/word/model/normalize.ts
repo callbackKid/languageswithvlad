@@ -6,6 +6,7 @@ import { type PhotoItem, type WordCard } from './wordCard';
 
 export const photoItem = (raw: unknown, language: Language): PhotoItem => {
   const item = asObject(raw);
+
   return {
     fr: asText(item.fr),
     context: asText(item.context),
@@ -29,9 +30,11 @@ export const normalizeWordCard = (raw: unknown, selection: string): WordCard | n
   const data = asObject(raw);
   const language = asLanguage(data.language);
   const item = photoItem(raw, language);
+
   if (!item.ru) {
     return null;
   }
+
   return {
     ...item,
     fr: item.fr || selection,

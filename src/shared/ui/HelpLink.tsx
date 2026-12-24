@@ -13,7 +13,9 @@ type HelpLinkProps = {
 
 const HelpLink: FC<HelpLinkProps> = ({ guide }) => {
   const { t } = useTranslation(common);
+
   const path = guidePath(guide);
+
   return (
     <a
       className="help-link"

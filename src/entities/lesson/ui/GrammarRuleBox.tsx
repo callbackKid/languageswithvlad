@@ -37,8 +37,10 @@ const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
   children,
 }) => {
   const { t, language: uiLanguage } = useTranslation(talk);
+
   const Title = level === 2 ? 'h2' : 'h3';
   const Part = level === 2 ? 'h3' : 'h4';
+
   return (
     <details className={styles['grammar-rule']} open={open}>
       <summary>

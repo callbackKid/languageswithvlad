@@ -48,8 +48,10 @@ const voiceFor = (language: UiLanguage): SpeechSynthesisVoice | undefined => {
   if (!hasBrowserSpeech) {
     return undefined;
   }
+
   const locale = LOCALES[language];
   const voices = window.speechSynthesis.getVoices();
+
   return (
     voices.find((candidate) => candidate.lang === locale) ||
     voices.find((candidate) => voiceLanguage(candidate.lang) === language)
@@ -76,18 +78,22 @@ const setProblem = (next: SpeechProblem | null) => {
   if (next && dismissed.has(problemKey(next))) {
     return;
   }
+
   // the same problem again (another tap on 🔊) keeps the note as it is
   if (JSON.stringify(next) === JSON.stringify(problem)) {
     return;
   }
+
   problem = next;
   problemListeners.forEach((listener) => listener());
 };
 
 // For useSyncExternalStore: the current problem, and a way to hear when it changes.
 export const getSpeechProblem = () => problem;
+
 export const subscribeSpeechProblem = (listener: () => void) => {
   problemListeners.add(listener);
+
   return () => {
     problemListeners.delete(listener);
   };
@@ -98,6 +104,7 @@ export const dismissSpeechProblem = () => {
   if (problem) {
     dismissed.add(problemKey(problem));
   }
+
   setProblem(null);
 };
 
@@ -109,10 +116,13 @@ export const setServerSpeech = (enabled: boolean) => {
   if (serverSpeech === enabled) {
     return;
   }
+
   serverSpeech = enabled;
+
   if (enabled) {
     setProblem(null);
   }
+
   serverSpeechListeners.forEach((listener) => listener());
 };
 
@@ -149,6 +159,7 @@ const watch = (utterance: SpeechSynthesisUtterance, language: UiLanguage) => {
     if (watched !== utterance) {
       return;
     }
+
     watched = null;
     setProblem(
       window.speechSynthesis.getVoices().length
@@ -156,13 +167,16 @@ const watch = (utterance: SpeechSynthesisUtterance, language: UiLanguage) => {
         : { kind: 'noVoices' }
     );
   }, START_TIMEOUT_MS);
+
   const settle = () => {
     if (watched === utterance) {
       stopWatching();
     }
   };
+
   utterance.addEventListener('start', () => {
     settle();
+
     if (problem && problem.kind !== 'noVoice') {
       setProblem(null);
     }
@@ -170,9 +184,11 @@ const watch = (utterance: SpeechSynthesisUtterance, language: UiLanguage) => {
   utterance.addEventListener('end', settle);
   utterance.addEventListener('error', (event) => {
     settle();
+
     if (STOPPED_ERRORS.includes(event.error)) {
       return;
     }
+
     setProblem(
       NO_VOICE_ERRORS.includes(event.error)
         ? { kind: 'noVoice', language }
@@ -186,17 +202,22 @@ const utteranceFor = (text: string, language: UiLanguage): SpeechSynthesisUttera
   if (!hasBrowserSpeech) {
     return null;
   }
+
   const spoken = forSpeech(text);
+
   if (!spoken) {
     return null;
   }
+
   const utterance = new SpeechSynthesisUtterance(spoken);
   utterance.lang = LOCALES[language];
   utterance.rate = RATES[getSettings().speechSpeed];
   const voice = voiceFor(language);
+
   if (voice) {
     utterance.voice = voice;
   }
+
   return utterance;
 };
 
@@ -223,21 +244,26 @@ const getAudioPlayer = (): HTMLAudioElement | null => {
   if (!hasAudioElement) {
     return null;
   }
+
   if (!audioPlayer) {
     audioPlayer = new Audio();
     audioPlayer.preload = 'auto';
   }
+
   return audioPlayer;
 };
 
 const unlockAudioElement = () => {
   const player = getAudioPlayer();
+
   if (!player || audioUnlocked) {
     return;
   }
+
   if (!silentWavUrl) {
     silentWavUrl = URL.createObjectURL(new Blob([SILENT_WAV_BYTES], { type: 'audio/wav' }));
   }
+
   audioUnlocked = true;
   player.src = silentWavUrl;
   void player.play().catch(() => {
@@ -250,15 +276,18 @@ const rememberAudioUrl = (key: string, url: string) => {
     memoryAudioUrls.delete(key);
   } else if (memoryAudioUrls.size >= MAX_MEMORY_URLS) {
     const first = memoryAudioUrls.keys().next();
+
     if (!first.done) {
       const oldestKey = first.value;
       const oldestUrl = memoryAudioUrls.get(oldestKey);
       memoryAudioUrls.delete(oldestKey);
+
       if (oldestUrl) {
         URL.revokeObjectURL(oldestUrl);
       }
     }
   }
+
   memoryAudioUrls.set(key, url);
 };
 
@@ -269,9 +298,11 @@ const readCachedAudioBlob = async (key: string): Promise<Blob | null> => {
   if (!('caches' in window)) {
     return null;
   }
+
   try {
     const store = await caches.open(TTS_CACHE_NAME);
     const cached = await store.match(cacheRequestFor(key));
+
     return cached ? await cached.blob() : null;
   } catch {
     return null;
@@ -282,6 +313,7 @@ const writeCachedAudioBlob = async (key: string, blob: Blob): Promise<void> => {
   if (!('caches' in window)) {
     return;
   }
+
   try {
     const store = await caches.open(TTS_CACHE_NAME);
     await store.put(
@@ -301,48 +333,63 @@ const fetchServerAudioUrl = (
 ): Promise<string> => {
   const key = `${language}:${speed}:${spoken}`;
   const inMemory = memoryAudioUrls.get(key);
+
   if (inMemory) {
     rememberAudioUrl(key, inMemory);
+
     return Promise.resolve(inMemory);
   }
+
   let pending = inflightAudio.get(key);
+
   if (!pending) {
     pending = (async () => {
       const cachedBlob = await readCachedAudioBlob(key);
+
       if (cachedBlob) {
         const cachedUrl = URL.createObjectURL(cachedBlob);
         rememberAudioUrl(key, cachedUrl);
+
         return cachedUrl;
       }
+
       const headers: Record<string, string> = { 'content-type': 'application/json' };
       const code = loadText('code');
+
       if (code) {
         headers['x-access-code'] = code;
       }
+
       const response = await fetch('/api/speech', {
         method: 'POST',
         headers,
         body: JSON.stringify({ text: spoken, language, speed }),
         signal,
       });
+
       if (response.status === 401) {
         window.dispatchEvent(new Event('cahier:need-code'));
         throw new Error('access_code');
       }
+
       const contentType = response.headers.get('content-type') ?? '';
+
       if (!response.ok || !contentType.startsWith('audio/')) {
         throw new Error(`speech_${response.status}`);
       }
+
       const blob = await response.blob();
       void writeCachedAudioBlob(key, blob);
       const url = URL.createObjectURL(blob);
       rememberAudioUrl(key, url);
+
       return url;
     })().finally(() => {
       inflightAudio.delete(key);
     });
     inflightAudio.set(key, pending);
   }
+
   return pending;
 };
 
@@ -351,11 +398,13 @@ const stopAudioElement = () => {
     activeFetch.abort();
     activeFetch = null;
   }
+
   if (finishActiveAudio) {
     const finish = finishActiveAudio;
     finishActiveAudio = null;
     finish();
   }
+
   if (audioPlayer) {
     audioPlayer.pause();
     audioPlayer.onended = null;
@@ -365,49 +414,64 @@ const stopAudioElement = () => {
 
 const playAudioUrl = (url: string, token: number): Promise<void> => {
   const player = getAudioPlayer();
+
   if (!player || token !== playbackToken) {
     return Promise.resolve();
   }
+
   return new Promise((resolve, reject) => {
     let settled = false;
+
     const done = () => {
       if (settled) {
         return;
       }
+
       settled = true;
       player.onended = null;
       player.onerror = null;
+
       if (finishActiveAudio === done) {
         finishActiveAudio = null;
       }
+
       resolve();
     };
+
     finishActiveAudio = done;
     player.onended = done;
+
     player.onerror = () => {
       if (settled) {
         return;
       }
+
       settled = true;
       player.onended = null;
       player.onerror = null;
+
       if (finishActiveAudio === done) {
         finishActiveAudio = null;
       }
+
       reject(new Error('audio_playback_failed'));
     };
+
     player.src = url;
     player.currentTime = 0;
     void player.play().catch((error: unknown) => {
       if (settled) {
         return;
       }
+
       settled = true;
       player.onended = null;
       player.onerror = null;
+
       if (finishActiveAudio === done) {
         finishActiveAudio = null;
       }
+
       reject(error instanceof Error ? error : new Error('audio_playback_failed'));
     });
   });
@@ -415,9 +479,11 @@ const playAudioUrl = (url: string, token: number): Promise<void> => {
 
 const speakWithBrowser = (text: string, language: UiLanguage) => {
   const utterance = utteranceFor(text, language);
+
   if (!utterance) {
     return;
   }
+
   checkVoice(language);
   playEvenWhenSilenced();
   window.speechSynthesis.cancel();
@@ -428,25 +494,33 @@ const speakWithBrowser = (text: string, language: UiLanguage) => {
 // Reads text aloud via server TTS when configured (with browser voice fallback when offline).
 export const speak = (text: string, language: UiLanguage = 'fr') => {
   const spoken = forSpeech(text);
+
   if (!spoken) {
     return;
   }
+
   if (!serverSpeech || !hasAudioElement) {
     speakWithBrowser(text, language);
+
     return;
   }
+
   const speed = getSettings().speechSpeed;
   const token = ++playbackToken;
   stopAudioElement();
+
   if (hasBrowserSpeech) {
     stopWatching();
     window.speechSynthesis.cancel();
   }
+
   playEvenWhenSilenced();
+
   // Unlock on the tap before awaiting the network, so Safari permits playback when the MP3 arrives.
   if (!memoryAudioUrls.has(`${language}:${speed}:${spoken}`)) {
     unlockAudioElement();
   }
+
   const controller = new AbortController();
   activeFetch = controller;
   void fetchServerAudioUrl(spoken, language, speed, controller.signal)
@@ -454,6 +528,7 @@ export const speak = (text: string, language: UiLanguage = 'fr') => {
       if (token !== playbackToken) {
         return;
       }
+
       return playAudioUrl(url, token);
     })
     .then(() => {
@@ -465,6 +540,7 @@ export const speak = (text: string, language: UiLanguage = 'fr') => {
       if (token !== playbackToken) {
         return;
       }
+
       speakWithBrowser(text, language);
     });
 };
@@ -475,16 +551,20 @@ export const hasReadyVoice = (language: UiLanguage): boolean =>
 
 const subscribeToVoices = (notify: () => void) => {
   serverSpeechListeners.add(notify);
+
   if (hasBrowserSpeech) {
     window.speechSynthesis.addEventListener('voiceschanged', notify);
   }
+
   return () => {
     serverSpeechListeners.delete(notify);
+
     if (hasBrowserSpeech) {
       window.speechSynthesis.removeEventListener('voiceschanged', notify);
     }
   };
 };
+
 const voiceLanguages = () => {
   const browserVoices = hasBrowserSpeech
     ? window.speechSynthesis
@@ -492,16 +572,20 @@ const voiceLanguages = () => {
         .map((voice) => voice.lang)
         .join(',')
     : '';
+
   return `${serverSpeech ? 'server:' : ''}${browserVoices}`;
 };
 
 // Re-render controls when server speech turns on or the browser loads/changes its voices.
 export const useVoiceAvailability = () => {
   const snapshot = useSyncExternalStore(subscribeToVoices, voiceLanguages, () => '');
+
   if (snapshot.startsWith('server:')) {
     return () => true;
   }
+
   const languages = new Set(snapshot.split(',').map(voiceLanguage));
+
   return (language: UiLanguage) => languages.has(language);
 };
 
@@ -513,29 +597,39 @@ const MIN_READ_MS = 1500;
 
 const speakAndWaitWithBrowser = (text: string, language: UiLanguage): Promise<void> => {
   const utterance = utteranceFor(text, language);
+
   if (!utterance) {
     return Promise.resolve();
   }
+
   if (!hasBrowserSpeech) {
     return Promise.resolve();
   }
+
   const hasBrowserVoice =
     !window.speechSynthesis.getVoices().length || voiceFor(language) !== undefined;
+
   if (!hasBrowserVoice) {
     checkVoice(language);
+
     return Promise.resolve();
   }
+
   return new Promise((resolve) => {
     let timer = 0;
+
     const finish = () => {
       window.clearTimeout(timer);
       utterance.onend = null;
       utterance.onerror = null;
+
       if (reading === utterance) {
         reading = null;
       }
+
       resolve();
     };
+
     utterance.onend = finish;
     utterance.onerror = finish;
     timer = window.setTimeout(
@@ -554,28 +648,37 @@ const speakAndWaitWithBrowser = (text: string, language: UiLanguage): Promise<vo
     when there is nothing to read or no voice for the language (the text is then only shown). */
 export const speakAndWait = async (text: string, language: UiLanguage): Promise<void> => {
   const spoken = forSpeech(text);
+
   if (!spoken) {
     return;
   }
+
   if (!serverSpeech || !hasAudioElement) {
     return speakAndWaitWithBrowser(text, language);
   }
+
   const speed = getSettings().speechSpeed;
   const token = ++playbackToken;
   stopAudioElement();
+
   if (hasBrowserSpeech) {
     stopWatching();
     window.speechSynthesis.cancel();
   }
+
   playEvenWhenSilenced();
   const controller = new AbortController();
   activeFetch = controller;
+
   try {
     const url = await fetchServerAudioUrl(spoken, language, speed, controller.signal);
+
     if (token !== playbackToken) {
       return;
     }
+
     await playAudioUrl(url, token);
+
     if (token === playbackToken && problem) {
       setProblem(null);
     }
@@ -583,6 +686,7 @@ export const speakAndWait = async (text: string, language: UiLanguage): Promise<
     if (token !== playbackToken) {
       return;
     }
+
     await speakAndWaitWithBrowser(text, language);
   }
 };
@@ -591,13 +695,17 @@ export const speakAndWait = async (text: string, language: UiLanguage): Promise<
     only after the page has played once in answer to a tap. */
 export const unlockSpeech = () => {
   playEvenWhenSilenced();
+
   if (serverSpeech && hasAudioElement) {
     unlockAudioElement();
+
     return;
   }
+
   if (!hasBrowserSpeech) {
     return;
   }
+
   const silent = new SpeechSynthesisUtterance(' ');
   silent.volume = 0;
   window.speechSynthesis.speak(silent);
@@ -608,6 +716,7 @@ export const unlockSpeech = () => {
 export const stopSpeaking = () => {
   playbackToken += 1;
   stopAudioElement();
+
   if (hasBrowserSpeech) {
     stopWatching();
     window.speechSynthesis.cancel();

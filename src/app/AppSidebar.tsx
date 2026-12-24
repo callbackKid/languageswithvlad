@@ -77,6 +77,7 @@ const AppSidebar: FC<AppSidebarProps> = ({
                 if (onPhone()) {
                   onClosePhone();
                 }
+
                 followLink(event, entry.path);
               }}
             >

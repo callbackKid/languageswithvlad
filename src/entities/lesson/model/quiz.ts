@@ -47,18 +47,24 @@ export const keyWordsFirst = <T extends { key?: boolean }>(items: T[]): T[] => {
 const weighted = <T>(items: T[], weight: (item: T) => number, count: number): T[] => {
   const pool = items.map((item) => ({ item, weight: Math.max(weight(item), 0.01) }));
   const out: T[] = [];
+
   while (out.length < count && pool.length) {
     let threshold = Math.random() * pool.reduce((sum, entry) => sum + entry.weight, 0);
     let index = 0;
+
     while (index < pool.length - 1 && (threshold -= pool[index]?.weight ?? 0) > 0) {
       index++;
     }
+
     const [picked] = pool.splice(index, 1);
+
     if (!picked) {
       break;
     }
+
     out.push(picked.item);
   }
+
   return out;
 };
 
@@ -66,19 +72,25 @@ const weighted = <T>(items: T[], weight: (item: T) => number, count: number): T[
     review. The lesson's key words (★) come up more often whatever their state. */
 export const pickWords = (words: Word[], progress: Progress, count: number): Word[] => {
   const now = Date.now();
+
   const weight = (word: Word) => {
     const stat = wordStatOf(progress, word);
+
     if (!stat) {
       return 2;
     }
+
     if (stat.hard) {
       return 5;
     }
+
     if (isLearned(stat)) {
       return 0.3 + Math.min((now - stat.last) / (7 * DAY), 2);
     }
+
     return 2.5;
   };
+
   // a word without a translation can't be asked
   return weighted(
     words.filter((word) => word.ru),
@@ -95,35 +107,42 @@ export const verbForms = (
 ): FormQuestion[] => {
   const language = conjugation.language ?? 'fr';
   const all: FormQuestion[] = [];
+
   for (const tense of assignedTenses ?? knownTenses(language)) {
     for (const form of conjugation.tenses[tense] || []) {
       all.push({ inf: conjugation.inf, t: tense, p: form.p, f: form.f });
+
       if (language === 'fr') {
         all.push({ inf: conjugation.inf, t: tense, ...negate(form, tense), negative: true });
       }
     }
   }
+
   return all;
 };
 
 // Forms of the verbs whose tables the student has opened, missed forms more often.
 export const pickForms = (verbs: VerbRef[], progress: Progress, count: number): FormQuestion[] => {
   const all: FormQuestion[] = [];
+
   for (const verb of verbs) {
     const language = verbLanguageOf(verb);
     // only the forms are asked, which are the same whatever the translation language: a table
     // opened before the setting changed still counts
     const conjugation =
       readConjugation(verb.inf, language) ?? readConjugation(verb.inf, language, 'ru');
+
     if (conjugation) {
       all.push(...verbForms(conjugation));
     }
   }
+
   return weighted(
     all,
     (candidate) => {
       const stat =
         progress.forms[formKey(candidate.inf, candidate.t, candidate.p, candidate.negative)];
+
       return stat ? 1 + stat.wrong * 2 - stat.right * 0.3 : 1;
     },
     count
@@ -175,6 +194,7 @@ const overlaps = (
   if (sense && sense === candidate.sense) {
     return true;
   }
+
   return translationWords(candidate.ru).some((part) => translation.has(part));
 };
 
@@ -198,17 +218,22 @@ const distractors = (word: Word, pool: Word[], side: 'fr' | 'ru'): string[] | nu
   );
   const same = shuffle(allowed.filter((candidate) => candidate.kind === word.kind)),
     other = shuffle(allowed.filter((candidate) => candidate.kind !== word.kind));
+
   for (const candidate of [...same, ...other]) {
     const value = candidate[side];
+
     if (!value || seen.has(value.toLowerCase())) {
       continue;
     }
+
     seen.add(value.toLowerCase());
     out.push(value);
+
     if (out.length === 3) {
       return out;
     }
   }
+
   return null;
 };
 
@@ -225,30 +250,37 @@ export const dictationForm = (word: Word, translation: UiLanguage): DictationFor
   if ((word.language ?? 'fr') !== 'fr' || word.kind !== 'adjective') {
     return null;
   }
+
   // both forms written ("grec, grecque"): the dictation reads them both
   if (/[,/]/.test(word.fr)) {
     return null;
   }
+
   const [first = ''] = word.ru
     .trim()
     .toLowerCase()
     .split(/[\s,;(]/);
+
   if (translation === 'ru') {
     if (/(ая|яя)$/.test(first)) {
       return 'feminine';
     }
+
     if (/(ый|ий|ой)$/.test(first)) {
       return 'masculine';
     }
   }
+
   if (translation === 'es' || translation === 'it' || translation === 'pt') {
     if (first.endsWith('a')) {
       return 'feminine';
     }
+
     if (first.endsWith('o')) {
       return 'masculine';
     }
   }
+
   return null;
 };
 
@@ -268,23 +300,30 @@ export const buildQuiz = (
     .filter((word) => word.ru)
     .map((word) => {
       const roll = Math.random();
+
       if (roll < 0.4) {
         const wrongAnswers = distractors(word, pool, 'ru');
+
         if (wrongAnswers) {
           return { kind: 'pick-ru', word, choices: shuffle([word.ru, ...wrongAnswers]) };
         }
       }
+
       if (roll < 0.7) {
         const wrongAnswers = distractors(word, pool, 'fr');
+
         if (wrongAnswers) {
           return { kind: 'pick-fr', word, choices: shuffle([word.fr, ...wrongAnswers]) };
         }
       }
+
       if (roll > 0.88 && word.fr.trim() && hasReadyVoice(word.language ?? 'fr')) {
         return { kind: 'listen', word };
       }
+
       return { kind: 'type-fr', word };
     });
+
   return shuffle([...items, ...forms.map((form) => ({ kind: 'form' as const, form }))]);
 };
 
@@ -292,14 +331,18 @@ export const buildQuiz = (
     against the clock (the quiz game): no typing, about half one way and half the other. */
 export const buildChoiceQuiz = (targets: Word[], pool: Word[]): QuizItem[] => {
   const items: QuizItem[] = [];
+
   for (const word of targets.filter((target) => target.ru)) {
     // the other direction when this one has too few wrong answers
     const sides: ('ru' | 'fr')[] = Math.random() < 0.5 ? ['ru', 'fr'] : ['fr', 'ru'];
+
     for (const side of sides) {
       const wrongAnswers = distractors(word, pool, side);
+
       if (!wrongAnswers) {
         continue;
       }
+
       items.push(
         side === 'ru'
           ? { kind: 'pick-ru', word, choices: shuffle([word.ru, ...wrongAnswers]) }
@@ -308,5 +351,6 @@ export const buildChoiceQuiz = (targets: Word[], pool: Word[]): QuizItem[] => {
       break;
     }
   }
+
   return shuffle(items);
 };

@@ -21,9 +21,11 @@ const MAX_CARDS = 150;
 const MENU_WIDTH = 380;
 // Space between the menu and the edges of the window or the selected text, in pixels.
 const GAP = 8;
+
 // Where the menu goes under something on the screen, kept inside the window, in page coordinates.
 export const menuPlace = (box: DOMRect): { top: number; left: number } => {
   const left = Math.max(GAP, Math.min(box.left, window.innerWidth - MENU_WIDTH - GAP));
+
   return { top: box.bottom + window.scrollY + GAP, left: left + window.scrollX };
 };
 
@@ -31,6 +33,7 @@ export const menuPlace = (box: DOMRect): { top: number; left: number } => {
 export const sentenceAround = (paragraph: string, selection: string): string => {
   const sentences = paragraph.split(/(?<=[.!?…»"])\s+/);
   const found = sentences.find((sentence) => sentence.includes(selection));
+
   return (found ?? paragraph).slice(0, MAX_CONTEXT_LENGTH);
 };
 
@@ -40,6 +43,7 @@ export const cleanSelection = (raw: string): string => {
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+
   return /\p{L}/u.test(text) && text.length <= MAX_SELECTION_LENGTH ? text : '';
 };
 
@@ -64,16 +68,20 @@ export const cardKey = (
   language: Language = 'fr'
 ) => {
   const base = legacyCardKey(selection, context, translation);
+
   return language === 'fr' ? base : `${language}:${base}`;
 };
+
 // The saved cards by key; an entry without its time is dropped (its card is checked when read).
 const savedCards = (): Record<string, SavedCard> => {
   const entries = Object.entries(asObject(load(CARDS_KEY)));
+
   return Object.fromEntries(
     entries.flatMap(([key, entry]): [string, SavedCard][] => {
       if (!isObject(entry) || typeof entry.at !== 'number') {
         return [];
       }
+
       return [[key, { card: entry.card, at: entry.at }]];
     })
   );
@@ -87,16 +95,20 @@ export const readWordCard = (
 ): WordCard | null => {
   const cards = savedCards();
   const saved = cards[cardKey(selection, context, translation, language)];
+
   if (saved) {
     return normalizeWordCard(saved.card, selection);
   }
+
   if (language !== 'fr') {
     const legacy = cards[legacyCardKey(selection, context, translation)];
     const card = legacy ? normalizeWordCard(legacy.card, selection) : null;
+
     if (card?.language === language) {
       return card;
     }
   }
+
   return null;
 };
 
@@ -151,10 +163,13 @@ export const asLookUp = (raw: unknown): LookUp | null => {
   });
   const language = learnedLanguage(fields?.language);
   const text = cleanSelection(fields?.text ?? '');
+
   if (!fields || !language || !text) {
     return null;
   }
+
   const source = asObject(raw).source;
+
   return { ...fields, text, language, source: typeof source === 'string' ? source : null };
 };
 
@@ -175,6 +190,7 @@ export const docLine = (item: PhotoItem): string => {
   const notes = [item.base && item.base !== item.fr ? item.fr : '', item.tense]
     .filter(Boolean)
     .join(', ');
+
   return `${item.base || item.fr} — ${item.ru}${notes ? ` (${notes})` : ''}`;
 };
 

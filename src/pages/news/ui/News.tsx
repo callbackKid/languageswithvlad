@@ -54,8 +54,10 @@ const News: FC<NewsProps> = ({ onSeen }) => {
     month: 'long',
     year: 'numeric',
   });
+
   const dateOf = (date: string) => {
     const [year = 0, month = 1, day = 1] = date.split('-').map(Number);
+
     return new Date(year, month - 1, day);
   };
 

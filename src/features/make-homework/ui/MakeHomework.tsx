@@ -92,6 +92,7 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
       }
     });
   };
+
   const add = () => {
     setError('');
     startSaving(async () => {
@@ -133,6 +134,7 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
                   value={level}
                   onChange={(event) => {
                     const selected = event.target.value;
+
                     if (isOneOf(LEVELS, selected)) {
                       setLevel(selected);
                     }
@@ -150,9 +152,11 @@ const MakeHomework: FC<MakeHomeworkProps> = ({
                   value={translateTo}
                   onChange={(event) => {
                     const chosen = UI_LANGUAGES.find((option) => option.id === event.target.value);
+
                     if (!chosen) {
                       return;
                     }
+
                     setTranslateTo(chosen.id);
                     save(TRANSLATE_TO_KEY, chosen.id);
                   }}

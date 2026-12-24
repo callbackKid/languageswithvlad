@@ -15,15 +15,19 @@ const FIRST_REVEALED_TRY = 3;
 // "route" → "r____": the first letter, a line for every other letter, apostrophes and hyphens kept.
 export const maskWord = (word: string): string => {
   let hasLetter = false;
+
   return [...word]
     .map((char) => {
       if (!/\p{L}/u.test(char)) {
         return char;
       }
+
       if (!hasLetter) {
         hasLetter = true;
+
         return char;
       }
+
       return '_';
     })
     .join('');
@@ -35,17 +39,21 @@ export const hintPieces = (marks: WordMark[], failedTries: number): HintPiece[] 
   if (failedTries < FIRST_MASKED_TRY) {
     return [];
   }
+
   const revealCount = Math.max(0, failedTries - FIRST_REVEALED_TRY + 1);
   const pieces: HintPiece[] = [];
   let wrongCount = 0;
+
   for (const mark of marks) {
     if (mark.kind === 'extra') {
       continue;
     }
+
     if (mark.kind === 'ok') {
       pieces.push({ text: mark.expected, state: 'right' });
       continue;
     }
+
     wrongCount++;
     pieces.push(
       wrongCount <= revealCount
@@ -53,5 +61,6 @@ export const hintPieces = (marks: WordMark[], failedTries: number): HintPiece[] 
         : { text: maskWord(mark.expected), state: 'masked' }
     );
   }
+
   return pieces;
 };

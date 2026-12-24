@@ -27,6 +27,7 @@ const withToggled = (language: VerbLanguage, ticked: readonly Tense[], tense: Te
   const next = all.filter((name) =>
     name === tense ? !ticked.includes(name) : ticked.includes(name)
   );
+
   return next.length ? next : null;
 };
 
@@ -37,6 +38,7 @@ const withoutLanguage = (
 ): Settings['tenses'] => {
   const others = { ...tenses };
   delete others[language];
+
   return others;
 };
 
@@ -49,6 +51,7 @@ const tensesWith = (
 ): Settings['tenses'] => {
   // the same as the level's: follow the level, so a new level brings its tenses
   const sameAsLevel = ticked.join('|') === tensesForLevel(language, level).join('|');
+
   return sameAsLevel
     ? withoutLanguage(tenses, language)
     : { ...withoutLanguage(tenses, language), [language]: [...ticked] };
@@ -59,10 +62,12 @@ const LearningCard: FC = () => {
   const names = useTranslation(learning);
   const settings = useSettings();
   const [isAdding, setIsAdding] = useState(false);
+
   const notStudied = LANGUAGES.filter((language) => !settings.studying.includes(language));
 
   const stopLearning = (language: Language) => {
     const studying = settings.studying.filter((studied) => studied !== language);
+
     if (studying.length) {
       updateSettings({ studying });
     }
@@ -77,6 +82,7 @@ const LearningCard: FC = () => {
           const name = names.t(`name.${language}`);
           const level = settings.levels[language];
           const verbLanguage = isVerbLanguage(language) ? language : null;
+
           return (
             <li key={language} className={styles['learned-language']}>
               <div className={styles['learned-head']}>
@@ -87,6 +93,7 @@ const LearningCard: FC = () => {
                     value={level}
                     onChange={(event) => {
                       const chosen = LEVELS.find((option) => option === event.target.value);
+
                       if (chosen) {
                         updateSettings({ levels: { ...settings.levels, [language]: chosen } });
                       }
@@ -169,6 +176,7 @@ const TenseChoice: FC<TenseChoiceProps> = ({
   onFollowLevel,
 }) => {
   const { t } = useTranslation(settingsText);
+
   return (
     <fieldset className={styles.tenses}>
       <legend>{t('quizTenses')}</legend>
@@ -176,6 +184,7 @@ const TenseChoice: FC<TenseChoiceProps> = ({
         {TENSES_BY_LANGUAGE[language].map((tense: Tense) => {
           const isTicked = ticked.includes(tense);
           const isLastOne = isTicked && ticked.length === 1;
+
           return (
             <li key={tense}>
               <Checkbox
@@ -184,6 +193,7 @@ const TenseChoice: FC<TenseChoiceProps> = ({
                 data-tooltip={isLastOne ? t('atLeastOneTense') : undefined}
                 onChange={() => {
                   const next = withToggled(language, ticked, tense);
+
                   if (next) {
                     onChange(next);
                   }
@@ -218,6 +228,7 @@ const AddLanguage: FC<AddLanguageProps> = ({ choices, onDone }) => {
   const [level, setLevel] = useState<Level>(settings.levels[language]);
   // ticked by hand; null while they follow the level
   const [tenses, setTenses] = useState<Tense[] | null>(null);
+
   const verbLanguage = isVerbLanguage(language) ? language : null;
 
   const add = () => {
@@ -240,9 +251,11 @@ const AddLanguage: FC<AddLanguageProps> = ({ choices, onDone }) => {
             value={language}
             onChange={(event) => {
               const chosen = choices.find((option) => option === event.target.value);
+
               if (!chosen) {
                 return;
               }
+
               setLanguage(chosen);
               setLevel(settings.levels[chosen]);
               setTenses(null);
@@ -260,6 +273,7 @@ const AddLanguage: FC<AddLanguageProps> = ({ choices, onDone }) => {
             value={level}
             onChange={(event) => {
               const chosen = LEVELS.find((option) => option === event.target.value);
+
               if (chosen) {
                 setLevel(chosen);
               }

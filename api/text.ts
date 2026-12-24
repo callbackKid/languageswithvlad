@@ -36,12 +36,16 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (!(await checkPost(request, response, 'ai'))) {
       return;
     }
+
     const body = asFields(request.body);
+
     if (body.action === 'word') {
       const selection = text(body.selection, MAX_SELECTION_LENGTH);
+
       if (!selection) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
+
       const prompt = wordPrompt(
         selection,
         text(body.context, MAX_CONTEXT_LENGTH),
@@ -49,21 +53,25 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         asTranslationRequest(body),
         asOptionalLanguage(body.language)
       );
+
       return response
         .status(200)
         .json(await claudeJSON(prompt, { model: MODEL, maxTokens: WORD_TOKENS }));
     }
 
     const whole = typeof body.text === 'string' ? body.text.trim() : '';
+
     if (!whole) {
       return response.status(400).json({ error: 'nothing_sent' });
     }
+
     if (whole.length > MAX_TEXT_LENGTH) {
       return response.status(413).json({ error: 'too_long' });
     }
 
     if (body.action === 'translate') {
       const paragraphs = whole.split(/\n+/).filter((paragraph) => paragraph.trim());
+
       return response.status(200).json(
         await claudeJSON(translatePrompt(paragraphs, asTranslationRequest(body)), {
           model: MODEL,
@@ -71,17 +79,21 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         })
       );
     }
+
     if (body.action === 'correct') {
       const task = text(body.task, MAX_TASK_LENGTH);
+
       if (!task) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
+
       const prompt = writingCheckPrompt({
         task,
         text: whole,
         level: asLevel(body.level) ?? 'A2',
         explainIn: asExplainLanguage(body.explainIn),
       });
+
       // the student may send the same text again after reading the answer: a new check each time
       return response
         .status(200)
@@ -89,12 +101,15 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
           await claudeJSON(prompt, { model: MODEL, maxTokens: CORRECTION_TOKENS, cache: false })
         );
     }
+
     if (body.action === 'study') {
       const prompt = studyPrompt(whole, asLevels(body.levels), asTranslationRequest(body));
+
       return response
         .status(200)
         .json(await claudeJSON(prompt, { model: MODEL, maxTokens: STUDY_TOKENS }));
     }
+
     return response.status(400).json({ error: 'bad_request' });
   } catch (error) {
     return fail(response, error);

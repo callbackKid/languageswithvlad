@@ -64,6 +64,7 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
       </div>
     );
   }
+
   if (!round.items) {
     return (
       <div className="ex">
@@ -72,6 +73,7 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
       </div>
     );
   }
+
   if (!round.item) {
     return (
       <div className="ex">

@@ -25,12 +25,15 @@ const PhotoSection: FC<PhotoSectionProps> = ({ hasClaude, target, lessons }) => 
   const { t } = useTranslation(paper);
   const [mode, setMode] = useState<Mode>(() => {
     const saved = load('photo:mode');
+
     return MODES.find((candidate) => candidate === saved) ?? 'underlined';
   });
+
   const choose = (next: Mode) => {
     setMode(next);
     save('photo:mode', next);
   };
+
   return (
     <>
       <PageHead guide="photo" title={t('fromPaper')} />

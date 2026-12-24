@@ -27,15 +27,18 @@ export const futurProche = (infinitive: string): Form[] => {
   // "s'habiller", "s’en aller": the pronoun is elided, with the infinitive's own apostrophe
   const elided = verb.match(/^s(['’])\s*(.+)$/i);
   const reflexive = elided ? null : verb.match(/^se (.+)$/i);
+
   return ALLER.map(([person, aller], index) => {
     const [pronoun, beforeVowel] = REFLEXIVE[index] ?? ['', ''];
     let rest = verb;
+
     if (elided) {
       const [, apostrophe = "'", stem = ''] = elided;
       rest = (beforeVowel.endsWith(' ') ? beforeVowel : beforeVowel + apostrophe) + stem;
     } else if (reflexive) {
       rest = pronoun + (reflexive[1] ?? '');
     }
+
     return { p: person, f: `${aller} ${rest}` };
   });
 };

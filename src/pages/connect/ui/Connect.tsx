@@ -17,6 +17,7 @@ const Connect: FC<ConnectProps> = ({ current, onConnect, onCancel }) => {
   const commonText = useTranslation(common);
   const [value, setValue] = useState(current ? sourceUrl(current) : '');
   const [error, setError] = useState('');
+
   return (
     <div className={styles.connect}>
       <div className={styles['connect-language']}>
@@ -42,10 +43,13 @@ const Connect: FC<ConnectProps> = ({ current, onConnect, onCancel }) => {
         onSubmit={(event) => {
           event.preventDefault();
           const id = docIdFrom(value);
+
           if (!id) {
             setError(commonText.t('badDocLink'));
+
             return;
           }
+
           onConnect(id);
         }}
       >

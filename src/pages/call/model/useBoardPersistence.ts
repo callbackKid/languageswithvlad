@@ -30,11 +30,14 @@ export const useBoardPersistence = (storageKey: string) => {
     window.clearTimeout(timer.current);
     const pending = unsaved.current;
     unsaved.current = null;
+
     if (!pending) {
       return;
     }
+
     const board = prepareSavedBoard(pending.elements, pending.files);
     const scene = JSON.stringify(board);
+
     if (
       (lastSavedScene.current === scene &&
         JSON.stringify(loadChecked(storageKey, asSavedBoard)) === scene) ||
@@ -42,8 +45,10 @@ export const useBoardPersistence = (storageKey: string) => {
     ) {
       return;
     }
+
     lastSavedScene.current = scene;
     const visible = visibleBoardElements(pending.elements);
+
     if (visible.length) {
       if (
         visible.length > MAX_BACKGROUND_PREVIEW_ELEMENTS ||
@@ -51,12 +56,15 @@ export const useBoardPersistence = (storageKey: string) => {
       ) {
         return;
       }
+
       const [left, top, right, bottom] = getCommonBounds(visible);
       const padding = 2 * BACKGROUND_PREVIEW_PADDING;
+
       if ((right - left + padding) * (bottom - top + padding) > MAX_BACKGROUND_PREVIEW_PIXELS) {
         return;
       }
     }
+
     const render = (saved: SavedBoard, isDarkMode: boolean) =>
       exportToBlob({
         elements: visibleBoardElements(saved.elements),
@@ -67,6 +75,7 @@ export const useBoardPersistence = (storageKey: string) => {
       });
     // Preview work can finish after the editor closes. Only the current revision is written.
     const update = () => void updateBoardPreviews(storageKey, scene, render);
+
     if ('requestIdleCallback' in window) {
       window.requestIdleCallback(update, { timeout: 1500 });
     } else {

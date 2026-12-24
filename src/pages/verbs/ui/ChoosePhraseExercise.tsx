@@ -59,6 +59,7 @@ const ChoosePhraseExercise: FC<ChoosePhraseExerciseProps> = ({ verbTitle, items,
   const fullSentence = `${current.before}${current.answer}${current.after}`;
 
   let gapClass = 'gap';
+
   if (picked !== null) {
     gapClass = isCorrect ? 'gap ok' : 'gap bad';
   }
@@ -83,6 +84,7 @@ const ChoosePhraseExercise: FC<ChoosePhraseExerciseProps> = ({ verbTitle, items,
       <div className="choices">
         {current.options.map((option) => {
           let stateClass = '';
+
           if (picked !== null) {
             if (option === current.answer) {
               stateClass = ' ok';
@@ -90,6 +92,7 @@ const ChoosePhraseExercise: FC<ChoosePhraseExerciseProps> = ({ verbTitle, items,
               stateClass = ' bad';
             }
           }
+
           return (
             <Button
               key={option}
@@ -99,6 +102,7 @@ const ChoosePhraseExercise: FC<ChoosePhraseExerciseProps> = ({ verbTitle, items,
               disabled={picked !== null}
               onClick={() => {
                 setPicked(option);
+
                 if (option === current.answer) {
                   setScore((previous) => previous + 1);
                 }

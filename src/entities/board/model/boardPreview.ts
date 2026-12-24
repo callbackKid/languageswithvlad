@@ -9,6 +9,7 @@ const STORE = 'previews';
 export const getBoardRevision = async (scene: string): Promise<string | null> => {
   try {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(scene));
+
     return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join(
       ''
     );
@@ -31,6 +32,7 @@ const accessPreviews = async <T>(
 ): Promise<T | undefined> => {
   try {
     const database = await openPreviews();
+
     try {
       return await new Promise<T | undefined>((resolve, reject) => {
         const transaction = database.transaction(STORE, mode);
@@ -61,6 +63,7 @@ export const readBoardPreview = async (
     store.get(previewKey(key, dark))
   );
   const image = entry?.image;
+
   return entry?.revision === revision &&
     image instanceof Blob &&
     image.size > 0 &&
@@ -82,6 +85,7 @@ export const writeBoardPreview = async (
     if (JSON.stringify(loadChecked(key, asSavedBoard)) !== scene) {
       return;
     }
+
     return store.put({ revision, image } satisfies Preview, previewKey(key, dark));
   });
 };
@@ -93,31 +97,40 @@ export const updateBoardPreviews = async (
 ) => {
   // Render the exact saved scene, even if the editor has changed while waiting for idle time.
   const board = asSavedBoard(JSON.parse(scene));
+
   if (!board) {
     return;
   }
+
   if (!visibleBoardElements(board.elements).length) {
     for (const dark of [false, true]) {
       await accessPreviews('readwrite', (store) => {
         if (JSON.stringify(loadChecked(key, asSavedBoard)) !== scene) {
           return;
         }
+
         return store.delete(previewKey(key, dark));
       });
     }
+
     return;
   }
+
   const revision = await getBoardRevision(scene);
+
   if (!revision) {
     return;
   }
+
   for (const dark of [false, true]) {
     if (JSON.stringify(loadChecked(key, asSavedBoard)) !== scene) {
       return;
     }
+
     if (await readBoardPreview(key, revision, dark)) {
       continue;
     }
+
     try {
       await writeBoardPreview(key, scene, revision, dark, await render(board, dark));
     } catch {

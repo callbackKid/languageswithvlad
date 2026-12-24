@@ -47,9 +47,11 @@ type Draft = {
   contact: string;
 };
 const EMPTY_DRAFT: Draft = { kind: 'bug', message: '', contact: '' };
+
 const asDraft = (raw: unknown): Partial<Draft> => {
   const data = asObject(raw);
   const kind = KINDS.find((known) => known === data.kind);
+
   return {
     ...(kind && { kind }),
     ...(typeof data.message === 'string' && { message: data.message }),
@@ -64,6 +66,7 @@ type Picture = {
 // Where it happened, so the teacher doesn't have to ask.
 const browserLine = (): string => {
   const theme = isDark() ? 'dark' : 'light';
+
   return `${navigator.userAgent.slice(0, MAX_BROWSER_LENGTH)} · window ${window.innerWidth}×${window.innerHeight} · ${theme} theme`;
 };
 
@@ -103,6 +106,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
   }, [pictures]);
   useEffect(() => {
     mounted.current = true;
+
     return () => {
       mounted.current = false;
       previews.current.forEach((url) => URL.revokeObjectURL(url));
@@ -112,34 +116,44 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
   const addFiles = (files: File[]) => {
     const images = files.filter((file) => file.type.startsWith('image/'));
     const room = MAX_PICTURES - pictures.length - pendingPictures.current;
+
     if (!images.length) {
       return;
     }
+
     if (room <= 0) {
       setError(t('tooManyPictures', { count: MAX_PICTURES }));
+
       return;
     }
+
     const chosen = images.slice(0, room);
     pendingPictures.current += chosen.length;
     setError('');
     startShrinking(async () => {
       const created: string[] = [];
+
       try {
         const added = await Promise.all(
           chosen.map(async (file) => {
             const shrunk = await shrinkImage(file, MAX_SIDE);
             const preview = URL.createObjectURL(file);
             created.push(preview);
+
             return { ...shrunk, preview };
           })
         );
+
         if (!mounted.current) {
           created.forEach((url) => URL.revokeObjectURL(url));
+
           return;
         }
+
         setPictures((previous) => [...previous, ...added].slice(0, MAX_PICTURES));
       } catch {
         created.forEach((url) => URL.revokeObjectURL(url));
+
         if (mounted.current) {
           setError(t('pictureFailed'));
         }
@@ -151,9 +165,11 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
 
   const removePicture = (index: number) => {
     const removed = pictures[index];
+
     if (removed) {
       URL.revokeObjectURL(removed.preview);
     }
+
     setPictures((previous) => previous.filter((_picture, position) => position !== index));
   };
 
@@ -161,22 +177,28 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
     if (showResult) {
       setShowResult(false);
     }
+
     dialog.current?.showModal();
   };
+
   const close = () => dialog.current?.close();
 
   // a click on the dimmed area around the form closes it (native <dialog> handles Escape)
   const dialogRef = useCallback((element: HTMLDialogElement | null) => {
     dialog.current = element;
+
     if (!element) {
       return;
     }
+
     const onBackdropClick = (event: MouseEvent) => {
       if (event.target === element) {
         element.close();
       }
     };
+
     element.addEventListener('click', onBackdropClick);
+
     return () => element.removeEventListener('click', onBackdropClick);
   }, []);
 
@@ -210,11 +232,13 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
 
   const onPaste = (event: ClipboardEvent) => {
     const files = [...event.clipboardData.files];
+
     if (files.some((file) => file.type.startsWith('image/'))) {
       event.preventDefault();
       addFiles(files);
     }
   };
+
   const onDrop = (event: DragEvent) => {
     event.preventDefault();
     addFiles([...event.dataTransfer.files]);

@@ -16,6 +16,7 @@ export const collectDialogueBlanks = (dialogue: EverydayGapDialogue): BlankLocat
       globalIndex++;
     });
   });
+
   return blanks;
 };
 

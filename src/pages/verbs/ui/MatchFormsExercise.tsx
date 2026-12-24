@@ -47,9 +47,11 @@ const MatchFormsExercise: FC<MatchFormsExerciseProps> = ({ verbTitle, pairs, onC
   const evaluate = (leftIndex: number, rightIndex: number) => {
     const leftPair = pairs[leftIndex];
     const rightPair = pairs[rightIndex];
+
     if (!leftPair || !rightPair) {
       return;
     }
+
     // Accept identical forms shared by two pronouns (e.g. je fais / tu fais).
     if (leftPair.form === rightPair.form) {
       setMatchedLeft((previous) => [...previous, leftIndex]);
@@ -58,8 +60,10 @@ const MatchFormsExercise: FC<MatchFormsExerciseProps> = ({ verbTitle, pairs, onC
       setPickedRight(null);
       setWrongPair(null);
       speak(`${leftPair.pronoun} ${rightPair.form}`, 'fr');
+
       return;
     }
+
     setMistakes((previous) => previous + 1);
     setWrongPair({ left: leftIndex, right: rightIndex });
     setPickedLeft(null);
@@ -72,6 +76,7 @@ const MatchFormsExercise: FC<MatchFormsExerciseProps> = ({ verbTitle, pairs, onC
     if (matchedLeft.includes(index)) {
       return;
     }
+
     if (pickedRight !== null) {
       evaluate(index, pickedRight);
     } else {
@@ -83,6 +88,7 @@ const MatchFormsExercise: FC<MatchFormsExerciseProps> = ({ verbTitle, pairs, onC
     if (matchedRight.includes(index)) {
       return;
     }
+
     if (pickedLeft !== null) {
       evaluate(pickedLeft, index);
     } else {
@@ -114,6 +120,7 @@ const MatchFormsExercise: FC<MatchFormsExerciseProps> = ({ verbTitle, pairs, onC
             ]
               .filter(Boolean)
               .join(' ');
+
             return (
               <Button
                 key={pair.pronoun}
@@ -132,9 +139,11 @@ const MatchFormsExercise: FC<MatchFormsExerciseProps> = ({ verbTitle, pairs, onC
         <div className={styles['match-col']}>
           {rightOrder.map((pairIndex) => {
             const pair = pairs[pairIndex];
+
             if (!pair) {
               return null;
             }
+
             const isMatched = matchedRight.includes(pairIndex);
             const isPicked = pickedRight === pairIndex;
             const isWrong = wrongPair?.right === pairIndex;
@@ -146,6 +155,7 @@ const MatchFormsExercise: FC<MatchFormsExerciseProps> = ({ verbTitle, pairs, onC
             ]
               .filter(Boolean)
               .join(' ');
+
             return (
               <Button
                 key={pairIndex}

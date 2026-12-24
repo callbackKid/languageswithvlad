@@ -20,6 +20,7 @@ registerHooks({
         shortCircuit: true,
       };
     }
+
     return nextResolve(specifier, context);
   },
 });
@@ -90,14 +91,17 @@ const only = process.argv.includes('--only')
   ? process.argv[process.argv.indexOf('--only') + 1]
   : '';
 const findings: string[] = [];
+
 const report = (where: string, problem: string, text = '') => {
   const key = `${where}: ${problem}`;
+
   if (
     KNOWN_FALSE_POSITIVES.has(key) ||
     KNOWN_FALSE_POSITIVE_PATTERNS.some((pattern) => pattern.test(key))
   ) {
     return;
   }
+
   findings.push(`${key}${text ? `  ⟨${text.slice(0, 110)}⟩` : ''}`);
 };
 
@@ -118,33 +122,42 @@ function checkText(where: string, language: string, text: string) {
   if (/"/.test(text)) {
     report(where, 'straight " quote', text);
   }
+
   if (/\p{L}'\p{L}|\s'|'\s|^'|'$/u.test(text)) {
     report(where, "straight ' apostrophe or quote", text);
   }
+
   if (/\.\.\./.test(text)) {
     report(where, '"..." instead of "…"', text);
   }
+
   if (WRONG_QUOTES[language]?.test(text)) {
     report(where, `quotes of another language`, text);
   }
+
   if (/ {2,}/.test(text)) {
     report(where, 'double space', text);
   }
+
   if (/^\s|\s$/.test(text)) {
     report(where, 'leading or trailing space', text);
   }
+
   if (/ [,.;:!?)](?!\S*\})/.test(text) && language !== 'fr') {
     report(where, 'space before punctuation', text);
   }
+
   if (language === 'fr' && /\p{L}[;:!?](\s|$)/u.test(text)) {
     report(where, 'French needs a (no-break) space before ; : ! ?', text);
   }
+
   // German relative clauses repeat articles ("die die App liest"), and French reflexives repeat
   // plural subject pronouns ("nous nous levons", "vous vous entraînez").
   const repeated = /(?<![\p{L}\p{N}])(\p{L}+) \1(?![\p{L}\p{N}])/iu.exec(text)?.[1];
   const allowedRepeat =
     (language === 'de' && /^(die|der|das|den|dem)$/i.test(repeated ?? '')) ||
     (language === 'fr' && /^(nous|vous)$/i.test(repeated ?? ''));
+
   if (repeated && !allowedRepeat) {
     report(where, `repeated word “${repeated}”`, text);
   }
@@ -152,38 +165,48 @@ function checkText(where: string, language: string, text: string) {
 
 function checkDictionary(file: string, name: string, dictionary: Dictionary) {
   const english = dictionary.en ?? {};
+
   for (const [key, englishMessage] of Object.entries(english)) {
     const englishForms = forms(englishMessage);
     const englishPlaceholders = new Set(englishForms.map(placeholders));
     const englishTags = new Set(englishForms.map(tags));
+
     for (const language of LANGUAGES) {
       const where = `${file} ${name}.${language}.${key}`;
       const message = dictionary[language]?.[key];
+
       if (message === undefined) {
         report(where, 'missing');
         continue;
       }
+
       if (typeof message !== 'string') {
         const missing = PLURAL_FORMS[language]?.filter((form) => !(form in message)) ?? [];
+
         if (missing.length) {
           report(where, `plural forms missing: ${missing.join(', ')}`);
         }
       } else if (typeof englishMessage !== 'string' && /\{count\}/.test(englishForms[0] ?? '')) {
         report(where, 'English has plural forms, this language a single text', message);
       }
+
       for (const text of forms(message)) {
         // a form like ru "one" may write the number as a word ("один"), so compare the union
         const own = placeholders(text);
+
         if (
           !englishPlaceholders.has(own) &&
           ![...englishPlaceholders].some((set) => set.includes(own))
         ) {
           report(where, `placeholders {${own}} ≠ English {${[...englishPlaceholders][0]}}`, text);
         }
+
         if (!englishTags.has(tags(text))) {
           report(where, `tags differ from English`, text);
         }
+
         checkText(where, language, text);
+
         if (
           language !== 'en' &&
           text.length >= MIN_UNTRANSLATED_LENGTH &&
@@ -200,22 +223,28 @@ function checkDictionary(file: string, name: string, dictionary: Dictionary) {
 const files = readdirSync(join(ROOT, 'src'), { recursive: true, encoding: 'utf8' }).filter((file) =>
   TEXT_FILE.test(file)
 );
+
 for (const file of files) {
   if (only && !file.includes(only)) {
     continue;
   }
+
   const module: unknown = await import(pathToFileURL(join(ROOT, 'src', file)).href);
+
   if (!isObject(module)) {
     throw new Error(`Invalid message module in ${file}`);
   }
+
   for (const [name, value] of Object.entries(module)) {
     if (!isObject(value) || !('en' in value)) {
       continue;
     }
+
     if (!isDictionary(value)) {
       report(`${file} ${name}`, 'invalid dictionary');
       continue;
     }
+
     checkDictionary(file, name, value);
   }
 }
@@ -223,19 +252,23 @@ for (const file of files) {
 if (!only || only.includes('news')) {
   const { NEWS } = await import('@/pages/news/model/news');
   let previous = '9999-99-99';
+
   for (const day of NEWS) {
     if (day.date >= previous) {
       report(`news.ts ${day.date}`, `not newest first (after ${previous})`);
     }
+
     previous = day.date;
     day.items.forEach((item, index) => {
       for (const language of LANGUAGES) {
         const text = item.text[language];
         const where = `news.ts ${day.date}#${index}.${language}`;
+
         if (!text) {
           report(where, 'missing');
         } else {
           checkText(where, language, text);
+
           if (language !== 'en' && text === item.text.en) {
             report(where, 'same as English', text);
           }

@@ -43,7 +43,9 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
       if (!isObject(raw) || typeof raw.at !== 'number') {
         return null;
       }
+
       const items = normalizePhotoItems(raw.items);
+
       return items.length ? { at: raw.at, items } : null;
     })
   );
@@ -56,11 +58,13 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
   const previewUrls = useRef<string[]>([]);
   // counts the readings, so one replaced by a newer reading (or by leaving the page) stops
   const reading = useRef(0);
+
   const showPreviews = (files: File[]) => {
     previewUrls.current.forEach((url) => URL.revokeObjectURL(url));
     previewUrls.current = files.map((file) => URL.createObjectURL(file));
     setPreviews(previewUrls.current);
   };
+
   useEffect(
     () => () => {
       reading.current += 1;
@@ -77,28 +81,36 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
     const found: PhotoItem[][] = [kept];
     const missed: File[] = [];
     let reason = '';
+
     for (const [index, file] of files.entries()) {
       setProgress({ current: index + 1, total: files.length });
+
       try {
         found.push(normalizePhoto(await api.photo(await shrinkImage(file, MAX_SIDE))));
       } catch (failure) {
         missed.push(file);
+
         if (failure instanceof ApiError) {
           reason = failure.message;
         }
       }
+
       if (current !== reading.current) {
         return;
       }
     }
+
     setProgress(null);
     const items = mergePhotoItems(found);
+
     if (items.length || !missed.length) {
       const next = { items, at: Date.now() };
       save(LAST_KEY, next);
       setScan(next);
     }
+
     setFailed(missed);
+
     // read at the moment of failure, so a new interface language is used
     if (missed.length) {
       setError(reason || translator(paper).t('somePhotosFailed', { count: missed.length }));
@@ -121,8 +133,10 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
               onFiles={(files) => {
                 if (files.length > MAX_PHOTOS) {
                   setError(t('tooManyPhotos', { count: MAX_PHOTOS }));
+
                   return;
                 }
+
                 showPreviews(files);
                 void read(files, []);
               }}

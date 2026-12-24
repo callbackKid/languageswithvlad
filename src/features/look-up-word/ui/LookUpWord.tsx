@@ -14,15 +14,18 @@ const LookUpWord: FC = () => {
   const [typed, setTyped] = useState('');
   const [chosen, setChosen] = useState<Language | null>(null);
   const field = useRef<HTMLInputElement>(null);
+
   // a language dropped in Settings gives way to the first one learned
   const language = chosen && studying.includes(chosen) ? chosen : (studying[0] ?? 'fr');
   const word = cleanSelection(typed);
 
   const submit = (event: SubmitEvent) => {
     event.preventDefault();
+
     if (!word || !field.current) {
       return;
     }
+
     lookUp({
       text: word,
       // no sentence around it: the word itself is all Claude has to go on

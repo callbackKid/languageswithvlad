@@ -68,38 +68,48 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
   // Only load banks for tests that already have saved progress or results on this device.
   useEffect(() => {
     const storedKinds = TEST_KINDS.filter(hasStoredTest);
+
     if (!storedKinds.length) {
       return;
     }
+
     let alive = true;
     void Promise.all(storedKinds.map(async (kind) => [kind, await loadBank(kind)] as const)).then(
       (loaded) => {
         if (!alive) {
           return;
         }
+
         setBanks((previous) => {
           const next = { ...previous };
+
           for (const [kind, bank] of loaded) {
             next[kind] = bank;
           }
+
           return next;
         });
         setResults((previous) => {
           const next = { ...previous };
+
           for (const [kind, bank] of loaded) {
             next[kind] = loadTestResult(kind, bank);
           }
+
           return next;
         });
         setDrafts((previous) => {
           const next = { ...previous };
+
           for (const [kind, bank] of loaded) {
             next[kind] = loadTestDraft(kind, bank);
           }
+
           return next;
         });
       }
     );
+
     return () => {
       alive = false;
     };
@@ -107,25 +117,32 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
 
   const evaluations = useMemo<Record<TestKind, TestEvaluation | null>>(() => {
     const next = emptyRecord<TestEvaluation>();
+
     for (const kind of TEST_KINDS) {
       const result = results[kind];
       const bank = banks[kind];
+
       if (result && bank) {
         next[kind] = evaluateTest(kind, bank, result.answers);
       }
     }
+
     return next;
   }, [banks, results]);
 
   const ensureBank = async (kind: TestKind): Promise<readonly TestQuestion[]> => {
     const existing = banks[kind];
+
     if (existing) {
       return existing;
     }
+
     setLoadingKind(kind);
+
     try {
       const loaded = await loadBank(kind);
       setBanks((previous) => ({ ...previous, [kind]: loaded }));
+
       return loaded;
     } finally {
       setLoadingKind((current) => (current === kind ? null : current));
@@ -149,8 +166,10 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
   const resume = async (kind: TestKind) => {
     if (!drafts[kind]) {
       await startFresh(kind);
+
       return;
     }
+
     await ensureBank(kind);
     setView({ screen: 'running', kind });
   };
@@ -162,9 +181,11 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
     advance: boolean
   ) => {
     const current = drafts[kind];
+
     if (!current) {
       return;
     }
+
     const nextIndex = advance
       ? Math.min(current.index + 1, current.items.length - 1)
       : current.index;
@@ -179,9 +200,11 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
 
   const navigateRunner = (kind: TestKind, nextIndex: number) => {
     const current = drafts[kind];
+
     if (!current) {
       return;
     }
+
     const bounded = Math.max(0, Math.min(nextIndex, current.items.length - 1));
     const updated: TestDraft = { ...current, index: bounded };
     saveTestDraft(updated);
@@ -190,9 +213,11 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
 
   const finishTest = (kind: TestKind) => {
     const current = drafts[kind];
+
     if (!current) {
       return;
     }
+
     const saved: SavedTestResult = {
       kind,
       completedAt: Date.now(),
@@ -206,6 +231,7 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
   };
 
   let body;
+
   if (view.screen === 'running') {
     const activeDraft = drafts[view.kind];
     const activeBank = banks[view.kind];

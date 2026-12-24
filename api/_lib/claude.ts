@@ -47,6 +47,7 @@ const asTokenCount = (value: unknown) =>
 
 const asUsage = (data: Record<string, unknown>) => {
   const usage = asFields(data.usage);
+
   return {
     stopReason: typeof data.stop_reason === 'string' ? data.stop_reason : undefined,
     inputTokens: asTokenCount(usage.input_tokens),
@@ -59,11 +60,14 @@ const asUsage = (data: Record<string, unknown>) => {
 // Respects Retry-After seconds when present; falls back to exponential backoff with small jitter.
 const retryDelayMs = (attempt: number, retryAfterHeader: string | null): number => {
   const seconds = retryAfterHeader ? Number(retryAfterHeader) : Number.NaN;
+
   if (Number.isFinite(seconds) && seconds > 0) {
     return Math.min(MAX_RETRY_DELAY_MS, Math.round(seconds * 1000));
   }
+
   const exponential = RETRY_BASE_DELAY_MS * 2 ** attempt;
   const jitter = Math.floor(Math.random() * RETRY_JITTER_MS);
+
   return Math.min(MAX_RETRY_DELAY_MS, exponential + jitter);
 };
 
@@ -74,15 +78,19 @@ const sleep = (ms: number): Promise<void> =>
 
 const rememberKey = (key: string): boolean => {
   const seen = recentKeys.has(key);
+
   if (!seen) {
     if (recentKeys.size >= MAX_CACHE) {
       const first = recentKeys.values().next();
+
       if (!first.done) {
         recentKeys.delete(first.value);
       }
     }
+
     recentKeys.add(key);
   }
+
   return seen;
 };
 
@@ -147,6 +155,7 @@ export const claudeJSON = async (
     if (process.env.CLAUDE_METRICS !== '1') {
       return;
     }
+
     process.stdout.write(
       `${JSON.stringify({
         event: 'claude_request',
@@ -165,15 +174,18 @@ export const claudeJSON = async (
 
   if (useCache && cache.has(key)) {
     report('cache_hit', { duplicate: true });
+
     return cache.get(key);
   }
 
   if (useCache) {
     const shared = inflight.get(key);
+
     if (shared) {
       try {
         const value = await shared;
         report('coalesced', { duplicate: true });
+
         return value;
       } catch (error: unknown) {
         report('coalesced_error', { duplicate: true });
@@ -183,6 +195,7 @@ export const claudeJSON = async (
   }
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
+
   if (!apiKey) {
     throw new ClaudeError(500, 'claude_off');
   }
@@ -198,9 +211,11 @@ export const claudeJSON = async (
       },
     ],
   };
+
   if (system) {
     requestBody.system = [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }];
   }
+
   if (schema) {
     requestBody.tools = [
       {
@@ -211,6 +226,7 @@ export const claudeJSON = async (
     ];
     requestBody.tool_choice = { type: 'tool', name: STRUCTURED_TOOL_NAME };
   }
+
   const serializedBody = JSON.stringify(requestBody);
   const deadline = performance.now() + timeoutMs;
 
@@ -232,16 +248,21 @@ export const claudeJSON = async (
           console.warn('Claude API timeout', timeoutMs);
           throw new ClaudeError(504, 'claude_busy');
         }
+
         report('transport_error', { duplicate });
         throw new ClaudeError(502, 'claude_failed');
       });
+
       if (apiResponse.ok || !isRetryableStatus(apiResponse.status) || attempt >= MAX_RETRIES) {
         return apiResponse;
       }
+
       const delay = retryDelayMs(attempt, apiResponse.headers.get('retry-after'));
+
       if (performance.now() + delay + MIN_TIMEOUT_MS >= deadline) {
         return apiResponse;
       }
+
       // release the underlying socket before waiting to retry
       await apiResponse.body?.cancel().catch(() => {});
       await sleep(delay);
@@ -250,14 +271,18 @@ export const claudeJSON = async (
 
   const runUpstream = async (): Promise<unknown> => {
     const apiResponse = await fetchWithRetries();
+
     if (!apiResponse.ok) {
       report('http_error', { duplicate, status: apiResponse.status });
       console.error('Claude API error', apiResponse.status);
+
       if (isRetryableStatus(apiResponse.status)) {
         throw new ClaudeError(503, 'claude_busy');
       }
+
       throw new ClaudeError(502, 'claude_failed');
     }
+
     const data = asFields(
       await apiResponse.json().catch((error: unknown) => {
         if (isTimeoutError(error)) {
@@ -265,6 +290,7 @@ export const claudeJSON = async (
           console.warn('Claude API body timeout', timeoutMs);
           throw new ClaudeError(504, 'claude_busy');
         }
+
         report('unreadable', { duplicate, status: apiResponse.status });
         throw new ClaudeError(502, 'claude_unreadable');
       })
@@ -279,6 +305,7 @@ export const claudeJSON = async (
       .map((block) => (typeof block.text === 'string' ? block.text : ''))
       .join('\n');
     const value = toolBlock ? toolBlock.input : extractJSON(text);
+
     if (value === undefined) {
       report('unreadable', { duplicate }, usage);
       // an answer cut off at max_tokens (thinking counts towards it) ends mid-JSON: say so in the log
@@ -289,23 +316,29 @@ export const claudeJSON = async (
     if (useCache) {
       if (cache.size >= MAX_CACHE) {
         const oldest = cache.keys().next();
+
         if (!oldest.done) {
           cache.delete(oldest.value);
         }
       }
+
       cache.set(key, value);
     }
+
     report('ok', { duplicate }, usage);
+
     return value;
   };
 
   if (!useCache) {
     return runUpstream();
   }
+
   const request = runUpstream().finally(() => {
     inflight.delete(key);
   });
   inflight.set(key, request);
+
   return request;
 };
 
@@ -314,14 +347,18 @@ export const extractJSON = (text: string): unknown => {
   const trimmed = text.trim();
   const tries = [trimmed];
   const fence = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/);
+
   if (fence?.[1]) {
     tries.push(fence[1]);
   }
+
   const first = trimmed.search(/[[{]/);
   const last = Math.max(trimmed.lastIndexOf('}'), trimmed.lastIndexOf(']'));
+
   if (first >= 0 && last > first) {
     tries.push(trimmed.slice(first, last + 1));
   }
+
   for (const candidate of tries) {
     try {
       return JSON.parse(candidate);
@@ -329,5 +366,6 @@ export const extractJSON = (text: string): unknown => {
       // next
     }
   }
+
   return undefined;
 };

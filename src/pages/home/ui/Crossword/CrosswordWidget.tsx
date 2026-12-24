@@ -50,28 +50,37 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
 
   const handleChange = (row: number, col: number, value: string) => {
     const letters = toCrosswordLetters(value);
+
     if (value && !letters) {
       return;
     }
+
     const step = getStep();
+
     if (!letters) {
       edit(row, col, '');
+
       return;
     }
+
     const nextTyped = { ...typed };
     let targetRow = row;
     let targetCol = col;
+
     for (const letter of letters) {
       if (!hasLetter(targetRow, targetCol)) {
         break;
       }
+
       nextTyped[cellKey(targetRow, targetCol)] = letter;
       targetRow += step.row;
       targetCol += step.col;
     }
+
     setTyped(nextTyped);
     setIsChecked(false);
     setIsRevealed(false);
+
     if (hasLetter(targetRow, targetCol)) {
       focusCell(targetRow, targetCol);
     }
@@ -85,14 +94,17 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
       ArrowUp: [-1, 0],
     };
     const arrow = arrows[event.key];
+
     if (arrow) {
       event.preventDefault();
       direction.current = arrow[0] === 0 ? 'across' : 'down';
+
       if (hasLetter(row + arrow[0], col + arrow[1])) {
         focusCell(row + arrow[0], col + arrow[1]);
       }
     } else if (event.key === 'Backspace' && !typed[cellKey(row, col)]) {
       const step = getStep();
+
       if (hasLetter(row - step.row, col - step.col)) {
         event.preventDefault();
         edit(row - step.row, col - step.col, '');
@@ -105,6 +117,7 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
   const handleFocus = (row: number, col: number) => {
     const canAcross = hasLetter(row, col - 1) || hasLetter(row, col + 1);
     const canDown = hasLetter(row - 1, col) || hasLetter(row + 1, col);
+
     if (direction.current === 'across' && !canAcross) {
       direction.current = 'down';
     } else if (direction.current === 'down' && !canDown) {
@@ -144,10 +157,13 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
       if (letter == null) {
         return;
       }
+
       const entered = typed[cellKey(row, col)] ?? '';
+
       if (entered !== letter) {
         isSolved = false;
       }
+
       if (entered && entered !== letter) {
         wrongCount += 1;
       }
@@ -172,19 +188,23 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
           {puzzle.cells.flatMap((cells, row) =>
             cells.map((letter, col) => {
               const key = cellKey(row, col);
+
               if (letter == null) {
                 return <span key={key} className={styles.blank} />;
               }
+
               const entered = typed[key] ?? '';
               const number = numberAt(row, col);
               const isRight = isChecked && entered !== '' && entered === letter;
               const isWrong = isChecked && entered !== '' && entered !== letter;
               let state = '';
+
               if (isRight) {
                 state = styles.ok ?? '';
               } else if (isWrong) {
                 state = styles.bad ?? '';
               }
+
               return (
                 <div key={key} className={[styles.cell, state].join(' ')}>
                   {number != null && (
@@ -221,6 +241,7 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
         <div className={styles.clues}>
           {clueLists.map((list) => {
             const entries = puzzle.entries.filter((entry) => entry.direction === list.direction);
+
             return entries.length > 0 ? (
               <div key={list.direction}>
                 <h3>{list.title}</h3>

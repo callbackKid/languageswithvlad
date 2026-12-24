@@ -13,5 +13,6 @@ export const asTexts = (value: unknown): string[] => asArray(value).map(asText).
 
 export const asObjectText = (raw: unknown) => {
   const object = asObject(raw);
+
   return { title: asText(object.title), text: asText(object.text) };
 };

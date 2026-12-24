@@ -88,10 +88,12 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
 
   const serverUrl = server?.url ?? '';
   const serverKey = server?.key ?? '';
+
   useEffect(() => {
     if (!isCanvasReady) {
       return;
     }
+
     const controller = new AbortController();
     const { signal } = controller;
     const pointers = collaborators.current;
@@ -100,10 +102,13 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
       if (!connection) {
         return;
       }
+
       if (signal.aborted) {
         connection.close();
+
         return;
       }
+
       connectionRef.current = connection;
       setIsCollaborating(true);
       const delivery = createBoardDelivery({
@@ -114,17 +119,21 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
       deliveryRef.current = delivery;
       connection.on('elements', (payload) => {
         const instance = api.current;
+
         if (!instance) {
           return;
         }
+
         // Live reconciliation requires an ordering index, unlike restoring a saved scene.
         const remote = asSharedElements(payload.elements).filter(
           (element): element is RemoteElement =>
             typeof element.index === 'string' && element.index.length > 0
         );
+
         if (!remote.length) {
           return;
         }
+
         delivery.noteRemoteElements(remote);
         instance.updateScene({
           elements: reconcileElements(
@@ -138,9 +147,11 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
       });
       connection.on('files', (payload) => {
         const files = asSharedFiles(payload.files);
+
         if (!files.length) {
           return;
         }
+
         delivery.noteRemoteFiles(files);
         api.current?.addFiles(files);
       });
@@ -151,9 +162,11 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
       connection.on('pointer', (payload) => {
         const instance = api.current;
         const { from } = payload;
+
         if (!instance || !isSocketId(from)) {
           return;
         }
+
         const pointer = asPointer(payload.pointer);
         pointers.set(from, {
           ...(pointer && { pointer }),
@@ -167,25 +180,30 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
         if (signal.aborted) {
           return;
         }
+
         onPeers(peers);
         // the pointers of people who left disappear
         const here = new Set<string>(peers.map((peer) => peer.id));
+
         for (const id of pointers.keys()) {
           if (!here.has(id)) {
             pointers.delete(id);
           }
         }
+
         api.current?.updateScene({ collaborators: new Map(pointers) });
       });
       connection.onStatus((status) => {
         if (signal.aborted) {
           return;
         }
+
         if (status === 'offline') {
           pointers.clear();
           api.current?.updateScene({ collaborators: new Map() });
           onPeers([]);
         }
+
         delivery.handleStatus(status);
       });
       connection.start();
@@ -209,6 +227,7 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
         if (signal.aborted) {
           return;
         }
+
         stop();
         onPeers([]);
       });
@@ -232,9 +251,11 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
         onReady({
           picture: async () => {
             const elements = instance.getSceneElements();
+
             if (!elements.length) {
               return null;
             }
+
             return exportToBlob({
               elements,
               appState: { ...instance.getAppState(), exportBackground: true },
@@ -265,17 +286,21 @@ const BoardCanvas: FC<BoardCanvasProps> = ({
       onPointerUpdate={({ pointer, button }) => {
         const now = Date.now();
         const delivery = deliveryRef.current;
+
         if (!delivery || now - lastPointer.current < POINTER_EVERY) {
           return;
         }
+
         lastPointer.current = now;
         delivery.sendPointer(pointer, button, name);
       }}
       onChange={(elements, _appState, files: BinaryFiles) => {
         scheduleSave(elements, files);
+
         if (!deliveryRef.current || sendTimer.current) {
           return;
         }
+
         sendTimer.current = window.setTimeout(() => {
           sendTimer.current = undefined;
           void deliveryRef.current?.sendChanges();

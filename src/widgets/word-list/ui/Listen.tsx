@@ -37,6 +37,7 @@ const Listen: FC<ListenProps> = ({ words, onClose }) => {
     if (!word || isPaused) {
       return;
     }
+
     let alive = true;
     let timer = 0;
     const read =
@@ -52,6 +53,7 @@ const Listen: FC<ListenProps> = ({ words, onClose }) => {
         if (!alive) {
           return;
         }
+
         if (phase === 'word' && word.ru) {
           setPhase('translation');
         } else {
@@ -59,6 +61,7 @@ const Listen: FC<ListenProps> = ({ words, onClose }) => {
           setIndex((previous) => previous + 1);
         }
       });
+
     return () => {
       alive = false;
       window.clearTimeout(timer);
@@ -70,16 +73,19 @@ const Listen: FC<ListenProps> = ({ words, onClose }) => {
     setIndex(position);
     setPhase('word');
   };
+
   const toggleShuffle = () => {
     const shuffled = !isShuffled;
     setShuffled(shuffled);
     setOrder(shuffled ? shuffle(words) : words);
     goTo(0);
   };
+
   const choosePause = (chosen: ListenPause) => {
     setPause(chosen);
     saveListenPause(chosen);
   };
+
   const listenAgain = () => {
     unlockSpeech();
     setPaused(false);
@@ -110,6 +116,7 @@ const Listen: FC<ListenProps> = ({ words, onClose }) => {
   );
 
   const head = <ExerciseHead title={t('listen')} onClose={onClose} />;
+
   if (!word) {
     return (
       <div className="ex listen">
@@ -144,6 +151,7 @@ const Listen: FC<ListenProps> = ({ words, onClose }) => {
             if (isPaused) {
               unlockSpeech();
             }
+
             setPaused((previous) => !previous);
           }}
         >

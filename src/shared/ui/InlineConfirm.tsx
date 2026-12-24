@@ -28,7 +28,9 @@ const InlineConfirm: FC<InlineConfirmProps> = ({ question, yesLabel, onYes, onNo
         onNo();
       }
     };
+
     document.addEventListener('keydown', onKey);
+
     return () => document.removeEventListener('keydown', onKey);
   }, [onNo]);
 

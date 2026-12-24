@@ -7,15 +7,19 @@ const COLLATOR = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
 
 const compareText = (first, second) => {
   const insensitive = COLLATOR.compare(first, second);
+
   if (insensitive !== 0) {
     return insensitive;
   }
+
   if (first < second) {
     return -1;
   }
+
   if (first > second) {
     return 1;
   }
+
   return 0;
 };
 
@@ -23,12 +27,15 @@ const parentDepth = (source) => {
   if (source === '..') {
     return 1;
   }
+
   let depth = 0;
   let rest = source;
+
   while (rest.startsWith('../')) {
     depth += 1;
     rest = rest.slice(3);
   }
+
   return depth;
 };
 
@@ -36,24 +43,30 @@ const stripRelativePrefix = (source) => {
   if (source === '.' || source === '..') {
     return '';
   }
+
   return source.replace(/^(?:\.\.\/)+|^\.\//, '');
 };
 
 const compareSources = (first, second) => {
   const firstRelative = first.startsWith('.');
   const secondRelative = second.startsWith('.');
+
   if (firstRelative && secondRelative) {
     const depthDifference = parentDepth(second) - parentDepth(first);
+
     if (depthDifference !== 0) {
       return depthDifference;
     }
+
     return compareText(stripRelativePrefix(first), stripRelativePrefix(second));
   }
+
   return compareText(first, second);
 };
 
 const specifierName = (specifier) => {
   const target = specifier.type === 'ImportSpecifier' ? specifier.imported : specifier.local;
+
   return target.type === 'Identifier' ? target.name : String(target.value);
 };
 
@@ -66,9 +79,11 @@ const specifierRank = (node, specifier, name) => {
   ) {
     return 0;
   }
+
   if (CONSTANT_NAME.test(name)) {
     return 1;
   }
+
   return 2;
 };
 
@@ -90,12 +105,14 @@ const printWithSortedSpecifiers = (node, sourceCode) => {
     specifiers[specifiers.length - 1],
     (token) => token.type === 'Punctuator' && token.value === '}'
   );
+
   if (!openBrace || !closeBrace || sourceCode.commentsExistBetween(openBrace, closeBrace)) {
     return sourceCode.getText(node);
   }
 
   const ranked = specifiers.map((specifier, index) => {
     const name = specifierName(specifier);
+
     return {
       index,
       name,
@@ -108,15 +125,20 @@ const printWithSortedSpecifiers = (node, sourceCode) => {
     if (first.rank !== second.rank) {
       return first.rank - second.rank;
     }
+
     const nameOrder = compareText(first.name, second.name);
+
     if (nameOrder !== 0) {
       return nameOrder;
     }
+
     const textOrder = compareText(first.text, second.text);
+
     return textOrder !== 0 ? textOrder : first.index - second.index;
   });
 
   const alreadySorted = sorted.every((item, index) => item.index === index);
+
   if (alreadySorted) {
     return sourceCode.getText(node);
   }
@@ -127,6 +149,7 @@ const printWithSortedSpecifiers = (node, sourceCode) => {
 
   if (openBrace.loc.start.line === closeBrace.loc.end.line) {
     const inner = sorted.map((item) => item.text).join(', ');
+
     return `${prefix}{ ${inner} }${suffix}`;
   }
 
@@ -140,31 +163,39 @@ const printWithSortedSpecifiers = (node, sourceCode) => {
     tokenBeforeClose?.type === 'Punctuator' && tokenBeforeClose.value === ',' ? ',' : '';
 
   const body = sorted.map((item) => `${itemIndent}${item.text}`).join(',\n');
+
   return `${prefix}{\n${body}${trailingComma}\n${closingIndent}}${suffix}`;
 };
 
 const importGroupOf = (node, sourceCode) => {
   const fromToken = sourceCode.getTokenBefore(node.source);
   const isSideEffect = node.specifiers.length === 0 && fromToken?.value !== 'from';
+
   if (isSideEffect) {
     return 0;
   }
+
   const source = String(node.source.value);
+
   if (source.startsWith('node:')) {
     return 1;
   }
+
   if (/^@?[a-zA-Z0-9_]/.test(source) && !source.startsWith('@/')) {
     return 2;
   }
+
   if (!source.startsWith('.')) {
     return 3;
   }
+
   return 4;
 };
 
 const extractChunks = (statements, predicate) => {
   const chunks = [];
   let current = [];
+
   for (const statement of statements) {
     if (predicate(statement)) {
       current.push(statement);
@@ -173,9 +204,11 @@ const extractChunks = (statements, predicate) => {
       current = [];
     }
   }
+
   if (current.length > 0) {
     chunks.push(current);
   }
+
   return chunks;
 };
 
@@ -240,15 +273,18 @@ const importsRule = {
   },
   create: (context) => {
     const sourceCode = context.sourceCode;
+
     return {
       Program: (program) => {
         const chunks = extractChunks(
           program.body,
           (statement) => statement.type === 'ImportDeclaration'
         );
+
         for (const chunk of chunks) {
           const items = chunk.map((node, index) => {
             const previousEndLine = index === 0 ? 0 : chunk[index - 1].loc.end.line;
+
             return {
               ...buildChunkItem(node, index, previousEndLine, sourceCode),
               group: importGroupOf(node, sourceCode),
@@ -256,16 +292,20 @@ const importsRule = {
           });
 
           const groups = [[], [], [], [], []];
+
           for (const item of items) {
             groups[item.group].push(item);
           }
+
           // keep side-effect imports (group 0) in their original order
           for (let groupIndex = 1; groupIndex < groups.length; groupIndex += 1) {
             groups[groupIndex].sort((first, second) => {
               const sourceOrder = compareSources(first.source, second.source);
+
               if (sourceOrder !== 0) {
                 return sourceOrder;
               }
+
               return first.index - second.index;
             });
           }
@@ -292,19 +332,24 @@ const exportsRule = {
   },
   create: (context) => {
     const sourceCode = context.sourceCode;
+
     return {
       Program: (program) => {
         const chunks = extractChunks(program.body, isReExport);
+
         for (const chunk of chunks) {
           const items = chunk.map((node, index) => {
             const previousEndLine = index === 0 ? 0 : chunk[index - 1].loc.end.line;
+
             return buildChunkItem(node, index, previousEndLine, sourceCode);
           });
           const sorted = [...items].sort((first, second) => {
             const sourceOrder = compareSources(first.source, second.source);
+
             if (sourceOrder !== 0) {
               return sourceOrder;
             }
+
             return first.index - second.index;
           });
           reportChunk(context, items, [sorted], 'sort');
@@ -319,6 +364,7 @@ const exportsRule = {
           ) {
             const original = sourceCode.getText(statement);
             const sorted = printWithSortedSpecifiers(statement, sourceCode);
+
             if (original !== sorted) {
               context.report({
                 node: statement,

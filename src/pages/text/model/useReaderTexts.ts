@@ -24,6 +24,7 @@ export type Busy = 'idle' | 'loading' | 'error';
 
 const firstWords = (text: string) => {
   const line = text.trim().split('\n')[0] ?? '';
+
   return line.length > 60 ? line.slice(0, 57).trimEnd() + '…' : line;
 };
 
@@ -54,9 +55,11 @@ export const useReaderTexts = () => {
         event instanceof CustomEvent ? event.detail : null
       );
       const card = normalizeWordCard(rawCard, '');
+
       if (typeof source !== 'string' || !source.startsWith(WORD_SOURCE) || !card) {
         return;
       }
+
       const textId = source.slice(WORD_SOURCE.length);
       setTexts((previous) =>
         previous.map((entry) =>
@@ -73,7 +76,9 @@ export const useReaderTexts = () => {
         )
       );
     };
+
     window.addEventListener(CARD_EVENT, onCard);
+
     return () => window.removeEventListener(CARD_EVENT, onCard);
   }, []);
 
@@ -95,13 +100,17 @@ export const useReaderTexts = () => {
 
   const addText = () => {
     const text = draft.trim();
+
     if (!text) {
       return;
     }
+
     if (text.length > MAX_TEXT_LENGTH) {
       setError(translator(reader).t('tooLong', { count: MAX_TEXT_LENGTH }));
+
       return;
     }
+
     const entry: ReaderText = {
       id: Date.now().toString(36),
       title: firstWords(text),
@@ -116,9 +125,11 @@ export const useReaderTexts = () => {
 
   const removeCurrent = () => {
     setDeleting(null);
+
     if (!current) {
       return;
     }
+
     const next = texts.filter((entry) => entry.id !== current.id);
     setTexts(next);
     open(next[0]?.id ?? null);
@@ -128,9 +139,11 @@ export const useReaderTexts = () => {
     if (!current) {
       return;
     }
+
     const version = viewVersion.current;
     setTranslating('loading');
     setError('');
+
     try {
       const translated = normalizeTranslation(await api.translate(current.text));
       // the text's language, known from now on if nothing told it before (its lang, its 🔊)
@@ -138,15 +151,18 @@ export const useReaderTexts = () => {
         translation: translated.paragraphs,
         ...(!entry.language && translated.language && { language: translated.language }),
       }));
+
       if (version !== viewVersion.current) {
         return;
       }
+
       setShowTranslation(true);
       setTranslating('idle');
     } catch (problem) {
       if (version !== viewVersion.current) {
         return;
       }
+
       setTranslating('error');
       failure(problem, 'translateFailed');
     }
@@ -156,9 +172,11 @@ export const useReaderTexts = () => {
     if (!current) {
       return;
     }
+
     const version = viewVersion.current;
     setStudying('loading');
     setError('');
+
     try {
       const result = normalizeStudy(await api.study(current.text, getSettings().levels));
       patch(current.id, (entry) => ({
@@ -166,14 +184,17 @@ export const useReaderTexts = () => {
         language: result.language,
         title: result.study.title || entry.title,
       }));
+
       if (version !== viewVersion.current) {
         return;
       }
+
       setStudying('idle');
     } catch (problem) {
       if (version !== viewVersion.current) {
         return;
       }
+
       setStudying('error');
       failure(problem, 'studyFailed');
     }

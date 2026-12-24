@@ -9,10 +9,13 @@ export const normalizeReaderText = (raw: unknown): ReaderText | null => {
   const data = asObject(raw);
   const id = asText(data.id);
   const text = typeof data.text === 'string' ? data.text : '';
+
   if (!id || !text.trim()) {
     return null;
   }
+
   let study: TextStudy | undefined;
+
   try {
     study =
       data.study === undefined
@@ -24,7 +27,9 @@ export const normalizeReaderText = (raw: unknown): ReaderText | null => {
   } catch {
     // a study with nothing in it is made again on request
   }
+
   const translation = asTexts(data.translation);
+
   return {
     id,
     title: asText(data.title),
@@ -47,9 +52,11 @@ export const normalizeTranslation = (
 } => {
   const data = asObject(raw);
   const paragraphs = asTexts(data.paragraphs);
+
   if (!paragraphs.length) {
     throw new Error('empty');
   }
+
   return { paragraphs, language: LANGUAGES.find((code) => code === data.language) ?? null };
 };
 
@@ -64,6 +71,7 @@ export const normalizeStudy = (
     .map(asObject)
     .map((word) => {
       const sense = asText(word.sense).toLowerCase();
+
       return {
         fr: asText(word.fr),
         ru: asText(word.ru),
@@ -76,10 +84,13 @@ export const normalizeStudy = (
     })
     .filter((word) => {
       const key = word.fr.toLowerCase();
+
       if (!key || !word.ru || seen.has(key)) {
         return false;
       }
+
       seen.add(key);
+
       return true;
     });
   const questions = asArray(data.questions)
@@ -95,8 +106,10 @@ export const normalizeStudy = (
       why: asText(item.why),
     }))
     .filter((item) => item.text);
+
   if (!words.length && !questions.length && !statements.length) {
     throw new Error('empty');
   }
+
   return { language, study: { title: asText(data.title), words, questions, statements } };
 };

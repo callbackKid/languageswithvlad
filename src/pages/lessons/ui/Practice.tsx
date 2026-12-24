@@ -21,12 +21,15 @@ type PracticeProps = {
 const Practice: FC<PracticeProps> = ({ bank, hasClaude }) => {
   const { t } = useTranslation(pages);
   const appText = useTranslation(app);
+
   const uiLanguage = appText.language;
+
   // null means every lesson, including ones still being prepared
   const [selectedLessons, setSelectedLessons] = useState<Set<string> | null>(null);
   const [tab, setTab] = useState<'words' | 'verbs'>('words');
 
   const { words: allWords, verbs: allVerbs, pairs, selectVocabulary } = bank;
+
   const analysis = useMemo((): Analysis => {
     const { words, verbs } = selectedLessons
       ? selectVocabulary(selectedLessons)
@@ -41,13 +44,18 @@ const Practice: FC<PracticeProps> = ({ bank, hasClaude }) => {
       ) {
         return false;
       }
+
       const key = [normalizeWordText(pair.a), normalizeWordText(pair.b)].sort().join('\0');
+
       if (seenPairs.has(key)) {
         return false;
       }
+
       seenPairs.add(key);
+
       return true;
     });
+
     return {
       // lessons can mix languages; each word also carries its own
       language: words[0]?.language ?? 'fr',
@@ -58,16 +66,19 @@ const Practice: FC<PracticeProps> = ({ bank, hasClaude }) => {
       verbs,
     };
   }, [allWords, allVerbs, pairs, selectVocabulary, selectedLessons, hasClaude]);
+
   const { words } = analysis;
   const ready = bank.lessons.filter((lesson) => lesson.ready);
   const toggle = (key: string) =>
     setSelectedLessons((previous) => {
       const updated = new Set(previous ?? ready.map((lesson) => lesson.key));
+
       if (updated.has(key)) {
         updated.delete(key);
       } else {
         updated.add(key);
       }
+
       return updated.size === ready.length ? null : updated;
     });
   // a new selection starts the word list and verb list afresh

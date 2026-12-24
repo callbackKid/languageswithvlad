@@ -8,6 +8,7 @@ import globals from 'globals';
 import typescript from 'typescript-eslint';
 
 import { importSortPlugin } from './build-tools/importSort.mjs';
+import { statementPaddingPlugin } from './build-tools/statementPadding.mjs';
 
 const projectFiles = ['src/**/*.{ts,tsx}', 'api/**/*.ts'];
 const toolFiles = ['vite.config.ts', 'build-tools/**/*.ts', '.agents/skills/**/*.ts'];
@@ -106,11 +107,13 @@ export default [
     },
   },
   {
-    plugins: { 'import-sort': importSortPlugin },
+    plugins: { 'import-sort': importSortPlugin, 'statement-padding': statementPaddingPlugin },
     rules: {
       // imports & exports: grouped automatically, specifiers ordered types -> CONSTANTS -> functions
       'import-sort/imports': 'error',
       'import-sort/exports': 'error',
+      // blank lines between hooks and other code, around block statements, and before return
+      'statement-padding/padding': 'error',
       // types are imported as types, so they never reach the bundle
       '@typescript-eslint/consistent-type-imports': [
         'error',

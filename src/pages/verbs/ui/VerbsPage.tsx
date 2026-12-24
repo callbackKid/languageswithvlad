@@ -14,6 +14,7 @@ const VerbsPage: FC = () => {
   const { t } = useTranslation(app);
   const settings = useSettings();
   const path = usePath();
+
   const title = t('section.verbs');
   const segments = path.split('/').filter(Boolean);
   const slug = segments[0] === VERBS_PATH.slice(1) ? segments[1] : undefined;
@@ -36,6 +37,7 @@ const VerbsPage: FC = () => {
         <div className={styles.cards}>
           {FRENCH_VERBS.map((verb) => {
             const verbPath = `${VERBS_PATH}/${verb.slug}`;
+
             return (
               <a
                 key={verb.slug}

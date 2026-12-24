@@ -14,6 +14,7 @@ const EverydayFrench: FC = () => {
   const { t } = useTranslation(app);
   const settings = useSettings();
   const path = usePath();
+
   const title = t('section.everyday-french');
   const activeLesson = findEverydayLesson(path);
 

@@ -12,16 +12,20 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (!(await checkPost(request, response, 'speech', SPEECH_RATE_LIMIT))) {
       return;
     }
+
     const body = asFields(request.body);
     const spoken = text(body.text, MAX_SPEECH_TEXT);
     const language = asSpeechLanguage(body.language);
+
     if (!spoken || !language) {
       return response.status(400).json({ error: 'bad_request' });
     }
+
     const speed = asSpeechSpeed(body.speed);
     const audio = await synthesizeSpeech(spoken, language, speed);
     response.setHeader('Content-Type', 'audio/mpeg');
     response.setHeader('Cache-Control', 'private, max-age=86400');
+
     return response.status(200).send(audio);
   } catch (error) {
     return fail(response, error);

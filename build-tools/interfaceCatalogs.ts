@@ -16,17 +16,21 @@ type Catalog = Record<string, Dictionary>;
 const sourceFiles = (folder: string): string[] =>
   readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     const path = join(folder, entry.name);
+
     if (entry.isDirectory()) {
       return sourceFiles(path);
     }
+
     return entry.isFile() && entry.name.endsWith('.ts') ? [path] : [];
   });
 
 const propertyName = (property: ts.PropertyAssignment) => {
   const { name } = property;
+
   if (ts.isIdentifier(name) || ts.isStringLiteral(name)) {
     return name.text;
   }
+
   throw new Error('Interface catalog keys must be literal names.');
 };
 
@@ -35,6 +39,7 @@ const entriesOf = (object: ts.ObjectLiteralExpression) =>
     if (!ts.isPropertyAssignment(property)) {
       throw new Error('Interface catalogs must use explicit properties.');
     }
+
     return [propertyName(property), property.initializer] as const;
   });
 
@@ -42,6 +47,7 @@ const textOf = (node: ts.Expression) => {
   if (ts.isStringLiteralLike(node)) {
     return node.text;
   }
+
   throw new Error('Interface catalog text must be a string literal.');
 };
 
@@ -49,6 +55,7 @@ const readDictionary = (node: ts.Expression): Dictionary => {
   if (!ts.isObjectLiteralExpression(node)) {
     throw new Error('Expected an interface dictionary.');
   }
+
   return Object.fromEntries(
     entriesOf(node).map(([key, value]) => [
       key,
@@ -72,8 +79,10 @@ export const interfaceCatalogs = (): Plugin => {
       transforms = new Map();
       assetReferences = new Map();
       const sourceRoot = resolve(config.root, 'src');
+
       for (const file of sourceFiles(sourceRoot)) {
         const path = relative(sourceRoot, file).split(sep).join('/');
+
         if (!path.includes('/i18n/') || DEFERRED_CATALOGS.has(path)) {
           continue;
         }
@@ -81,12 +90,15 @@ export const interfaceCatalogs = (): Plugin => {
         const code = readFileSync(file, 'utf8');
         const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true);
         const edits: { start: number; end: number; replacement: string }[] = [];
+
         for (const statement of source.statements) {
           if (!ts.isVariableStatement(statement)) {
             continue;
           }
+
           for (const declaration of statement.declarationList.declarations) {
             const { name, initializer } = declaration;
+
             if (
               !ts.isIdentifier(name) ||
               !initializer ||
@@ -97,18 +109,24 @@ export const interfaceCatalogs = (): Plugin => {
             }
 
             const argument = initializer.arguments[0];
+
             if (!argument || !ts.isObjectLiteralExpression(argument)) {
               throw new Error(`Expected inline interface catalogs in ${path}.`);
             }
+
             const dictionaries = new Map(entriesOf(argument));
             const key = path + ':' + name.text;
+
             for (const [language, catalog] of catalogs) {
               const dictionary = dictionaries.get(language);
+
               if (!dictionary) {
                 throw new Error(`Missing ${language} in ${key}.`);
               }
+
               catalog[key] = readDictionary(dictionary);
             }
+
             edits.push({
               start: initializer.getStart(source),
               end: initializer.end,
@@ -116,9 +134,11 @@ export const interfaceCatalogs = (): Plugin => {
             });
           }
         }
+
         if (config.command !== 'build' || !edits.length) {
           continue;
         }
+
         const transformed = edits
           .reverse()
           .reduce(
@@ -136,6 +156,7 @@ export const interfaceCatalogs = (): Plugin => {
       if (!transforms.size) {
         return;
       }
+
       for (const [language, catalog] of catalogs) {
         const reference = this.emitFile({
           type: 'asset',
@@ -149,25 +170,30 @@ export const interfaceCatalogs = (): Plugin => {
       if (id === VIRTUAL_MODULE) {
         return RESOLVED_MODULE;
       }
+
       return null;
     },
     load(id) {
       if (id !== RESOLVED_MODULE) {
         return null;
       }
+
       const errors = Object.fromEntries(
         [...catalogs].map(([language, catalog]) => {
           const { somethingWrong, tryAgain } =
             catalog['shared/i18n/messages/common.ts:common'] ?? {};
+
           if (typeof somethingWrong !== 'string' || typeof tryAgain !== 'string') {
             throw new Error(`Missing startup recovery text for ${language}.`);
           }
+
           return [language, { somethingWrong, tryAgain }];
         })
       );
       const urls = [...assetReferences].map(
         ([language, reference]) => `${language}: import.meta.ROLLUP_FILE_URL_${reference}`
       );
+
       return `
         const urls = {${urls.join(',')}};
         export const getInterfaceCatalogUrl = language => urls[language];

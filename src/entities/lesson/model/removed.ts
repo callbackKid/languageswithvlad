@@ -28,39 +28,51 @@ const EMPTY: Removed = { words: {}, verbs: {} };
 // Only lists of texts under each lesson are kept: anything else saved there is dropped.
 const asLists = (stored: unknown): Record<string, string[]> => {
   const lists: Record<string, string[]> = {};
+
   if (stored !== null && typeof stored === 'object') {
     for (const [lessonKey, list] of Object.entries(stored)) {
       const texts = Array.isArray(list)
         ? list.filter((item): item is string => typeof item === 'string')
         : [];
+
       if (texts.length) {
         lists[lessonKey] = texts;
       }
     }
   }
+
   return lists;
 };
+
 const asRemoved = (raw: unknown): Removed => {
   const stored = asObject(raw);
+
   return { words: asLists(stored.words), verbs: asLists(stored.verbs) };
 };
+
 const hasEntries = (removed: Removed): boolean =>
   Object.keys(removed.words).length > 0 || Object.keys(removed.verbs).length > 0;
 
 const readRemovedForDoc = (id: string): Removed => {
   const scoped = load(removedKey(id));
+
   if (scoped !== null) {
     return asRemoved(scoped);
   }
+
   // Older versions stored removed items globally under "removed"; migrate once to this document.
   const legacyRaw = load(LEGACY_KEY);
+
   if (legacyRaw === null) {
     return EMPTY;
   }
+
   const legacy = asRemoved(legacyRaw);
+
   if (hasEntries(legacy) && trySave(removedKey(id), legacy)) {
     remove(LEGACY_KEY);
   }
+
   return legacy;
 };
 
@@ -78,6 +90,7 @@ export const setRemovedDoc = (id: string | null) => {
   if (id === docId) {
     return;
   }
+
   stopWatching?.();
   docId = id;
   current = id ? readRemovedForDoc(id) : EMPTY;
@@ -92,17 +105,21 @@ export const setRemovedDoc = (id: string | null) => {
 
 const publish = (next: Removed) => {
   current = next;
+
   if (docId) {
     save(removedKey(docId), next);
   }
+
   notify();
 };
 
 const removeFrom = (kind: RemovedKind, lessonKey: string, key: string) => {
   const list = current[kind][lessonKey] ?? [];
+
   if (list.includes(key)) {
     return;
   }
+
   publish({ ...current, [kind]: { ...current[kind], [lessonKey]: [...list, key] } });
 };
 
@@ -113,9 +130,11 @@ export const removeVerb = (lessonKey: string, infinitive: string) =>
 
 export const restore = (kind: RemovedKind, lessonKeys: string[]) => {
   const lists = { ...current[kind] };
+
   for (const lessonKey of lessonKeys) {
     delete lists[lessonKey];
   }
+
   publish({ ...current, [kind]: lists });
 };
 
@@ -130,9 +149,11 @@ export const withoutRemoved = (
 ): Analysis => {
   const words = removed.words[lessonKey] ?? [];
   const verbs = removed.verbs[lessonKey] ?? [];
+
   if (!words.length && !verbs.length) {
     return analysis;
   }
+
   return {
     ...analysis,
     words: analysis.words.filter((word) => !words.includes(wordKey(word.fr))),
@@ -145,8 +166,10 @@ export const withoutRemoved = (
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
+
   return () => listeners.delete(listener);
 };
+
 // For code outside React (lessonWords).
 export const getRemoved = () => current;
 export const useRemoved = () => useSyncExternalStore(subscribe, getRemoved, getRemoved);

@@ -53,19 +53,25 @@ export const createBoardDelivery = ({
     if (closed || !isLive || retryTimer !== undefined) {
       return;
     }
+
     const delay = RETRY_DELAYS[retryAttempt];
+
     if (delay === undefined) {
       return;
     }
+
     retryAttempt += 1;
     retryTimer = window.setTimeout(() => {
       retryTimer = undefined;
+
       if (closed || !isLive) {
         return;
       }
+
       if (pendingHello) {
         void sendHello();
       }
+
       void sendChanges(false);
     }, delay);
   };
@@ -73,13 +79,17 @@ export const createBoardDelivery = ({
   const sendHello = async (): Promise<void> => {
     if (closed || !isLive) {
       pendingHello = true;
+
       return;
     }
+
     pendingHello = false;
     const result: BoardSendResult = await connection.send('hello', {});
+
     if (closed || !isLive) {
       return;
     }
+
     if (result !== 'ok') {
       pendingHello = true;
       console.warn('Board hello delivery failed:', result);
@@ -91,16 +101,21 @@ export const createBoardDelivery = ({
     if (closed) {
       return;
     }
+
     if (!isLive) {
       if (everything) {
         pendingFullSync = true;
       }
+
       return;
     }
+
     const full = everything || pendingFullSync;
+
     if (full) {
       pendingFullSync = false;
     }
+
     const elements = getElements();
     const changed = full
       ? elements
@@ -113,29 +128,37 @@ export const createBoardDelivery = ({
         );
 
     let hadFailure = false;
+
     for (const batch of batchBoardElements(changed)) {
       const sentVersions = batch.map((element) => ({ id: element.id, version: element.version }));
+
       for (const { id, version } of sentVersions) {
         inFlightElements.set(id, Math.max(inFlightElements.get(id) ?? -1, version));
       }
+
       const result: BoardSendResult = await connection.send('elements', { elements: batch });
+
       if (closed) {
         return;
       }
+
       for (const { id, version } of sentVersions) {
         if (inFlightElements.get(id) === version) {
           inFlightElements.delete(id);
         }
       }
+
       if (result === 'ok') {
         for (const { id, version } of sentVersions) {
           confirmedElements.set(id, Math.max(confirmedElements.get(id) ?? -1, version));
         }
       } else {
         hadFailure = true;
+
         if (full) {
           pendingFullSync = true;
         }
+
         console.warn('Board elements delivery failed:', result);
       }
     }
@@ -147,32 +170,40 @@ export const createBoardDelivery = ({
         (full || !confirmedFiles.has(file.id))
     );
     const { batches, skipped } = batchBoardFiles(candidates);
+
     for (const file of skipped) {
       if (!skippedFiles.has(file.id)) {
         skippedFiles.add(file.id);
         console.warn('Board picture exceeds broadcast size limit:', file.id);
       }
     }
+
     for (const batch of batches) {
       for (const file of batch) {
         inFlightFiles.add(file.id);
       }
+
       const result: BoardSendResult = await connection.send('files', { files: batch });
+
       if (closed) {
         return;
       }
+
       for (const file of batch) {
         inFlightFiles.delete(file.id);
       }
+
       if (result === 'ok') {
         for (const file of batch) {
           confirmedFiles.add(file.id);
         }
       } else {
         hadFailure = true;
+
         if (full) {
           pendingFullSync = true;
         }
+
         console.warn('Board files delivery failed:', result);
       }
     }
@@ -189,14 +220,17 @@ export const createBoardDelivery = ({
       if (closed) {
         return;
       }
+
       if (status === 'offline') {
         isLive = false;
         clearRetry();
         inFlightElements.clear();
         inFlightFiles.clear();
         pendingFullSync = true;
+
         return;
       }
+
       const isReconnect = hasBeenLive;
       isLive = true;
       hasBeenLive = true;

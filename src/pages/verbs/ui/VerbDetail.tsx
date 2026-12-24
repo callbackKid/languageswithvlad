@@ -36,6 +36,7 @@ const VerbDetail: FC<VerbDetailProps> = ({ verb }) => {
       />
     );
   }
+
   if (exercise === 'spot-error') {
     return (
       <SpotErrorExercise
@@ -45,6 +46,7 @@ const VerbDetail: FC<VerbDetailProps> = ({ verb }) => {
       />
     );
   }
+
   if (exercise === 'choose') {
     return (
       <ChoosePhraseExercise
@@ -54,6 +56,7 @@ const VerbDetail: FC<VerbDetailProps> = ({ verb }) => {
       />
     );
   }
+
   if (exercise === 'fill-gaps') {
     return (
       <FillGapsExercise
@@ -63,6 +66,7 @@ const VerbDetail: FC<VerbDetailProps> = ({ verb }) => {
       />
     );
   }
+
   if (exercise === 'fill-text') {
     return (
       <FillTextExercise

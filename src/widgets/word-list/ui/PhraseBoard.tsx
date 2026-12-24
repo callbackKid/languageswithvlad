@@ -53,25 +53,31 @@ const PhraseBoard: FC<PhraseBoardProps> = ({
 }) => {
   const chipClass = (chip: PhraseToken, zone: ChipZone, position: number): string => {
     const classes = [styles.chip];
+
     if (dragging?.chip.id === chip.id) {
       classes.push(styles['chip-dragging']);
     }
+
     if (zone === 'answer' && check) {
       const status = check.statuses[position];
+
       if (status === 'ok') {
         classes.push(styles['chip-ok']);
       } else if (status === 'bad') {
         classes.push(styles['chip-bad']);
       }
     }
+
     if (dragging && dropTarget?.zone === zone) {
       const length = zone === 'answer' ? lists.placed.length : lists.bank.length;
+
       if (dropTarget.index === position) {
         classes.push(styles['chip-insert-before']);
       } else if (dropTarget.index === position + 1 && position === length - 1) {
         classes.push(styles['chip-insert-after']);
       }
     }
+
     return classes.join(' ');
   };
 

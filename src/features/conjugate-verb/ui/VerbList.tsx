@@ -66,6 +66,7 @@ const VerbList: FC<VerbListProps> = ({
       )}
       {sections.map((section) => {
         const name = section.group ? t('verbGroup', { n: section.group }) : t('noVerbGroup');
+
         return (
           <section
             key={section.group ?? 'none'}
@@ -77,6 +78,7 @@ const VerbList: FC<VerbListProps> = ({
               {section.verbs.map((verb) => {
                 const identity = verbIdentity(verb);
                 const language = verbLanguageOf(verb);
+
                 return (
                   <li key={identity} className={styles['verb-row']}>
                     <Button

@@ -59,6 +59,7 @@ const FillTextExercise: FC<FillTextExerciseProps> = ({ verbTitle, data, onClose 
             const answer = data.answers[index];
             const result = grades?.[index];
             let stateClass = '';
+
             if (result === 'ok') {
               stateClass = styles['inline-ok'] ?? '';
             } else if (result === 'accent') {
@@ -66,6 +67,7 @@ const FillTextExercise: FC<FillTextExerciseProps> = ({ verbTitle, data, onClose 
             } else if (result) {
               stateClass = styles['inline-bad'] ?? '';
             }
+
             return (
               <Fragment key={index}>
                 {segment}

@@ -11,9 +11,12 @@ export const useLessonOn = (text: string): boolean => {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60_000);
+
     return () => window.clearInterval(timer);
   }, []);
+
   const lesson = parseNextLesson(text, now);
+
   return lesson !== null && lesson !== 'unconfirmed' && lesson.state === 'now';
 };
 
@@ -30,13 +33,16 @@ export const useLiveSync = (on: boolean, sync: () => void) => {
     if (!on) {
       return;
     }
+
     const syncIfShown = () => {
       if (document.visibilityState === 'visible') {
         latestSync.current();
       }
     };
+
     const timer = window.setInterval(syncIfShown, LIVE_SYNC_INTERVAL);
     document.addEventListener('visibilitychange', syncIfShown);
+
     return () => {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', syncIfShown);

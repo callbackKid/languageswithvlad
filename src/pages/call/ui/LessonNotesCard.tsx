@@ -18,7 +18,9 @@ type LessonNotesCardProps = {
 
 const LessonNotesCard: FC<LessonNotesCardProps> = ({ docId, target }) => {
   const { t } = useTranslation(call);
+
   const storageKey = `call-notes:${docId}:${dayKey(new Date())}`;
+
   const [text, setText] = useState(() => loadText(storageKey) ?? '');
   const [isAskingToClear, setAskingToClear] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);

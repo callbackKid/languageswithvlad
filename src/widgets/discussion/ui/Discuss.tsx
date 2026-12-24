@@ -68,6 +68,7 @@ const TopicSelect: FC<TopicSelectProps> = ({
   onCustom,
 }) => {
   const { t } = useTranslation(talk);
+
   return (
     <label className={styles['discuss-field'] + (dimmed ? ` ${styles.dimmed}` : '')}>
       <span>{label}</span>
@@ -137,13 +138,16 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
           level: settings.levels[first],
           topic: TOPICS[first][0] ?? '',
         };
+
     // the topic list no longer has "Other…": an own topic lives in its own field
     return saved.topic === CUSTOM ? { ...saved, topic: TOPICS[saved.language][0] ?? '' } : saved;
   });
+
   // a language taken out in Settings falls back to the first one still studied
   const language: Language = settings.studying.includes(choice.language)
     ? choice.language
     : (settings.studying[0] ?? 'fr');
+
   const [discussion, setDiscussion] = useState<Discussion | null>(() =>
     // one saved without its translation language was made in Russian
     loadChecked('discuss:last', (raw) => normalizeDiscussion(raw, 'ru'))
@@ -155,6 +159,7 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
     setChoice(next);
     save('discuss:choice', next);
   };
+
   const lessonTopics = [
     ...new Set(bank.lessons.map((lesson) => shownTopic(lesson.topic, uiLanguage)).filter(Boolean)),
   ];
@@ -181,12 +186,15 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
         }),
         translationLanguage(language)
       );
+
       if (!next) {
         throw new ApiError(0, 'empty', translator(talk).t('noQuestion'));
       }
+
       setDiscussion(next);
       save('discuss:last', next);
       setShowTranslation(false);
+
       return null;
     } catch (failure) {
       return failure instanceof ApiError ? failure.message : translator(talk).t('questionFailed');
@@ -214,9 +222,11 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
                 value={language}
                 onChange={(event) => {
                   const next = event.target.value;
+
                   if (!isOneOf(settings.studying, next)) {
                     return;
                   }
+
                   // the lists differ per language, so start them over
                   update({
                     language: next,

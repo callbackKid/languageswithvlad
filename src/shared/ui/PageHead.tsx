@@ -25,6 +25,7 @@ const PageHead: FC<PageHeadProps> = ({ title, guide, aside, children }) => {
       {Boolean(children) && <p>{children}</p>}
     </>
   );
+
   return (
     <section className={styles['page-head'] + (hasAside ? ` ${styles['with-aside']}` : '')}>
       {hasAside ? (

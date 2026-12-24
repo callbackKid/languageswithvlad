@@ -21,30 +21,41 @@ const TOUCH_PAUSE_MS = 600;
 
 const readCurrentSelection = (): LookUp | null => {
   const selection = window.getSelection();
+
   if (!selection || selection.isCollapsed || !selection.rangeCount) {
     return null;
   }
+
   const text = cleanSelection(selection.toString());
+
   if (!text) {
     return null;
   }
+
   const range = selection.getRangeAt(0);
   const node = range.commonAncestorContainer;
   const element = node instanceof Element ? node : node.parentElement;
+
   if (!element || element.closest(SKIPPED_SELECTOR)) {
     return null;
   }
+
   // the interface's own language sits on <html>; only text marked with its language counts
   const marked = element.closest('[lang]');
+
   if (!marked || marked === document.documentElement) {
     return null;
   }
+
   const language = learnedLanguage(marked.getAttribute('lang'));
+
   if (!language) {
     return null;
   }
+
   const block = element.closest(BLOCK_SELECTOR) ?? marked;
   const paragraph = (block.textContent ?? '').replace(/\s+/g, ' ');
+
   return {
     text,
     context: sentenceAround(paragraph, text),
@@ -68,47 +79,59 @@ export const useWordSelectionListeners = ({
     let timer = 0;
     const isInsideMenu = (target: EventTarget | null) =>
       target instanceof Node && !!menuRef.current?.contains(target);
+
     const open = () => {
       const next = readCurrentSelection();
+
       if (next) {
         onSelect(next);
       }
     };
+
     const onLookUp = (event: Event) => {
       const next = asLookUp(event instanceof CustomEvent ? event.detail : null);
+
       if (next) {
         onSelect(next);
       }
     };
+
     const onPointerDown = (event: PointerEvent) => {
       pointer = event.pointerType;
+
       if (!isInsideMenu(event.target)) {
         onDismiss();
       }
     };
+
     const onMouseUp = (event: MouseEvent) => {
       // Wait one tick so the browser finalizes the selection range first.
       if (pointer === 'mouse' && !isInsideMenu(event.target)) {
         timer = window.setTimeout(open, 0);
       }
     };
+
     const onSelectionChange = () => {
       if (pointer === 'mouse') {
         return;
       }
+
       window.clearTimeout(timer);
       timer = window.setTimeout(open, TOUCH_PAUSE_MS);
     };
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onDismiss();
       }
     };
+
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('mouseup', onMouseUp);
     document.addEventListener('selectionchange', onSelectionChange);
     document.addEventListener('keydown', onKeyDown);
     window.addEventListener(LOOK_UP_EVENT, onLookUp);
+
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener('pointerdown', onPointerDown);

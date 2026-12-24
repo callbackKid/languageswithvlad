@@ -30,7 +30,9 @@ type CallBarProps = {
 
 const CallBar: FC<CallBarProps> = ({ docText, zoomReady, hasJitsi, joined, onJoin, onLeave }) => {
   const { t } = useTranslation(call);
+
   const link = findCall(docText);
+
   const [name, setName] = useState(() => loadText(NAME_KEY) ?? getSettings().name);
   const [passcode, setPasscode] = useState(link?.kind === 'zoom' ? link.passcode : '');
   const [isBlocked, setBlocked] = useState(false);
@@ -51,12 +53,15 @@ const CallBar: FC<CallBarProps> = ({ docText, zoomReady, hasJitsi, joined, onJoi
     link?.kind === 'zoom' && zoomReady && link.meetingNumber ? link.meetingNumber : null;
   // a call that runs in the page: the app's own (Jitsi) first, else Zoom when it can
   let inPage: 'jitsi' | 'zoom' | null = null;
+
   if (hasJitsi) {
     inPage = 'jitsi';
   } else if (zoomHere) {
     inPage = 'zoom';
   }
+
   let zoomTooltip: string | undefined;
+
   if (link?.kind === 'zoom') {
     if (!link.meetingNumber) {
       zoomTooltip = t('zoomNoNumber');
@@ -86,9 +91,11 @@ const CallBar: FC<CallBarProps> = ({ docText, zoomReady, hasJitsi, joined, onJoi
           onSubmit={(event) => {
             event.preventDefault();
             const trimmed = name.trim();
+
             if (!trimmed) {
               return;
             }
+
             save(NAME_KEY, trimmed);
             onJoin(
               inPage === 'jitsi' || !zoomHere

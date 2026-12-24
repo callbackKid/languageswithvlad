@@ -19,14 +19,18 @@ const TeacherCard: FC = () => {
     async (_previous, formData) => {
       const value = formData.get('code');
       const entered = typeof value === 'string' ? value.trim() : '';
+
       if (!entered) {
         return null;
       }
+
       try {
         if (await api.checkTeacher(entered)) {
           saveTeacherCode(entered);
+
           return null;
         }
+
         return 'wrong';
       } catch {
         return 'offline';
@@ -40,6 +44,7 @@ const TeacherCard: FC = () => {
   }
 
   let errorMessage: string | null = null;
+
   if (error === 'wrong') {
     errorMessage = t('teacherWrong');
   } else if (error === 'offline') {

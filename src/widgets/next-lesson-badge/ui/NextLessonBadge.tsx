@@ -19,6 +19,7 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
   // keeps "today", "now" and "not confirmed" up to date while the page stays open
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60_000);
+
     return () => window.clearInterval(timer);
   }, []);
 
@@ -33,11 +34,14 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
       {action}
     </div>
   );
+
   // no date in the document: the button alone, when there is a call to enter
   if (lesson == null) {
     const hasAction = Boolean(action);
+
     return hasAction ? widget('', null, {}) : null;
   }
+
   if (lesson === 'unconfirmed' || lesson.state === 'past') {
     return widget(
       'muted',
@@ -48,9 +52,11 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
       { title: t('nextUnconfirmedHint') }
     );
   }
+
   const timeFormat = (timeZone?: string) =>
     new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone });
   const localTime = timeFormat().format(lesson.start);
+
   if (lesson.state === 'finished') {
     return widget(
       'muted',
@@ -61,6 +67,7 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
       { role: 'status' }
     );
   }
+
   if (lesson.state === 'now') {
     return widget(
       'now',
@@ -72,8 +79,10 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
       { role: 'status', title: t('liveSync') }
     );
   }
+
   const days = daysBetween(now, lesson.start);
   let day: string;
+
   if (days === 0) {
     day = t('today');
   } else if (days === 1) {
@@ -85,11 +94,13 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
       month: 'short',
     }).format(lesson.start);
   }
+
   // the time as written, in the city it was given in
   const writtenTime =
     lesson.zone && lesson.zoneLabel
       ? `${timeFormat(lesson.zone).format(lesson.start)} ${lesson.zoneLabel}`
       : null;
+
   return widget(
     '',
     <>

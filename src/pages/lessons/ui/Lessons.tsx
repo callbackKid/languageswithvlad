@@ -42,6 +42,7 @@ const FoldIcon: FC<FoldIconProps> = ({ view, isOpen }) => {
       <ChevronDown size={16} aria-hidden="true" />
     );
   }
+
   return isOpen ? (
     <ChevronsLeft size={16} aria-hidden="true" />
   ) : (
@@ -73,35 +74,49 @@ const Lessons: FC<LessonsProps> = ({
   canWrite,
 }) => {
   const { t, locale } = useTranslation(app);
+
   const shortDateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
+
   const listText = useTranslation(lessonsText);
+
   const downloadedLabel = listText.t('downloaded');
+
   const [listView, setListView] = useState<LessonListView>(readListView);
   const [isListOpen, setListOpen] = useState(readListOpen);
+
   const currentLessonKey = lesson?.key ?? null;
   const downloaded = new Set(bank.lessons.filter((info) => info.ready).map((info) => info.key));
+
   // re-renders the list when a task is ticked, so a badge counts down or goes at once
   useHomeworkDone();
+
   const homeworkBadge = (listed: Lesson): { left: number; label: string } | null => {
     if (!downloaded.has(listed.key)) {
       return null;
     }
+
     const homework = homeworkLeft(listed.body, loadDone(homeworkKey(docId, listed.key)));
+
     if (!homework || homework.left === 0) {
       return null;
     }
+
     const label = listText.t('homeworkLeft', { count: homework.left, total: homework.total });
+
     return { left: homework.left, label };
   };
+
   // The lesson list runs oldest to newest; the open lesson (usually the newest) is scrolled into
   // view, along the row on a phone and down the column on a computer, without moving the page.
   const lessonList = useRef<HTMLElement>(null);
   useEffect(() => {
     const list = lessonList.current;
     const link = list?.querySelector<HTMLElement>('[aria-current="page"]');
+
     if (!list || !link) {
       return;
     }
+
     const box = list.getBoundingClientRect();
     const own = link.getBoundingClientRect();
     list.scrollLeft += own.left - box.left - (box.width - own.width) / 2;
@@ -114,11 +129,13 @@ const Lessons: FC<LessonsProps> = ({
     setListView(view);
     saveListView(view);
   };
+
   const toggleList = () => {
     const open = !isListOpen;
     setListOpen(open);
     saveListOpen(open);
   };
+
   const isRow = listView === 'row';
   const foldLabel = listText.t(isListOpen ? 'hideList' : 'showList');
 
@@ -127,6 +144,7 @@ const Lessons: FC<LessonsProps> = ({
       <nav className={`tabs ${styles['history-tabs']}`} aria-label={t('section.lessons')}>
         {(['lessons', 'practice'] as const).map((tabSection) => {
           const tabPath = tabSection === 'lessons' ? '/lessons' : '/all-lessons';
+
           return (
             <a
               key={tabSection}
@@ -174,6 +192,7 @@ const Lessons: FC<LessonsProps> = ({
             >
               {lessons.map((listedLesson) => {
                 const badge = homeworkBadge(listedLesson);
+
                 return (
                   <a
                     key={listedLesson.key}

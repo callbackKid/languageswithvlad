@@ -30,6 +30,7 @@ const MenuVisibilityCard: FC = () => {
             (entry.studyLanguage === undefined || isStudied(entry.studyLanguage, settings))
         ).map((entry) => {
           const fixed = ALWAYS_SHOWN.includes(entry.id);
+
           return (
             <li key={entry.id}>
               <Checkbox

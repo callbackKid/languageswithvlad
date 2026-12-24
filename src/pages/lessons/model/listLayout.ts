@@ -11,6 +11,7 @@ const OPEN_KEY = 'lessons-open';
 
 export const readListView = (): LessonListView => {
   const stored = load(VIEW_KEY);
+
   return LESSON_LIST_VIEWS.find((view) => view === stored) ?? 'column';
 };
 

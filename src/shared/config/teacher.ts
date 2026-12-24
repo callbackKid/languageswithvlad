@@ -33,6 +33,7 @@ export const applyTeacherHealth = (available: boolean, confirmed: boolean) => {
     code = null;
     remove(KEY);
   }
+
   publish({ available, isTeacher: !!code && confirmed });
 };
 
@@ -50,7 +51,9 @@ export const forgetTeacherCode = () => {
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
+
   return () => listeners.delete(listener);
 };
+
 const getTeacherState = () => current;
 export const useTeacher = () => useSyncExternalStore(subscribe, getTeacherState, getTeacherState);

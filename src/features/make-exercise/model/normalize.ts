@@ -22,11 +22,13 @@ export const normalizeExercise = (
       const options = asTexts(item.options);
       const kind = asText(item.type);
       let type: ExerciseQuestion['type'] = 'gap';
+
       if (kind === 'translate') {
         type = 'translate';
       } else if (kind === 'choice' && options.length > 1 && options.includes(answer)) {
         type = 'choice';
       }
+
       return {
         type,
         prompt: asText(item.prompt),
@@ -40,9 +42,11 @@ export const normalizeExercise = (
       };
     })
     .filter((question) => question.prompt && question.answer && (!question.heard || question.say));
+
   if (!questions.length) {
     throw new Error('empty');
   }
+
   return {
     title: asText(data.title),
     language,

@@ -26,15 +26,18 @@ const loadJitsi = (appId: string): Promise<void> => {
   if (window.JitsiMeetExternalAPI) {
     return Promise.resolve();
   }
+
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = `https://${JAAS_DOMAIN}/${encodeURIComponent(appId)}/external_api.js`;
     script.async = true;
     script.onload = () => resolve();
+
     script.onerror = () => {
       script.remove();
       reject(new Error('jitsi_script'));
     };
+
     document.head.append(script);
   });
 };
@@ -63,9 +66,11 @@ const JitsiCall: FC<JitsiCallProps> = ({ appId, room, userName, onLeave }) => {
     Promise.all([loadJitsi(appId), api.jitsiToken(room, userName)])
       .then(([, { token, roomName }]) => {
         const Meeting = window.JitsiMeetExternalAPI;
+
         if (cancelled || !Meeting || !root.current) {
           return;
         }
+
         meeting = new Meeting(JAAS_DOMAIN, {
           roomName,
           jwt: token,
@@ -83,9 +88,11 @@ const JitsiCall: FC<JitsiCallProps> = ({ appId, room, userName, onLeave }) => {
         if (cancelled) {
           return;
         }
+
         setState('error');
         setError(failure instanceof ApiError ? failure.message : translator(call).t('jitsiFailed'));
       });
+
     return () => {
       cancelled = true;
       meeting?.dispose();

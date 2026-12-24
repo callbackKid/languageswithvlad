@@ -15,22 +15,30 @@ const HEALTH_RATE_LIMIT = 60;
 const handler = async (request: VercelRequest, response: VercelResponse) => {
   if (request.method !== 'GET') {
     response.setHeader('Allow', 'GET');
+
     return response.status(405).json({ error: 'method' });
   }
+
   response.setHeader('Cache-Control', 'no-store');
+
   try {
     if (!(await checkRateLimit(request, response, 'health', HEALTH_RATE_LIMIT))) {
       return;
     }
+
     const accessCheck = await verifyAccess(request);
+
     if (accessCheck === 'limited') {
       return response.status(429).json({ error: 'too_many' });
     }
+
     const authorized = accessCheck === 'ok';
     const teacherCheck = authorized ? await verifyTeacher(request) : 'invalid';
+
     if (teacherCheck === 'limited') {
       return response.status(429).json({ error: 'too_many' });
     }
+
     const teacher = teacherCheck === 'ok';
 
     return response.status(200).json({

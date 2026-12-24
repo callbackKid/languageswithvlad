@@ -38,6 +38,7 @@ const IconButton: FC<IconButtonProps> = ({
     variant === 'ghost'
       ? ['icon-button', 'ghost', className].filter(Boolean).join(' ')
       : (className ?? 'icon-button');
+
   return (
     <Button
       ref={ref}

@@ -28,8 +28,10 @@ import styles from './VerbsTab.module.css';
 
 // the order of the verb list, kept on the device for every lesson
 const SORT_KEY = 'verb-sort';
+
 const savedSort = (): VerbSort => {
   const stored = load(SORT_KEY);
+
   return isOneOf(VERB_SORTS, stored) ? stored : 'alphabet';
 };
 
@@ -65,6 +67,7 @@ const VerbsTab: FC<VerbsTabProps> = ({
   const requestedTable = useRef<string | null>(null);
 
   const removedVerbs = removedCount(useRemoved(), 'verbs', lessonKey ? [lessonKey] : []);
+
   const currentReference = verbs.find((verb) => verbIdentity(verb) === currentVerb);
   const currentTable = currentReference ? lookup(currentReference) : null;
   const shownConjugation = currentTable?.table;
@@ -81,10 +84,13 @@ const VerbsTab: FC<VerbsTabProps> = ({
     const key = currentReference
       ? `${verbIdentity(currentReference)}:${translationOf(verbLanguageOf(currentReference))}`
       : null;
+
     if (key === requestedTable.current) {
       return;
     }
+
     requestedTable.current = key;
+
     if (currentReference) {
       void loadTable(currentReference);
     }
@@ -112,6 +118,7 @@ const VerbsTab: FC<VerbsTabProps> = ({
       </>
     );
   }
+
   const loaded = verbs.flatMap((verb) => lookup(verb).table ?? []);
 
   if (mode === 'quiz') {
@@ -158,7 +165,9 @@ const VerbsTab: FC<VerbsTabProps> = ({
           if (!lessonKey) {
             return;
           }
+
           removeVerb(lessonKey, verb.inf);
+
           if (currentVerb === verbIdentity(verb)) {
             setCurrentVerb(null);
           }

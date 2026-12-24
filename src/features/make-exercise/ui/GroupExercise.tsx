@@ -43,6 +43,7 @@ const GroupExercise: FC<GroupExerciseProps> = ({ words, name, onClose }) => {
   }
 
   const { language } = practised;
+
   return (
     <RoundLoader
       title={t('groupTitle', { name })}

@@ -17,19 +17,25 @@ import styles from './SpeechNote.module.css';
 const SpeechNote: FC = () => {
   const { t, locale } = useTranslation(common);
   const problem = useSyncExternalStore(subscribeSpeechProblem, getSpeechProblem);
+
   if (!problem) {
     return null;
   }
+
   const describe = (value: SpeechProblem): string => {
     if (value.kind === 'noVoices') {
       return t('speechNoVoices');
     }
+
     if (value.kind === 'failed') {
       return t('speechFailed', { error: value.error });
     }
+
     const name = new Intl.DisplayNames([locale], { type: 'language' }).of(value.language);
+
     return t('speechNoVoice', { language: name ?? value.language });
   };
+
   return (
     <Note tone="warn" className={styles['speech-note']} role="alert">
       <p>{describe(problem)}</p>

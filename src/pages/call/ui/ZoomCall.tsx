@@ -43,14 +43,18 @@ const ZoomCall: FC<ZoomCallProps> = ({ meetingNumber, passcode, userName, onLeav
         import('@zoom/meetingsdk/embedded'),
         api.zoomSignature(meetingNumber),
       ]);
+
       if (cancelled) {
         return;
       }
+
       const client = ZoomMtgEmbedded.createClient();
+
       leave = () => {
         void client.leaveMeeting().catch(() => undefined);
         ZoomMtgEmbedded.destroyClient();
       };
+
       await client.init({
         zoomAppRoot: root.current ?? undefined,
         // the language at the moment of joining; changing it later doesn't restart the call
@@ -62,6 +66,7 @@ const ZoomCall: FC<ZoomCallProps> = ({ meetingNumber, passcode, userName, onLeav
         },
       });
       await client.join({ signature, meetingNumber, password: passcode, userName });
+
       if (!cancelled) {
         setState('in');
       }
@@ -69,12 +74,14 @@ const ZoomCall: FC<ZoomCallProps> = ({ meetingNumber, passcode, userName, onLeav
       if (cancelled) {
         return;
       }
+
       setState('error');
       // the SDK rejects with { reason, errorCode }; our API with ApiError
       const reason =
         failure instanceof ApiError ? failure.message : String(asObject(failure).reason ?? failure);
       setError(translator(call).t('zoomFailed', { reason }));
     });
+
     return () => {
       cancelled = true;
       leave?.();

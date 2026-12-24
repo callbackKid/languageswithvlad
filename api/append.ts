@@ -16,27 +16,35 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (!(await checkPost(request, response, 'append', APPEND_RATE_LIMIT))) {
       return;
     }
+
     const fields = asFields(request.body);
     const documentId = typeof fields.docId === 'string' ? fields.docId : '';
     const text = typeof fields.text === 'string' ? fields.text : '';
     const notionId = documentId.match(NOTION_ID)?.[1];
+
     if (!notionId && !GOOGLE_DOC_ID.test(documentId)) {
       return response.status(400).json({ error: 'bad_id' });
     }
+
     if (!text.trim()) {
       return response.status(400).json({ error: 'nothing_sent' });
     }
+
     if (text.length > MAX_TEXT_LENGTH) {
       return response.status(413).json({ error: 'too_long' });
     }
+
     const lesson = fields.lesson === undefined ? null : lessonTarget(fields.lesson);
+
     if (fields.lesson !== undefined && !lesson) {
       return response.status(400).json({ error: 'bad_request' });
     }
+
     if (lesson) {
       const found = notionId
         ? await insertIntoNotionLesson(notionId, lesson, text)
         : await insertIntoLesson(documentId, lesson, text);
+
       if (!found) {
         return response.status(404).json({ error: 'lesson_not_found' });
       }
@@ -45,6 +53,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     } else {
       await appendToDoc(documentId, text);
     }
+
     return response.status(200).json({ ok: true });
   } catch (error) {
     return fail(response, error);

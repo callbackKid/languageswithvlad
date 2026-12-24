@@ -18,9 +18,11 @@ type SpeakProps = {
     label replaces "Listen: {text}" for a screen reader where the text must stay hidden (an answer). */
 const Speak: FC<SpeakProps> = ({ text, language = 'fr', label }) => {
   const { t } = useTranslation(common);
+
   if (!canSpeak) {
     return null;
   }
+
   return (
     <IconButton
       className={styles.speak}

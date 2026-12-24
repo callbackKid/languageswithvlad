@@ -40,12 +40,16 @@ type DueLineProps = {
 // "Next lesson in 2 days", read from the document's "le cours prochain:" line.
 const DueLine: FC<DueLineProps> = ({ docText }) => {
   const { t } = useTranslation(homeworkText);
+
   const next = parseNextLesson(docText);
+
   if (next == null || next === 'unconfirmed' || next.state !== 'upcoming') {
     return null;
   }
+
   const days = daysBetween(new Date(), next.start);
   let label: string;
+
   if (days <= 0) {
     label = t('dueToday');
   } else if (days === 1) {
@@ -53,6 +57,7 @@ const DueLine: FC<DueLineProps> = ({ docText }) => {
   } else {
     label = t('dueIn', { count: days });
   }
+
   return <span className={styles['homework-due']}>{label}</span>;
 };
 
@@ -76,16 +81,21 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
   canWrite,
 }) => {
   const { t } = useTranslation(homeworkText);
+
   const storageKey = homeworkKey(docId, homework.lesson.key);
+
   // read on every render: the store re-renders this card whenever ticks are saved anywhere
   useHomeworkDone();
+
   const done = loadDone(storageKey);
+
   const [open, setOpen] = useState<HomeworkItem | null>(null);
   const exerciseRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) {
       return;
     }
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     exerciseRef.current?.scrollIntoView({
       behavior: reduced ? 'auto' : 'smooth',
@@ -96,11 +106,14 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
   // read from the device, not from state: an exercise that finishes calls this from an older render
   const mark = (task: string, value: boolean) => {
     const saved = loadDone(storageKey);
+
     if (isTaskDone(saved, task) === value) {
       return;
     }
+
     saveDone(storageKey, value ? [...saved, task] : saved.filter((item) => !sameTask(item, task)));
   };
+
   // a verbs task conjugates in a language with verb tables (all but English); otherwise it opens the lesson
   const lessonLanguage =
     readLessonLanguage(homework.lesson.hash) ?? languageOfLesson(homework.lesson);
@@ -108,6 +121,7 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
 
   const doneCount = homework.items.filter((item) => isTaskDone(done, item.text)).length;
   const path = lessonPath(homework.lesson.key);
+
   return (
     <section className={styles['homework-card']}>
       <div className={styles['homework-head']}>
@@ -122,6 +136,7 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
         {homework.items.map((item) => {
           const actionKey = homeworkAction(item, { hasClaude, hasVerbs });
           const isOpen = open?.text === item.text;
+
           return (
             <li key={item.text} className={isTaskDone(done, item.text) ? 'done' : undefined}>
               <Checkbox

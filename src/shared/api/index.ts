@@ -45,31 +45,40 @@ const request = async (
 ): Promise<unknown> => {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
   const code = loadText('code');
+
   if (code) {
     headers['x-access-code'] = code;
   }
+
   const teacher = teacherCode ?? getTeacherCode();
+
   if (teacher) {
     headers['x-teacher-code'] = teacher;
   }
+
   let response: Response;
+
   try {
     response = await fetch(path, { ...init, headers });
   } catch {
     throw new ApiError(0, 'offline', translator(common).t('offline'));
   }
+
   const data: unknown = await response.json().catch(() => null);
   // An abandoned document read must not dispatch an access-code error for the new selection.
   init?.signal?.throwIfAborted();
+
   // Vite alone (yarn dev) answers /api/* with index.html and a 200.
   if (response.ok && data === null) {
     throw new ApiError(response.status, 'no_api', translator(common).t('noServer'));
   }
+
   if (!response.ok) {
     const fields = asObject(data);
     const errorCode = typeof fields.error === 'string' ? fields.error : '';
     throw new ApiError(response.status, errorCode, messageFor(response.status, errorCode, fields));
   }
+
   return data;
 };
 
@@ -123,29 +132,38 @@ const ERROR_TEXTS: Record<string, CommonKey> = {
     (a timeout, a proxy). An English sentence from a server older than the app is shown as it is. */
 const messageFor = (status: number, errorCode: string, fields: Record<string, unknown>): string => {
   const { t } = translator(common);
+
   if (status === 401 && (!errorCode || errorCode === 'access_code')) {
     window.dispatchEvent(new Event('cahier:need-code'));
+
     return t('enterCode');
   }
+
   const key = ERROR_TEXTS[errorCode];
+
   if (key) {
     return t(key, {
       email: typeof fields.email === 'string' ? fields.email : '',
       count: Number(fields.count) || 0,
     });
   }
+
   if (status === 429) {
     return t('tooMany');
   }
+
   if (status === 503) {
     return t('busy');
   }
+
   if (status === 502) {
     return t('unreadable');
   }
+
   if (status >= 500) {
     return t('somethingWrong');
   }
+
   return errorCode && errorCode.length > 3 && !/^[a-z_]+$/.test(errorCode)
     ? errorCode
     : t('somethingWrong');
@@ -156,11 +174,13 @@ const messageFor = (status: number, errorCode: string, fields: Record<string, un
     language is part of the key: an answer in Russian never stands in for one in English. Claude
     finds out the lesson's language itself, so it gets the fallback for a lesson in translateTo. */
 const inflight = new Map<string, Promise<unknown>>();
+
 const analyzeOnce = (body: string, fresh: boolean): Promise<unknown> => {
   const { levels, translateTo } = getSettings();
   const { translateFallback } = translationFields(translateTo);
   const cacheKey = `${fresh ? 1 : 0}:${translateTo}:${translateFallback}:${body}`;
   let pending = inflight.get(cacheKey);
+
   if (!pending) {
     pending = request('/api/analyze', {
       method: 'POST',
@@ -174,6 +194,7 @@ const analyzeOnce = (body: string, fresh: boolean): Promise<unknown> => {
     }).finally(() => inflight.delete(cacheKey));
     inflight.set(cacheKey, pending);
   }
+
   return pending;
 };
 
@@ -183,9 +204,11 @@ const invalidResponse = (): never => {
 
 const health = async (teacherCode?: string) => {
   const data = asObject(await request('/api/health', undefined, teacherCode));
+
   if (typeof data.needsCode !== 'boolean' || typeof data.ai !== 'boolean') {
     return invalidResponse();
   }
+
   return {
     needsCode: data.needsCode,
     teacherCode: data.teacherCode === true,

@@ -79,9 +79,13 @@ const LessonView: FC<LessonViewProps> = ({
   const { t, locale, language: uiLanguage } = useTranslation(paper);
   const commonText = useTranslation(common);
   const { hiddenTabs, translateTo } = useSettings();
+
   const shownTabs = LESSON_TABS.filter((id) => !hiddenTabs.includes(id));
+
   const [chosenTab, setTab] = useState<Tab>('words');
+
   const tab = shownTabs.includes(chosenTab) ? chosenTab : (shownTabs[0] ?? 'words');
+
   const { isTeacher } = useTeacher();
 
   const {
@@ -94,6 +98,7 @@ const LessonView: FC<LessonViewProps> = ({
   } = useLessonAnalysis({ lesson, hasClaude, translateTo, uiLanguage, onAnalysis });
 
   const wantsExtras = EXTRA_TABS.includes(tab);
+
   const {
     extrasKey,
     extras,
@@ -107,7 +112,9 @@ const LessonView: FC<LessonViewProps> = ({
   const hasTeacherHomework = homeworkItems(lesson.body).length > 0;
 
   const phoneticsStorageKey = phoneticsKey(lesson.hash, uiLanguage);
+
   const [phoneticsFound, setPhoneticsFound] = useState<{ key: string; count: number } | null>(null);
+
   const phoneticsCount =
     phoneticsFound?.key === phoneticsStorageKey
       ? phoneticsFound.count
@@ -118,7 +125,9 @@ const LessonView: FC<LessonViewProps> = ({
     if (!analysis) {
       return null;
     }
+
     const kept = withoutRemoved(analysis, lesson.key, removed);
+
     return {
       ...kept,
       words: markKeyWords(kept.words, lesson.body).map((word) => ({
@@ -147,6 +156,7 @@ const LessonView: FC<LessonViewProps> = ({
   const tabItems = allTabs.filter((item) => shownTabs.includes(item.id));
 
   let note = null;
+
   if (state === 'loading') {
     note = <WaitingFact language={analysis?.language}>{t('preparing')}</WaitingFact>;
   } else if (state === 'error') {

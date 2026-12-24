@@ -39,6 +39,7 @@ export const newsFor = (
     }))
     .filter((day) => day.items.length);
 };
+
 export type NewsDay = {
   // YYYY-MM-DD
   date: string;

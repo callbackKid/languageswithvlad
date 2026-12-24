@@ -13,5 +13,6 @@ export const shrinkImage = async (file: File, maxSide: number): Promise<ImagePay
   canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
   const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
   return { mediaType: 'image/jpeg', data: dataUrl.slice(dataUrl.indexOf(',') + 1) };
 };

@@ -24,6 +24,7 @@ const INITIAL_RESULT: AddResult = { status: 'idle', message: '' };
 // "13.11.2026 8 Leçon" and the lines under it, in the format the app reads lessons from.
 export const lessonText = (lessonNumber: number, lines: string[]): string => {
   const heading = `${documentDate(new Date())} ${lessonNumber} Leçon`;
+
   return `\n\n${heading}\n${lines
     .map((line) => line.trim())
     .filter(Boolean)
@@ -46,6 +47,7 @@ const AddToDoc: FC<AddToDocProps> = ({ target, lines, lessons = [], defaultLesso
   const [place, setPlace] = useState(() =>
     lessons.some((lesson) => lesson.key === defaultLesson) ? defaultLesson : ''
   );
+
   const chosen = lessons.find((lesson) => lesson.key === place) ?? null;
   const dateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
   const lessonName = (lesson: Lesson) => lesson.title ?? `${lesson.word} ${lesson.n}`;
@@ -55,10 +57,13 @@ const AddToDoc: FC<AddToDocProps> = ({ target, lines, lessons = [], defaultLesso
       if (chosen) {
         await api.append(target.docId, lines.join('\n'), chosen.key);
         window.dispatchEvent(new Event('cahier:doc-changed'));
+
         return { status: 'done', message: t('addedUnder', { lesson: lessonName(chosen) }) };
       }
+
       await api.append(target.docId, lessonText(target.nextLessonNumber, lines));
       window.dispatchEvent(new Event('cahier:doc-changed'));
+
       return { status: 'done', message: t('addedAs', { number: target.nextLessonNumber }) };
     } catch (error) {
       return {
@@ -76,9 +81,11 @@ const AddToDoc: FC<AddToDocProps> = ({ target, lines, lessons = [], defaultLesso
     if (isSaving) {
       return t('adding');
     }
+
     if (result.status === 'done') {
       return t('added');
     }
+
     return chosen
       ? t('addUnder', { lesson: lessonName(chosen) })
       : t('addAsLesson', { number: target.nextLessonNumber });

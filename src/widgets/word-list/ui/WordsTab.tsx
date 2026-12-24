@@ -73,10 +73,12 @@ const WordsTab: FC<WordsTabProps> = ({
   });
 
   const hasPairs = analysis.pairs.length >= 2;
+
   const start = (kind: Exercise) => {
     setExercise(kind);
     setRun((previous) => previous + 1);
   };
+
   const close = () => setExercise(null);
 
   if (exercise === 'quiz') {
@@ -89,6 +91,7 @@ const WordsTab: FC<WordsTabProps> = ({
       />
     );
   }
+
   if (exercise === 'dictation') {
     return (
       <WordQuiz
@@ -99,6 +102,7 @@ const WordsTab: FC<WordsTabProps> = ({
       />
     );
   }
+
   if (exercise === 'cards') {
     return (
       <Flashcards
@@ -109,6 +113,7 @@ const WordsTab: FC<WordsTabProps> = ({
       />
     );
   }
+
   if (exercise === 'match' || exercise === 'syn') {
     const pairs: MatchPair[] =
       exercise === 'syn'
@@ -124,6 +129,7 @@ const WordsTab: FC<WordsTabProps> = ({
             b: word.ru,
             word,
           }));
+
     return (
       <Match
         key={run}
@@ -135,16 +141,19 @@ const WordsTab: FC<WordsTabProps> = ({
       />
     );
   }
+
   if (exercise === 'gap' || exercise === 'phrase' || exercise === 'translate') {
     return (
       <GeneratedWordRound key={run} kind={exercise} words={selection.picked} onClose={close} />
     );
   }
+
   if (exercise === 'group' && groupRound) {
     return (
       <GroupExercise key={run} words={groupRound.words} name={groupRound.name} onClose={close} />
     );
   }
+
   if (exercise === 'listen') {
     return <Listen key={run} words={selection.picked} onClose={close} />;
   }
@@ -238,6 +247,7 @@ const WordsTab: FC<WordsTabProps> = ({
               if (lessonKey) {
                 removeWord(lessonKey, word.fr);
               }
+
               setRemoving(null);
             }}
             onCancelRemove={() => setRemoving(null)}

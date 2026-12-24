@@ -14,31 +14,42 @@ const ARTICLE =
 const frenchArticleAlternates = (answer: string): string[] => {
   const trimmed = answer.trim();
   const elided = trimmed.match(/^l['’]\s*(.+)$/i);
+
   if (elided?.[1]) {
     const rest = elided[1];
+
     return [`un ${rest}`, `une ${rest}`];
   }
+
   const match = trimmed.match(/^(le|la|les|un|une|des)\s+(.+)$/i);
+
   if (!match?.[1] || !match[2]) {
     return [];
   }
+
   const article = match[1].toLowerCase();
   const rest = match[2];
+
   if (article === 'le') {
     return [`un ${rest}`];
   }
+
   if (article === 'la') {
     return [`une ${rest}`];
   }
+
   if (article === 'les') {
     return [`des ${rest}`];
   }
+
   if (article === 'des') {
     return [`les ${rest}`];
   }
+
   if (article === 'un') {
     return [triggersFrenchElision(rest) ? `l'${rest}` : `le ${rest}`];
   }
+
   return [triggersFrenchElision(rest) ? `l'${rest}` : `la ${rest}`];
 };
 
@@ -56,15 +67,20 @@ export const gradeWord = (
       ? [answer, ...frenchArticleAlternates(answer)]
       : [answer];
   const results = candidates.map((candidate) => grade(typed, candidate));
+
   if (results[0] === 'empty') {
     return null;
   }
+
   if (results.includes('ok')) {
     return 'ok';
   }
+
   if (results.includes('accent')) {
     return 'accent';
   }
+
   const bare = answer.replace(ARTICLE, '');
+
   return bare !== answer && grade(typed, bare) !== 'bad' ? 'article' : 'bad';
 };

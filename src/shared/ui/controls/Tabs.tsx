@@ -18,9 +18,11 @@ const TabsContext = createContext<TabsContextValue | null>(null);
 
 const useTabsContext = (): TabsContextValue => {
   const context = use(TabsContext);
+
   if (!context) {
     throw new Error('Tab components must be used inside <Tabs>.');
   }
+
   return context;
 };
 
@@ -32,6 +34,7 @@ export type TabsProps = {
 
 const Tabs: FC<TabsProps> = ({ value, onChange, children }) => {
   const { tabListProps, tabProps, panelProps } = useTabs(value);
+
   return (
     <TabsContext value={{ value, onChange, tabListProps, tabProps, panelProps }}>
       {children}
@@ -53,11 +56,14 @@ export const TabList: FC<TabListProps> = ({ label, className, children }) => {
   useEffect(() => {
     const list = listRef.current;
     const open = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+
     if (!list || !open) {
       return;
     }
+
     const box = list.getBoundingClientRect();
     const own = open.getBoundingClientRect();
+
     if (own.left < box.left || own.right > box.right) {
       list.scrollLeft += own.left - box.left - (box.width - own.width) / 2;
     }
@@ -86,7 +92,9 @@ export type TabProps = {
 
 export const Tab: FC<TabProps> = ({ id, count, children }) => {
   const { onChange, tabProps } = useTabsContext();
+
   const attributes = tabProps(id);
+
   return (
     <Button
       variant="unstyled"
@@ -114,8 +122,10 @@ export type TabPanelProps = {
 
 export const TabPanel: FC<TabPanelProps> = ({ id, className, keepMounted = false, children }) => {
   const { value, panelProps } = useTabsContext();
+
   const attributes = panelProps(id);
   const isActive = id === value;
+
   if (!isActive && !keepMounted) {
     return (
       <div
@@ -127,6 +137,7 @@ export const TabPanel: FC<TabPanelProps> = ({ id, className, keepMounted = false
       />
     );
   }
+
   return (
     <div
       className={className}

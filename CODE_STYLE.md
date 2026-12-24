@@ -18,6 +18,8 @@ The hook is installed by `yarn install` (the `prepare` script). The checkable ru
 
 Prettier decides: 100 columns, single quotes, semicolons, trailing commas where ES5 allows, parentheses around arrow parameters. Never format by hand against it.
 
+ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between React hook calls and other statements, before and after block-like statements (`if`, `for`, `while`, `switch`, `try`, block-bodied functions), and before `return` when preceded by another statement.
+
 ## Naming
 
 - **Whole words** for every variable, parameter, function and type: `word`, `lesson`, `index`, `event`, `previous`, not `w`, `l`, `i`, `e`, `prev`. Short real words are fine: `id`, `key`, `url`, `row`. 🤖 for one-letter names.

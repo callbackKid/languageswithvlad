@@ -48,21 +48,26 @@ const cache = new Map<string, Buffer>();
 
 const cacheGet = (key: string): Buffer | undefined => {
   const hit = cache.get(key);
+
   if (!hit) {
     return undefined;
   }
+
   cache.delete(key);
   cache.set(key, hit);
+
   return hit;
 };
 
 const cacheSet = (key: string, audio: Buffer) => {
   if (cache.size >= MAX_CACHE_ENTRIES) {
     const first = cache.keys().next();
+
     if (!first.done) {
       cache.delete(first.value);
     }
   }
+
   cache.set(key, audio);
 };
 
@@ -70,7 +75,9 @@ export const asSpeechLanguage = (value: unknown): SpeechLanguage | null => {
   if (typeof value !== 'string') {
     return null;
   }
+
   const normalized = value.trim().toLowerCase();
+
   return SPEECH_LANGUAGES.find((language) => language === normalized) ?? null;
 };
 
@@ -78,6 +85,7 @@ export const asSpeechSpeed = (value: unknown): SpeechSpeed => {
   if (value === 'slow') {
     return 'slow';
   }
+
   return 'normal';
 };
 
@@ -88,18 +96,21 @@ export const synthesizeSpeech = async (
   speed: SpeechSpeed
 ): Promise<Buffer> => {
   const apiKey = process.env.GOOGLE_TTS_API_KEY;
+
   if (!apiKey) {
     throw new SpeechError(501, 'speech_off');
   }
 
   const key = `${language}:${speed}:${spoken}`;
   const cached = cacheGet(key);
+
   if (cached) {
     return cached;
   }
 
   const voice = VOICES[language];
   let response: Response;
+
   try {
     response = await fetch(TTS_ENDPOINT, {
       method: 'POST',
@@ -128,18 +139,22 @@ export const synthesizeSpeech = async (
       response.status,
       (await response.text().catch(() => '')).slice(0, LOGGED_DETAIL)
     );
+
     if (response.status === 429) {
       throw new SpeechError(429, 'too_many');
     }
+
     throw new SpeechError(502, 'speech_failed');
   }
 
   const { audioContent } = asFields(await response.json().catch(() => null));
   const audio = typeof audioContent === 'string' ? decodeBase64(audioContent) : null;
+
   if (!audio) {
     throw new SpeechError(502, 'speech_failed');
   }
 
   cacheSet(key, audio);
+
   return audio;
 };

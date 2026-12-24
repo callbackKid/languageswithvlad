@@ -19,6 +19,7 @@ const MyWords: FC<MyWordsProps> = ({ hasClaude }) => {
   const names = useTranslation(learning);
   const progress = useProgress();
   const settings = useSettings();
+
   const starred = Object.values(progress.words).filter((stat) => stat.hard);
   const words = starred
     .filter((stat) => isStudied(stat.language, settings))

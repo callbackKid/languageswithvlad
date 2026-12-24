@@ -49,6 +49,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
   useEffect(
     () => () => {
       reading.current += 1;
+
       if (previewUrl.current) {
         URL.revokeObjectURL(previewUrl.current);
       }
@@ -60,6 +61,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
     if (previewUrl.current) {
       URL.revokeObjectURL(previewUrl.current);
     }
+
     previewUrl.current = URL.createObjectURL(file);
     setPreview(previewUrl.current);
   };
@@ -72,15 +74,20 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
     startTranslating(async () => {
       try {
         const answer = await api.translatePhoto(await shrinkImage(file, MAX_SIDE), target);
+
         if (reading.current !== current) {
           return;
         }
+
         const normalized = normalizePhotoTranslation(answer, target);
+
         if (!normalized) {
           setResult(null);
           setError(translator(paper).t('noPhotoText'));
+
           return;
         }
+
         const saved: PhotoTranslation = { ...normalized, translatedTo: target };
         setResult(saved);
         save(LAST_KEY, saved);
@@ -88,6 +95,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
         if (reading.current !== current) {
           return;
         }
+
         setError(
           failure instanceof ApiError ? failure.message : translator(paper).t('photosFailed')
         );
@@ -99,6 +107,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
     if (!result?.translation.length) {
       return;
     }
+
     void copy(result.translation.join('\n\n'));
   };
 
@@ -116,9 +125,11 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
                 accept="image/*"
                 onFiles={(files) => {
                   const file = files[0];
+
                   if (!file) {
                     return;
                   }
+
                   showPreview(file);
                   translate(file, targetLanguage);
                 }}

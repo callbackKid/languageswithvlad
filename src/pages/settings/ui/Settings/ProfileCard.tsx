@@ -31,6 +31,7 @@ const ProfileCard: FC = () => {
 
   const choosePicture = async (file: File) => {
     setHasPictureError(false);
+
     try {
       const { mediaType, data } = await shrinkImage(file, AVATAR_SIDE);
       updateSettings({ avatar: `data:${mediaType};base64,${data}` });

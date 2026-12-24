@@ -11,9 +11,11 @@ const replaceUnloadListener = (source: string) => {
     /(\bwindow,\s*)"unload"(?:\s*\/\* UNLOAD \*\/)?(?=,\s*this\.onUnload\b)/,
     '$1"pagehide"'
   );
+
   if (updated === source) {
     console.warn('Excalidraw’s unload listener changed. Review the pagehide workaround.');
   }
+
   return updated;
 };
 

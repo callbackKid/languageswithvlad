@@ -93,14 +93,17 @@ export const defaultTranslateTo = (hasHistory: boolean, uiLanguage: UiLanguage):
 const sanitizeTenses = (raw: unknown): Settings['tenses'] => {
   const stored = asObject(raw);
   const tenses: Settings['tenses'] = {};
+
   for (const language of VERB_LANGUAGES) {
     const list = stored[language];
     const all: readonly Tense[] = TENSES_BY_LANGUAGE[language];
     const kept = Array.isArray(list) ? all.filter((tense) => list.includes(tense)) : [];
+
     if (kept.length) {
       tenses[language] = kept;
     }
   }
+
   return tenses;
 };
 
@@ -112,12 +115,15 @@ const sanitize = (value: Record<string, unknown>, missingTranslateTo: UiLanguage
   const hiddenTabs = asArray(value.hiddenTabs).filter((tab) => isOneOf(LESSON_TABS, tab));
   const storedLevels = asObject(value.levels);
   const levels = { ...DEFAULTS.levels };
+
   for (const language of LANGUAGES) {
     const level = storedLevels[language];
+
     if (isOneOf(LEVELS, level)) {
       levels[language] = level;
     }
   }
+
   return {
     studying: studying.length ? studying : DEFAULTS.studying,
     levels,
@@ -142,11 +148,13 @@ let current = sanitize(
   stored,
   defaultTranslateTo(raw !== null || hasSavedKey('an2:'), getUiLanguage())
 );
+
 // decided once: a new student's first lesson saves an an2: key, which must not make them "existing"
 // on the next visit
 if (stored.translateTo !== current.translateTo) {
   save(KEY, current);
 }
+
 const listeners = new Set<() => void>();
 
 const prefersDark = () =>
@@ -164,11 +172,14 @@ const applyTheme = (settings: Settings) => {
   if (typeof document === 'undefined') {
     return;
   }
+
   const theme = isDark(settings) ? 'dark' : 'light';
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
 };
+
 applyTheme(current);
+
 if (typeof window !== 'undefined') {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     applyTheme(current);
@@ -191,8 +202,10 @@ export const updateSettings = (changes: Partial<Settings>) => {
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
+
   return () => listeners.delete(listener);
 };
+
 export const useSettings = () => useSyncExternalStore(subscribe, getSettings, getSettings);
 
 export const isStudied = (language: Language | undefined, settings: Settings = current) =>

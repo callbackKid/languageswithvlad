@@ -51,17 +51,21 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
     () => (current ? current.text.split(/\n+/).filter((paragraph) => paragraph.trim()) : []),
     [current]
   );
+
   // single words the student already asked about are underlined in the text
   const asked = new Set((current?.notes ?? []).map((note) => note.fr.toLowerCase()));
 
   const lookUpWord = (event: MouseEvent<HTMLElement>) => {
     const target = event.target;
+
     if (!(target instanceof HTMLElement) || !target.hasAttribute('data-reader-word')) {
       return;
     }
+
     if (!window.getSelection()?.isCollapsed) {
       return;
     }
+
     const word = target.textContent ?? '';
     lookUp({
       text: word,
@@ -154,6 +158,7 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
                 if (!translation) {
                   return t('translate');
                 }
+
                 return showTranslation ? t('hideTranslation') : t('showTranslation');
               })()}
             </Button>

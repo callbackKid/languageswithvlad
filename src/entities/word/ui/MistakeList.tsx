@@ -15,6 +15,7 @@ type MistakeListProps = {
 const MistakeList: FC<MistakeListProps> = ({ words = [], forms = [] }) => {
   const { t } = useTranslation(common);
   const translationOf = useTranslationLanguage();
+
   return (
     <ul className={styles.mistakes}>
       {words.map((stat) => (

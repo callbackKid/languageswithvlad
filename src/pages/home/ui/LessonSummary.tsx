@@ -39,11 +39,15 @@ type LessonSummaryProps = {
 
 const LessonSummary: FC<LessonSummaryProps> = ({ lesson, bank, hasClaude, docId }) => {
   const { t, language: uiLanguage } = useTranslation(homeCards);
+
   const hiddenKey = `summary-hidden:${docId}:${lesson.key}`;
+
   const [hidden, setHidden] = useState(() => load(hiddenKey) === true);
   const [revising, setRevising] = useState(false);
+
   const days = daysSince(lesson);
   const analysis = readAnalysis(lesson.hash);
+
   if (hidden || days < 0 || days > 1 || !analysis) {
     return null;
   }
@@ -51,6 +55,7 @@ const LessonSummary: FC<LessonSummaryProps> = ({ lesson, bank, hasClaude, docId 
   const words = keyWordsFirst(lessonWords(lesson, bank, hasClaude));
   // without the verbs the student took out of the lesson, as lessonWords does for words
   const verbCount = withoutRemoved(analysis, lesson.key, getRemoved()).verbs.length;
+
   if (revising) {
     return (
       <section className={`${styles['home-card']} exercise`}>
@@ -77,6 +82,7 @@ const LessonSummary: FC<LessonSummaryProps> = ({ lesson, bank, hasClaude, docId 
   const grammar =
     loadChecked(`extras:${lesson.hash}:${uiLanguage}`, normalizeExtras)?.grammar ?? [];
   const path = lessonPath(lesson.key);
+
   return (
     <section className={`${styles['home-card']} lesson-summary`}>
       <div className={styles['home-card-head']}>

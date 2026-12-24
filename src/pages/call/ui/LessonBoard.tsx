@@ -26,11 +26,15 @@ type LessonBoardProps = {
 const LessonBoard: FC<LessonBoardProps> = ({ storageKey, room, server }) => {
   const { t, language } = useTranslation(call);
   const settings = useSettings();
+
   const dark = isDark(settings);
+
   const [peers, setPeers] = useState<BoardPeer[]>([]);
+
   // without Supabase, development builds still share between tabs of one browser
   const shared = !!server || import.meta.env.DEV;
   const others = peers.length > 1;
+
   const frame = useRef<HTMLDivElement>(null);
   const handle = useRef<BoardHandle | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -40,6 +44,7 @@ const LessonBoard: FC<LessonBoardProps> = ({ storageKey, room, server }) => {
   useEffect(() => {
     const onFullScreen = () => setIsFullScreen(document.fullscreenElement === frame.current);
     document.addEventListener('fullscreenchange', onFullScreen);
+
     return () => {
       document.removeEventListener('fullscreenchange', onFullScreen);
     };
@@ -47,9 +52,11 @@ const LessonBoard: FC<LessonBoardProps> = ({ storageKey, room, server }) => {
 
   const savePicture = async () => {
     const blob = await handle.current?.picture();
+
     if (!blob) {
       return;
     }
+
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -145,6 +152,7 @@ const LessonBoard: FC<LessonBoardProps> = ({ storageKey, room, server }) => {
               if (server?.url) {
                 void loadBoardSharing().catch(() => undefined);
               }
+
               setIsOpen(true);
             }}
           >

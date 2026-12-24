@@ -83,6 +83,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
     if (results !== null) {
       return;
     }
+
     setPlaced((previous) => [...previous, line]);
   };
 
@@ -90,6 +91,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
     if (results !== null) {
       return;
     }
+
     setPlaced((previous) => previous.filter((_line, currentIndex) => currentIndex !== index));
   };
 
@@ -97,19 +99,25 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
     if (results !== null) {
       return;
     }
+
     const target = index + delta;
+
     if (target < 0 || target >= placed.length) {
       return;
     }
+
     setPlaced((previous) => {
       const next = [...previous];
       const moved = next[index];
       const swapped = next[target];
+
       if (!moved || !swapped) {
         return previous;
       }
+
       next[index] = swapped;
       next[target] = moved;
+
       return next;
     });
   };
@@ -118,6 +126,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
     if (!allPlaced || results !== null) {
       return;
     }
+
     const graded = gradeOrderDialogue(placed, current.expected);
     setResults(graded);
     setTotalRight((previous) => previous + graded.filter(Boolean).length);
@@ -127,8 +136,10 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   const advance = () => {
     if (roundIndex + 1 >= rounds.length) {
       setFinished(true);
+
       return;
     }
+
     setRoundIndex((previous) => previous + 1);
     setPlaced([]);
     setResults(null);
@@ -159,11 +170,13 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
             {placed.map((line, index) => {
               const verdict = results?.[index];
               let stateClass = '';
+
               if (verdict === true) {
                 stateClass = styles['line-ok'] ?? '';
               } else if (verdict === false) {
                 stateClass = styles['line-bad'] ?? '';
               }
+
               return (
                 <li key={line.id} className={`${styles['placed-item']} ${stateClass}`.trim()}>
                   <span className={styles['line-num']} aria-hidden="true">

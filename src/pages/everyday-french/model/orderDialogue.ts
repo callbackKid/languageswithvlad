@@ -21,12 +21,16 @@ const shuffleDifferent = <T>(items: readonly T[]): T[] => {
   if (items.length < 2) {
     return [...items];
   }
+
   const candidate = shuffle(items);
   const unchanged = candidate.every((item, index) => item === items[index]);
+
   if (!unchanged) {
     return candidate;
   }
+
   const [first, second, ...rest] = candidate;
+
   return first !== undefined && second !== undefined ? [second, first, ...rest] : candidate;
 };
 
@@ -40,6 +44,7 @@ export const buildOrderDialogueRounds = (
         who: turn.who,
         text: turn.text,
       }));
+
       return {
         title: dialogue.title,
         expected,

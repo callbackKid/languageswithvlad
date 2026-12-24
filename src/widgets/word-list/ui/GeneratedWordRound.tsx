@@ -32,32 +32,39 @@ const GeneratedWordRound: FC<GeneratedWordRoundProps> = ({ kind, words, onClose 
   const choiceLabel = useId();
   const [byLanguage] = useState(() => {
     const groups = new Map<Language, Word[]>();
+
     for (const word of words) {
       const language = word.language ?? 'fr';
       const group = groups.get(language);
+
       if (group) {
         group.push(word);
       } else {
         groups.set(language, [word]);
       }
     }
+
     return groups;
   });
   const [language, setLanguage] = useState(() =>
     byLanguage.size === 1 ? [...byLanguage.keys()][0] : undefined
   );
   const [round, setRound] = useState(0);
+
   const selected = language && byLanguage.get(language);
   const restart = () => setRound((previous) => previous + 1);
+
   if (selected) {
     if (kind === 'phrase') {
       return <BuildPhrase key={round} words={selected} onClose={onClose} onRestart={restart} />;
     }
+
     if (kind === 'translate') {
       return (
         <TranslateSentence key={round} words={selected} onClose={onClose} onRestart={restart} />
       );
     }
+
     return <GapFill key={round} words={selected} onClose={onClose} onRestart={restart} />;
   }
 

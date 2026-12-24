@@ -25,6 +25,7 @@ export type AttemptState = {
 // Loads a round of sentences to translate and manages checking, hints and progress for each one.
 export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
   const [startingWords] = useState(words);
+
   const language = startingWords[0]?.language ?? 'fr';
 
   const [items, setItems] = useState<TranslateItem[] | null>(null);
@@ -76,6 +77,7 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
           );
         }
       });
+
     return () => {
       isAlive.current = false;
     };
@@ -85,8 +87,10 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
     if (recordedIndex.current === index) {
       return;
     }
+
     recordedIndex.current = index;
     const word = startingWords.find((candidate) => candidate.fr === currentItem.word);
+
     if (word) {
       recordWord(word, right);
     }
@@ -102,15 +106,20 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
 
   const check = () => {
     const trimmed = answer.trim();
+
     if (!item || !trimmed || isLocked || isChecking) {
       return;
     }
+
     setCheckError('');
     const local = compareTranslation(trimmed, item.accepted);
+
     if (local.isCorrect) {
       markSolved(item);
+
       return;
     }
+
     const requestId = ++checkRequest.current;
     startChecking(async () => {
       try {
@@ -121,14 +130,19 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
           language,
           level: getSettings().levels[language],
         });
+
         if (!isAlive.current || checkRequest.current !== requestId) {
           return;
         }
+
         const verdict = normalizeTranslationVerdict(response);
+
         if (verdict.isCorrect) {
           markSolved(item);
+
           return;
         }
+
         recordOnce(item, false);
         const comparison = verdict.corrected
           ? compareTranslation(trimmed, [verdict.corrected])
@@ -142,6 +156,7 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
         if (!isAlive.current || checkRequest.current !== requestId) {
           return;
         }
+
         setCheckError(
           failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
         );
@@ -158,6 +173,7 @@ export const useTranslateRound = (words: Word[], onRoundEnd?: () => void) => {
     if (!item || isLocked || isChecking) {
       return;
     }
+
     checkRequest.current++;
     recordOnce(item, false);
     setRevealed(true);

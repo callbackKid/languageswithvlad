@@ -13,6 +13,7 @@ type CodeGateProps = {
 const CodeGate: FC<CodeGateProps> = ({ onDone, onClear }) => {
   const { t } = useTranslation(app);
   const [code, setCode] = useState('');
+
   return (
     <div className={styles.connect}>
       <div className={styles['connect-language']}>
@@ -24,6 +25,7 @@ const CodeGate: FC<CodeGateProps> = ({ onDone, onClear }) => {
         className={styles.field}
         onSubmit={(event) => {
           event.preventDefault();
+
           if (code.trim()) {
             onClear();
             onDone(code.trim());

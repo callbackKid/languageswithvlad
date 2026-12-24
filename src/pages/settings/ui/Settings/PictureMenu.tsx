@@ -32,13 +32,17 @@ const PictureMenu: FC<PictureMenuProps> = ({ children, hasPicture, onFile, onRem
     if (!isOpen) {
       return;
     }
+
     menu.current?.querySelector('button')?.focus();
+
     const onPointerDown = (event: PointerEvent) => {
       if (event.target instanceof Node && !wrapper.current?.contains(event.target)) {
         setOpen(false);
       }
     };
+
     document.addEventListener('pointerdown', onPointerDown);
+
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [isOpen]);
 
@@ -47,11 +51,14 @@ const PictureMenu: FC<PictureMenuProps> = ({ children, hasPicture, onFile, onRem
     if (event.key === 'Escape') {
       event.preventDefault();
       close();
+
       return;
     }
+
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
       return;
     }
+
     event.preventDefault();
     const items = [...(menu.current?.querySelectorAll('button') ?? [])];
     const current = items.findIndex((item) => item === document.activeElement);
@@ -106,6 +113,7 @@ const PictureMenu: FC<PictureMenuProps> = ({ children, hasPicture, onFile, onRem
           const file = event.target.files?.[0];
           // emptied, so choosing the same file again still counts as a change
           event.target.value = '';
+
           if (file) {
             onFile(file);
           }

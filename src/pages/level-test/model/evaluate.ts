@@ -43,6 +43,7 @@ export const buildSessionItems = (bank: readonly TestQuestion[]): SessionItem[] 
       shuffled[2] ?? 2,
       shuffled[3] ?? 3,
     ];
+
     return { questionId: question.id, optionOrder };
   });
 
@@ -56,15 +57,19 @@ export const estimateCefrLevel = (
   if (b1Share >= MASTERY_THRESHOLD && a2Share >= MASTERY_THRESHOLD && a1Share >= A1_FLOOR_FOR_B1) {
     return 'B1';
   }
+
   if (a2Share >= MASTERY_THRESHOLD && a1Share >= A1_FLOOR_FOR_A2) {
     return b1Share >= EMERGING_THRESHOLD ? 'A2+' : 'A2';
   }
+
   if (a1Share >= MASTERY_THRESHOLD) {
     return a2Share >= EMERGING_THRESHOLD ? 'A1+' : 'A1';
   }
+
   if (a1Share >= EMERGING_THRESHOLD) {
     return 'A1-start';
   }
+
   return 'pre-A1';
 };
 
@@ -87,6 +92,7 @@ export const evaluateTest = (
     ThemeId,
     { level: TestLevel; correct: number; wrong: number; total: number; dontKnow: number }
   >();
+
   for (const meta of themesForKind(kind)) {
     themeTotals.set(meta.id, { level: meta.level, correct: 0, wrong: 0, total: 0, dontKnow: 0 });
   }
@@ -101,6 +107,7 @@ export const evaluateTest = (
     const levelBucket = levelTotals[question.level];
     levelBucket.total += 1;
     const themeBucket = themeTotals.get(question.theme);
+
     if (themeBucket) {
       themeBucket.total += 1;
     }
@@ -108,6 +115,7 @@ export const evaluateTest = (
     if (isRight) {
       correct += 1;
       levelBucket.correct += 1;
+
       if (themeBucket) {
         themeBucket.correct += 1;
       }
@@ -115,15 +123,18 @@ export const evaluateTest = (
       if (isDontKnow) {
         dontKnow += 1;
         levelBucket.dontKnow += 1;
+
         if (themeBucket) {
           themeBucket.dontKnow += 1;
         }
       } else {
         wrong += 1;
+
         if (themeBucket) {
           themeBucket.wrong += 1;
         }
       }
+
       missed.push({ question, chosen });
     }
   }
@@ -131,6 +142,7 @@ export const evaluateTest = (
   const levels: LevelScore[] = TEST_LEVELS.filter((level) => levelTotals[level].total > 0).map(
     (level) => {
       const bucket = levelTotals[level];
+
       return {
         level,
         correct: bucket.correct,
@@ -145,6 +157,7 @@ export const evaluateTest = (
   const a2Share = share(levelTotals.A2.correct, levelTotals.A2.total);
   const b1Share = share(levelTotals.B1.correct, levelTotals.B1.total);
   let estimatedLevel: EstimatedLevel;
+
   if (levelTotals.A1.total === 0 && levelTotals.A2.total > 0 && levelTotals.B1.total === 0) {
     if (a2Share >= MASTERY_THRESHOLD) {
       estimatedLevel = 'A2';
@@ -161,6 +174,7 @@ export const evaluateTest = (
     const weakMaxRight = bucket.total <= 2 ? 0 : WEAK_THEME_MAX_RIGHT;
     const weak = bucket.total > 0 && bucket.correct <= weakMaxRight;
     const borderline = !weak && bucket.correct < bucket.total;
+
     return {
       theme,
       level: bucket.level,
@@ -244,9 +258,11 @@ export const formatDiagnosticReport = ({
 }): string => {
   const lines: string[] = [labels.heading];
   const trimmedName = studentName?.trim() ?? '';
+
   if (trimmedName) {
     lines.push(`${labels.studentPrefix} ${trimmedName}`);
   }
+
   lines.push(`${labels.datePrefix} ${dateLabel}`);
 
   for (const evaluation of evaluations) {
@@ -263,6 +279,7 @@ export const formatDiagnosticReport = ({
         evaluation.dontKnow
       )
     );
+
     if (evaluation.levels.length > 1) {
       const bandParts = evaluation.levels.map(
         (entry) => `${entry.level}: ${entry.correct}/${entry.total} (${entry.percent}%)`
@@ -271,8 +288,10 @@ export const formatDiagnosticReport = ({
     }
 
     lines.push('');
+
     if (evaluation.weakThemes.length) {
       lines.push(labels.weakThemesHeading);
+
       for (const theme of evaluation.weakThemes) {
         lines.push(
           `  - [${theme.level}] ${labels.themeName(theme.theme)} — ${labels.themeBreakdown(
@@ -290,6 +309,7 @@ export const formatDiagnosticReport = ({
     if (evaluation.borderlineThemes.length) {
       lines.push('');
       lines.push(labels.borderlineThemesHeading);
+
       for (const theme of evaluation.borderlineThemes) {
         lines.push(
           `  - [${theme.level}] ${labels.themeName(theme.theme)} — ${labels.themeBreakdown(
@@ -305,6 +325,7 @@ export const formatDiagnosticReport = ({
     if (evaluation.solidThemes.length) {
       lines.push('');
       lines.push(labels.solidThemesHeading);
+
       for (const theme of evaluation.solidThemes) {
         lines.push(`  - [${theme.level}] ${labels.themeName(theme.theme)}`);
       }
@@ -313,6 +334,7 @@ export const formatDiagnosticReport = ({
     if (includeMistakes && evaluation.missed.length) {
       lines.push('');
       lines.push(labels.mistakesHeading(evaluation.missed.length));
+
       for (const item of evaluation.missed) {
         const chosenText =
           item.chosen === null ? labels.dontKnowLabel : item.question.options[item.chosen];

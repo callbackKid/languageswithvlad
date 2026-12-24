@@ -23,10 +23,13 @@ export const normalizeTranslateItems = (raw: unknown): TranslateItem[] => {
     .map((item) => {
       const source = asText(item.source);
       const sentence = asText(item.sentence);
+
       if (!source || !sentence) {
         return null;
       }
+
       const variants = asArray(item.accepted).map(asText).filter(Boolean);
+
       return {
         source,
         accepted: [...new Set([sentence, ...variants])],
@@ -34,18 +37,22 @@ export const normalizeTranslateItems = (raw: unknown): TranslateItem[] => {
       };
     })
     .filter((item): item is TranslateItem => !!item);
+
   if (!items.length) {
     throw new Error('empty');
   }
+
   return items;
 };
 
 // Claude's verdict on one translation; a reply without a usable verdict throws.
 export const normalizeTranslationVerdict = (raw: unknown): TranslationVerdict => {
   const verdict = asObject(raw);
+
   if (typeof verdict.correct !== 'boolean') {
     throw new Error('no verdict');
   }
+
   return {
     isCorrect: verdict.correct,
     corrected: asText(verdict.corrected),

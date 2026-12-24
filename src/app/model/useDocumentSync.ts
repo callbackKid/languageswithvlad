@@ -23,18 +23,24 @@ const DEFAULT_DOC_ID = '1WhNbUiYJQzibaUa7W6tdpeCJZCEhjbfv4YNLvrMqouk';
 
 export const initializeDocumentId = (): string | null => {
   const fromUrl = docIdFrom(new URLSearchParams(window.location.search).get('doc') || '');
+
   if (fromUrl) {
     save('doc', fromUrl);
+
     return fromUrl;
   }
+
   const stored = loadText('doc');
+
   if (stored) {
     return stored;
   }
+
   // Opening /level-test directly without a connected document runs in standalone mode.
   if (window.location.pathname === '/level-test') {
     return null;
   }
+
   return DEFAULT_DOC_ID;
 };
 
@@ -54,11 +60,14 @@ export const useDocumentSync = (initialId: string | null) => {
     pending.current?.abort();
     const controller = new AbortController();
     pending.current = controller;
+
     try {
       const fetched = await api.doc(id, controller.signal);
+
       if (controller.signal.aborted) {
         return;
       }
+
       const next = { title: fetched.title, text: fetched.text, fetchedAt: Date.now() };
       save('doc:' + id, next);
       setDoc(next);
@@ -67,6 +76,7 @@ export const useDocumentSync = (initialId: string | null) => {
       if (controller.signal.aborted || quiet) {
         return;
       }
+
       setSync({
         state: 'error',
         message: error instanceof ApiError ? error.message : translator(app).t('readFailed'),
@@ -81,12 +91,15 @@ export const useDocumentSync = (initialId: string | null) => {
   const syncDocument = useCallback(
     (quiet = false) => {
       const id = selectedId.current;
+
       if (!id || (quiet && pending.current)) {
         return Promise.resolve();
       }
+
       if (!quiet) {
         setSync({ state: 'loading' });
       }
+
       return fetchDocument(id, quiet);
     },
     [fetchDocument]
@@ -94,9 +107,11 @@ export const useDocumentSync = (initialId: string | null) => {
 
   useEffect(() => {
     const id = selectedId.current;
+
     if (id) {
       void fetchDocument(id, false);
     }
+
     return () => pending.current?.abort();
   }, [fetchDocument]);
 
@@ -106,6 +121,7 @@ export const useDocumentSync = (initialId: string | null) => {
       setDocId(id);
       setDoc(readCachedDocument(id));
     }
+
     save('doc', id);
     void syncDocument();
   };

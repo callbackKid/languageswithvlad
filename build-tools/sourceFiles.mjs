@@ -8,9 +8,11 @@ export const sourceFiles = (directory, exclude = []) => {
     ['.ts', '.tsx', '.js', '.mjs'],
     ['**/*.d.ts', ...exclude]
   );
+
   if (!files.length) {
     throw new Error(`No source files found in ${directory}/`);
   }
+
   return files.sort();
 };
 
@@ -23,18 +25,24 @@ export const tokenText = (token) =>
 // Walking the parsed tree keeps template strings, regular expressions and JSX intact.
 export const tokensOf = (node) => {
   const tokens = [];
+
   const visit = (child) => {
     if (ts.isJSDoc(child) || child.kind === ts.SyntaxKind.EndOfFileToken) {
       return;
     }
+
     if (ts.isToken(child)) {
       if (!ts.isJsxText(child) || !child.containsOnlyTriviaWhiteSpaces) {
         tokens.push(child);
       }
+
       return;
     }
+
     child.getChildren().forEach(visit);
   };
+
   visit(node);
+
   return tokens;
 };

@@ -61,20 +61,25 @@ export const useWordSelection = ({
     const identity = wordIdentity(word);
     setUnpicked((previous) => {
       const updated = new Set(previous);
+
       if (updated.has(identity)) {
         updated.delete(identity);
       } else {
         updated.add(identity);
       }
+
       return updated;
     });
   };
+
   const pickAll = () => setUnpicked(new Set());
   const clearAll = () => setUnpicked(new Set(words.map(wordIdentity)));
+
   const setFilter = (next: string) => {
     setFilterValue(next);
     setRequestedPage(1);
   };
+
   const setChosenGroup = (next: string | null) => {
     setChosenGroupValue(next);
     setRequestedPage(1);

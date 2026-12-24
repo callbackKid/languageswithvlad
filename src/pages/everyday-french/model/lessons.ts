@@ -23,5 +23,6 @@ export const EVERYDAY_FRENCH_LESSONS: readonly EverydayLesson[] = [
 
 export const findEverydayLesson = (path: string): EverydayLesson | undefined => {
   const normalized = '/' + path.split('/').filter(Boolean).join('/');
+
   return EVERYDAY_FRENCH_LESSONS.find((lesson) => lesson.path === normalized);
 };

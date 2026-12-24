@@ -22,12 +22,15 @@ const FEEDBACK_TONE: Record<Grade, string> = {
 // How an answer compares with the right one and the others just as right: the best of them.
 const gradeAnswer = (input: string, question: ExerciseQuestion): Grade => {
   const grades = [question.answer, ...question.accept].map((answer) => grade(input, answer));
+
   if (grades.includes('ok')) {
     return 'ok';
   }
+
   if (grades.includes('accent')) {
     return 'accent';
   }
+
   return grades[0] ?? 'bad';
 };
 
@@ -56,6 +59,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
   const [score, setScore] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
+
   const { language } = exercise;
   const question = questions[index];
   const isTranslate = question?.type === 'translate';
@@ -75,31 +79,40 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
     if (!question) {
       return;
     }
+
     // a picked option has no typo to forgive: [maʒe] for [mɑ̃ʒe] is wrong, not "mind the accents"
     let graded: Grade;
+
     if (question.type === 'choice') {
       graded = given === question.answer ? 'ok' : 'bad';
     } else {
       graded = gradeAnswer(given, question);
     }
+
     if (graded === 'empty') {
       return;
     }
+
     setResult(graded);
     setShowRu(true);
+
     if (question.type === 'translate') {
       setCheckedText(given);
+
       if (graded === 'ok') {
         setScore((previous) => previous + 1);
       } else {
         inputRef.current?.focus();
       }
+
       return;
     }
+
     if (graded !== 'bad') {
       setScore((previous) => previous + 1);
     }
   };
+
   const goTo = (position: number) => {
     setIndex(position);
     setTyped('');
@@ -109,7 +122,9 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
     setRevealed(false);
     setShowRu(false);
   };
+
   const next = () => goTo(index + 1);
+
   const again = () => {
     setQuestions(shuffle(exercise.questions));
     setScore(0);
@@ -123,6 +138,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
       closeLabel={closeLabel ?? commonText.t('close')}
     />
   );
+
   if (!question) {
     return (
       <div className="ex made-exercise">
@@ -144,6 +160,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
       : [];
 
   let finishedFeedback = null;
+
   if (finished && result) {
     if (result === 'ok') {
       finishedFeedback = commonText.t('right');
@@ -186,6 +203,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
         <div className="choices">
           {question.options.map((option) => {
             let stateClass = '';
+
             if (picked !== null) {
               if (option === question.answer) {
                 stateClass = ' ok';
@@ -193,6 +211,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
                 stateClass = ' bad';
               }
             }
+
             return (
               <Button
                 variant="unstyled"
@@ -215,6 +234,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
           className="quiz-input"
           onSubmit={(event) => {
             event.preventDefault();
+
             if (finished) {
               next();
             } else {
@@ -256,9 +276,11 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
                 </span>
               );
             }
+
             if (token.status === 'neutral') {
               return <span key={tokenIndex}>{token.text}</span>;
             }
+
             return (
               <span key={tokenIndex} className={styles[`word-${token.status}`]}>
                 {token.text}

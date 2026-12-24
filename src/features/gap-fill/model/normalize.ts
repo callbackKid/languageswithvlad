@@ -9,9 +9,11 @@ export const normalizeGaps = (raw: unknown): GapItem[] => {
     .map(asObject)
     .map((item) => {
       const answer = asText(item.answer);
+
       if (!answer) {
         return null;
       }
+
       const wrongOptions = [
         ...new Set(
           asArray(item.options)
@@ -19,6 +21,7 @@ export const normalizeGaps = (raw: unknown): GapItem[] => {
             .filter((option) => option && normalize(option) !== normalize(answer))
         ),
       ].slice(0, 3);
+
       return {
         before: typeof item.before === 'string' ? item.before : '',
         after: typeof item.after === 'string' ? item.after : '',
@@ -30,8 +33,10 @@ export const normalizeGaps = (raw: unknown): GapItem[] => {
       };
     })
     .filter((item): item is GapItem => !!item);
+
   if (!items.length) {
     throw new Error('empty');
   }
+
   return items;
 };

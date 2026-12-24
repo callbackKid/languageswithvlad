@@ -8,5 +8,6 @@ const NO_ELISION_ONSET =
 // Whether a French word starts with a vowel or mute h and therefore triggers elision (j', l', d'…).
 export const triggersFrenchElision = (word: string): boolean => {
   const trimmed = word.trim();
+
   return FRENCH_VOWEL_OR_H.test(trimmed) && !NO_ELISION_ONSET.test(trimmed);
 };

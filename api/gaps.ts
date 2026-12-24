@@ -31,6 +31,7 @@ const promptFor = (fields: Record<string, unknown>, words: { fr: string; ru: str
   const level = asLevel(fields.level) ?? 'A1';
   // already resolved by the app: never the language of the words
   const translateTo = asExplainLanguage(fields.translateTo);
+
   switch (fields.kind) {
     case 'phrases':
       return phraseBuilderPrompt(words, count, language, level, translateTo);
@@ -50,9 +51,11 @@ const checkTranslation = async (fields: Record<string, unknown>, response: Verce
     .slice(0, MAX_ACCEPTED)
     .map((item) => text(item, MAX_SENTENCE_LENGTH))
     .filter(Boolean);
+
   if (!source || !answer || !accepted.length) {
     return response.status(400).json({ error: 'nothing_sent' });
   }
+
   const prompt = translateCheckPrompt({
     source,
     accepted,
@@ -61,6 +64,7 @@ const checkTranslation = async (fields: Record<string, unknown>, response: Verce
     level: asLevel(fields.level) ?? 'A1',
     explainIn: asExplainLanguage(fields.explainIn),
   });
+
   // the same answer to the same sentence gets the same verdict, so it may come from the cache
   return response
     .status(200)
@@ -74,10 +78,13 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (!(await checkPost(request, response, 'ai'))) {
       return;
     }
+
     const fields = asFields(request.body);
+
     if (fields.kind === 'translate-check') {
       return await checkTranslation(fields, response);
     }
+
     if (
       fields.kind !== undefined &&
       fields.kind !== 'gaps' &&
@@ -86,6 +93,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     ) {
       return response.status(400).json({ error: 'bad_request' });
     }
+
     const raw: unknown[] = Array.isArray(fields.words) ? fields.words : [];
     const words = raw
       .slice(0, MAX_WORDS)
@@ -95,9 +103,11 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         ru: text(word.ru, MAX_TRANSLATION_LENGTH),
       }))
       .filter((word) => word.fr);
+
     if (!words.length) {
       return response.status(400).json({ error: 'nothing_sent' });
     }
+
     // Fresh sentences every time, so no caching.
     return response.status(200).json(
       await claudeJSON(promptFor(fields, words), {

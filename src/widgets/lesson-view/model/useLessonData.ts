@@ -42,6 +42,7 @@ export const useLessonAnalysis = ({
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const pendingRefresh = useRef<{ key: string }>(undefined);
+
   const identity = `${lesson.hash}:${translateTo}:${uiLanguage}`;
   const headingLanguage = languageOfLesson(lesson);
 
@@ -49,6 +50,7 @@ export const useLessonAnalysis = ({
     pendingRefresh.current = { key: identity };
     setAttempt((previous) => previous + 1);
   };
+
   const retry = () => setAttempt((previous) => previous + 1);
 
   // Analyses are cached by lesson hash and effective translation language: editing a lesson or
@@ -58,16 +60,21 @@ export const useLessonAnalysis = ({
     const activeRefresh =
       pendingRefresh.current?.key === identity ? pendingRefresh.current : undefined;
     const cached = activeRefresh ? null : readAnalysis(lesson.hash, translateTo, uiLanguage);
+
     if (cached) {
       setAnalysis(cached);
       setState('ready');
+
       return;
     }
+
     if (!hasClaude) {
       setAnalysis(localParse(lesson.body, headingLanguage));
       setState('ready');
+
       return;
     }
+
     setAnalysis((previous) =>
       previous && !previous.local ? previous : localParse(lesson.body, headingLanguage)
     );
@@ -77,9 +84,11 @@ export const useLessonAnalysis = ({
       .then((raw) => {
         const prepared = normalizeAnalysis(raw);
         const target = resolveTranslationLanguage(translateTo, uiLanguage, prepared.language);
+
         if (alive || !readAnalysis(lesson.hash, translateTo, uiLanguage)) {
           save(analysisKey(lesson.hash, target), prepared);
         }
+
         if (alive) {
           onAnalysis?.({ key: lesson.key, hash: lesson.hash }, prepared, translateTo, uiLanguage);
           setAnalysis(prepared);
@@ -100,6 +109,7 @@ export const useLessonAnalysis = ({
           pendingRefresh.current = undefined;
         }
       });
+
     return () => {
       alive = false;
     };
@@ -131,6 +141,7 @@ export const useLessonExtras = ({
   uiLanguage: UiLanguage;
 }) => {
   const extrasKey = `extras:${lesson.hash}:${uiLanguage}`;
+
   const [extras, setExtras] = useState<LessonExtras | null>(() =>
     loadChecked(extrasKey, normalizeExtras)
   );
@@ -150,9 +161,11 @@ export const useLessonExtras = ({
     const cached = activeRefresh ? null : loadChecked(extrasKey, normalizeExtras);
     setExtras(cached);
     setState('idle');
+
     if (cached || !wantsExtras || !hasClaude) {
       return;
     }
+
     let alive = true;
     setState('loading');
     // Coalesce in-flight reads so leaving and returning to the tab does not pay twice.
@@ -160,6 +173,7 @@ export const useLessonExtras = ({
       .then((raw) => {
         const read = normalizeExtras(raw);
         save(extrasKey, read);
+
         if (alive) {
           setExtras(read);
           setState('idle');
@@ -169,6 +183,7 @@ export const useLessonExtras = ({
         if (!alive) {
           return;
         }
+
         setState('error');
         setError(
           failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
@@ -179,6 +194,7 @@ export const useLessonExtras = ({
           pendingRefresh.current = undefined;
         }
       });
+
     return () => {
       alive = false;
     };

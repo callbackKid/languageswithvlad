@@ -26,8 +26,10 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   private handleRetry = () => {
     if (this.props.onRetry) {
       this.props.onRetry();
+
       return;
     }
+
     this.setState({ hasError: false });
   };
 
@@ -35,7 +37,9 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     if (!this.state.hasError) {
       return this.props.children;
     }
+
     const { t } = translator(common);
+
     return (
       <main className="page">
         <Note tone="err" role="alert">

@@ -84,20 +84,27 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (!(await checkPost(request, response, 'ai'))) {
       return;
     }
+
     const fields = asFields(request.body);
     const action = fields.action ?? 'words';
+
     if (action === 'conjugate') {
       const infinitive = typeof fields.inf === 'string' ? fields.inf.trim() : '';
       const ru = text(fields.ru, MAX_CONJUGATION_TRANSLATION_LENGTH);
+
       if (!infinitive || infinitive.length > MAX_INFINITIVE_LENGTH) {
         return response.status(400).json({ error: 'bad_request' });
       }
+
       // an app from before German verb tables sends no language: its verbs are French
       const language = fields.language === undefined ? 'fr' : asVerbLanguage(fields.language);
+
       if (!language) {
         return response.status(400).json({ error: 'bad_request' });
       }
+
       const fresh = fields.fresh === true;
+
       return response
         .status(200)
         .json(
@@ -107,11 +114,14 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
           )
         );
     }
+
     if (action === 'discussion') {
       const level = asLevel(fields.level);
+
       if (!level) {
         return response.status(400).json({ error: 'bad_request' });
       }
+
       const prompt = discussionPrompt({
         language: asLanguage(fields.language),
         level,
@@ -120,6 +130,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         explainIn: asExplainLanguage(fields.explainIn),
         translateTo: asExplainLanguage(fields.translateTo),
       });
+
       // a new question every time, so no caching
       return response
         .status(200)
@@ -127,11 +138,14 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
           await claudeJSON(prompt, { model: MODEL, maxTokens: DISCUSSION_TOKENS, cache: false })
         );
     }
+
     if (action === 'practice') {
       const title = text(fields.title, MAX_TITLE_LENGTH);
+
       if (!title) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
+
       const prompt = grammarPracticePrompt({
         language: asLanguage(fields.language),
         level: asLevel(fields.level) ?? 'A2',
@@ -141,15 +155,19 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         explainIn: asExplainLanguage(fields.explainIn),
         translateTo: asExplainLanguage(fields.translateTo),
       });
+
       return response
         .status(200)
         .json(await claudeJSON(prompt, { model: MODEL, maxTokens: PRACTICE_TOKENS }));
     }
+
     if (action === 'phonetics-practice') {
       const title = text(fields.title, MAX_TITLE_LENGTH);
+
       if (!title) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
+
       const prompt = phoneticsPracticePrompt({
         language: asLanguage(fields.language),
         level: asLevel(fields.level) ?? 'A2',
@@ -158,6 +176,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         count: PHONETICS_QUESTIONS,
         explainIn: asExplainLanguage(fields.explainIn),
       });
+
       // asked again for another round: never the same questions twice
       return response.status(200).json(
         await claudeJSON(prompt, {
@@ -167,18 +186,23 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         })
       );
     }
+
     if (action === 'homework') {
       // making homework is the teacher's tool
       if (!(await checkTeacher(request, response))) {
         return;
       }
+
       const lesson = typeof fields.body === 'string' ? fields.body : '';
+
       if (!lesson.trim()) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
+
       if (lesson.length > MAX_LESSON_LENGTH) {
         return response.status(413).json({ error: 'lesson_too_long' });
       }
+
       const keyWords = asList(fields.keyWords)
         .slice(0, MAX_KEY_WORDS)
         .map((word: unknown) => text(word, MAX_KEY_WORD_LENGTH))
@@ -190,20 +214,24 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         sentences: sentenceCount(fields.sentences),
         translation: asTranslationRequest(fields),
       });
+
       // asked again for another version: never the same answer twice
       return response
         .status(200)
         .json(await claudeJSON(prompt, { model: MODEL, maxTokens: HOMEWORK_TOKENS, cache: false }));
     }
+
     if (action === 'exercise') {
       const grammar = text(fields.grammar, MAX_GRAMMAR_LENGTH);
       const words = asList(fields.words)
         .slice(0, MAX_EXERCISE_WORDS)
         .map((word: unknown) => text(word, MAX_KEY_WORD_LENGTH))
         .filter(Boolean);
+
       if (!grammar && !words.length) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
+
       const prompt = exercisePrompt({
         language: asLanguage(fields.language),
         level: asLevel(fields.level) ?? 'A2',
@@ -213,11 +241,13 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
         translateTo: asExplainLanguage(fields.translateTo),
         explainIn: asExplainLanguage(fields.explainIn),
       });
+
       // asked again for another exercise: never the same questions twice
       return response
         .status(200)
         .json(await claudeJSON(prompt, { model: MODEL, maxTokens: EXERCISE_TOKENS, cache: false }));
     }
+
     if (action === 'groups') {
       const words = asList(fields.words)
         .slice(0, MAX_GROUP_WORDS)
@@ -227,32 +257,40 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
           ru: text(word.ru, MAX_TRANSLATION_LENGTH),
         }))
         .filter((word) => word.fr);
+
       if (!words.length) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
+
       const known = asList(fields.known)
         .slice(0, MAX_KNOWN_GROUPS)
         .map((name: unknown) => text(name, MAX_GROUP_NAME_LENGTH))
         .filter(Boolean);
       const prompt = wordGroupsPrompt(words, known, asExplainLanguage(fields.explainIn));
+
       return response
         .status(200)
         .json(await claudeJSON(prompt, { model: FAST_MODEL, maxTokens: GROUPS_TOKENS }));
     }
+
     if (action !== 'words' && action !== 'extras' && action !== 'phonetics') {
       return response.status(400).json({ error: 'bad_request' });
     }
 
     const body = typeof fields.body === 'string' ? fields.body : '';
+
     if (!body.trim()) {
       return response.status(400).json({ error: 'nothing_sent' });
     }
+
     if (body.length > MAX_LESSON_LENGTH) {
       return response.status(413).json({ error: 'lesson_too_long' });
     }
+
     const fresh = fields.fresh === true;
     const levels = asLevels(fields.levels);
     let prompt: StructuredPrompt;
+
     if (action === 'extras') {
       prompt = lessonExtrasPrompt(body, asExplainLanguage(fields.explainIn), levels);
     } else if (action === 'phonetics') {
@@ -260,6 +298,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     } else {
       prompt = analysisPrompt(body, levels, asTranslationRequest(fields));
     }
+
     return response
       .status(200)
       .json(await claudeJSON(prompt, { model: MODEL, maxTokens: LESSON_TOKENS, cache: !fresh }));
@@ -274,6 +313,7 @@ const questionCount = (value: unknown): number => {
   if (typeof value !== 'number' || !Number.isInteger(value)) {
     return DEFAULT_EXERCISE_QUESTIONS;
   }
+
   return Math.min(MAX_EXERCISE_QUESTIONS, Math.max(MIN_EXERCISE_QUESTIONS, value));
 };
 
@@ -281,5 +321,6 @@ const sentenceCount = (value: unknown): number => {
   if (typeof value !== 'number' || !Number.isInteger(value)) {
     return DEFAULT_TRANSLATE_SENTENCES;
   }
+
   return Math.min(MAX_TRANSLATE_SENTENCES, Math.max(MIN_TRANSLATE_SENTENCES, value));
 };

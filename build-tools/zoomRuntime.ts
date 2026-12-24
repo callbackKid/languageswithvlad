@@ -9,12 +9,15 @@ const zoomReactImport = (id: string, importer?: string): string | undefined => {
   if (!importer?.includes(ZOOM_PACKAGE) && !importer?.includes(ZOOM_REACT_DOM)) {
     return;
   }
+
   if (id === 'react') {
     return 'zoom-react';
   }
+
   if (id === 'react-dom' || id === 'react-dom/client') {
     return id.replace('react-dom', 'zoom-react-dom');
   }
+
   return undefined;
 };
 
@@ -24,9 +27,11 @@ export const zoomRuntime = (): Plugin => ({
   enforce: 'pre',
   resolveId(id, importer, options) {
     const alias = zoomReactImport(id, importer);
+
     if (alias) {
       return this.resolve(alias, importer, { ...options, skipSelf: true });
     }
+
     return null;
   },
   config: () => ({
@@ -42,9 +47,11 @@ export const zoomRuntime = (): Plugin => ({
                 { filter: /^react(?:-dom)?$/ },
                 ({ path, importer, resolveDir, kind }) => {
                   const alias = zoomReactImport(path, importer);
+
                   if (alias) {
                     return build.resolve(alias, { importer, resolveDir, kind });
                   }
+
                   return undefined;
                 }
               );

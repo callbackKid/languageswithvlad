@@ -32,6 +32,7 @@ const TestRunner: FC<TestRunnerProps> = ({
   onExit,
 }) => {
   const { t, locale } = useTranslation(levelTest);
+
   const byId = new Map(bank.map((question) => [question.id, question]));
   const total = draft.items.length;
   const currentItem = draft.items[draft.index];
@@ -88,6 +89,7 @@ const TestRunner: FC<TestRunnerProps> = ({
         {currentItem.optionOrder.map((originalIndex: OptionIndex, displayIndex: number) => {
           const text = question.options[originalIndex];
           const isSelected = hasAnswered && chosen === originalIndex;
+
           return (
             <Button
               key={originalIndex}

@@ -49,6 +49,7 @@ const QuizChoiceQuestion: FC<QuizChoiceQuestionProps> = ({
       <div className="choices">
         {question.choices.map((choice) => {
           let stateClass = '';
+
           if (picked != null) {
             if (choice === rightAnswer) {
               stateClass = ' ok';
@@ -56,6 +57,7 @@ const QuizChoiceQuestion: FC<QuizChoiceQuestionProps> = ({
               stateClass = ' bad';
             }
           }
+
           return (
             <Button
               variant="unstyled"

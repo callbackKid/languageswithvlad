@@ -56,6 +56,7 @@ const TestOverviewCard: FC<TestOverviewCardProps> = ({
 }) => {
   const { t, locale } = useTranslation(levelTest);
   const [isConfirmingRetake, setIsConfirmingRetake] = useState(false);
+
   const total = BANK_LENGTHS[kind];
   const answered = draft ? Object.keys(draft.answers).length : 0;
 
@@ -64,6 +65,7 @@ const TestOverviewCard: FC<TestOverviewCardProps> = ({
       {t('startTest')}
     </Button>
   );
+
   if (draft) {
     actions = (
       <>

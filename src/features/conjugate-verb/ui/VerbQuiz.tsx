@@ -40,6 +40,7 @@ const VerbQuiz: FC<VerbQuizProps> = ({ conjugations, onClose }) => {
     </ExerciseHead>
   );
   const question = questions[index];
+
   if (!question) {
     return (
       <div className="ex">
@@ -62,12 +63,15 @@ const VerbQuiz: FC<VerbQuizProps> = ({ conjugations, onClose }) => {
       </div>
     );
   }
+
   const next = () => {
     setIndex((previous) => previous + 1);
     setTyped('');
     setResult(null);
   };
+
   const questionLanguage = languageOfTense(question.t);
+
   return (
     <div className="ex">
       {head}
@@ -79,18 +83,25 @@ const VerbQuiz: FC<VerbQuizProps> = ({ conjugations, onClose }) => {
         className="quiz-input"
         onSubmit={(event) => {
           event.preventDefault();
+
           if (result) {
             next();
+
             return;
           }
+
           const grading = grade(typed, question.f, question.p);
+
           if (grading === 'empty') {
             return;
           }
+
           setResult(grading);
+
           if (grading === 'ok') {
             setScore((previous) => previous + 1);
           }
+
           if (grading === 'ok' || grading === 'bad') {
             recordForm(
               question.inf,

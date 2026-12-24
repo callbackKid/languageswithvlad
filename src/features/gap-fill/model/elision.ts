@@ -16,22 +16,31 @@ const elideFrenchBefore = (before: string, targets: string[]): string => {
   if (!targets.length) {
     return before;
   }
+
   const siMatch = before.match(SI_BEFORE);
+
   if (siMatch) {
     const [, prefix = '', word = ''] = siMatch;
+
     if (targets.every((target) => IL_ONSET.test(target.trim()))) {
       return before.slice(0, before.length - siMatch[0].length) + prefix + word.slice(0, -1) + "'";
     }
+
     return before;
   }
+
   const match = before.match(ELIDABLE_BEFORE);
+
   if (!match) {
     return before;
   }
+
   const [, prefix = '', word = ''] = match;
+
   if (!targets.every(triggersFrenchElision)) {
     return before;
   }
+
   return before.slice(0, before.length - match[0].length) + prefix + word.slice(0, -1) + "'";
 };
 
@@ -52,11 +61,14 @@ export const formatGapSentence = (
 ): FormattedGapSentence => {
   let before = item.before.trim();
   const after = item.after.trim();
+
   if (language === 'fr' && before) {
     const targets = isAnswered ? [item.answer] : item.choices;
     before = elideFrenchBefore(before, targets);
   }
+
   const tightBefore = (language === 'fr' || language === 'it') && TRAILING_APOSTROPHE.test(before);
+
   return {
     before,
     spaceBefore: Boolean(before) && !tightBefore,

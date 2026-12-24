@@ -74,6 +74,7 @@ const supabaseConnection = (
       }))
     );
   });
+
   return {
     id,
     send: async (event, payload) => {
@@ -83,12 +84,15 @@ const supabaseConnection = (
           event,
           payload: { ...payload, from: id },
         });
+
         if (result === 'ok') {
           return 'ok';
         }
+
         if (result === 'timed out') {
           return 'timed out';
         }
+
         return 'error';
       } catch {
         return 'error';
@@ -136,36 +140,47 @@ const localConnection = (room: string, name: string): BoardConnection => {
   let statusHandler: (status: 'live' | 'offline') => void = () => undefined;
   const announcePeers = () =>
     peersHandler([...peers].map(([peerId, peerName]) => ({ id: peerId, name: peerName })));
+
   channel.onmessage = (message: MessageEvent<unknown>) => {
     const { event, payload } = asObject(message.data);
+
     if (typeof event !== 'string' || !isObject(payload) || typeof payload.from !== 'string') {
       return;
     }
+
     if (event === 'presence') {
       const known = peers.has(payload.from);
+
       if (payload.leaving === true) {
         peers.delete(payload.from);
       } else {
         peers.set(payload.from, typeof payload.name === 'string' ? payload.name : '');
       }
+
       // answer a newcomer, so both sides know about each other
       if (!known && payload.leaving !== true) {
         channel.postMessage({ event: 'presence', payload: { from: id, name } });
       }
+
       announcePeers();
+
       return;
     }
+
     handlers.get(event)?.(payload);
   };
+
   // a closed tab says goodbye too, so it leaves the others' list of people
   const leave = () =>
     channel.postMessage({ event: 'presence', payload: { from: id, leaving: true } });
   window.addEventListener('pagehide', leave);
+
   return {
     id,
     send: (event, payload) => {
       try {
         channel.postMessage({ event, payload: { ...payload, from: id } });
+
         return Promise.resolve('ok');
       } catch {
         return Promise.resolve('error');
@@ -202,10 +217,13 @@ export const connectBoard = async (
 ): Promise<BoardConnection | null> => {
   if (server) {
     const supabase = await loadBoardSharing();
+
     return signal.aborted ? null : supabaseConnection(supabase, server, room, name);
   }
+
   if (import.meta.env.DEV && typeof BroadcastChannel !== 'undefined') {
     return localConnection(room, name);
   }
+
   return null;
 };

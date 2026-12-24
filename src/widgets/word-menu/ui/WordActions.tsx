@@ -73,6 +73,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
     if (!picked || !menu.current) {
       return;
     }
+
     menu.current.style.setProperty('--word-top', `${picked.top}px`);
     menu.current.style.setProperty('--word-left', `${picked.left}px`);
   }, [picked]);
@@ -81,6 +82,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
     if (!picked?.source) {
       return;
     }
+
     const detail: CardFound = { card: found, source: picked.source };
     window.dispatchEvent(new CustomEvent(CARD_EVENT, { detail }));
   };
@@ -88,39 +90,50 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
   const cardNow = async (): Promise<WordCard | null> => {
     if (card) {
       report(card);
+
       return card;
     }
+
     if (!picked) {
       return null;
     }
+
     const pick = pickCount.current;
     setState('loading');
     setError('');
     // Resolve once so the request and the cache key always match.
     const translation = translationLanguage(picked.language);
+
     try {
       const answer = normalizeWordCard(
         await api.word(picked.text, picked.context, translation, picked.language),
         picked.text
       );
+
       if (!answer) {
         throw new Error('empty');
       }
+
       saveWordCard(picked.text, picked.context, answer, translation, picked.language);
       report(answer);
+
       if (pick !== pickCount.current) {
         return null;
       }
+
       setCard(answer);
       setState('idle');
+
       return answer;
     } catch (failure) {
       if (pick !== pickCount.current) {
         return null;
       }
+
       setState('error');
       // Read at failure time so a language switch during loading is reflected.
       setError(failure instanceof ApiError ? failure.message : translator(wordActions).t('failed'));
+
       return null;
     }
   };
@@ -134,8 +147,10 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
     if (!card || !lesson) {
       return;
     }
+
     setAdding('saving');
     setAddError('');
+
     try {
       await api.append(docId, docLine(card), lesson.key);
       setAdding('done');
@@ -151,6 +166,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
   if (!picked) {
     return null;
   }
+
   const { language } = picked;
   const hasTables = Object.hasOwn(TENSES_BY_LANGUAGE, language);
   const shownViews = WORD_ACTION_VIEWS.filter(
@@ -159,6 +175,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
   const wordElement = (chunk: ReactNode) => <b lang={language}>{chunk}</b>;
 
   let addLabel = lesson ? t('addToLesson', { n: lesson.n }) : '';
+
   if (adding === 'saving') {
     addLabel = commonText.t('adding');
   } else if (adding === 'done') {

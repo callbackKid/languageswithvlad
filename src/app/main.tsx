@@ -18,9 +18,11 @@ import { preloadSecondaryPage } from './lazyPages';
 import { initializeDocumentId } from './model/useDocumentSync';
 
 const root = document.getElementById('root');
+
 if (!root) {
   throw new Error('index.html has no #root element');
 }
+
 const appRoot = createRoot(root);
 const docId = initializeDocumentId();
 setProgressDoc(docId);
@@ -40,8 +42,10 @@ const start = async () => {
         </Note>
       </main>
     );
+
     return;
   }
+
   appRoot.render(
     <StrictMode>
       <ErrorBoundary onRetry={() => window.location.reload()}>

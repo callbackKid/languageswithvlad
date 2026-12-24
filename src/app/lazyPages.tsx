@@ -6,6 +6,7 @@ import { Button, Note, Spinner } from '@/shared/ui/controls';
 
 const PageUnavailable: FC = () => {
   const { t } = useTranslation(common);
+
   return (
     <Note tone="err" role="alert">
       <p>{t('somethingWrong')}</p>
@@ -176,6 +177,7 @@ const SECONDARY_LOADERS: Partial<Record<Section, () => Promise<unknown>>> = {
 export const preloadSecondaryPage = (path: string) => {
   const section = parsePath(path)?.section;
   const load = section ? SECONDARY_LOADERS[section] : undefined;
+
   if (load) {
     void load().catch(() => undefined);
   }

@@ -36,6 +36,7 @@ const LanguagePicker: FC<LanguagePickerProps> = ({
     if (!isUiLanguage(value)) {
       return;
     }
+
     setHasError(false);
     startTransition(async () => {
       try {

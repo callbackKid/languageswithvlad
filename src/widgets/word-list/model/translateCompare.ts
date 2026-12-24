@@ -28,6 +28,7 @@ export const joinsNext = (word: string): boolean => word.endsWith("'");
 
 const gradeToken = (typed: string, expected: string): WordGrade => {
   const result = grade(typed, expected);
+
   return result === 'ok' || result === 'accent' ? result : 'bad';
 };
 
@@ -38,9 +39,11 @@ const align = (typed: string[], expected: string[]): { cost: number; marks: Word
   const costAt = (row: number, column: number) => costs[row * columns + column] ?? 0;
   const gradeAt = (row: number, column: number) =>
     gradeToken(typed[row - 1] ?? '', expected[column - 1] ?? '');
+
   for (let row = 0; row <= typed.length; row++) {
     for (let column = 0; column <= expected.length; column++) {
       let best = (row + column) * GAP_COST;
+
       if (row > 0 && column > 0) {
         best = Math.min(
           costAt(row - 1, column - 1) + COST[gradeAt(row, column)],
@@ -48,16 +51,20 @@ const align = (typed: string[], expected: string[]): { cost: number; marks: Word
           costAt(row, column - 1) + GAP_COST
         );
       }
+
       costs[row * columns + column] = best;
     }
   }
+
   const marks: WordMark[] = [];
   let row = typed.length;
   let column = expected.length;
+
   while (row > 0 || column > 0) {
     const typedWord = typed[row - 1] ?? '';
     const expectedWord = expected[column - 1] ?? '';
     const wordGrade = row > 0 && column > 0 ? gradeAt(row, column) : 'bad';
+
     if (
       row > 0 &&
       column > 0 &&
@@ -77,6 +84,7 @@ const align = (typed: string[], expected: string[]): { cost: number; marks: Word
       column--;
     }
   }
+
   return { cost: costAt(typed.length, expected.length), marks: marks.reverse() };
 };
 
@@ -85,13 +93,17 @@ const align = (typed: string[], expected: string[]): { cost: number; marks: Word
 export const compareTranslation = (answer: string, accepted: string[]): Comparison => {
   const typed = splitWords(answer);
   let closest: { cost: number; marks: WordMark[] } | null = null;
+
   for (const translation of accepted) {
     const result = align(typed, splitWords(translation));
+
     if (!closest || result.cost < closest.cost) {
       closest = result;
     }
   }
+
   const marks = closest?.marks ?? [];
+
   return {
     marks,
     isCorrect: marks.length > 0 && marks.every((mark) => mark.kind === 'ok'),

@@ -17,10 +17,12 @@ type GroupButtonProps = {
 
 const GroupButton: FC<GroupButtonProps> = ({ name, words, onStart }) => {
   const { t } = useTranslation(makeExerciseText);
+
   // too few: one note over the list says why (groupNote), rather than one under every group
   if (!canMakeGroupExercise(words)) {
     return null;
   }
+
   return (
     <Button
       variant="ghost"
@@ -69,6 +71,7 @@ const WordGroupSection: FC<WordGroupSectionProps> = ({
 }) => {
   const { t } = useTranslation(exercises);
   const translationOf = useTranslationLanguage();
+
   const groupTitle = name || t('otherGroup');
 
   return (
@@ -87,6 +90,7 @@ const WordGroupSection: FC<WordGroupSectionProps> = ({
       <ul className={styles.words}>
         {words.map((word) => {
           const identity = wordIdentity(word);
+
           return (
             <WordRow
               key={identity}

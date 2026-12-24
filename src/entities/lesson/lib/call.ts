@@ -29,34 +29,41 @@ const zoomDetails = (url: string, text: string, position: number) => {
   const nearby = text.slice(position, position + url.length + PASSCODE_NEARBY);
   const written = nearby.match(PASSCODE)?.[1];
   let fromLink = '';
+
   try {
     fromLink = new URL(url).searchParams.get('pwd') ?? '';
   } catch {
     // not a valid URL after all; no passcode from it
   }
+
   return { meetingNumber, passcode: written ?? fromLink };
 };
 
 // The last Meet or Zoom link in the document (the newest lesson is at the end), or null.
 export const findCall = (text: string): CallLink | null => {
   let newest: { url: string; kind: 'meet' | 'zoom'; position: number } | null = null;
+
   for (const [pattern, kind] of [
     [MEET, 'meet'],
     [ZOOM, 'zoom'],
   ] as const) {
     for (const match of text.matchAll(pattern)) {
       const position = match.index ?? 0;
+
       if (!newest || position > newest.position) {
         newest = { url: match[0].replace(/[.,;]+$/, ''), kind, position };
       }
     }
   }
+
   if (!newest) {
     return null;
   }
+
   if (newest.kind === 'meet') {
     return { kind: 'meet', url: newest.url };
   }
+
   return { kind: 'zoom', url: newest.url, ...zoomDetails(newest.url, text, newest.position) };
 };
 
@@ -77,5 +84,6 @@ export const openCallWindow = (url: string, layout: 'small' | 'half' = 'small'):
     'cahier-call',
     `popup,width=${width},height=${height},left=${left},top=${top}`
   );
+
   return !!opened;
 };

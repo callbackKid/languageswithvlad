@@ -42,13 +42,17 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   const [unseenNews, setUnseenNews] = useState(hasUnseenNews);
   const [menuOpen, setMenuOpen] = useState(() => !onPhone() && load('menu-open') !== false);
   const path = usePath();
+
   const route = parsePath(path);
   const section = route?.section ?? 'home';
   // a page that is a tab of another section keeps that section's menu link current
   const menuSection = SECTIONS.find((entry) => entry.id === section)?.tabOf ?? section;
   const unknownPath = !route;
+
   const noticedPath = useRouteNotice('missedPath');
+
   let missedPath: string | null = null;
+
   if (unknownPath) {
     missedPath = path;
   } else if (path === '/') {
@@ -85,13 +89,16 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   ) : (
     <meta name="robots" content="noindex" />
   );
+
   useEffect(() => {
     const onVisibility = () => {
       if (document.hidden) {
         stopSpeaking();
       }
     };
+
     document.addEventListener('visibilitychange', onVisibility);
+
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, []);
 
@@ -107,6 +114,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
     if (previousSection.current === 'document' && section !== 'document') {
       void syncDocument();
     }
+
     previousSection.current = section;
   }, [section, syncDocument]);
 
@@ -114,11 +122,13 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   useEffect(() => {
     const onChanged = () => void syncDocument();
     window.addEventListener('cahier:doc-changed', onChanged);
+
     return () => window.removeEventListener('cahier:doc-changed', onChanged);
   }, [syncDocument]);
 
   // split again only when the text changed: a live sync every minute mostly brings back the same text
   const docText = doc?.text;
+
   const lessons = useMemo(
     () => (typeof docText === 'string' ? splitLessons(docText) : []),
     [docText]
@@ -141,13 +151,17 @@ const App: FC<AppProps> = ({ initialDocId }) => {
     : null;
   const missingLessonKey =
     lessons.length > 0 && requestedLessonKey !== null && !matchedLesson ? requestedLessonKey : null;
+
   const noticedLesson = useRouteNotice('missedLesson');
+
   const missedLesson = missingLessonKey ?? (path === '/lessons' ? noticedLesson : null);
+
   useEffect(() => {
     if (missingLessonKey) {
       navigate('/lessons', { replace: true, state: { missedLesson: missingLessonKey } });
     }
   }, [missingLessonKey]);
+
   const lesson = matchedLesson ?? lessons[lessons.length - 1] ?? null;
   const currentLessonKey = lesson?.key ?? null;
 
@@ -209,9 +223,11 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   const notion = isNotion(docId);
   // Notion pages are written with the same integration that reads them
   let writer = docWriter;
+
   if (notion) {
     writer = notionReady ? 'notion' : null;
   }
+
   const docTarget = {
     docId,
     docWriter: writer,
@@ -222,6 +238,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   const toggleMenu = () => {
     const open = !menuOpen;
     setMenuOpen(open);
+
     // the choice is kept for wide screens; on a phone the list just closes again
     if (!onPhone()) {
       save('menu-open', open);

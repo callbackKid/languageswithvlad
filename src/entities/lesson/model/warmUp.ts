@@ -28,6 +28,7 @@ const FALLBACK_DAYS = 7;
     written in the document. */
 export const previousLesson = (lessons: Lesson[], now = new Date()): Lesson | null => {
   const today = startOfDay(now);
+
   return [...lessons].reverse().find((lesson) => lesson.date.getTime() < today) ?? null;
 };
 
@@ -83,6 +84,7 @@ export const warmUpRound = (
   const targets = [...missedWords, ...fromLesson];
   // wrong answers come from every lesson, so a short lesson still gets four choices
   const pool = bank.words.length >= 4 ? bank.words : targets;
+
   return buildQuiz(targets, pool, missedForms);
 };
 
@@ -102,5 +104,6 @@ export const prepareRound = (words: Word[], bank: Bank, progress: Progress): Qui
     PREPARE_QUESTIONS - hard.length
   );
   const targets = [...fromLesson, ...hard];
+
   return buildQuiz(targets, bank.words.length >= 4 ? bank.words : targets);
 };

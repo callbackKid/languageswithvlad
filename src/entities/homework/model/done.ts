@@ -22,6 +22,7 @@ const getVersion = () => version;
 // outside the hook, so React subscribes once instead of on every render
 const subscribe = (listener: () => void) => {
   subscribers.add(listener);
+
   return () => {
     subscribers.delete(listener);
   };

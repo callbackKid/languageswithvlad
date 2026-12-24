@@ -51,6 +51,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
     if (phonetics || !hasClaude) {
       return;
     }
+
     let alive = true;
     requestOnce(storageKey, () => api.lessonPhonetics(body, getUiLanguage()))
       .then((raw) => {
@@ -59,6 +60,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
         // left meanwhile: the answer is paid for
         save(storageKey, raw);
         latestOnRead.current?.(read.topics.length);
+
         if (alive) {
           setPhonetics(read);
         }
@@ -67,16 +69,19 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
         if (!alive) {
           return;
         }
+
         setError(
           failure instanceof ApiError ? failure.message : translator(common).t('unreadable')
         );
       });
+
     return () => {
       alive = false;
     };
   }, [storageKey, body, hasClaude, attempt, phonetics]);
 
   const lessonLanguage = phonetics?.language ?? language;
+
   if (practising) {
     return (
       <RoundLoader
@@ -103,9 +108,11 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
           const questions = made.questions.filter(
             (question) => question.type === 'choice' && (canHear || !question.heard)
           );
+
           if (!questions.length) {
             throw new Error('empty');
           }
+
           // the questions are asked in the interface language, the options are in the lesson's
           return { ...made, questions, promptIn: explainIn };
         }}
@@ -117,6 +124,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
   if (!phonetics && !hasClaude) {
     return <p className="empty">{commonText.t('needsClaude')}</p>;
   }
+
   if (error) {
     return (
       <Note tone="err" role="alert">
@@ -132,12 +140,15 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
       </Note>
     );
   }
+
   if (!phonetics) {
     return <WaitingFact language={lessonLanguage}>{t('readingPhonetics')}</WaitingFact>;
   }
+
   if (!phonetics.topics.length) {
     return <p className="empty">{t('noPhonetics')}</p>;
   }
+
   return (
     <div className="grammar-rules">
       {phonetics.topics.map((topic, index) => (

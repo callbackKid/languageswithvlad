@@ -42,17 +42,21 @@ export const normalizePhrases = (raw: unknown): PhraseItem[] => {
     .map((item) => {
       const sentence = asText(item.sentence);
       const ru = asText(item.ru);
+
       if (!sentence || !ru) {
         return null;
       }
+
       const rawWords = asArray(item.words).map(asText).map(cleanTile).filter(Boolean);
       const tokens =
         rawWords.length >= MIN_TOKENS
           ? rawWords
           : sentence.split(/\s+/).map(cleanTile).filter(Boolean);
+
       if (tokens.length < MIN_TOKENS) {
         return null;
       }
+
       return {
         sentence,
         tokens,
@@ -61,9 +65,11 @@ export const normalizePhrases = (raw: unknown): PhraseItem[] => {
       };
     })
     .filter((item): item is PhraseItem => !!item);
+
   if (!items.length) {
     throw new Error('empty');
   }
+
   return items;
 };
 
@@ -72,19 +78,24 @@ export const normalizePhrases = (raw: unknown): PhraseItem[] => {
 export const shuffleTokens = (tokens: string[]): PhraseToken[] => {
   const base: PhraseToken[] = tokens.map((text, index) => ({ id: `t${index}`, text }));
   const unique = new Set(tokens.map(normalizeTile));
+
   if (unique.size < 2) {
     return base;
   }
+
   const sameOrder = (candidate: PhraseToken[]) =>
     candidate.every(
       (tile, index) => normalizeTile(tile.text) === normalizeTile(tokens[index] ?? '')
     );
+
   for (let attempt = 0; attempt < MAX_SHUFFLE_TRIES; attempt++) {
     const mixed = shuffle(base);
+
     if (!sameOrder(mixed)) {
       return mixed;
     }
   }
+
   // Deterministic fallback if random shuffles all matched: rotate by one slot.
   return [...base.slice(1), base[0]].filter((tile): tile is PhraseToken => !!tile);
 };
@@ -99,11 +110,13 @@ export type PhraseCheck = {
 export const checkPhraseOrder = (placed: PhraseToken[], expected: string[]): PhraseCheck => {
   const statuses = placed.map((tile, index) => {
     const target = expected[index];
+
     return target !== undefined && normalizeTile(tile.text) === normalizeTile(target)
       ? 'ok'
       : 'bad';
   });
   const ok = placed.length === expected.length && statuses.every((status) => status === 'ok');
+
   return { ok, statuses };
 };
 
@@ -122,23 +135,29 @@ export const moveChip = (
   const sourceList = fromZone === 'answer' ? lists.placed : lists.bank;
   const sourceIndex = sourceList.findIndex((item) => item.id === chipId);
   const chip = sourceList[sourceIndex];
+
   if (!chip) {
     return lists;
   }
+
   const nextPlaced = lists.placed.filter((item) => item.id !== chipId);
   const nextBank = lists.bank.filter((item) => item.id !== chipId);
 
   if (target.zone === 'bank') {
     const clamped = Math.max(0, Math.min(target.index, nextBank.length));
     nextBank.splice(clamped, 0, chip);
+
     return { placed: nextPlaced, bank: nextBank };
   }
 
   let insertAt = target.index;
+
   if (fromZone === 'answer' && sourceIndex < insertAt) {
     insertAt -= 1;
   }
+
   const clamped = Math.max(0, Math.min(insertAt, nextPlaced.length));
   nextPlaced.splice(clamped, 0, chip);
+
   return { placed: nextPlaced, bank: nextBank };
 };

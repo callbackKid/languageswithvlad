@@ -1,19 +1,23 @@
 import { isObject } from './json';
 
 const PREFIX = 'cahier-fr:';
+
 // A raw value still needs validation. Use loadChecked for structured values.
 export const load = (key: string): unknown => {
   try {
     const stored = localStorage.getItem(PREFIX + key);
+
     return stored ? JSON.parse(stored) : null;
   } catch {
     return null;
   }
 };
+
 // Reports whether storage accepted the value, including when storage is full or blocked.
 export const trySave = (key: string, value: unknown): boolean => {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
+
     return true;
   } catch {
     return false;
@@ -32,9 +36,12 @@ export const watchStorage = (key: string, notify: () => void): (() => void) => {
       notify();
     }
   };
+
   window.addEventListener('storage', onStorage);
+
   return () => window.removeEventListener('storage', onStorage);
 };
+
 export const remove = (key: string): void => {
   try {
     localStorage.removeItem(PREFIX + key);
@@ -51,6 +58,7 @@ export const hasSavedKey = (prefix: string): boolean => {
         return true;
       }
     }
+
     return false;
   } catch {
     return false;
@@ -60,12 +68,14 @@ export const hasSavedKey = (prefix: string): boolean => {
 // A saved text; null when there is none or what is kept there isn't a text (damaged, or another shape).
 export const loadText = (key: string): string | null => {
   const stored = load(key);
+
   return typeof stored === 'string' ? stored : null;
 };
 
 // A saved list of texts (ticked homework tasks): anything else in it is dropped.
 export const loadTexts = (key: string): string[] => {
   const stored = load(key);
+
   return Array.isArray(stored)
     ? stored.filter((item): item is string => typeof item === 'string')
     : [];
@@ -75,9 +85,11 @@ export const loadTexts = (key: string): string[] => {
     saved, or when what is saved can't be used (an older shape, a value edited by hand). */
 export const loadChecked = <T>(key: string, check: (raw: unknown) => T | null): T | null => {
   const stored = load(key);
+
   if (stored == null) {
     return null;
   }
+
   try {
     return check(stored);
   } catch {
@@ -105,7 +117,9 @@ export const asFields = <Shape extends Record<string, FieldKind>>(
   if (!isObject(raw)) {
     return null;
   }
+
   const fields = Object.fromEntries(Object.keys(shape).map((field) => [field, raw[field]]));
+
   return hasFields(fields, shape) ? fields : null;
 };
 

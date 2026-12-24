@@ -29,14 +29,17 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
   );
   const cached = useMemo(() => {
     const tables = new Map<string, Conjugation>();
+
     for (const verb of verbs) {
       const language = verbLanguageOf(verb);
       const translation = translationOf(language);
       const table = readConjugation(verb.inf, language, translation);
+
       if (table) {
         tables.set(tableIdentity(verb, translation), table);
       }
     }
+
     return tables;
   }, [verbs, translationOf]);
 
@@ -45,6 +48,7 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
   const isMounted = useRef(false);
   useEffect(() => {
     isMounted.current = true;
+
     return () => {
       isMounted.current = false;
     };
@@ -53,6 +57,7 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
   const lookup = (verb: VerbRef): Entry => {
     const key = tableIdentity(verb, translationOf(verbLanguageOf(verb)));
     const entry = entries[key];
+
     return { ...entry, table: entry?.table ?? cached.get(key) };
   };
 
@@ -61,31 +66,40 @@ export const useVerbConjugations = (verbs: VerbRef[], hasClaude: boolean) => {
       const language = verbLanguageOf(verb);
       const translation = translationOf(language);
       const key = tableIdentity(verb, translation);
+
       if (pending.current.has(key)) {
         return;
       }
+
       const cached =
         entries[key]?.table ?? readConjugation(verb.inf, language, translation) ?? undefined;
+
       if (!fresh && cached) {
         if (!entries[key]?.table || entries[key]?.request) {
           setEntries((previous) => ({ ...previous, [key]: { table: cached } }));
         }
+
         return;
       }
+
       if (!hasClaude) {
         setEntries((previous) => ({
           ...previous,
           [key]: { table: cached, request: { state: 'unavailable' } },
         }));
+
         return;
       }
+
       pending.current.add(key);
       setEntries((previous) => ({
         ...previous,
         [key]: { table: cached, request: { state: 'loading' } },
       }));
+
       try {
         const table = await fetchConjugation(verb, fresh, translation);
+
         if (isMounted.current) {
           setEntries((previous) => ({ ...previous, [key]: { table } }));
         }

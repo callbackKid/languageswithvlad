@@ -44,7 +44,9 @@ const DirectWordsExercise: FC<DirectWordsExerciseProps> = ({
 }) => {
   const { t } = useTranslation(homeworkText);
   const [round, setRound] = useState(0);
+
   const title = gaps ? t('gapsTitle', { n: lesson.n }) : t('wordsTitle', { n: lesson.n });
+
   if (gaps && words.length) {
     return (
       <GapFill
@@ -56,6 +58,7 @@ const DirectWordsExercise: FC<DirectWordsExerciseProps> = ({
       />
     );
   }
+
   return (
     <WordQuiz
       title={title}
@@ -90,12 +93,15 @@ const BankWordsExercise: FC<BankWordsExerciseProps> = ({
 }) => {
   const { t } = useTranslation(homeworkText);
   const preparing = usePreparedLesson(lesson, bank, hasClaude);
+
   const words = lessonWords(lesson, bank, hasClaude);
+
   if (preparing) {
     return (
       <WaitingFact language={words[0]?.language}>{t('preparing', { n: lesson.n })}</WaitingFact>
     );
   }
+
   return (
     <DirectWordsExercise
       lesson={lesson}
@@ -120,14 +126,17 @@ type VerbsExerciseProps = {
     is named). Tables the device doesn't have are asked from Claude. */
 const VerbsExercise: FC<VerbsExerciseProps> = ({ item, language, hasClaude, onClose, onDone }) => {
   const { t } = useTranslation(homeworkText);
+
   const verbs = item.verbs ?? [];
   // "presente" names a tense in three languages: only the lesson's counts
   const tenses = (item.tenses ?? []).filter((name) => languageOfTense(name) === language);
+
   const [tables, setTables] = useState<Conjugation[] | null>(null);
   const [failed, setFailed] = useState<string[]>([]);
 
   // one text, so the effect sees the same verbs as the same value on every render
   const verbList = verbs.join('\n');
+
   useEffect(() => {
     let alive = true;
     void Promise.all(
@@ -136,6 +145,7 @@ const VerbsExercise: FC<VerbsExerciseProps> = ({ item, language, hasClaude, onCl
         if (!hasClaude) {
           return readConjugation(verb, language) ?? verb;
         }
+
         try {
           return await fetchConjugation({ inf: verb, ru: '', language });
         } catch {
@@ -146,9 +156,11 @@ const VerbsExercise: FC<VerbsExerciseProps> = ({ item, language, hasClaude, onCl
       if (!alive) {
         return;
       }
+
       setTables(results.filter((result): result is Conjugation => typeof result !== 'string'));
       setFailed(results.filter((result): result is string => typeof result === 'string'));
     });
+
     return () => {
       alive = false;
     };
@@ -225,6 +237,7 @@ const HomeworkExercise: FC<HomeworkExerciseProps> = ({
       />
     );
   }
+
   if (item.kind === 'verbs' && isVerbLanguage(language)) {
     return (
       <VerbsExercise
@@ -237,11 +250,13 @@ const HomeworkExercise: FC<HomeworkExerciseProps> = ({
       />
     );
   }
+
   // "mots de la leçon 5": the newest lesson with that number; otherwise the homework's own
   const targetLesson =
     (item.lessonNumber !== undefined &&
       [...lessons].reverse().find((candidate) => candidate.n === item.lessonNumber)) ||
     lesson;
+
   if (bank) {
     return (
       <BankWordsExercise
@@ -254,6 +269,7 @@ const HomeworkExercise: FC<HomeworkExerciseProps> = ({
       />
     );
   }
+
   return (
     <DirectWordsExercise
       lesson={targetLesson}

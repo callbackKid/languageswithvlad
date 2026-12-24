@@ -10,6 +10,7 @@ const MAX_PDF_BYTES = 3_000_000;
 
 const loadPdf = async (file: File) => {
   const { PDFDocument } = await import('pdf-lib');
+
   // some textbooks are "encrypted" only to forbid editing; their pages can still be copied
   return {
     PDFDocument,
@@ -23,10 +24,12 @@ export const pdfPageCount = async (file: File): Promise<number> => {
 
 const toBase64 = (bytes: Uint8Array): string => {
   let binary = '';
+
   // in chunks: String.fromCharCode with a whole book's bytes at once overflows the call stack
   for (let offset = 0; offset < bytes.length; offset += 0x8000) {
     binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
   }
+
   return btoa(binary);
 };
 
@@ -38,25 +41,32 @@ export const extractPages = async (
 ): Promise<{ data: string } | { error: string }> => {
   const { PDFDocument, source } = await loadPdf(file);
   const pageCount = source.getPageCount();
+
   if (firstPage < 1 || lastPage > pageCount || firstPage > lastPage) {
     return { error: translator(paper).t('pagesRange', { count: pageCount }) };
   }
+
   if (lastPage - firstPage + 1 > MAX_PDF_PAGES) {
     return { error: translator(paper).t('tooManyPages', { count: MAX_PDF_PAGES }) };
   }
+
   const chapter = await PDFDocument.create();
   const indexes = Array.from(
     { length: lastPage - firstPage + 1 },
     (_unused, offset) => firstPage - 1 + offset
   );
+
   for (const page of await chapter.copyPages(source, indexes)) {
     chapter.addPage(page);
   }
+
   const bytes = await chapter.save();
+
   if (bytes.byteLength > MAX_PDF_BYTES) {
     return {
       error: translator(paper).t('pagesTooLarge'),
     };
   }
+
   return { data: toBase64(bytes) };
 };

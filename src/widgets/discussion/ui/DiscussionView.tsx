@@ -27,6 +27,7 @@ const DiscussionView: FC<DiscussionViewProps> = ({
 }) => {
   const { t, language: uiLanguage } = useTranslation(talk);
   const commonText = useTranslation(common);
+
   // on its page the sections sit under the page's h1; in lesson mode, under its card's h2
   const SectionTitle = embedded ? 'h3' : 'h2';
 

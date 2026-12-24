@@ -8,6 +8,7 @@ type TranscriptionProps = {
 
 const Transcription: FC<TranscriptionProps> = ({ tr }) => {
   const { t } = useTranslation(common);
+
   return (
     <span className="tr" data-tooltip={t('transcription')}>
       [{tr}]

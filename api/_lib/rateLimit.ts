@@ -11,33 +11,44 @@ const localHits = new Map<string, number[]>();
 // Vercel sets x-real-ip. Never take the first address of a client-supplied forwarding chain.
 const clientIp = (request: VercelRequest): string => {
   const direct = request.headers['x-real-ip'] ?? request.headers['x-vercel-forwarded-for'];
+
   if (typeof direct === 'string' && direct.trim()) {
     return direct.split(',')[0]?.trim() || 'unknown';
   }
+
   const forwarded = request.headers['x-forwarded-for'];
+
   if (typeof forwarded === 'string') {
     return forwarded.split(',').at(-1)?.trim() || 'unknown';
   }
+
   return request.socket?.remoteAddress || 'unknown';
 };
 
 const localLimit = (key: string, limit: number, record: boolean): boolean => {
   const now = Date.now();
   const recent = (localHits.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
+
   if (recent.length >= limit) {
     return true;
   }
+
   if (!record) {
     return false;
   }
+
   localHits.delete(key);
+
   if (localHits.size >= MAX_LOCAL_VISITORS) {
     const oldest = localHits.keys().next();
+
     if (!oldest.done) {
       localHits.delete(oldest.value);
     }
   }
+
   localHits.set(key, [...recent, now]);
+
   return false;
 };
 
@@ -80,12 +91,15 @@ const runRateLimit = async (
     UPSTASH_REDIS_REST_URL || UPSTASH_REDIS_REST_TOKEN
       ? [UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN]
       : [KV_REST_API_URL, KV_REST_API_TOKEN];
+
   if (!url && !token) {
     return localLimit(key, limit, record);
   }
+
   if (!url?.startsWith('https://') || !token) {
     throw new Error('Incomplete Redis configuration');
   }
+
   const command = record
     ? ['EVAL', SLIDING_WINDOW, 1, key, WINDOW_MS, limit, randomUUID()]
     : ['EVAL', SLIDING_WINDOW_CHECK, 1, key, WINDOW_MS, limit];
@@ -97,11 +111,13 @@ const runRateLimit = async (
     signal: AbortSignal.timeout(REDIS_TIMEOUT_MS),
   });
   const reply: unknown = response.ok ? await response.json() : null;
+
   if (reply !== null && typeof reply === 'object' && 'result' in reply) {
     if (reply.result === 0 || reply.result === 1) {
       return reply.result === 1;
     }
   }
+
   throw new Error('Invalid Redis response');
 };
 

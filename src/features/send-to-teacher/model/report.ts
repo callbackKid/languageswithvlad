@@ -55,6 +55,7 @@ export const buildReport = ({
     const done = loadDone(homeworkKey(docId, lesson.key));
     const doneCount = homework.items.filter((item) => isTaskDone(done, item.text)).length;
     lines.push(t('reportHomework', { done: doneCount, total: homework.items.length }));
+
     for (const item of homework.items) {
       lines.push(`${isTaskDone(done, item.text) ? '✅' : '⬜'} ${item.text}`);
     }
@@ -85,38 +86,47 @@ export const buildReport = ({
     )
     .sort((first, second) => second.wrong - first.wrong || first.right - second.right);
   const byTense = new Map<string, string[]>();
+
   for (const form of missedForms.slice(0, MAX_FORMS)) {
     const forms = byTense.get(form.t) ?? [];
     forms.push(`${form.inf} (${form.p}${form.negative ? ', ne … pas' : ''})`);
     byTense.set(form.t, forms);
   }
+
   if (missedWords.length) {
     lines.push(t('reportWordMistakes', { words: missedWords.join(', ') }));
   }
+
   for (const [tense, forms] of byTense) {
     lines.push(t('reportFormMistakes', { tense, forms: forms.join(', ') }));
   }
+
   if (!missedWords.length && !byTense.size) {
     lines.push(t('reportNoMistakes'));
   }
 
   for (const item of homework?.items.filter((candidate) => candidate.kind === 'writing') ?? []) {
     const writing = loadChecked(writingKey(docId, lesson.key, item.text), normalizeWriting);
+
     if (!writing?.text.trim()) {
       continue;
     }
+
     // only include Claude's correction when it still matches the student's current draft
     const check =
       writing.check && writing.checkedText === writing.text.trim() ? writing.check : null;
     const verdict = check ? t('mistakesTitle', { count: check.mistakes.length }) : t('notChecked');
     lines.push(t('reportWriting', { task: item.text, verdict }));
     const text = check?.corrected ?? writing.text;
+
     for (const line of text.split('\n').filter((part) => part.trim())) {
       lines.push(INDENT + line.trim());
     }
+
     for (const mistake of check?.mistakes ?? []) {
       lines.push(`${INDENT}✗ ${mistake.wrong} → ${mistake.right}`);
     }
   }
+
   return lines.join('\n');
 };

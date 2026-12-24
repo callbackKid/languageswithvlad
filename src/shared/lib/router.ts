@@ -12,8 +12,10 @@ const subscribe = (listener: () => void) => {
     routeNotice = null;
     listener();
   };
+
   window.addEventListener('popstate', onPopState);
   window.addEventListener(CHANGE_EVENT, listener);
+
   return () => {
     window.removeEventListener('popstate', onPopState);
     window.removeEventListener(CHANGE_EVENT, listener);
@@ -33,6 +35,7 @@ export const useRouteNotice = (key: string): string | null => {
     (the Tutorial's cards) goes after the query, where the browser expects it. */
 export const hrefFor = (path: string) => {
   const [pathname = '', part] = path.split('#');
+
   return pathname + window.location.search + (part ? '#' + part : '');
 };
 
@@ -46,19 +49,24 @@ export const navigate = (
   }: { replace?: boolean; state?: Record<string, string> | null } = {}
 ) => {
   const part = path.split('#')[1];
+
   if (path === window.location.pathname && state === null) {
     return;
   }
+
   routeNotice = state;
   const url = hrefFor(path);
+
   if (replace) {
     window.history.replaceState(null, '', url);
   } else {
     window.history.pushState(null, '', url);
   }
+
   if (!part) {
     window.scrollTo(0, 0);
   }
+
   window.dispatchEvent(new Event(CHANGE_EVENT));
 };
 
@@ -67,6 +75,7 @@ export const followLink = (event: MouseEvent<HTMLAnchorElement>, path: string) =
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
     return;
   }
+
   event.preventDefault();
   navigate(path);
 };

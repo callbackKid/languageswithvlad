@@ -15,10 +15,13 @@ const loadedBanks: Partial<Record<TestKind, readonly TestQuestion[]>> = {};
 // Loads one test bank on demand and keeps it cached in memory for the session.
 export const loadBank = async (kind: TestKind): Promise<readonly TestQuestion[]> => {
   const cached = loadedBanks[kind];
+
   if (cached) {
     return cached;
   }
+
   let bank: readonly TestQuestion[];
+
   switch (kind) {
     case 'grammar':
       bank = (await import('./grammarBank')).GRAMMAR_BANK;
@@ -39,6 +42,8 @@ export const loadBank = async (kind: TestKind): Promise<readonly TestQuestion[]>
       bank = (await import('./vocabularyA2Bank')).VOCABULARY_A2_BANK;
       break;
   }
+
   loadedBanks[kind] = bank;
+
   return bank;
 };

@@ -7,9 +7,11 @@ import { type Writing, type WritingCheck } from './types';
 export const normalizeWritingCheck = (raw: unknown): WritingCheck | null => {
   const data = asObject(raw);
   const corrected = asText(data.corrected);
+
   if (!corrected) {
     return null;
   }
+
   return {
     corrected,
     mistakes: asArray(data.mistakes)
@@ -28,10 +30,13 @@ export const normalizeWritingCheck = (raw: unknown): WritingCheck | null => {
 export const normalizeWriting = (raw: unknown): Writing | null => {
   const data = asObject(raw);
   const task = asText(data.task);
+
   if (!task) {
     return null;
   }
+
   const check = data.check === undefined ? null : normalizeWritingCheck(data.check);
+
   return {
     task,
     text: typeof data.text === 'string' ? data.text : '',

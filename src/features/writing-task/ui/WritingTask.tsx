@@ -27,13 +27,16 @@ const markFixes = (corrected: string, check: WritingCheck): ReactNode[] => {
   let position = 0;
   check.mistakes.forEach((mistake, index) => {
     const at = mistake.right ? corrected.indexOf(mistake.right, position) : -1;
+
     if (at < 0) {
       return;
     }
+
     parts.push(corrected.slice(position, at), <mark key={index}>{mistake.right}</mark>);
     position = at + mistake.right.length;
   });
   parts.push(corrected.slice(position));
+
   return parts;
 };
 
@@ -44,6 +47,7 @@ type WritingResultProps = {
 
 export const WritingResult: FC<WritingResultProps> = ({ check, language }) => {
   const { t } = useTranslation(homeworkText);
+
   return (
     <div className={styles['writing-result']}>
       <h3>{t('corrected')}</h3>
@@ -106,6 +110,7 @@ const WritingTask: FC<WritingTaskProps> = ({
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
+
     return () => {
       mounted.current = false;
     };
@@ -116,11 +121,14 @@ const WritingTask: FC<WritingTaskProps> = ({
     setWriting(next);
     setSaveFailed(!trySave(storageKey, next));
   };
+
   const check = () => {
     const text = latestWriting.current.text.trim();
+
     if (!text) {
       return;
     }
+
     const version = requestVersion.current + 1;
     requestVersion.current = version;
     setError('');
@@ -134,21 +142,26 @@ const WritingTask: FC<WritingTaskProps> = ({
             explainIn: getUiLanguage(),
           })
         );
+
         if (!result) {
           throw new Error('empty');
         }
+
         if (version !== requestVersion.current) {
           return;
         }
+
         // match against the latest draft: the student may have edited while Claude was checking
         const current = latestWriting.current;
         const updated = { ...current, check: result, checkedText: text, checkedAt: Date.now() };
         const saved = trySave(storageKey, updated);
         latestWriting.current = updated;
+
         if (mounted.current) {
           setWriting(updated);
           setSaveFailed(!saved);
         }
+
         if (current.text.trim() === text) {
           onChecked?.();
         }
@@ -166,6 +179,7 @@ const WritingTask: FC<WritingTaskProps> = ({
   };
 
   const edited = !!writing.check && writing.checkedText !== writing.text.trim();
+
   return (
     <div className="ex writing-task">
       <ExerciseHead title={task} onClose={onClose} closeLabel={t('backToHomework')} />

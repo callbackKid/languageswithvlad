@@ -52,15 +52,20 @@ export const readRecords = (docId: string): GameRecord[] =>
     has too few to tell apart (a lesson that has only just started). */
 export const gameWords = (lessons: Lesson[], bank: Bank, hasClaude: boolean): Word[] => {
   const newest = lessons[lessons.length - 1];
+
   if (!newest) {
     return [];
   }
+
   const words = lessonWords(newest, bank, hasClaude).filter((word) => word.ru);
   const before = lessons[lessons.length - 2];
+
   if (words.length >= GAME_QUESTIONS || !before) {
     return words;
   }
+
   const seen = new Set(words.map(wordIdentity));
+
   return [
     ...words,
     ...lessonWords(before, bank, hasClaude).filter(
@@ -76,10 +81,13 @@ type RecordsTableProps = {
 
 export const RecordsTable: FC<RecordsTableProps> = ({ records, highlight }) => {
   const { t, locale } = useTranslation(game);
+
   if (!records.length) {
     return <p className="hint">{t('noRecords')}</p>;
   }
+
   const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
+
   return (
     <table className={styles['game-records']}>
       <caption>{t('records')}</caption>
@@ -125,8 +133,10 @@ type QuizGameProps = {
 const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, docId, onClose }) => {
   const { t } = useTranslation(game);
   const translationOf = useTranslationLanguage();
+
   const make = () =>
     buildChoiceQuiz(words, pool.length >= 4 ? pool : words).slice(0, GAME_QUESTIONS);
+
   const [questions, setQuestions] = useState<QuizItem[]>(make);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -137,10 +147,12 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
 
   const question = questions[index];
   const answer = answers[index];
+
   const choose = (picked: string | null) => {
     if (!isChoice(question) || answers[index]) {
       return;
     }
+
     const right = question.kind === 'pick-ru' ? question.word.ru : question.word.fr;
     const correct = picked === right;
     const secondsLeft = Math.ceil(left / 1000);
@@ -148,6 +160,7 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
     setAnswers((previous) => [...previous, { picked, points }]);
     recordWord(question.word, correct);
   };
+
   // the clock reads the newest choose when time is up, not the one of the render that started it
   const chooseNow = useRef(choose);
   useEffect(() => {
@@ -159,15 +172,18 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
     if (!question || answer) {
       return;
     }
+
     const startedAt = Date.now();
     const timer = window.setInterval(() => {
       const remaining = Math.max(0, GAME_SECONDS * 1000 - (Date.now() - startedAt));
       setLeft(remaining);
+
       if (remaining === 0) {
         window.clearInterval(timer);
         chooseNow.current(null);
       }
     }, CLOCK_TICK);
+
     return () => window.clearInterval(timer);
   }, [question, answer]);
   useEffect(() => {
@@ -191,6 +207,7 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
     setRecords(next);
     setFinished(record);
   };
+
   const restart = () => {
     setLeft(GAME_SECONDS * 1000);
     setQuestions(make());
@@ -198,14 +215,18 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
     setAnswers([]);
     setFinished(null);
   };
+
   const advance = () => {
     if (index + 1 === questions.length) {
       finish();
+
       return;
     }
+
     setLeft(GAME_SECONDS * 1000);
     setIndex(index + 1);
   };
+
   const title = t('round', { n: lessonNumber });
 
   if (!questions.length) {
@@ -219,6 +240,7 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
 
   if (finished) {
     const best = records[0]?.at === finished.at && records.length > 1;
+
     return (
       <div className="ex quiz-game">
         <ExerciseHead title={title} onClose={onClose} closeLabel={t('backToLesson')} />
@@ -238,10 +260,12 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
   if (!isChoice(question)) {
     return null;
   }
+
   const language = question.word.language ?? 'fr';
   const right = question.kind === 'pick-ru' ? question.word.ru : question.word.fr;
   const total = answers.reduce((sum, item) => sum + item.points, 0);
   const share = left / (GAME_SECONDS * 1000);
+
   return (
     <div className="ex quiz-game">
       <ExerciseHead title={title} onClose={onClose} closeLabel={t('backToLesson')}>
@@ -269,6 +293,7 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
       <div className="choices">
         {question.choices.map((choice) => {
           let state = '';
+
           if (answer) {
             if (choice === right) {
               state = ' ok';
@@ -276,6 +301,7 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
               state = ' bad';
             }
           }
+
           return (
             <Button
               variant="unstyled"
@@ -297,6 +323,7 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
               if (answer.points) {
                 return t('right', { points: answer.points });
               }
+
               return answer.picked === null
                 ? t('timeUp', { answer: right })
                 : t('wrong', { answer: right });

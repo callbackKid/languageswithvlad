@@ -48,20 +48,25 @@ export const isUiLanguage = (value: unknown): value is UiLanguage =>
 // The browser's language when the app supports it, English otherwise.
 const browserLanguage = (): UiLanguage => {
   const preferred = typeof navigator === 'undefined' ? [] : (navigator.languages ?? []);
+
   for (const tag of preferred) {
     const code = tag.slice(0, 2).toLowerCase();
+
     if (isUiLanguage(code)) {
       return code;
     }
   }
+
   return 'en';
 };
 
 let current: UiLanguage = (() => {
   const saved = loadText(STORAGE_KEY);
+
   return isUiLanguage(saved) ? saved : browserLanguage();
 })();
 const listeners = new Set<() => void>();
+
 if (typeof document !== 'undefined') {
   document.documentElement.lang = current;
 }
@@ -71,30 +76,38 @@ export const prepareUiLanguage = () => loadInterfaceCatalog(current);
 export const getUiStartupError = () => startupErrors[current];
 
 let languageRequest = 0;
+
 // Keep showing the current language until the new catalog has loaded.
 export const setUiLanguage = async (language: UiLanguage): Promise<boolean> => {
   const request = ++languageRequest;
+
   try {
     await loadInterfaceCatalog(language);
   } catch {
     return request !== languageRequest;
   }
+
   if (request !== languageRequest) {
     return true;
   }
+
   current = language;
   save(STORAGE_KEY, language);
   document.documentElement.lang = language;
   listeners.forEach((listener) => listener());
+
   return true;
 };
+
 // The interface language, for code outside React.
 export const getUiLanguage = () => current;
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
+
   return () => listeners.delete(listener);
 };
+
 export const useUiLanguage = () => useSyncExternalStore(subscribe, getUiLanguage, getUiLanguage);
 
 /**
@@ -106,23 +119,29 @@ export const defineMessages = <Keys extends string>(
 ) => {
   return messages;
 };
+
 type Messages<Keys extends string> = Record<UiLanguage, Record<Keys, Message>>;
 
 const pluralRules = new Map<UiLanguage, Intl.PluralRules>();
+
 const pickForm = (message: Message | undefined, language: UiLanguage, params?: Params): string => {
   // a key missing from the dictionaries shows as nothing rather than breaking the page
   if (message === undefined) {
     return '';
   }
+
   if (typeof message === 'string') {
     return message;
   }
+
   const count = Number(params?.count ?? 0);
   let rules = pluralRules.get(language);
+
   if (!rules) {
     rules = new Intl.PluralRules(LOCALES[language]);
     pluralRules.set(language, rules);
   }
+
   return message[rules.select(count)] ?? message.other;
 };
 
@@ -142,11 +161,14 @@ const richText = (
   const pattern = /<(\w+)>([\s\S]*?)<\/\1>|<(\w+)\/>|\{([\p{L}\p{N}_]+)\}/gu;
   let last = 0;
   let match: RegExpExecArray | null;
+
   while ((match = pattern.exec(text))) {
     if (match.index > last) {
       parts.push(text.slice(last, match.index));
     }
+
     const [whole, tag, inner = '', selfClosing, name] = match;
+
     if (tag) {
       const render = tags[tag];
       const content = richText(inner, {}, values);
@@ -156,11 +178,14 @@ const richText = (
     } else if (name) {
       parts.push(name in values ? values[name] : whole);
     }
+
     last = match.index + whole.length;
   }
+
   if (last < text.length) {
     parts.push(text.slice(last));
   }
+
   return parts.map((part, index) => <Fragment key={index}>{part}</Fragment>);
 };
 
@@ -187,11 +212,14 @@ export const translator = <Keys extends string>(
   language: UiLanguage = current
 ): Translator<Keys> => {
   let byLanguage = translators.get(messages);
+
   if (!byLanguage) {
     byLanguage = {};
     translators.set(messages, byLanguage);
   }
+
   const cached = byLanguage[language];
+
   if (cached) {
     return cached;
   }
@@ -203,12 +231,14 @@ export const translator = <Keys extends string>(
     t: (key, params) => fill(text(key, params), params),
     rich: (key, tags = {}, values = {}) => {
       const count = values.count;
+
       return richText(text(key, typeof count === 'number' ? { count } : undefined), tags, values);
     },
     language,
     locale: LOCALES[language],
   };
   byLanguage[language] = created;
+
   return created;
 };
 

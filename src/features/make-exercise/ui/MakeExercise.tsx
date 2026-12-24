@@ -58,6 +58,7 @@ const MakeExercise: FC<MakeExerciseProps> = ({ language, words, lessonNumber }) 
     if (!canMake) {
       return previousError;
     }
+
     try {
       const made = normalizeExercise(
         await api.exercise({ language, level, grammar: grammar.trim(), words: practised, count }),
@@ -67,6 +68,7 @@ const MakeExercise: FC<MakeExerciseProps> = ({ language, words, lessonNumber }) 
       save(LAST_KEY, made);
       setExercise(made);
       setRunning(true);
+
       return null;
     } catch (failure) {
       // read at the moment of failure, so a new interface language is used

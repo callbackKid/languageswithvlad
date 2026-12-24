@@ -28,7 +28,9 @@ const GapFill: FC<GapFillProps> = ({ words, onClose, onRestart, onRoundEnd }) =>
   // list while it runs (another lesson finishes preparing), and that must not restart it or
   // pay for a second set of sentences. A new round remounts the exercise.
   const [startingWords] = useState(words);
+
   const language = startingWords[0]?.language ?? 'fr';
+
   return (
     <GapRound
       title={t('fillGap')}
@@ -38,10 +40,12 @@ const GapFill: FC<GapFillProps> = ({ words, onClose, onRestart, onRoundEnd }) =>
         const sample = keyWordsFirst(shuffle(startingWords))
           .slice(0, 24)
           .map((word) => ({ fr: word.fr, ru: word.ru }));
+
         return api.gaps(sample, language, getSettings().levels[language]);
       }}
       onAnswer={(item, right) => {
         const word = startingWords.find((candidate) => candidate.fr === item.word);
+
         if (word) {
           recordWord(word, right);
         }
@@ -95,7 +99,9 @@ export const GapRound: FC<GapRoundProps> = ({
   const [showRu, setShowRu] = useState(false);
   const [score, setScore] = useState(0);
   const [loadOnce] = useState(() => load);
+
   const over = !!items?.length && index >= items.length;
+
   const latestRoundEnd = useRef(onRoundEnd);
   useEffect(() => {
     latestRoundEnd.current = onRoundEnd;
@@ -122,6 +128,7 @@ export const GapRound: FC<GapRoundProps> = ({
           );
         }
       });
+
     return () => {
       alive = false;
     };
@@ -138,6 +145,7 @@ export const GapRound: FC<GapRoundProps> = ({
       </div>
     );
   }
+
   if (!items) {
     return (
       <div className="ex">
@@ -146,7 +154,9 @@ export const GapRound: FC<GapRoundProps> = ({
       </div>
     );
   }
+
   const item = items[index];
+
   if (!item) {
     return (
       <div className="ex">
@@ -163,10 +173,13 @@ export const GapRound: FC<GapRoundProps> = ({
 
   const right = picked === item.answer;
   let gapState = '';
+
   if (picked != null) {
     gapState = right ? ' ok' : ' bad';
   }
+
   const sentence = formatGapSentence(item, language, picked != null);
+
   return (
     <div className="ex">
       <ExerciseHead title={title} onClose={onClose}>
@@ -193,6 +206,7 @@ export const GapRound: FC<GapRoundProps> = ({
       <div className="choices">
         {item.choices.map((choice) => {
           let stateClass = '';
+
           if (picked != null) {
             if (choice === item.answer) {
               stateClass = ' ok';
@@ -200,6 +214,7 @@ export const GapRound: FC<GapRoundProps> = ({
               stateClass = ' bad';
             }
           }
+
           return (
             <Button
               variant="unstyled"
@@ -210,9 +225,11 @@ export const GapRound: FC<GapRoundProps> = ({
               onClick={() => {
                 setPicked(choice);
                 setShowRu(true);
+
                 if (choice === item.answer) {
                   setScore((previous) => previous + 1);
                 }
+
                 onAnswer?.(item, choice === item.answer);
               }}
             >

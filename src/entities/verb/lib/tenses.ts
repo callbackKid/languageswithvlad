@@ -53,6 +53,7 @@ const FIRST_LEVEL: {
 export const tensesForLevel = (language: VerbLanguage, level: Level): Tense[] => {
   const reached = LEVELS.indexOf(level);
   const firstLevels: Record<string, Level> = FIRST_LEVEL[language];
+
   return TENSES_BY_LANGUAGE[language].filter(
     (tense) => LEVELS.indexOf(firstLevels[tense] ?? 'A0') <= reached
   );

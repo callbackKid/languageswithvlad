@@ -14,6 +14,7 @@ const base64url = (value: string | Buffer) => Buffer.from(value).toString('base6
 // The JaaS AppID when calls are set up, otherwise null. It isn't secret: it is part of every call's address.
 export const jitsiAppId = (): string | null => {
   const { JAAS_APP_ID, JAAS_KEY_ID, JAAS_PRIVATE_KEY } = process.env;
+
   return JAAS_APP_ID && JAAS_KEY_ID && JAAS_PRIVATE_KEY ? JAAS_APP_ID : null;
 };
 
@@ -59,5 +60,6 @@ export const jitsiToken = ({
   );
   const signer = createSign('RSA-SHA256');
   signer.update(`${header}.${payload}`);
+
   return `${header}.${payload}.${base64url(signer.sign(privateKey))}`;
 };

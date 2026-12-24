@@ -27,6 +27,7 @@ type WordNotesTableProps = {
 const WordNotesTable: FC<WordNotesTableProps> = ({ items, firstColumn }) => {
   const { t } = useTranslation(paper);
   const translationOf = useTranslationLanguage();
+
   return (
     <div className={styles['photo-table-wrap']}>
       <table className={styles['photo-table']}>
@@ -42,6 +43,7 @@ const WordNotesTable: FC<WordNotesTableProps> = ({ items, firstColumn }) => {
         <tbody>
           {items.map((item, index) => {
             const language = item.language ?? 'fr';
+
             return (
               <tr key={index}>
                 <td>

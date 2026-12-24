@@ -36,29 +36,36 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     if (!(await checkPost(request, response, 'ai'))) {
       return;
     }
+
     const fields = asFields(request.body);
     const kind = fields.kind;
     const data = typeof fields.data === 'string' ? fields.data : '';
+
     if (kind === 'textbook' || (kind === 'exercises' && data)) {
       if (!data) {
         return response.status(400).json({ error: 'nothing_sent' });
       }
+
       if (data.length > MAX_PDF_BASE64_LENGTH) {
         return response.status(413).json({ error: 'too_long' });
       }
+
       if (decodeBase64(data)?.toString('latin1', 0, 5) !== '%PDF-') {
         return response.status(400).json({ error: 'not_pdf' });
       }
+
       const prompt =
         kind === 'textbook'
           ? textbookPrompt(asLevels(fields.levels), asTranslationRequest(fields))
           : bookExercisesPrompt(bookParts(fields.parts));
+
       return response
         .status(200)
         .json(
           await claudeJSON(prompt, { model: MODEL, maxTokens: LONG_PAPER_TOKENS, pdfs: [data] })
         );
     }
+
     if (
       kind !== 'underlined' &&
       kind !== 'handwritten' &&
@@ -71,6 +78,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     const singlePhoto = kind === 'underlined' || kind === 'translate';
     const images = readImages(fields.images, singlePhoto ? 1 : MAX_HANDWRITTEN_PAGES, 'paper');
     let prompt: StructuredPrompt;
+
     if (kind === 'handwritten') {
       prompt = transcribePrompt(images.length);
     } else if (kind === 'exercises') {
@@ -80,6 +88,7 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
     } else {
       prompt = photoPrompt(asLevels(fields.levels), asTranslationRequest(fields));
     }
+
     return response.status(200).json(
       await claudeJSON(prompt, {
         model: MODEL,
@@ -98,5 +107,6 @@ export default handler;
 const bookParts = (value: unknown): BookPart[] => {
   const asked = Array.isArray(value) ? value : [];
   const parts = BOOK_PARTS.filter((part) => asked.includes(part));
+
   return parts.length ? parts : ['exercises'];
 };

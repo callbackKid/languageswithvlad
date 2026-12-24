@@ -66,6 +66,7 @@ const SpotErrorExercise: FC<SpotErrorExerciseProps> = ({ verbTitle, rounds, onCl
       <div className="choices">
         {current.items.map((item, itemIndex) => {
           let stateClass = '';
+
           if (picked !== null) {
             if (itemIndex === current.wrongIndex) {
               stateClass = ' ok';
@@ -73,6 +74,7 @@ const SpotErrorExercise: FC<SpotErrorExerciseProps> = ({ verbTitle, rounds, onCl
               stateClass = ' bad';
             }
           }
+
           return (
             <Button
               key={item}
@@ -82,6 +84,7 @@ const SpotErrorExercise: FC<SpotErrorExerciseProps> = ({ verbTitle, rounds, onCl
               disabled={picked !== null}
               onClick={() => {
                 setPicked(itemIndex);
+
                 if (itemIndex === current.wrongIndex) {
                   setScore((previous) => previous + 1);
                 }

@@ -31,6 +31,7 @@ function lessonText(scenario) {
   // Spanish and Portuguese lessons before that, for their verb tables
   const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * MINUTE);
   const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * MINUTE);
+
   return [
     `${day(threeDaysAgo)} 1 Lição`,
     'falar — говорить',
@@ -511,19 +512,24 @@ const WORD_GROUPS = {
   'sich waschen': 'Morning routine',
   'das Frühstück': 'Morning routine',
 };
+
 function wordGroupsFor(words = []) {
   const groups = {};
+
   for (const { fr } of words) {
     const name = WORD_GROUPS[fr];
+
     if (name) {
       (groups[name] ??= []).push(fr);
     }
   }
+
   return { groups: Object.entries(groups).map(([name, listed]) => ({ name, words: listed })) };
 }
 
 export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
   const path = new URL(url).pathname;
+
   if (path === '/api/health') {
     return {
       needsCode: false,
@@ -537,57 +543,75 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
       jitsi: 'vpaas-magic-cookie-test',
     };
   }
+
   if (path === '/api/doc') {
     return { title: 'Test lesson', text: lessonText(scenario) };
   }
+
   if (path === '/api/analyze') {
     if (body?.action === 'conjugate') {
       return CONJUGATIONS[body?.inf] ?? {};
     }
+
     if (body?.action === 'discussion') {
       return DISCUSSION;
     }
+
     if (!body?.action || body.action === 'words') {
       if (body?.body?.includes('aufstehen')) {
         return GERMAN_ANALYSIS;
       }
+
       if (body?.body?.includes('hablar')) {
         return oneVerbAnalysis('es', 'hablar');
       }
+
       if (body?.body?.includes('falar')) {
         return oneVerbAnalysis('pt', 'falar');
       }
+
       return ANALYSIS;
     }
+
     if (body.action === 'extras') {
       return EXTRAS;
     }
+
     if (body.action === 'homework') {
       return MADE_HOMEWORK;
     }
+
     if (body.action === 'exercise') {
       return MADE_EXERCISE;
     }
+
     if (body.action === 'phonetics') {
       return PHONETICS;
     }
+
     if (body.action === 'phonetics-practice') {
       return PHONETICS_PRACTICE;
     }
+
     if (body.action === 'groups') {
       return wordGroupsFor(body.words);
     }
+
     return {};
   }
+
   if (path === '/api/text') {
     if (body?.action === 'correct') {
       return WRITING_CHECK;
     }
+
     if (body?.action === 'word') {
       return /l[eè]v/.test(body.selection ?? '') ? VERB_CARD : WORD_CARD;
     }
+
     return {};
   }
+
   if (path === '/api/gaps') {
     if (body?.kind === 'phrases') {
       return [
@@ -605,6 +629,7 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
         },
       ];
     }
+
     if (body?.kind === 'translate') {
       return [
         {
@@ -621,38 +646,48 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
         },
       ];
     }
+
     if (body?.kind === 'translate-check') {
       const answer = String(body?.answer ?? '');
+
       if (/lève/i.test(answer) && /tôt/i.test(answer)) {
         return { correct: true, corrected: answer, tip: '' };
       }
+
       return {
         correct: false,
         corrected: body?.accepted?.[0] ?? 'Je me lève tôt le matin.',
         tip: 'se lever is reflexive: je me lève (with a grave accent).',
       };
     }
+
     return GAPS;
   }
+
   if (path === '/api/append') {
     return { ok: true };
   }
+
   if (path === '/api/call-token' && body?.kind === 'jitsi') {
     return { token: 'test-token', roomName: `vpaas-magic-cookie-test/${body.room}` };
   }
+
   if (path === '/api/paper' && body?.kind === 'underlined') {
     return UNDERLINED;
   }
+
   // book pages for a lesson: says which parts were asked for, so a test can see the ticks reach the server
   if (path === '/api/paper' && body?.kind === 'exercises') {
     return {
       text: `📖 Exercices du manuel\n${(body.parts ?? ['exercises']).join(', ')}\nEx. 1 — Complétez.\n1. Je ___ (être) content.`,
     };
   }
+
   // handwritten notes: one line per request, so a test sees how the pages were split
   if (path === '/api/paper' && body?.kind === 'handwritten') {
     return { title: 'Notes', text: `la page — страница (${body.images?.length ?? 0} pages)` };
   }
+
   if (path === '/api/paper' && body?.kind === 'translate') {
     return {
       language: 'fr',
@@ -660,5 +695,6 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
       translation: ['Ремесленная пекарня — свежий хлеб весь день.'],
     };
   }
+
   return {};
 }

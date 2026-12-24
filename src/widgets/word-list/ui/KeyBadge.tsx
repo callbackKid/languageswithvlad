@@ -6,6 +6,7 @@ import styles from './WordsTab.module.css';
 
 const KeyBadge: FC = () => {
   const { t } = useTranslation(exercises);
+
   return <span className={styles['key-word']}>{t('keyWord')}</span>;
 };
 

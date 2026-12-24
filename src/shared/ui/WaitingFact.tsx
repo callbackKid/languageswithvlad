@@ -11,13 +11,16 @@ import styles from './WaitingFact.module.css';
 const ROTATE_EVERY = 20_000;
 // Loaded on demand so the 7-language trivia table stays out of the startup bundle.
 let loadedFacts: Record<Language, Fact[]> | null = null;
+
 const loadFacts = async (): Promise<Record<Language, Fact[]>> => {
   if (!loadedFacts) {
     const { FACTS } = await import('@/shared/lib/facts');
     loadedFacts = FACTS;
   }
+
   return loadedFacts;
 };
+
 // "Did you know?" in the language being learned
 const LABELS: Record<Language, string> = {
   fr: 'Le saviez-vous ?',
@@ -42,6 +45,7 @@ const WaitingFact: FC<WaitingFactProps> = ({ children, language = 'fr' }) => {
     if (factsByLanguage) {
       return;
     }
+
     let alive = true;
     void loadFacts()
       .then((facts) => {
@@ -50,23 +54,31 @@ const WaitingFact: FC<WaitingFactProps> = ({ children, language = 'fr' }) => {
         }
       })
       .catch(() => undefined);
+
     return () => {
       alive = false;
     };
   }, [factsByLanguage]);
+
   const facts = factsByLanguage?.[language] ?? [];
+
   // a different first fact each time, so waiting twice doesn't show the same one
   const [seed] = useState(Math.random);
   const [offset, setOffset] = useState(0);
+
   const next = () => setOffset((previous) => previous + 1);
+
   // restarted with every fact, so one picked with "Next fact" also gets its full time
   useEffect(() => {
     if (!facts.length) {
       return;
     }
+
     const timer = window.setTimeout(() => setOffset((previous) => previous + 1), ROTATE_EVERY);
+
     return () => window.clearTimeout(timer);
   }, [offset, facts.length]);
+
   const fact = facts.length
     ? facts[(Math.floor(seed * facts.length) + offset) % facts.length]
     : undefined;

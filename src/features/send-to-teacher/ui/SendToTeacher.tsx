@@ -24,18 +24,22 @@ type SendToTeacherProps = {
 const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => {
   const { t, locale } = useTranslation(homeworkText);
   const commonText = useTranslation(common);
+
   const lesson = lessons[lessons.length - 1];
   const sentKey = lesson ? `report-sent:${docId}:${lesson.key}` : '';
+
   const [step, setStep] = useState<Step>('idle');
   const [isSaving, startSaving] = useTransition();
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [sentAt, setSentAt] = useState(() => {
     const stored = sentKey && load(sentKey);
+
     return typeof stored === 'number' && Number.isFinite(new Date(stored).getTime())
       ? stored
       : null;
   });
+
   if (!lesson) {
     return null;
   }
@@ -47,6 +51,7 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
     setError('');
     setStep('review');
   };
+
   const add = () => {
     setError('');
     startSaving(async () => {
@@ -63,6 +68,7 @@ const SendToTeacher: FC<SendToTeacherProps> = ({ lessons, docId, canWrite }) => 
       }
     });
   };
+
   const sentDate = sentAt
     ? new Intl.DateTimeFormat(locale, {
         day: 'numeric',

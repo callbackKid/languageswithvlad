@@ -21,14 +21,17 @@ type LessonDrawingsProps = {
 const LessonDrawings: FC<LessonDrawingsProps> = ({ docId, date }) => {
   const { t } = useTranslation(paper);
   const settings = useSettings();
+
   const day = dayKey(date);
   const boardKey = `board:${docId}:${day}`;
   const board = loadChecked(boardKey, asSavedBoard);
   const callNotes = loadText(`call-notes:${docId}:${day}`) ?? '';
   const hasBoard = !!board && visibleBoardElements(board.elements).length > 0;
+
   if (!hasBoard && !callNotes.trim()) {
     return null;
   }
+
   return (
     <section className={styles['lesson-drawings']}>
       <p className="hint">{t('drawingsHint')}</p>

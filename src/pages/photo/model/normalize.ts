@@ -18,10 +18,13 @@ export const normalizePhotoTranslation = (
   const data = asObject(raw);
   const original = asTexts(data.original);
   const translation = asTexts(data.translation);
+
   if (!original.length && !translation.length) {
     return null;
   }
+
   const at = typeof data.at === 'number' ? data.at : Date.now();
+
   return {
     language: asLanguage(data.language),
     translatedTo: asUiLanguage(data.translatedTo) ?? fallbackTarget,
@@ -34,6 +37,7 @@ export const normalizePhotoTranslation = (
 export const normalizePhoto = (raw: unknown): PhotoItem[] => {
   const data = asObject(raw);
   const language = asLanguage(data.language);
+
   return asArray(data.items)
     .map((item) => photoItem(item, language))
     .filter((item) => item.fr);
@@ -42,12 +46,16 @@ export const normalizePhoto = (raw: unknown): PhotoItem[] => {
 // The words of several photos as one list, in photo order; a word marked on two pages comes once.
 export const mergePhotoItems = (scans: PhotoItem[][]): PhotoItem[] => {
   const seen = new Set<string>();
+
   return scans.flat().filter((item) => {
     const key = `${item.language ?? 'fr'}:${(item.base || item.fr).toLowerCase()}`;
+
     if (seen.has(key)) {
       return false;
     }
+
     seen.add(key);
+
     return true;
   });
 };

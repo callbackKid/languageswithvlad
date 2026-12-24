@@ -9,15 +9,18 @@ export const useTabs = (selected: string) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
       return;
     }
+
     const tabs = Array.from(
       event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')
     );
     const index = tabs.findIndex((tab) => tab === event.target);
+
     if (index === -1) {
       return;
     }
 
     let target: HTMLButtonElement | undefined;
+
     switch (event.key) {
       case 'ArrowLeft':
         target = tabs[(index + tabs.length - 1) % tabs.length];
@@ -32,9 +35,11 @@ export const useTabs = (selected: string) => {
         target = tabs.at(-1);
         break;
     }
+
     if (!target) {
       return;
     }
+
     event.preventDefault();
     target.focus();
   };

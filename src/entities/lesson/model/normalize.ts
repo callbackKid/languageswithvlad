@@ -9,6 +9,7 @@ import { type Analysis, type GrammarRule, type LessonExtras, type LessonPhonetic
 // The grammar, homework and book exercises Claude found in a lesson; missing parts are empty.
 export const normalizeExtras = (raw: unknown): LessonExtras => {
   const data = asObject(raw);
+
   return {
     language: asLanguage(data.language),
     grammar: asArray(data.grammar)
@@ -34,9 +35,11 @@ export const normalizeExtras = (raw: unknown): LessonExtras => {
     answer has no list of points at all. */
 export const normalizePhonetics = (raw: unknown): LessonPhonetics => {
   const data = asObject(raw);
+
   if (!Array.isArray(data.phonetics)) {
     throw new Error('no_phonetics');
   }
+
   return {
     language: asLanguage(data.language),
     topics: asArray(data.phonetics)
@@ -74,6 +77,7 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
     .map(asObject)
     .map((word) => {
       const sense = asText(word.sense).toLowerCase();
+
       return withTranscription({
         fr: asText(word.fr),
         ru: asText(word.ru),
@@ -86,28 +90,37 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
     })
     .filter((word) => {
       const key = wordKey(word.fr);
+
       if (!word.fr || wordsByKey.has(key)) {
         return false;
       }
+
       wordsByKey.set(key, word);
+
       return true;
     });
   const usedInPair = new Set<string>();
   const pairs: Pair[] = [];
+
   for (const item of asArray(data.pairs).map(asObject)) {
     if (item.kind !== 'synonym' && item.kind !== 'antonym') {
       continue;
     }
+
     const keyA = wordKey(asText(item.a));
     const keyB = wordKey(asText(item.b));
+
     if (!keyA || !keyB || keyA === keyB || usedInPair.has(keyA) || usedInPair.has(keyB)) {
       continue;
     }
+
     const wordA = wordsByKey.get(keyA);
     const wordB = wordsByKey.get(keyB);
+
     if (!wordA || !wordB) {
       continue;
     }
+
     if (
       STRICT_PAIR_KINDS.has(wordA.kind) &&
       STRICT_PAIR_KINDS.has(wordB.kind) &&
@@ -115,27 +128,35 @@ export const normalizeAnalysis = (raw: unknown): Analysis => {
     ) {
       continue;
     }
+
     usedInPair.add(keyA);
     usedInPair.add(keyB);
     pairs.push({ a: wordA.fr, b: wordB.fr, kind: item.kind });
   }
+
   const seenVerbs = new Set<string>();
   const verbs: VerbRef[] = asArray(data.verbs)
     .map(asObject)
     .map((verb) => ({ inf: asText(verb.inf), ru: asText(verb.ru) }))
     .filter((verb) => {
       const key = verbKey(verb.inf);
+
       if (!verb.inf || seenVerbs.has(key)) {
         return false;
       }
+
       seenVerbs.add(key);
+
       return true;
     });
+
   // An empty list is a real answer (a lesson without vocabulary); a missing one means the reply was malformed.
   if (!Array.isArray(data.words)) {
     throw new Error('malformed');
   }
+
   const language = asLanguage(data.language);
+
   return { language, topic: asText(data.topic), words, pairs, verbs, local: false };
 };
 
@@ -144,9 +165,11 @@ export const normalizeGrammarRule = (raw: unknown): GrammarRule | null => {
   const data = asObject(raw);
   const title = asText(data.title);
   const summary = asText(data.summary);
+
   if (!title && !summary) {
     return null;
   }
+
   return {
     title,
     summary,

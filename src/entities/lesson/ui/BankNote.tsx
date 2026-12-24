@@ -12,6 +12,7 @@ type BankNoteProps = {
 // Says when some lessons aren't in the cross-lesson pages yet: still preparing, failed, or never opened.
 const BankNote: FC<BankNoteProps> = ({ bank }) => {
   const { t } = useTranslation(common);
+
   if (bank.pending) {
     return (
       <Note tone="info">
@@ -20,6 +21,7 @@ const BankNote: FC<BankNoteProps> = ({ bank }) => {
       </Note>
     );
   }
+
   if (bank.failed) {
     return (
       <Note tone="err" role="alert">
@@ -27,6 +29,7 @@ const BankNote: FC<BankNoteProps> = ({ bank }) => {
       </Note>
     );
   }
+
   if (bank.waiting) {
     return (
       <Note tone="info">
@@ -34,6 +37,7 @@ const BankNote: FC<BankNoteProps> = ({ bank }) => {
       </Note>
     );
   }
+
   return null;
 };
 

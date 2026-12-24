@@ -36,6 +36,7 @@ export const GrammarTab: FC<GrammarTabProps> = ({ extras }) => {
   const { t } = useTranslation(paper);
   const [practising, setPractising] = useState<GrammarRule | null>(null);
   const [round, setRound] = useState(0);
+
   const language = extras.language;
 
   if (practising) {
@@ -59,9 +60,11 @@ export const GrammarTab: FC<GrammarTabProps> = ({ extras }) => {
       />
     );
   }
+
   if (!extras.grammar.length) {
     return <p className="empty">{t('noGrammar')}</p>;
   }
+
   return (
     <div className="grammar-rules">
       {extras.grammar.map((rule, index) => (
@@ -113,13 +116,16 @@ export const HomeworkTab: FC<HomeworkTabProps> = ({
   // the tasks done, by their text, so a task stays ticked when the lesson is edited around it;
   // read on every render, since the store re-renders the tab when ticks are saved (on Home too)
   useHomeworkDone();
+
   const done = loadDone(storageKey);
+
   const [open, setOpen] = useState<HomeworkItem | null>(null);
   const exerciseRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) {
       return;
     }
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     exerciseRef.current?.scrollIntoView({
       behavior: reduced ? 'auto' : 'smooth',
@@ -130,22 +136,28 @@ export const HomeworkTab: FC<HomeworkTabProps> = ({
   if (!tasks.length) {
     return <p className="empty">{t('noHomework')}</p>;
   }
+
   // read from the device, not from state: an exercise that finishes calls this from an older render
   const mark = (task: string, value: boolean) => {
     const saved = loadDone(storageKey);
+
     if (isTaskDone(saved, task) === value) {
       return;
     }
+
     saveDone(storageKey, value ? [...saved, task] : saved.filter((item) => !sameTask(item, task)));
   };
+
   const hasVerbs = isVerbLanguage(language);
   const entries = tasks.map((task) => {
     const item = readItem(task.task);
     const actionKey = renderExercise ? homeworkAction(item, { hasClaude, hasVerbs }) : null;
+
     return { task, item, actionKey };
   });
   const hasExercises = entries.some((entry) => entry.actionKey !== null);
   const doneCount = tasks.filter((task) => isTaskDone(done, task.task)).length;
+
   return (
     <>
       <p className="hint">
@@ -155,6 +167,7 @@ export const HomeworkTab: FC<HomeworkTabProps> = ({
       <ul className={'homework' + (hasExercises ? ' homework-actions' : '')}>
         {entries.map(({ task, item, actionKey }) => {
           const isOpen = open?.text === item.text;
+
           return (
             <li key={task.task} className={isTaskDone(done, task.task) ? 'done' : undefined}>
               <Checkbox
@@ -203,7 +216,9 @@ type BookTabProps = {
 
 export const BookTab: FC<BookTabProps> = ({ extras, docId, lessonKey, docWriter, hasClaude }) => {
   const { t } = useTranslation(paper);
+
   const exercises = extras?.book ?? [];
+
   return (
     <>
       {extras &&

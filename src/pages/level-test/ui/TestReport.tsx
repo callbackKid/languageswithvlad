@@ -42,7 +42,9 @@ const isTwoPerThemeKind = (kind: TestKind) =>
 
 export const useReportLabels = (kind: TestKind = 'grammar'): ReportLabels => {
   const { t } = useTranslation(levelTest);
+
   const isTwoPerTheme = isTwoPerThemeKind(kind);
+
   return {
     heading: t('reportHeading'),
     studentPrefix: t('reportStudent'),
@@ -85,7 +87,9 @@ const TestReport: FC<TestReportProps> = ({
   onBack,
 }) => {
   const { t, locale } = useTranslation(levelTest);
+
   const isTwoPerTheme = isTwoPerThemeKind(evaluation.kind);
+
   const labels = useReportLabels(evaluation.kind);
   const { isCopied, copy } = useCopyFeedback();
   const [hasMistakesIncluded, setHasMistakesIncluded] = useState(true);
@@ -252,6 +256,7 @@ const TestReport: FC<TestReportProps> = ({
               const chosenText =
                 item.chosen === null ? t('dontKnow') : item.question.options[item.chosen];
               const rightText = item.question.options[item.question.answer];
+
               return (
                 <li key={item.question.id} className={styles['mistake-item']}>
                   <p className={styles['mistake-prompt']} lang="fr">

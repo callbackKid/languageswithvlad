@@ -39,6 +39,7 @@ const LessonTabsCard: FC = () => {
       <ul className={styles.sections}>
         {LESSON_TABS.map((tab) => {
           const shown = !settings.hiddenTabs.includes(tab);
+
           return (
             <li key={tab}>
               <Checkbox

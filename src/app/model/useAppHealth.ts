@@ -19,15 +19,19 @@ export const useAppHealth = (section: Section, docId: string | null) => {
   useEffect(() => {
     const onCode = () => setNeedsCode(true);
     window.addEventListener('cahier:need-code', onCode);
+
     return () => window.removeEventListener('cahier:need-code', onCode);
   }, []);
 
   const skipHealth = needsCode || (section === 'level-test' && !docId);
+
   useEffect(() => {
     if (skipHealth) {
       return;
     }
+
     let alive = true;
+
     const load = () => {
       api
         .health()
@@ -35,6 +39,7 @@ export const useAppHealth = (section: Section, docId: string | null) => {
           if (!alive) {
             return;
           }
+
           setHasClaude(health.ai);
           setDocWriter(health.docWriter);
           setHasFeedback(health.feedback);
@@ -44,6 +49,7 @@ export const useAppHealth = (section: Section, docId: string | null) => {
           setServerSpeech(health.speech);
           setBoardServer(health.board);
           applyTeacherHealth(health.teacherCode, health.teacher);
+
           if (health.needsCode && !loadText('code')) {
             setNeedsCode(true);
           }
@@ -55,7 +61,9 @@ export const useAppHealth = (section: Section, docId: string | null) => {
           }
         });
     };
+
     load();
+
     return () => {
       alive = false;
       window.removeEventListener('online', load);

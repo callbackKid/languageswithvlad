@@ -24,15 +24,19 @@ const sanitizeAnswers = (
   if (!isObject(raw)) {
     return null;
   }
+
   const clean: Record<string, AnswerValue> = {};
+
   for (const [id, value] of Object.entries(raw)) {
     if (!validIds.has(id)) {
       continue;
     }
+
     if (value === null || isOptionIndex(value)) {
       clean[id] = value;
     }
   }
+
   return clean;
 };
 
@@ -44,10 +48,13 @@ const normalizeResult = (
   if (!isObject(raw) || raw.kind !== kind || typeof raw.completedAt !== 'number') {
     return null;
   }
+
   const answers = sanitizeAnswers(raw.answers, validIds);
+
   if (!answers) {
     return null;
   }
+
   return { kind, completedAt: raw.completedAt, answers };
 };
 
@@ -62,8 +69,10 @@ const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): Te
   ) {
     return null;
   }
+
   const seen = new Set<string>();
   const items: SessionItem[] = [];
+
   for (const candidate of raw.items) {
     if (
       !isObject(candidate) ||
@@ -75,7 +84,9 @@ const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): Te
     ) {
       return null;
     }
+
     const order = candidate.optionOrder;
+
     if (
       !isOptionIndex(order[0]) ||
       !isOptionIndex(order[1]) ||
@@ -85,17 +96,22 @@ const normalizeDraft = (raw: unknown, kind: TestKind, validIds: Set<string>): Te
     ) {
       return null;
     }
+
     seen.add(candidate.questionId);
     items.push({
       questionId: candidate.questionId,
       optionOrder: [order[0], order[1], order[2], order[3]],
     });
   }
+
   const answers = sanitizeAnswers(raw.answers, validIds);
+
   if (!answers) {
     return null;
   }
+
   const boundedIndex = Math.max(0, Math.min(Math.floor(raw.index), items.length - 1));
+
   return { kind, items, answers, index: boundedIndex, startedAt: raw.startedAt };
 };
 
@@ -107,6 +123,7 @@ export const loadTestResult = (
   bank: readonly TestQuestion[]
 ): SavedTestResult | null => {
   const validIds = new Set(bank.map((question) => question.id));
+
   return loadChecked(resultKey(kind), (raw) => normalizeResult(raw, kind, validIds));
 };
 
@@ -115,6 +132,7 @@ export const saveTestResult = (result: SavedTestResult): boolean =>
 
 export const loadTestDraft = (kind: TestKind, bank: readonly TestQuestion[]): TestDraft | null => {
   const validIds = new Set(bank.map((question) => question.id));
+
   return loadChecked(draftKey(kind), (raw) => normalizeDraft(raw, kind, validIds));
 };
 

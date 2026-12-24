@@ -39,13 +39,16 @@ const VerbDrill: FC<VerbDrillProps> = ({ inf, tense, language, isNegative, rows,
     <form
       onSubmit={(event) => {
         event.preventDefault();
+
         if (checked) {
           return;
         }
+
         setChecked(true);
         // blank rows and accent slips don't count either way
         rows.forEach((row, index) => {
           const result = grade(values[index] ?? '', row.f, row.p);
+
           if (result === 'ok' || result === 'bad') {
             recordForm(inf, tense, row.p, row.f, result === 'ok', isNegative);
           }
@@ -57,6 +60,7 @@ const VerbDrill: FC<VerbDrillProps> = ({ inf, tense, language, isNegative, rows,
           {rows.map((row, index) => {
             const result = results[index];
             const inputClass = result === 'empty' ? 'bad' : result || '';
+
             return (
               <tr key={index}>
                 <td className="p">{row.p}</td>

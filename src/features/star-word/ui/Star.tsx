@@ -12,6 +12,7 @@ type StarProps = {
 const Star: FC<StarProps> = ({ word }) => {
   const { t } = useTranslation(common);
   const isStarred = useProgressValue((progress) => wordStatOf(progress, word)?.hard === true);
+
   return (
     <IconButton
       className={'star' + (isStarred ? ' on' : '')}

@@ -92,26 +92,33 @@ export const NEEDS_LESSONS: Section[] = [
 // "/lessons/2026-11-12_7" → the Lessons section and that lesson; null for a path the app doesn't have.
 export const parsePath = (path: string): { section: Section; lessonKey: string | null } | null => {
   const segments = path.split('/').filter(Boolean);
+
   if (segments.length > 2) {
     return null;
   }
+
   const [first = '', second] = segments;
   const entry = SECTIONS.find((candidate) => candidate.path === '/' + first);
+
   if (
     entry?.id === 'everyday-french' &&
     EVERYDAY_FRENCH_SUBSECTION_PATHS.includes('/' + segments.join('/'))
   ) {
     return { section: entry.id, lessonKey: null };
   }
+
   if (entry?.id === 'verbs' && second) {
     return { section: entry.id, lessonKey: null };
   }
+
   if (!entry || (second && entry.id !== 'lessons')) {
     return null;
   }
+
   if (!second) {
     return { section: entry.id, lessonKey: null };
   }
+
   try {
     return { section: entry.id, lessonKey: decodeURIComponent(second) };
   } catch {

@@ -58,6 +58,7 @@ const presentForms = (
   elideJe = false
 ): Form[] => {
   const pronouns = elideJe ? ELIDED_PRONOUNS : PRONOUNS;
+
   return pronouns.map((pronoun, index) => ({ p: pronoun, f: values[index] ?? '' }));
 };
 
@@ -68,6 +69,7 @@ const pairsFrom = (
   const pronouns = elideJe
     ? (['j’', 'tu', 'il / elle', 'nous', 'vous', 'ils / elles'] as const)
     : (['je', 'tu', 'il / elle', 'nous', 'vous', 'ils / elles'] as const);
+
   return pronouns.map((pronoun, index) => ({ pronoun, form: values[index] ?? '' }));
 };
 

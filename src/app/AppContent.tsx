@@ -71,6 +71,7 @@ const AppContent: FC<AppContentProps> = ({
   onNewsSeen,
 }) => {
   const { t, rich } = useTranslation(app);
+
   // pages about the lessons have nothing to show until the document has one
   const waitingForLessons = !lessons.length && NEEDS_LESSONS.includes(section);
   const example = (text: string) => <span className="example">{text}</span>;
@@ -88,9 +89,11 @@ const AppContent: FC<AppContentProps> = ({
                   </>
                 );
               }
+
               if (sync.state === 'error' && !doc) {
                 return sync.message;
               }
+
               return rich(
                 'noLessons',
                 {},

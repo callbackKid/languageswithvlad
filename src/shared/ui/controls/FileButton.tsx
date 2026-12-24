@@ -36,6 +36,7 @@ const FileButton: FC<FileButtonProps> = ({
         const files = Array.from(event.target.files ?? []);
         // Cleared so picking the same file again still triggers onChange.
         event.target.value = '';
+
         if (files.length) {
           onFiles(files);
         }

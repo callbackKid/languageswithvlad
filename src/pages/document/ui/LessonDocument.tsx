@@ -13,6 +13,7 @@ type LessonDocumentProps = {
     shown inside another site, so it gets a link instead. */
 const LessonDocument: FC<LessonDocumentProps> = ({ url, isNotion }) => {
   const { rich } = useTranslation(app);
+
   const link = (chunk: ReactNode) => (
     <a href={url} target="_blank" rel="noopener noreferrer">
       {chunk}
@@ -26,6 +27,7 @@ const LessonDocument: FC<LessonDocumentProps> = ({ url, isNotion }) => {
       </main>
     );
   }
+
   return (
     <main className={styles['doc-editor']}>
       <p className="hint">{rich('editorHint', { link })}</p>

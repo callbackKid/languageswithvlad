@@ -25,6 +25,7 @@ const asGroupStore = (raw: unknown): GroupStore | null => {
   if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
     return null;
   }
+
   return Object.fromEntries(
     Object.entries(raw).filter((entry): entry is [string, string] => typeof entry[1] === 'string')
   );
@@ -45,10 +46,12 @@ export type WordGroup = {
 // The words in their groups: the biggest group first, the words in no group last.
 export const groupWords = (words: Word[], groupOf: (word: Word) => string): WordGroup[] => {
   const byName = new Map<string, Word[]>();
+
   for (const word of words) {
     const name = groupOf(word);
     byName.set(name, [...(byName.get(name) ?? []), word]);
   }
+
   return [...byName]
     .map(([name, groupWords]) => ({ name, words: groupWords }))
     .sort(
@@ -65,8 +68,10 @@ export type GroupingState = 'ready' | 'loading' | 'error';
     enabled. groupOf gives "" for a word in no group, or one still waiting for its group. */
 export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLanguage) => {
   const [stored, setStored] = useState(() => ({ uiLanguage, groups: loadGroups(uiLanguage) }));
+
   // a new interface language has its own names
   const groups = stored.uiLanguage === uiLanguage ? stored.groups : loadGroups(uiLanguage);
+
   // the request that failed, so it isn't sent again until Try again
   const [failed, setFailed] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -85,6 +90,7 @@ export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLan
     if (!requestKey) {
       return;
     }
+
     const wanted = new Set(requestKey.split('\n'));
     const batch = latestWords.current.filter((word) => wanted.has(groupKey(word)));
     // the names already in use, so the same topic keeps one name across lessons
@@ -103,11 +109,14 @@ export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLan
           batch.map((word) => word.fr)
         );
         const updated = { ...loadGroups(uiLanguage) };
+
         for (const word of batch) {
           updated[groupKey(word)] = found.get(word.fr) ?? '';
         }
+
         // kept even if the page has changed meanwhile: the answer is paid for
         save(storageKey(uiLanguage), updated);
+
         if (alive) {
           setStored({ uiLanguage, groups: updated });
         }
@@ -117,15 +126,18 @@ export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLan
           setFailed(requestKey);
         }
       });
+
     return () => {
       alive = false;
     };
   }, [requestKey, uiLanguage, attempt]);
 
   let state: GroupingState = 'ready';
+
   if (requestKey) {
     state = failed === requestKey ? 'error' : 'loading';
   }
+
   return {
     groupOf: (word: Word) => groups[groupKey(word)] ?? '',
     state,

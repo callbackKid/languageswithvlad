@@ -34,24 +34,32 @@ const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, d
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60_000);
+
     return () => window.clearInterval(timer);
   }, []);
+
   const next = parseNextLesson(docText, now);
   const upcoming =
     next != null && next !== 'unconfirmed' && next.state === 'upcoming' ? next : null;
   // one mark per lesson time, so the next lesson starts unmarked
   const doneKey = upcoming ? `prepared:${docId}:${upcoming.start.getTime()}` : '';
+
   const [completedKey, setCompletedKey] = useState<string | null>(null);
+
   const done = !!doneKey && (completedKey === doneKey || load(doneKey) === true);
+
   if (!upcoming || !upcoming.hasTime) {
     return null;
   }
+
   const until = upcoming.start.getTime() - now.getTime();
+
   if (until <= 0 || until > AHEAD) {
     return null;
   }
 
   const words = lessonWords(lesson, bank, hasClaude);
+
   if (revising) {
     return (
       <section className={`${styles['home-card']} exercise`}>
@@ -73,6 +81,7 @@ const PrepareCard: FC<PrepareCardProps> = ({ lesson, docText, bank, hasClaude, d
     upcoming.start
   );
   const today = upcoming.start.toDateString() === now.toDateString();
+
   return (
     <section className={`${styles['home-card']} prepare-card`}>
       <div className={styles['home-card-head']}>

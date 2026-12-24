@@ -27,7 +27,9 @@ const LearnProgress: FC<LearnProgressProps> = ({ word }) => {
   const streak = useProgressValue((progress) =>
     Math.min(wordStatOf(progress, word)?.streak ?? 0, LEARNED_STREAK)
   );
+
   const label = t('learnProgress', { count: streak, total: LEARNED_STREAK });
+
   return (
     <span className={styles['learn-progress']} role="img" aria-label={label} data-tooltip={label}>
       {'●'.repeat(streak) + '○'.repeat(LEARNED_STREAK - streak)}

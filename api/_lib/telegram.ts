@@ -19,11 +19,14 @@ export const telegramConfigured = (): boolean => {
 const call = async (method: string, body: FormData): Promise<void> => {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
+
   if (!token || !chatId) {
     throw new TelegramError(501, 'feedback_off');
   }
+
   body.set('chat_id', chatId);
   let response: Response;
+
   try {
     response = await fetch(`${API_URL}${token}/${method}`, {
       method: 'POST',
@@ -38,6 +41,7 @@ const call = async (method: string, body: FormData): Promise<void> => {
     );
     throw new TelegramError(502, 'delivery_failed');
   }
+
   if (!response.ok) {
     const { description } = asFields(await response.json().catch(() => null));
     // the description says what's wrong ("chat not found", "Unauthorized"); it never contains the token
@@ -67,21 +71,29 @@ export const sendWithPhotos = async (text: string, photos: ImageInput[]): Promis
   if (!photos.length) {
     return sendText(text);
   }
+
   const fitsCaption = text.length <= MAX_CAPTION;
+
   if (!fitsCaption) {
     await sendText(text);
   }
+
   const caption = fitsCaption ? text : 'Screenshots for the report above';
 
   const body = new FormData();
+
   if (photos.length === 1) {
     const [photo] = photos;
+
     if (photo) {
       body.set('photo', photoFile(photo), fileName(0));
     }
+
     body.set('caption', caption);
+
     return call('sendPhoto', body);
   }
+
   // several photos arrive together as an album; the caption sits on the first one
   const media = photos.map((_photo, index) => ({
     type: 'photo',
@@ -90,5 +102,6 @@ export const sendWithPhotos = async (text: string, photos: ImageInput[]): Promis
   }));
   body.set('media', JSON.stringify(media));
   photos.forEach((photo, index) => body.set(`photo${index}`, photoFile(photo), fileName(index)));
+
   return call('sendMediaGroup', body);
 };

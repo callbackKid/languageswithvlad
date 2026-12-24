@@ -41,6 +41,7 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
   const { t } = useTranslation(pages);
   const progress = useProgress();
   const { dailyGoal } = useSettings();
+
   const learned = bank.words.filter((word) => isLearned(wordStatOf(progress, word))).length;
   const hard = Object.values(progress.words).filter(
     (stat) => stat.hard && isStudied(stat.language)
@@ -61,9 +62,11 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
       crosswordLessons.has(word.lesson) &&
       (word.language ?? 'fr') === crosswordLanguage
   );
+
   const make = () => {
     const currentProgress = getProgress();
     const forms = pickForms(bank.verbs, currentProgress, FORMS);
+
     return buildQuiz(
       pickWords(bank.words, currentProgress, ROUND - forms.length),
       bank.words,

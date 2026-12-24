@@ -30,10 +30,12 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
   const cardTranslation = translationOf(cardLanguage);
   const code = cardLanguage.toUpperCase();
   const translationCode = cardTranslation.toUpperCase();
+
   const know = useCallback(() => {
     if (currentCard) {
       recordWord(currentCard, true);
     }
+
     setDeck((previous) => previous.slice(1));
     setDone((previous) => previous + 1);
     setFlipped(false);
@@ -42,8 +44,10 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
     if (currentCard) {
       recordWord(currentCard, false);
     }
+
     setDeck((previous) => {
       const [first, ...others] = previous;
+
       return first ? [...others, first] : previous;
     });
     setFlipped(false);
@@ -53,13 +57,16 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
     if (!deck.length) {
       return;
     }
+
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) {
         return;
       }
+
       if (event.target instanceof HTMLElement && event.target.matches('input, textarea')) {
         return;
       }
+
       if (event.key === ' ') {
         event.preventDefault();
         setFlipped((previous) => !previous);
@@ -69,7 +76,9 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
         again();
       }
     };
+
     window.addEventListener('keydown', onKey);
+
     return () => window.removeEventListener('keydown', onKey);
   }, [deck.length, know, again]);
 
@@ -99,6 +108,7 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
   );
 
   const card = deck[0];
+
   if (!card) {
     return (
       <div className="ex">
@@ -116,6 +126,7 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
   }
 
   const [front, back] = direction === 'fr' ? [card.fr, card.ru] : [card.ru, card.fr];
+
   return (
     <div className="ex">
       <ExerciseHead title={t('flashcards')} onClose={onClose}>

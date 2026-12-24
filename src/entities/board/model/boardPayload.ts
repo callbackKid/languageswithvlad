@@ -18,6 +18,7 @@ const isBoardElement = (element: unknown): element is ExcalidrawElement => {
   ) {
     return false;
   }
+
   switch (element.type) {
     case 'line':
     case 'arrow':
@@ -78,11 +79,13 @@ export const activeBoardFiles = (
   files: Record<string, BinaryFileData>
 ): BinaryFileData[] => {
   const referenced = new Set<string>();
+
   for (const element of visibleBoardElements(elements)) {
     if (typeof element.fileId === 'string' && element.fileId) {
       referenced.add(element.fileId);
     }
   }
+
   return asSharedFiles(
     [...referenced]
       .map((id) => files[id])
@@ -106,32 +109,40 @@ const batchByBytes = <T>(
   const skipped: T[] = [];
   let batch: T[] = [];
   let bytes = emptyPayloadBytes;
+
   for (const item of items) {
     const size = encoder.encode(JSON.stringify(item)).length;
+
     if (size + emptyPayloadBytes > maxBytes) {
       if (dropOversized) {
         skipped.push(item);
         continue;
       }
+
       if (batch.length) {
         batches.push(batch);
         batch = [];
         bytes = emptyPayloadBytes;
       }
+
       batches.push([item]);
       continue;
     }
+
     if (batch.length && bytes + size + 1 > maxBytes) {
       batches.push(batch);
       batch = [];
       bytes = emptyPayloadBytes;
     }
+
     bytes += size + (batch.length ? 1 : 0);
     batch.push(item);
   }
+
   if (batch.length) {
     batches.push(batch);
   }
+
   return { batches, skipped };
 };
 
@@ -153,6 +164,7 @@ export const asPointer = (value: unknown): Collaborator['pointer'] => {
   if (!isObject(value) || typeof value.x !== 'number' || typeof value.y !== 'number') {
     return undefined;
   }
+
   return { x: value.x, y: value.y, tool: value.tool === 'laser' ? 'laser' : 'pointer' };
 };
 
@@ -174,6 +186,7 @@ export const prepareSavedBoard = (
 ): SavedBoard => {
   const savedElements = asSharedElements(elements);
   const keptFiles = activeBoardFiles(savedElements, files);
+
   return {
     elements: savedElements,
     files: Object.fromEntries(keptFiles.map((file) => [file.id, file])),
@@ -185,7 +198,9 @@ export const asSavedBoard = (raw: unknown): SavedBoard | null => {
   if (!isObject(raw)) {
     return null;
   }
+
   const files = asSharedFiles(Object.values(isObject(raw.files) ? raw.files : {}));
+
   return {
     elements: asSharedElements(raw.elements),
     files: Object.fromEntries(files.map((file) => [file.id, file])),

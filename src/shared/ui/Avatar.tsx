@@ -10,6 +10,7 @@ type AvatarProps = {
 
 const Avatar: FC<AvatarProps> = ({ size = 32 }) => {
   const { avatar, name } = useSettings();
+
   return avatar ? (
     <img className="avatar" src={avatar} alt="" width={size} height={size} />
   ) : (

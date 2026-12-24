@@ -43,9 +43,11 @@ type HandwrittenNotesProps = {
 const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
+
   const { storageKey } = PAPER_SOURCES[source];
   const name = t(`name.${source}`);
   const reading = t(`reading.${source}`);
+
   const [entries, setEntries] = useState<HandwrittenLesson[]>(() =>
     loadHandwrittenLessons(storageKey)
   );
@@ -65,14 +67,17 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
     setEntries(next);
     save(storageKey, next);
   };
+
   const currentIndex = entries.findIndex((entry) => entry.id === currentId);
   const current = currentIndex >= 0 ? entries[currentIndex] : null;
 
   const addEntry = (answer: unknown, nothingFound: string) => {
     const { title, text } = asObjectText(answer);
+
     if (!text) {
       throw new ApiError(0, 'empty', nothingFound);
     }
+
     const entry: HandwrittenLesson = { id: Date.now().toString(36), title, text, at: Date.now() };
     store([entry, ...entries]);
     setCurrentId(entry.id);
@@ -98,13 +103,16 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
     if (!pdf) {
       return;
     }
+
     setError('');
     startLoading(async () => {
       try {
         const pages = await extractPages(pdf.file, firstPage, lastPage);
+
         if ('error' in pages) {
           throw new ApiError(0, 'pages', pages.error);
         }
+
         addEntry(await api.textbook(pages.data), t('noTextbookContent'));
         setPdf(null);
       } catch (failure) {
@@ -116,23 +124,31 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
   const read = (files: File[]) => {
     if (files.length > MAX_PAGES) {
       setError(t('tooManyPages', { count: MAX_PAGES }));
+
       return;
     }
+
     setError('');
+
     if (files.length > PAGES_PER_REQUEST) {
       setProgress({ from: 1, to: PAGES_PER_REQUEST, total: files.length });
     }
+
     startLoading(async () => {
       try {
         const parts: { title: string; text: string }[] = [];
+
         for (let start = 0; start < files.length; start += PAGES_PER_REQUEST) {
           const batch = files.slice(start, start + PAGES_PER_REQUEST);
+
           if (start > 0 && files.length > PAGES_PER_REQUEST) {
             setProgress({ from: start + 1, to: start + batch.length, total: files.length });
           }
+
           const images = await Promise.all(batch.map((file) => shrinkImage(file, MAX_SIDE)));
           parts.push(asObjectText(await api.transcribe(images)));
         }
+
         // pages are separated by an empty line, as Claude does within one request
         const text = parts
           .map((part) => part.text)
@@ -151,18 +167,23 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
     if (!current || draft === null) {
       return;
     }
+
     const text = draft.trim();
+
     if (text) {
       store(entries.map((entry) => (entry.id === current.id ? { ...entry, text } : entry)));
     }
+
     setDraft(null);
   };
 
   const remove = () => {
     setDeleting(null);
+
     if (!current) {
       return;
     }
+
     const next = entries.filter((entry) => entry.id !== current.id);
     store(next);
     setCurrentId(next[0]?.id ?? null);
@@ -192,6 +213,7 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
             disabled={isLoading}
             onFiles={(files) => {
               const file = files[0];
+
               if (file) {
                 openPdf(file);
               }
@@ -244,9 +266,11 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
             if (progress) {
               return t('readingPages', progress);
             }
+
             if (!pdf && source === 'textbook') {
               return t('openingPdf');
             }
+
             return reading;
           })()}
         </WaitingFact>
@@ -301,6 +325,7 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
                 source,
                 name
               );
+
               return (
                 <LessonView
                   key={current.id + hash(current.text)}

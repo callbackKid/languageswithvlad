@@ -22,7 +22,9 @@ type EverydayLessonViewProps = {
 const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
   const { t } = useTranslation(everydayFrenchText);
   const translationOf = useTranslationLanguage();
+
   const translationLanguage = translationOf('fr');
+
   const [exercise, setExercise] = useState<ExerciseMode | null>(null);
   const [matchRound, setMatchRound] = useState(0);
 
@@ -45,6 +47,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
       />
     );
   }
+
   if (exercise === 'gaps') {
     return (
       <DialogueGapExercise
@@ -54,6 +57,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
       />
     );
   }
+
   if (exercise === 'match') {
     return (
       <Match

@@ -17,6 +17,7 @@ type WordCardProps = {
 const WordCard: FC<WordCardProps> = ({ item, translationLanguage }) => {
   const { t } = useTranslation(everydayFrenchText);
   const [isFlipped, setIsFlipped] = useState(false);
+
   const translation = wordTranslation(item, translationLanguage);
 
   return (

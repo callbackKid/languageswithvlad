@@ -14,13 +14,17 @@ import { type CachedDocument, type SyncStatus } from './model/useDocumentSync';
 
 const ago = (timestamp: number, { t, locale }: Translator<keyof (typeof app)['en']>): string => {
   const minutes = Math.round((Date.now() - timestamp) / 60000);
+
   if (minutes < 1) {
     return t('justNow');
   }
+
   if (minutes < 60) {
     return t('minutesAgo', { count: minutes });
   }
+
   const hours = Math.round(minutes / 60);
+
   return hours < 24
     ? t('hoursAgo', { count: hours })
     : new Date(timestamp).toLocaleDateString(locale);
@@ -46,10 +50,12 @@ const AppHeader: FC<AppHeaderProps> = ({
   onSync,
 }) => {
   const translation = useTranslation(app);
+
   const { t } = translation;
   const callLink = doc?.text ? findCall(doc.text) : null;
 
   let status: string;
+
   if (sync.state === 'loading') {
     status = t('syncing');
   } else if (sync.state === 'error') {

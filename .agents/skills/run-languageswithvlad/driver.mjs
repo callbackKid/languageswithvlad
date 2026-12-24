@@ -25,9 +25,11 @@ const options = {
   out: join(tmpdir(), 'languageswithvlad-shots'),
 };
 const argumentList = process.argv.slice(2);
+
 for (let index = 0; index < argumentList.length; index += 2) {
   options[argumentList[index].replace(/^--/, '')] = argumentList[index + 1];
 }
+
 mkdirSync(options.out, { recursive: true });
 
 const steps = readFileSync(0, 'utf8')
@@ -50,6 +52,7 @@ async function checkAccessibility(page, theme, name) {
     const result = await window.axe.run(document, {
       runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'],
     });
+
     return result.violations.map((violation) => ({
       id: violation.id,
       impact: violation.impact,
@@ -71,10 +74,12 @@ async function checkAccessibility(page, theme, name) {
     }));
   });
   report(`[${theme}] a11y ${name}: ${violations.length} kinds of violation`);
+
   for (const violation of violations) {
     const line = `[${theme}] a11y ${name}: ${violation.impact} ${violation.id} (${violation.count}×) ${violation.help} → ${violation.targets.join(', ')}`;
     report(line);
     problems.push(line);
+
     for (const colour of violation.colours) {
       report(`    ${colour}`);
     }
@@ -103,11 +108,13 @@ for (const theme of options.themes.split(',')) {
   await page.route(`${BASE_URL}/api/**`, async (route) => {
     const request = route.request();
     let body = null;
+
     try {
       body = request.postDataJSON();
     } catch {
       // GET requests have no body
     }
+
     await route.fulfill({ json: answerFor(request.url(), body, request.headers(), scenario) });
   });
   let scenario = SCENARIOS[0];
@@ -118,16 +125,20 @@ for (const theme of options.themes.split(',')) {
 
   // after a failed step, the rest of its block (up to the next "---") is skipped
   let skipping = false;
+
   for (const step of steps) {
     if (step === '---') {
       skipping = false;
       continue;
     }
+
     if (skipping) {
       continue;
     }
+
     const [command, ...words] = step.split(' ');
     const rest = words.join(' ');
+
     try {
       if (command === 'nav') {
         await page.goto(BASE_URL + rest);
@@ -138,12 +149,14 @@ for (const theme of options.themes.split(',')) {
         if (!SCENARIOS.includes(rest)) {
           throw new Error(`scenario is one of ${SCENARIOS.join(', ')}`);
         }
+
         scenario = rest;
       } else if (command === 'click' || command === 'hover') {
         const [role, ...nameWords] = words;
         const element = page
           .getByRole(role, { name: nameMatcher(nameWords.join(' ')), exact: true })
           .first();
+
         if (command === 'click') {
           await element.click();
         } else {
@@ -160,9 +173,11 @@ for (const theme of options.themes.split(',')) {
       } else if (command === 'fill') {
         // fill table.conj input @0 je n’aime pas: the selector may contain spaces, @ marks the index
         const marker = words.findIndex((word) => /^@\d+$/.test(word));
+
         if (marker < 1) {
           throw new Error('fill needs: fill <selector> @<index> <text>');
         }
+
         await page
           .locator(words.slice(0, marker).join(' '))
           .nth(Number(words[marker].slice(1)))
@@ -177,9 +192,11 @@ for (const theme of options.themes.split(',')) {
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - window.innerWidth
         );
+
         if (overflow > 0) {
           problems.push(`[${theme}] ${rest}: page scrolls sideways by ${overflow}px`);
         }
+
         report(`[${theme}] screenshot ${path}`);
       } else if (command === 'shot-element') {
         // shot-element .home-card.lesson-summary news-summary: the last word is the name
@@ -205,8 +222,10 @@ for (const theme of options.themes.split(',')) {
       skipping = true;
     }
   }
+
   await context.close();
 }
+
 await browser.close();
 report(
   problems.length

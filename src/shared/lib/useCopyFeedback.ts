@@ -18,10 +18,13 @@ export const useCopyFeedback = (durationMs = DEFAULT_COPIED_DURATION_MS) => {
     try {
       await navigator.clipboard.writeText(text);
       setIsCopied(true);
+
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
+
       timerRef.current = window.setTimeout(() => setIsCopied(false), durationMs);
+
       return true;
     } catch {
       return false;

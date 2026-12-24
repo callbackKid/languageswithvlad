@@ -18,6 +18,7 @@ const Mistakes: FC<MistakesProps> = ({ bank }) => {
   const { t } = useTranslation(pages);
   const progress = useProgress();
   const [isPractising, setPractising] = useState(false);
+
   const { words, forms } = topMistakes(progress);
 
   if (isPractising) {
@@ -31,6 +32,7 @@ const Mistakes: FC<MistakesProps> = ({ bank }) => {
           const mistakes = topMistakes();
           const pickedWords = shuffle(mistakes.words).slice(0, 7).map(statWord);
           const pickedForms = shuffle(mistakes.forms).slice(0, 10 - pickedWords.length);
+
           return buildQuiz(
             pickedWords,
             bank.words.length >= 4 ? bank.words : pickedWords,

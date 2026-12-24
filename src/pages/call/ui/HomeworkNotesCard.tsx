@@ -20,18 +20,23 @@ type HomeworkNotesCardProps = {
 
 const HomeworkNotesCard: FC<HomeworkNotesCardProps> = ({ docId, target, lessons }) => {
   const { t } = useTranslation(call);
+
   const storageKey = `call-homework:${docId}:${dayKey(new Date())}`;
+
   const [text, setText] = useState(() => loadText(storageKey) ?? '');
+
   const newest = lessons[lessons.length - 1] ?? null;
   const tasks = text
     .split('\n')
     .map((line) => line.replace(/^\s*(?:[-•*]|\d{1,2}[.)])\s*/, '').trim())
     .filter(Boolean);
   const label = homeworkLabel(newest ? languageOfLesson(newest) : 'fr');
+
   const change = (value: string) => {
     setText(value);
     save(storageKey, value);
   };
+
   return (
     <CallCard id="homework" title={t('homeworkTitle')} className={styles['call-homework']}>
       <p className="hint">{t('homeworkHint')}</p>

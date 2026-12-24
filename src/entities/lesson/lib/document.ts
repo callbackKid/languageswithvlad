@@ -9,17 +9,22 @@ import { notionIdFrom } from './source';
 export const docIdFrom = (input: string): string | null => {
   const text = input.trim();
   const notion = notionIdFrom(text);
+
   if (notion) {
     return notion;
   }
+
   if (/^notion-[0-9a-f]{32}$/.test(text)) {
     return text;
   }
+
   // same bounds as the server, which rejects anything longer
   const match = text.match(/\/d\/([a-zA-Z0-9_-]{20,100})(?![a-zA-Z0-9_-])/);
+
   if (match?.[1]) {
     return match[1];
   }
+
   return /^[a-zA-Z0-9_-]{20,100}$/.test(text) ? text : null;
 };
 
@@ -59,6 +64,7 @@ export const splitLessons = (text: string): Lesson[] => {
     word: Lesson['word'];
   }[] = [];
   let match: RegExpExecArray | null;
+
   while ((match = headingPattern.exec(cleaned))) {
     const label = match[5] ?? '';
     marks.push({
@@ -71,10 +77,12 @@ export const splitLessons = (text: string): Lesson[] => {
       word: LESSON_WORDS.find(([pattern]) => pattern.test(label))?.[1] ?? 'Leçon',
     });
   }
+
   const pad = (value: number) => String(value).padStart(2, '0');
   // the key names the lesson in addresses, saved notes and progress, so it must be unique:
   // a second lesson with the same date and number gets "-2"
   const seenKeys = new Map<string, number>();
+
   return marks.map((mark, index) => {
     const body = cleaned.slice(mark.end, marks[index + 1]?.start ?? cleaned.length).trim();
     const baseKey = `${mark.year}-${pad(mark.month)}-${pad(mark.day)}_${mark.number}`;
@@ -82,6 +90,7 @@ export const splitLessons = (text: string): Lesson[] => {
     seenKeys.set(baseKey, repeats);
     const month = Math.min(12, Math.max(1, mark.month));
     const day = Math.min(new Date(mark.year, month, 0).getDate(), Math.max(1, mark.day));
+
     return {
       key: repeats === 1 ? baseKey : `${baseKey}-${repeats}`,
       n: mark.number,
@@ -111,16 +120,19 @@ const REPORT_LINE = /^(?:\s|\p{Extended_Pictographic})/u;
 export const withoutReport = (body: string): string => {
   const kept: string[] = [];
   let inReport = false;
+
   for (const line of body.split('\n')) {
     if (line.startsWith('📝') || line.startsWith('❓')) {
       inReport = true;
     } else if (inReport && !(line.trim() && REPORT_LINE.test(line))) {
       inReport = false;
     }
+
     if (!inReport) {
       kept.push(line);
     }
   }
+
   return kept.join('\n');
 };
 
@@ -144,19 +156,23 @@ const wordWithoutArticle = (text: string) => normalizeWordText(text).replace(LEA
 // The words the teacher starred in a lesson, as written before the translation or transcription.
 const starredWords = (body: string): Set<string> => {
   const starred = new Set<string>();
+
   for (const line of body.split('\n')) {
     if (!KEY_MARK.test(line)) {
       continue;
     }
+
     const text = line
       .replace(KEY_MARKS, '')
       .replace(/^\s*[-*•]\s*/, '')
       .trim();
     const head = wordWithoutArticle(text.split(/\s+[-—–=]\s+|\s*\[/)[0] ?? '');
+
     if (head) {
       starred.add(head);
     }
   }
+
   return starred;
 };
 
@@ -164,9 +180,11 @@ const starredWords = (body: string): Set<string> => {
     analysis kept from before the star was added, or one with a corrected spelling, may miss it. */
 export const markKeyWords = (words: Word[], body: string): Word[] => {
   const starred = starredWords(body);
+
   if (!starred.size) {
     return words;
   }
+
   return words.map((word) =>
     word.key || !starred.has(wordWithoutArticle(word.fr)) ? word : { ...word, key: true }
   );
@@ -190,6 +208,7 @@ export const languageOfLesson = (lesson: Pick<Lesson, 'word'>): Language =>
 export const localParse = (body: string, language: Language = 'fr'): Analysis => {
   const words: Word[] = [];
   const seen = new Set<string>();
+
   for (let line of withoutReport(body).split('\n')) {
     const starred = KEY_MARK.test(line);
     line = line
@@ -199,12 +218,15 @@ export const localParse = (body: string, language: Language = 'fr'): Analysis =>
       .trim();
     const { text, tr } = splitTranscription(line);
     line = text;
+
     if (!line || /https?:\/\//i.test(line) || NON_VOCABULARY_LINE.test(line)) {
       continue;
     }
+
     let fr = '',
       ru = '';
     const [, left = '', right = ''] = line.match(/^(.+?)\s+[-—–=]\s+(.+)$/) ?? [];
+
     if (
       left &&
       !CYRILLIC.test(left) &&
@@ -219,14 +241,19 @@ export const localParse = (body: string, language: Language = 'fr'): Analysis =>
       fr = french;
       ru = russian;
     }
+
     fr = fr.replace(/[-—–=\s]+$/, '').trim();
+
     if (!fr || fr.length > 40 || /\d/.test(fr)) {
       continue;
     }
+
     const identity = fr.toLowerCase();
+
     if (seen.has(identity)) {
       continue;
     }
+
     seen.add(identity);
     words.push({
       fr,
@@ -237,5 +264,6 @@ export const localParse = (body: string, language: Language = 'fr'): Analysis =>
       ...(starred && { key: true }),
     });
   }
+
   return { language, topic: '', words, pairs: [], verbs: [], local: true };
 };

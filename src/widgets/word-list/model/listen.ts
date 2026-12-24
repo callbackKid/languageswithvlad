@@ -8,6 +8,7 @@ const PAUSE_KEY = 'listen-pause';
 
 export const readListenPause = (): ListenPause => {
   const stored = load(PAUSE_KEY);
+
   return LISTEN_PAUSES.find((pause) => pause === stored) ?? 2;
 };
 

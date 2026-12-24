@@ -38,9 +38,11 @@ const InterfaceCard: FC = () => {
           value={settings.translateTo}
           onChange={(event) => {
             const translateTo = UI_LANGUAGES.find((option) => option.id === event.target.value);
+
             if (!translateTo) {
               return;
             }
+
             updateSettings({ translateTo: translateTo.id });
           }}
         >

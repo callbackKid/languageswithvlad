@@ -26,7 +26,9 @@ type MeterProps = {
 
 const Meter: FC<MeterProps> = ({ value, max, label }) => {
   const { t } = useTranslation(pages);
+
   const share = percent(value, max);
+
   return (
     <div
       className={styles.meter}
@@ -48,6 +50,7 @@ type Row = {
   right: number;
   total: number;
 };
+
 const addTo = (
   rowsById: Map<string, Row>,
   id: string,
@@ -73,9 +76,11 @@ type RankListProps = {
 
 const RankList: FC<RankListProps> = ({ title, rows }) => {
   const { t } = useTranslation(pages);
+
   if (!rows.length) {
     return null;
   }
+
   return (
     <div className={styles.rank}>
       <h3>{title}</h3>
@@ -126,13 +131,17 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
     const total = bank.words.length;
     let learned = 0;
     const countsByLesson = new Map<string, { total: number; learned: number }>();
+
     for (const word of bank.words) {
       const learnedWord = Number(isLearned(wordStatOf(progress, word)));
       learned += learnedWord;
+
       if (word.lesson === undefined) {
         continue;
       }
+
       const counts = countsByLesson.get(word.lesson);
+
       if (counts) {
         counts.total++;
         counts.learned += learnedWord;
@@ -140,6 +149,7 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
         countsByLesson.set(word.lesson, { total: 1, learned: learnedWord });
       }
     }
+
     const stats = Object.values(progress.words).filter((stat) =>
       isStudied(stat.language, settings)
     );
@@ -154,6 +164,7 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
 
     const perLesson = bank.lessons.flatMap((lesson) => {
       const counts = countsByLesson.get(lesson.key);
+
       return lesson.ready && counts
         ? [{ ...lesson, topic: shownTopic(lesson.topic, uiLanguage), ...counts }]
         : [];
@@ -165,31 +176,39 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
     const lessonName = new Map(
       bank.lessons.map((lesson) => {
         const topic = shownTopic(lesson.topic, uiLanguage);
+
         return [lesson.key, `${lesson.word} ${lesson.n}${topic ? `: ${topic}` : ''}`];
       })
     );
+
     for (const stat of stats) {
       const name = lessonName.get(stat.lesson);
+
       if (name) {
         addTo(byLesson, stat.lesson, name, stat.right, stat.wrong);
       }
+
       const kind = asKind(stat.kind);
       addTo(byKind, kind, t(`kind.${kind}`), stat.right, stat.wrong);
     }
+
     // verb forms of the languages studied: each language names its tenses its own way, so a
     // form's tense tells its language (forms are kept without one)
     const studiedTenses = new Set<string>(
       settings.studying.filter(isVerbLanguage).flatMap((language) => TENSES_BY_LANGUAGE[language])
     );
+
     for (const formStat of Object.values(progress.forms)) {
       if (studiedTenses.has(formStat.t)) {
         addTo(byTense, formStat.t, formStat.t, formStat.right, formStat.wrong);
       }
     }
+
     const tenses = weakest(byTense);
     const weakLessons = weakest(byLesson).slice(0, 5),
       weakKinds = weakest(byKind);
     const { words: topWords, forms: topForms } = topMistakes(progress);
+
     return {
       total,
       learned,

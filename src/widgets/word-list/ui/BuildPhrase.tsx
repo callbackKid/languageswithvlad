@@ -46,6 +46,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
   const commonText = useTranslation(common);
   const translationOf = useTranslationLanguage();
   const [startingWords] = useState(words);
+
   const language = startingWords[0]?.language ?? 'fr';
 
   const [items, setItems] = useState<PhraseItem[] | null>(null);
@@ -61,6 +62,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
   const item = items?.[index];
   const isOver = !!items?.length && index >= items.length;
   const isLocked = isRevealed || check?.ok === true;
+
   const latestRoundEnd = useRef(onRoundEnd);
 
   useEffect(() => {
@@ -90,9 +92,11 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
         if (!alive) {
           return;
         }
+
         const loaded = normalizePhrases(response);
         setItems(loaded);
         const first = loaded[0];
+
         if (first) {
           setLists({ placed: [], bank: shuffleTokens(first.tokens) });
         }
@@ -104,6 +108,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
           );
         }
       });
+
     return () => {
       alive = false;
     };
@@ -113,8 +118,10 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     if (recordedIndex.current === index) {
       return;
     }
+
     recordedIndex.current = index;
     const word = startingWords.find((candidate) => candidate.fr === currentItem.word);
+
     if (word) {
       recordWord(word, right);
     }
@@ -124,6 +131,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     if (isLocked) {
       return;
     }
+
     setLists((previous) => moveChip(previous, chipId, fromZone, target));
     setCheck(null);
   };
@@ -139,6 +147,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     if (isLocked || consumeSuppressedClick()) {
       return;
     }
+
     if (zone === 'bank') {
       applyMove(chip.id, 'bank', { zone: 'answer', index: lists.placed.length });
     } else {
@@ -154,6 +163,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     if (isLocked) {
       return;
     }
+
     if (event.key === 'ArrowLeft' && position > 0) {
       event.preventDefault();
       applyMove(chip.id, 'answer', { zone: 'answer', index: position - 1 });
@@ -167,8 +177,10 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     if (!item || !lists.placed.length || isLocked) {
       return;
     }
+
     const result = checkPhraseOrder(lists.placed, item.tokens);
     setCheck(result);
+
     if (result.ok) {
       recordOnce(item, true);
       setScore((previous) => previous + 1);
@@ -181,6 +193,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     if (!item || isLocked) {
       return;
     }
+
     recordOnce(item, false);
     setRevealed(true);
   };
@@ -189,6 +202,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     if (!item || isLocked) {
       return;
     }
+
     setLists((previous) => ({ placed: [], bank: [...previous.bank, ...previous.placed] }));
     setCheck(null);
   };
@@ -197,6 +211,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     if (!items) {
       return;
     }
+
     const nextIndex = index + 1;
     setIndex(nextIndex);
     setCheck(null);
@@ -220,6 +235,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
       </div>
     );
   }
+
   if (!items) {
     return (
       <div className="ex">
@@ -228,6 +244,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
       </div>
     );
   }
+
   if (!item) {
     return (
       <div className="ex">
