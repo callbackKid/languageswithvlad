@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { type FC, type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 import { type Lesson } from '@/entities/lesson';
@@ -180,7 +181,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
         <Speak text={picked.text} language={language} />
         {card && <Star word={cardWord(card)} />}
         <IconButton label={commonText.t('close')} onClick={handleDismiss}>
-          ×
+          <X size={16} aria-hidden="true" />
         </IconButton>
       </div>
 

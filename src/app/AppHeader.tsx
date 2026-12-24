@@ -1,3 +1,4 @@
+import { RefreshCw, Settings } from 'lucide-react';
 import { type FC, Suspense } from 'react';
 
 import { findCall } from '@/entities/lesson';
@@ -8,7 +9,6 @@ import Avatar from '@/shared/ui/Avatar';
 import { IconButton } from '@/shared/ui/controls';
 import { NextLessonBadge } from '@/widgets/next-lesson-badge';
 
-import ButtonIcon from './ButtonIcon';
 import { Feedback } from './lazyPages';
 import { type CachedDocument, type SyncStatus } from './model/useDocumentSync';
 
@@ -71,7 +71,7 @@ const AppHeader: FC<AppHeaderProps> = ({
             </a>
           </p>
           <IconButton onClick={onSync} disabled={sync.state === 'loading'} label={t('sync')}>
-            <ButtonIcon name="sync" />
+            <RefreshCw size={16} aria-hidden="true" />
           </IconButton>
         </div>
         <div className={'sync-line' + (sync.state === 'error' ? ' err' : '')} role="status">
@@ -107,7 +107,7 @@ const AppHeader: FC<AppHeaderProps> = ({
           aria-current={section === 'settings' ? 'page' : undefined}
           onClick={(event) => followLink(event, '/settings')}
         >
-          <span aria-hidden="true">⚙️</span> {t('section.settings')}
+          <Settings size={15} aria-hidden="true" /> {t('section.settings')}
         </a>
       </div>
     </header>

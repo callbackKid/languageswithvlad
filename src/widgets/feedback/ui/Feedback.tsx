@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import {
   type ClipboardEvent,
   type DragEvent,
@@ -296,7 +297,7 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
                       label={t('removePicture', { count: index + 1 })}
                       onClick={() => removePicture(index)}
                     >
-                      ×
+                      <X size={14} aria-hidden="true" />
                     </IconButton>
                   </figure>
                 ))}

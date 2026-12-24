@@ -1,3 +1,4 @@
+import { Star as StarIcon } from 'lucide-react';
 import type { FC } from 'react';
 
 import { type Word, setHard, useProgressValue, wordStatOf } from '@/entities/word';
@@ -19,7 +20,7 @@ const Star: FC<StarProps> = ({ word }) => {
       tooltip={isStarred ? t('removeFromMyWords') : t('addToMyWords')}
       label={t(isStarred ? 'starLabelRemove' : 'starLabelAdd', { word: word.fr })}
     >
-      {isStarred ? '★' : '☆'}
+      <StarIcon size={16} fill={isStarred ? 'currentColor' : 'none'} aria-hidden="true" />
     </IconButton>
   );
 };

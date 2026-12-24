@@ -1,3 +1,4 @@
+import { Pencil } from 'lucide-react';
 import { type FC, type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
@@ -74,15 +75,7 @@ const PictureMenu: FC<PictureMenuProps> = ({ children, hasPicture, onFile, onRem
         aria-expanded={hasPicture ? isOpen : undefined}
         onClick={() => (hasPicture ? setOpen((previous) => !previous) : input.current?.click())}
       >
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path
-            d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <Pencil size={15} aria-hidden="true" />
       </IconButton>
       {isOpen && (
         <div

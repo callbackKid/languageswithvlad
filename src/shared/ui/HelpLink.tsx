@@ -1,5 +1,6 @@
 import './HelpLink.css';
 
+import { CircleQuestionMark } from 'lucide-react';
 import type { FC } from 'react';
 
 import { type GuideId, guidePath } from '@/shared/config';
@@ -21,7 +22,7 @@ const HelpLink: FC<HelpLinkProps> = ({ guide }) => {
       aria-label={t('howItWorks')}
       data-tooltip={t('howItWorks')}
     >
-      ?
+      <CircleQuestionMark size={20} aria-hidden="true" />
     </a>
   );
 };

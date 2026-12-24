@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react';
 import type { FC } from 'react';
 
 import { VERBS_PATH, isStudied, useSettings } from '@/shared/config';
@@ -57,7 +58,7 @@ const VerbsPage: FC = () => {
             href={hrefFor(VERBS_PATH)}
             onClick={(event) => followLink(event, VERBS_PATH)}
           >
-            <span aria-hidden="true">←</span> {title}
+            <ArrowLeft size={15} aria-hidden="true" /> {title}
           </a>
           <VerbDetail key={activeVerb.slug} verb={activeVerb} />
         </>

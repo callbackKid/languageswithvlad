@@ -55,6 +55,9 @@
 }
 
 .remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   position: absolute;
   top: -8px;
   right: -8px;
@@ -65,7 +68,6 @@
   border-radius: 50%;
   background: var(--bg);
   color: var(--text);
-  font-size: 16px;
   line-height: 1;
   cursor: pointer;
 }

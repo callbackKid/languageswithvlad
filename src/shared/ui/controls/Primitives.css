@@ -50,14 +50,16 @@
   margin: 0 0 12px;
 }
 
-/* ☆ adds a word to Words to learn; ✕ takes a word or a verb out of its lesson's list */
+/* star adds a word to Words to learn; remove takes a word or a verb out of its lesson's list */
 .star,
 .row-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   background: none;
   border: 0;
   cursor: pointer;
-  font-size: 18px;
   line-height: 1;
   padding: 6px;
   color: var(--muted);

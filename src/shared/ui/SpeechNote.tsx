@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { type FC, useSyncExternalStore } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
@@ -12,7 +13,7 @@ import { IconButton, Note } from './controls';
 import styles from './SpeechNote.module.css';
 
 /** The note over every page when the browser couldn't read aloud: what went wrong and how to
-    fix it, so a 🔊 that stays silent isn't a mystery. Closed with ×; gone once a read works. */
+    fix it, so a silent listen button isn't a mystery. Gone once closed or a read works. */
 const SpeechNote: FC = () => {
   const { t, locale } = useTranslation(common);
   const problem = useSyncExternalStore(subscribeSpeechProblem, getSpeechProblem);
@@ -32,8 +33,8 @@ const SpeechNote: FC = () => {
   return (
     <Note tone="warn" className={styles['speech-note']} role="alert">
       <p>{describe(problem)}</p>
-      <IconButton className="btn ghost dismiss" label={t('close')} onClick={dismissSpeechProblem}>
-        ×
+      <IconButton variant="ghost" label={t('close')} onClick={dismissSpeechProblem}>
+        <X size={16} aria-hidden="true" />
       </IconButton>
     </Note>
   );

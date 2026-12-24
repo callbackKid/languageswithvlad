@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { type FC, useState } from 'react';
 
 import {
@@ -85,14 +86,14 @@ const LessonSummary: FC<LessonSummaryProps> = ({ lesson, bank, hasClaude, docId 
             : t('summaryYesterday', { n: lesson.n, counts })}
         </h2>
         <IconButton
-          className="btn ghost dismiss"
+          variant="ghost"
           label={t('hide')}
           onClick={() => {
             save(hiddenKey, true);
             setHidden(true);
           }}
         >
-          ✕
+          <X size={16} aria-hidden="true" />
         </IconButton>
       </div>
       {shownTopic(analysis.topic, uiLanguage) && (

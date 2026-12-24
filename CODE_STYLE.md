@@ -74,6 +74,7 @@ Prettier decides: 100 columns, single quotes, semicolons, trailing commas where 
 - Don't store what can be computed from props or other state. `useMemo` only for work that is actually heavy (building the word bank, statistics).
 - Put reusable controls such as buttons and selects in `src/shared/ui/controls/`. Import them from the folder's public API at `@/shared/ui/controls`.
 - Use `Button` for text actions and `IconButton` for icon-only actions with a localized label. Use `variant="unstyled"` for controls with their own styles, such as tabs, menu items and answer choices. Keep their ARIA attributes and keyboard handlers.
+- **Icons in buttons and controls (`lucide-react` only):** render icons inside `IconButton`, `Button`, links, and disclosure controls with `lucide-react` components (`size={…}` and `aria-hidden="true"`). Never use raw Unicode characters or emoji (`×`, `✕`, `★`, `☆`, `🔊`, `⚙️`, `▾`) or hand-drawn inline `<svg>` icons in UI controls. For borderless dismiss or clear icon buttons, use `<IconButton variant="ghost">`, never ad-hoc `className="btn ghost dismiss"` overrides.
 - `Button` renders a native button with `type="button"` by default. Pass `type="submit"` for form submission.
 - A promise that is deliberately not awaited is marked: `void runSync(docId)` (`@typescript-eslint/no-floating-promises`, `no-misused-promises`, `await-thenable`) 🤖.
 - External links: `target="_blank" rel="noopener noreferrer"` 🤖.

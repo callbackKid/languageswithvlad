@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { type FC, useState } from 'react';
 
 import { type Bank } from '@/entities/lesson';
@@ -290,11 +291,11 @@ const Discuss: FC<DiscussProps> = ({ bank, hasClaude, embedded = false }) => {
                 />
                 {ownTopic && (
                   <IconButton
-                    className="btn ghost dismiss"
+                    variant="ghost"
                     label={t('clearOwnTopic')}
                     onClick={() => update({ customTopic: '' })}
                   >
-                    ×
+                    <X size={16} aria-hidden="true" />
                   </IconButton>
                 )}
               </div>

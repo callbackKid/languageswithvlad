@@ -1,11 +1,10 @@
+import { ChevronsLeft, Menu } from 'lucide-react';
 import type { FC } from 'react';
 
 import { type Section, SECTIONS, isStudied, useSettings } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
 import { IconButton } from '@/shared/ui/controls';
-
-import ButtonIcon from './ButtonIcon';
 
 // phones show the menu as a list that drops down, so it starts closed there
 const PHONE = '(max-width: 760px)';
@@ -44,7 +43,11 @@ const AppSidebar: FC<AppSidebarProps> = ({
           onClick={onToggle}
         >
           <span className="icon-button" aria-hidden="true">
-            <ButtonIcon name={menuOpen ? 'fold' : 'menu'} />
+            {menuOpen ? (
+              <ChevronsLeft size={16} aria-hidden="true" />
+            ) : (
+              <Menu size={16} aria-hidden="true" />
+            )}
           </span>
           {/* on a phone the closed menu says where you are */}
           <span className="sidebar-current">{t(`section.${menuSection}`)}</span>

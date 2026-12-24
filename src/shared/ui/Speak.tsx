@@ -1,3 +1,4 @@
+import { Volume2 } from 'lucide-react';
 import type { FC } from 'react';
 
 import { type Language } from '@/shared/config';
@@ -13,8 +14,8 @@ type SpeakProps = {
   label?: string;
 };
 
-/** A small 🔊 button that reads the text aloud; hidden where the browser has no speech. label
-    replaces "Listen: {text}" for a screen reader where the text must stay hidden (an answer). */
+/** A small speaker button that reads the text aloud; hidden where the browser has no speech.
+    label replaces "Listen: {text}" for a screen reader where the text must stay hidden (an answer). */
 const Speak: FC<SpeakProps> = ({ text, language = 'fr', label }) => {
   const { t } = useTranslation(common);
   if (!canSpeak) {
@@ -30,7 +31,7 @@ const Speak: FC<SpeakProps> = ({ text, language = 'fr', label }) => {
         speak(text, language);
       }}
     >
-      🔊
+      <Volume2 size={16} aria-hidden="true" />
     </IconButton>
   );
 };

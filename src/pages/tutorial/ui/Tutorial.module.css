@@ -157,7 +157,9 @@
 }
 
 .mock-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border: 1px solid var(--line);
   background: var(--surface);
   border-radius: 7px;
@@ -166,6 +168,7 @@
   font-weight: 500;
   line-height: 1.5;
   white-space: nowrap;
+  vertical-align: middle;
   margin: 2px 0;
 }
 .mock-btn:global(.primary) {
@@ -243,7 +246,7 @@
 
 .mock-word {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 6px;
@@ -254,6 +257,11 @@
   font-family: var(--serif);
   font-size: 15px;
   color: var(--ink);
+}
+.mock-table :global(.fr) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .mock-word :global(.tr) {
   color: var(--muted);

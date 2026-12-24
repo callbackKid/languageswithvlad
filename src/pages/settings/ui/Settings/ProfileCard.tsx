@@ -1,3 +1,4 @@
+import { Volume2 } from 'lucide-react';
 import { type FC, useState } from 'react';
 
 import { DAILY_GOALS, SPEECH_SPEEDS, updateSettings, useSettings } from '@/shared/config';
@@ -104,7 +105,7 @@ const ProfileCard: FC = () => {
               speak(VOICE_SAMPLES[language], language);
             }}
           >
-            🔊 {t('tryIt')}
+            <Volume2 size={15} aria-hidden="true" /> {t('tryIt')}
           </Button>
         </div>
       )}

@@ -28,6 +28,7 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Check changed screens and neighbours at phone (`390 px`) and desktop (`1280 px`) widths in both light and dark themes (no sideways scroll, no clipped/overflowing controls).
 - [ ] Keep styles in component `.module.css` files using theme variables (`var(--…)`), never hardcoded colours; respect `prefers-reduced-motion`.
 - [ ] Verify accessibility: visible label or `aria-label` on inputs, `aria-label` + `data-tooltip` (never `title`) on icon buttons, `role="group"` + `aria-label` on toggle groups, `lang` on learned-language text and translations, keyboard navigation works.
+- [ ] Require `lucide-react` icons (`size` + `aria-hidden="true"`) inside `IconButton`, `Button`, links, and disclosure controls — reject raw Unicode/emoji glyphs (`×`, `✕`, `★`, `☆`, `🔊`, `⚙️`, `▾`), hand-drawn inline `<svg>` icons, and ad-hoc overrides like `className="btn ghost dismiss"` (use `<IconButton variant="ghost">`).
 - [ ] Use `—` for empty values and `Intl` with the active UI locale for dates and numbers.
 
 ## Translations & docs

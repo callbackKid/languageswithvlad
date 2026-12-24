@@ -70,6 +70,7 @@
 }
 .discuss-own-input {
   display: flex;
+  align-items: center;
   gap: 6px;
 }
 .discuss-own-input input {

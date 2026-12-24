@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import type { FC } from 'react';
 
 import {
@@ -102,7 +103,7 @@ const WordRow: FC<WordRowProps> = ({
           aria-expanded={isRemoving}
           onClick={onToggleRemove}
         >
-          ✕
+          <X size={16} aria-hidden="true" />
         </IconButton>
       )}
       {canRemove && isRemoving && (

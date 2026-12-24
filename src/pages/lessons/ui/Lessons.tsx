@@ -1,3 +1,11 @@
+import {
+  ChevronDown,
+  ChevronsLeft,
+  ChevronsRight,
+  ChevronUp,
+  Columns3,
+  Download,
+} from 'lucide-react';
 import { type FC, useEffect, useRef, useState } from 'react';
 
 import { homeworkKey, homeworkLeft, loadDone, useHomeworkDone } from '@/entities/homework';
@@ -21,30 +29,23 @@ import {
 import styles from './Lessons.module.css';
 import Practice from './Practice';
 
-// the buttons' icons on a 16×16 grid, like the app shell's: three boxes in a row, and arrows
-// pointing where the list goes (« folds the column, » brings it back; ˄ and ˅ for the row)
-const ROW_ICON = 'M2 6h3.2v4H2zM6.4 6h3.2v4H6.4zM10.8 6H14v4h-3.2z';
-const FOLD_ICONS = {
-  column: { open: 'M7.5 4 3.5 8l4 4M12.5 4l-4 4 4 4', folded: 'M8.5 4l4 4-4 4M3.5 4l4 4-4 4' },
-  row: { open: 'M4 10l4-4 4 4', folded: 'M4 6l4 4 4-4' },
-} as const;
-
-type ListIconProps = {
-  path: string;
+type FoldIconProps = {
+  view: LessonListView;
+  isOpen: boolean;
 };
 
-const ListIcon: FC<ListIconProps> = ({ path }) => {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
-      <path
-        d={path}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+const FoldIcon: FC<FoldIconProps> = ({ view, isOpen }) => {
+  if (view === 'row') {
+    return isOpen ? (
+      <ChevronUp size={16} aria-hidden="true" />
+    ) : (
+      <ChevronDown size={16} aria-hidden="true" />
+    );
+  }
+  return isOpen ? (
+    <ChevronsLeft size={16} aria-hidden="true" />
+  ) : (
+    <ChevronsRight size={16} aria-hidden="true" />
   );
 };
 
@@ -154,7 +155,7 @@ const Lessons: FC<LessonsProps> = ({
           <div className={styles['lessons-panel']}>
             <div className={styles['lessons-controls']}>
               <IconButton aria-pressed={isRow} label={listText.t('listAsRow')} onClick={toggleView}>
-                <ListIcon path={ROW_ICON} />
+                <Columns3 size={16} aria-hidden="true" />
               </IconButton>
               <IconButton
                 aria-expanded={isListOpen}
@@ -162,7 +163,7 @@ const Lessons: FC<LessonsProps> = ({
                 label={foldLabel}
                 onClick={toggleList}
               >
-                <ListIcon path={FOLD_ICONS[listView][isListOpen ? 'open' : 'folded']} />
+                <FoldIcon view={listView} isOpen={isListOpen} />
               </IconButton>
             </div>
             <nav
@@ -200,16 +201,7 @@ const Lessons: FC<LessonsProps> = ({
                         aria-label={downloadedLabel}
                         data-tooltip={downloadedLabel}
                       >
-                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                          <path
-                            d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                        <Download size={14} aria-hidden="true" />
                       </span>
                     )}
                   </a>

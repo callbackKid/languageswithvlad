@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { type FC, useState } from 'react';
 
 import { findCall, openCallWindow } from '@/entities/lesson';
@@ -128,7 +129,9 @@ const CallBar: FC<CallBarProps> = ({ docText, zoomReady, hasJitsi, joined, onJoi
       {link?.kind === 'meet' && (
         // Meet can't run inside the page: its three ways to open, folded under one button
         <details className={styles['call-meet']}>
-          <summary className="btn">{t('meetTitle')} ▾</summary>
+          <summary className="btn">
+            {t('meetTitle')} <ChevronDown size={14} aria-hidden="true" />
+          </summary>
           <div className={styles['call-meet-menu']}>
             <p className="hint">{t('meetExplain')}</p>
             <Button variant="primary" onClick={() => setBlocked(!openCallWindow(link.url))}>

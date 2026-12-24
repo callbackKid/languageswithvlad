@@ -1,3 +1,4 @@
+import { RefreshCw, Settings, Star, Volume2 } from 'lucide-react';
 import { type FC, type ReactNode, useEffect } from 'react';
 
 import {
@@ -96,8 +97,12 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
             )}
           </span>
           <Button primary>{appText('enterLesson')}</Button>
-          <Button>↻</Button>
-          <Button>⚙️ {appText('section.settings')}</Button>
+          <Button>
+            <RefreshCw size={12} aria-hidden="true" />
+          </Button>
+          <Button>
+            <Settings size={12} aria-hidden="true" /> {appText('section.settings')}
+          </Button>
         </div>
       );
     case 'home':
@@ -136,8 +141,8 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
             <span className="fr">bonjour</span>
             <span className="tr">[bɔ̃ʒuʁ]</span>
             <span className="ru">привет</span>
-            <span>🔊</span>
-            <span>☆</span>
+            <Volume2 size={13} aria-hidden="true" />
+            <Star size={13} aria-hidden="true" />
           </div>
           <div className={styles['mock-word']}>
             <span className="tick">☑</span>
@@ -145,8 +150,8 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
             <span className="ru">
               пекарня <span className="added">✱</span>
             </span>
-            <span>🔊</span>
-            <span>★</span>
+            <Volume2 size={13} aria-hidden="true" />
+            <Star size={13} fill="currentColor" aria-hidden="true" />
           </div>
         </>
       );
@@ -161,11 +166,17 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
           </div>
           <div className={styles['mock-table']}>
             <span>je</span>
-            <span className="fr">me réveille 🔊</span>
+            <span className="fr">
+              me réveille <Volume2 size={13} aria-hidden="true" />
+            </span>
             <span>tu</span>
-            <span className="fr">te réveilles 🔊</span>
+            <span className="fr">
+              te réveilles <Volume2 size={13} aria-hidden="true" />
+            </span>
             <span>nous</span>
-            <span className="fr">nous réveillons 🔊</span>
+            <span className="fr">
+              nous réveillons <Volume2 size={13} aria-hidden="true" />
+            </span>
           </div>
         </>
       );

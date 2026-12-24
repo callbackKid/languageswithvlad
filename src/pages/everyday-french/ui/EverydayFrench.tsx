@@ -1,3 +1,4 @@
+import { ArrowLeft } from 'lucide-react';
 import type { FC } from 'react';
 
 import { EVERYDAY_FRENCH_PATH, isStudied, useSettings } from '@/shared/config';
@@ -52,7 +53,7 @@ const EverydayFrench: FC = () => {
             href={hrefFor(EVERYDAY_FRENCH_PATH)}
             onClick={(event) => followLink(event, EVERYDAY_FRENCH_PATH)}
           >
-            <span aria-hidden="true">←</span> {title}
+            <ArrowLeft size={15} aria-hidden="true" /> {title}
           </a>
           <EverydayLessonView key={activeLesson.id} lesson={activeLesson} />
         </>

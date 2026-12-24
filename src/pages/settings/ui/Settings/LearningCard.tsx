@@ -1,3 +1,4 @@
+import { X, Plus } from 'lucide-react';
 import { type FC, useState } from 'react';
 
 import { knownTenses, tensesForLevel } from '@/entities/verb';
@@ -106,7 +107,7 @@ const LearningCard: FC = () => {
                     label={t('stopLearningLabel', { language: name })}
                     onClick={() => stopLearning(language)}
                   >
-                    ✕
+                    <X size={16} aria-hidden="true" />
                   </IconButton>
                 )}
               </div>
@@ -136,7 +137,9 @@ const LearningCard: FC = () => {
         <AddLanguage choices={notStudied} onDone={() => setIsAdding(false)} />
       ) : (
         notStudied.length > 0 && (
-          <Button onClick={() => setIsAdding(true)}>+ {t('addLanguage')}</Button>
+          <Button onClick={() => setIsAdding(true)}>
+            <Plus size={15} aria-hidden="true" /> {t('addLanguage')}
+          </Button>
         )
       )}
       <small className="hint">{t('studyingHint')}</small>

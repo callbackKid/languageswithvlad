@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { type FC, useState } from 'react';
 
 import {
@@ -99,7 +100,7 @@ const VerbList: FC<VerbListProps> = ({
                         aria-expanded={removing === identity}
                         onClick={() => setRemoving(removing === identity ? null : identity)}
                       >
-                        ✕
+                        <X size={16} aria-hidden="true" />
                       </IconButton>
                     )}
                     {canRemove && removing === identity && (

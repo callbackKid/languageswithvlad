@@ -1,16 +1,18 @@
 .speak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   background: none;
   border: 0;
   cursor: pointer;
-  font-size: 15px;
   line-height: 1;
   padding: 6px;
   border-radius: 6px;
-  opacity: 0.7;
+  color: var(--muted);
   vertical-align: middle;
 }
 .speak:hover {
-  opacity: 1;
+  color: var(--ink);
   background: var(--soft);
 }

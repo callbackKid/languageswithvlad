@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { type FC, type ReactNode, useId, useState } from 'react';
 
 import { loadTexts, save } from '@/shared/lib/storage';
@@ -44,9 +45,7 @@ const CallCard: FC<CallCardProps> = ({ id, title, actions, className = '', child
             aria-controls={bodyId}
             onClick={toggle}
           >
-            <span className={styles['fold-mark']} aria-hidden="true">
-              ▾
-            </span>
+            <ChevronDown size={16} className={styles['fold-mark']} aria-hidden="true" />
             {title}
           </Button>
         </h2>

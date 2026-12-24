@@ -15,13 +15,15 @@ type IconButtonProps = Pick<
 > & {
   label: string;
   tooltip?: string;
+  variant?: 'round' | 'ghost' | undefined;
   children: ReactNode;
 };
 
 // Keeps icon-only actions named. A caller can supply its own style for compact controls.
 const IconButton: FC<IconButtonProps> = ({
   ref,
-  className = 'icon-button',
+  className,
+  variant,
   label,
   tooltip = label,
   children,
@@ -32,11 +34,15 @@ const IconButton: FC<IconButtonProps> = ({
   'aria-haspopup': ariaHasPopup,
   'aria-pressed': ariaPressed,
 }) => {
+  const buttonClass =
+    variant === 'ghost'
+      ? ['icon-button', 'ghost', className].filter(Boolean).join(' ')
+      : (className ?? 'icon-button');
   return (
     <Button
       ref={ref}
       variant="unstyled"
-      className={className}
+      className={buttonClass}
       disabled={disabled}
       onClick={onClick}
       aria-controls={ariaControls}
