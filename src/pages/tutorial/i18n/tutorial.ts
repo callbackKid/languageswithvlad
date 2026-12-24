@@ -23,7 +23,7 @@ export const tutorial = defineMessages({
     'phonetics-section.summary': 'Core French sounds and silent final letters',
     'phonetics-section.intro': 'This section is available when you’re studying French.',
     'phonetics-section.step1':
-      'Open Phonetics and choose a sound or reading rule (OU [u], AU / EAU [o], U [y], or silent final letters).',
+      'Open Phonetics and choose a sound or reading rule (OU [u], AU / EAU [o], U [y], OI [wa], or silent final letters).',
     'phonetics-section.step2':
       'Listen to the examples, minimal pairs and practice sentences, then practise with the three built-in exercises.',
     title: 'Tutorial',
@@ -328,7 +328,7 @@ export const tutorial = defineMessages({
     'phonetics-section.summary': 'Основные французские звуки и немые конечные буквы',
     'phonetics-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'phonetics-section.step1':
-      'Откройте раздел «Фонетика» и выберите звук или правило чтения (OU [u], AU / EAU [o], U [y] или немые конечные буквы).',
+      'Откройте раздел «Фонетика» и выберите звук или правило чтения (OU [u], AU / EAU [o], U [y], OI [wa] или немые конечные буквы).',
     'phonetics-section.step2':
       'Послушайте примеры, минимальные пары и предложения для практики, затем потренируйтесь с помощью трёх встроенных упражнений.',
     title: 'Инструкция',
@@ -638,7 +638,7 @@ export const tutorial = defineMessages({
     'phonetics-section.summary': 'Les sons essentiels du français et les lettres finales muettes',
     'phonetics-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
     'phonetics-section.step1':
-      'Ouvrez « Phonétique » et choisissez un son ou une règle de lecture (OU [u], AU / EAU [o], U [y] ou les lettres finales muettes).',
+      'Ouvrez « Phonétique » et choisissez un son ou une règle de lecture (OU [u], AU / EAU [o], U [y], OI [wa] ou les lettres finales muettes).',
     'phonetics-section.step2':
       'Écoutez les exemples, les paires minimales et les phrases pour pratiquer, puis entraînez-vous avec les trois exercices intégrés.',
     title: 'Guide',
@@ -952,7 +952,7 @@ export const tutorial = defineMessages({
     'phonetics-section.summary': 'Wichtige französische Laute und stumme Endbuchstaben',
     'phonetics-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'phonetics-section.step1':
-      'Öffne „Aussprache“ und wähle einen Laut oder eine Leseregel (OU [u], AU / EAU [o], U [y] oder stumme Endbuchstaben).',
+      'Öffne „Aussprache“ und wähle einen Laut oder eine Leseregel (OU [u], AU / EAU [o], U [y], OI [wa] oder stumme Endbuchstaben).',
     'phonetics-section.step2':
       'Hör dir die Beispiele, Minimalpaare und Übungssätze an und übe dann mit den drei integrierten Übungen.',
     title: 'Anleitung',
@@ -1265,7 +1265,7 @@ export const tutorial = defineMessages({
     'phonetics-section.summary': 'Sonidos esenciales del francés y letras finales mudas',
     'phonetics-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
     'phonetics-section.step1':
-      'Abre «Fonética» y elige un sonido o una regla de lectura (OU [u], AU / EAU [o], U [y] o las letras finales mudas).',
+      'Abre «Fonética» y elige un sonido o una regla de lectura (OU [u], AU / EAU [o], U [y], OI [wa] o las letras finales mudas).',
     'phonetics-section.step2':
       'Escucha los ejemplos, los pares mínimos y las frases de práctica, y practica después con los tres ejercicios integrados.',
     title: 'Guía',
@@ -1578,7 +1578,7 @@ export const tutorial = defineMessages({
     'phonetics-section.summary': 'Sons essenciais do francês e letras finais mudas',
     'phonetics-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
     'phonetics-section.step1':
-      'Abra «Fonética» e escolha um som ou uma regra de leitura (OU [u], AU / EAU [o], U [y] ou as letras finais mudas).',
+      'Abra «Fonética» e escolha um som ou uma regra de leitura (OU [u], AU / EAU [o], U [y], OI [wa] ou as letras finais mudas).',
     'phonetics-section.step2':
       'Ouça os exemplos, os pares mínimos e as frases de prática e pratique depois com os três exercícios integrados.',
     title: 'Guia',
@@ -1891,7 +1891,7 @@ export const tutorial = defineMessages({
     'phonetics-section.summary': 'I suoni fondamentali del francese e le lettere finali mute',
     'phonetics-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
     'phonetics-section.step1':
-      'Apri «Fonetica» e scegli un suono o una regola di lettura (OU [u], AU / EAU [o], U [y] o le lettere finali mute).',
+      'Apri «Fonetica» e scegli un suono o una regola di lettura (OU [u], AU / EAU [o], U [y], OI [wa] o le lettere finali mute).',
     'phonetics-section.step2':
       'Ascolta gli esempi, le coppie minime e le frasi di pratica, poi esercitati con i tre esercizi integrati.',
     title: 'Guida',

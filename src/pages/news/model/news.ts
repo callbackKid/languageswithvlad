@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Added OI [wa] to French Phonetics, with spellings (oi, oî, oy), rules, audio examples, minimal pairs and three built-in exercises.',
+          ru: 'В раздел «Фонетика» для французского языка добавлен звук OI [wa]: варианты написания (oi, oî, oy), правила, примеры с озвучкой, минимальные пары и три встроенных упражнения.',
+          fr: 'Le son OI [wa] a été ajouté à la section « Phonétique » du français, avec les graphies (oi, oî, oy), les règles, des exemples audio, des paires minimales et trois exercices intégrés.',
+          de: 'Der Laut OI [wa] wurde dem Bereich „Aussprache“ für Französisch hinzugefügt — mit Schreibweisen (oi, oî, oy), Regeln, Audiobeispielen, Minimalpaaren und drei integrierten Übungen.',
+          es: 'Se ha añadido el sonido OI [wa] a la sección «Fonética» de francés, con grafías (oi, oî, oy), reglas, ejemplos con audio, pares mínimos y tres ejercicios integrados.',
+          pt: 'O som OI [wa] foi adicionado à secção «Fonética» de francês, com grafias (oi, oî, oy), regras, exemplos com áudio, pares mínimos e três exercícios integrados.',
+          it: 'Il suono OI [wa] è stato aggiunto alla sezione «Fonetica» di francese, con grafie (oi, oî, oy), regole, esempi audio, coppie minime e tre esercizi integrati.',
+        },
+      },
+      {
         kind: 'fixed',
         text: {
           en: 'In a lesson’s Phonetics tab, generated practice questions no longer use misleading sound comparisons to your native language, use the lesson’s own rules and examples, and let you listen to the right answer after checking.',

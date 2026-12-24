@@ -4,6 +4,7 @@ const VOWEL_OPTIONS: readonly ClassifyOption[] = [
   { kind: 'sound', label: 'ou [u]' },
   { kind: 'sound', label: 'au / eau [o]' },
   { kind: 'sound', label: 'u [y]' },
+  { kind: 'sound', label: 'oi [wa]' },
 ];
 
 const SILENT_OPTIONS: readonly ClassifyOption[] = [
@@ -454,6 +455,155 @@ export const FRENCH_PHONETICS: readonly PhoneticsLesson[] = [
         options: VOWEL_OPTIONS,
         answerIndex: 0,
         explanation: 'vous [vu] : « ou » se prononce [u].',
+      },
+    ],
+    classifyHintKey: 'classifySoundHint',
+  },
+  {
+    slug: 'oi',
+    symbol: '[wa]',
+    title: 'OI — [wa]',
+    eyebrow: 'Son composé · A0–A1',
+    summary: 'Le son [wa] écrit oi, oî, oy : moi, trois, bonsoir, voiture.',
+    modelWord: 'bonsoir',
+    spellings: ['oi', 'oî', 'oy'],
+    rules: [
+      'Les lettres « oi » et « oî » se prononcent [wa] : moi [mwa], trois [tʁwa], boîte [bwat].',
+      'Prononcez un seul mouvement fluide : lèvres arrondies pour [w], puis bouche bien ouverte pour [a]. On ne prononce jamais « o » et « i » séparément.',
+      'Devant une voyelle, « oy » se prononce [waj] (« oi » + « i ») : voyage [vwa.jaʒ], envoyer [ɑ̃.vwa.je].',
+      'Attention : devant un « n » final ou suivi d’une consonne, « oin » se prononce [wɛ̃] (son nasal), et non [wa] : loin [lwɛ̃], moins [mwɛ̃], point [pwɛ̃].',
+    ],
+    examples: [
+      { word: 'moi', highlight: { before: 'm', focus: 'oi', after: '' }, ipa: '[mwa]' },
+      { word: 'trois', highlight: { before: 'tr', focus: 'oi', after: 's' }, ipa: '[tʁwa]' },
+      { word: 'bonsoir', highlight: { before: 'bons', focus: 'oi', after: 'r' }, ipa: '[bɔ̃.swaʁ]' },
+      { word: 'voiture', highlight: { before: 'v', focus: 'oi', after: 'ture' }, ipa: '[vwa.tyʁ]' },
+      { word: 'poisson', highlight: { before: 'p', focus: 'oi', after: 'sson' }, ipa: '[pwa.sɔ̃]' },
+      { word: 'boire', highlight: { before: 'b', focus: 'oi', after: 're' }, ipa: '[bwaʁ]' },
+      { word: 'boîte', highlight: { before: 'b', focus: 'oî', after: 'te' }, ipa: '[bwat]' },
+      { word: 'voyage', highlight: { before: 'v', focus: 'oy', after: 'age' }, ipa: '[vwa.jaʒ]' },
+    ],
+    minimalPairs: [
+      { first: { word: 'moi', ipa: '[mwa]' }, second: { word: 'mot', ipa: '[mo]' } },
+      { first: { word: 'toi', ipa: '[twa]' }, second: { word: 'tout', ipa: '[tu]' } },
+      { first: { word: 'voix', ipa: '[vwa]' }, second: { word: 'vous', ipa: '[vu]' } },
+      { first: { word: 'noir', ipa: '[nwaʁ]' }, second: { word: 'nord', ipa: '[nɔʁ]' } },
+      { first: { word: 'loi', ipa: '[lwa]' }, second: { word: 'loin', ipa: '[lwɛ̃]' } },
+    ],
+    sentences: [
+      'Bonsoir ! Moi, je bois de l’eau froide.',
+      'Trois oiseaux noirs volent au-dessus du toit.',
+      'Nous préparons notre voyage en voiture ce soir.',
+    ],
+    listenExercise: [
+      {
+        audioWord: 'moi',
+        options: ['moi', 'mot', 'mou'],
+        answerIndex: 0,
+        explanation: '« moi » se prononce [mwa] (« oi » = [wa]).',
+      },
+      {
+        audioWord: 'trois',
+        options: ['trop', 'trois', 'trou'],
+        answerIndex: 1,
+        explanation: '« trois » se prononce [tʁwa] (« oi » = [wa], -s muet).',
+      },
+      {
+        audioWord: 'voix',
+        options: ['vu', 'vous', 'voix'],
+        answerIndex: 2,
+        explanation: '« voix » se prononce [vwa] (« oi » = [wa], -x muet).',
+      },
+      {
+        audioWord: 'noir',
+        options: ['noir', 'nord', 'nuit'],
+        answerIndex: 0,
+        explanation: '« noir » se prononce [nwaʁ] (≠ « nord » [nɔʁ]).',
+      },
+      {
+        audioWord: 'boîte',
+        options: ['botte', 'boîte', 'but'],
+        answerIndex: 1,
+        explanation: '« boîte » se prononce [bwat] (« oî » = [wa]).',
+      },
+      {
+        audioWord: 'loi',
+        options: ['loup', 'loin', 'loi'],
+        answerIndex: 2,
+        explanation:
+          '« loi » [lwa] a le son [wa], contrairement à « loin » [lwɛ̃] et « loup » [lu].',
+      },
+    ],
+    oddOneOutExercise: [
+      {
+        options: ['moi', 'trois', 'vous', 'soir'],
+        answerIndex: 2,
+        explanation: '« vous » [vu] a le son [u] (« ou »), pas [wa].',
+      },
+      {
+        options: ['voiture', 'boîte', 'bateau', 'poisson'],
+        answerIndex: 2,
+        explanation: '« bateau » [ba.to] a le son [o] (« eau »), pas [wa].',
+      },
+      {
+        options: ['bonsoir', 'loin', 'boire', 'noir'],
+        answerIndex: 1,
+        explanation: '« loin » [lwɛ̃] a le son nasal [wɛ̃] (« oin »), pas [wa].',
+      },
+      {
+        options: ['toi', 'joie', 'voyage', 'lune'],
+        answerIndex: 3,
+        explanation: '« lune » [lyn] a le son [y] (« u »), alors que les autres contiennent [wa].',
+      },
+      {
+        options: ['moins', 'doigt', 'froid', 'toit'],
+        answerIndex: 0,
+        explanation:
+          '« moins » [mwɛ̃] se prononce avec [wɛ̃] (« oin ») ; doigt, froid et toit ont le son [wa].',
+      },
+    ],
+    classifyExercise: [
+      {
+        word: 'bonsoir',
+        highlight: { before: 'bons', focus: 'oi', after: 'r' },
+        options: VOWEL_OPTIONS,
+        answerIndex: 3,
+        explanation: 'bonsoir [bɔ̃.swaʁ] : « oi » se prononce [wa].',
+      },
+      {
+        word: 'bonjour',
+        highlight: { before: 'bonj', focus: 'ou', after: 'r' },
+        options: VOWEL_OPTIONS,
+        answerIndex: 0,
+        explanation: 'bonjour [bɔ̃.ʒuʁ] : « ou » se prononce [u].',
+      },
+      {
+        word: 'boîte',
+        highlight: { before: 'b', focus: 'oî', after: 'te' },
+        options: VOWEL_OPTIONS,
+        answerIndex: 3,
+        explanation: 'boîte [bwat] : « oî » se prononce [wa].',
+      },
+      {
+        word: 'oiseau',
+        highlight: { before: 'ois', focus: 'eau', after: '' },
+        options: VOWEL_OPTIONS,
+        answerIndex: 1,
+        explanation: 'oiseau [wa.zo] : « eau » se prononce [o] (et « oi » [wa]).',
+      },
+      {
+        word: 'voiture',
+        highlight: { before: 'voit', focus: 'u', after: 're' },
+        options: VOWEL_OPTIONS,
+        answerIndex: 2,
+        explanation: 'voiture [vwa.tyʁ] : « u » seul se prononce [y].',
+      },
+      {
+        word: 'trois',
+        highlight: { before: 'tr', focus: 'oi', after: 's' },
+        options: VOWEL_OPTIONS,
+        answerIndex: 3,
+        explanation: 'trois [tʁwa] : « oi » se prononce [wa].',
       },
     ],
     classifyHintKey: 'classifySoundHint',

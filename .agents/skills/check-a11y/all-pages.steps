@@ -49,6 +49,9 @@ a11y phonetics
 nav /phonetics/ou
 wait-text bonjour
 a11y phonetics-ou
+nav /phonetics/oi
+wait-text bonsoir
+a11y phonetics-oi
 nav /phonetics/silent-final-letters
 wait-text CaReFuL
 a11y phonetics-silent
