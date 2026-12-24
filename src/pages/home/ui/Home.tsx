@@ -1,4 +1,4 @@
-import { type FC, lazy, Suspense } from 'react';
+import type { FC } from 'react';
 
 import { findHomework, homeworkKey } from '@/entities/homework';
 import {
@@ -6,7 +6,6 @@ import {
   type Lesson,
   BankNote,
   buildQuiz,
-  languageOfLesson,
   pickForms,
   pickWords,
 } from '@/entities/lesson';
@@ -20,10 +19,6 @@ import styles from './Home.module.css';
 import HomeworkCard from './HomeworkCard';
 import LessonSummary from './LessonSummary';
 import PrepareCard from './PrepareCard';
-
-const CrosswordWidget = lazy(() =>
-  import('./Crossword').then(({ CrosswordWidget }) => ({ default: CrosswordWidget }))
-);
 
 const ROUND = 10;
 const FORMS = 2;
@@ -49,19 +44,6 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
   const { today, streak } = dailyStats(progress);
   const homework = findHomework(lessons);
   const newest = lessons[lessons.length - 1];
-
-  // The crossword takes the words of the last two lessons, in the language of the last one
-  const previous = lessons[lessons.length - 2];
-  const crosswordLessons = new Set([newest?.key, previous?.key]);
-  const crosswordLanguage =
-    bank.words.find((word) => word.lesson === newest?.key)?.language ??
-    (newest ? languageOfLesson(newest) : 'fr');
-  const crosswordWords = bank.words.filter(
-    (word) =>
-      word.lesson !== undefined &&
-      crosswordLessons.has(word.lesson) &&
-      (word.language ?? 'fr') === crosswordLanguage
-  );
 
   const make = () => {
     const currentProgress = getProgress();
@@ -118,15 +100,6 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
           hasClaude={hasClaude}
           docId={docId}
         />
-      )}
-      {crosswordWords.length > 0 && (
-        <Suspense fallback={null}>
-          <CrosswordWidget
-            key={crosswordWords.map((word) => `${word.fr}:${word.ru}`).join('|')}
-            words={crosswordWords}
-            language={crosswordLanguage}
-          />
-        </Suspense>
       )}
       {homework && (
         // the summary and the homework are often of the same lesson: their keys must differ

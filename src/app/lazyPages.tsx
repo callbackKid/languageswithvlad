@@ -81,6 +81,14 @@ export const Mistakes = lazy(() =>
   )
 );
 
+const loadGames = () => import('@/pages/games');
+export const Games = lazy(() =>
+  loadGames().then(
+    ({ Games }) => ({ default: Games }),
+    () => ({ default: PageUnavailable })
+  )
+);
+
 const loadSettings = () => import('@/pages/settings');
 export const Settings = lazy(() =>
   loadSettings().then(
@@ -159,6 +167,7 @@ const SECONDARY_LOADERS: Partial<Record<Section, () => Promise<unknown>>> = {
   discuss: loadDiscuss,
   document: loadLessonDocument,
   'everyday-french': loadEverydayFrench,
+  games: loadGames,
   lessons: loadLessons,
   verbs: loadVerbsPage,
   'level-test': loadLevelTest,

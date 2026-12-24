@@ -1,8 +1,12 @@
 import { defineMessages } from '@/shared/i18n';
 
-// The crossword on Home: its hint, the two lists of clues and the buttons.
-export const crossword = defineMessages({
+// The Games section and its Crossword: headings, hints, clues and buttons.
+export const games = defineMessages({
   en: {
+    pageTitle: 'Games',
+    pageIntro: 'Word games built from your recent lessons.',
+    notEnoughWords:
+      'Not enough words in your last two lessons yet to build a crossword. Open a lesson or add more vocabulary to play.',
     title: 'Crossword',
     hint: 'Type the word for each translation. Articles and accents are not needed.',
     across: 'Across',
@@ -16,6 +20,10 @@ export const crossword = defineMessages({
     solved: '✓ Solved!',
   },
   ru: {
+    pageTitle: 'Игры',
+    pageIntro: 'Игры со словами из ваших недавних уроков.',
+    notEnoughWords:
+      'В двух последних уроках пока недостаточно слов, чтобы составить кроссворд. Откройте урок или добавьте больше слов, чтобы сыграть.',
     title: 'Кроссворд',
     hint: 'Введите слово для каждого перевода. Артикли и диакритика не нужны.',
     across: 'По горизонтали',
@@ -39,6 +47,10 @@ export const crossword = defineMessages({
     solved: '✓ Решено!',
   },
   fr: {
+    pageTitle: 'Jeux',
+    pageIntro: 'Des jeux de lettres créés à partir de vos dernières leçons.',
+    notEnoughWords:
+      'Il n’y a pas encore assez de mots dans vos deux dernières leçons pour créer des mots croisés. Ouvrez une leçon ou ajoutez plus de vocabulaire pour jouer.',
     title: 'Mots croisés',
     hint: 'Saisissez le mot correspondant à chaque traduction. Les articles et les accents ne sont pas nécessaires.',
     across: 'Horizontalement',
@@ -52,6 +64,10 @@ export const crossword = defineMessages({
     solved: '✓ Résolu !',
   },
   de: {
+    pageTitle: 'Spiele',
+    pageIntro: 'Wortspiele aus deinen letzten Lektionen.',
+    notEnoughWords:
+      'In deinen letzten beiden Lektionen gibt es noch nicht genug Wörter für ein Kreuzworträtsel. Öffne eine Lektion oder füge weitere Wörter hinzu, um zu spielen.',
     title: 'Kreuzworträtsel',
     hint: 'Tippe zu jeder Übersetzung das passende Wort. Artikel und Akzente brauchst du nicht.',
     across: 'Waagerecht',
@@ -65,6 +81,10 @@ export const crossword = defineMessages({
     solved: '✓ Gelöst!',
   },
   es: {
+    pageTitle: 'Juegos',
+    pageIntro: 'Juegos de palabras creados a partir de tus últimas lecciones.',
+    notEnoughWords:
+      'Aún no hay suficientes palabras en tus dos últimas lecciones para crear un crucigrama. Abre una lección o añade más vocabulario para jugar.',
     title: 'Crucigrama',
     hint: 'Escribe la palabra de cada traducción. No hacen falta artículos ni acentos.',
     across: 'Horizontales',
@@ -78,6 +98,10 @@ export const crossword = defineMessages({
     solved: '✓ ¡Resuelto!',
   },
   pt: {
+    pageTitle: 'Jogos',
+    pageIntro: 'Jogos de palavras criados a partir das suas lições mais recentes.',
+    notEnoughWords:
+      'Ainda não há palavras suficientes nas suas duas últimas lições para criar palavras cruzadas. Abra uma lição ou adicione mais vocabulário para jogar.',
     title: 'Palavras cruzadas',
     hint: 'Escreva a palavra de cada tradução. Os artigos e os acentos não são necessários.',
     across: 'Horizontais',
@@ -91,6 +115,10 @@ export const crossword = defineMessages({
     solved: '✓ Resolvido!',
   },
   it: {
+    pageTitle: 'Giochi',
+    pageIntro: 'Giochi di parole basati sulle tue ultime lezioni.',
+    notEnoughWords:
+      'Non ci sono ancora abbastanza parole nelle tue ultime due lezioni per creare un cruciverba. Apri una lezione o aggiungi altri vocaboli per giocare.',
     title: 'Cruciverba',
     hint: 'Scrivi la parola per ogni traduzione. Articoli e accenti non servono.',
     across: 'Orizzontali',

@@ -20,7 +20,7 @@ export type Guide = {
 // written out "as const" only so the ids become a type; pages use GUIDES below
 const GUIDE_LIST = [
   { section: null, id: 'header', icon: '🧭', steps: 6, tips: 1, mock: true },
-  { section: 'home', id: 'home', icon: '🏠', steps: 3, tips: 6, mock: true },
+  { section: 'home', id: 'home', icon: '🏠', steps: 3, tips: 5, mock: true },
   {
     section: 'lessons',
     id: 'lessons',
@@ -37,6 +37,7 @@ const GUIDE_LIST = [
   // the Document section is hidden until it is redone; its guide (document.* in tutorial.ts) comes back with it
   { section: 'mine', id: 'my-words', icon: '⭐', steps: 3, tips: 1 },
   { section: 'mistakes', id: 'mistakes', icon: '🎯', steps: 1 },
+  { section: 'games', id: 'games', icon: '🧩', steps: 3 },
   { section: 'discuss', id: 'discuss', icon: '💬', steps: 4, tips: 1 },
   { section: 'level-test', id: 'level-test', icon: '📝', steps: 3, tips: 1 },
   { section: 'stats', id: 'stats', icon: '📊', steps: 1 },

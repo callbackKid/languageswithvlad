@@ -82,8 +82,6 @@ export const tutorial = defineMessages({
       'On the day of a lesson and the day after, Home sums it up: “Today, lesson 7: 12 new words, 2 verbs”, its words (key words first) and grammar, with <pbtn>Start revising</pbtn>. ✕ hides it.',
     'home.tip5':
       'In the 24 hours before a lesson (when the document gives its time), Home offers <pbtn>Revise before the lesson</pbtn>: a round on the last lesson’s words and your hard words.',
-    'home.tip6':
-      'The <b>Crossword</b> on Home is built from the words of your last two lessons. A clue is the translation of a word: press it to jump to the word, then type the letters; articles and accents are not needed, and the cursor moves on by itself. <btn>Check</btn> marks the wrong letters, <btn>Show answers</btn> fills the grid.',
     'home.mock': 'the streak and daily goal on Home',
 
     'lessons.title': 'Lesson history',
@@ -169,6 +167,16 @@ export const tutorial = defineMessages({
     'mistakes.intro':
       'Your most frequent mistakes, words and verb forms, with how often you missed each.',
     'mistakes.step1': 'Press <pbtn>Practise my mistakes</pbtn> for a round made only of them.',
+
+    'games.title': 'Games',
+    'games.summary': 'Crossword built from your recent lessons',
+    'games.intro': 'Word games made from the vocabulary of your recent lessons.',
+    'games.step1':
+      'Open <b>Games</b> in the menu to play the <b>Crossword</b> built from the words of your last two lessons.',
+    'games.step2':
+      'Each clue is the translation of a word: press it to jump to the word, then type the letters; articles and accents are not needed, and the cursor moves on by itself.',
+    'games.step3':
+      'Press <pbtn>Check</pbtn> to mark the wrong letters, <btn>Show answers</btn> to fill the grid, or <btn>Start over</btn> to clear it.',
 
     'stats.title': 'Stats',
     'stats.summary': 'Your progress and weak spots',
@@ -376,8 +384,6 @@ export const tutorial = defineMessages({
       'В день урока и на следующий день Главная подводит его итог: «Сегодня, урок 7: 12 новых слов, 2 глагола», его слова (сначала ключевые) и грамматика, с кнопкой <pbtn>Начать повторение</pbtn>. ✕ скрывает карточку.',
     'home.tip5':
       'За сутки до урока (если в документе указано его время) Главная предлагает <pbtn>Повторить перед уроком</pbtn>: раунд по словам прошлого урока и вашим сложным словам.',
-    'home.tip6':
-      '<b>Кроссворд</b> на Главной собран из слов двух последних уроков. Подсказка — это перевод слова: нажмите на неё, чтобы перейти к слову, и вводите буквы; артикли и диакритика не нужны, курсор переходит дальше сам. <btn>Проверить</btn> отмечает неверные буквы, <btn>Показать ответы</btn> заполняет сетку.',
     'home.mock': 'серия и цель дня на Главной',
 
     'lessons.title': 'История уроков',
@@ -464,6 +470,16 @@ export const tutorial = defineMessages({
     'mistakes.intro':
       'Ваши самые частые ошибки — слова и формы глаголов — и сколько раз вы в них ошиблись.',
     'mistakes.step1': 'Нажмите <pbtn>Тренировать ошибки</pbtn>, чтобы пройти раунд только из них.',
+
+    'games.title': 'Игры',
+    'games.summary': 'Кроссворд из слов ваших недавних уроков',
+    'games.intro': 'Игры со словами из лексики ваших недавних уроков.',
+    'games.step1':
+      'Откройте <b>Игры</b> в меню, чтобы сыграть в <b>Кроссворд</b>, собранный из слов двух последних уроков.',
+    'games.step2':
+      'Каждая подсказка — это перевод слова: нажмите на неё, чтобы перейти к слову, и вводите буквы; артикли и диакритика не нужны, а курсор переходит дальше сам.',
+    'games.step3':
+      'Нажмите <pbtn>Проверить</pbtn>, чтобы отметить неверные буквы, <btn>Показать ответы</btn> — чтобы заполнить сетку, или <btn>Начать заново</btn> — чтобы очистить её.',
 
     'stats.title': 'Статистика',
     'stats.summary': 'Ваш прогресс и слабые места',
@@ -671,8 +687,6 @@ export const tutorial = defineMessages({
       'Le jour d’une leçon et le lendemain, l’Accueil la résume : « Aujourd’hui, leçon 7 : 12 nouveaux mots, 2 verbes », ses mots (les mots clés d’abord) et sa grammaire, avec <pbtn>Commencer la révision</pbtn>. ✕ masque la carte.',
     'home.tip5':
       'Dans les 24 heures avant un cours (quand le document donne son heure), l’Accueil propose <pbtn>Réviser avant le cours</pbtn> : un tour sur les mots de la dernière leçon et vos mots difficiles.',
-    'home.tip6':
-      'Les <b>Mots croisés</b> de l’Accueil sont composés des mots de vos deux derniers cours. Une définition est la traduction d’un mot : appuyez dessus pour aller au mot, puis saisissez les lettres ; les articles et les accents ne sont pas nécessaires, et le curseur avance tout seul. <btn>Vérifier</btn> signale les lettres fausses, <btn>Afficher les réponses</btn> remplit la grille.',
     'home.mock': 'la série et l’objectif du jour sur l’Accueil',
 
     'lessons.title': 'Historique des leçons',
@@ -760,6 +774,16 @@ export const tutorial = defineMessages({
       'Vos erreurs les plus fréquentes, mots et formes verbales, avec le nombre de fois où vous les avez ratés.',
     'mistakes.step1':
       'Appuyez sur <pbtn>Travailler mes erreurs</pbtn> pour un tour fait uniquement d’elles.',
+
+    'games.title': 'Jeux',
+    'games.summary': 'Mots croisés composés à partir de vos dernières leçons',
+    'games.intro': 'Des jeux de lettres créés à partir du vocabulaire de vos dernières leçons.',
+    'games.step1':
+      'Ouvrez <b>Jeux</b> dans le menu pour jouer aux <b>Mots croisés</b> composés des mots de vos deux dernières leçons.',
+    'games.step2':
+      'Chaque définition est la traduction d’un mot : appuyez dessus pour aller au mot, puis saisissez les lettres ; les articles et les accents ne sont pas nécessaires, et le curseur avance tout seul.',
+    'games.step3':
+      'Appuyez sur <pbtn>Vérifier</pbtn> pour signaler les lettres fausses, sur <btn>Afficher les réponses</btn> pour remplir la grille, ou sur <btn>Recommencer</btn> pour l’effacer.',
 
     'stats.title': 'Statistiques',
     'stats.summary': 'Vos progrès et vos points faibles',
@@ -970,8 +994,6 @@ export const tutorial = defineMessages({
       'Am Tag einer Lektion und am Tag danach fasst die Startseite sie zusammen: „Heute, Lektion 7: 12 neue Wörter, 2 Verben“, ihre Wörter (Schlüsselwörter zuerst) und Grammatik, mit <pbtn>Wiederholung starten</pbtn>. ✕ blendet die Karte aus.',
     'home.tip5':
       'In den 24 Stunden vor einer Stunde (wenn das Dokument die Uhrzeit nennt) bietet die Startseite <pbtn>Vor der Stunde wiederholen</pbtn> an: eine Runde mit den Wörtern der letzten Lektion und deinen schweren Wörtern.',
-    'home.tip6':
-      'Das <b>Kreuzworträtsel</b> auf der Startseite entsteht aus den Wörtern deiner letzten beiden Lektionen. Ein Hinweis ist die Übersetzung eines Wortes: Tippe darauf, um zum Wort zu springen, und gib dann die Buchstaben ein; Artikel und Akzente brauchst du nicht, und der Cursor springt von allein weiter. <btn>Prüfen</btn> markiert die falschen Buchstaben, <btn>Antworten zeigen</btn> füllt das Gitter aus.',
     'home.mock': 'Serie und Tagesziel auf der Startseite',
 
     'lessons.title': 'Lektionsverlauf',
@@ -1058,6 +1080,16 @@ export const tutorial = defineMessages({
     'mistakes.intro':
       'Deine häufigsten Fehler, Wörter und Verbformen, und wie oft du sie falsch hattest.',
     'mistakes.step1': 'Tippe auf <pbtn>Meine Fehler üben</pbtn> für eine Runde nur mit ihnen.',
+
+    'games.title': 'Spiele',
+    'games.summary': 'Kreuzworträtsel aus deinen letzten Lektionen',
+    'games.intro': 'Wortspiele aus dem Wortschatz deiner letzten Lektionen.',
+    'games.step1':
+      'Öffne im Menü <b>Spiele</b>, um das <b>Kreuzworträtsel</b> aus den Wörtern deiner letzten beiden Lektionen zu spielen.',
+    'games.step2':
+      'Jeder Hinweis ist die Übersetzung eines Wortes: Tippe darauf, um zum Wort zu springen, und gib dann die Buchstaben ein; Artikel und Akzente brauchst du nicht, und der Cursor springt von allein weiter.',
+    'games.step3':
+      'Tippe auf <pbtn>Prüfen</pbtn>, um die falschen Buchstaben zu markieren, auf <btn>Antworten zeigen</btn>, um das Gitter auszufüllen, oder auf <btn>Von vorn</btn>, um es zu leeren.',
 
     'stats.title': 'Statistik',
     'stats.summary': 'Dein Fortschritt und deine Schwachstellen',
@@ -1267,8 +1299,6 @@ export const tutorial = defineMessages({
       'El día de una lección y el siguiente, Inicio la resume: «Hoy, lección 7: 12 palabras nuevas, 2 verbos», sus palabras (primero las clave) y su gramática, con <pbtn>Empezar el repaso</pbtn>. ✕ oculta la tarjeta.',
     'home.tip5':
       'En las 24 horas antes de una clase (si el documento indica la hora), Inicio ofrece <pbtn>Repasar antes de la clase</pbtn>: una ronda con las palabras de la última lección y tus palabras difíciles.',
-    'home.tip6':
-      'El <b>Crucigrama</b> de Inicio se hace con las palabras de tus dos últimas lecciones. Una pista es la traducción de una palabra: púlsala para saltar a la palabra y escribe las letras; no hacen falta artículos ni acentos, y el cursor avanza solo. <btn>Comprobar</btn> marca las letras incorrectas, <btn>Mostrar respuestas</btn> rellena la cuadrícula.',
     'home.mock': 'la racha y el objetivo diario en Inicio',
 
     'lessons.title': 'Historial de lecciones',
@@ -1357,6 +1387,16 @@ export const tutorial = defineMessages({
       'Tus errores más frecuentes, palabras y formas verbales, con cuántas veces fallaste cada uno.',
     'mistakes.step1':
       'Pulsa <pbtn>Practicar mis errores</pbtn> para una ronda hecha solo de ellos.',
+
+    'games.title': 'Juegos',
+    'games.summary': 'Crucigrama hecho con tus últimas lecciones',
+    'games.intro': 'Juegos de palabras hechos con el vocabulario de tus últimas lecciones.',
+    'games.step1':
+      'Abre <b>Juegos</b> en el menú para jugar al <b>Crucigrama</b> hecho con las palabras de tus dos últimas lecciones.',
+    'games.step2':
+      'Cada pista es la traducción de una palabra: púlsala para saltar a la palabra y escribe las letras; no hacen falta artículos ni acentos, y el cursor avanza solo.',
+    'games.step3':
+      'Pulsa <pbtn>Comprobar</pbtn> para marcar las letras incorrectas, <btn>Mostrar respuestas</btn> para rellenar la cuadrícula o <btn>Empezar de nuevo</btn> para vaciarla.',
 
     'stats.title': 'Estadísticas',
     'stats.summary': 'Tu progreso y tus puntos débiles',
@@ -1565,8 +1605,6 @@ export const tutorial = defineMessages({
       'No dia de uma lição e no dia seguinte, o Início resume-a: «Hoje, lição 7: 12 palavras novas, 2 verbos», as palavras (primeiro as palavras-chave) e a gramática, com <pbtn>Começar a revisão</pbtn>. ✕ oculta o cartão.',
     'home.tip5':
       'Nas 24 horas antes de uma aula (quando o documento indica a hora), o Início propõe <pbtn>Rever antes da aula</pbtn>: uma ronda com as palavras da última lição e as suas palavras difíceis.',
-    'home.tip6':
-      'As <b>Palavras cruzadas</b> do Início são feitas com as palavras das suas duas últimas lições. Uma pista é a tradução de uma palavra: carregue nela para saltar para a palavra e escreva as letras; os artigos e os acentos não são necessários, e o cursor avança sozinho. <btn>Verificar</btn> marca as letras erradas, <btn>Mostrar respostas</btn> preenche a grelha.',
     'home.mock': 'a série e o objetivo diário no Início',
 
     'lessons.title': 'Histórico de lições',
@@ -1654,6 +1692,16 @@ export const tutorial = defineMessages({
     'mistakes.intro':
       'Os seus erros mais frequentes, palavras e formas verbais, com quantas vezes errou cada um.',
     'mistakes.step1': 'Carregue em <pbtn>Praticar os meus erros</pbtn> para uma ronda só com eles.',
+
+    'games.title': 'Jogos',
+    'games.summary': 'Palavras cruzadas feitas com as suas lições mais recentes',
+    'games.intro': 'Jogos de palavras feitos com o vocabulário das suas lições mais recentes.',
+    'games.step1':
+      'Abra <b>Jogos</b> no menu para jogar <b>Palavras cruzadas</b>, feitas com as palavras das suas duas últimas lições.',
+    'games.step2':
+      'Cada pista é a tradução de uma palavra: carregue nela para saltar para a palavra e escreva as letras; os artigos e os acentos não são necessários, e o cursor avança sozinho.',
+    'games.step3':
+      'Carregue em <pbtn>Verificar</pbtn> para marcar as letras erradas, em <btn>Mostrar respostas</btn> para preencher a grelha ou em <btn>Recomeçar</btn> para a limpar.',
 
     'stats.title': 'Estatísticas',
     'stats.summary': 'O seu progresso e os pontos fracos',
@@ -1863,8 +1911,6 @@ export const tutorial = defineMessages({
       'Il giorno di una lezione e quello dopo, la Home la riassume: «Oggi, lezione 7: 12 parole nuove, 2 verbi», le sue parole (prima quelle chiave) e la grammatica, con <pbtn>Inizia il ripasso</pbtn>. ✕ nasconde la scheda.',
     'home.tip5':
       'Nelle 24 ore prima di una lezione (se il documento ne indica l’ora), la Home propone <pbtn>Ripassa prima della lezione</pbtn>: un giro sulle parole dell’ultima lezione e sulle tue parole difficili.',
-    'home.tip6':
-      'Il <b>Cruciverba</b> nella Home è composto dalle parole delle tue ultime due lezioni. Un indizio è la traduzione di una parola: premilo per saltare alla parola, poi scrivi le lettere; gli articoli e gli accenti non servono, e il cursore avanza da solo. <btn>Controlla</btn> segna le lettere sbagliate, <btn>Mostra le risposte</btn> riempie la griglia.',
     'home.mock': 'la serie e l’obiettivo giornaliero in Home',
 
     'lessons.title': 'Cronologia lezioni',
@@ -1952,6 +1998,16 @@ export const tutorial = defineMessages({
       'I tuoi errori più frequenti (parole e forme verbali), con il numero di volte che hai sbagliato.',
     'mistakes.step1':
       'Premi <pbtn>Esercitati sui miei errori</pbtn> per un turno fatto solo di quelli.',
+
+    'games.title': 'Giochi',
+    'games.summary': 'Cruciverba creato con le tue ultime lezioni',
+    'games.intro': 'Giochi di parole creati con il lessico delle tue ultime lezioni.',
+    'games.step1':
+      'Apri <b>Giochi</b> nel menu per giocare al <b>Cruciverba</b> composto dalle parole delle tue ultime due lezioni.',
+    'games.step2':
+      'Ogni indizio è la traduzione di una parola: premilo per saltare alla parola, poi scrivi le lettere; gli articoli e gli accenti non servono, e il cursore avanza da solo.',
+    'games.step3':
+      'Premi <pbtn>Controlla</pbtn> per segnare le lettere sbagliate, <btn>Mostra le risposte</btn> per riempire la griglia o <btn>Ricomincia</btn> per svuotarla.',
 
     'stats.title': 'Statistiche',
     'stats.summary': 'I tuoi progressi e i punti deboli',

@@ -8,6 +8,7 @@ export type Section =
   | 'verbs'
   | 'mine'
   | 'mistakes'
+  | 'games'
   | 'stats'
   | 'photo'
   | 'text'
@@ -66,6 +67,7 @@ export const SECTIONS: {
   { id: 'document', path: '/document', group: 'lessons', inMenu: false },
   { id: 'mine', path: '/my-words', group: 'words' },
   { id: 'mistakes', path: '/mistakes', group: 'words' },
+  { id: 'games', path: '/games', group: 'words' },
   { id: 'discuss', path: '/discuss', group: 'words' },
   { id: 'level-test', path: '/level-test', group: 'words' },
   { id: 'stats', path: '/stats', group: 'words' },
@@ -86,6 +88,7 @@ export const NEEDS_LESSONS: Section[] = [
   'practice',
   'mine',
   'mistakes',
+  'games',
   'stats',
 ];
 

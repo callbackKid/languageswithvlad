@@ -51,6 +51,23 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        text: {
+          en: 'Crossword has moved off Home into its own Games section in the menu on the left, keeping Home focused on your daily round and homework.',
+          ru: '«Кроссворд» переехал с Главной в отдельный раздел «Игры» в меню слева — на Главной теперь в центре внимания ваш ежедневный раунд и домашнее задание.',
+          fr: 'Les « Mots croisés » ont quitté l’Accueil pour rejoindre leur propre section « Jeux » dans le menu à gauche, laissant l’Accueil centré sur votre tour quotidien et vos devoirs.',
+          de: 'Das „Kreuzworträtsel“ ist von der Startseite in einen eigenen Bereich „Spiele“ im Menü links umgezogen, damit auf der Startseite deine tägliche Runde und deine Hausaufgaben im Mittelpunkt stehen.',
+          es: 'El «Crucigrama» ha pasado de Inicio a su propia sección «Juegos» en el menú de la izquierda, para que Inicio se centre en tu ronda diaria y tus deberes.',
+          pt: 'As «Palavras cruzadas» passaram do Início para a sua própria secção «Jogos» no menu à esquerda, para manter o Início focado na sua ronda diária e nos trabalhos de casa.',
+          it: 'Il «Cruciverba» si è spostato dalla Home nella propria sezione «Giochi» nel menu a sinistra, lasciando la Home dedicata al tuo turno quotidiano e ai compiti.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-23',
+    items: [
+      {
         kind: 'fixed',
         text: {
           en: 'During practice, you can now use your screen reader’s level-one heading shortcut to jump to “Practise mistakes”.',

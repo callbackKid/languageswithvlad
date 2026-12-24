@@ -1,28 +1,37 @@
-import { type CSSProperties, type FC, type KeyboardEvent, useId, useRef, useState } from 'react';
+import {
+  type CSSProperties,
+  type FC,
+  type KeyboardEvent,
+  type ReactNode,
+  useId,
+  useRef,
+  useState,
+} from 'react';
 
 import type { Word } from '@/entities/word';
 import { type Language, useTranslationLanguage } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
-import { crossword as crosswordMessages } from '../../i18n/crossword';
-import styles from './Crossword.module.css';
+import { games as gamesMessages } from '../../i18n/games';
 import {
   type CrosswordEntry,
   type Direction,
   generateCrossword,
   toCrosswordLetters,
-} from './generator';
+} from '../../lib/crossword';
+import styles from './Crossword.module.css';
 
 const cellKey = (row: number, col: number) => `${row},${col}`;
 
 type CrosswordWidgetProps = {
   words: Word[];
   language: Language;
+  empty?: ReactNode;
 };
 
-const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
-  const { t } = useTranslation(crosswordMessages);
+const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language, empty = null }) => {
+  const { t } = useTranslation(gamesMessages);
   const getTranslationLanguage = useTranslationLanguage();
   const titleId = useId();
   // generated once: the same words always give the same grid, and typing must not rebuild it
@@ -34,7 +43,7 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language }) => {
   const inputs = useRef<Record<string, HTMLInputElement | null>>({});
 
   if (!puzzle) {
-    return null;
+    return empty;
   }
 
   const hasLetter = (row: number, col: number) => puzzle.cells[row]?.[col] != null;

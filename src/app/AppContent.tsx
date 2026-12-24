@@ -12,6 +12,7 @@ import ErrorBoundary from './ErrorBoundary';
 import {
   Discuss,
   EverydayFrench,
+  Games,
   LessonDocument,
   LessonMode,
   Lessons,
@@ -182,6 +183,11 @@ const AppContent: FC<AppContentProps> = ({
                 {section === 'mistakes' && (
                   <Suspense fallback={<PageLoading title={t('section.mistakes')} />}>
                     <Mistakes bank={bank} />
+                  </Suspense>
+                )}
+                {section === 'games' && (
+                  <Suspense fallback={<PageLoading title={t('section.games')} />}>
+                    <Games bank={bank} lessons={lessons} />
                   </Suspense>
                 )}
                 {section === 'stats' && (

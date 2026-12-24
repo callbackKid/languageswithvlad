@@ -54,6 +54,9 @@ a11y my-words
 nav /mistakes
 wait-for h1
 a11y mistakes
+nav /games
+wait-for h1
+a11y games
 nav /stats
 wait-for h1
 a11y stats
