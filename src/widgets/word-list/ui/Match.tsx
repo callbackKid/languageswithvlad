@@ -72,7 +72,7 @@ const Match: FC<MatchProps> = ({
   onClose,
   onRestart,
 }) => {
-  const { t } = useTranslation(exercises);
+  const { t, language: uiLanguage } = useTranslation(exercises);
   const names = useTranslation(learning);
   const translationOf = useTranslationLanguage();
   // key words of the lesson (★) in the first rounds
@@ -164,12 +164,13 @@ const Match: FC<MatchProps> = ({
         key={`${side}:${id}`}
         className={tileClass}
         disabled={isDone}
+        aria-pressed={pick[side] === id}
         onClick={() => choose(side, id)}
         lang={side === 'left' || mode === 'syn' ? pairLanguage : pairTranslation}
       >
         {side === 'left' ? pair.a : pair.b}
         {side === 'right' && isDone && mode === 'syn' && (
-          <span className={styles.kind}>
+          <span className={styles.kind} lang={uiLanguage}>
             {pair.kind === 'synonym' ? t('synonymTag') : t('antonymTag')}
           </span>
         )}

@@ -150,16 +150,24 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
       }
     }
 
+    // verb forms of the languages studied: each language names its tenses its own way, so a
+    // form's tense tells its language (forms are kept without one)
+    const studiedTenses = new Set<string>(
+      settings.studying.filter(isVerbLanguage).flatMap((language) => TENSES_BY_LANGUAGE[language])
+    );
+    const studiedForms = Object.values(progress.forms).filter((formStat) =>
+      studiedTenses.has(formStat.t)
+    );
     const stats = Object.values(progress.words).filter((stat) =>
       isStudied(stat.language, settings)
     );
     const right =
       stats.reduce((sum, wordStat) => sum + wordStat.right, 0) +
-      Object.values(progress.forms).reduce((sum, formStat) => sum + formStat.right, 0);
+      studiedForms.reduce((sum, formStat) => sum + formStat.right, 0);
     const answers =
       right +
       stats.reduce((sum, wordStat) => sum + wordStat.wrong, 0) +
-      Object.values(progress.forms).reduce((sum, formStat) => sum + formStat.wrong, 0);
+      studiedForms.reduce((sum, formStat) => sum + formStat.wrong, 0);
     const hard = stats.filter((stat) => stat.hard).length;
 
     const perLesson = bank.lessons.flatMap((lesson) => {
@@ -192,16 +200,8 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
       addTo(byKind, kind, t(`kind.${kind}`), stat.right, stat.wrong);
     }
 
-    // verb forms of the languages studied: each language names its tenses its own way, so a
-    // form's tense tells its language (forms are kept without one)
-    const studiedTenses = new Set<string>(
-      settings.studying.filter(isVerbLanguage).flatMap((language) => TENSES_BY_LANGUAGE[language])
-    );
-
-    for (const formStat of Object.values(progress.forms)) {
-      if (studiedTenses.has(formStat.t)) {
-        addTo(byTense, formStat.t, formStat.t, formStat.right, formStat.wrong);
-      }
+    for (const formStat of studiedForms) {
+      addTo(byTense, formStat.t, formStat.t, formStat.right, formStat.wrong);
     }
 
     const tenses = weakest(byTense);

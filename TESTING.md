@@ -117,7 +117,7 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 
 **Building exercises and rounds:**
 
-- [ ] `toCrosswordLetters`, `toAnswer`, `generateCrossword` (`src/pages/home/ui/Crossword/generator.ts`): article stripping, `œ`/`æ`/`ß`, length bounds, every word crosses another, no side-by-side touching, cell numbering.
+- [ ] `toCrosswordLetters`, `toAnswer`, `generateCrossword` (`src/pages/games/lib/crossword.ts`): article stripping, `œ`/`æ`/`ß`, length bounds, every word crosses another, no side-by-side touching, cell numbering.
 - [ ] `overlaps` / `distractors` (`src/entities/lesson/model/quiz.ts`).
 - [ ] `wordsForGroupExercise` / `canMakeGroupExercise` (`src/features/make-exercise/model/groupWords.ts`): 2 French + 2 German words → not allowed; 3 + 2 → the three French ones; more than 30 words → 30; words without a translation.
 - [ ] `groupWords` (`src/widgets/word-list/model/wordGroups.ts`).
@@ -154,7 +154,7 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 - [ ] Open a lesson, go through its tabs, do one exercise.
 - [ ] Open the board in Lesson space in both development and production builds. Check that Excalidraw registers its keyboard reset on `pagehide`, leaves `unload` unused and removes the listener when you navigate to Settings.
 - [ ] Onboarding, `CodeGate`, and teacher-mode toggle.
-- [ ] Core pages beyond lessons: Crossword on Home, Photo modes (words, notes, translate), Reader (`pages/text`), and Practice / Mistakes / My Words / Stats persistence across reload.
+- [ ] Core pages beyond lessons: Crossword in Games, Photo modes (words, notes, translate), Reader (`pages/text`), and Practice / Mistakes / My Words / Stats persistence across reload.
 - [ ] Switch the theme and the interface language.
 - [ ] API error and retry flow: mocked 500 or network failure shows an error state and recovers on “Try again” without unhandled errors.
 - [ ] Keyboard-only navigation: Tab order, Escape closing popups and confirmations, focus return.

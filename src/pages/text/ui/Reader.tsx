@@ -51,6 +51,10 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
     () => (current ? current.text.split(/\n+/).filter((paragraph) => paragraph.trim()) : []),
     [current]
   );
+  const tokenizedParagraphs = useMemo(
+    () => paragraphs.map((paragraph) => paragraph.split(WORD)),
+    [paragraphs]
+  );
 
   // single words the student already asked about are underlined in the text
   const asked = new Set((current?.notes ?? []).map((note) => note.fr.toLowerCase()));
@@ -195,10 +199,10 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
                 data-word-source={WORD_SOURCE + current.id}
                 onClick={lookUpWord}
               >
-                {paragraphs.map((paragraph, index) => (
+                {tokenizedParagraphs.map((parts, index) => (
                   <div key={index} className={styles['reader-paragraph']}>
                     <p>
-                      {paragraph.split(WORD).map((part, position) =>
+                      {parts.map((part, position) =>
                         // split() with a capturing group puts the words at the odd positions
                         position % 2 ? (
                           <span

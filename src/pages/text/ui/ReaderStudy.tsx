@@ -53,7 +53,7 @@ const TrueFalse: FC<TrueFalseProps> = ({ statements, language }) => {
                   ))}
                 </Segmented>
               ) : (
-                <p className={'feedback ' + (isRight ? 'ok' : 'bad')}>
+                <p className={'feedback ' + (isRight ? 'ok' : 'bad')} role="status">
                   {isRight ? t('answerRight') : t('answerWrong')}{' '}
                   <b>{statement.correct ? t('isTrue') : t('isFalse')}.</b>{' '}
                   <span data-no-word-actions lang={translationOf(language)}>

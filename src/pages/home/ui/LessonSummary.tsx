@@ -106,7 +106,7 @@ const LessonSummary: FC<LessonSummaryProps> = ({ lesson, bank, hasClaude, docId 
         <p className="hint">{t('topic', { topic: analysis.topic })}</p>
       )}
       {grammar.length > 0 && (
-        <p className="hint" lang={analysis.language}>
+        <p className="hint">
           {t('grammar', { points: grammar.map((rule) => rule.title).join(' · ') })}
         </p>
       )}

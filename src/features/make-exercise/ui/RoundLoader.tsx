@@ -53,7 +53,7 @@ const RoundLoader: FC<RoundLoaderProps> = ({
       request.current = { attempt, made: latestLoad.current() };
     }
 
-    request.current.made
+    void request.current.made
       .then((made) => {
         if (alive) {
           setExercise(made);

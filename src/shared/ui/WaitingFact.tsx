@@ -4,7 +4,7 @@ import { type Language } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
 import type { Fact } from '@/shared/lib/facts';
 
-import { Button } from './controls';
+import { Button, Spinner } from './controls';
 import styles from './WaitingFact.module.css';
 
 // long enough to read a phrase and its note; "Next fact" is there for faster readers
@@ -86,7 +86,7 @@ const WaitingFact: FC<WaitingFactProps> = ({ children, language = 'fr' }) => {
   return (
     <div className={styles.waiting} role="status">
       <p className={styles['waiting-line']}>
-        <span className="spinner" /> {children}
+        <Spinner /> {children}
       </p>
       {fact && (
         <figure className={styles.fact}>

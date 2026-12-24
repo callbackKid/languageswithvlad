@@ -107,7 +107,7 @@ const WordsTab: FC<WordsTabProps> = ({
     return (
       <Flashcards
         key={run}
-        words={selection.picked}
+        words={selection.translatable}
         onClose={close}
         onRestart={() => start('cards')}
       />
@@ -123,7 +123,7 @@ const WordsTab: FC<WordsTabProps> = ({
             b: pair.b,
             kind: pair.kind,
           }))
-        : selection.picked.map((word, index) => ({
+        : selection.translatable.map((word, index) => ({
             id: 'w' + index,
             a: word.fr,
             b: word.ru,
@@ -166,6 +166,7 @@ const WordsTab: FC<WordsTabProps> = ({
     <>
       <WordExerciseBar
         pickedCount={selection.picked.length}
+        translatableCount={selection.translatable.length}
         shownCount={selection.shown.length}
         dictationCount={selection.dictationWords.length}
         hasPairs={hasPairs}

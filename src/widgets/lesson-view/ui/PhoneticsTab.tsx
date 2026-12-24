@@ -53,7 +53,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
     }
 
     let alive = true;
-    requestOnce(storageKey, () => api.lessonPhonetics(body, getUiLanguage()))
+    void requestOnce(storageKey, () => api.lessonPhonetics(body, getUiLanguage()))
       .then((raw) => {
         const read = normalizePhonetics(raw);
         // Claude's answer as it came, so it is read back the same way; kept even if the tab was

@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { languageOfTense, useTranslationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
 
-import { type FormStat, type WordStat } from '../model/progress';
+import { type FormStat, type WordStat, wordIdentity } from '../model/progress';
 import styles from './MistakeList.module.css';
 import Transcription from './Transcription';
 
@@ -19,7 +19,7 @@ const MistakeList: FC<MistakeListProps> = ({ words = [], forms = [] }) => {
   return (
     <ul className={styles.mistakes}>
       {words.map((stat) => (
-        <li key={'w' + stat.fr}>
+        <li key={'w:' + wordIdentity(stat)}>
           <span className={styles.word} lang={stat.language ?? 'fr'}>
             {stat.fr}
             {stat.tr && (

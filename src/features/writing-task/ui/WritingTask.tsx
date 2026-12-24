@@ -71,7 +71,9 @@ export const WritingResult: FC<WritingResultProps> = ({ check, language }) => {
           </ul>
         </>
       ) : (
-        <p className="feedback ok">{t('noMistakes')}</p>
+        <p className="feedback ok" role="status">
+          {t('noMistakes')}
+        </p>
       )}
       {check.comment && <p className={styles['writing-comment']}>{check.comment}</p>}
     </div>

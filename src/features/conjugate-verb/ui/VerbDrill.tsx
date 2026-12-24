@@ -20,7 +20,7 @@ type VerbDrillProps = {
 };
 
 const VerbDrill: FC<VerbDrillProps> = ({ inf, tense, language, isNegative, rows, onStop }) => {
-  const { t } = useTranslation(exercises);
+  const { t, language: uiLanguage } = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [values, setValues] = useState<string[]>(() => rows.map(() => ''));
   const [checked, setChecked] = useState(false);
@@ -96,7 +96,7 @@ const VerbDrill: FC<VerbDrillProps> = ({ inf, tense, language, isNegative, rows,
                     <div className={`${styles.fix} bad`}>{keepBracketsTogether(row.f)}</div>
                   )}
                   {result === 'accent' && (
-                    <div className={`${styles.fix} accent`}>
+                    <div className={`${styles.fix} accent`} lang={uiLanguage}>
                       {t('mindAccents', { form: row.f })}
                     </div>
                   )}

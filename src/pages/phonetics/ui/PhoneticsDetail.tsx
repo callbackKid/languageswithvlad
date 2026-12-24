@@ -1,7 +1,7 @@
 import { type FC, useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
-import { canSpeak } from '@/shared/lib/speech';
+import { stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
@@ -32,7 +32,16 @@ type PhoneticsDetailProps = {
 
 const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
   const { t } = useTranslation(phoneticsText);
+  const hasVoice = useVoiceAvailability();
+
+  const canHearFrench = hasVoice('fr');
+
   const [exercise, setExercise] = useState<ExerciseMode | null>(null);
+
+  const closeExercise = () => {
+    stopSpeaking();
+    setExercise(null);
+  };
 
   if (exercise === 'listen') {
     const questions: PhoneticsQuizQuestion[] = lesson.listenExercise.map((item, position) => ({
@@ -49,7 +58,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         title={`${t('listenTitle')} — ${lesson.title}`}
         hint={t('listenHint')}
         questions={questions}
-        onClose={() => setExercise(null)}
+        onClose={closeExercise}
       />
     );
   }
@@ -68,7 +77,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         title={`${t('oddOneOutTitle')} — ${lesson.title}`}
         hint={t('oddOneOutHint')}
         questions={questions}
-        onClose={() => setExercise(null)}
+        onClose={closeExercise}
       />
     );
   }
@@ -92,7 +101,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         title={`${t('classifyTitle')} — ${lesson.title}`}
         hint={t(lesson.classifyHintKey)}
         questions={questions}
-        onClose={() => setExercise(null)}
+        onClose={closeExercise}
       />
     );
   }
@@ -187,7 +196,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
       <section aria-labelledby="phonetics-exercises">
         <h3 id="phonetics-exercises">{t('exercisesHeading')}</h3>
         <div className={styles['exercise-grid']}>
-          {canSpeak && (
+          {canHearFrench && (
             <Button
               variant="unstyled"
               className={styles['exercise-card']}

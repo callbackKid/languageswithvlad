@@ -255,11 +255,9 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
             {commonText.t('scoreLine', { score: roundScore, total: current.expected.length })}
           </p>
           {!allRight && (
-            <div className={styles['solution-box']} lang="fr">
-              <p className={styles.label} lang={undefined}>
-                {t('orderRightAnswer')}
-              </p>
-              <dl className={styles['solution-turns']}>
+            <div className={styles['solution-box']}>
+              <p className={styles.label}>{t('orderRightAnswer')}</p>
+              <dl className={styles['solution-turns']} lang="fr">
                 {current.expected.map((line) => (
                   <div key={line.id} className={styles['solution-turn']}>
                     <dt>{line.who}</dt>

@@ -41,6 +41,15 @@ const VerbQuiz: FC<VerbQuizProps> = ({ conjugations, onClose }) => {
   );
   const question = questions[index];
 
+  if (!questions.length) {
+    return (
+      <div className="ex">
+        {head}
+        <p className="empty">{t('nothingToPractise')}</p>
+      </div>
+    );
+  }
+
   if (!question) {
     return (
       <div className="ex">
@@ -133,9 +142,13 @@ const VerbQuiz: FC<VerbQuizProps> = ({ conjugations, onClose }) => {
           {result ? commonText.t('next') : commonText.t('check')}
         </Button>
       </form>
-      {result === 'ok' && <p className="feedback ok">{commonText.t('right')}</p>}
+      {result === 'ok' && (
+        <p className="feedback ok" role="status">
+          {commonText.t('right')}
+        </p>
+      )}
       {result === 'accent' && (
-        <p className="feedback warn">
+        <p className="feedback warn" role="status">
           {commonText.rich(
             'almostAccents',
             { b: (chunk) => <b lang={questionLanguage}>{chunk}</b> },
@@ -144,7 +157,7 @@ const VerbQuiz: FC<VerbQuizProps> = ({ conjugations, onClose }) => {
         </p>
       )}
       {result === 'bad' && (
-        <p className="feedback bad">
+        <p className="feedback bad" role="status">
           {commonText.rich(
             'answerIs',
             { b: (chunk) => <b lang={questionLanguage}>{chunk}</b> },

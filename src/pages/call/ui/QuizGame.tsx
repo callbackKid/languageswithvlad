@@ -10,6 +10,7 @@ import {
 import { type Word, recordWord, wordIdentity } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { asFields, asList, load, save } from '@/shared/lib/storage';
 import { Button } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
@@ -192,6 +193,8 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
     }
   }, [answer]);
 
+  useEffect(() => () => stopSpeaking(), []);
+
   const finish = () => {
     const record: GameRecord = {
       points: answers.reduce((sum, item) => sum + item.points, 0),
@@ -318,7 +321,7 @@ const QuizGame: FC<QuizGameProps> = ({ words, pool, lessonNumber, lessonKey, doc
       </div>
       {answer && (
         <>
-          <p className={'feedback ' + (answer.points ? 'ok' : 'bad')}>
+          <p className={'feedback ' + (answer.points ? 'ok' : 'bad')} role="status">
             {(() => {
               if (answer.points) {
                 return t('right', { points: answer.points });

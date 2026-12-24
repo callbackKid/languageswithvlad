@@ -3,7 +3,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 import { api, ApiError } from '@/shared/api';
 import { type UiLanguage, call, getUiLanguage, translator, useTranslation } from '@/shared/i18n';
 import { asObject } from '@/shared/lib/json';
-import { Button, Note } from '@/shared/ui/controls';
+import { Button, Note, Spinner } from '@/shared/ui/controls';
 
 import styles from './CallProviders.module.css';
 
@@ -65,6 +65,11 @@ const ZoomCall: FC<ZoomCallProps> = ({ meetingNumber, passcode, userName, onLeav
           video: { isResizable: true, viewSizes: { default: ZOOM_VIEW } },
         },
       });
+
+      if (cancelled) {
+        return;
+      }
+
       await client.join({ signature, meetingNumber, password: passcode, userName });
 
       if (!cancelled) {
@@ -91,8 +96,8 @@ const ZoomCall: FC<ZoomCallProps> = ({ meetingNumber, passcode, userName, onLeav
   return (
     <div className={styles['zoom-call']}>
       {state === 'joining' && (
-        <p className="hint">
-          <span className="spinner" /> {t('joining')}
+        <p className="hint" role="status">
+          <Spinner /> {t('joining')}
         </p>
       )}
       {state === 'error' && (

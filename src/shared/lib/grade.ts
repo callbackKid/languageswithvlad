@@ -62,6 +62,13 @@ export const grade = (input: string, answer: string, pronoun = ''): Grade => {
         if (value.startsWith(prefix)) {
           return value.slice(prefix.length).trim();
         }
+
+        // Accept unaccented optional subject pronouns ("el habla", "nos falamos") when the verb itself is exact.
+        const strippedPrefix = strip(prefix);
+
+        if (strippedPrefix !== prefix && value.startsWith(strippedPrefix)) {
+          return value.slice(strippedPrefix.length).trim();
+        }
       }
     }
 

@@ -5,7 +5,7 @@ import { recordForm, recordWord } from '@/entities/word';
 import { languageOfTense, useTranslationLanguage } from '@/shared/config';
 import { common, exercises, learning, useTranslation } from '@/shared/i18n';
 import { grade } from '@/shared/lib/grade';
-import { speak } from '@/shared/lib/speech';
+import { speak, stopSpeaking } from '@/shared/lib/speech';
 import { Button, Input } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 
@@ -82,6 +82,8 @@ const WordQuiz: FC<WordQuizProps> = ({
       speak(current.word.fr, current.word.language ?? 'fr');
     }
   }, [current, autoSpeak]);
+
+  useEffect(() => () => stopSpeaking(), []);
 
   const restart = () => {
     setAutoSpeak(true);

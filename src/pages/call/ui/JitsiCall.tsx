@@ -2,7 +2,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 
 import { api, ApiError } from '@/shared/api';
 import { call, getUiLanguage, translator, useTranslation } from '@/shared/i18n';
-import { Button, Note } from '@/shared/ui/controls';
+import { Button, Note, Spinner } from '@/shared/ui/controls';
 
 import styles from './CallProviders.module.css';
 
@@ -102,8 +102,8 @@ const JitsiCall: FC<JitsiCallProps> = ({ appId, room, userName, onLeave }) => {
   return (
     <div className={styles['jitsi-call']}>
       {state === 'joining' && (
-        <p className="hint">
-          <span className="spinner" /> {t('joining')}
+        <p className="hint" role="status">
+          <Spinner /> {t('joining')}
         </p>
       )}
       {state === 'error' && (

@@ -49,6 +49,23 @@ const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
   PHARMACY_PATH,
 ];
 
+// Keep in step with FRENCH_VERBS in src/pages/verbs/model/frenchVerbs.ts.
+const VERB_SLUGS: readonly string[] = [
+  'aller',
+  'faire',
+  'avoir',
+  'etre',
+  'vouloir',
+  'pouvoir',
+  'prendre',
+  'venir',
+  'savoir',
+  'premier-groupe',
+];
+
+// Keep in step with FRENCH_PHONETICS in src/pages/phonetics/model/frenchPhonetics.ts.
+const PHONETICS_SLUGS: readonly string[] = ['ou', 'au', 'u', 'oi', 'silent-final-letters'];
+
 // Every page of the app, in menu order. Their names are translated: app.ts, "section.<id>".
 export const SECTIONS: {
   id: Section;
@@ -113,8 +130,12 @@ export const parsePath = (path: string): { section: Section; lessonKey: string |
     return { section: entry.id, lessonKey: null };
   }
 
-  if ((entry?.id === 'verbs' || entry?.id === 'phonetics') && second) {
-    return { section: entry.id, lessonKey: null };
+  if (entry?.id === 'verbs' && second) {
+    return VERB_SLUGS.includes(second) ? { section: entry.id, lessonKey: null } : null;
+  }
+
+  if (entry?.id === 'phonetics' && second) {
+    return PHONETICS_SLUGS.includes(second) ? { section: entry.id, lessonKey: null } : null;
   }
 
   if (!entry || (second && entry.id !== 'lessons')) {

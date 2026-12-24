@@ -246,9 +246,10 @@ Every section has its own address, so links can be shared and the browser’s Ba
 | Home                      | `/`                                                                                        |
 | Lesson history            | `/lessons` (newest), `/lessons/2026-11-12_7` (one lesson)                                  |
 | Downloaded lessons        | `/all-lessons` (a tab of Lesson history)                                                   |
-| Everyday French           | `/everyday-french`, `/everyday-french/<topic>` (nine everyday French topics from A0 to B2) |
+| Vocabulary                | `/everyday-french`, `/everyday-french/<topic>` (nine everyday French topics from A0 to B2) |
 | Verbs                     | `/verbs`, `/verbs/aller`… (core French verbs in the present tense and built-in exercises)  |
 | Phonetics                 | `/phonetics`, `/phonetics/ou`… (core French sounds, silent final letters and exercises)    |
+| Games                     | `/games` (Crossword built from the vocabulary of studied languages)                        |
 | A question for discussion | `/discuss`                                                                                 |
 | Level test                | `/level-test` (also works standalone without a document)                                   |
 | Document                  | `/document`                                                                                |

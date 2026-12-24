@@ -2,7 +2,7 @@ import { Volume2 } from 'lucide-react';
 import { type FC, useEffect, useRef, useState } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
-import { canSpeak, speak } from '@/shared/lib/speech';
+import { speak, useVoiceAvailability } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
@@ -36,6 +36,10 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
 }) => {
   const { t } = useTranslation(phoneticsText);
   const commonText = useTranslation(common);
+  const hasVoice = useVoiceAvailability();
+
+  const canHearFrench = hasVoice('fr');
+
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -93,7 +97,7 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
       </ExerciseHead>
       <p className="hint">{hint}</p>
 
-      {current.audioWord && canSpeak && (
+      {current.audioWord && canHearFrench && (
         <div className={styles['quiz-prompt']}>
           <Button className="big" onClick={() => speak(current.audioWord ?? '', 'fr')}>
             <Volume2 size={18} aria-hidden="true" /> {t('listenButton')}
@@ -146,7 +150,13 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
                 ? commonText.t('right')
                 : commonText.rich(
                     'answerIs',
-                    { b: (chunks) => <b>{chunks}</b> },
+                    {
+                      b: (chunks) => (
+                        <b lang={current.options[current.answerIndex]?.isFrench ? 'fr' : undefined}>
+                          {chunks}
+                        </b>
+                      ),
+                    },
                     { answer: current.options[current.answerIndex]?.label ?? '' }
                   )}
             </span>

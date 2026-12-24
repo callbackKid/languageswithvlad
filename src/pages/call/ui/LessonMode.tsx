@@ -61,7 +61,8 @@ type ActivityPlaceProps = {
 const ActivityPlace: FC<ActivityPlaceProps> = ({ children }) => {
   const place = useRef<HTMLElement>(null);
   useEffect(() => {
-    place.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    place.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   }, []);
 
   return (

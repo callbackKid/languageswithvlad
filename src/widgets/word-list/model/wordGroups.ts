@@ -96,7 +96,7 @@ export const useWordGroups = (words: Word[], enabled: boolean, uiLanguage: UiLan
     // the names already in use, so the same topic keeps one name across lessons
     const known = [...new Set(Object.values(loadGroups(uiLanguage)).filter(Boolean))];
     let alive = true;
-    requestOnce(`word-groups:${uiLanguage}:${requestKey}`, () =>
+    void requestOnce(`word-groups:${uiLanguage}:${requestKey}`, () =>
       api.wordGroups(
         batch.map((word) => ({ fr: word.fr, ru: word.ru })),
         known,

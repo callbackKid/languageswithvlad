@@ -30,25 +30,32 @@ export const normalizeExtras = (raw: unknown): LessonExtras => {
   };
 };
 
-/** The pronunciation points Claude found in a lesson (or the device's copy of that answer, kept as
-    it came), as rules with transcribed examples; [] when the lesson has none. Throws when the
-    answer has no list of points at all. */
+/** The pronunciation points Claude found in a lesson (or the device's copy, raw or already
+    normalized), as rules with transcribed examples; [] when the lesson has none. Throws when
+    neither `phonetics` nor `topics` is present as a list. */
 export const normalizePhonetics = (raw: unknown): LessonPhonetics => {
   const data = asObject(raw);
+  let rawTopics: unknown[] | null = null;
 
-  if (!Array.isArray(data.phonetics)) {
+  if (Array.isArray(data.phonetics)) {
+    rawTopics = data.phonetics;
+  } else if (Array.isArray(data.topics)) {
+    rawTopics = data.topics;
+  }
+
+  if (!rawTopics) {
     throw new Error('no_phonetics');
   }
 
   return {
     language: asLanguage(data.language),
-    topics: asArray(data.phonetics)
+    topics: rawTopics
       .map(asObject)
       .map(
         (topic): GrammarRule => ({
           title: asText(topic.title),
           summary: asText(topic.summary),
-          formation: asTexts(topic.rules),
+          formation: asTexts(topic.rules ?? topic.formation),
           usage: [],
           examples: asArray(topic.examples)
             .map(asObject)

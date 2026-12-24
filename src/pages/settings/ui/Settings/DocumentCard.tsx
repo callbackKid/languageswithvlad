@@ -1,6 +1,7 @@
-import { type FC, useState } from 'react';
+import type { FC } from 'react';
 
 import { app, useTranslation } from '@/shared/i18n';
+import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
 import { Button } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
@@ -13,8 +14,6 @@ export type DocumentInfo = {
   onChange: () => void;
 };
 
-const COPIED_SHOWN_TIME = 2500;
-
 type DocumentCardProps = {
   lessonDocument: DocumentInfo;
 };
@@ -22,14 +21,10 @@ type DocumentCardProps = {
 const DocumentCard: FC<DocumentCardProps> = ({ lessonDocument }) => {
   const { t } = useTranslation(settingsText);
   const sectionNames = useTranslation(app);
-  const [copied, setCopied] = useState(false);
+  const { isCopied, copy } = useCopyFeedback();
 
   const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(lessonDocument.studentLink);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), COPIED_SHOWN_TIME);
-    } catch {
+    if (!(await copy(lessonDocument.studentLink))) {
       window.prompt(sectionNames.t('copyPrompt'), lessonDocument.studentLink);
     }
   };
@@ -46,7 +41,7 @@ const DocumentCard: FC<DocumentCardProps> = ({ lessonDocument }) => {
           {sectionNames.t('openDocument')}
         </a>
         <Button onClick={() => void copyLink()}>
-          {copied ? sectionNames.t('linkCopied') : sectionNames.t('copyLink')}
+          {isCopied ? sectionNames.t('linkCopied') : sectionNames.t('copyLink')}
         </Button>
         <Button variant="ghost" onClick={lessonDocument.onChange}>
           {sectionNames.t('changeDocument')}

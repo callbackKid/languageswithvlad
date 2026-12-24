@@ -1,9 +1,9 @@
-import { type FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useSettings } from '@/shared/config';
-import { useTranslation } from '@/shared/i18n';
+import { common, useTranslation } from '@/shared/i18n';
 import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
-import { Button } from '@/shared/ui/controls';
+import { Button, Note } from '@/shared/ui/controls';
 import LanguagePicker from '@/shared/ui/LanguagePicker';
 import PageHead from '@/shared/ui/PageHead';
 
@@ -55,6 +55,7 @@ const emptyRecord = <Value,>(): Record<TestKind, Value | null> => ({
     the app and as a standalone direct link at /level-test without a connected document. */
 const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
   const { t } = useTranslation(levelTest);
+  const commonText = useTranslation(common);
   const settings = useSettings();
 
   const [studentName, setStudentName] = useState(() => settings.name);
@@ -63,7 +64,18 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
   const [results, setResults] = useState<Record<TestKind, SavedTestResult | null>>(emptyRecord);
   const [drafts, setDrafts] = useState<Record<TestKind, TestDraft | null>>(emptyRecord);
   const [loadingKind, setLoadingKind] = useState<TestKind | null>(null);
+  const [hasLoadError, setLoadError] = useState(false);
+  const [reloadTick, setReloadTick] = useState(0);
+  const mounted = useRef(true);
   const { isCopied: isLinkCopied, copy: copyLink } = useCopyFeedback();
+
+  useEffect(() => {
+    mounted.current = true;
+
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   // Only load banks for tests that already have saved progress or results on this device.
   useEffect(() => {
@@ -74,12 +86,13 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
     }
 
     let alive = true;
-    void Promise.all(storedKinds.map(async (kind) => [kind, await loadBank(kind)] as const)).then(
-      (loaded) => {
+    void Promise.all(storedKinds.map(async (kind) => [kind, await loadBank(kind)] as const))
+      .then((loaded) => {
         if (!alive) {
           return;
         }
 
+        setLoadError(false);
         setBanks((previous) => {
           const next = { ...previous };
 
@@ -107,13 +120,17 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
 
           return next;
         });
-      }
-    );
+      })
+      .catch(() => {
+        if (alive) {
+          setLoadError(true);
+        }
+      });
 
     return () => {
       alive = false;
     };
-  }, []);
+  }, [reloadTick]);
 
   const evaluations = useMemo<Record<TestKind, TestEvaluation | null>>(() => {
     const next = emptyRecord<TestEvaluation>();
@@ -130,27 +147,46 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
     return next;
   }, [banks, results]);
 
-  const ensureBank = async (kind: TestKind): Promise<readonly TestQuestion[]> => {
+  const ensureBank = async (kind: TestKind): Promise<readonly TestQuestion[] | null> => {
     const existing = banks[kind];
 
     if (existing) {
       return existing;
     }
 
+    setLoadError(false);
     setLoadingKind(kind);
 
     try {
       const loaded = await loadBank(kind);
+
+      if (!mounted.current) {
+        return null;
+      }
+
       setBanks((previous) => ({ ...previous, [kind]: loaded }));
 
       return loaded;
+    } catch {
+      if (mounted.current) {
+        setLoadError(true);
+      }
+
+      return null;
     } finally {
-      setLoadingKind((current) => (current === kind ? null : current));
+      if (mounted.current) {
+        setLoadingKind((current) => (current === kind ? null : current));
+      }
     }
   };
 
   const startFresh = async (kind: TestKind) => {
     const bank = await ensureBank(kind);
+
+    if (!bank || !mounted.current) {
+      return;
+    }
+
     const draft: TestDraft = {
       kind,
       items: buildSessionItems(bank),
@@ -170,7 +206,12 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
       return;
     }
 
-    await ensureBank(kind);
+    const bank = await ensureBank(kind);
+
+    if (!bank || !mounted.current) {
+      return;
+    }
+
     setView({ screen: 'running', kind });
   };
 
@@ -269,6 +310,19 @@ const LevelTest: FC<LevelTestProps> = ({ standalone = false }) => {
           {t('intro')}
         </PageHead>
         {standalone && <p className="hint">{t('standaloneNote')}</p>}
+        {hasLoadError && (
+          <Note tone="err" role="alert">
+            <p>{commonText.t('somethingWrong')}</p>
+            <Button
+              onClick={() => {
+                setLoadError(false);
+                setReloadTick((previous) => previous + 1);
+              }}
+            >
+              {commonText.t('tryAgain')}
+            </Button>
+          </Note>
+        )}
 
         <div className={styles.cards}>
           {TEST_KINDS.map((kind) => (

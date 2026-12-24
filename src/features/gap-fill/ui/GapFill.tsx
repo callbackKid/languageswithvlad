@@ -114,7 +114,7 @@ export const GapRound: FC<GapRoundProps> = ({
 
   useEffect(() => {
     let alive = true;
-    loadOnce()
+    void loadOnce()
       .then((response) => {
         if (alive) {
           setItems(normalizeGaps(response));
@@ -151,6 +151,15 @@ export const GapRound: FC<GapRoundProps> = ({
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} />
         <WaitingFact language={language}>{waiting}</WaitingFact>
+      </div>
+    );
+  }
+
+  if (!items.length) {
+    return (
+      <div className="ex">
+        <ExerciseHead title={title} onClose={onClose} />
+        <p className="empty">{t('nothingToPractise')}</p>
       </div>
     );
   }
@@ -240,7 +249,7 @@ export const GapRound: FC<GapRoundProps> = ({
       </div>
       {picked != null && (
         <>
-          <p className={'feedback ' + (right ? 'ok' : 'bad')}>
+          <p className={'feedback ' + (right ? 'ok' : 'bad')} role="status">
             {right ? commonText.t('right') : t('gapAnswer', { answer: item.answer })}
             {explain?.(item)}
           </p>

@@ -236,7 +236,6 @@ const SILENT_WAV_BYTES = new Uint8Array([
 let audioPlayer: HTMLAudioElement | null = null;
 let audioUnlocked = false;
 let silentWavUrl: string | null = null;
-let activeFetch: AbortController | null = null;
 let finishActiveAudio: (() => void) | null = null;
 let playbackToken = 0;
 
@@ -328,8 +327,7 @@ const writeCachedAudioBlob = async (key: string, blob: Blob): Promise<void> => {
 const fetchServerAudioUrl = (
   spoken: string,
   language: UiLanguage,
-  speed: SpeechSpeed,
-  signal: AbortSignal
+  speed: SpeechSpeed
 ): Promise<string> => {
   const key = `${language}:${speed}:${spoken}`;
   const inMemory = memoryAudioUrls.get(key);
@@ -364,7 +362,6 @@ const fetchServerAudioUrl = (
         method: 'POST',
         headers,
         body: JSON.stringify({ text: spoken, language, speed }),
-        signal,
       });
 
       if (response.status === 401) {
@@ -394,11 +391,6 @@ const fetchServerAudioUrl = (
 };
 
 const stopAudioElement = () => {
-  if (activeFetch) {
-    activeFetch.abort();
-    activeFetch = null;
-  }
-
   if (finishActiveAudio) {
     const finish = finishActiveAudio;
     finishActiveAudio = null;
@@ -521,9 +513,8 @@ export const speak = (text: string, language: UiLanguage = 'fr') => {
     unlockAudioElement();
   }
 
-  const controller = new AbortController();
-  activeFetch = controller;
-  void fetchServerAudioUrl(spoken, language, speed, controller.signal)
+  // Decouple cached audio fetching from per-playback cancellation so rapid taps share one fetch.
+  void fetchServerAudioUrl(spoken, language, speed)
     .then((url) => {
       if (token !== playbackToken) {
         return;
@@ -667,11 +658,9 @@ export const speakAndWait = async (text: string, language: UiLanguage): Promise<
   }
 
   playEvenWhenSilenced();
-  const controller = new AbortController();
-  activeFetch = controller;
 
   try {
-    const url = await fetchServerAudioUrl(spoken, language, speed, controller.signal);
+    const url = await fetchServerAudioUrl(spoken, language, speed);
 
     if (token !== playbackToken) {
       return;
@@ -726,7 +715,7 @@ export const stopSpeaking = () => {
 // "il/elle/on se lève" → "il se lève", "allé(e)s" → "allés": read one natural form, not the notation.
 export const forSpeech = (text: string): string => {
   return text
-    .replace(/(\p{L}+)(?:\/\p{L}+)+/gu, '$1')
+    .replace(/(\p{L}+)(?:\s*\/\s*\p{L}+)+/gu, '$1')
     .replace(/\([^)]*\)/g, '')
     .replace(/(['’])\s+/g, '$1')
     .replace(/\s+/g, ' ')

@@ -41,7 +41,7 @@ const QuizFeedback: FC<QuizFeedbackProps> = ({
   return (
     <>
       {result === 'ok' && (
-        <p className="feedback ok">
+        <p className="feedback ok" role="status">
           {t('right')}
           {question.kind === 'listen' && (
             <>
@@ -53,19 +53,19 @@ const QuizFeedback: FC<QuizFeedbackProps> = ({
         </p>
       )}
       {result === 'accent' && (
-        <p className="feedback warn">
+        <p className="feedback warn" role="status">
           {rich('almostAccents', { b: (chunk) => <b lang={language}>{chunk}</b> }, { answer })}
           {listen}
         </p>
       )}
       {result === 'article' && (
-        <p className="feedback warn">
+        <p className="feedback warn" role="status">
           {rich('almostArticle', { b: (chunk) => <b lang={language}>{chunk}</b> }, { answer })}
           {listen}
         </p>
       )}
       {result === 'bad' && (
-        <p className="feedback bad">
+        <p className="feedback bad" role="status">
           {rich(
             'answerIs',
             {

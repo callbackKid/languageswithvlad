@@ -74,6 +74,15 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
     );
   }
 
+  if (!round.items.length) {
+    return (
+      <div className="ex">
+        {head}
+        <p className="empty">{exerciseText.t('nothingToPractise')}</p>
+      </div>
+    );
+  }
+
   if (!round.item) {
     return (
       <div className="ex">

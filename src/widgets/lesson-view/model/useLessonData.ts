@@ -169,7 +169,7 @@ export const useLessonExtras = ({
     let alive = true;
     setState('loading');
     // Coalesce in-flight reads so leaving and returning to the tab does not pay twice.
-    requestOnce(extrasKey, () => api.lessonExtras(lesson.body, uiLanguage, !!activeRefresh))
+    void requestOnce(extrasKey, () => api.lessonExtras(lesson.body, uiLanguage, !!activeRefresh))
       .then((raw) => {
         const read = normalizeExtras(raw);
         save(extrasKey, read);

@@ -2,7 +2,7 @@ import { type FC, useCallback, useEffect, useState } from 'react';
 
 import { type Word, recordWord, Transcription } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
-import { exercises, useTranslation } from '@/shared/i18n';
+import { common, exercises, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';
 import { Button, Segmented } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
@@ -18,6 +18,7 @@ type FlashcardsProps = {
 
 const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
   const { t } = useTranslation(exercises);
+  const commonText = useTranslation(common);
   const [deck, setDeck] = useState(() => shuffle(words));
   const translationOf = useTranslationLanguage();
   const [done, setDone] = useState(0);
@@ -63,8 +64,14 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
         return;
       }
 
-      if (event.target instanceof HTMLElement && event.target.matches('input, textarea')) {
-        return;
+      if (event.target instanceof HTMLElement) {
+        if (event.target.closest('input, textarea, select')) {
+          return;
+        }
+
+        if (event.key === ' ' && event.target.closest('button, a')) {
+          return;
+        }
       }
 
       if (event.key === ' ') {
@@ -137,7 +144,6 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
         variant="unstyled"
         className={styles.card}
         onClick={() => setFlipped((previous) => !previous)}
-        aria-label={t('flipCard')}
       >
         <span className={styles.face} lang={direction === 'fr' ? cardLanguage : cardTranslation}>
           {front}
@@ -158,7 +164,11 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
         )}
       </Button>
       <div className={styles['card-actions']}>
-        <Speak text={card.fr} language={cardLanguage} />
+        {direction === 'ru' && !flipped ? (
+          <Speak text={card.fr} language={cardLanguage} label={commonText.t('listen')} />
+        ) : (
+          <Speak text={card.fr} language={cardLanguage} />
+        )}
         <Button className="big" onClick={again}>
           {t('again')}
         </Button>

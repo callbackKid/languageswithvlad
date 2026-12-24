@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { type Language } from '@/shared/config';
+import { type Language, useTranslationLanguage } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 
@@ -23,6 +23,7 @@ type QuizSummaryProps = {
 const QuizSummary: FC<QuizSummaryProps> = ({ score, total, missed, review, onNextRound }) => {
   const { t } = useTranslation(common);
   const { t: tx } = useTranslation(exercises);
+  const translationOf = useTranslationLanguage();
 
   return (
     <>
@@ -37,7 +38,9 @@ const QuizSummary: FC<QuizSummaryProps> = ({ score, total, missed, review, onNex
                   <span className="fr" lang={item.language}>
                     {item.answer}
                   </span>
-                  <span className="ru">{item.asked}</span>
+                  <span className="ru" lang={translationOf(item.language)}>
+                    {item.asked}
+                  </span>
                 </li>
               ))}
             </ul>

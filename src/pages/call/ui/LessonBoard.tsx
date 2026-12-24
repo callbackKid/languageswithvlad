@@ -4,7 +4,7 @@ import { type BoardPeer, type BoardServer, loadBoardSharing } from '@/shared/api
 import { isDark, useSettings } from '@/shared/config';
 import { call, useTranslation } from '@/shared/i18n';
 import CallCard from '@/shared/ui/CallCard';
-import { Button } from '@/shared/ui/controls';
+import { Button, Spinner } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
 
 import { type BoardHandle } from './BoardCanvas';
@@ -124,8 +124,8 @@ const LessonBoard: FC<LessonBoardProps> = ({ storageKey, room, server }) => {
         <div ref={frame} className={styles['board-frame']}>
           <Suspense
             fallback={
-              <p className="hint">
-                <span className="spinner" /> {t('loadingBoard')}
+              <p className="hint" role="status">
+                <Spinner /> {t('loadingBoard')}
               </p>
             }
           >

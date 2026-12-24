@@ -5,9 +5,11 @@ Disallow: /lessons
 Disallow: /all-lessons
 Disallow: /everyday-french
 Disallow: /verbs
+Disallow: /phonetics
 Disallow: /document
 Disallow: /my-words
 Disallow: /mistakes
+Disallow: /games
 Disallow: /discuss
 Disallow: /stats
 Disallow: /text

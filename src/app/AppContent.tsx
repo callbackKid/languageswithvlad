@@ -6,7 +6,8 @@ import { Home } from '@/pages/home';
 import { type BoardServer } from '@/shared/api';
 import { type Section, NEEDS_LESSONS } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
-import { Note } from '@/shared/ui/controls';
+import { Note, Spinner } from '@/shared/ui/controls';
+import PageHead from '@/shared/ui/PageHead';
 
 import ErrorBoundary from './ErrorBoundary';
 import {
@@ -82,12 +83,13 @@ const AppContent: FC<AppContentProps> = ({
     <div className="shell-content">
       {waitingForLessons ? (
         <main className="page">
-          <p className="empty">
+          <PageHead title={t(`section.${section}`)} />
+          <p className="empty" role="status">
             {(() => {
               if (sync.state === 'loading') {
                 return (
                   <>
-                    <span className="spinner" /> {t('readingDocument')}
+                    <Spinner /> {t('readingDocument')}
                   </>
                 );
               }

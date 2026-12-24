@@ -15,7 +15,7 @@ const CodeGate: FC<CodeGateProps> = ({ onDone, onClear }) => {
   const [code, setCode] = useState('');
 
   return (
-    <div className={styles.connect}>
+    <main className={styles.connect}>
       <div className={styles['connect-language']}>
         <LanguagePicker />
       </div>
@@ -44,7 +44,7 @@ const CodeGate: FC<CodeGateProps> = ({ onDone, onClear }) => {
           {t('codeContinue')}
         </Button>
       </form>
-    </div>
+    </main>
   );
 };
 

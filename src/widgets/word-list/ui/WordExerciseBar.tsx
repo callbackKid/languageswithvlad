@@ -19,6 +19,7 @@ export type WordExerciseKind =
 
 type WordExerciseBarProps = {
   pickedCount: number;
+  translatableCount: number;
   shownCount: number;
   dictationCount: number;
   hasPairs: boolean;
@@ -29,6 +30,7 @@ type WordExerciseBarProps = {
 
 const WordExerciseBar: FC<WordExerciseBarProps> = ({
   pickedCount,
+  translatableCount,
   shownCount,
   dictationCount,
   hasPairs,
@@ -40,13 +42,13 @@ const WordExerciseBar: FC<WordExerciseBarProps> = ({
 
   return (
     <div className={styles['ex-bar']}>
-      <Button variant="primary" disabled={pickedCount < 1} onClick={() => onStart('quiz')}>
+      <Button variant="primary" disabled={translatableCount < 1} onClick={() => onStart('quiz')}>
         {t('quiz')}
       </Button>
-      <Button disabled={pickedCount < 1} onClick={() => onStart('cards')}>
+      <Button disabled={translatableCount < 1} onClick={() => onStart('cards')}>
         {t('flashcards')}
       </Button>
-      <Button disabled={pickedCount < 2} onClick={() => onStart('match')}>
+      <Button disabled={translatableCount < 2} onClick={() => onStart('match')}>
         {t('matchTranslations')}
       </Button>
       {!(hidePairs && !hasPairs) && (

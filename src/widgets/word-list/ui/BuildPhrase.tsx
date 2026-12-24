@@ -245,6 +245,15 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
     );
   }
 
+  if (!items.length) {
+    return (
+      <div className="ex">
+        {head}
+        <p className="empty">{exerciseText.t('nothingToPractise')}</p>
+      </div>
+    );
+  }
+
   if (!item) {
     return (
       <div className="ex">

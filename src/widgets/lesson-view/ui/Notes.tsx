@@ -6,6 +6,9 @@ import { Textarea } from '@/shared/ui/controls';
 
 import styles from './Notes.module.css';
 
+// Wait briefly after the last keystroke before persisting notes to localStorage.
+const NOTES_SAVE_DELAY_MS = 500;
+
 type NotesProps = {
   storageKey: string;
 };
@@ -50,7 +53,7 @@ const Notes: FC<NotesProps> = ({ storageKey }) => {
             } else {
               setStatus('error');
             }
-          }, 500);
+          }, NOTES_SAVE_DELAY_MS);
         }}
       />
       <div

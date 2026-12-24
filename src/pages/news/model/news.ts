@@ -51,6 +51,18 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'fixed',
+        text: {
+          en: 'Fixed several speech, exercise and accessibility details: rapid taps on 🔊 keep the high-quality voice, verb matching no longer reads slashes aloud, Flashcards no longer steals Space from buttons or reads hidden answers to screen readers, Vocabulary topics load on demand, and Stats counts only languages you study.',
+          ru: 'Исправлено несколько деталей в озвучке, упражнениях и доступности: быстрые нажатия на 🔊 сохраняют качественный голос, упражнение на соотнесение глаголов больше не читает вслух косые черты, «Карточки» больше не перехватывают Пробел у кнопок и не передают скрытые ответы экранным дикторам, темы раздела «Лексика» загружаются по запросу, а «Статистика» учитывает только языки, которые вы изучаете.',
+          fr: 'Plusieurs détails de synthèse vocale, d’exercices et d’accessibilité ont été corrigés : les appuis rapides sur 🔊 conservent la voix de haute qualité, l’association de formes verbales ne lit plus les barres obliques à voix haute, l’exercice « Cartes » n’intercepte plus la touche Espace sur les boutons et ne laisse plus les lecteurs d’écran lire les réponses cachées, les thèmes de « Vocabulaire » se chargent à la demande, et les « Statistiques » ne comptent que les langues que vous apprenez.',
+          de: 'Mehrere Details bei Sprachausgabe, Übungen und Barrierefreiheit wurden behoben: Schnelles Antippen von 🔊 behält die hochwertige Stimme bei, beim Zuordnen von Verben werden Schrägstriche nicht mehr vorgelesen, die Übung „Karteikarten“ fängt die Leertaste bei Schaltflächen nicht mehr ab und lässt Screenreader keine verdeckten Antworten vorlesen, Themen in „Wortschatz“ werden bei Bedarf geladen, und die „Statistik“ zählt nur die Sprachen, die du lernst.',
+          es: 'Se han corregido varios detalles de voz, ejercicios y accesibilidad: las pulsaciones rápidas en 🔊 mantienen la voz de alta calidad, al relacionar formas verbales ya no se leen las barras en voz alta, el ejercicio «Tarjetas» ya no intercepta la tecla Espacio en los botones ni deja que los lectores de pantalla lean las respuestas ocultas, los temas de «Vocabulario» se cargan bajo demanda y la sección «Estadísticas» solo cuenta los idiomas que estudias.',
+          pt: 'Foram corrigidos vários detalhes de voz, exercícios e acessibilidade: toques rápidos em 🔊 mantêm a voz de alta qualidade, o exercício de ligar formas verbais já não lê as barras em voz alta, os «Cartões» já não intercetam a tecla Espaço nos botões nem deixam os leitores de ecrã ler as respostas ocultas, os temas de «Vocabulário» são carregados a pedido e a secção «Estatísticas» só conta as línguas que estuda.',
+          it: 'Sono stati corretti diversi dettagli di sintesi vocale, esercizi e accessibilità: i tocchi rapidi su 🔊 mantengono la voce di alta qualità, l’abbinamento delle forme verbali non legge più le barre ad alta voce, l’esercizio «Flashcard» non intercetta più il tasto Spazio sui pulsanti né lascia che i lettori di schermo leggano le risposte nascoste, i temi di «Lessico» vengono caricati su richiesta e la sezione «Statistiche» conta solo le lingue che studi.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['fr'],
         text: {

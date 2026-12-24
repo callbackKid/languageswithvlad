@@ -1,28 +1,140 @@
-import { CLOTHES_SHOPPING_LESSON } from './clothesShopping';
-import { DELIVERY_LESSON } from './delivery';
-import { FLEA_MARKET_LESSON } from './fleaMarket';
-import { GROCERIES_LESSON } from './groceries';
-import { INTRODUCE_YOURSELF_LESSON } from './introduceYourself';
-import { MUSEUM_CINEMA_LESSON } from './museumCinema';
-import { ORDER_A_DRINK_LESSON } from './orderADrink';
-import { PHARMACY_LESSON } from './pharmacy';
-import { POLITENESS_LESSON } from './politeness';
+import {
+  CLOTHES_SHOPPING_PATH,
+  DELIVERY_PATH,
+  FLEA_MARKET_PATH,
+  GROCERIES_PATH,
+  INTRODUCE_YOURSELF_PATH,
+  MUSEUM_CINEMA_PATH,
+  ORDER_A_DRINK_PATH,
+  PHARMACY_PATH,
+  POLITENESS_PATH,
+} from '@/shared/config';
+
 import type { EverydayLesson } from './types';
 
-export const EVERYDAY_FRENCH_LESSONS: readonly EverydayLesson[] = [
-  INTRODUCE_YOURSELF_LESSON,
-  POLITENESS_LESSON,
-  GROCERIES_LESSON,
-  CLOTHES_SHOPPING_LESSON,
-  MUSEUM_CINEMA_LESSON,
-  DELIVERY_LESSON,
-  PHARMACY_LESSON,
-  ORDER_A_DRINK_LESSON,
-  FLEA_MARKET_LESSON,
+export type EverydayLessonCard = Pick<
+  EverydayLesson,
+  'id' | 'path' | 'eyebrow' | 'title' | 'cardSummary'
+>;
+
+// Lightweight card metadata so the Vocabulary index stays small; full lessons load on demand.
+export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
+  {
+    id: 'introduce-yourself',
+    path: INTRODUCE_YOURSELF_PATH,
+    eyebrow: 'Grand débutant · A0',
+    title: 'Se présenter et parler de soi',
+    cardSummary:
+      'Dire son prénom, son âge, son pays, sa ville, ses langues, son métier et ce qu’on aime, avec six dialogues très simples.',
+  },
+  {
+    id: 'politeness',
+    path: POLITENESS_PATH,
+    eyebrow: 'Politesse · A1–B1',
+    title: 'Saluer, prendre congé et être poli',
+    cardSummary:
+      'Des formules pour dire bonjour, au revoir, demander des nouvelles et rester poli, avec six dialogues.',
+  },
+  {
+    id: 'groceries',
+    path: GROCERIES_PATH,
+    eyebrow: 'Alimentation · A1–A2',
+    title: 'Faire les courses',
+    cardSummary:
+      'Acheter du pain, des fruits, du fromage ou des produits au supermarché, demander une quantité et payer, avec six dialogues.',
+  },
+  {
+    id: 'clothes-shopping',
+    path: CLOTHES_SHOPPING_PATH,
+    eyebrow: 'Magasin · A1–B1',
+    title: 'Acheter des vêtements',
+    cardSummary:
+      'Demander sa taille ou sa pointure, essayer en cabine, demander une autre couleur et échanger un article, avec six dialogues.',
+  },
+  {
+    id: 'museum-cinema',
+    path: MUSEUM_CINEMA_PATH,
+    eyebrow: 'Culture · A2–B1',
+    title: 'Aller au musée et au cinéma',
+    cardSummary:
+      'Acheter un billet, demander un audioguide, choisir une séance et donner son avis, avec six dialogues.',
+  },
+  {
+    id: 'delivery',
+    path: DELIVERY_PATH,
+    eyebrow: 'Livraison · A2–B1',
+    title: 'Commander et recevoir une livraison',
+    cardSummary:
+      'Passer commande, donner son adresse, le digicode et l’étage au livreur, ou récupérer un colis, avec six dialogues.',
+  },
+  {
+    id: 'pharmacy',
+    path: PHARMACY_PATH,
+    eyebrow: 'Santé · A2–B1',
+    title: 'Aller à la pharmacie',
+    cardSummary:
+      'Décrire ses symptômes, demander un médicament avec ou sans ordonnance et comprendre la posologie, avec six dialogues.',
+  },
+  {
+    id: 'drinks',
+    path: ORDER_A_DRINK_PATH,
+    eyebrow: 'Au café · B1–B2',
+    title: 'Commander une boisson',
+    cardSummary: 'Des mots utiles et sept dialogues, de la commande à l’addition.',
+  },
+  {
+    id: 'flea-market',
+    path: FLEA_MARKET_PATH,
+    eyebrow: 'Aux puces · B1–B2',
+    title: 'Aller au marché aux puces',
+    cardSummary: 'Des mots utiles et six dialogues, pour chiner, poser des questions et négocier.',
+  },
 ];
 
-export const findEverydayLesson = (path: string): EverydayLesson | undefined => {
-  const normalized = '/' + path.split('/').filter(Boolean).join('/');
+const LOADERS: Record<string, () => Promise<EverydayLesson>> = {
+  [INTRODUCE_YOURSELF_PATH]: () =>
+    import('./introduceYourself').then((module) => module.INTRODUCE_YOURSELF_LESSON),
+  [POLITENESS_PATH]: () => import('./politeness').then((module) => module.POLITENESS_LESSON),
+  [GROCERIES_PATH]: () => import('./groceries').then((module) => module.GROCERIES_LESSON),
+  [CLOTHES_SHOPPING_PATH]: () =>
+    import('./clothesShopping').then((module) => module.CLOTHES_SHOPPING_LESSON),
+  [MUSEUM_CINEMA_PATH]: () =>
+    import('./museumCinema').then((module) => module.MUSEUM_CINEMA_LESSON),
+  [DELIVERY_PATH]: () => import('./delivery').then((module) => module.DELIVERY_LESSON),
+  [PHARMACY_PATH]: () => import('./pharmacy').then((module) => module.PHARMACY_LESSON),
+  [ORDER_A_DRINK_PATH]: () => import('./orderADrink').then((module) => module.ORDER_A_DRINK_LESSON),
+  [FLEA_MARKET_PATH]: () => import('./fleaMarket').then((module) => module.FLEA_MARKET_LESSON),
+};
 
-  return EVERYDAY_FRENCH_LESSONS.find((lesson) => lesson.path === normalized);
+const loadedLessons = new Map<string, EverydayLesson>();
+
+const normalizePath = (path: string) => '/' + path.split('/').filter(Boolean).join('/');
+
+export const findEverydayCard = (path: string): EverydayLessonCard | undefined => {
+  const normalized = normalizePath(path);
+
+  return EVERYDAY_LESSON_CARDS.find((card) => card.path === normalized);
+};
+
+export const getCachedEverydayLesson = (path: string): EverydayLesson | undefined =>
+  loadedLessons.get(normalizePath(path));
+
+export const loadEverydayLesson = async (path: string): Promise<EverydayLesson | null> => {
+  const normalized = normalizePath(path);
+  const cached = loadedLessons.get(normalized);
+
+  if (cached) {
+    return cached;
+  }
+
+  const load = LOADERS[normalized];
+
+  if (!load) {
+    return null;
+  }
+
+  const lesson = await load();
+  loadedLessons.set(normalized, lesson);
+
+  return lesson;
 };

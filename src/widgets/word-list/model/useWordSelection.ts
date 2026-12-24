@@ -44,8 +44,9 @@ export const useWordSelection = ({
   const shown =
     group === null ? words : (groups.find((listed) => listed.name === group)?.words ?? []);
   const picked = shown.filter(isPicked);
-  const dictationWords = picked.filter(
-    (word) => word.fr.trim() && word.ru && hasVoice(word.language ?? 'fr')
+  const translatable = picked.filter((word) => word.ru.trim());
+  const dictationWords = translatable.filter(
+    (word) => word.fr.trim() && hasVoice(word.language ?? 'fr')
   );
   const query = deferredFilter.toLowerCase();
   const matches = query
@@ -92,6 +93,7 @@ export const useWordSelection = ({
     group,
     shown,
     picked,
+    translatable,
     dictationWords,
     list,
     page,

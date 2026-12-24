@@ -226,6 +226,7 @@ const CrosswordWidget: FC<CrosswordWidgetProps> = ({ words, language, empty = nu
                       inputs.current[key] = element;
                     }}
                     className={styles.letter}
+                    lang={language}
                     value={entered}
                     maxLength={2}
                     autoCapitalize="characters"

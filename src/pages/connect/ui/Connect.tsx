@@ -19,7 +19,7 @@ const Connect: FC<ConnectProps> = ({ current, onConnect, onCancel }) => {
   const [error, setError] = useState('');
 
   return (
-    <div className={styles.connect}>
+    <main className={styles.connect}>
       <div className={styles['connect-language']}>
         <LanguagePicker />
       </div>
@@ -78,7 +78,7 @@ const Connect: FC<ConnectProps> = ({ current, onConnect, onCancel }) => {
           {error}
         </p>
       )}
-    </div>
+    </main>
   );
 };
 
