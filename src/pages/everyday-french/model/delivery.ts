@@ -458,16 +458,16 @@ export const DELIVERY_LESSON: EverydayLesson = {
         },
         {
           translation: {
-            fr: 'C’est le 14, rue Victor-Hugo, 69002 Lyon. Bâtiment B, troisième étage.',
-            en: '14 rue Victor-Hugo, 69002 Lyon. Block B, third floor.',
-            ru: 'Улица Виктора Гюго, 14, 69002 Лион. Корпус B, третий этаж.',
-            de: '14 rue Victor-Hugo, 69002 Lyon. Haus B, dritter Stock.',
-            es: '14, rue Victor-Hugo, 69002 Lyon. Bloque B, tercera planta.',
-            pt: '14, rue Victor-Hugo, 69002 Lyon. Bloco B, terceiro andar.',
-            it: '14, rue Victor-Hugo, 69002 Lione. Edificio B, terzo piano.',
+            fr: 'C’est le 14, rue Victor-Hugo. Bâtiment B, troisième étage.',
+            en: '14 rue Victor-Hugo. Block B, third floor.',
+            ru: 'Улица Виктора Гюго, 14. Корпус B, третий этаж.',
+            de: '14 rue Victor-Hugo. Haus B, dritter Stock.',
+            es: '14, rue Victor-Hugo. Bloque B, tercera planta.',
+            pt: '14, rue Victor-Hugo. Bloco B, terceiro andar.',
+            it: '14, rue Victor-Hugo. Edificio B, terzo piano.',
           },
           who: 'Client',
-          text: 'C’est le 14, rue Victor-Hugo, 69002 Lyon. Bâtiment B, troisième étage.',
+          text: 'C’est le 14, rue Victor-Hugo. Bâtiment B, troisième étage.',
         },
         {
           translation: {
