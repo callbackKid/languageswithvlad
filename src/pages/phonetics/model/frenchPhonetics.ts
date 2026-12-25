@@ -1,3 +1,4 @@
+import { EI_AI } from './eiAi';
 import type { ClassifyOption, PhoneticsLesson } from './types';
 
 const VOWEL_OPTIONS: readonly ClassifyOption[] = [
@@ -825,6 +826,7 @@ export const FRENCH_PHONETICS: readonly PhoneticsLesson[] = [
     ],
     classifyHintKey: 'classifySilentHint',
   },
+  EI_AI,
 ];
 
 export const phoneticsBySlug = (slug: string): PhoneticsLesson | undefined =>
