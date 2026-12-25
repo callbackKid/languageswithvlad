@@ -8,15 +8,54 @@ export const FINAL_E: PhoneticsLesson = {
   symbol: '[e]',
   title: '-EZ / -É / -ER — un même son',
   eyebrow: 'Fins de mots · A1',
-  summary:
-    'Vous parlez, vous avez parlé, vous aimez parler : trois écritures pour le même son final.',
+  summary: {
+    fr: 'Vous parlez, vous avez parlé, vous aimez parler : trois écritures pour le même son final.',
+    en: 'Three spellings for the same final sound. Vous parlez, vous avez parlé, vous aimez parler.',
+    ru: 'Три способа записать один и тот же звук в конце слова. Vous parlez, vous avez parlé, vous aimez parler.',
+    de: 'Drei Schreibweisen für denselben Laut am Wortende. Vous parlez, vous avez parlé, vous aimez parler.',
+    es: 'Tres maneras de escribir el mismo sonido final. Vous parlez, vous avez parlé, vous aimez parler.',
+    pt: 'Três formas de escrever o mesmo som final. Vous parlez, vous avez parlé, vous aimez parler.',
+    it: 'Tre modi di scrivere lo stesso suono finale. Vous parlez, vous avez parlé, vous aimez parler.',
+  },
   modelWord: 'parler',
   spellings: ['-ez', '-é', '-er'],
   rules: [
-    'Pour [e], étirez légèrement les lèvres. Gardez la bouche plus fermée que pour [ɛ] dans « mer ».',
-    'À la fin des verbes en -er, le r ne se prononce pas. « Parler » et « parlé » se prononcent tous les deux [paʁ.le].',
-    'Avec vous, la terminaison -ez se prononce [e] : « vous parlez ». On retrouve ce son dans « chez » et « nez ».',
-    'Attention à « mer », « fer », « hiver » et « hier ». Dans ces mots, on prononce le r et on entend [ɛʁ].',
+    {
+      fr: 'Pour [e], étirez légèrement les lèvres. Gardez la bouche plus fermée que pour [ɛ] dans « mer ».',
+      en: 'For [e], spread your lips slightly. Keep your mouth more closed than for [ɛ] in mer.',
+      ru: 'Для [e] слегка растяните губы. Откройте рот меньше, чем для [ɛ] в mer.',
+      de: 'Zieh die Lippen für [e] leicht auseinander. Öffne den Mund weniger weit als für [ɛ] in mer.',
+      es: 'Para [e], estira un poco los labios. Abre menos la boca que para la [ɛ] de mer.',
+      pt: 'Para [e], estique ligeiramente os lábios. Abra menos a boca do que para o [ɛ] de mer.',
+      it: 'Per [e], distendi leggermente le labbra. Apri la bocca meno che per la [ɛ] di mer.',
+    },
+    {
+      fr: 'À la fin des verbes en -er, le r ne se prononce pas. « Parler » et « parlé » se prononcent tous les deux [paʁ.le].',
+      en: 'The final r in verbs ending in -er is silent. Parler and parlé both sound like [paʁ.le].',
+      ru: 'У глаголов на -er конечная r не произносится. Parler и parlé звучат одинаково — [paʁ.le].',
+      de: 'Das r am Ende von Verben auf -er bleibt stumm. Parler und parlé klingen beide wie [paʁ.le].',
+      es: 'La r final de los verbos en -er es muda. Tanto parler como parlé se pronuncian [paʁ.le].',
+      pt: 'O r final dos verbos em -er é mudo. Tanto parler como parlé se leem [paʁ.le].',
+      it: 'La r finale dei verbi in -er è muta. Sia parler sia parlé si pronunciano [paʁ.le].',
+    },
+    {
+      fr: 'Avec vous, la terminaison -ez se prononce [e] : « vous parlez ». On retrouve ce son dans « chez » et « nez ».',
+      en: 'With vous, pronounce -ez as [e], as in vous parlez. You hear the same sound in chez and nez.',
+      ru: 'В форме с vous окончание -ez читается как [e], например в vous parlez. Этот же звук слышится в chez и nez.',
+      de: 'Bei vous sprichst du -ez als [e] aus, wie in vous parlez. Den gleichen Laut hörst du in chez und nez.',
+      es: 'Con vous, pronuncia -ez como [e], como en vous parlez. Es el mismo sonido que en chez y nez.',
+      pt: 'Com vous, leia -ez como [e], tal como em vous parlez. É o mesmo som de chez e nez.',
+      it: 'Con vous, pronuncia -ez come [e], come in vous parlez. È lo stesso suono di chez e nez.',
+    },
+    {
+      fr: 'Attention à « mer », « fer », « hiver » et « hier ». Dans ces mots, on prononce le r et on entend [ɛʁ].',
+      en: 'In mer, fer, hiver and hier, pronounce the r. The ending sounds like [ɛʁ].',
+      ru: 'В mer, fer, hiver и hier произносите r. В конце слышится [ɛʁ].',
+      de: 'Sprich in mer, fer, hiver und hier das r mit. Du hörst am Ende [ɛʁ].',
+      es: 'En mer, fer, hiver y hier se pronuncia la r. Al final se oye [ɛʁ].',
+      pt: 'Em mer, fer, hiver e hier, pronuncie o r. No fim ouve-se [ɛʁ].',
+      it: 'In mer, fer, hiver e hier pronuncia la r. Alla fine senti [ɛʁ].',
+    },
   ],
   sentences: [
     'Vous aimez chanter ?',
@@ -39,27 +78,45 @@ export const FINAL_E: PhoneticsLesson = {
     pair('clé', '[kle]', 'clair', '[klɛʁ]'),
   ],
   listenExercise: [
-    listen(['nerf', 'nez', 'non'], 1, '« Nez » [ne] finit par [e]. Le z est muet.'),
-    listen(
-      ['chanter', 'chanson', 'chante'],
-      0,
-      'Dans « chanter » [ʃɑ̃.te], on entend une deuxième syllabe en [e].'
-    ),
-    listen(['mange', 'mangeons', 'mangez'], 2, '« Mangez » [mɑ̃.ʒe] se termine par [e].'),
-    listen(['hiver', 'idée', 'aller'], 0, 'Le r s’entend à la fin de « hiver » [i.vɛʁ].'),
+    listen(['nerf', 'nez', 'non'], 1, { kind: 'sound', letters: 'ez', sound: '[e]', ipa: '[ne]' }),
+    listen(['chanter', 'chanson', 'chante'], 0, {
+      kind: 'sound',
+      letters: 'er',
+      sound: '[e]',
+      ipa: '[ʃɑ̃.te]',
+    }),
+    listen(['mange', 'mangeons', 'mangez'], 2, {
+      kind: 'sound',
+      letters: 'ez',
+      sound: '[e]',
+      ipa: '[mɑ̃.ʒe]',
+    }),
+    listen(['hiver', 'idée', 'aller'], 0, {
+      kind: 'sound',
+      letters: 'er',
+      sound: '[ɛʁ]',
+      ipa: '[i.vɛʁ]',
+    }),
   ],
   oddOneOutExercise: [
-    odd(
-      ['jouer', 'mer', 'café', 'chez'],
-      1,
-      '« Mer » finit par [ɛʁ]. Les trois autres mots finissent par [e].'
-    ),
-    odd(
-      ['fer', 'hier', 'hiver', 'danser'],
-      3,
-      'Seul « danser » se termine par [e], sans r prononcé.'
-    ),
-    odd(['cher', 'nez', 'été', 'marchez'], 0, 'Dans « cher » [ʃɛʁ], on prononce le r.'),
+    odd(['jouer', 'mer', 'café', 'chez'], 1, {
+      kind: 'odd',
+      sound: '[ɛʁ]',
+      other: '[e]',
+      ipa: '[mɛʁ]',
+    }),
+    odd(['fer', 'hier', 'hiver', 'danser'], 3, {
+      kind: 'odd',
+      sound: '[e]',
+      other: '[ɛʁ]',
+      ipa: '[dɑ̃.se]',
+    }),
+    odd(['cher', 'nez', 'été', 'marchez'], 0, {
+      kind: 'odd',
+      sound: '[ɛʁ]',
+      other: '[e]',
+      ipa: '[ʃɛʁ]',
+    }),
   ],
   classifyExercise: [
     classify(example('chant', 'er', '', '[ʃɑ̃.te]'), '[e]'),

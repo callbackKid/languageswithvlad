@@ -1,7 +1,8 @@
 import { X, ArrowDown, ArrowUp } from 'lucide-react';
 import { type FC, useState } from 'react';
 
-import { common, exercises, useTranslation } from '@/shared/i18n';
+import { useTranslationLanguage } from '@/shared/config';
+import { common, exercises, translator, useTranslation } from '@/shared/i18n';
 import { Button, IconButton } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
@@ -28,6 +29,10 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   onClose,
 }) => {
   const { t } = useTranslation(everydayFrenchText);
+  const translationLanguage = useTranslationLanguage()('fr');
+
+  const instructions = translator(everydayFrenchText, translationLanguage);
+
   const exerciseText = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [rounds, setRounds] = useState<OrderDialogueRound[]>(() =>
@@ -156,7 +161,9 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
           {t('progress', { current: roundIndex + 1, total: rounds.length })}
         </span>
       </ExerciseHead>
-      <p className="hint">{t('orderHint')}</p>
+      <p className="hint" lang={translationLanguage}>
+        {instructions.t('orderHint')}
+      </p>
       <h3 className={styles['dialogue-title']} lang="fr">
         {current.title}
       </h3>
@@ -184,6 +191,11 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
                   </span>
                   <span className={styles['line-text']} lang="fr">
                     {line.text}
+                    {verdict === true && (
+                      <span className={styles.translation} lang={translationLanguage}>
+                        {line.translation[translationLanguage]}
+                      </span>
+                    )}
                   </span>
                   <div className={styles['line-actions']}>
                     <Speak text={line.text} language="fr" />

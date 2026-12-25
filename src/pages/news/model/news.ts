@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'Phonetics and Vocabulary now explain exercises in your translation language and show meanings after correct answers. Practise silent H, compare sounds and read five short texts and dialogues aloud.',
+          ru: 'В разделах «Фонетика» и «Лексика» пояснения к упражнениям теперь даны на языке перевода. После правильного ответа вы увидите перевод. Потренируйтесь читать слова с немым h, сравните звуки и прочитайте вслух пять коротких текстов и диалогов.',
+          fr: 'Dans Phonétique et Vocabulaire, les explications des exercices sont désormais dans votre langue de traduction. La traduction apparaît après chaque bonne réponse. Entraînez-vous avec le h muet, comparez les sons et lisez à voix haute cinq courts textes et dialogues.',
+          de: 'In Aussprache und Wortschatz bekommst du die Erklärungen zu den Übungen jetzt in deiner Übersetzungssprache. Nach einer richtigen Antwort siehst du die Übersetzung. Übe das stumme H, vergleiche Laute und lies fünf kurze Texte und Dialoge laut vor.',
+          es: 'En Fonética y Vocabulario, las explicaciones de los ejercicios aparecen ahora en el idioma de traducción que has elegido. Después de cada acierto verás la traducción. Practica la h muda, compara sonidos y lee en voz alta cinco textos y diálogos breves.',
+          pt: 'Em Fonética e Vocabulário, as explicações dos exercícios aparecem agora na língua de tradução que escolheu. Após cada resposta certa, verá a tradução. Pratique o h mudo, compare sons e leia em voz alta cinco textos e diálogos curtos.',
+          it: 'In Fonetica e Lessico, le spiegazioni degli esercizi ora sono nella lingua che hai scelto per le traduzioni. Dopo ogni risposta esatta vedrai la traduzione. Esercitati con la h muta, confronta i suoni e leggi ad alta voce cinque brevi testi e dialoghi.',
+        },
+      },
+      {
         kind: 'new',
         languages: ['fr'],
         text: {

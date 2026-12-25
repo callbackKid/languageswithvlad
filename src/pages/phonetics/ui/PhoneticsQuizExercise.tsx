@@ -1,6 +1,7 @@
 import { Volume2 } from 'lucide-react';
 import { type FC, useEffect, useRef, useState } from 'react';
 
+import { useTranslationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
 import { speak, useVoiceAvailability } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
@@ -8,7 +9,9 @@ import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
 
 import { phoneticsText } from '../i18n/phonetics';
-import type { WordHighlight } from '../model/types';
+import { ANSWER_MEANINGS } from '../model/answerMeanings';
+import { explainSound, spokenExample } from '../model/pronunciation';
+import type { Pronunciation, WordHighlight } from '../model/types';
 import styles from './Phonetics.module.css';
 
 export type PhoneticsQuizQuestion = {
@@ -17,7 +20,7 @@ export type PhoneticsQuizQuestion = {
   promptWord?: WordHighlight;
   options: readonly { label: string; isFrench: boolean }[];
   answerIndex: number;
-  explanation: string;
+  explanation: Pronunciation;
   speakAfter: string;
 };
 
@@ -37,6 +40,7 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
   const { t } = useTranslation(phoneticsText);
   const commonText = useTranslation(common);
   const hasVoice = useVoiceAvailability();
+  const language = useTranslationLanguage()('fr');
 
   const canHearFrench = hasVoice('fr');
 
@@ -76,6 +80,9 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
     );
   }
 
+  const meaning = isRight ? ANSWER_MEANINGS[current.speakAfter]?.[language] : undefined;
+  const audio = current.audioWord ? spokenExample(current.audioWord) : '';
+
   const choose = (optionIndex: number) => {
     if (picked !== null) {
       return;
@@ -95,13 +102,16 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
           {t('progress', { current: index + 1, total: questions.length })}
         </span>
       </ExerciseHead>
-      <p className="hint">{hint}</p>
+      <p className="hint" lang={language}>
+        {hint}
+      </p>
 
       {current.audioWord && canHearFrench && (
         <div className={styles['quiz-prompt']}>
-          <Button className="big" onClick={() => speak(current.audioWord ?? '', 'fr')}>
+          <Button className="big" onClick={() => speak(audio, 'fr')}>
             <Volume2 size={18} aria-hidden="true" /> {t('listenButton')}
           </Button>
+          <Button onClick={() => speak(audio, 'fr', 'slow')}>{t('slowReplay')}</Button>
         </div>
       )}
 
@@ -160,9 +170,13 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
                     { answer: current.options[current.answerIndex]?.label ?? '' }
                   )}
             </span>
-            <span lang="fr">{current.explanation}</span>
-            <Speak text={current.speakAfter} language="fr" />
+            <strong lang="fr">
+              {current.speakAfter} {current.explanation.ipa}
+            </strong>
+            <Speak text={spokenExample(current.speakAfter)} language="fr" />
+            {meaning && <span lang={language}>{meaning}</span>}
           </div>
+          <p lang={language}>{explainSound(current.speakAfter, current.explanation, language)}</p>
           <div className="row-actions">
             <Button
               ref={nextButton}

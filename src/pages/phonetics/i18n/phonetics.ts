@@ -3,6 +3,20 @@ import { defineMessages } from '@/shared/i18n';
 // Texts for the standalone French Phonetics section and its built-in exercises.
 export const phoneticsText = defineMessages({
   en: {
+    slowReplay: 'Listen slowly',
+    compareSounds: 'Listen to both words',
+    readingTitle: 'Read aloud together',
+    readingHint:
+      'Read the short text, then take turns in the dialogue. Listen and repeat each line, paying attention to the highlighted sounds.',
+    hearReading: 'Listen to the whole passage',
+    showMeaning: 'Show translation',
+    soundRule: 'In {word}, {letters} sounds like {sound}.',
+    oddRule: 'In {word} you hear {sound}. In the other three you hear {other}.',
+    silentRule: 'In {word}, the letter {letters} is silent.',
+    finalRule: 'In {word}, pronounce the final {letters}.',
+    liaisonRule: 'With silent H, link the words. You hear [z] in {word}.',
+    noLiaisonRule: 'With aspirated H, keep the words separate. There is no [z] in {word}.',
+    silentHint: 'Listen for the start of the phrase. Does les link to the next word with [z]?',
     intro: 'Core French sounds and reading rules with audio, minimal pairs and exercises.',
     spellingsHeading: 'Spellings & rules',
     examplesHeading: 'Examples to listen to',
@@ -24,6 +38,21 @@ export const phoneticsText = defineMessages({
     again: 'Practise again',
   },
   ru: {
+    slowReplay: 'Слушать медленно',
+    compareSounds: 'Прослушать оба слова',
+    readingTitle: 'Читаем вслух вместе',
+    readingHint:
+      'Прочитайте короткий текст, затем разыграйте диалог по ролям. Слушайте и повторяйте каждую реплику, обращая внимание на выделенные звуки.',
+    hearReading: 'Прослушать весь отрывок',
+    showMeaning: 'Показать перевод',
+    soundRule: 'В «{word}» «{letters}» читается как {sound}.',
+    oddRule: 'В «{word}» слышится {sound}, а в трёх других словах — {other}.',
+    silentRule: 'В «{word}» буква «{letters}» не произносится.',
+    finalRule: 'В конце слова «{word}» произнесите «{letters}».',
+    liaisonRule: 'Перед немым h свяжите слова. В «{word}» слышится [z].',
+    noLiaisonRule: 'Перед придыхательным h слова произносятся раздельно. В «{word}» нет звука [z].',
+    silentHint:
+      'Прислушайтесь к началу фразы. Связывает ли звук [z] артикль les со следующим словом?',
     intro:
       'Основные звуки и правила чтения французского языка с озвучкой, минимальными парами и упражнениями.',
     spellingsHeading: 'Написание и правила',
@@ -46,6 +75,23 @@ export const phoneticsText = defineMessages({
     again: 'Пройти ещё раз',
   },
   fr: {
+    slowReplay: 'Écouter au ralenti',
+    compareSounds: 'Écouter les deux mots',
+    readingTitle: 'Lire ensemble à voix haute',
+    readingHint:
+      'Lisez le petit texte, puis lisez le dialogue à tour de rôle. Écoutez et répétez chaque réplique en faisant attention aux sons surlignés.',
+    hearReading: 'Écouter tout le passage',
+    showMeaning: 'Afficher la traduction',
+    soundRule: 'Dans « {word} », on prononce « {letters} » {sound}.',
+    oddRule:
+      'Dans « {word} », vous entendez {sound}. Dans les trois autres mots, vous entendez {other}.',
+    silentRule: 'Dans « {word} », la lettre « {letters} » est muette.',
+    finalRule: 'Dans « {word} », prononcez le « {letters} » final.',
+    liaisonRule: 'Devant un h muet, faites la liaison. On entend [z] dans « {word} ».',
+    noLiaisonRule:
+      'Devant un h aspiré, ne faites pas de liaison. On n’entend pas de [z] dans « {word} ».',
+    silentHint:
+      'Écoutez le début de la phrase. Entendez-vous un [z] de liaison entre les et le mot suivant ?',
     intro:
       'Les sons essentiels et les règles de lecture du français avec l’audio, des paires minimales et des exercices.',
     spellingsHeading: 'Graphies et règles',
@@ -68,6 +114,21 @@ export const phoneticsText = defineMessages({
     again: 'Recommencer',
   },
   de: {
+    slowReplay: 'Langsam anhören',
+    compareSounds: 'Beide Wörter anhören',
+    readingTitle: 'Gemeinsam vorlesen',
+    readingHint:
+      'Lies den kurzen Text und lest dann den Dialog mit verteilten Rollen. Hör dir jede Zeile an und sprich sie nach. Achte auf die markierten Laute.',
+    hearReading: 'Den ganzen Abschnitt anhören',
+    showMeaning: 'Übersetzung anzeigen',
+    soundRule: 'In „{word}“ sprichst du „{letters}“ als {sound} aus.',
+    oddRule: 'In „{word}“ hörst du {sound}, in den anderen drei Wörtern {other}.',
+    silentRule: 'In „{word}“ ist der Buchstabe „{letters}“ stumm.',
+    finalRule: 'Sprich in „{word}“ das „{letters}“ am Ende aus.',
+    liaisonRule: 'Verbinde die Wörter vor einem stummen h. In „{word}“ hörst du [z].',
+    noLiaisonRule:
+      'Sprich die Wörter vor einem angehauchten h getrennt. In „{word}“ hörst du kein [z].',
+    silentHint: 'Hör auf den Anfang. Verbindet ein [z] den Artikel les mit dem nächsten Wort?',
     intro: 'Wichtige französische Laute und Leseregeln mit Audio, Minimalpaaren und Übungen.',
     spellingsHeading: 'Schreibweisen & Regeln',
     examplesHeading: 'Beispiele zum Anhören',
@@ -91,6 +152,21 @@ export const phoneticsText = defineMessages({
     again: 'Noch einmal üben',
   },
   es: {
+    slowReplay: 'Escuchar más despacio',
+    compareSounds: 'Escuchar las dos palabras',
+    readingTitle: 'Leer juntos en voz alta',
+    readingHint:
+      'Lee el texto breve y luego lee el diálogo por turnos con otra persona. Escucha y repite cada frase prestando atención a los sonidos destacados.',
+    hearReading: 'Escuchar el fragmento completo',
+    showMeaning: 'Mostrar traducción',
+    soundRule: 'En «{word}», «{letters}» se pronuncia {sound}.',
+    oddRule: 'En «{word}» oyes {sound}. En las otras tres palabras oyes {other}.',
+    silentRule: 'En «{word}», la letra «{letters}» es muda.',
+    finalRule: 'En «{word}», pronuncia la «{letters}» final.',
+    liaisonRule: 'Ante una h muda, enlaza las palabras. En «{word}» se oye [z].',
+    noLiaisonRule: 'Ante una h aspirada, separa las palabras. En «{word}» no se oye [z].',
+    silentHint:
+      'Escucha el principio de la frase. ¿Se enlaza les con la palabra siguiente mediante una [z]?',
     intro:
       'Sonidos esenciales y reglas de lectura del francés con audio, pares mínimos y ejercicios.',
     spellingsHeading: 'Grafías y reglas',
@@ -113,6 +189,20 @@ export const phoneticsText = defineMessages({
     again: 'Practicar otra vez',
   },
   pt: {
+    slowReplay: 'Ouvir mais devagar',
+    compareSounds: 'Ouvir as duas palavras',
+    readingTitle: 'Ler em conjunto em voz alta',
+    readingHint:
+      'Leia o texto curto e depois leia o diálogo à vez com outra pessoa. Ouça e repita cada frase, prestando atenção aos sons destacados.',
+    hearReading: 'Ouvir todo o excerto',
+    showMeaning: 'Mostrar tradução',
+    soundRule: 'Em «{word}», «{letters}» lê-se {sound}.',
+    oddRule: 'Em «{word}» ouve-se {sound}. Nas outras três palavras ouve-se {other}.',
+    silentRule: 'Em «{word}», a letra «{letters}» é muda.',
+    finalRule: 'Em «{word}», pronuncie o «{letters}» final.',
+    liaisonRule: 'Antes de um h mudo, ligue as palavras. Em «{word}» ouve-se [z].',
+    noLiaisonRule: 'Antes de um h aspirado, separe as palavras. Em «{word}» não se ouve [z].',
+    silentHint: 'Ouça o início da frase. Ouve um [z] a ligar les à palavra seguinte?',
     intro: 'Sons essenciais e regras de leitura do francês com áudio, pares mínimos e exercícios.',
     spellingsHeading: 'Grafias e regras',
     examplesHeading: 'Exemplos para ouvir',
@@ -134,6 +224,21 @@ export const phoneticsText = defineMessages({
     again: 'Praticar outra vez',
   },
   it: {
+    slowReplay: 'Ascolta lentamente',
+    compareSounds: 'Ascolta entrambe le parole',
+    readingTitle: 'Leggiamo insieme ad alta voce',
+    readingHint:
+      'Leggi il breve testo, poi leggi il dialogo a turno con un’altra persona. Ascolta e ripeti ogni battuta facendo attenzione ai suoni evidenziati.',
+    hearReading: 'Ascolta tutto il brano',
+    showMeaning: 'Mostra la traduzione',
+    soundRule: 'In «{word}» si legge «{letters}» come {sound}.',
+    oddRule: 'In «{word}» senti {sound}. Nelle altre tre parole senti {other}.',
+    silentRule: 'In «{word}» la lettera «{letters}» è muta.',
+    finalRule: 'In «{word}» pronuncia la «{letters}» finale.',
+    liaisonRule: 'Davanti a una h muta fai la liaison. In «{word}» si sente [z].',
+    noLiaisonRule:
+      'Davanti a una h aspirata tieni separate le parole. In «{word}» non si sente [z].',
+    silentHint: 'Ascolta l’inizio della frase. Senti una [z] che lega les alla parola successiva?',
     intro:
       'Suoni fondamentali e regole di lettura del francese con audio, coppie minime ed esercizi.',
     spellingsHeading: 'Grafie e regole',

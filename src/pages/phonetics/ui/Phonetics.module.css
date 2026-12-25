@@ -125,11 +125,18 @@
   font-weight: 600;
 }
 
+.sample {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .rules {
   margin: 0;
   padding-inline-start: 18px;
   display: grid;
-  gap: 6px;
+  gap: 12px;
   line-height: 1.5;
 }
 
@@ -214,6 +221,18 @@
   min-width: 0;
 }
 
+.compare {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pair-side .word-text {
+  overflow-wrap: anywhere;
+}
+
 .pair-vs {
   font-size: 13px;
   font-weight: 600;
@@ -278,6 +297,7 @@
 
 .quiz-prompt {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin: 14px 0 16px;
@@ -303,4 +323,25 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.readings,
+.passage {
+  display: grid;
+  gap: 10px;
+}
+
+.readings summary {
+  cursor: pointer;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.passage {
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.passage > button {
+  justify-self: start;
 }

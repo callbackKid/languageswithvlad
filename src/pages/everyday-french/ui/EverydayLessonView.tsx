@@ -1,7 +1,7 @@
 import { type FC, useMemo, useState } from 'react';
 
 import { useTranslationLanguage } from '@/shared/config';
-import { useTranslation } from '@/shared/i18n';
+import { translator, useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 import { type MatchPair, Match } from '@/widgets/word-list';
@@ -38,6 +38,8 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
     [lesson.words, translationLanguage]
   );
 
+  const instructions = translator(everydayFrenchText, translationLanguage);
+
   if (exercise === 'order') {
     return (
       <OrderDialogueExercise
@@ -64,6 +66,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
         key={matchRound}
         pairs={matchPairs}
         mode="words"
+        hint={<span lang={translationLanguage}>{instructions.t('matchHint')}</span>}
         language="fr"
         closeLabel={t('backToTopic')}
         onClose={() => setExercise(null)}
@@ -83,7 +86,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
       <header className={styles.intro} lang="fr">
         <p className={styles.eyebrow}>{lesson.eyebrow}</p>
         <h2 id={titleId}>{lesson.title}</h2>
-        <p>{lesson.intro}</p>
+        <p lang={translationLanguage}>{lesson.intro[translationLanguage]}</p>
       </header>
 
       <section aria-labelledby={exercisesId}>
@@ -95,7 +98,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
             onClick={() => setExercise('order')}
           >
             <strong>{t('orderTitle')}</strong>
-            <span>{t('orderHint')}</span>
+            <span lang={translationLanguage}>{instructions.t('orderHint')}</span>
           </Button>
           <Button
             variant="unstyled"
@@ -103,7 +106,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
             onClick={() => setExercise('gaps')}
           >
             <strong>{t('gapTitle')}</strong>
-            <span>{t('gapHint')}</span>
+            <span lang={translationLanguage}>{instructions.t('gapHint')}</span>
           </Button>
           <Button
             variant="unstyled"
@@ -111,7 +114,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
             onClick={() => setExercise('match')}
           >
             <strong>{t('matchTitle')}</strong>
-            <span>{t('matchHint')}</span>
+            <span lang={translationLanguage}>{instructions.t('matchHint')}</span>
           </Button>
         </div>
       </section>

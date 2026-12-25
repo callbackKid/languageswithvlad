@@ -28,8 +28,8 @@ const WordCard: FC<WordCardProps> = ({ item, translationLanguage }) => {
             <span lang="fr">{item.word}</span>
             <Speak text={item.word} language="fr" />
           </div>
-          <p className={styles['word-meaning']} lang="fr">
-            {item.meaning}
+          <p className={styles['word-meaning']} lang={translationLanguage}>
+            {item.meaning[translationLanguage]}
           </p>
           <div className={styles['word-footer']}>
             <IconButton

@@ -1,0 +1,301 @@
+import type { UiLanguage } from '@/shared/i18n';
+
+type Reading = {
+  title: string;
+  lines: readonly {
+    speaker: string;
+    // Alternating plain text and highlighted French. The same parts form the audio transcript.
+    parts: readonly string[];
+    translation: Record<Exclude<UiLanguage, 'fr'>, string>;
+  }[];
+};
+
+export const READINGS: readonly Reading[] = [
+  {
+    title: 'Le bateau rouge',
+    lines: [
+      {
+        speaker: '',
+        parts: [
+          'À ',
+          'huit heures',
+          ', ',
+          'Lou',
+          ' ouvre la fenêtre de l’',
+          'hôtel',
+          '. ',
+          'Deux',
+          ' ',
+          'bateaux',
+          ' ',
+          'bleus',
+          ' passent ',
+          'sous',
+          ' le pont.',
+        ],
+        translation: {
+          en: 'At eight o’clock, Lou opens the hotel window. Two blue boats pass under the bridge.',
+          ru: 'В восемь часов Лу открывает окно в отеле. Под мостом проплывают две синие лодки.',
+          de: 'Um acht Uhr öffnet Lou das Hotelfenster. Zwei blaue Boote fahren unter der Brücke hindurch.',
+          es: 'A las ocho, Lou abre la ventana del hotel. Dos barcos azules pasan bajo el puente.',
+          pt: 'Às oito horas, Lou abre a janela do hotel. Dois barcos azuis passam debaixo da ponte.',
+          it: 'Alle otto Lou apre la finestra dell’albergo. Due barche blu passano sotto il ponte.',
+        },
+      },
+      {
+        speaker: 'Lou',
+        parts: ['Tu ', 'vois', ' le petit ', 'bateau', ' ', 'rouge', ' ?'],
+        translation: {
+          en: 'Can you see the little red boat?',
+          ru: 'Видишь маленькую красную лодку?',
+          de: 'Siehst du das kleine rote Boot?',
+          es: '¿Ves el barquito rojo?',
+          pt: 'Vês o barquinho vermelho?',
+          it: 'Vedi la barchetta rossa?',
+        },
+      },
+      {
+        speaker: 'Jules',
+        parts: ['', 'Oui', ', il va vers les ', 'îles', '. On y va ', 'aussi', ' ?'],
+        translation: {
+          en: 'Yes, it’s heading towards the islands. Shall we go there too?',
+          ru: 'Да, она плывёт к островам. Может, и мы туда поедем?',
+          de: 'Ja, es fährt zu den Inseln. Wollen wir auch dorthin fahren?',
+          es: 'Sí, va hacia las islas. ¿Vamos nosotros también?',
+          pt: 'Sim, vai em direção às ilhas. Vamos lá também?',
+          it: 'Sì, va verso le isole. Ci andiamo anche noi?',
+        },
+      },
+    ],
+  },
+  {
+    title: 'Un goût de fraise',
+    lines: [
+      {
+        speaker: '',
+        parts: [
+          'Au marché, ',
+          'Zoé',
+          ' ',
+          'choisit',
+          ' des ',
+          'fraises',
+          ' et ',
+          'seize',
+          ' petits ',
+          'gâteaux',
+          '. Son ',
+          'cousin',
+          ' ',
+          'pose',
+          ' un ',
+          'sac',
+          ' sur la table.',
+        ],
+        translation: {
+          en: 'At the market, Zoé picks out some strawberries and sixteen little cakes. Her cousin puts a bag on the table.',
+          ru: 'На рынке Зоэ выбирает клубнику и шестнадцать пирожных. Её двоюродный брат ставит на стол сумку.',
+          de: 'Auf dem Markt sucht Zoé Erdbeeren und sechzehn kleine Kuchen aus. Ihr Cousin stellt eine Tasche auf den Tisch.',
+          es: 'En el mercado, Zoé elige unas fresas y dieciséis pastelitos. Su primo deja una bolsa en la mesa.',
+          pt: 'No mercado, a Zoé escolhe morangos e dezasseis bolinhos. O primo põe um saco em cima da mesa.',
+          it: 'Al mercato Zoé sceglie delle fragole e sedici pasticcini. Suo cugino appoggia una borsa sul tavolo.',
+        },
+      },
+      {
+        speaker: 'Zoé',
+        parts: ['Tu ', 'veux', ' ', 'goûter', ' cette ', 'fraise', ' ?'],
+        translation: {
+          en: 'Would you like to try this strawberry?',
+          ru: 'Хочешь попробовать эту клубничку?',
+          de: 'Möchtest du diese Erdbeere probieren?',
+          es: '¿Quieres probar esta fresa?',
+          pt: 'Queres provar este morango?',
+          it: 'Vuoi assaggiare questa fragola?',
+        },
+      },
+      {
+        speaker: 'Simon',
+        parts: ['Oui ! J’adore son ', 'goût', ' ', 'sucré', '.'],
+        translation: {
+          en: 'Yes! I love its sweet taste.',
+          ru: 'Да! Обожаю её сладкий вкус.',
+          de: 'Ja! Ich liebe ihren süßen Geschmack.',
+          es: '¡Sí! Me encanta su sabor dulce.',
+          pt: 'Sim! Adoro o seu sabor doce.',
+          it: 'Sì! Adoro il suo sapore dolce.',
+        },
+      },
+    ],
+  },
+  {
+    title: 'À la gare',
+    lines: [
+      {
+        speaker: '',
+        parts: [
+          'Il ',
+          'neige',
+          ' sur la ',
+          'gare',
+          '. ',
+          'Gilles',
+          ' attend le ',
+          'guide',
+          ' avec ',
+          'deux',
+          ' grandes ',
+          'valises',
+          ' et une ',
+          'guitare',
+          '.',
+        ],
+        translation: {
+          en: 'Snow is falling on the station. Gilles is waiting for the guide with two large suitcases and a guitar.',
+          ru: 'На вокзале идёт снег. Жиль с двумя большими чемоданами и гитарой ждёт гида.',
+          de: 'Am Bahnhof schneit es. Gilles wartet mit zwei großen Koffern und einer Gitarre auf den Reiseleiter.',
+          es: 'Nieva en la estación. Gilles espera al guía con dos maletas grandes y una guitarra.',
+          pt: 'Está a nevar na estação. O Gilles espera pelo guia com duas malas grandes e uma guitarra.',
+          it: 'Nevica sulla stazione. Gilles aspetta la guida con due grandi valigie e una chitarra.',
+        },
+      },
+      {
+        speaker: 'Gilles',
+        parts: ['Vous ', 'allez', ' à ', 'Genève', ' ?'],
+        translation: {
+          en: 'Are you going to Geneva?',
+          ru: 'Вы едете в Женеву?',
+          de: 'Fahren Sie nach Genf?',
+          es: '¿Va a Ginebra?',
+          pt: 'Vai para Genebra?',
+          it: 'Va a Ginevra?',
+        },
+      },
+      {
+        speaker: 'Julie',
+        parts: ['Oui. Le train ', 'part', ' à ', 'quelle heure', ' ?'],
+        translation: {
+          en: 'Yes. What time does the train leave?',
+          ru: 'Да. Во сколько отправляется поезд?',
+          de: 'Ja. Um wie viel Uhr fährt der Zug ab?',
+          es: 'Sí. ¿A qué hora sale el tren?',
+          pt: 'Sim. A que horas parte o comboio?',
+          it: 'Sì. A che ora parte il treno?',
+        },
+      },
+    ],
+  },
+  {
+    title: 'Le menu du jour',
+    lines: [
+      {
+        speaker: '',
+        parts: [
+          'À la ',
+          'cantine',
+          ', ',
+          'Lucie',
+          ' regarde le ',
+          'menu',
+          '. Ce midi, il y a du ',
+          'poisson',
+          ', des ',
+          'haricots',
+          ' et du ',
+          'riz',
+          '.',
+        ],
+        translation: {
+          en: 'Lucie looks at the menu in the canteen. Today there’s fish, beans and rice for lunch.',
+          ru: 'Люси смотрит меню в столовой. Сегодня на обед рыба, фасоль и рис.',
+          de: 'In der Kantine schaut Lucie auf die Speisekarte. Heute Mittag gibt es Fisch, Bohnen und Reis.',
+          es: 'En el comedor, Lucie mira el menú. Hoy hay pescado, judías y arroz para comer.',
+          pt: 'Na cantina, a Lucie vê a ementa. Hoje há peixe, feijão e arroz ao almoço.',
+          it: 'In mensa Lucie guarda il menù. Oggi a pranzo ci sono pesce, fagioli e riso.',
+        },
+      },
+      {
+        speaker: 'Lucie',
+        parts: ['Tu ', 'préfères', ' le ', 'poisson', ' ou la ', 'soupe', ' ?'],
+        translation: {
+          en: 'Would you prefer fish or soup?',
+          ru: 'Ты хочешь рыбу или суп?',
+          de: 'Möchtest du lieber Fisch oder Suppe?',
+          es: '¿Prefieres el pescado o la sopa?',
+          pt: 'Preferes o peixe ou a sopa?',
+          it: 'Preferisci il pesce o la zuppa?',
+        },
+      },
+      {
+        speaker: 'Camille',
+        parts: ['La ', 'soupe', ', avec un ', 'peu', ' de ', 'pain', ', s’il te ', 'plaît', '.'],
+        translation: {
+          en: 'Soup with a little bread, please.',
+          ru: 'Суп и немного хлеба, пожалуйста.',
+          de: 'Die Suppe mit etwas Brot, bitte.',
+          es: 'La sopa con un poco de pan, por favor.',
+          pt: 'A sopa, com um pouco de pão, por favor.',
+          it: 'La zuppa con un po’ di pane, per favore.',
+        },
+      },
+    ],
+  },
+  {
+    title: 'Les héros de la nuit',
+    lines: [
+      {
+        speaker: '',
+        parts: [
+          'Ce ',
+          'soir',
+          ', ',
+          'Hugo',
+          ' ',
+          'ouvre',
+          ' un livre. Dans cette ',
+          'histoire',
+          ', ',
+          'trois',
+          ' ',
+          'hiboux',
+          ' sauvent les ',
+          'habitants',
+          ' du ',
+          'village',
+          '.',
+        ],
+        translation: {
+          en: 'This evening, Hugo opens a book. In this story, three owls save the villagers.',
+          ru: 'Вечером Юго открывает книгу. В этой истории три совы спасают жителей деревни.',
+          de: 'Heute Abend schlägt Hugo ein Buch auf. In dieser Geschichte retten drei Eulen die Dorfbewohner.',
+          es: 'Esta noche, Hugo abre un libro. En esta historia, tres búhos salvan a los habitantes del pueblo.',
+          pt: 'Esta noite, o Hugo abre um livro. Nesta história, três mochos salvam os habitantes da aldeia.',
+          it: 'Stasera Hugo apre un libro. In questa storia tre gufi salvano gli abitanti del villaggio.',
+        },
+      },
+      {
+        speaker: 'Emma',
+        parts: ['', 'Qui', ' sont les ', 'héros', ' de l’', 'histoire', ' ?'],
+        translation: {
+          en: 'Who are the heroes of the story?',
+          ru: 'Кто герои этой истории?',
+          de: 'Wer sind die Helden der Geschichte?',
+          es: '¿Quiénes son los héroes de la historia?',
+          pt: 'Quem são os heróis da história?',
+          it: 'Chi sono gli eroi della storia?',
+        },
+      },
+      {
+        speaker: 'Hugo',
+        parts: ['Les ', 'hiboux', ' ! ', 'Écoute', ', je vais te lire la ', 'suite', '.'],
+        translation: {
+          en: 'The owls! Listen, I’ll read you the next part.',
+          ru: 'Совы! Слушай, я прочитаю тебе продолжение.',
+          de: 'Die Eulen! Hör zu, ich lese dir vor, wie es weitergeht.',
+          es: '¡Los búhos! Escucha, te voy a leer lo que pasa después.',
+          pt: 'Os mochos! Ouve, vou ler-te o que vem a seguir.',
+          it: 'I gufi! Ascolta, ti leggo il seguito.',
+        },
+      },
+    ],
+  },
+];

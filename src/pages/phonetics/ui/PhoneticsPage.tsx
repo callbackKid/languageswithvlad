@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import type { FC } from 'react';
 
-import { PHONETICS_PATH, isStudied, useSettings } from '@/shared/config';
+import { PHONETICS_PATH, isStudied, useSettings, useTranslationLanguage } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor, usePath } from '@/shared/lib/router';
 import PageHead from '@/shared/ui/PageHead';
@@ -10,12 +10,15 @@ import { phoneticsText } from '../i18n/phonetics';
 import { FRENCH_PHONETICS, phoneticsBySlug } from '../model/frenchPhonetics';
 import styles from './Phonetics.module.css';
 import PhoneticsDetail from './PhoneticsDetail';
+import ReadTogether from './ReadTogether';
+import RuleText from './RuleText';
 
 const PhoneticsPage: FC = () => {
   const { t } = useTranslation(app);
   const { t: pageText } = useTranslation(phoneticsText);
   const settings = useSettings();
   const path = usePath();
+  const language = useTranslationLanguage()('fr');
 
   const title = t('section.phonetics');
   const segments = path.split('/').filter(Boolean);
@@ -38,28 +41,33 @@ const PhoneticsPage: FC = () => {
       </PageHead>
 
       {!activeLesson ? (
-        <div className={styles.cards}>
-          {FRENCH_PHONETICS.map((lesson) => {
-            const lessonPath = `${PHONETICS_PATH}/${lesson.slug}`;
+        <>
+          <div className={styles.cards}>
+            {FRENCH_PHONETICS.map((lesson) => {
+              const lessonPath = `${PHONETICS_PATH}/${lesson.slug}`;
 
-            return (
-              <a
-                key={lesson.slug}
-                className={styles.card}
-                lang="fr"
-                href={hrefFor(lessonPath)}
-                onClick={(event) => followLink(event, lessonPath)}
-              >
-                <div className={styles['card-head']}>
-                  <span className={styles.eyebrow}>{lesson.eyebrow}</span>
-                  <span className={styles.symbol}>{lesson.symbol}</span>
-                </div>
-                <strong>{lesson.title}</strong>
-                <span className={styles['card-summary']}>{lesson.summary}</span>
-              </a>
-            );
-          })}
-        </div>
+              return (
+                <a
+                  key={lesson.slug}
+                  className={styles.card}
+                  lang="fr"
+                  href={hrefFor(lessonPath)}
+                  onClick={(event) => followLink(event, lessonPath)}
+                >
+                  <div className={styles['card-head']}>
+                    <span className={styles.eyebrow}>{lesson.eyebrow}</span>
+                    <span className={styles.symbol}>{lesson.symbol}</span>
+                  </div>
+                  <strong>{lesson.title}</strong>
+                  <span className={styles['card-summary']}>
+                    <RuleText rule={lesson.summary} language={language} />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+          <ReadTogether />
+        </>
       ) : (
         <>
           <a

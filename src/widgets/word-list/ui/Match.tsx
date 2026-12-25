@@ -1,4 +1,4 @@
-import { type FC, Fragment, useState } from 'react';
+import { type FC, type ReactNode, Fragment, useState } from 'react';
 
 import { type Word, recordWord } from '@/entities/word';
 import { type Language, useTranslationLanguage } from '@/shared/config';
@@ -60,6 +60,7 @@ type MatchProps = {
   mode: 'words' | 'syn';
   language?: Language;
   closeLabel?: string;
+  hint?: ReactNode;
   onClose: () => void;
   onRestart: () => void;
 };
@@ -69,6 +70,7 @@ const Match: FC<MatchProps> = ({
   mode,
   language: defaultLanguage,
   closeLabel,
+  hint,
   onClose,
   onRestart,
 }) => {
@@ -216,7 +218,7 @@ const Match: FC<MatchProps> = ({
         </span>
       </ExerciseHead>
       <p className="ru-line">
-        {mode === 'syn' ? t('connectPairs') : names.t(`tapWord.${language}`)}
+        {hint ?? (mode === 'syn' ? t('connectPairs') : names.t(`tapWord.${language}`))}
       </p>
       {grid}
       {roundDone && (

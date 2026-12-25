@@ -1,3 +1,14 @@
+import type { UiLanguage } from '@/shared/i18n';
+
+export type ReadingRule = Record<UiLanguage, string> & { sample?: string };
+
+export type Pronunciation = { ipa: string } & (
+  | { kind: 'sound'; letters: string; sound: string }
+  | { kind: 'odd'; sound: string; other: string }
+  | { kind: 'silent' | 'final'; letters: string }
+  | { kind: 'liaison' | 'separate' }
+);
+
 export type WordHighlight = {
   before: string;
   focus: string;
@@ -13,6 +24,7 @@ export type PhoneticsExample = {
 };
 
 export type MinimalPair = {
+  comparison?: string;
   first: { word: string; ipa: string };
   second: { word: string; ipa: string };
 };
@@ -21,13 +33,13 @@ export type ListenQuestion = {
   audioWord: string;
   options: readonly [string, string, string];
   answerIndex: 0 | 1 | 2;
-  explanation: string;
+  explanation: Pronunciation;
 };
 
 export type OddOneOutQuestion = {
   options: readonly [string, string, string, string];
   answerIndex: 0 | 1 | 2 | 3;
-  explanation: string;
+  explanation: Pronunciation;
 };
 
 export type ClassifyOption =
@@ -39,7 +51,7 @@ export type ClassifyQuestion = {
   highlight: WordHighlight;
   options: readonly ClassifyOption[];
   answerIndex: number;
-  explanation: string;
+  explanation: Pronunciation;
 };
 
 export type PhoneticsLesson = {
@@ -47,15 +59,15 @@ export type PhoneticsLesson = {
   symbol: string;
   title: string;
   eyebrow: string;
-  summary: string;
+  summary: ReadingRule;
   modelWord: string;
   spellings: readonly string[];
-  rules: readonly string[];
+  rules: readonly ReadingRule[];
   examples: readonly PhoneticsExample[];
   minimalPairs: readonly MinimalPair[];
   sentences: readonly string[];
   listenExercise: readonly ListenQuestion[];
   oddOneOutExercise: readonly OddOneOutQuestion[];
   classifyExercise: readonly ClassifyQuestion[];
-  classifyHintKey: 'classifySoundHint' | 'classifySilentHint';
+  classifyHintKey: 'classifySoundHint' | 'classifySilentHint' | 'silentHint';
 };

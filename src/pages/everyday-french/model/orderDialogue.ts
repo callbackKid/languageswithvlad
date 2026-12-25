@@ -2,11 +2,7 @@ import { shuffle } from '@/shared/lib/util';
 
 import type { EverydayDialogue, EverydayDialogueTurn } from './types';
 
-export type OrderDialogueLine = {
-  id: number;
-  who: string;
-  text: string;
-};
+export type OrderDialogueLine = EverydayDialogueTurn & { id: number };
 
 export type OrderDialogueRound = {
   title: string;
@@ -41,8 +37,7 @@ export const buildOrderDialogueRounds = (
     .map((dialogue) => {
       const expected = dialogue.turns.filter(isOrderableTurn).map((turn, index) => ({
         id: index,
-        who: turn.who,
-        text: turn.text,
+        ...turn,
       }));
 
       return {

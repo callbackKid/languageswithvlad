@@ -11,7 +11,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Open Vocabulary and choose a topic (introductions, greetings and politeness, groceries, clothes shopping, museum and cinema, ordering and delivery, pharmacy, café, or flea market).',
     'everyday-french.step2':
-      'Flip any vocabulary card with the eye icon to check its translation, read the phrases and dialogues with audio, then practise with the three built-in exercises.',
+      'Flip a card to see its translation. Definitions and hints use the language selected under “Translations in”. Check a dialogue exercise to see translations for lines you got right.',
     'verbs-section.title': 'Verbs',
     'verbs-section.summary': 'Core French verbs in the present tense',
     'verbs-section.intro': 'This section is available when you’re studying French.',
@@ -20,12 +20,12 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Review the present-tense table (affirmative and negative) with audio, then practise with the five built-in exercises.',
     'phonetics-section.title': 'Phonetics',
-    'phonetics-section.summary': 'Core French sounds and silent final letters',
+    'phonetics-section.summary': 'French sounds, reading rules and silent H',
     'phonetics-section.intro': 'This section is available when you’re studying French.',
     'phonetics-section.step1':
-      'Open Phonetics and choose a sound or reading rule (OU [u], AU / EAU [o], U [y], OI [wa], or silent final letters).',
+      'Choose a sound or reading rule. Compare pairs at normal or slow speed, or read the five short texts and dialogues below the lessons together.',
     'phonetics-section.step2':
-      'Listen to the examples, minimal pairs and practice sentences, then practise with the three built-in exercises.',
+      'Rules and exercise hints use the language selected under “Translations in”. Answer correctly to see the meaning of the French word or phrase.',
     title: 'Tutorial',
     intro: 'How the app works, in a few minutes. Every section below has a link that opens it.',
     quickStart: 'Quick start',
@@ -316,7 +316,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Откройте раздел «Лексика» и выберите тему (знакомство, приветствия и вежливость, покупки продуктов, покупка одежды, музей и кино, заказы и доставка, аптека, кафе или блошиный рынок).',
     'everyday-french.step2':
-      'Переворачивайте карточки слов значком глаза, чтобы проверить перевод, читайте фразы и диалоги с озвучкой, затем потренируйтесь с помощью трёх встроенных упражнений.',
+      'Переверните карточку, чтобы увидеть перевод. Определения и подсказки отображаются на языке, выбранном в настройке «Язык переводов». Проверьте ответы в упражнении с диалогом, чтобы увидеть перевод реплик, с которыми вы справились.',
     'verbs-section.title': 'Глаголы',
     'verbs-section.summary': 'Основные французские глаголы в настоящем времени',
     'verbs-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
@@ -325,12 +325,12 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Изучите таблицу настоящего времени (утверждение и отрицание) с озвучкой, затем потренируйтесь с помощью пяти встроенных упражнений.',
     'phonetics-section.title': 'Фонетика',
-    'phonetics-section.summary': 'Основные французские звуки и немые конечные буквы',
+    'phonetics-section.summary': 'Французские звуки, правила чтения и немое h',
     'phonetics-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'phonetics-section.step1':
-      'Откройте раздел «Фонетика» и выберите звук или правило чтения (OU [u], AU / EAU [o], U [y], OI [wa] или немые конечные буквы).',
+      'Выберите звук или правило чтения. Сравните звучание пар слов в обычном или замедленном темпе или прочитайте вместе пять коротких текстов и диалогов под уроками.',
     'phonetics-section.step2':
-      'Послушайте примеры, минимальные пары и предложения для практики, затем потренируйтесь с помощью трёх встроенных упражнений.',
+      'Правила и подсказки к упражнениям отображаются на языке, выбранном в настройке «Язык переводов». Ответьте правильно, чтобы увидеть перевод французского слова или фразы.',
     title: 'Инструкция',
     intro:
       'Как устроено приложение — за пару минут. У каждого раздела ниже есть ссылка, чтобы его открыть.',
@@ -626,7 +626,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Ouvrez « Vocabulaire » et choisissez un thème (se présenter, salutations et politesse, faire les courses, acheter des vêtements, musée et cinéma, commandes et livraisons, pharmacie, café ou marché aux puces).',
     'everyday-french.step2':
-      'Retournez n’importe quelle carte de vocabulaire avec l’icône d’œil pour vérifier sa traduction, lisez les expressions et les dialogues avec l’audio, puis entraînez-vous avec les trois exercices intégrés.',
+      'Retournez une carte pour voir la traduction. Les définitions et les indices s’affichent dans la langue choisie sous « Langue des traductions ». Vérifiez vos réponses dans un exercice de dialogue pour voir la traduction des répliques réussies.',
     'verbs-section.title': 'Verbes',
     'verbs-section.summary': 'Les verbes essentiels du français au présent',
     'verbs-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
@@ -635,12 +635,12 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Consultez le tableau au présent (forme affirmative et négative) avec l’audio, puis entraînez-vous avec les cinq exercices intégrés.',
     'phonetics-section.title': 'Phonétique',
-    'phonetics-section.summary': 'Les sons essentiels du français et les lettres finales muettes',
+    'phonetics-section.summary': 'Les sons du français, les règles de lecture et le h muet',
     'phonetics-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
     'phonetics-section.step1':
-      'Ouvrez « Phonétique » et choisissez un son ou une règle de lecture (OU [u], AU / EAU [o], U [y], OI [wa] ou les lettres finales muettes).',
+      'Choisissez un son ou une règle de lecture. Comparez les paires de mots à vitesse normale ou au ralenti, ou lisez ensemble les cinq courts textes et dialogues sous les leçons.',
     'phonetics-section.step2':
-      'Écoutez les exemples, les paires minimales et les phrases pour pratiquer, puis entraînez-vous avec les trois exercices intégrés.',
+      'Les règles et les indices des exercices s’affichent dans la langue choisie sous « Langue des traductions ». Répondez correctement pour voir le sens du mot ou de l’expression en français.',
     title: 'Guide',
     intro:
       'Comment marche l’application, en quelques minutes. Chaque section ci-dessous a un lien pour l’ouvrir.',
@@ -940,7 +940,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Öffne „Wortschatz“ und wähle ein Thema (Vorstellen, Begrüßungen und Höflichkeit, Einkaufen, Kleidung kaufen, Museum und Kino, Bestellen und Liefern, Apotheke, Café oder Flohmarkt).',
     'everyday-french.step2':
-      'Drehe jede Wortkarte über das Augensymbol um, um ihre Übersetzung zu prüfen, lies die Wendungen und Dialoge mit Audio und übe dann mit den drei integrierten Übungen.',
+      'Dreh eine Karte um, um die Übersetzung zu sehen. Definitionen und Hinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Prüfe deine Antworten in einer Dialogübung. Für jede richtige Zeile siehst du die Übersetzung.',
     'verbs-section.title': 'Verben',
     'verbs-section.summary': 'Wichtige französische Verben im Präsens',
     'verbs-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
@@ -949,12 +949,12 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Sieh dir die Präsenstabelle (bejaht und verneint) mit Audio an und übe dann mit den fünf integrierten Übungen.',
     'phonetics-section.title': 'Aussprache',
-    'phonetics-section.summary': 'Wichtige französische Laute und stumme Endbuchstaben',
+    'phonetics-section.summary': 'Französische Laute, Leseregeln und das stumme H',
     'phonetics-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'phonetics-section.step1':
-      'Öffne „Aussprache“ und wähle einen Laut oder eine Leseregel (OU [u], AU / EAU [o], U [y], OI [wa] oder stumme Endbuchstaben).',
+      'Wähle einen Laut oder eine Leseregel. Vergleiche Wortpaare in normalem oder langsamem Tempo oder lest gemeinsam die fünf kurzen Texte und Dialoge unter den Lektionen.',
     'phonetics-section.step2':
-      'Hör dir die Beispiele, Minimalpaare und Übungssätze an und übe dann mit den drei integrierten Übungen.',
+      'Regeln und Übungshinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Bei einer richtigen Antwort siehst du, was das französische Wort oder der Ausdruck bedeutet.',
     title: 'Anleitung',
     intro:
       'So funktioniert die App, in ein paar Minuten. Jeder Bereich unten hat einen Link, der ihn öffnet.',
@@ -1253,7 +1253,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Abre «Vocabulario» y elige un tema (presentaciones, saludos y cortesía, hacer la compra, comprar ropa, museo y cine, pedidos y entregas, farmacia, cafetería o mercadillo).',
     'everyday-french.step2':
-      'Gira cualquier tarjeta de vocabulario con el icono del ojo para comprobar su traducción, lee las frases y los diálogos con audio y practica después con los tres ejercicios integrados.',
+      'Dale la vuelta a una tarjeta para ver la traducción. Las definiciones y las pistas aparecen en el idioma que has elegido en «Idioma de las traducciones». Comprueba tus respuestas en un ejercicio de diálogo para ver la traducción de las frases que has acertado.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos esenciales del francés en presente',
     'verbs-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
@@ -1262,12 +1262,12 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Repasa la tabla de presente (afirmativa y negativa) con audio y practica después con los cinco ejercicios integrados.',
     'phonetics-section.title': 'Fonética',
-    'phonetics-section.summary': 'Sonidos esenciales del francés y letras finales mudas',
+    'phonetics-section.summary': 'Sonidos del francés, reglas de lectura y h muda',
     'phonetics-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
     'phonetics-section.step1':
-      'Abre «Fonética» y elige un sonido o una regla de lectura (OU [u], AU / EAU [o], U [y], OI [wa] o las letras finales mudas).',
+      'Elige un sonido o una regla de lectura. Compara pares de palabras a velocidad normal o reducida, o lee con otra persona los cinco textos y diálogos breves que hay debajo de las lecciones.',
     'phonetics-section.step2':
-      'Escucha los ejemplos, los pares mínimos y las frases de práctica, y practica después con los tres ejercicios integrados.',
+      'Las reglas y las pistas de los ejercicios aparecen en el idioma que has elegido en «Idioma de las traducciones». Acierta para ver el significado de la palabra o expresión en francés.',
     title: 'Guía',
     intro:
       'Cómo funciona la aplicación, en pocos minutos. Cada sección de abajo tiene un enlace que la abre.',
@@ -1566,7 +1566,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Abra «Vocabulário» e escolha um tema (apresentações, cumprimentos e cortesia, fazer compras, comprar roupa, museu e cinema, encomendas e entregas, farmácia, café ou feira de velharias).',
     'everyday-french.step2':
-      'Vire qualquer cartão de vocabulário com o ícone do olho para verificar a tradução, leia as expressões e os diálogos com áudio e pratique depois com os três exercícios integrados.',
+      'Vire um cartão para ver a tradução. As definições e as pistas aparecem no idioma escolhido em «Idioma das traduções». Verifique as respostas num exercício de diálogo para ver a tradução das falas que acertou.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos essenciais do francês no presente',
     'verbs-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
@@ -1575,12 +1575,12 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Consulte a tabela do presente (afirmativa e negativa) com áudio e pratique depois com os cinco exercícios integrados.',
     'phonetics-section.title': 'Fonética',
-    'phonetics-section.summary': 'Sons essenciais do francês e letras finais mudas',
+    'phonetics-section.summary': 'Sons do francês, regras de leitura e o h mudo',
     'phonetics-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
     'phonetics-section.step1':
-      'Abra «Fonética» e escolha um som ou uma regra de leitura (OU [u], AU / EAU [o], U [y], OI [wa] ou as letras finais mudas).',
+      'Escolha um som ou uma regra de leitura. Compare pares de palavras à velocidade normal ou reduzida, ou leia com outra pessoa os cinco textos e diálogos curtos abaixo das lições.',
     'phonetics-section.step2':
-      'Ouça os exemplos, os pares mínimos e as frases de prática e pratique depois com os três exercícios integrados.',
+      'As regras e as pistas dos exercícios aparecem no idioma escolhido em «Idioma das traduções». Responda corretamente para ver o significado da palavra ou expressão em francês.',
     title: 'Guia',
     intro:
       'Como funciona a aplicação, em poucos minutos. Cada secção abaixo tem uma ligação que a abre.',
@@ -1879,7 +1879,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Apri «Lessico» e scegli un tema (presentazioni, saluti e cortesia, fare la spesa, comprare vestiti, museo e cinema, ordini e consegne, farmacia, bar o mercatino delle pulci).',
     'everyday-french.step2':
-      'Gira qualsiasi scheda di vocabolario con l’icona dell’occhio per controllarne la traduzione, leggi le espressioni e i dialoghi con l’audio, poi esercitati con i tre esercizi integrati.',
+      'Gira una scheda per vedere la traduzione. Le definizioni e i suggerimenti appaiono nella lingua scelta in «Lingua delle traduzioni». Controlla le risposte in un esercizio di dialogo per vedere la traduzione delle battute corrette.',
     'verbs-section.title': 'Verbi',
     'verbs-section.summary': 'I verbi fondamentali del francese al presente',
     'verbs-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
@@ -1888,12 +1888,12 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Ripassa la tabella del presente (affermativa e negativa) con l’audio, poi esercitati con i cinque esercizi integrati.',
     'phonetics-section.title': 'Fonetica',
-    'phonetics-section.summary': 'I suoni fondamentali del francese e le lettere finali mute',
+    'phonetics-section.summary': 'Suoni del francese, regole di lettura e h muta',
     'phonetics-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
     'phonetics-section.step1':
-      'Apri «Fonetica» e scegli un suono o una regola di lettura (OU [u], AU / EAU [o], U [y], OI [wa] o le lettere finali mute).',
+      'Scegli un suono o una regola di lettura. Confronta le coppie di parole a velocità normale o ridotta oppure leggi insieme a un’altra persona i cinque brevi testi e dialoghi sotto le lezioni.',
     'phonetics-section.step2':
-      'Ascolta gli esempi, le coppie minime e le frasi di pratica, poi esercitati con i tre esercizi integrati.',
+      'Le regole e i suggerimenti degli esercizi appaiono nella lingua scelta in «Lingua delle traduzioni». Rispondi correttamente per vedere il significato della parola o dell’espressione in francese.',
     title: 'Guida',
     intro: 'Come funziona l’app, in pochi minuti. Ogni sezione qui sotto ha un link che la apre.',
     quickStart: 'Per iniziare',

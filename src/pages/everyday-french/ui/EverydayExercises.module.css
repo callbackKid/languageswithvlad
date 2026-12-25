@@ -57,8 +57,16 @@
 .line-num {
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--ink);
   min-width: 20px;
+}
+
+.translation {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
 }
 
 .line-text {

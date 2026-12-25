@@ -1,14 +1,17 @@
-import { type FC, useState } from 'react';
+import { type FC, Fragment, useState } from 'react';
 
-import { useTranslation } from '@/shared/i18n';
-import { stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
+import { useTranslationLanguage } from '@/shared/config';
+import { translator, useTranslation } from '@/shared/i18n';
+import { speak, stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
 import { phoneticsText } from '../i18n/phonetics';
-import type { PhoneticsLesson, WordHighlight } from '../model/types';
+import { spokenExample } from '../model/pronunciation';
+import type { MinimalPair, PhoneticsLesson, WordHighlight } from '../model/types';
 import styles from './Phonetics.module.css';
 import PhoneticsQuizExercise, { type PhoneticsQuizQuestion } from './PhoneticsQuizExercise';
+import RuleText from './RuleText';
 
 type ExerciseMode = 'listen' | 'odd-one-out' | 'classify';
 
@@ -26,6 +29,42 @@ const HighlightedWord: FC<HighlightedWordProps> = ({ highlight }) => (
   </span>
 );
 
+const PairCard: FC<{ pair: MinimalPair }> = ({ pair }) => {
+  const { t } = useTranslation(phoneticsText);
+  const hasVoice = useVoiceAvailability();
+
+  const comparison = pair.comparison ?? `${pair.first.word}. ${pair.second.word}.`;
+
+  return (
+    <li className={styles['pair-card']}>
+      {[pair.first, pair.second].map((item, index) => (
+        <Fragment key={item.word}>
+          {index === 1 && (
+            <span className={styles['pair-vs']} aria-hidden="true">
+              ≠
+            </span>
+          )}
+          <div className={styles['pair-side']}>
+            <div className={styles['example-word']}>
+              <span className={styles['word-text']} lang="fr">
+                {item.word}
+              </span>
+              <span className={styles.ipa}>{item.ipa}</span>
+            </div>
+            <Speak text={spokenExample(item.word)} language="fr" />
+          </div>
+        </Fragment>
+      ))}
+      {hasVoice('fr') && (
+        <div className={styles.compare}>
+          <Button onClick={() => speak(comparison, 'fr', 'normal')}>{t('compareSounds')}</Button>
+          <Button onClick={() => speak(comparison, 'fr', 'slow')}>{t('slowReplay')}</Button>
+        </div>
+      )}
+    </li>
+  );
+};
+
 type PhoneticsDetailProps = {
   lesson: PhoneticsLesson;
 };
@@ -33,6 +72,9 @@ type PhoneticsDetailProps = {
 const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
   const { t } = useTranslation(phoneticsText);
   const hasVoice = useVoiceAvailability();
+  const language = useTranslationLanguage()('fr');
+
+  const instructions = translator(phoneticsText, language);
 
   const canHearFrench = hasVoice('fr');
 
@@ -56,7 +98,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
     return (
       <PhoneticsQuizExercise
         title={`${t('listenTitle')} — ${lesson.title}`}
-        hint={t('listenHint')}
+        hint={instructions.t('listenHint')}
         questions={questions}
         onClose={closeExercise}
       />
@@ -75,7 +117,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
     return (
       <PhoneticsQuizExercise
         title={`${t('oddOneOutTitle')} — ${lesson.title}`}
-        hint={t('oddOneOutHint')}
+        hint={instructions.t('oddOneOutHint')}
         questions={questions}
         onClose={closeExercise}
       />
@@ -99,7 +141,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
     return (
       <PhoneticsQuizExercise
         title={`${t('classifyTitle')} — ${lesson.title}`}
-        hint={t(lesson.classifyHintKey)}
+        hint={instructions.t(lesson.classifyHintKey)}
         questions={questions}
         onClose={closeExercise}
       />
@@ -112,9 +154,11 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         <p className={styles.eyebrow}>{lesson.eyebrow}</p>
         <div className={styles['intro-title']}>
           <h2 id="phonetics-lesson-title">{lesson.title}</h2>
-          <Speak text={lesson.modelWord} language="fr" />
+          <Speak text={spokenExample(lesson.modelWord)} language="fr" />
         </div>
-        <p>{lesson.summary}</p>
+        <p>
+          <RuleText rule={lesson.summary} language={language} />
+        </p>
       </header>
 
       <section aria-labelledby="phonetics-rules">
@@ -127,9 +171,11 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
               </span>
             ))}
           </div>
-          <ul className={styles.rules} lang="fr">
+          <ul className={styles.rules}>
             {lesson.rules.map((rule) => (
-              <li key={rule}>{rule}</li>
+              <li key={rule.fr}>
+                <RuleText rule={rule} language={language} />
+              </li>
             ))}
           </ul>
         </div>
@@ -144,7 +190,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
                 <HighlightedWord highlight={example.highlight} />
                 <span className={styles.ipa}>{example.ipa}</span>
               </div>
-              <Speak text={example.word} language="fr" />
+              <Speak text={spokenExample(example.word)} language="fr" />
             </li>
           ))}
         </ul>
@@ -154,29 +200,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         <h3 id="phonetics-pairs">{t('minimalPairsHeading')}</h3>
         <ul className={styles.pairs}>
           {lesson.minimalPairs.map((pair) => (
-            <li key={`${pair.first.word}-${pair.second.word}`} className={styles['pair-card']}>
-              <div className={styles['pair-side']}>
-                <div className={styles['example-word']}>
-                  <span className={styles['word-text']} lang="fr">
-                    {pair.first.word}
-                  </span>
-                  <span className={styles.ipa}>{pair.first.ipa}</span>
-                </div>
-                <Speak text={pair.first.word} language="fr" />
-              </div>
-              <span className={styles['pair-vs']} aria-hidden="true">
-                ≠
-              </span>
-              <div className={styles['pair-side']}>
-                <div className={styles['example-word']}>
-                  <span className={styles['word-text']} lang="fr">
-                    {pair.second.word}
-                  </span>
-                  <span className={styles.ipa}>{pair.second.ipa}</span>
-                </div>
-                <Speak text={pair.second.word} language="fr" />
-              </div>
-            </li>
+            <PairCard key={`${pair.first.word}-${pair.second.word}`} pair={pair} />
           ))}
         </ul>
       </section>
@@ -203,7 +227,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
               onClick={() => setExercise('listen')}
             >
               <strong>{t('listenTitle')}</strong>
-              <span>{t('listenHint')}</span>
+              <span lang={language}>{instructions.t('listenHint')}</span>
             </Button>
           )}
           <Button
@@ -212,7 +236,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
             onClick={() => setExercise('odd-one-out')}
           >
             <strong>{t('oddOneOutTitle')}</strong>
-            <span>{t('oddOneOutHint')}</span>
+            <span lang={language}>{instructions.t('oddOneOutHint')}</span>
           </Button>
           <Button
             variant="unstyled"
@@ -220,7 +244,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
             onClick={() => setExercise('classify')}
           >
             <strong>{t('classifyTitle')}</strong>
-            <span>{t(lesson.classifyHintKey)}</span>
+            <span lang={language}>{instructions.t(lesson.classifyHintKey)}</span>
           </Button>
         </div>
       </section>

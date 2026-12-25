@@ -8,7 +8,13 @@ const LANGUAGES = ['en', 'ru', 'fr', 'de', 'es', 'pt', 'it'] as const;
 const VIRTUAL_MODULE = 'virtual:interface-catalogs';
 const RESOLVED_MODULE = '\0' + VIRTUAL_MODULE;
 // These routes already have their own bundles. Their catalogs should stay with them.
-const DEFERRED_CATALOGS = new Set(['pages/news/i18n/news.ts', 'pages/tutorial/i18n/tutorial.ts']);
+const DEFERRED_CATALOGS = new Set([
+  'pages/news/i18n/news.ts',
+  'pages/tutorial/i18n/tutorial.ts',
+  // Exercise instructions also need the student's translation language, even when the UI differs.
+  'pages/phonetics/i18n/phonetics.ts',
+  'pages/everyday-french/i18n/everydayFrench.ts',
+]);
 
 type Dictionary = Record<string, string | Record<string, string>>;
 type Catalog = Record<string, Dictionary>;

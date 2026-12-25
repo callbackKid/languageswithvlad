@@ -197,8 +197,12 @@ const watch = (utterance: SpeechSynthesisUtterance, language: UiLanguage) => {
   });
 };
 
-// The text as an utterance in the language's voice at the speed from Settings; null when empty.
-const utteranceFor = (text: string, language: UiLanguage): SpeechSynthesisUtterance | null => {
+// Slow replay can override the default speed for one utterance.
+const utteranceFor = (
+  text: string,
+  language: UiLanguage,
+  speed = getSettings().speechSpeed
+): SpeechSynthesisUtterance | null => {
   if (!hasBrowserSpeech) {
     return null;
   }
@@ -211,7 +215,7 @@ const utteranceFor = (text: string, language: UiLanguage): SpeechSynthesisUttera
 
   const utterance = new SpeechSynthesisUtterance(spoken);
   utterance.lang = LOCALES[language];
-  utterance.rate = RATES[getSettings().speechSpeed];
+  utterance.rate = RATES[speed];
   const voice = voiceFor(language);
 
   if (voice) {
@@ -469,8 +473,8 @@ const playAudioUrl = (url: string, token: number): Promise<void> => {
   });
 };
 
-const speakWithBrowser = (text: string, language: UiLanguage) => {
-  const utterance = utteranceFor(text, language);
+const speakWithBrowser = (text: string, language: UiLanguage, speed: SpeechSpeed) => {
+  const utterance = utteranceFor(text, language, speed);
 
   if (!utterance) {
     return;
@@ -484,7 +488,11 @@ const speakWithBrowser = (text: string, language: UiLanguage) => {
 };
 
 // Reads text aloud via server TTS when configured (with browser voice fallback when offline).
-export const speak = (text: string, language: UiLanguage = 'fr') => {
+export const speak = (
+  text: string,
+  language: UiLanguage = 'fr',
+  speed = getSettings().speechSpeed
+) => {
   const spoken = forSpeech(text);
 
   if (!spoken) {
@@ -492,12 +500,11 @@ export const speak = (text: string, language: UiLanguage = 'fr') => {
   }
 
   if (!serverSpeech || !hasAudioElement) {
-    speakWithBrowser(text, language);
+    speakWithBrowser(text, language, speed);
 
     return;
   }
 
-  const speed = getSettings().speechSpeed;
   const token = ++playbackToken;
   stopAudioElement();
 
@@ -532,7 +539,7 @@ export const speak = (text: string, language: UiLanguage = 'fr') => {
         return;
       }
 
-      speakWithBrowser(text, language);
+      speakWithBrowser(text, language, speed);
     });
 };
 

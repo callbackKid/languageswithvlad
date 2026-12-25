@@ -149,6 +149,9 @@ Vitest with React Testing Library (`@testing-library/react`, `@testing-library/u
 
 ### 4. End-to-end tests with Playwright
 
+- Check French Phonetics and Vocabulary with different interface and translation languages. Verify the language of the rules and hints, meanings after correct answers only, and reset on the next question. Include a dialogue with multiple gaps on one line.
+- Compare normal and slow playback of « goût » and « peau / peu » on a device with French voices, with and without server speech. Check that slow replay leaves the saved speed unchanged.
+
 - Cover optional browser error reporting in a production build. With no DSN, expect no SDK request. With a dummy DSN, intercept the envelope locally and check that only built asset positions and fixed categories describe the error. Include a private message and a document URL to check redaction. Blocking the SDK must leave retry controls usable.
 
 The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most of the work (a test lesson, mocked `/api/*`); turn the main flows into `@playwright/test` tests that pass or fail.

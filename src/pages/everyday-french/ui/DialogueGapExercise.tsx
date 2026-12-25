@@ -1,6 +1,7 @@
 import { type FC, Fragment, useState } from 'react';
 
-import { common, exercises, useTranslation } from '@/shared/i18n';
+import { useTranslationLanguage } from '@/shared/config';
+import { common, exercises, translator, useTranslation } from '@/shared/i18n';
 import { shuffle } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
@@ -32,6 +33,10 @@ const buildWordChoices = (dialogue: EverydayGapDialogue | undefined): WordChoice
 
 const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialogues, onClose }) => {
   const { t } = useTranslation(everydayFrenchText);
+  const translationLanguage = useTranslationLanguage()('fr');
+
+  const instructions = translator(everydayFrenchText, translationLanguage);
+
   const exerciseText = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [roundIndex, setRoundIndex] = useState(0);
@@ -164,7 +169,9 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
           {t('progress', { current: roundIndex + 1, total: dialogues.length })}
         </span>
       </ExerciseHead>
-      <p className="hint">{t('gapHint')}</p>
+      <p className="hint" lang={translationLanguage}>
+        {instructions.t('gapHint')}
+      </p>
       <h3 className={styles['dialogue-title']} lang="fr">
         {current.title}
       </h3>
@@ -196,6 +203,14 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
       <dl className={styles['gap-dialogue']} lang="fr">
         {current.turns.map((turn, turnIndex) => {
           const fullLine = formatCompleteTurn(turn);
+          const isCorrect =
+            results !== null &&
+            turn.answers.length > 0 &&
+            turn.answers.every((_answer, index) => {
+              const blank = blankIndexMap.get(`${turnIndex}:${index}`);
+
+              return blank !== undefined && results[blank.globalIndex] === true;
+            });
 
           return (
             <div key={`${turnIndex}-${turn.who}`} className={styles['gap-turn']}>
@@ -247,6 +262,11 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
                       </Fragment>
                     );
                   })}
+                  {isCorrect && (
+                    <span className={styles.translation} lang={translationLanguage}>
+                      {turn.translation[translationLanguage]}
+                    </span>
+                  )}
                 </p>
                 {results !== null && <Speak text={fullLine} language="fr" />}
               </dd>

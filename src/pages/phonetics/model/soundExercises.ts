@@ -5,6 +5,7 @@ import type {
   MinimalPair,
   OddOneOutQuestion,
   PhoneticsExample,
+  Pronunciation,
 } from './types';
 
 export const example = (
@@ -31,13 +32,13 @@ export const pair = (
 export const listen = (
   options: ListenQuestion['options'],
   answerIndex: ListenQuestion['answerIndex'],
-  explanation: string
+  explanation: Pronunciation
 ): ListenQuestion => ({ audioWord: options[answerIndex], options, answerIndex, explanation });
 
 export const odd = (
   options: OddOneOutQuestion['options'],
   answerIndex: OddOneOutQuestion['answerIndex'],
-  explanation: string
+  explanation: Pronunciation
 ): OddOneOutQuestion => ({ options, answerIndex, explanation });
 
 export const soundQuiz = <const Sounds extends readonly string[]>(...sounds: Sounds) => {
@@ -48,6 +49,6 @@ export const soundQuiz = <const Sounds extends readonly string[]>(...sounds: Sou
     highlight: item.highlight,
     options,
     answerIndex: sounds.indexOf(sound),
-    explanation: `« ${item.word} » ${item.ipa} : « ${item.highlight.focus} » se prononce ${sound}.`,
+    explanation: { kind: 'sound', letters: item.highlight.focus, ipa: item.ipa, sound },
   });
 };
