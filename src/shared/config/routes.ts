@@ -64,7 +64,15 @@ const VERB_SLUGS: readonly string[] = [
 ];
 
 // Keep in step with FRENCH_PHONETICS in src/pages/phonetics/model/frenchPhonetics.ts.
-const PHONETICS_SLUGS: readonly string[] = ['ou', 'au', 'u', 'oi', 'silent-final-letters', 'ei-ai'];
+const PHONETICS_SLUGS: readonly string[] = [
+  'ou',
+  'au',
+  'u',
+  'oi',
+  'silent-final-letters',
+  'ei-ai',
+  'eu-eau',
+];
 
 // Every page of the app, in menu order. Their names are translated: app.ts, "section.<id>".
 export const SECTIONS: {
