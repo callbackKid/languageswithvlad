@@ -51,6 +51,24 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Seven new French phonetics lessons cover EI and AI, EU and EAU, short words like de and des, the endings -ez, -é and -er, and the sounds of S, Z, G and C. Each lesson includes audio and three exercises.',
+          ru: 'На семи новых уроках французской фонетики вы узнаете, как читаются сочетания EI и AI, EU и EAU, короткие слова вроде «de» и «des», окончания -ez, -é и -er и буквы S, Z, G и C. В каждом уроке есть примеры с озвучкой и три упражнения.',
+          fr: 'Sept nouvelles leçons de phonétique française vous apprennent à prononcer les graphies EI et AI, EU et EAU, les petits mots comme « de » et « des », les terminaisons -ez, -é et -er et les lettres S, Z, G et C. Chaque leçon comprend des exemples audio et trois exercices.',
+          de: 'In sieben neuen Lektionen zur französischen Aussprache lernst du, wie man EI und AI, EU und EAU, kurze Wörter wie „de“ und „des“, die Endungen -ez, -é und -er sowie die Buchstaben S, Z, G und C ausspricht. Jede Lektion enthält Hörbeispiele und drei Übungen.',
+          es: 'En siete nuevas lecciones de fonética francesa aprenderás cómo se pronuncian EI y AI, EU y EAU, palabras cortas como «de» y «des», las terminaciones -ez, -é y -er y las letras S, Z, G y C. Cada lección incluye ejemplos de audio y tres ejercicios.',
+          pt: 'Em sete novas lições de fonética francesa, vai aprender como se pronunciam EI e AI, EU e EAU, palavras curtas como «de» e «des», as terminações -ez, -é e -er e as letras S, Z, G e C. Cada lição inclui exemplos em áudio e três exercícios.',
+          it: 'In sette nuove lezioni di fonetica francese imparerai come si pronunciano EI e AI, EU e EAU, parole brevi come «de» e «des», le terminazioni -ez, -é e -er e le lettere S, Z, G e C. Ogni lezione include esempi audio e tre esercizi.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-24',
+    items: [
+      {
         kind: 'fixed',
         text: {
           en: 'Fixed several speech, exercise and accessibility details: rapid taps on 🔊 keep the high-quality voice, verb matching no longer reads slashes aloud, Flashcards no longer steals Space from buttons or reads hidden answers to screen readers, Vocabulary topics load on demand, and Stats counts only languages you study.',

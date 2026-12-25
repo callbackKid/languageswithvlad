@@ -1,6 +1,7 @@
 import { EI_AI } from './eiAi';
 import { EU_EAU } from './euEau';
 import { FINAL_E } from './finalE';
+import { LETTER_C } from './letterC';
 import { LETTER_G } from './letterG';
 import { SHORT_WORDS } from './shortWords';
 import { S_Z } from './sZ';
@@ -837,6 +838,7 @@ export const FRENCH_PHONETICS: readonly PhoneticsLesson[] = [
   FINAL_E,
   S_Z,
   LETTER_G,
+  LETTER_C,
 ];
 
 export const phoneticsBySlug = (slug: string): PhoneticsLesson | undefined =>
