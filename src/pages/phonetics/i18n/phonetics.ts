@@ -7,7 +7,7 @@ export const phoneticsText = defineMessages({
     compareSounds: 'Listen to both words',
     readingTitle: 'Read aloud together',
     readingHint:
-      'Read the short text, then take turns in the dialogue. Listen and repeat each line, paying attention to the highlighted sounds.',
+      'Read the short text, then take turns in the dialogue. Listen and repeat each line, and switch on sound colours whenever you want help reading.',
     hearReading: 'Listen to the whole passage',
     showMeaning: 'Show translation',
     soundRule: 'In {word}, {letters} sounds like {sound}.',
@@ -18,9 +18,6 @@ export const phoneticsText = defineMessages({
     noLiaisonRule: 'With aspirated H, keep the words separate. There is no [z] in {word}.',
     silentHint: 'Listen for the start of the phrase. Does les link to the next word with [z]?',
     intro: 'Core French sounds and reading rules with audio, minimal pairs and exercises.',
-    soundColours: 'Colour-code sounds',
-    soundColoursHint:
-      'Match the colours in the word and its pronunciation. Crossed-out letters are silent.',
     spellingsHeading: 'Spellings & rules',
     examplesHeading: 'Examples to listen to',
     minimalPairsHeading: 'Don’t confuse',
@@ -45,7 +42,7 @@ export const phoneticsText = defineMessages({
     compareSounds: 'Прослушать оба слова',
     readingTitle: 'Читаем вслух вместе',
     readingHint:
-      'Прочитайте короткий текст, затем разыграйте диалог по ролям. Слушайте и повторяйте каждую реплику, обращая внимание на выделенные звуки.',
+      'Прочитайте короткий текст, затем разыграйте диалог по ролям. Слушайте и повторяйте каждую реплику, а когда нужна подсказка при чтении, включите цветовую подсветку звуков.',
     hearReading: 'Прослушать весь отрывок',
     showMeaning: 'Показать перевод',
     soundRule: 'В «{word}» «{letters}» читается как {sound}.',
@@ -58,9 +55,6 @@ export const phoneticsText = defineMessages({
       'Прислушайтесь к началу фразы. Связывает ли звук [z] артикль les со следующим словом?',
     intro:
       'Основные звуки и правила чтения французского языка с озвучкой, минимальными парами и упражнениями.',
-    soundColours: 'Выделять звуки цветом',
-    soundColoursHint:
-      'Сопоставьте цвета в слове и его транскрипции. Зачёркнутые буквы не произносятся.',
     spellingsHeading: 'Написание и правила',
     examplesHeading: 'Примеры для прослушивания',
     minimalPairsHeading: 'Не путайте',
@@ -85,7 +79,7 @@ export const phoneticsText = defineMessages({
     compareSounds: 'Écouter les deux mots',
     readingTitle: 'Lire ensemble à voix haute',
     readingHint:
-      'Lisez le petit texte, puis lisez le dialogue à tour de rôle. Écoutez et répétez chaque réplique en faisant attention aux sons surlignés.',
+      'Lisez le petit texte, puis lisez le dialogue à tour de rôle. Écoutez et répétez chaque réplique, et activez les couleurs des sons si vous voulez une aide à la lecture.',
     hearReading: 'Écouter tout le passage',
     showMeaning: 'Afficher la traduction',
     soundRule: 'Dans « {word} », on prononce « {letters} » {sound}.',
@@ -100,9 +94,6 @@ export const phoneticsText = defineMessages({
       'Écoutez le début de la phrase. Entendez-vous un [z] de liaison entre les et le mot suivant ?',
     intro:
       'Les sons essentiels et les règles de lecture du français avec l’audio, des paires minimales et des exercices.',
-    soundColours: 'Colorer les sons',
-    soundColoursHint:
-      'Repérez les mêmes couleurs dans le mot et sa transcription. Les lettres barrées ne se prononcent pas.',
     spellingsHeading: 'Graphies et règles',
     examplesHeading: 'Exemples à écouter',
     minimalPairsHeading: 'À ne pas confondre',
@@ -127,7 +118,7 @@ export const phoneticsText = defineMessages({
     compareSounds: 'Beide Wörter anhören',
     readingTitle: 'Gemeinsam vorlesen',
     readingHint:
-      'Lies den kurzen Text und lest dann den Dialog mit verteilten Rollen. Hör dir jede Zeile an und sprich sie nach. Achte auf die markierten Laute.',
+      'Lies den kurzen Text und lest dann den Dialog mit verteilten Rollen. Hör dir jede Zeile an und sprich sie nach. Schalte die Lautfarben ein, wenn du Hilfe beim Lesen möchtest.',
     hearReading: 'Den ganzen Abschnitt anhören',
     showMeaning: 'Übersetzung anzeigen',
     soundRule: 'In „{word}“ sprichst du „{letters}“ als {sound} aus.',
@@ -139,9 +130,6 @@ export const phoneticsText = defineMessages({
       'Sprich die Wörter vor einem angehauchten h getrennt. In „{word}“ hörst du kein [z].',
     silentHint: 'Hör auf den Anfang. Verbindet ein [z] den Artikel les mit dem nächsten Wort?',
     intro: 'Wichtige französische Laute und Leseregeln mit Audio, Minimalpaaren und Übungen.',
-    soundColours: 'Laute farbig markieren',
-    soundColoursHint:
-      'Vergleiche die Farben im Wort und in der Lautschrift. Durchgestrichene Buchstaben sind stumm.',
     spellingsHeading: 'Schreibweisen & Regeln',
     examplesHeading: 'Beispiele zum Anhören',
     minimalPairsHeading: 'Nicht verwechseln',
@@ -168,7 +156,7 @@ export const phoneticsText = defineMessages({
     compareSounds: 'Escuchar las dos palabras',
     readingTitle: 'Leer juntos en voz alta',
     readingHint:
-      'Lee el texto breve y luego lee el diálogo por turnos con otra persona. Escucha y repite cada frase prestando atención a los sonidos destacados.',
+      'Lee el texto breve y luego lee el diálogo por turnos con otra persona. Escucha y repite cada frase y activa los colores de los sonidos cuando necesites ayuda para leer.',
     hearReading: 'Escuchar el fragmento completo',
     showMeaning: 'Mostrar traducción',
     soundRule: 'En «{word}», «{letters}» se pronuncia {sound}.',
@@ -181,9 +169,6 @@ export const phoneticsText = defineMessages({
       'Escucha el principio de la frase. ¿Se enlaza les con la palabra siguiente mediante una [z]?',
     intro:
       'Sonidos esenciales y reglas de lectura del francés con audio, pares mínimos y ejercicios.',
-    soundColours: 'Marcar los sonidos con colores',
-    soundColoursHint:
-      'Busca los mismos colores en la palabra y en su transcripción. Las letras tachadas no se pronuncian.',
     spellingsHeading: 'Grafías y reglas',
     examplesHeading: 'Ejemplos para escuchar',
     minimalPairsHeading: 'No confundir',
@@ -208,7 +193,7 @@ export const phoneticsText = defineMessages({
     compareSounds: 'Ouvir as duas palavras',
     readingTitle: 'Ler em conjunto em voz alta',
     readingHint:
-      'Leia o texto curto e depois leia o diálogo à vez com outra pessoa. Ouça e repita cada frase, prestando atenção aos sons destacados.',
+      'Leia o texto curto e depois leia o diálogo à vez com outra pessoa. Ouça e repita cada frase e ative as cores dos sons sempre que quiser ajuda na leitura.',
     hearReading: 'Ouvir todo o excerto',
     showMeaning: 'Mostrar tradução',
     soundRule: 'Em «{word}», «{letters}» lê-se {sound}.',
@@ -219,9 +204,6 @@ export const phoneticsText = defineMessages({
     noLiaisonRule: 'Antes de um h aspirado, separe as palavras. Em «{word}» não se ouve [z].',
     silentHint: 'Ouça o início da frase. Ouve um [z] a ligar les à palavra seguinte?',
     intro: 'Sons essenciais e regras de leitura do francês com áudio, pares mínimos e exercícios.',
-    soundColours: 'Destacar os sons com cores',
-    soundColoursHint:
-      'Identifique as mesmas cores na palavra e na transcrição. As letras riscadas não se pronunciam.',
     spellingsHeading: 'Grafias e regras',
     examplesHeading: 'Exemplos para ouvir',
     minimalPairsHeading: 'Não confundir',
@@ -246,7 +228,7 @@ export const phoneticsText = defineMessages({
     compareSounds: 'Ascolta entrambe le parole',
     readingTitle: 'Leggiamo insieme ad alta voce',
     readingHint:
-      'Leggi il breve testo, poi leggi il dialogo a turno con un’altra persona. Ascolta e ripeti ogni battuta facendo attenzione ai suoni evidenziati.',
+      'Leggi il breve testo, poi leggi il dialogo a turno con un’altra persona. Ascolta e ripeti ogni battuta e attiva i colori dei suoni quando vuoi un aiuto nella lettura.',
     hearReading: 'Ascolta tutto il brano',
     showMeaning: 'Mostra la traduzione',
     soundRule: 'In «{word}» si legge «{letters}» come {sound}.',
@@ -259,9 +241,6 @@ export const phoneticsText = defineMessages({
     silentHint: 'Ascolta l’inizio della frase. Senti una [z] che lega les alla parola successiva?',
     intro:
       'Suoni fondamentali e regole di lettura del francese con audio, coppie minime ed esercizi.',
-    soundColours: 'Evidenzia i suoni con i colori',
-    soundColoursHint:
-      'Cerca gli stessi colori nella parola e nella trascrizione. Le lettere barrate non si pronunciano.',
     spellingsHeading: 'Grafie e regole',
     examplesHeading: 'Esempi da ascoltare',
     minimalPairsHeading: 'Da non confondere',

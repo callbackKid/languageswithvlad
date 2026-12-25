@@ -1,5 +1,6 @@
 import { type FC, useMemo, useState } from 'react';
 
+import { SoundMarkupBar, SoundText, useSoundColours } from '@/features/sound-markup';
 import { useTranslationLanguage } from '@/shared/config';
 import { translator, useTranslation } from '@/shared/i18n';
 import { Button } from '@/shared/ui/controls';
@@ -22,6 +23,7 @@ type EverydayLessonViewProps = {
 const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
   const { t } = useTranslation(everydayFrenchText);
   const translationOf = useTranslationLanguage();
+  const showColours = useSoundColours();
 
   const translationLanguage = translationOf('fr');
 
@@ -123,9 +125,15 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
         <h3 id={wordsId} lang="fr">
           Les mots utiles
         </h3>
+        <SoundMarkupBar />
         <ul className={styles.words}>
           {lesson.words.map((item) => (
-            <WordCard key={item.word} item={item} translationLanguage={translationLanguage} />
+            <WordCard
+              key={item.word}
+              item={item}
+              translationLanguage={translationLanguage}
+              showColours={showColours}
+            />
           ))}
         </ul>
       </section>
@@ -139,7 +147,9 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
               <ul>
                 {phrases.map((phrase) => (
                   <li key={phrase}>
-                    <span>{phrase}</span>
+                    <span>
+                      <SoundText text={phrase} enabled={showColours} />
+                    </span>
                     <Speak text={phrase} language="fr" />
                   </li>
                 ))}
@@ -160,7 +170,9 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
                   <div className={styles.turn} key={`${turnIndex}-${text}`}>
                     <dt>{who}</dt>
                     <dd className={styles['turn-line']}>
-                      <span>{text}</span>
+                      <span>
+                        <SoundText text={text} enabled={showColours} />
+                      </span>
                       <Speak text={text} language="fr" />
                     </dd>
                   </div>

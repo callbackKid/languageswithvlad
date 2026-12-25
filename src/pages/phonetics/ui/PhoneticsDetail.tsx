@@ -1,10 +1,10 @@
 import { type FC, Fragment, useState } from 'react';
 
+import { SoundMarkupBar, SoundText, useSoundColours } from '@/features/sound-markup';
 import { useTranslationLanguage } from '@/shared/config';
 import { translator, useTranslation } from '@/shared/i18n';
 import { speak, stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
-import { loadChecked, save } from '@/shared/lib/storage';
-import { Button, Checkbox } from '@/shared/ui/controls';
+import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
 import { phoneticsText } from '../i18n/phonetics';
@@ -16,11 +16,6 @@ import PronunciationWord from './PronunciationWord';
 import RuleText from './RuleText';
 
 type ExerciseMode = 'listen' | 'odd-one-out' | 'classify';
-
-const SOUND_COLOURS_KEY = 'phonetics-sound-colours';
-
-const readSoundColours = () =>
-  loadChecked(SOUND_COLOURS_KEY, (value) => (typeof value === 'boolean' ? value : null)) ?? false;
 
 const PairCard: FC<{ pair: MinimalPair; showColours: boolean }> = ({ pair, showColours }) => {
   const { t } = useTranslation(phoneticsText);
@@ -66,13 +61,9 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
 
   const canHearFrench = hasVoice('fr');
 
-  const [showColours, setShowColours] = useState(readSoundColours);
-  const [exercise, setExercise] = useState<ExerciseMode | null>(null);
+  const showColours = useSoundColours();
 
-  const changeColours = (enabled: boolean) => {
-    setShowColours(enabled);
-    save(SOUND_COLOURS_KEY, enabled);
-  };
+  const [exercise, setExercise] = useState<ExerciseMode | null>(null);
 
   const closeExercise = () => {
     stopSpeaking();
@@ -177,12 +168,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
 
       <section aria-labelledby="phonetics-examples">
         <h3 id="phonetics-examples">{t('examplesHeading')}</h3>
-        <div className={styles['colour-guide']}>
-          <Checkbox checked={showColours} onChange={changeColours}>
-            {t('soundColours')}
-          </Checkbox>
-          {showColours && <p lang={language}>{instructions.t('soundColoursHint')}</p>}
-        </div>
+        <SoundMarkupBar />
         <ul className={styles.examples}>
           {lesson.examples.map((example) => (
             <li key={example.word} className={styles['example-card']}>
@@ -216,7 +202,9 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         <ul className={styles.sentences}>
           {lesson.sentences.map((sentence) => (
             <li key={sentence} className={styles['sentence-row']}>
-              <span lang="fr">{sentence}</span>
+              <span lang="fr">
+                <SoundText text={sentence} enabled={showColours} />
+              </span>
               <Speak text={sentence} language="fr" />
             </li>
           ))}

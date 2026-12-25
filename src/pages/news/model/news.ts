@@ -51,6 +51,32 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Five new A1 Vocabulary topics help you take a taxi, use public transport, talk about the weather and practise conversations at the airport, at the border and at customs.',
+          ru: 'В разделе «Лексика» появилось пять новых тем уровня A1. Вы узнаете, как взять такси, пользоваться общественным транспортом и говорить о погоде, а ещё потренируетесь вести диалоги в аэропорту, на границе и на таможне.',
+          fr: 'Dans « Vocabulaire », cinq nouveaux thèmes de niveau A1 vous aident à prendre un taxi, à utiliser les transports en commun, à parler du temps et à vous entraîner à dialoguer à l’aéroport, à la frontière et à la douane.',
+          de: 'Mit fünf neuen A1-Themen im Bereich „Wortschatz“ lernst du, wie du ein Taxi nimmst, öffentliche Verkehrsmittel nutzt und über das Wetter sprichst. Außerdem übst du Gespräche am Flughafen, an der Grenze und beim Zoll.',
+          es: 'Con cinco temas nuevos de nivel A1 en «Vocabulario» aprenderás a coger un taxi, usar el transporte público y hablar del tiempo. También practicarás conversaciones en el aeropuerto, en la frontera y en la aduana.',
+          pt: 'Com cinco novos temas de nível A1 em «Vocabulário», vai aprender a apanhar um táxi, a usar os transportes públicos e a falar do tempo. Também vai praticar diálogos no aeroporto, na fronteira e na alfândega.',
+          it: 'Con cinque nuovi temi di livello A1 in «Lessico» impari a prendere un taxi, usare i mezzi pubblici e parlare del tempo. Puoi anche esercitarti con i dialoghi in aeroporto, alla frontiera e alla dogana.',
+        },
+      },
+      {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'Sound colour-coding with a compact legend and crossed-out silent letters now works across Vocabulary (words, phrases and dialogues), Phonetics sentences and Read aloud together passages, using one consistent colour per sound.',
+          ru: 'Цветовая подсветка звуков с компактной легендой и зачёркнутыми немыми буквами теперь работает в разделе «Лексика» (слова, фразы и диалоги), в предложениях раздела «Фонетика» и в текстах «Читаем вслух вместе». У каждого звука свой постоянный цвет.',
+          fr: 'Le code couleur des sons, avec sa légende compacte et les lettres muettes barrées, fonctionne désormais dans « Vocabulaire » (mots, phrases et dialogues), dans les phrases de « Phonétique » et dans les passages de « Lire ensemble à voix haute », avec une couleur fixe pour chaque son.',
+          de: 'Die farbige Lautmarkierung mit kompakter Legende und durchgestrichenen stummen Buchstaben funktioniert jetzt in „Wortschatz“ (Wörter, Sätze und Dialoge), in den Sätzen von „Aussprache“ und in den Lesetexten von „Gemeinsam vorlesen“ — mit einer festen Farbe pro Laut.',
+          es: 'El código de colores de los sonidos, con una leyenda compacta y las letras mudas tachadas, ahora funciona en «Vocabulario» (palabras, frases y diálogos), en las frases de «Fonética» y en los textos de «Leer juntos en voz alta», con un color fijo para cada sonido.',
+          pt: 'O código de cores dos sons, com uma legenda compacta e as letras mudas riscadas, funciona agora em «Vocabulário» (palavras, frases e diálogos), nas frases de «Fonética» e nos textos de «Ler em conjunto em voz alta», com uma cor fixa para cada som.',
+          it: 'Il codice a colori dei suoni, con legenda compatta e lettere mute barrate, ora funziona in «Lessico» (parole, frasi e dialoghi), nelle frasi di «Fonetica» e nei brani di «Leggiamo insieme ad alta voce», con un colore fisso per ogni suono.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['fr'],
         text: {

@@ -193,20 +193,6 @@
   color: var(--muted);
 }
 
-.colour-guide {
-  display: grid;
-  justify-items: start;
-  gap: 4px;
-  margin-bottom: 12px;
-}
-
-.colour-guide p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 0;
-}
-
 .focused {
   background: var(--soft);
   border-radius: 3px;

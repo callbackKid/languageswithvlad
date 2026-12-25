@@ -9,9 +9,9 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Real-life French topics from A0 to B2',
     'everyday-french.intro': 'This section is available when you’re studying French.',
     'everyday-french.step1':
-      'Open Vocabulary and choose a topic (introductions, greetings and politeness, groceries, clothes shopping, museum and cinema, ordering and delivery, pharmacy, café, or flea market).',
+      'Open Vocabulary and choose a topic. Start with introductions or try an A1 situation such as taking a taxi, using public transport, talking about the weather, catching a flight or going through customs.',
     'everyday-french.step2':
-      'Flip a card to see its translation. Definitions and hints use the language selected under “Translations in”. Check a dialogue exercise to see translations for lines you got right.',
+      'Flip a card to see its translation, or turn on colour coding to highlight sounds and cross out silent letters across words, phrases and dialogues. Definitions and hints use the language selected under “Translations in”. Check a dialogue exercise to see translations for lines you got right.',
     'verbs-section.title': 'Verbs',
     'verbs-section.summary': 'Core French verbs in the present tense',
     'verbs-section.intro': 'This section is available when you’re studying French.',
@@ -25,7 +25,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Choose a sound or reading rule. Compare pairs at normal or slow speed, or read the five short texts and dialogues below the lessons together.',
     'phonetics-section.step2':
-      'Rules and exercise hints use the language selected under “Translations in”. Answer correctly to see the meaning of the French word or phrase. Turn on colour coding to see which letters make each sound.',
+      'Rules and exercise hints use the language selected under “Translations in”. Answer correctly to see the meaning of the French word or phrase. Turn on colour coding to highlight sounds and cross out silent letters in examples, pairs, sentences and the reading passages.',
     title: 'Tutorial',
     intro: 'How the app works, in a few minutes. Every section below has a link that opens it.',
     quickStart: 'Quick start',
@@ -314,9 +314,9 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Темы из повседневной жизни от A0 до B2',
     'everyday-french.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'everyday-french.step1':
-      'Откройте раздел «Лексика» и выберите тему (знакомство, приветствия и вежливость, покупки продуктов, покупка одежды, музей и кино, заказы и доставка, аптека, кафе или блошиный рынок).',
+      'Откройте раздел «Лексика» и выберите тему. Начните со знакомства или попробуйте одну из ситуаций уровня A1. Например, возьмите такси, поезжайте на общественном транспорте, поговорите о погоде, сядьте на самолёт или пройдите таможенный контроль.',
     'everyday-french.step2':
-      'Переверните карточку, чтобы увидеть перевод. Определения и подсказки отображаются на языке, выбранном в настройке «Язык переводов». Проверьте ответы в упражнении с диалогом, чтобы увидеть перевод реплик, с которыми вы справились.',
+      'Переверните карточку, чтобы увидеть перевод, или включите цветовую подсветку: она выделяет звуки и зачёркивает немые буквы в словах, фразах и диалогах. Определения и подсказки отображаются на языке, выбранном в настройке «Язык переводов». Проверьте ответы в упражнении с диалогом, чтобы увидеть перевод реплик, с которыми вы справились.',
     'verbs-section.title': 'Глаголы',
     'verbs-section.summary': 'Основные французские глаголы в настоящем времени',
     'verbs-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
@@ -330,7 +330,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Выберите звук или правило чтения. Сравните звучание пар слов в обычном или замедленном темпе или прочитайте вместе пять коротких текстов и диалогов под уроками.',
     'phonetics-section.step2':
-      'Правила и подсказки к упражнениям отображаются на языке, выбранном в настройке «Язык переводов». Ответьте правильно, чтобы увидеть перевод французского слова или фразы. Включите цветовую подсветку, чтобы увидеть, какие буквы передают каждый звук.',
+      'Правила и подсказки к упражнениям отображаются на языке, выбранном в настройке «Язык переводов». Ответьте правильно, чтобы увидеть перевод французского слова или фразы. Включите цветовую подсветку, чтобы выделить звуки и зачеркнуть немые буквы в примерах, парах слов, предложениях и текстах для чтения.',
     title: 'Инструкция',
     intro:
       'Как устроено приложение — за пару минут. У каждого раздела ниже есть ссылка, чтобы его открыть.',
@@ -624,9 +624,9 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Des thèmes de la vie courante, de A0 à B2',
     'everyday-french.intro': 'Cette rubrique est disponible si vous apprenez le français.',
     'everyday-french.step1':
-      'Ouvrez « Vocabulaire » et choisissez un thème (se présenter, salutations et politesse, faire les courses, acheter des vêtements, musée et cinéma, commandes et livraisons, pharmacie, café ou marché aux puces).',
+      'Ouvrez « Vocabulaire » et choisissez un thème. Commencez par les présentations ou essayez une situation de niveau A1, comme prendre un taxi, utiliser les transports en commun, parler du temps, prendre l’avion ou passer la douane.',
     'everyday-french.step2':
-      'Retournez une carte pour voir la traduction. Les définitions et les indices s’affichent dans la langue choisie sous « Langue des traductions ». Vérifiez vos réponses dans un exercice de dialogue pour voir la traduction des répliques réussies.',
+      'Retournez une carte pour voir la traduction, ou activez le code couleur pour mettre les sons en évidence et barrer les lettres muettes dans les mots, les phrases et les dialogues. Les définitions et les indices s’affichent dans la langue choisie sous « Langue des traductions ». Vérifiez vos réponses dans un exercice de dialogue pour voir la traduction des répliques réussies.',
     'verbs-section.title': 'Verbes',
     'verbs-section.summary': 'Les verbes essentiels du français au présent',
     'verbs-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
@@ -640,7 +640,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Choisissez un son ou une règle de lecture. Comparez les paires de mots à vitesse normale ou au ralenti, ou lisez ensemble les cinq courts textes et dialogues sous les leçons.',
     'phonetics-section.step2':
-      'Les règles et les indices des exercices s’affichent dans la langue choisie sous « Langue des traductions ». Répondez correctement pour voir le sens du mot ou de l’expression en français. Activez le code couleur pour voir quelles lettres correspondent à chaque son.',
+      'Les règles et les indices des exercices s’affichent dans la langue choisie sous « Langue des traductions ». Répondez correctement pour voir le sens du mot ou de l’expression en français. Activez le code couleur pour mettre les sons en évidence et barrer les lettres muettes dans les exemples, les paires de mots, les phrases et les passages à lire.',
     title: 'Guide',
     intro:
       'Comment marche l’application, en quelques minutes. Chaque section ci-dessous a un lien pour l’ouvrir.',
@@ -938,9 +938,9 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Alltagsthemen auf Französisch von A0 bis B2',
     'everyday-french.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'everyday-french.step1':
-      'Öffne „Wortschatz“ und wähle ein Thema (Vorstellen, Begrüßungen und Höflichkeit, Einkaufen, Kleidung kaufen, Museum und Kino, Bestellen und Liefern, Apotheke, Café oder Flohmarkt).',
+      'Öffne „Wortschatz“ und wähle ein Thema. Fang mit dem Vorstellen an oder probiere eine Alltagssituation auf A1-Niveau aus. Nimm zum Beispiel ein Taxi, fahr mit Bus und Bahn, sprich über das Wetter, steig ins Flugzeug oder geh durch den Zoll.',
     'everyday-french.step2':
-      'Dreh eine Karte um, um die Übersetzung zu sehen. Definitionen und Hinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Prüfe deine Antworten in einer Dialogübung. Für jede richtige Zeile siehst du die Übersetzung.',
+      'Dreh eine Karte um, um die Übersetzung zu sehen, oder schalte die farbige Markierung ein: Sie hebt in Wörtern, Sätzen und Dialogen die Laute hervor und streicht stumme Buchstaben durch. Definitionen und Hinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Prüfe deine Antworten in einer Dialogübung. Für jede richtige Zeile siehst du die Übersetzung.',
     'verbs-section.title': 'Verben',
     'verbs-section.summary': 'Wichtige französische Verben im Präsens',
     'verbs-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
@@ -954,7 +954,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Wähle einen Laut oder eine Leseregel. Vergleiche Wortpaare in normalem oder langsamem Tempo oder lest gemeinsam die fünf kurzen Texte und Dialoge unter den Lektionen.',
     'phonetics-section.step2':
-      'Regeln und Übungshinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Bei einer richtigen Antwort siehst du, was das französische Wort oder der Ausdruck bedeutet. Schalte die farbige Markierung ein, um zu sehen, welche Buchstaben zu welchem Laut gehören.',
+      'Regeln und Übungshinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Bei einer richtigen Antwort siehst du, was das französische Wort oder der Ausdruck bedeutet. Schalte die farbige Markierung ein, um in Beispielen, Wortpaaren, Sätzen und den Lesetexten Laute hervorzuheben und stumme Buchstaben durchzustreichen.',
     title: 'Anleitung',
     intro:
       'So funktioniert die App, in ein paar Minuten. Jeder Bereich unten hat einen Link, der ihn öffnet.',
@@ -1251,9 +1251,9 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Temas de la vida cotidiana de A0 a B2',
     'everyday-french.intro': 'Esta sección está disponible si estás aprendiendo francés.',
     'everyday-french.step1':
-      'Abre «Vocabulario» y elige un tema (presentaciones, saludos y cortesía, hacer la compra, comprar ropa, museo y cine, pedidos y entregas, farmacia, cafetería o mercadillo).',
+      'Abre «Vocabulario» y elige un tema. Empieza por las presentaciones o prueba una situación de nivel A1, como coger un taxi, usar el transporte público, hablar del tiempo, coger un avión o pasar por la aduana.',
     'everyday-french.step2':
-      'Dale la vuelta a una tarjeta para ver la traducción. Las definiciones y las pistas aparecen en el idioma que has elegido en «Idioma de las traducciones». Comprueba tus respuestas en un ejercicio de diálogo para ver la traducción de las frases que has acertado.',
+      'Dale la vuelta a una tarjeta para ver la traducción, o activa el código de colores para resaltar los sonidos y tachar las letras mudas en palabras, frases y diálogos. Las definiciones y las pistas aparecen en el idioma que has elegido en «Idioma de las traducciones». Comprueba tus respuestas en un ejercicio de diálogo para ver la traducción de las frases que has acertado.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos esenciales del francés en presente',
     'verbs-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
@@ -1267,7 +1267,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Elige un sonido o una regla de lectura. Compara pares de palabras a velocidad normal o reducida, o lee con otra persona los cinco textos y diálogos breves que hay debajo de las lecciones.',
     'phonetics-section.step2':
-      'Las reglas y las pistas de los ejercicios aparecen en el idioma que has elegido en «Idioma de las traducciones». Acierta para ver el significado de la palabra o expresión en francés. Activa el código de colores para ver qué letras corresponden a cada sonido.',
+      'Las reglas y las pistas de los ejercicios aparecen en el idioma que has elegido en «Idioma de las traducciones». Acierta para ver el significado de la palabra o expresión en francés. Activa el código de colores para resaltar los sonidos y tachar las letras mudas en los ejemplos, los pares de palabras, las frases y los textos de lectura.',
     title: 'Guía',
     intro:
       'Cómo funciona la aplicación, en pocos minutos. Cada sección de abajo tiene un enlace que la abre.',
@@ -1564,9 +1564,9 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Temas do dia a dia de A0 a B2',
     'everyday-french.intro': 'Esta secção está disponível se estiver a aprender francês.',
     'everyday-french.step1':
-      'Abra «Vocabulário» e escolha um tema (apresentações, cumprimentos e cortesia, fazer compras, comprar roupa, museu e cinema, encomendas e entregas, farmácia, café ou feira de velharias).',
+      'Abra «Vocabulário» e escolha um tema. Comece pelas apresentações ou experimente uma situação de nível A1, como apanhar um táxi, usar os transportes públicos, falar do tempo, apanhar um avião ou passar pela alfândega.',
     'everyday-french.step2':
-      'Vire um cartão para ver a tradução. As definições e as pistas aparecem no idioma escolhido em «Idioma das traduções». Verifique as respostas num exercício de diálogo para ver a tradução das falas que acertou.',
+      'Vire um cartão para ver a tradução, ou ative o código de cores para destacar os sons e riscar as letras mudas em palavras, frases e diálogos. As definições e as pistas aparecem no idioma escolhido em «Idioma das traduções». Verifique as respostas num exercício de diálogo para ver a tradução das falas que acertou.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos essenciais do francês no presente',
     'verbs-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
@@ -1580,7 +1580,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Escolha um som ou uma regra de leitura. Compare pares de palavras à velocidade normal ou reduzida, ou leia com outra pessoa os cinco textos e diálogos curtos abaixo das lições.',
     'phonetics-section.step2':
-      'As regras e as pistas dos exercícios aparecem no idioma escolhido em «Idioma das traduções». Responda corretamente para ver o significado da palavra ou expressão em francês. Ative o código de cores para ver que letras correspondem a cada som.',
+      'As regras e as pistas dos exercícios aparecem no idioma escolhido em «Idioma das traduções». Responda corretamente para ver o significado da palavra ou expressão em francês. Ative o código de cores para destacar os sons e riscar as letras mudas nos exemplos, nos pares de palavras, nas frases e nos textos de leitura.',
     title: 'Guia',
     intro:
       'Como funciona a aplicação, em poucos minutos. Cada secção abaixo tem uma ligação que a abre.',
@@ -1877,9 +1877,9 @@ export const tutorial = defineMessages({
     'everyday-french.summary': 'Temi di vita quotidiana da A0 a B2',
     'everyday-french.intro': 'Questa sezione è disponibile se stai studiando francese.',
     'everyday-french.step1':
-      'Apri «Lessico» e scegli un tema (presentazioni, saluti e cortesia, fare la spesa, comprare vestiti, museo e cinema, ordini e consegne, farmacia, bar o mercatino delle pulci).',
+      'Apri «Lessico» e scegli un tema. Inizia con le presentazioni o prova una situazione di livello A1, come prendere un taxi, usare i mezzi pubblici, parlare del tempo, prendere un aereo o passare la dogana.',
     'everyday-french.step2':
-      'Gira una scheda per vedere la traduzione. Le definizioni e i suggerimenti appaiono nella lingua scelta in «Lingua delle traduzioni». Controlla le risposte in un esercizio di dialogo per vedere la traduzione delle battute corrette.',
+      'Gira una scheda per vedere la traduzione oppure attiva il codice a colori per evidenziare i suoni e barrare le lettere mute in parole, frasi e dialoghi. Le definizioni e i suggerimenti appaiono nella lingua scelta in «Lingua delle traduzioni». Controlla le risposte in un esercizio di dialogo per vedere la traduzione delle battute corrette.',
     'verbs-section.title': 'Verbi',
     'verbs-section.summary': 'I verbi fondamentali del francese al presente',
     'verbs-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
@@ -1893,7 +1893,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Scegli un suono o una regola di lettura. Confronta le coppie di parole a velocità normale o ridotta oppure leggi insieme a un’altra persona i cinque brevi testi e dialoghi sotto le lezioni.',
     'phonetics-section.step2':
-      'Le regole e i suggerimenti degli esercizi appaiono nella lingua scelta in «Lingua delle traduzioni». Rispondi correttamente per vedere il significato della parola o dell’espressione in francese. Attiva il codice a colori per vedere quali lettere corrispondono a ciascun suono.',
+      'Le regole e i suggerimenti degli esercizi appaiono nella lingua scelta in «Lingua delle traduzioni». Rispondi correttamente per vedere il significato della parola o dell’espressione in francese. Attiva il codice a colori per evidenziare i suoni e barrare le lettere mute negli esempi, nelle coppie di parole, nelle frasi e nei brani di lettura.',
     title: 'Guida',
     intro: 'Come funziona l’app, in pochi minuti. Ogni sezione qui sotto ha un link che la apre.',
     quickStart: 'Per iniziare',

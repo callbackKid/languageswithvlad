@@ -88,6 +88,7 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `sameTask` / `isTaskDone` / `homeworkLeft` (`src/entities/homework/model/homework.ts`): “Mots de la leçon 1.” = “mots de la leçon 1”; `’` = `'`; “1. mots de la leçon 4” and “Devoirs : mots de la leçon 4” = “mots de la leçon 4” (Codex's copy keeps the list mark or the label); different tasks stay different; no `Devoirs:` block → `null`; 3 tasks, 1 ticked under Codex's wording → `{ left: 2, total: 3 }`.
 - [ ] `homeworkTasks` (`src/widgets/lesson-view/model/homeworkTasks.ts`): with a `Devoirs:` block → the teacher's items in order, each with the `meaning` of Codex's task that is `sameTask` with it, `''` when none is; Codex split a task in two → that task has no meaning; no block → Codex's list unchanged; no block and no Codex list → `null`.
 - [ ] `forSpeech` (`src/shared/lib/speech.ts`): “il/elle/on”, “allé(e)s”.
+- [ ] `annotateFrenchSounds` (`src/features/sound-markup/lib/frenchSounds.ts`): multi-letter sounds (`ou`, `au`/`eau`, `eu`/`œu`, `oi`, `oin`, `ai`/`ei`, `an`/`en`, `on`, `in`/`ain`/`ein`), nasal vs non-nasal vowels (`semaine`, `bonne`, `cinéma`), silent 3rd-plural `-ent` vs pronounced `-ment`/`vent`, silent `h`/`qu`/`gu`/final letters, `l’est` vs `il est`.
 - [ ] `parsePath` (`src/shared/config/routes.ts`): `/lessons/…`, an unknown address.
 - [ ] `findCall` (`src/entities/lesson/lib/call.ts`), `notionIdFrom` / `sourceUrl` (`src/entities/lesson/lib/source.ts`), `splitTranscription` / `withTranscription` (`src/entities/word/lib/transcription.ts`).
 - [ ] `sentenceAround`, `cleanSelection`, `learnedLanguage`, `cardKey`, `asLookUp`, `docLine` (`src/features/look-up-word/model/wordActions.ts`).
@@ -149,7 +150,7 @@ Vitest with React Testing Library (`@testing-library/react`, `@testing-library/u
 
 ### 4. End-to-end tests with Playwright
 
-- In Phonetics, toggle sound colours and compare beaucoup (eau [o], ou [u], silent p) with les hôtels and les héros (liaison or silent s). Check persistence on reload, unchanged quiz prompts and the original highlight when switched off.
+- In Phonetics and Vocabulary, toggle sound colours and check the colour legend, consistent per-sound colours (`ou`, `au`/`eau`, `eu`/`œu`, `oi`, `oin`, `ai`/`ei`, `an`/`en`, `on`, `in`/`ain`/`ein`) and crossed-out silent letters across Phonetics examples, pairs, sentences, Read aloud together passages and Vocabulary words, phrases and dialogues. Check persistence on reload, unchanged quiz prompts and plain text when switched off.
 - Check French Phonetics and Vocabulary with different interface and translation languages. Verify the language of the rules and hints, meanings after correct answers only, and reset on the next question. Include a dialogue with multiple gaps on one line.
 - Compare normal and slow playback of « goût » and « peau / peu » on a device with French voices, with and without server speech. Check that slow replay leaves the saved speed unchanged.
 

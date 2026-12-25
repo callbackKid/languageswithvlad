@@ -1,34 +1,37 @@
+import { SOUND_GROUP_COLOURS } from '@/features/sound-markup';
+
 import type { WordHighlight } from './types';
 
-// Contrasting sounds in a word or a pair use different colours. An empty sound is silent.
+// Align the 9 multi-letter sound groups with the shared colour legend; contrasting sounds in
+// minimal pairs keep distinct colours. An empty sound is silent.
 const COLOURS = {
-  u: 'blue',
-  o: 'red',
+  u: SOUND_GROUP_COLOURS.ou,
+  o: SOUND_GROUP_COLOURS.au,
   y: 'teal',
-  ø: 'violet',
-  œ: 'gold',
-  wa: 'violet',
+  ø: SOUND_GROUP_COLOURS.eu,
+  œ: SOUND_GROUP_COLOURS.eu,
+  wa: SOUND_GROUP_COLOURS.oi,
   s: 'green',
-  z: 'pink',
-  ɛ: 'violet',
+  z: 'violet',
+  ɛ: SOUND_GROUP_COLOURS.ai,
   i: 'gold',
   e: 'indigo',
   k: 'brown',
-  ɡ: 'pink',
-  ʒ: 'red',
+  ɡ: 'gold',
+  ʒ: 'pink',
   a: 'blue',
-  ɑ̃: 'teal',
-  ɔ̃: 'teal',
+  ɑ̃: SOUND_GROUP_COLOURS.an,
+  ɔ̃: SOUND_GROUP_COLOURS.on,
   ə: 'violet',
-  ɛ̃: 'red',
+  ɛ̃: SOUND_GROUP_COLOURS.in,
   ɔ: 'blue',
   l: 'blue',
-  'wa.j': 'teal',
+  'wa.j': SOUND_GROUP_COLOURS.oi,
   ɑ: 'blue',
   ɲ: 'blue',
   ʁ: 'blue',
   f: 'blue',
-  wɛ̃: 'blue',
+  wɛ̃: SOUND_GROUP_COLOURS.oin,
   '': 'silent',
 } as const;
 
