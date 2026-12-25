@@ -15,6 +15,7 @@ import { Button, Note } from '@/shared/ui/controls';
 import App from './App';
 import ErrorBoundary from './ErrorBoundary';
 import { preloadSecondaryPage } from './lazyPages';
+import { reportError } from './model/errorReporting';
 import { initializeDocumentId } from './model/useDocumentSync';
 
 const root = document.getElementById('root');
@@ -32,7 +33,8 @@ preloadSecondaryPage(window.location.pathname);
 const start = async () => {
   try {
     await prepareUiLanguage();
-  } catch {
+  } catch (error) {
+    reportError(error, 'Language startup');
     const { somethingWrong, tryAgain } = getUiStartupError();
     appRoot.render(
       <main className="page">

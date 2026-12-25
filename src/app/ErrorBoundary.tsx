@@ -3,6 +3,8 @@ import { type ErrorInfo, type ReactNode, Component } from 'react';
 import { common, translator } from '@/shared/i18n';
 import { Button, Note } from '@/shared/ui/controls';
 
+import { reportError } from './model/errorReporting';
+
 type ErrorBoundaryProps = {
   children: ReactNode;
   onRetry?: () => void;
@@ -20,6 +22,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo) {
+    reportError(error, 'React render');
     console.error('Render error', error, info.componentStack);
   }
 

@@ -116,9 +116,14 @@ About 10 minutes.
    | `ZOOM_SDK_KEY`, `ZOOM_SDK_SECRET`                    | no          | Runs Zoom calls inside the app, in the lesson space (setup below).                                                                                        |
    | `JAAS_APP_ID`, `JAAS_KEY_ID`, `JAAS_PRIVATE_KEY`     | no          | Video calls on Jitsi inside the app, in the lesson space, with nothing to install (setup below).                                                          |
    | `SUPABASE_URL`, `SUPABASE_ANON_KEY`                  | no          | Shares the lesson board live between teacher and student (setup below).                                                                                   |
+   | `VITE_SENTRY_DSN`                                    | no          | Public DSN for optional browser error reports in production builds.                                                                                       |
    | `NOTION_TOKEN`                                       | no          | Reads lessons from Notion pages instead of a Google Doc (setup below).                                                                                    |
 
 5. **Deploy**, then redeploy once after adding variables so the functions pick them up.
+
+To enable browser error reporting, create a Sentry browser project and set `VITE_SENTRY_DSN` in Vercel Production before redeploying. Use the public client DSN only. For other regions or self-hosting, allow the DSN origin in `connect-src` in `vercel.json`. Leave the variable unset to disable reporting.
+
+The SDK loads on the first uncaught error, unhandled rejection, React boundary failure or language startup failure. Reports use fixed error categories and positions in built JavaScript assets. They omit raw messages, page URLs and breadcrumbs. Session replay, source map uploads and API monitoring are off.
 
 All POST endpoints require JSON and a matching HTTPS Origin, with HTTP allowed on loopback for local development. Keep the class code enabled. A client outside a browser can supply its own Origin.
 
