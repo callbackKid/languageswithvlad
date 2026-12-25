@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Two new A1–B1 Vocabulary topics cover small talk and dating, with everyday phrases, five dialogues each and built-in practice.',
+          ru: 'В разделе «Лексика» появились две новые темы уровня A1–B1: непринуждённая беседа и свидания — в каждой есть повседневные фразы, пять диалогов и встроенные упражнения.',
+          fr: 'Dans « Vocabulaire », deux nouveaux thèmes de niveau A1–B1 portent sur la conversation courante et les rencontres amoureuses, avec des phrases du quotidien, cinq dialogues chacun et des exercices intégrés.',
+          de: 'Zwei neue Themen auf A1–B1-Niveau in „Wortschatz“ behandeln Smalltalk und Dating, jeweils mit alltäglichen Wendungen, fünf Dialogen und integrierten Übungen.',
+          es: 'Dos temas nuevos de nivel A1–B1 en «Vocabulario» tratan sobre la conversación informal y las citas románticas, cada uno con frases cotidianas, cinco diálogos y ejercicios integrados.',
+          pt: 'Dois novos temas de nível A1–B1 em «Vocabulário» abordam conversa informal e encontros amorosos, cada um com frases do dia a dia, cinco diálogos e exercícios integrados.',
+          it: 'Due nuovi temi di livello A1–B1 in «Lessico» riguardano la conversazione informale e gli appuntamenti romantici, ciascuno con frasi quotidiane, cinque dialoghi ed esercizi integrati.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['fr'],
         text: {

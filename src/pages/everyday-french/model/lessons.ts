@@ -2,6 +2,7 @@ import {
   AIRPORT_PATH,
   BORDER_CUSTOMS_PATH,
   CLOTHES_SHOPPING_PATH,
+  DATING_PATH,
   DELIVERY_PATH,
   FLEA_MARKET_PATH,
   GROCERIES_PATH,
@@ -10,6 +11,7 @@ import {
   ORDER_A_DRINK_PATH,
   PHARMACY_PATH,
   POLITENESS_PATH,
+  SMALL_TALK_PATH,
   TAXI_PATH,
   TRANSPORT_PATH,
   WEATHER_PATH,
@@ -81,6 +83,22 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
       'Des formules pour dire bonjour, au revoir, demander des nouvelles et rester poli, avec six dialogues.',
   },
   {
+    id: 'small-talk',
+    path: SMALL_TALK_PATH,
+    eyebrow: 'Conversation · A1–B1',
+    title: 'Faire la conversation',
+    cardSummary:
+      'Briser la glace, parler du quotidien, réagir avec naturel et terminer une conversation poliment, avec cinq dialogues.',
+  },
+  {
+    id: 'dating',
+    path: DATING_PATH,
+    eyebrow: 'Rencontres · A1–B1',
+    title: 'Les rencontres amoureuses',
+    cardSummary:
+      'Faire connaissance, proposer un rendez-vous, parler de ses intentions et donner suite après une soirée, avec cinq dialogues.',
+  },
+  {
     id: 'groceries',
     path: GROCERIES_PATH,
     eyebrow: 'Alimentation · A1–A2',
@@ -146,6 +164,8 @@ const LOADERS: Record<string, () => Promise<EverydayLesson>> = {
   [BORDER_CUSTOMS_PATH]: () =>
     import('./borderCustoms').then((module) => module.BORDER_CUSTOMS_LESSON),
   [POLITENESS_PATH]: () => import('./politeness').then((module) => module.POLITENESS_LESSON),
+  [SMALL_TALK_PATH]: () => import('./smallTalk').then((module) => module.SMALL_TALK_LESSON),
+  [DATING_PATH]: () => import('./dating').then((module) => module.DATING_LESSON),
   [GROCERIES_PATH]: () => import('./groceries').then((module) => module.GROCERIES_LESSON),
   [CLOTHES_SHOPPING_PATH]: () =>
     import('./clothesShopping').then((module) => module.CLOTHES_SHOPPING_LESSON),

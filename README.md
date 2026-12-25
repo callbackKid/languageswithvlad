@@ -71,7 +71,7 @@ A download arrow next to a lesson in the list marks one already prepared on the 
 - **Reading aloud** (🔊, Listen, read-aloud questions): when `GOOGLE_TTS_API_KEY` is set on the server, `/api/speech` synthesizes MP3 audio with Google Cloud Text-to-Speech WaveNet voices for all seven languages (4M characters/month free, $4/1M after) and caches each phrase in the browser's Cache Storage and in serverless memory so it is only synthesized once (`src/shared/lib/speech.ts`). When the key isn't set or the student is offline, it falls back to the browser's own voices. When the browser can't read, a note at the top says why and what to do (`SpeechNote`): no voices at all, no voice for the language, an error from the browser (its code shown, for the teacher), or a read that never starts within 5 seconds. Closed with ×, the same problem stays quiet until the page is reloaded; a read that works takes the note away.
 - **Settings** (⚙️ on the right of the top bar), top to bottom: **Profile** (picture, name, daily goal, speech speed) beside **Interface** (interface language: English, Russian, French, German, Spanish, Portuguese, Italian, the browser’s by default; Translations in; theme: System, light or dark); **Learning**, only the languages being learned, each with its level and the tenses quizzes ask verb forms in (those of the level, unless ticked by hand) and ✕ to stop learning it (the last one stays), and **+ Add a language**, which asks for the same before adding one (practice and Discuss show only these languages); which sections the menu shows; which tabs a lesson page shows (Words, Verbs, Grammar, Phonetics, Homework, Book exercises, My notes, Original; at least one stays); Teacher; and the document at the bottom (open it, copy the student link, change it). **Translations in** picks the language of word and verb translations (one of the seven interface languages; Russian for students from before it existed, the interface language for new ones; a word is never translated into its own language, it then gets the interface language). The analysis and verb-table caches keep their keys for Russian and add the language otherwise, so a change prepares each lesson again when it is opened. The word menu, Photo, Text and textbook pages follow it too (the word menu keeps its saved cards per language, Russian under the key it always had). So do gap sentences, grammar practice, Create an exercise and Discuss; grammar explanations stay in the interface language.
 
-**Vocabulary** (`/everyday-french`) is available in the sidebar for students studying French. It includes fourteen topics from A0 to B2 — **Se présenter et parler de soi** (A0), **Prendre un taxi** (A1), **Prendre les transports en commun** (A1), **Parler de la météo** (A1), **À l’aéroport** (A1), **À la frontière et à la douane** (A1), **Saluer, prendre congé et être poli** (A1–B1), **Faire les courses** (A1–A2), **Acheter des vêtements** (A1–B1), **Aller au musée et au cinéma** (A2–B1), **Commander et recevoir une livraison** (A2–B1), **Aller à la pharmacie** (A2–B1), **Commander une boisson** (B1–B2), and **Aller au marché aux puces** (B1–B2) — each with flippable vocabulary cards (tap the eye icon for the translation), ready-to-use phrases with pronunciation, short dialogues, a **Colour-code sounds** toggle with a colour legend that highlights multi-letter sounds (`ou`, `au`/`eau`, `eu`/`œu`, `oi`, `oin`, `ai`/`ei`, `an`/`en`, `on`, `in`/`ain`/`ein`) and crosses out silent letters, and three built-in exercises (put dialogue phrases in order, complete a dialogue with missing words, and match translation pairs). The introduction, definitions and exercise hints use **Translations in**. Check a dialogue to see a translation below each correctly placed line or fully correct gap sentence. The lessons ship with the app and make no AI calls of their own.
+**Vocabulary** (`/everyday-french`) is available in the sidebar for students studying French. It includes sixteen topics from A0 to B2 — **Se présenter et parler de soi** (A0), **Prendre un taxi** (A1), **Prendre les transports en commun** (A1), **Parler de la météo** (A1), **À l’aéroport** (A1), **À la frontière et à la douane** (A1), **Saluer, prendre congé et être poli** (A1–B1), **Faire la conversation** (A1–B1), **Les rencontres amoureuses** (A1–B1), **Faire les courses** (A1–A2), **Acheter des vêtements** (A1–B1), **Aller au musée et au cinéma** (A2–B1), **Commander et recevoir une livraison** (A2–B1), **Aller à la pharmacie** (A2–B1), **Commander une boisson** (B1–B2), and **Aller au marché aux puces** (B1–B2) — each with flippable vocabulary cards (tap the eye icon for the translation), ready-to-use phrases with pronunciation, short dialogues, a **Colour-code sounds** toggle with a colour legend that highlights multi-letter sounds (`ou`, `au`/`eau`, `eu`/`œu`, `oi`, `oin`, `ai`/`ei`, `an`/`en`, `on`, `in`/`ain`/`ein`) and crosses out silent letters, and three built-in exercises (put dialogue phrases in order, complete a dialogue with missing words, and match translation pairs). The introduction, definitions and exercise hints use **Translations in**. Check a dialogue to see a translation below each correctly placed line or fully correct gap sentence. The lessons ship with the app and make no AI calls of their own.
 
 **Verbs** sits below Vocabulary in the sidebar for students studying French. It covers nine essential irregular verbs (`aller`, `faire`, `avoir`, `être`, `vouloir`, `pouvoir`, `prendre`, `venir`, `savoir`) plus first-group (`-er`) verbs in the present tense, each with affirmative/negative conjugation tables, audio, key notes, and five built-in exercises (match forms, find the wrong form, choose in a phrase, complete sentences, complete a short text).
 
@@ -246,27 +246,27 @@ During local development without Supabase, two tabs of the same browser share th
 
 Every section has its own address, so links can be shared and the browser’s Back button works.
 
-| Page                      | Address                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------- |
-| Home                      | `/`                                                                                            |
-| Lesson history            | `/lessons` (newest), `/lessons/2026-11-12_7` (one lesson)                                      |
-| Downloaded lessons        | `/all-lessons` (a tab of Lesson history)                                                       |
-| Vocabulary                | `/everyday-french`, `/everyday-french/<topic>` (fourteen everyday French topics from A0 to B2) |
-| Verbs                     | `/verbs`, `/verbs/aller`… (core French verbs in the present tense and built-in exercises)      |
-| Phonetics                 | `/phonetics`, `/phonetics/ou`… (core French sounds, silent final letters and exercises)        |
-| Games                     | `/games` (Crossword built from the vocabulary of studied languages)                            |
-| A question for discussion | `/discuss`                                                                                     |
-| Level test                | `/level-test` (also works standalone without a document)                                       |
-| Document                  | `/document`                                                                                    |
-| Words to learn            | `/my-words`                                                                                    |
-| Mistakes                  | `/mistakes`                                                                                    |
-| Stats                     | `/stats`                                                                                       |
-| Text analysis             | `/text`                                                                                        |
-| Photo parsing             | `/photo`                                                                                       |
-| Tutorial                  | `/tutorial`                                                                                    |
-| News                      | `/news`                                                                                        |
-| Settings                  | `/settings`                                                                                    |
-| Lesson space              | `/call` (opened by **Lesson space**, not in the menu)                                          |
+| Page                      | Address                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| Home                      | `/`                                                                                           |
+| Lesson history            | `/lessons` (newest), `/lessons/2026-11-12_7` (one lesson)                                     |
+| Downloaded lessons        | `/all-lessons` (a tab of Lesson history)                                                      |
+| Vocabulary                | `/everyday-french`, `/everyday-french/<topic>` (sixteen everyday French topics from A0 to B2) |
+| Verbs                     | `/verbs`, `/verbs/aller`… (core French verbs in the present tense and built-in exercises)     |
+| Phonetics                 | `/phonetics`, `/phonetics/ou`… (core French sounds, silent final letters and exercises)       |
+| Games                     | `/games` (Crossword built from the vocabulary of studied languages)                           |
+| A question for discussion | `/discuss`                                                                                    |
+| Level test                | `/level-test` (also works standalone without a document)                                      |
+| Document                  | `/document`                                                                                   |
+| Words to learn            | `/my-words`                                                                                   |
+| Mistakes                  | `/mistakes`                                                                                   |
+| Stats                     | `/stats`                                                                                      |
+| Text analysis             | `/text`                                                                                       |
+| Photo parsing             | `/photo`                                                                                      |
+| Tutorial                  | `/tutorial`                                                                                   |
+| News                      | `/news`                                                                                       |
+| Settings                  | `/settings`                                                                                   |
+| Lesson space              | `/call` (opened by **Lesson space**, not in the menu)                                         |
 
 `vercel.json` sends every address except `/api/…` to the app, so refreshing any page works.
 

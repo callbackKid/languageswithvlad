@@ -39,6 +39,8 @@ export const TRANSPORT_PATH = EVERYDAY_FRENCH_PATH + '/prendre-les-transports';
 export const WEATHER_PATH = EVERYDAY_FRENCH_PATH + '/parler-de-la-meteo';
 export const AIRPORT_PATH = EVERYDAY_FRENCH_PATH + '/a-l-aeroport';
 export const BORDER_CUSTOMS_PATH = EVERYDAY_FRENCH_PATH + '/a-la-frontiere-et-a-la-douane';
+export const DATING_PATH = EVERYDAY_FRENCH_PATH + '/les-rencontres-amoureuses';
+export const SMALL_TALK_PATH = EVERYDAY_FRENCH_PATH + '/faire-la-conversation';
 export const VERBS_PATH = '/verbs';
 export const PHONETICS_PATH = '/phonetics';
 
@@ -57,6 +59,8 @@ const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
   WEATHER_PATH,
   AIRPORT_PATH,
   BORDER_CUSTOMS_PATH,
+  DATING_PATH,
+  SMALL_TALK_PATH,
 ];
 
 // Keep in step with FRENCH_VERBS in src/pages/verbs/model/frenchVerbs.ts.
