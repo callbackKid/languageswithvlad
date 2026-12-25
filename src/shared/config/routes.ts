@@ -73,6 +73,7 @@ const PHONETICS_SLUGS: readonly string[] = [
   'ei-ai',
   'eu-eau',
   'de-des',
+  'ez-e-er',
 ];
 
 // Every page of the app, in menu order. Their names are translated: app.ts, "section.<id>".
