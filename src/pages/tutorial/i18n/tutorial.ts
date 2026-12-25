@@ -25,7 +25,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Choose a sound or reading rule. Compare pairs at normal or slow speed, or read the five short texts and dialogues below the lessons together.',
     'phonetics-section.step2':
-      'Rules and exercise hints use the language selected under “Translations in”. Answer correctly to see the meaning of the French word or phrase.',
+      'Rules and exercise hints use the language selected under “Translations in”. Answer correctly to see the meaning of the French word or phrase. Turn on colour coding to see which letters make each sound.',
     title: 'Tutorial',
     intro: 'How the app works, in a few minutes. Every section below has a link that opens it.',
     quickStart: 'Quick start',
@@ -330,7 +330,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Выберите звук или правило чтения. Сравните звучание пар слов в обычном или замедленном темпе или прочитайте вместе пять коротких текстов и диалогов под уроками.',
     'phonetics-section.step2':
-      'Правила и подсказки к упражнениям отображаются на языке, выбранном в настройке «Язык переводов». Ответьте правильно, чтобы увидеть перевод французского слова или фразы.',
+      'Правила и подсказки к упражнениям отображаются на языке, выбранном в настройке «Язык переводов». Ответьте правильно, чтобы увидеть перевод французского слова или фразы. Включите цветовую подсветку, чтобы увидеть, какие буквы передают каждый звук.',
     title: 'Инструкция',
     intro:
       'Как устроено приложение — за пару минут. У каждого раздела ниже есть ссылка, чтобы его открыть.',
@@ -640,7 +640,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Choisissez un son ou une règle de lecture. Comparez les paires de mots à vitesse normale ou au ralenti, ou lisez ensemble les cinq courts textes et dialogues sous les leçons.',
     'phonetics-section.step2':
-      'Les règles et les indices des exercices s’affichent dans la langue choisie sous « Langue des traductions ». Répondez correctement pour voir le sens du mot ou de l’expression en français.',
+      'Les règles et les indices des exercices s’affichent dans la langue choisie sous « Langue des traductions ». Répondez correctement pour voir le sens du mot ou de l’expression en français. Activez le code couleur pour voir quelles lettres correspondent à chaque son.',
     title: 'Guide',
     intro:
       'Comment marche l’application, en quelques minutes. Chaque section ci-dessous a un lien pour l’ouvrir.',
@@ -954,7 +954,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Wähle einen Laut oder eine Leseregel. Vergleiche Wortpaare in normalem oder langsamem Tempo oder lest gemeinsam die fünf kurzen Texte und Dialoge unter den Lektionen.',
     'phonetics-section.step2':
-      'Regeln und Übungshinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Bei einer richtigen Antwort siehst du, was das französische Wort oder der Ausdruck bedeutet.',
+      'Regeln und Übungshinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Bei einer richtigen Antwort siehst du, was das französische Wort oder der Ausdruck bedeutet. Schalte die farbige Markierung ein, um zu sehen, welche Buchstaben zu welchem Laut gehören.',
     title: 'Anleitung',
     intro:
       'So funktioniert die App, in ein paar Minuten. Jeder Bereich unten hat einen Link, der ihn öffnet.',
@@ -1267,7 +1267,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Elige un sonido o una regla de lectura. Compara pares de palabras a velocidad normal o reducida, o lee con otra persona los cinco textos y diálogos breves que hay debajo de las lecciones.',
     'phonetics-section.step2':
-      'Las reglas y las pistas de los ejercicios aparecen en el idioma que has elegido en «Idioma de las traducciones». Acierta para ver el significado de la palabra o expresión en francés.',
+      'Las reglas y las pistas de los ejercicios aparecen en el idioma que has elegido en «Idioma de las traducciones». Acierta para ver el significado de la palabra o expresión en francés. Activa el código de colores para ver qué letras corresponden a cada sonido.',
     title: 'Guía',
     intro:
       'Cómo funciona la aplicación, en pocos minutos. Cada sección de abajo tiene un enlace que la abre.',
@@ -1580,7 +1580,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Escolha um som ou uma regra de leitura. Compare pares de palavras à velocidade normal ou reduzida, ou leia com outra pessoa os cinco textos e diálogos curtos abaixo das lições.',
     'phonetics-section.step2':
-      'As regras e as pistas dos exercícios aparecem no idioma escolhido em «Idioma das traduções». Responda corretamente para ver o significado da palavra ou expressão em francês.',
+      'As regras e as pistas dos exercícios aparecem no idioma escolhido em «Idioma das traduções». Responda corretamente para ver o significado da palavra ou expressão em francês. Ative o código de cores para ver que letras correspondem a cada som.',
     title: 'Guia',
     intro:
       'Como funciona a aplicação, em poucos minutos. Cada secção abaixo tem uma ligação que a abre.',
@@ -1893,7 +1893,7 @@ export const tutorial = defineMessages({
     'phonetics-section.step1':
       'Scegli un suono o una regola di lettura. Confronta le coppie di parole a velocità normale o ridotta oppure leggi insieme a un’altra persona i cinque brevi testi e dialoghi sotto le lezioni.',
     'phonetics-section.step2':
-      'Le regole e i suggerimenti degli esercizi appaiono nella lingua scelta in «Lingua delle traduzioni». Rispondi correttamente per vedere il significato della parola o dell’espressione in francese.',
+      'Le regole e i suggerimenti degli esercizi appaiono nella lingua scelta in «Lingua delle traduzioni». Rispondi correttamente per vedere il significato della parola o dell’espressione in francese. Attiva il codice a colori per vedere quali lettere corrispondono a ciascun suono.',
     title: 'Guida',
     intro: 'Come funziona l’app, in pochi minuti. Ogni sezione qui sotto ha un link che la apre.',
     quickStart: 'Per iniziare',

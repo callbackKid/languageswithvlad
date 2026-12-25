@@ -54,6 +54,19 @@ export const NEWS: NewsDay[] = [
         kind: 'better',
         languages: ['fr'],
         text: {
+          en: 'Switch on colour coding in Phonetics to match letters to sounds in examples and word pairs. Silent letters are crossed out.',
+          ru: 'Включите цветовую подсветку в разделе «Фонетика», чтобы сопоставить буквы и звуки в примерах и парах слов. Немые буквы зачёркнуты.',
+          fr: 'Activez le code couleur dans « Phonétique » pour associer les lettres aux sons dans les exemples et les paires de mots. Les lettres muettes sont barrées.',
+          de: 'Schalte in „Aussprache“ die farbige Markierung ein, um in Beispielen und Wortpaaren die Buchstaben den Lauten zuzuordnen. Stumme Buchstaben sind durchgestrichen.',
+          es: 'Activa el código de colores en «Fonética» para relacionar las letras con los sonidos en los ejemplos y los pares de palabras. Las letras mudas aparecen tachadas.',
+          pt: 'Ative o código de cores em «Fonética» para associar as letras aos sons nos exemplos e nos pares de palavras. As letras mudas aparecem riscadas.',
+          it: 'Attiva il codice a colori in «Fonetica» per associare le lettere ai suoni negli esempi e nelle coppie di parole. Le lettere mute sono barrate.',
+        },
+      },
+      {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
           en: 'Phonetics and Vocabulary now explain exercises in your translation language and show meanings after correct answers. Practise silent H, compare sounds and read five short texts and dialogues aloud.',
           ru: 'В разделах «Фонетика» и «Лексика» пояснения к упражнениям теперь даны на языке перевода. После правильного ответа вы увидите перевод. Потренируйтесь читать слова с немым h, сравните звуки и прочитайте вслух пять коротких текстов и диалогов.',
           fr: 'Dans Phonétique et Vocabulaire, les explications des exercices sont désormais dans votre langue de traduction. La traduction apparaît après chaque bonne réponse. Entraînez-vous avec le h muet, comparez les sons et lisez à voix haute cinq courts textes et dialogues.',

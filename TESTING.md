@@ -149,6 +149,7 @@ Vitest with React Testing Library (`@testing-library/react`, `@testing-library/u
 
 ### 4. End-to-end tests with Playwright
 
+- In Phonetics, toggle sound colours and compare beaucoup (eau [o], ou [u], silent p) with les hôtels and les héros (liaison or silent s). Check persistence on reload, unchanged quiz prompts and the original highlight when switched off.
 - Check French Phonetics and Vocabulary with different interface and translation languages. Verify the language of the rules and hints, meanings after correct answers only, and reset on the next question. Include a dialogue with multiple gaps on one line.
 - Compare normal and slow playback of « goût » and « peau / peu » on a device with French voices, with and without server speech. Check that slow replay leaves the saved speed unchanged.
 

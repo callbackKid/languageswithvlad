@@ -193,6 +193,70 @@
   color: var(--muted);
 }
 
+.colour-guide {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.colour-guide p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.focused {
+  background: var(--soft);
+  border-radius: 3px;
+}
+
+.example-word [data-sound='silent'] {
+  color: var(--ink);
+  text-decoration: line-through var(--sound-strike) 2px;
+}
+
+.ipa [data-sound] {
+  font-weight: 600;
+}
+
+.example-word [data-sound='blue'] {
+  color: var(--sound-blue);
+}
+
+.example-word [data-sound='red'] {
+  color: var(--sound-red);
+}
+
+.example-word [data-sound='teal'] {
+  color: var(--sound-teal);
+}
+
+.example-word [data-sound='violet'] {
+  color: var(--sound-violet);
+}
+
+.example-word [data-sound='gold'] {
+  color: var(--sound-gold);
+}
+
+.example-word [data-sound='green'] {
+  color: var(--sound-green);
+}
+
+.example-word [data-sound='pink'] {
+  color: var(--sound-pink);
+}
+
+.example-word [data-sound='indigo'] {
+  color: var(--sound-indigo);
+}
+
+.example-word [data-sound='brown'] {
+  color: var(--sound-brown);
+}
+
 .pairs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));

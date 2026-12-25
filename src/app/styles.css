@@ -56,6 +56,16 @@
   --on-bad: #ffffff;
   --warn: #8f6219;
   --warn-soft: #fbf3db;
+  --sound-blue: #175994;
+  --sound-red: #aa302a;
+  --sound-teal: #006965;
+  --sound-violet: #7040a0;
+  --sound-gold: #825500;
+  --sound-green: #316822;
+  --sound-pink: #a32c6d;
+  --sound-indigo: #4048af;
+  --sound-brown: #834229;
+  --sound-strike: var(--sound-violet);
   /* shadows under floating parts (tooltips, menus, dialogs) and the dim layer behind a dialog */
   --shadow-soft: rgb(0 0 0 / 0.08);
   --shadow: rgb(0 0 0 / 0.18);
@@ -96,6 +106,16 @@
   --on-bad: #ffffff;
   --warn: #e3b86f;
   --warn-soft: #564328;
+  --sound-blue: #64b5ff;
+  --sound-red: #ff8680;
+  --sound-teal: #55d5c7;
+  --sound-violet: #cba1ff;
+  --sound-gold: #f2c258;
+  --sound-green: #98d877;
+  --sound-pink: #ff92cd;
+  --sound-indigo: #a2acff;
+  --sound-brown: #f5a06f;
+  --sound-strike: var(--sound-violet);
   /* a black shadow barely shows on a dark page: deeper ones */
   --shadow-soft: rgb(0 0 0 / 0.35);
   --shadow: rgb(0 0 0 / 0.55);

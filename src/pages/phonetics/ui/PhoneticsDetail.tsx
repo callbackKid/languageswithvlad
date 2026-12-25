@@ -3,33 +3,26 @@ import { type FC, Fragment, useState } from 'react';
 import { useTranslationLanguage } from '@/shared/config';
 import { translator, useTranslation } from '@/shared/i18n';
 import { speak, stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
-import { Button } from '@/shared/ui/controls';
+import { loadChecked, save } from '@/shared/lib/storage';
+import { Button, Checkbox } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
 import { phoneticsText } from '../i18n/phonetics';
 import { spokenExample } from '../model/pronunciation';
-import type { MinimalPair, PhoneticsLesson, WordHighlight } from '../model/types';
+import type { MinimalPair, PhoneticsLesson } from '../model/types';
 import styles from './Phonetics.module.css';
 import PhoneticsQuizExercise, { type PhoneticsQuizQuestion } from './PhoneticsQuizExercise';
+import PronunciationWord from './PronunciationWord';
 import RuleText from './RuleText';
 
 type ExerciseMode = 'listen' | 'odd-one-out' | 'classify';
 
-type HighlightedWordProps = {
-  highlight: WordHighlight;
-};
+const SOUND_COLOURS_KEY = 'phonetics-sound-colours';
 
-const HighlightedWord: FC<HighlightedWordProps> = ({ highlight }) => (
-  <span className={styles['word-text']} lang="fr">
-    {highlight.before}
-    <span className={highlight.silent ? styles['letter-silent'] : styles['letter-focus']}>
-      {highlight.focus}
-    </span>
-    {highlight.after}
-  </span>
-);
+const readSoundColours = () =>
+  loadChecked(SOUND_COLOURS_KEY, (value) => (typeof value === 'boolean' ? value : null)) ?? false;
 
-const PairCard: FC<{ pair: MinimalPair }> = ({ pair }) => {
+const PairCard: FC<{ pair: MinimalPair; showColours: boolean }> = ({ pair, showColours }) => {
   const { t } = useTranslation(phoneticsText);
   const hasVoice = useVoiceAvailability();
 
@@ -45,12 +38,7 @@ const PairCard: FC<{ pair: MinimalPair }> = ({ pair }) => {
             </span>
           )}
           <div className={styles['pair-side']}>
-            <div className={styles['example-word']}>
-              <span className={styles['word-text']} lang="fr">
-                {item.word}
-              </span>
-              <span className={styles.ipa}>{item.ipa}</span>
-            </div>
+            <PronunciationWord word={item.word} ipa={item.ipa} showColours={showColours} />
             <Speak text={spokenExample(item.word)} language="fr" />
           </div>
         </Fragment>
@@ -78,7 +66,13 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
 
   const canHearFrench = hasVoice('fr');
 
+  const [showColours, setShowColours] = useState(readSoundColours);
   const [exercise, setExercise] = useState<ExerciseMode | null>(null);
+
+  const changeColours = (enabled: boolean) => {
+    setShowColours(enabled);
+    save(SOUND_COLOURS_KEY, enabled);
+  };
 
   const closeExercise = () => {
     stopSpeaking();
@@ -183,13 +177,21 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
 
       <section aria-labelledby="phonetics-examples">
         <h3 id="phonetics-examples">{t('examplesHeading')}</h3>
+        <div className={styles['colour-guide']}>
+          <Checkbox checked={showColours} onChange={changeColours}>
+            {t('soundColours')}
+          </Checkbox>
+          {showColours && <p lang={language}>{instructions.t('soundColoursHint')}</p>}
+        </div>
         <ul className={styles.examples}>
           {lesson.examples.map((example) => (
             <li key={example.word} className={styles['example-card']}>
-              <div className={styles['example-word']}>
-                <HighlightedWord highlight={example.highlight} />
-                <span className={styles.ipa}>{example.ipa}</span>
-              </div>
+              <PronunciationWord
+                word={example.word}
+                ipa={example.ipa}
+                highlight={example.highlight}
+                showColours={showColours}
+              />
               <Speak text={spokenExample(example.word)} language="fr" />
             </li>
           ))}
@@ -200,7 +202,11 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         <h3 id="phonetics-pairs">{t('minimalPairsHeading')}</h3>
         <ul className={styles.pairs}>
           {lesson.minimalPairs.map((pair) => (
-            <PairCard key={`${pair.first.word}-${pair.second.word}`} pair={pair} />
+            <PairCard
+              key={`${pair.first.word}-${pair.second.word}`}
+              pair={pair}
+              showColours={showColours}
+            />
           ))}
         </ul>
       </section>
