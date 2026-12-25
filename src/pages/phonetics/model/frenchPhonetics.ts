@@ -1,5 +1,6 @@
 import { EI_AI } from './eiAi';
 import { EU_EAU } from './euEau';
+import { SHORT_WORDS } from './shortWords';
 import type { ClassifyOption, PhoneticsLesson } from './types';
 
 const VOWEL_OPTIONS: readonly ClassifyOption[] = [
@@ -829,6 +830,7 @@ export const FRENCH_PHONETICS: readonly PhoneticsLesson[] = [
   },
   EI_AI,
   EU_EAU,
+  SHORT_WORDS,
 ];
 
 export const phoneticsBySlug = (slug: string): PhoneticsLesson | undefined =>
