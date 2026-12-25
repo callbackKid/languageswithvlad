@@ -34,6 +34,11 @@ export const DELIVERY_PATH = EVERYDAY_FRENCH_PATH + '/commander-et-recevoir-une-
 export const GROCERIES_PATH = EVERYDAY_FRENCH_PATH + '/faire-les-courses';
 export const CLOTHES_SHOPPING_PATH = EVERYDAY_FRENCH_PATH + '/acheter-des-vetements';
 export const PHARMACY_PATH = EVERYDAY_FRENCH_PATH + '/a-la-pharmacie';
+export const TAXI_PATH = EVERYDAY_FRENCH_PATH + '/prendre-un-taxi';
+export const TRANSPORT_PATH = EVERYDAY_FRENCH_PATH + '/prendre-les-transports';
+export const WEATHER_PATH = EVERYDAY_FRENCH_PATH + '/parler-de-la-meteo';
+export const AIRPORT_PATH = EVERYDAY_FRENCH_PATH + '/a-l-aeroport';
+export const BORDER_CUSTOMS_PATH = EVERYDAY_FRENCH_PATH + '/a-la-frontiere-et-a-la-douane';
 export const VERBS_PATH = '/verbs';
 export const PHONETICS_PATH = '/phonetics';
 
@@ -47,6 +52,11 @@ const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
   GROCERIES_PATH,
   CLOTHES_SHOPPING_PATH,
   PHARMACY_PATH,
+  TAXI_PATH,
+  TRANSPORT_PATH,
+  WEATHER_PATH,
+  AIRPORT_PATH,
+  BORDER_CUSTOMS_PATH,
 ];
 
 // Keep in step with FRENCH_VERBS in src/pages/verbs/model/frenchVerbs.ts.

@@ -1,4 +1,6 @@
 import {
+  AIRPORT_PATH,
+  BORDER_CUSTOMS_PATH,
   CLOTHES_SHOPPING_PATH,
   DELIVERY_PATH,
   FLEA_MARKET_PATH,
@@ -8,6 +10,9 @@ import {
   ORDER_A_DRINK_PATH,
   PHARMACY_PATH,
   POLITENESS_PATH,
+  TAXI_PATH,
+  TRANSPORT_PATH,
+  WEATHER_PATH,
 } from '@/shared/config';
 
 import type { EverydayLesson } from './types';
@@ -26,6 +31,46 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
     title: 'Se présenter et parler de soi',
     cardSummary:
       'Dire son prénom, son âge, son pays, sa ville, ses langues, son métier et ce qu’on aime, avec six dialogues très simples.',
+  },
+  {
+    id: 'taxi',
+    path: TAXI_PATH,
+    eyebrow: 'Taxi · A1',
+    title: 'Prendre un taxi',
+    cardSummary:
+      'Appeler un taxi, donner son adresse, demander la durée et le prix de la course, puis payer, avec six dialogues simples.',
+  },
+  {
+    id: 'transport',
+    path: TRANSPORT_PATH,
+    eyebrow: 'Transports · A1',
+    title: 'Prendre les transports en commun',
+    cardSummary:
+      'Acheter un ticket, trouver sa ligne de métro ou de bus, faire une correspondance et descendre au bon arrêt, avec six dialogues.',
+  },
+  {
+    id: 'weather',
+    path: WEATHER_PATH,
+    eyebrow: 'Météo · A1',
+    title: 'Parler de la météo',
+    cardSummary:
+      'Dire le temps qu’il fait, comprendre les prévisions, parler des saisons et choisir ses vêtements, avec six dialogues simples.',
+  },
+  {
+    id: 'airport',
+    path: AIRPORT_PATH,
+    eyebrow: 'Aéroport · A1',
+    title: 'À l’aéroport',
+    cardSummary:
+      'Enregistrer ses bagages, passer la sécurité, trouver sa porte d’embarquement et gérer un retard, avec six dialogues.',
+  },
+  {
+    id: 'border-customs',
+    path: BORDER_CUSTOMS_PATH,
+    eyebrow: 'Frontière · A1',
+    title: 'À la frontière et à la douane',
+    cardSummary:
+      'Présenter son passeport, expliquer son séjour et passer la douane avec ou sans articles à déclarer, avec six dialogues.',
   },
   {
     id: 'politeness',
@@ -94,6 +139,12 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
 const LOADERS: Record<string, () => Promise<EverydayLesson>> = {
   [INTRODUCE_YOURSELF_PATH]: () =>
     import('./introduceYourself').then((module) => module.INTRODUCE_YOURSELF_LESSON),
+  [TAXI_PATH]: () => import('./taxi').then((module) => module.TAXI_LESSON),
+  [TRANSPORT_PATH]: () => import('./transport').then((module) => module.TRANSPORT_LESSON),
+  [WEATHER_PATH]: () => import('./weather').then((module) => module.WEATHER_LESSON),
+  [AIRPORT_PATH]: () => import('./airport').then((module) => module.AIRPORT_LESSON),
+  [BORDER_CUSTOMS_PATH]: () =>
+    import('./borderCustoms').then((module) => module.BORDER_CUSTOMS_LESSON),
   [POLITENESS_PATH]: () => import('./politeness').then((module) => module.POLITENESS_LESSON),
   [GROCERIES_PATH]: () => import('./groceries').then((module) => module.GROCERIES_LESSON),
   [CLOTHES_SHOPPING_PATH]: () =>
