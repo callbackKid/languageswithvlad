@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'In Phonetics, “Identify the pronunciation” now plays hidden sound recordings instead of showing spelling labels. Listen to each recording, pick the matching sound and check your answer to reveal it.',
+          ru: 'В упражнении «Определить произношение» раздела «Фонетика» вместо подписей с написанием теперь звучат скрытые аудиозаписи. Послушайте каждую запись, выберите подходящий звук и проверьте ответ, чтобы раскрыть его.',
+          fr: 'Dans « Phonétique », l’exercice « Identifier la prononciation » propose désormais des enregistrements audio cachés au lieu d’afficher les graphies. Écoutez chaque enregistrement, choisissez le son correspondant et vérifiez votre réponse pour le révéler.',
+          de: 'In „Aussprache“ spielt die Übung „Aussprache erkennen“ jetzt versteckte Tonaufnahmen ab, statt Schreibweisen anzuzeigen. Hör dir jede Aufnahme an, wähle den passenden Laut und prüfe deine Antwort, um ihn aufzudecken.',
+          es: 'En «Fonética», el ejercicio «Identificar la pronunciación» ahora reproduce grabaciones ocultas en lugar de mostrar las grafías. Escucha cada grabación, elige el sonido correspondiente y comprueba tu respuesta para descubrirlo.',
+          pt: 'Em «Fonética», o exercício «Identificar a pronúncia» reproduz agora gravações ocultas em vez de mostrar as grafias. Ouça cada gravação, escolha o som correspondente e verifique a sua resposta para o revelar.',
+          it: 'In «Fonetica», l’esercizio «Riconosci la pronuncia» ora riproduce registrazioni nascoste invece di mostrare le grafie. Ascolta ogni registrazione, scegli il suono corrispondente e controlla la risposta per svelarlo.',
+        },
+      },
+      {
         kind: 'new',
         languages: ['fr'],
         text: {

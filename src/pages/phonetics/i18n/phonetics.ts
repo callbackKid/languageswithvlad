@@ -31,7 +31,10 @@ export const phoneticsText = defineMessages({
     oddOneOutHint: 'Three words follow this sound or rule and one does not. Tap the odd one out.',
     classifyTitle: 'Identify the pronunciation',
     classifySoundHint: 'Pick which sound the highlighted letters make.',
+    classifyListenHint:
+      'Listen to the recordings and choose the one with the same sound as the highlighted letters.',
     classifySilentHint: 'Decide whether the highlighted final letter is pronounced or silent.',
+    soundChoice: 'Sound {number}',
     pronounced: 'Pronounced',
     silent: 'Silent',
     progress: '{current} of {total}',
@@ -68,7 +71,10 @@ export const phoneticsText = defineMessages({
     oddOneOutHint: 'Три слова подходят под этот звук или правило, а одно — нет. Нажмите на лишнее.',
     classifyTitle: 'Определить произношение',
     classifySoundHint: 'Выберите, какой звук дают выделенные буквы.',
+    classifyListenHint:
+      'Послушайте записи и выберите ту, в которой слышится тот же звук, что и у выделенных букв.',
     classifySilentHint: 'Определите, произносится ли выделенная конечная буква или она немая.',
+    soundChoice: 'Звук {number}',
     pronounced: 'Произносится',
     silent: 'Немая',
     progress: '{current} из {total}',
@@ -107,7 +113,10 @@ export const phoneticsText = defineMessages({
     oddOneOutHint: 'Trois mots suivent ce son ou cette règle, et un seul non. Touchez l’intrus.',
     classifyTitle: 'Identifier la prononciation',
     classifySoundHint: 'Choisissez le son que font les lettres mises en évidence.',
+    classifyListenHint:
+      'Écoutez les enregistrements et choisissez celui qui correspond au son des lettres mises en évidence.',
     classifySilentHint: 'Indiquez si la lettre finale mise en évidence est prononcée ou muette.',
+    soundChoice: 'Son {number}',
     pronounced: 'Prononcée',
     silent: 'Muette',
     progress: '{current} sur {total}',
@@ -144,8 +153,11 @@ export const phoneticsText = defineMessages({
       'Drei Wörter passen zu diesem Laut oder dieser Regel, eines nicht. Tippe das unpassende an.',
     classifyTitle: 'Aussprache erkennen',
     classifySoundHint: 'Wähle aus, welchen Laut die markierten Buchstaben ergeben.',
+    classifyListenHint:
+      'Hör dir die Aufnahmen an und wähle diejenige aus, die zum Laut der markierten Buchstaben passt.',
     classifySilentHint:
       'Entscheide, ob der markierte Endbuchstabe ausgesprochen wird oder stumm ist.',
+    soundChoice: 'Laut {number}',
     pronounced: 'Ausgesprochen',
     silent: 'Stumm',
     progress: '{current} von {total}',
@@ -182,7 +194,10 @@ export const phoneticsText = defineMessages({
     oddOneOutHint: 'Tres palabras siguen este sonido o regla y una no. Pulsa la intrusa.',
     classifyTitle: 'Identificar la pronunciación',
     classifySoundHint: 'Elige qué sonido tienen las letras resaltadas.',
+    classifyListenHint:
+      'Escucha las grabaciones y elige la que tiene el mismo sonido que las letras resaltadas.',
     classifySilentHint: 'Decide si la letra final resaltada se pronuncia o es muda.',
+    soundChoice: 'Sonido {number}',
     pronounced: 'Pronunciada',
     silent: 'Muda',
     progress: '{current} de {total}',
@@ -217,7 +232,10 @@ export const phoneticsText = defineMessages({
     oddOneOutHint: 'Três palavras seguem este som ou regra e uma não. Toque na intrusa.',
     classifyTitle: 'Identificar a pronúncia',
     classifySoundHint: 'Escolha que som têm as letras destacadas.',
+    classifyListenHint:
+      'Ouça as gravações e escolha a que tem o mesmo som que as letras destacadas.',
     classifySilentHint: 'Decida se a letra final destacada é pronunciada ou muda.',
+    soundChoice: 'Som {number}',
     pronounced: 'Pronunciada',
     silent: 'Muda',
     progress: '{current} de {total}',
@@ -254,7 +272,10 @@ export const phoneticsText = defineMessages({
     oddOneOutHint: 'Tre parole seguono questo suono o questa regola e una no. Tocca l’intruso.',
     classifyTitle: 'Riconosci la pronuncia',
     classifySoundHint: 'Scegli quale suono hanno le lettere evidenziate.',
+    classifyListenHint:
+      'Ascolta le registrazioni e scegli quella con lo stesso suono delle lettere evidenziate.',
     classifySilentHint: 'Decidi se la lettera finale evidenziata è pronunciata o muta.',
+    soundChoice: 'Suono {number}',
     pronounced: 'Pronunciata',
     silent: 'Muta',
     progress: '{current} di {total}',

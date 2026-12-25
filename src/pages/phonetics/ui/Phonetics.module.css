@@ -368,6 +368,28 @@
   text-underline-offset: 4px;
 }
 
+.sound-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--sans);
+  font-size: 16px;
+}
+
+.sound-choice-selected {
+  border-color: var(--accent);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.sound-reveal {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--text);
+}
+
 .feedback-line {
   display: flex;
   align-items: center;

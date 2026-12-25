@@ -9,10 +9,10 @@ import { S_Z } from './sZ';
 import type { ClassifyOption, PhoneticsLesson } from './types';
 
 const VOWEL_OPTIONS: readonly ClassifyOption[] = [
-  { kind: 'sound', label: 'ou [u]' },
-  { kind: 'sound', label: 'au / eau [o]' },
-  { kind: 'sound', label: 'u [y]' },
-  { kind: 'sound', label: 'oi [wa]' },
+  { kind: 'sound', label: '[u]' },
+  { kind: 'sound', label: '[o]' },
+  { kind: 'sound', label: '[y]' },
+  { kind: 'sound', label: '[wa]' },
 ];
 
 const SILENT_OPTIONS: readonly ClassifyOption[] = [

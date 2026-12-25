@@ -8,7 +8,7 @@ import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
 import { phoneticsText } from '../i18n/phonetics';
-import { spokenExample } from '../model/pronunciation';
+import { soundRecording, spokenExample } from '../model/pronunciation';
 import type { MinimalPair, PhoneticsLesson } from '../model/types';
 import styles from './Phonetics.module.css';
 import PhoneticsQuizExercise, { type PhoneticsQuizQuestion } from './PhoneticsQuizExercise';
@@ -109,15 +109,29 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
     );
   }
 
+  const classifyHint =
+    canHearFrench && lesson.classifyHintKey === 'classifySoundHint'
+      ? instructions.t('classifyListenHint')
+      : instructions.t(lesson.classifyHintKey);
+
   if (exercise === 'classify') {
     const questions: PhoneticsQuizQuestion[] = lesson.classifyExercise.map((item, position) => ({
       id: `classify-${position}`,
       promptWord: item.highlight,
-      options: item.options.map((option) =>
-        option.kind === 'sound'
-          ? { label: option.label, isFrench: true }
-          : { label: t(option.key), isFrench: false }
-      ),
+      options: item.options.map((option) => {
+        if (option.kind === 'sound') {
+          const recording = soundRecording(option.label);
+
+          return {
+            label: option.label,
+            isFrench: true,
+            ...(recording ? { audio: recording.audio } : {}),
+            ...(recording?.revealWord ? { revealWord: recording.revealWord } : {}),
+          };
+        }
+
+        return { label: t(option.key), isFrench: false };
+      }),
       answerIndex: item.answerIndex,
       explanation: item.explanation,
       speakAfter: item.word,
@@ -126,7 +140,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
     return (
       <PhoneticsQuizExercise
         title={`${t('classifyTitle')} — ${lesson.title}`}
-        hint={instructions.t(lesson.classifyHintKey)}
+        hint={classifyHint}
         questions={questions}
         onClose={closeExercise}
       />
@@ -238,7 +252,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
             onClick={() => setExercise('classify')}
           >
             <strong>{t('classifyTitle')}</strong>
-            <span lang={language}>{instructions.t(lesson.classifyHintKey)}</span>
+            <span lang={language}>{classifyHint}</span>
           </Button>
         </div>
       </section>

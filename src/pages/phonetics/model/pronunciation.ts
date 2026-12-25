@@ -3,6 +3,36 @@ import { type UiLanguage, translator } from '@/shared/i18n';
 import { phoneticsText } from '../i18n/phonetics';
 import type { Pronunciation } from './types';
 
+type SoundRecording = {
+  audio: string;
+  // Shown next to the IPA after checking when a reference word carries the sound.
+  revealWord?: string;
+};
+
+// French audio recordings for sound-classification choices. Pure vowels use single-sound words;
+// consonants and position-bound vowels use short reference words absent from the quiz prompts.
+const SOUND_RECORDINGS: Readonly<Record<string, SoundRecording>> = {
+  '[u]': { audio: 'où' },
+  '[o]': { audio: 'eau' },
+  '[y]': { audio: 'u' },
+  '[wa]': { audio: 'oie' },
+  '[ø]': { audio: 'eux' },
+  '[œ]': { audio: 'fleur', revealWord: 'fleur' },
+  '[ɛ]': { audio: 'tête', revealWord: 'tête' },
+  '[e]': { audio: 'thé', revealWord: 'thé' },
+  '[ɛ̃]': { audio: 'pain', revealWord: 'pain' },
+  '[ɛʁ]': { audio: 'air', revealWord: 'air' },
+  '[ə]': { audio: 'me', revealWord: 'me' },
+  '[s]': { audio: 'soupe', revealWord: 'soupe' },
+  '[z]': { audio: 'zéro', revealWord: 'zéro' },
+  '[ɡ]': { audio: 'gare', revealWord: 'gare' },
+  '[ʒ]': { audio: 'jupe', revealWord: 'jupe' },
+  '[k]': { audio: 'kilo', revealWord: 'kilo' },
+};
+
+export const soundRecording = (sound: string): SoundRecording | undefined =>
+  SOUND_RECORDINGS[sound];
+
 // A lead-in keeps the initial consonant audible when playback clips the start of a short word.
 export const spokenExample = (word: string) => {
   if (word === 'goût') {

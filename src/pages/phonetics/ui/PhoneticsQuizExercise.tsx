@@ -3,7 +3,8 @@ import { type FC, useEffect, useRef, useState } from 'react';
 
 import { useTranslationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
-import { speak, useVoiceAvailability } from '@/shared/lib/speech';
+import { speak, stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
+import { shuffle } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
@@ -14,11 +15,18 @@ import { explainSound, spokenExample } from '../model/pronunciation';
 import type { Pronunciation, WordHighlight } from '../model/types';
 import styles from './Phonetics.module.css';
 
+type PhoneticsQuizOption = {
+  label: string;
+  isFrench: boolean;
+  audio?: string;
+  revealWord?: string;
+};
+
 export type PhoneticsQuizQuestion = {
   id: string;
   audioWord?: string;
   promptWord?: WordHighlight;
-  options: readonly { label: string; isFrench: boolean }[];
+  options: readonly PhoneticsQuizOption[];
   answerIndex: number;
   explanation: Pronunciation;
   speakAfter: string;
@@ -30,6 +38,26 @@ type PhoneticsQuizExerciseProps = {
   questions: readonly PhoneticsQuizQuestion[];
   onClose: () => void;
 };
+
+// Randomize hidden audio choices per question so button positions never give away the sound.
+const prepareQuestions = (questions: readonly PhoneticsQuizQuestion[]): PhoneticsQuizQuestion[] =>
+  questions.map((question) => {
+    if (!question.options.every((option) => Boolean(option.audio))) {
+      return question;
+    }
+
+    const indexed = question.options.map((option, position) => ({
+      option,
+      isAnswer: position === question.answerIndex,
+    }));
+    const shuffled = shuffle(indexed);
+
+    return {
+      ...question,
+      options: shuffled.map((entry) => entry.option),
+      answerIndex: shuffled.findIndex((entry) => entry.isAnswer),
+    };
+  });
 
 const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
   title,
@@ -44,12 +72,14 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
 
   const canHearFrench = hasVoice('fr');
 
+  const [round, setRound] = useState(() => prepareQuestions(questions));
   const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const nextButton = useRef<HTMLButtonElement>(null);
 
-  const current = questions[index];
+  const current = round[index];
   const isFinished = !current;
   const isRight = picked !== null && current !== undefined && picked === current.answerIndex;
 
@@ -59,8 +89,13 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
     }
   }, [picked]);
 
+  useEffect(() => () => stopSpeaking(), []);
+
   const restart = () => {
+    stopSpeaking();
+    setRound(prepareQuestions(questions));
     setIndex(0);
+    setSelected(null);
     setPicked(null);
     setScore(0);
   };
@@ -69,7 +104,7 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
     return (
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} closeLabel={t('backToSound')} />
-        <p className="score">{commonText.t('scoreLine', { score, total: questions.length })}</p>
+        <p className="score">{commonText.t('scoreLine', { score, total: round.length })}</p>
         <div className="row-actions">
           <Button variant="primary" onClick={restart}>
             {t('again')}
@@ -80,10 +115,12 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
     );
   }
 
+  const hasAudioChoices = canHearFrench && current.options.every((option) => Boolean(option.audio));
   const meaning = isRight ? ANSWER_MEANINGS[current.speakAfter]?.[language] : undefined;
   const audio = current.audioWord ? spokenExample(current.audioWord) : '';
+  const rightOption = current.options[current.answerIndex];
 
-  const choose = (optionIndex: number) => {
+  const submitChoice = (optionIndex: number) => {
     if (picked !== null) {
       return;
     }
@@ -95,11 +132,31 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
     }
   };
 
+  const handleOptionClick = (optionIndex: number) => {
+    const option = current.options[optionIndex];
+
+    if (hasAudioChoices && option?.audio) {
+      if (picked === null) {
+        setSelected(optionIndex);
+      }
+
+      speak(option.audio, 'fr');
+
+      return;
+    }
+
+    submitChoice(optionIndex);
+  };
+
+  const answerText = hasAudioChoices
+    ? `${t('soundChoice', { number: current.answerIndex + 1 })} (${rightOption?.label ?? ''})`
+    : (rightOption?.label ?? '');
+
   return (
     <div className="ex">
       <ExerciseHead title={title} onClose={onClose} closeLabel={t('backToSound')}>
         <span className="progress">
-          {t('progress', { current: index + 1, total: questions.length })}
+          {t('progress', { current: index + 1, total: round.length })}
         </span>
       </ExerciseHead>
       <p className="hint" lang={language}>
@@ -135,22 +192,68 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
             } else if (optionIndex === picked) {
               stateClass = ' bad';
             }
+          } else if (hasAudioChoices && selected === optionIndex) {
+            stateClass = ` ${styles['sound-choice-selected']}`;
           }
+
+          const choiceClass = hasAudioChoices
+            ? `choice ${styles['sound-choice']}${stateClass}`
+            : `choice${stateClass}`;
 
           return (
             <Button
               key={`${current.id}-${optionIndex}`}
               variant="unstyled"
-              className={'choice' + stateClass}
-              disabled={picked !== null}
-              lang={option.isFrench ? 'fr' : undefined}
-              onClick={() => choose(optionIndex)}
+              className={choiceClass}
+              disabled={!hasAudioChoices && picked !== null}
+              aria-pressed={
+                hasAudioChoices && picked === null ? selected === optionIndex : undefined
+              }
+              lang={!hasAudioChoices && option.isFrench ? 'fr' : undefined}
+              onClick={() => handleOptionClick(optionIndex)}
             >
-              {option.label}
+              {hasAudioChoices ? (
+                <>
+                  <Volume2 size={18} aria-hidden="true" />
+                  {picked === null ? (
+                    <span>{t('soundChoice', { number: optionIndex + 1 })}</span>
+                  ) : (
+                    <>
+                      <span>{option.label}</span>
+                      {option.revealWord && (
+                        <>
+                          {' '}
+                          <span className={styles['sound-reveal']} lang="fr">
+                            ({option.revealWord})
+                          </span>
+                        </>
+                      )}
+                    </>
+                  )}
+                </>
+              ) : (
+                option.label
+              )}
             </Button>
           );
         })}
       </div>
+
+      {hasAudioChoices && picked === null && (
+        <div className="row-actions">
+          <Button
+            variant="primary"
+            disabled={selected === null}
+            onClick={() => {
+              if (selected !== null) {
+                submitChoice(selected);
+              }
+            }}
+          >
+            {commonText.t('check')}
+          </Button>
+        </div>
+      )}
 
       {picked !== null && (
         <div className={'feedback ' + (isRight ? 'ok' : 'bad')} role="status">
@@ -162,12 +265,12 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
                     'answerIs',
                     {
                       b: (chunks) => (
-                        <b lang={current.options[current.answerIndex]?.isFrench ? 'fr' : undefined}>
+                        <b lang={!hasAudioChoices && rightOption?.isFrench ? 'fr' : undefined}>
                           {chunks}
                         </b>
                       ),
                     },
-                    { answer: current.options[current.answerIndex]?.label ?? '' }
+                    { answer: answerText }
                   )}
             </span>
             <strong lang="fr">
@@ -182,11 +285,13 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
               ref={nextButton}
               variant="primary"
               onClick={() => {
+                stopSpeaking();
                 setIndex((previous) => previous + 1);
+                setSelected(null);
                 setPicked(null);
               }}
             >
-              {index + 1 < questions.length ? commonText.t('next') : commonText.t('seeScore')}
+              {index + 1 < round.length ? commonText.t('next') : commonText.t('seeScore')}
             </Button>
           </div>
         </div>
