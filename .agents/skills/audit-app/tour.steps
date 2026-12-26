@@ -65,6 +65,11 @@ shot everyday-french
 nav /everyday-french/commander-une-boisson
 wait-text Les mots utiles
 shot everyday-french-drink
+nav /everyday-english
+shot everyday-english
+nav /everyday-english/feelings
+wait-text How do you feel?
+shot everyday-english-feelings
 ---
 nav /verbs
 shot verbs

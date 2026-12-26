@@ -27,7 +27,8 @@ const MenuVisibilityCard: FC = () => {
         {SECTIONS.filter(
           (entry) =>
             entry.inMenu !== false &&
-            (entry.studyLanguage === undefined || isStudied(entry.studyLanguage, settings))
+            (entry.studyLanguages === undefined ||
+              entry.studyLanguages.some((language) => isStudied(language, settings)))
         ).map((entry) => {
           const fixed = ALWAYS_SHOWN.includes(entry.id);
 

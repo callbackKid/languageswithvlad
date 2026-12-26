@@ -1,8 +1,9 @@
 import { X, ArrowDown, ArrowUp } from 'lucide-react';
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { useTranslationLanguage } from '@/shared/config';
 import { common, exercises, translator, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button, IconButton } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
@@ -14,29 +15,32 @@ import {
   buildOrderDialogueRounds,
   gradeOrderDialogue,
 } from '../model/orderDialogue';
+import { practiceRound } from '../model/round';
 import type { EverydayDialogue } from '../model/types';
 import styles from './EverydayExercises.module.css';
 
 type OrderDialogueExerciseProps = {
+  language: 'en' | 'fr';
   lessonTitle: string;
   dialogues: readonly EverydayDialogue[];
   onClose: () => void;
 };
 
 const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
+  language,
   lessonTitle,
   dialogues,
   onClose,
 }) => {
   const { t } = useTranslation(everydayFrenchText);
-  const translationLanguage = useTranslationLanguage()('fr');
+  const translationLanguage = useTranslationLanguage()(language);
 
   const instructions = translator(everydayFrenchText, translationLanguage);
 
   const exerciseText = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [rounds, setRounds] = useState<OrderDialogueRound[]>(() =>
-    buildOrderDialogueRounds(dialogues)
+    buildOrderDialogueRounds(practiceRound(dialogues, language))
   );
   const [roundIndex, setRoundIndex] = useState(0);
   const [placed, setPlaced] = useState<OrderDialogueLine[]>([]);
@@ -45,10 +49,13 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   const [totalLines, setTotalLines] = useState(0);
   const [finished, setFinished] = useState(false);
 
+  useEffect(() => () => stopSpeaking(), []);
+
   const current = rounds[roundIndex];
 
   const restart = () => {
-    setRounds(buildOrderDialogueRounds(dialogues));
+    stopSpeaking();
+    setRounds(buildOrderDialogueRounds(practiceRound(dialogues, language)));
     setRoundIndex(0);
     setPlaced([]);
     setResults(null);
@@ -139,6 +146,8 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   };
 
   const advance = () => {
+    stopSpeaking();
+
     if (roundIndex + 1 >= rounds.length) {
       setFinished(true);
 
@@ -164,7 +173,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
       <p className="hint" lang={translationLanguage}>
         {instructions.t('orderHint')}
       </p>
-      <h3 className={styles['dialogue-title']} lang="fr">
+      <h3 className={styles['dialogue-title']} lang={language}>
         {current.title}
       </h3>
 
@@ -189,7 +198,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
                   <span className={styles['line-num']} aria-hidden="true">
                     {index + 1}.
                   </span>
-                  <span className={styles['line-text']} lang="fr">
+                  <span className={styles['line-text']} lang={language}>
                     {line.text}
                     {verdict === true && (
                       <span className={styles.translation} lang={translationLanguage}>
@@ -198,7 +207,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
                     )}
                   </span>
                   <div className={styles['line-actions']}>
-                    <Speak text={line.text} language="fr" />
+                    <Speak text={line.text} language={language} />
                     {results === null && (
                       <>
                         <IconButton
@@ -244,11 +253,11 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
                   variant="unstyled"
                   className={styles['bank-phrase']}
                   onClick={() => addLine(line)}
-                  lang="fr"
+                  lang={language}
                 >
                   {line.text}
                 </Button>
-                <Speak text={line.text} language="fr" />
+                <Speak text={line.text} language={language} />
               </div>
             ))}
           </div>
@@ -269,13 +278,13 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
           {!allRight && (
             <div className={styles['solution-box']}>
               <p className={styles.label}>{t('orderRightAnswer')}</p>
-              <dl className={styles['solution-turns']} lang="fr">
+              <dl className={styles['solution-turns']} lang={language}>
                 {current.expected.map((line) => (
                   <div key={line.id} className={styles['solution-turn']}>
                     <dt>{line.who}</dt>
                     <dd className={styles['solution-line']}>
                       <span>{line.text}</span>
-                      <Speak text={line.text} language="fr" />
+                      <Speak text={line.text} language={language} />
                     </dd>
                   </div>
                 ))}

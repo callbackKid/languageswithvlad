@@ -1,7 +1,7 @@
 import { ChevronsLeft, Menu } from 'lucide-react';
 import type { FC } from 'react';
 
-import { type Section, SECTIONS, isStudied, useSettings } from '@/shared/config';
+import { type Section, SECTIONS, isStudied, sectionPath, useSettings } from '@/shared/config';
 import { app, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
 import { IconButton } from '@/shared/ui/controls';
@@ -62,37 +62,42 @@ const AppSidebar: FC<AppSidebarProps> = ({
             (entry) =>
               entry.inMenu !== false &&
               !hiddenSections.includes(entry.id) &&
-              (entry.studyLanguage === undefined || isStudied(entry.studyLanguage, settings))
-          ).map((entry, index, shown) => (
-            <a
-              key={entry.id}
-              // a line above the first section of each group
-              data-group-start={
-                index > 0 && shown[index - 1]?.group !== entry.group ? '' : undefined
-              }
-              className="section-link"
-              href={hrefFor(entry.path)}
-              aria-current={menuSection === entry.id ? 'page' : undefined}
-              onClick={(event) => {
-                if (onPhone()) {
-                  onClosePhone();
-                }
+              (entry.studyLanguages === undefined ||
+                entry.studyLanguages.some((language) => isStudied(language, settings)))
+          ).map((entry, index, shown) => {
+            const targetPath = sectionPath(entry, settings);
 
-                followLink(event, entry.path);
-              }}
-            >
-              {t(`section.${entry.id}`)}
-              {entry.id === 'mine' && hardCount > 0 && <span className="count">{hardCount}</span>}
-              {entry.id === 'news' && unseenNews && (
-                <span
-                  className="news-dot"
-                  role="img"
-                  aria-label={t('newsUnseen')}
-                  data-tooltip={t('newsUnseen')}
-                />
-              )}
-            </a>
-          ))}
+            return (
+              <a
+                key={entry.id}
+                // a line above the first section of each group
+                data-group-start={
+                  index > 0 && shown[index - 1]?.group !== entry.group ? '' : undefined
+                }
+                className="section-link"
+                href={hrefFor(targetPath)}
+                aria-current={menuSection === entry.id ? 'page' : undefined}
+                onClick={(event) => {
+                  if (onPhone()) {
+                    onClosePhone();
+                  }
+
+                  followLink(event, targetPath);
+                }}
+              >
+                {t(`section.${entry.id}`)}
+                {entry.id === 'mine' && hardCount > 0 && <span className="count">{hardCount}</span>}
+                {entry.id === 'news' && unseenNews && (
+                  <span
+                    className="news-dot"
+                    role="img"
+                    aria-label={t('newsUnseen')}
+                    data-tooltip={t('newsUnseen')}
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </aside>

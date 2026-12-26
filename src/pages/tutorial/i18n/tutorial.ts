@@ -6,12 +6,12 @@ import { defineMessages } from '@/shared/i18n';
 export const tutorial = defineMessages({
   en: {
     'everyday-french.title': 'Vocabulary',
-    'everyday-french.summary': 'Real-life French topics from A0 to B2',
-    'everyday-french.intro': 'This section is available when you’re studying French.',
+    'everyday-french.summary': 'English for beginners and everyday French',
+    'everyday-french.intro': 'Vocabulary is available when you study English or French.',
     'everyday-french.step1':
-      'Open Vocabulary and choose a topic. Start with introductions or try an A1 situation such as taking a taxi, using public transport, talking about the weather, catching a flight or going through customs.',
+      'Choose a topic. In English A0, listen to the examples and try ten tasks per exercise. Use the pictures to practise feelings, colours and positions.',
     'everyday-french.step2':
-      'Flip a card to see its translation, or turn on colour coding to highlight sounds and cross out silent letters across words, phrases and dialogues. Definitions and hints use the language selected under “Translations in”. Check a dialogue exercise to see translations for lines you got right.',
+      'Flip a card to see its translation. Check a dialogue to see translations for correct lines. French topics also let you highlight sounds and cross out silent letters.',
     'verbs-section.title': 'Verbs',
     'verbs-section.summary': 'Core French verbs in the present tense',
     'verbs-section.intro': 'This section is available when you’re studying French.',
@@ -311,12 +311,13 @@ export const tutorial = defineMessages({
   },
   ru: {
     'everyday-french.title': 'Лексика',
-    'everyday-french.summary': 'Темы из повседневной жизни от A0 до B2',
-    'everyday-french.intro': 'Этот раздел доступен, если вы изучаете французский.',
+    'everyday-french.summary': 'Английский для начинающих и французский на каждый день',
+    'everyday-french.intro':
+      'Раздел «Лексика» доступен, если вы изучаете английский или французский.',
     'everyday-french.step1':
-      'Откройте раздел «Лексика» и выберите тему. Начните со знакомства или попробуйте одну из ситуаций уровня A1. Например, возьмите такси, поезжайте на общественном транспорте, поговорите о погоде, сядьте на самолёт или пройдите таможенный контроль.',
+      'Выберите тему. В английском на уровне A0 послушайте примеры и выполните по десять заданий в каждом упражнении. По картинкам учитесь описывать чувства, цвета и расположение предметов.',
     'everyday-french.step2':
-      'Переверните карточку, чтобы увидеть перевод, или включите цветовую подсветку: она выделяет звуки и зачёркивает немые буквы в словах, фразах и диалогах. Определения и подсказки отображаются на языке, выбранном в настройке «Язык переводов». Проверьте ответы в упражнении с диалогом, чтобы увидеть перевод реплик, с которыми вы справились.',
+      'Переверните карточку, чтобы увидеть перевод. После проверки диалога под правильными репликами появится перевод. Во французских темах можно также выделить звуки цветом и зачеркнуть немые буквы.',
     'verbs-section.title': 'Глаголы',
     'verbs-section.summary': 'Основные французские глаголы в настоящем времени',
     'verbs-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
@@ -621,12 +622,13 @@ export const tutorial = defineMessages({
   },
   fr: {
     'everyday-french.title': 'Vocabulaire',
-    'everyday-french.summary': 'Des thèmes de la vie courante, de A0 à B2',
-    'everyday-french.intro': 'Cette rubrique est disponible si vous apprenez le français.',
+    'everyday-french.summary': 'Anglais pour débutants et français du quotidien',
+    'everyday-french.intro':
+      'La rubrique « Vocabulaire » est disponible si vous apprenez l’anglais ou le français.',
     'everyday-french.step1':
-      'Ouvrez « Vocabulaire » et choisissez un thème. Commencez par les présentations ou essayez une situation de niveau A1, comme prendre un taxi, utiliser les transports en commun, parler du temps, prendre l’avion ou passer la douane.',
+      'Choisissez un thème. En anglais A0, écoutez les exemples et répondez aux dix questions de chaque exercice. Aidez-vous des images pour décrire les émotions, les couleurs et la position des objets.',
     'everyday-french.step2':
-      'Retournez une carte pour voir la traduction, ou activez le code couleur pour mettre les sons en évidence et barrer les lettres muettes dans les mots, les phrases et les dialogues. Les définitions et les indices s’affichent dans la langue choisie sous « Langue des traductions ». Vérifiez vos réponses dans un exercice de dialogue pour voir la traduction des répliques réussies.',
+      'Retournez une carte pour voir sa traduction. Vérifiez un dialogue pour voir la traduction des répliques correctes. En français, vous pouvez aussi mettre les sons en évidence et barrer les lettres muettes.',
     'verbs-section.title': 'Verbes',
     'verbs-section.summary': 'Les verbes essentiels du français au présent',
     'verbs-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
@@ -935,12 +937,13 @@ export const tutorial = defineMessages({
   },
   de: {
     'everyday-french.title': 'Wortschatz',
-    'everyday-french.summary': 'Alltagsthemen auf Französisch von A0 bis B2',
-    'everyday-french.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
+    'everyday-french.summary': 'Englisch für Anfänger und Französisch für den Alltag',
+    'everyday-french.intro':
+      '„Wortschatz“ ist verfügbar, wenn du Englisch oder Französisch lernst.',
     'everyday-french.step1':
-      'Öffne „Wortschatz“ und wähle ein Thema. Fang mit dem Vorstellen an oder probiere eine Alltagssituation auf A1-Niveau aus. Nimm zum Beispiel ein Taxi, fahr mit Bus und Bahn, sprich über das Wetter, steig ins Flugzeug oder geh durch den Zoll.',
+      'Wähle ein Thema. Hör dir in Englisch A0 die Beispiele an und löse pro Übung zehn Aufgaben. Übe mit den Bildern, Gefühle, Farben und die Lage von Gegenständen zu beschreiben.',
     'everyday-french.step2':
-      'Dreh eine Karte um, um die Übersetzung zu sehen, oder schalte die farbige Markierung ein: Sie hebt in Wörtern, Sätzen und Dialogen die Laute hervor und streicht stumme Buchstaben durch. Definitionen und Hinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Prüfe deine Antworten in einer Dialogübung. Für jede richtige Zeile siehst du die Übersetzung.',
+      'Dreh eine Karte um, um die Übersetzung zu sehen. Wenn du einen Dialog prüfst, siehst du die Übersetzung der richtigen Zeilen. Bei den französischen Themen kannst du auch Laute hervorheben und stumme Buchstaben durchstreichen.',
     'verbs-section.title': 'Verben',
     'verbs-section.summary': 'Wichtige französische Verben im Präsens',
     'verbs-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
@@ -1248,12 +1251,13 @@ export const tutorial = defineMessages({
   },
   es: {
     'everyday-french.title': 'Vocabulario',
-    'everyday-french.summary': 'Temas de la vida cotidiana de A0 a B2',
-    'everyday-french.intro': 'Esta sección está disponible si estás aprendiendo francés.',
+    'everyday-french.summary': 'Inglés para principiantes y francés para el día a día',
+    'everyday-french.intro':
+      'La sección «Vocabulario» está disponible si estudias inglés o francés.',
     'everyday-french.step1':
-      'Abre «Vocabulario» y elige un tema. Empieza por las presentaciones o prueba una situación de nivel A1, como coger un taxi, usar el transporte público, hablar del tiempo, coger un avión o pasar por la aduana.',
+      'Elige un tema. En inglés A0, escucha los ejemplos y haz las diez actividades de cada ejercicio. Usa las imágenes para practicar las emociones, los colores y la posición de los objetos.',
     'everyday-french.step2':
-      'Dale la vuelta a una tarjeta para ver la traducción, o activa el código de colores para resaltar los sonidos y tachar las letras mudas en palabras, frases y diálogos. Las definiciones y las pistas aparecen en el idioma que has elegido en «Idioma de las traducciones». Comprueba tus respuestas en un ejercicio de diálogo para ver la traducción de las frases que has acertado.',
+      'Dale la vuelta a una tarjeta para ver la traducción. Comprueba un diálogo para ver la traducción de las frases que has acertado. En los temas de francés también puedes resaltar los sonidos y tachar las letras mudas.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos esenciales del francés en presente',
     'verbs-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
@@ -1561,12 +1565,13 @@ export const tutorial = defineMessages({
   },
   pt: {
     'everyday-french.title': 'Vocabulário',
-    'everyday-french.summary': 'Temas do dia a dia de A0 a B2',
-    'everyday-french.intro': 'Esta secção está disponível se estiver a aprender francês.',
+    'everyday-french.summary': 'Inglês para principiantes e francês do dia a dia',
+    'everyday-french.intro':
+      'A secção «Vocabulário» está disponível se estiver a aprender inglês ou francês.',
     'everyday-french.step1':
-      'Abra «Vocabulário» e escolha um tema. Comece pelas apresentações ou experimente uma situação de nível A1, como apanhar um táxi, usar os transportes públicos, falar do tempo, apanhar um avião ou passar pela alfândega.',
+      'Escolha um tema. Em inglês A0, ouça os exemplos e faça as dez tarefas de cada exercício. Use as imagens para praticar as emoções, as cores e a posição dos objetos.',
     'everyday-french.step2':
-      'Vire um cartão para ver a tradução, ou ative o código de cores para destacar os sons e riscar as letras mudas em palavras, frases e diálogos. As definições e as pistas aparecem no idioma escolhido em «Idioma das traduções». Verifique as respostas num exercício de diálogo para ver a tradução das falas que acertou.',
+      'Vire um cartão para ver a tradução. Verifique as respostas num diálogo para ver a tradução das falas que acertou. Nos temas de francês, também pode destacar os sons e riscar as letras mudas.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos essenciais do francês no presente',
     'verbs-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
@@ -1874,12 +1879,12 @@ export const tutorial = defineMessages({
   },
   it: {
     'everyday-french.title': 'Lessico',
-    'everyday-french.summary': 'Temi di vita quotidiana da A0 a B2',
-    'everyday-french.intro': 'Questa sezione è disponibile se stai studiando francese.',
+    'everyday-french.summary': 'Inglese per principianti e francese di tutti i giorni',
+    'everyday-french.intro': 'La sezione «Lessico» è disponibile se studi inglese o francese.',
     'everyday-french.step1':
-      'Apri «Lessico» e scegli un tema. Inizia con le presentazioni o prova una situazione di livello A1, come prendere un taxi, usare i mezzi pubblici, parlare del tempo, prendere un aereo o passare la dogana.',
+      'Scegli un tema. Per l’inglese A0, ascolta gli esempi e svolgi le dieci attività di ogni esercizio. Usa le immagini per esercitarti a descrivere emozioni, colori e posizione degli oggetti.',
     'everyday-french.step2':
-      'Gira una scheda per vedere la traduzione oppure attiva il codice a colori per evidenziare i suoni e barrare le lettere mute in parole, frasi e dialoghi. Le definizioni e i suggerimenti appaiono nella lingua scelta in «Lingua delle traduzioni». Controlla le risposte in un esercizio di dialogo per vedere la traduzione delle battute corrette.',
+      'Gira una scheda per vedere la traduzione. Controlla un dialogo per vedere la traduzione delle battute corrette. Nei temi di francese puoi anche evidenziare i suoni e barrare le lettere mute.',
     'verbs-section.title': 'Verbi',
     'verbs-section.summary': 'I verbi fondamentali del francese al presente',
     'verbs-section.intro': 'Questa sezione è disponibile se stai studiando francese.',

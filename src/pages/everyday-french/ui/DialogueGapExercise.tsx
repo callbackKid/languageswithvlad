@@ -1,7 +1,8 @@
-import { type FC, Fragment, useState } from 'react';
+import { type FC, Fragment, useEffect, useState } from 'react';
 
 import { useTranslationLanguage } from '@/shared/config';
 import { common, exercises, translator, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { shuffle } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
@@ -9,10 +10,13 @@ import Speak from '@/shared/ui/Speak';
 
 import { everydayFrenchText } from '../i18n/everydayFrench';
 import { collectDialogueBlanks, formatCompleteTurn, gradeDialogueGaps } from '../model/gapDialogue';
+import { practiceRound } from '../model/round';
 import type { EverydayGapDialogue } from '../model/types';
 import styles from './EverydayExercises.module.css';
+import LessonPicture from './LessonPicture';
 
 type DialogueGapExerciseProps = {
+  language: 'en' | 'fr';
   lessonTitle: string;
   dialogues: readonly EverydayGapDialogue[];
   onClose: () => void;
@@ -31,15 +35,22 @@ const buildWordChoices = (dialogue: EverydayGapDialogue | undefined): WordChoice
   return shuffle(dialogue.wordBank.map((text, index) => ({ id: index, text })));
 };
 
-const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialogues, onClose }) => {
+const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
+  language,
+  lessonTitle,
+  dialogues: source,
+  onClose,
+}) => {
   const { t } = useTranslation(everydayFrenchText);
-  const translationLanguage = useTranslationLanguage()('fr');
+  const translationLanguage = useTranslationLanguage()(language);
 
   const instructions = translator(everydayFrenchText, translationLanguage);
 
   const exerciseText = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [roundIndex, setRoundIndex] = useState(0);
+
+  const [dialogues, setDialogues] = useState(() => practiceRound(source, language));
 
   const current = dialogues[roundIndex];
   const blanks = current ? collectDialogueBlanks(current) : [];
@@ -53,8 +64,11 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
   const [totalBlanks, setTotalBlanks] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  const loadRound = (nextIndex: number) => {
-    const nextDialogue = dialogues[nextIndex];
+  useEffect(() => () => stopSpeaking(), []);
+
+  const loadRound = (nextIndex: number, rounds = dialogues) => {
+    stopSpeaking();
+    const nextDialogue = rounds[nextIndex];
     const nextBlanks = nextDialogue ? collectDialogueBlanks(nextDialogue) : [];
     setRoundIndex(nextIndex);
     setChoices(buildWordChoices(nextDialogue));
@@ -67,7 +81,9 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
     setTotalRight(0);
     setTotalBlanks(0);
     setFinished(false);
-    loadRound(0);
+    const next = practiceRound(source, language);
+    setDialogues(next);
+    loadRound(0, next);
   };
 
   if (finished || !current) {
@@ -144,6 +160,8 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
   };
 
   const advance = () => {
+    stopSpeaking();
+
     if (roundIndex + 1 >= dialogues.length) {
       setFinished(true);
 
@@ -172,10 +190,18 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
       <p className="hint" lang={translationLanguage}>
         {instructions.t('gapHint')}
       </p>
-      <h3 className={styles['dialogue-title']} lang="fr">
+      <h3 className={styles['dialogue-title']} lang={language}>
         {current.title}
       </h3>
 
+      {current.picture && (
+        <LessonPicture
+          picture={current.picture}
+          label={current.pictureLabel?.[translationLanguage] ?? current.title}
+          language={translationLanguage}
+          decorative={results === null}
+        />
+      )}
       {results === null && (
         <section aria-label={t('gapWordBank')} className={styles.block}>
           <p className={styles.label}>{t('gapWordBank')}</p>
@@ -190,7 +216,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
                   className={`${styles['word-chip']} ${isUsed ? styles['word-chip-used'] : ''}`.trim()}
                   disabled={isUsed}
                   onClick={() => pickWord(choice.id)}
-                  lang="fr"
+                  lang={language}
                 >
                   {choice.text}
                 </Button>
@@ -200,7 +226,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
         </section>
       )}
 
-      <dl className={styles['gap-dialogue']} lang="fr">
+      <dl className={styles['gap-dialogue']} lang={language}>
         {current.turns.map((turn, turnIndex) => {
           const fullLine = formatCompleteTurn(turn);
           const isCorrect =
@@ -251,7 +277,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
                                 ? t('gapClearSlot', { index: blank.globalIndex + 1 })
                                 : t('gapSlotLabel', { index: blank.globalIndex + 1 })
                             }
-                            lang="fr"
+                            lang={language}
                           >
                             {value ?? '___'}
                           </Button>
@@ -268,7 +294,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({ lessonTitle, dialog
                     </span>
                   )}
                 </p>
-                {results !== null && <Speak text={fullLine} language="fr" />}
+                {results !== null && <Speak text={fullLine} language={language} />}
               </dd>
             </div>
           );

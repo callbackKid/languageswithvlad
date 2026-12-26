@@ -2,10 +2,12 @@ import type { UiLanguage } from '@/shared/i18n';
 
 export type EverydayTranslationLanguage = Exclude<UiLanguage, 'fr'>;
 
-type LessonText = Record<UiLanguage, string>;
+export type LessonText = Record<UiLanguage, string>;
 
 export type EverydayWord = {
   word: string;
+  picture?: string;
+  example?: string;
   meaning: LessonText;
   translations: Record<EverydayTranslationLanguage, string>;
 };
@@ -13,6 +15,7 @@ export type EverydayWord = {
 export type EverydayPhraseGroup = {
   title: string;
   phrases: readonly string[];
+  swatches?: readonly string[];
 };
 
 export type EverydayDialogueTurn = {
@@ -36,18 +39,21 @@ export type EverydayGapTurn = {
 
 export type EverydayGapDialogue = {
   title: string;
+  picture?: string;
+  pictureLabel?: LessonText;
   wordBank: readonly string[];
   turns: readonly EverydayGapTurn[];
 };
 
 export type EverydayLesson = {
+  language?: 'fr' | 'en';
   id: string;
   path: string;
   eyebrow: string;
   title: string;
   cardSummary: string;
   intro: LessonText;
-  dialoguesTitle: string;
+  dialoguesTitle?: string;
   words: readonly EverydayWord[];
   phrases: readonly EverydayPhraseGroup[];
   dialogues: readonly EverydayDialogue[];

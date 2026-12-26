@@ -52,6 +52,19 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'new',
+        languages: ['en'],
+        text: {
+          en: 'Vocabulary now has nine English A0 topics, from first introductions to classroom phrases. Practise with pictures, audio and ten tasks per exercise.',
+          ru: 'В разделе «Лексика» появились девять тем по английскому языку уровня A0 — от знакомства до фраз для занятий. В каждом упражнении по десять заданий. В помощь вам — картинки и озвученные примеры.',
+          fr: 'La rubrique « Vocabulaire » propose désormais neuf thèmes d’anglais A0, des présentations aux phrases utiles en classe. Entraînez-vous avec des images, des exemples audio et dix questions par exercice.',
+          de: 'Unter „Wortschatz“ findest du jetzt neun Englischthemen auf Niveau A0, vom ersten Kennenlernen bis zu Sätzen für den Unterricht. Übe mit Bildern, Hörbeispielen und zehn Aufgaben pro Übung.',
+          es: 'En «Vocabulario» tienes nueve temas nuevos de inglés A0, desde las presentaciones hasta las frases para usar en clase. Practica con imágenes, ejemplos de audio y diez actividades por ejercicio.',
+          pt: 'Em «Vocabulário» há agora nove temas de inglês A0, desde as apresentações até às frases úteis na sala de aula. Pratique com imagens, exemplos áudio e dez tarefas por exercício.',
+          it: 'In «Lessico» trovi ora nove temi di inglese A0, dalle presentazioni alle frasi da usare in classe. Esercitati con immagini, esempi audio e dieci attività per esercizio.',
+        },
+      },
+      {
+        kind: 'new',
         text: {
           en: 'Today’s practice shows how many words are due for review. Getting a word right when it’s due gradually increases the gap between reviews. Miss a word and it returns tomorrow.',
           ru: 'В разделе «Тренировка на сегодня» видно, сколько слов пора повторить. Если вы правильно отвечаете, когда пора повторить слово, интервал между повторениями постепенно растёт. Если вы ошибётесь в слове, оно вернётся завтра.',

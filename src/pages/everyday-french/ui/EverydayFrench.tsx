@@ -1,12 +1,14 @@
 import { ArrowLeft } from 'lucide-react';
 import { type FC, useEffect, useState } from 'react';
 
-import { EVERYDAY_FRENCH_PATH, isStudied, useSettings } from '@/shared/config';
-import { app, common, useTranslation } from '@/shared/i18n';
+import { ENGLISH_PATH, EVERYDAY_FRENCH_PATH, isStudied, useSettings } from '@/shared/config';
+import { UI_LANGUAGES, app, common, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor, usePath } from '@/shared/lib/router';
 import { Button, Note, Spinner } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 
+import { everydayFrenchText } from '../i18n/everydayFrench';
+import { englishCards } from '../model/english/cards';
 import {
   EVERYDAY_LESSON_CARDS,
   findEverydayCard,
@@ -17,6 +19,11 @@ import type { EverydayLesson } from '../model/types';
 import styles from './EverydayFrench.module.css';
 import EverydayLessonView from './EverydayLessonView';
 
+const VOCABULARY_LANGUAGES = [
+  { path: EVERYDAY_FRENCH_PATH, language: 'fr' },
+  { path: ENGLISH_PATH, language: 'en' },
+] as const;
+
 const EverydayFrench: FC = () => {
   const { t } = useTranslation(app);
   const commonText = useTranslation(common);
@@ -24,7 +31,17 @@ const EverydayFrench: FC = () => {
   const path = usePath();
 
   const title = t('section.everyday-french');
-  const activeCard = findEverydayCard(path);
+
+  const vocabulary = useTranslation(everydayFrenchText);
+
+  const french = isStudied('fr', settings);
+  const english = isStudied('en', settings);
+  const requested = findEverydayCard(path);
+  const activeCard =
+    requested && isStudied(requested.language ?? 'fr', settings) ? requested : undefined;
+  const showEnglish = english && (!french || path.startsWith(ENGLISH_PATH));
+  const indexPath = showEnglish ? ENGLISH_PATH : EVERYDAY_FRENCH_PATH;
+  const cards = showEnglish ? Object.values(englishCards) : EVERYDAY_LESSON_CARDS;
   const cachedLesson = activeCard ? getCachedEverydayLesson(activeCard.path) : undefined;
 
   const [loaded, setLoaded] = useState<{ path: string; lesson: EverydayLesson } | null>(null);
@@ -65,11 +82,11 @@ const EverydayFrench: FC = () => {
     };
   }, [activeCard, cachedLesson, requestKey]);
 
-  if (!isStudied('fr', settings)) {
+  if (!french && !english) {
     return (
       <>
         <PageHead title={title} guide="everyday-french" />
-        <p role="status">{t('everydayFrenchUnavailable')}</p>
+        <p role="status">{vocabulary.t('unavailable')}</p>
       </>
     );
   }
@@ -79,27 +96,44 @@ const EverydayFrench: FC = () => {
       <PageHead title={title} guide="everyday-french" />
 
       {!activeCard ? (
-        <div className={styles.lessons}>
-          {EVERYDAY_LESSON_CARDS.map((card) => (
-            <a
-              key={card.id}
-              className={styles.lesson}
-              lang="fr"
-              href={hrefFor(card.path)}
-              onClick={(event) => followLink(event, card.path)}
-            >
-              <span className={styles.eyebrow}>{card.eyebrow}</span>
-              <strong>{card.title}</strong>
-              <span className={styles['lesson-summary']}>{card.cardSummary}</span>
-            </a>
-          ))}
-        </div>
+        <>
+          {english && french && (
+            <nav className={styles.languages} aria-label={vocabulary.t('languageNav')}>
+              {VOCABULARY_LANGUAGES.map(({ path: target, language }) => (
+                <a
+                  key={target}
+                  href={hrefFor(target)}
+                  onClick={(event) => followLink(event, target)}
+                  lang={language}
+                  aria-current={target === indexPath ? 'page' : undefined}
+                >
+                  {UI_LANGUAGES.find((item) => item.id === language)?.name}
+                </a>
+              ))}
+            </nav>
+          )}
+          <div className={styles.lessons}>
+            {cards.map((card) => (
+              <a
+                key={card.id}
+                className={styles.lesson}
+                lang={card.language ?? 'fr'}
+                href={hrefFor(card.path)}
+                onClick={(event) => followLink(event, card.path)}
+              >
+                <span className={styles.eyebrow}>{card.eyebrow}</span>
+                <strong>{card.title}</strong>
+                <span className={styles['lesson-summary']}>{card.cardSummary}</span>
+              </a>
+            ))}
+          </div>
+        </>
       ) : (
         <>
           <a
             className={styles.back}
-            href={hrefFor(EVERYDAY_FRENCH_PATH)}
-            onClick={(event) => followLink(event, EVERYDAY_FRENCH_PATH)}
+            href={hrefFor(indexPath)}
+            onClick={(event) => followLink(event, indexPath)}
           >
             <ArrowLeft size={15} aria-hidden="true" /> {title}
           </a>

@@ -34,6 +34,12 @@ a11y everyday-french
 nav /everyday-french/commander-une-boisson
 wait-text Les mots utiles
 a11y everyday-french-drink
+nav /everyday-english
+wait-for h1
+a11y everyday-english
+nav /everyday-english/feelings
+wait-text How do you feel?
+a11y everyday-english-feelings
 nav /verbs
 wait-for h1
 a11y verbs

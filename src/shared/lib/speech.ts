@@ -733,6 +733,7 @@ export const forSpeech = (text: string): string => {
   return alternatives
     .replace(/(\p{L}+)(?:\/\p{L}+)+/gu, '$1')
     .replace(/\([^)]*\)/g, '')
+    .replace(/\s*[→—]\s*/g, ', ')
     .replace(/(['’])\s+/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();

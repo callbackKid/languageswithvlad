@@ -118,6 +118,9 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 
 **Building exercises and rounds:**
 
+- [ ] Open Vocabulary with English only, French only and both selected. Open each English A0 topic directly, flip a card and change the translation language. Check English audio and French-only sound colouring.
+- [ ] Check that each English exercise has ten tasks, including retries with twelve feelings. Check both matching groups, dialogue order, one gap per dialogue, translated feedback and the position of the red ball in each room picture.
+
 - [ ] `toCrosswordLetters`, `toAnswer`, `generateCrossword` (`src/pages/games/lib/crossword.ts`): article stripping, `œ`/`æ`/`ß`, length bounds, every word crosses another, no side-by-side touching, cell numbering.
 - [ ] `overlaps` / `distractors` (`src/entities/lesson/model/quiz.ts`).
 - [ ] `wordsForGroupExercise` / `canMakeGroupExercise` (`src/features/make-exercise/model/groupWords.ts`): 2 French + 2 German words → not allowed; 3 + 2 → the three French ones; more than 30 words → 30; words without a translation.

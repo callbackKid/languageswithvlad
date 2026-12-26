@@ -6,6 +6,7 @@ import {
   GUIDES,
   SECTIONS,
   isStudied,
+  sectionPath,
   useSettings,
   useTeacher,
 } from '@/shared/config';
@@ -46,6 +47,7 @@ type OpenLinkProps = {
 const OpenLink: FC<OpenLinkProps> = ({ section, children }) => {
   const { t } = useTranslation(tutorial);
   const sectionName = useTranslation(app).t(`section.${section}`);
+  const settings = useSettings();
 
   const entry = SECTIONS.find((candidate) => candidate.id === section);
 
@@ -53,11 +55,13 @@ const OpenLink: FC<OpenLinkProps> = ({ section, children }) => {
     return null;
   }
 
+  const targetPath = sectionPath(entry, settings);
+
   return (
     <a
       className="open-link"
-      href={hrefFor(entry.path)}
-      onClick={(event) => followLink(event, entry.path)}
+      href={hrefFor(targetPath)}
+      onClick={(event) => followLink(event, targetPath)}
     >
       {children ?? t('open', { section: sectionName })} →
     </a>
@@ -223,14 +227,17 @@ const Tutorial: FC = () => {
   const mockLabel = (key: string) => (isTutorialKey(key) ? t(key) : '');
 
   const { isTeacher } = useTeacher();
-  const isStudyingFrench = isStudied('fr', useSettings());
+  const settings = useSettings();
+
+  const isStudyingFrench = isStudied('fr', settings);
 
   const visibleGuides = GUIDES.filter(
     (guide) =>
       (guide.id !== 'everyday-french' &&
         guide.id !== 'verbs-section' &&
         guide.id !== 'phonetics-section') ||
-      isStudyingFrench
+      isStudyingFrench ||
+      (guide.id === 'everyday-french' && isStudied('en', settings))
   );
 
   // opened from a page's "?" (/tutorial#guide-verbs): go straight to that card

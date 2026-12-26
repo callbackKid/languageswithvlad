@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 108">
+<rect width="160" height="108" rx="16" fill="#F8EDDC"/>
+<g stroke="#213753" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-8 80 54)"><rect x="31" y="12" width="98" height="83" rx="4" fill="#FFF6CF"/>
+<rect x="39" y="19" width="82" height="60" rx="0" fill="#D4BD93"/>
+<path d="M43 78Q80 42 117 78Z" fill="#C5895B"/>
+<circle cx="80" cy="46" r="17" fill="#FFF6CF"/>
+<path d="M77 29Q70 19 83 26M74 45V47M86 45V47M76 53Q80 56 84 53" fill="none"/>
+<text x="61" y="92" font-family="sans-serif" font-size="13" font-weight="bold" stroke="none" fill="#213753">1950</text>
+</g>
+</g>
+</svg>

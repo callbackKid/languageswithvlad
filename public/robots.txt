@@ -4,6 +4,7 @@ Disallow: /api/
 Disallow: /lessons
 Disallow: /all-lessons
 Disallow: /everyday-french
+Disallow: /everyday-english
 Disallow: /verbs
 Disallow: /phonetics
 Disallow: /document

@@ -9,14 +9,16 @@ import Speak from '@/shared/ui/Speak';
 import { everydayFrenchText } from '../i18n/everydayFrench';
 import { type EverydayWord, wordTranslation } from '../model/types';
 import styles from './EverydayFrench.module.css';
+import LessonPicture from './LessonPicture';
 
 type WordCardProps = {
+  language: 'en' | 'fr';
   item: EverydayWord;
   translationLanguage: UiLanguage;
   showColours: boolean;
 };
 
-const WordCard: FC<WordCardProps> = ({ item, translationLanguage, showColours }) => {
+const WordCard: FC<WordCardProps> = ({ language, item, translationLanguage, showColours }) => {
   const { t } = useTranslation(everydayFrenchText);
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -27,13 +29,24 @@ const WordCard: FC<WordCardProps> = ({ item, translationLanguage, showColours })
       <div className={styles['word-inner']}>
         <div className={styles['word-face']} inert={isFlipped}>
           <div className={styles['word-term']}>
-            <span lang="fr">
+            <span lang={language}>
               <SoundText text={item.word} enabled={showColours} />
             </span>
-            <Speak text={item.word} language="fr" />
+            <Speak text={item.word} language={language} />
           </div>
-          <p className={styles['word-meaning']} lang={translationLanguage}>
-            {item.meaning[translationLanguage]}
+          {item.picture && (
+            <LessonPicture
+              picture={item.picture}
+              label={item.word}
+              language={language}
+              decorative
+            />
+          )}
+          <p
+            className={styles['word-meaning']}
+            lang={item.example ? language : translationLanguage}
+          >
+            {item.example ?? item.meaning[translationLanguage]}
           </p>
           <div className={styles['word-footer']}>
             <IconButton
@@ -49,10 +62,10 @@ const WordCard: FC<WordCardProps> = ({ item, translationLanguage, showColours })
 
         <div className={`${styles['word-face']} ${styles['word-back']}`} inert={!isFlipped}>
           <div className={styles['word-term']}>
-            <span className={styles['word-back-term']} lang="fr">
+            <span className={styles['word-back-term']} lang={language}>
               <SoundText text={item.word} enabled={showColours} />
             </span>
-            <Speak text={item.word} language="fr" />
+            <Speak text={item.word} language={language} />
           </div>
           <p className={styles['word-translation']} lang={translationLanguage}>
             {translation}
@@ -60,7 +73,7 @@ const WordCard: FC<WordCardProps> = ({ item, translationLanguage, showColours })
           <div className={styles['word-footer']}>
             <IconButton
               className={styles['word-flip']}
-              label={t('hideTranslation')}
+              label={t(item.example ? 'showExample' : 'hideTranslation')}
               aria-pressed={true}
               onClick={() => setIsFlipped(false)}
             >

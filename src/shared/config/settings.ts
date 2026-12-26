@@ -13,7 +13,7 @@ import {
   TENSES_BY_LANGUAGE,
   VERB_LANGUAGES,
 } from './languages';
-import { type Section, SECTIONS } from './routes';
+import { type Section, ENGLISH_PATH, SECTIONS } from './routes';
 
 /* The student's settings, saved in this browser. The interface language has its own store
    (src/shared/i18n/core.tsx); everything else lives here. */
@@ -210,3 +210,8 @@ export const useSettings = () => useSyncExternalStore(subscribe, getSettings, ge
 
 export const isStudied = (language: Language | undefined, settings: Settings = current) =>
   settings.studying.includes(language ?? 'fr');
+
+export const sectionPath = (entry: (typeof SECTIONS)[number], settings: Settings = current) =>
+  entry.id === 'everyday-french' && !isStudied('fr', settings) && isStudied('en', settings)
+    ? ENGLISH_PATH
+    : entry.path;

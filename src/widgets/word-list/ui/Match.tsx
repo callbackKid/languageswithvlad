@@ -14,6 +14,7 @@ export type MatchPair = {
   id: string;
   a: string;
   b: string;
+  visual?: ReactNode;
   kind?: 'synonym' | 'antonym';
   word?: Word;
 };
@@ -61,6 +62,7 @@ type MatchProps = {
   language?: Language;
   closeLabel?: string;
   hint?: ReactNode;
+  title?: string;
   onClose: () => void;
   onRestart: () => void;
 };
@@ -71,6 +73,7 @@ const Match: FC<MatchProps> = ({
   language: defaultLanguage,
   closeLabel,
   hint,
+  title: customTitle,
   onClose,
   onRestart,
 }) => {
@@ -95,7 +98,7 @@ const Match: FC<MatchProps> = ({
   const language = defaultLanguage ?? pairs[0]?.word?.language ?? 'fr';
   const byId = Object.fromEntries(round.map((pair) => [pair.id, pair]));
   const roundDone = round.length > 0 && done.size === round.length;
-  const title = mode === 'syn' ? t('synonyms') : t('matchTranslations');
+  const title = customTitle ?? (mode === 'syn' ? t('synonyms') : t('matchTranslations'));
 
   const choose = (side: Side, id: string) => {
     if (done.has(id)) {
@@ -170,7 +173,7 @@ const Match: FC<MatchProps> = ({
         onClick={() => choose(side, id)}
         lang={side === 'left' || mode === 'syn' ? pairLanguage : pairTranslation}
       >
-        {side === 'left' ? pair.a : pair.b}
+        {side === 'left' ? pair.a : (pair.visual ?? pair.b)}
         {side === 'right' && isDone && mode === 'syn' && (
           <span className={styles.kind} lang={uiLanguage}>
             {pair.kind === 'synonym' ? t('synonymTag') : t('antonymTag')}

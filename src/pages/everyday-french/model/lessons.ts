@@ -17,11 +17,12 @@ import {
   WEATHER_PATH,
 } from '@/shared/config';
 
+import { englishCards } from './english/cards';
 import type { EverydayLesson } from './types';
 
 export type EverydayLessonCard = Pick<
   EverydayLesson,
-  'id' | 'path' | 'eyebrow' | 'title' | 'cardSummary'
+  'language' | 'id' | 'path' | 'eyebrow' | 'title' | 'cardSummary'
 >;
 
 // Lightweight card metadata so the Vocabulary index stays small; full lessons load on demand.
@@ -155,6 +156,21 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
 ];
 
 const LOADERS: Record<string, () => Promise<EverydayLesson>> = {
+  [englishCards.beHave.path]: () => import('./english/beHave').then((module) => module.default),
+  [englishCards.questions.path]: () =>
+    import('./english/questions').then((module) => module.default),
+  [englishCards.possessives.path]: () =>
+    import('./english/possessives').then((module) => module.default),
+  [englishCards.room.path]: () => import('./english/room').then((module) => module.default),
+  [englishCards.feelings.path]: () => import('./english/feelings').then((module) => module.default),
+  [englishCards.adjectives.path]: () =>
+    import('./english/adjectives').then((module) => module.default),
+  [englishCards.introductions.path]: () =>
+    import('./english/introductions').then((module) => module.default),
+  [englishCards.countries.path]: () =>
+    import('./english/countries').then((module) => module.default),
+  [englishCards.classroom.path]: () =>
+    import('./english/classroom').then((module) => module.default),
   [INTRODUCE_YOURSELF_PATH]: () =>
     import('./introduceYourself').then((module) => module.INTRODUCE_YOURSELF_LESSON),
   [TAXI_PATH]: () => import('./taxi').then((module) => module.TAXI_LESSON),
@@ -184,7 +200,10 @@ const normalizePath = (path: string) => '/' + path.split('/').filter(Boolean).jo
 export const findEverydayCard = (path: string): EverydayLessonCard | undefined => {
   const normalized = normalizePath(path);
 
-  return EVERYDAY_LESSON_CARDS.find((card) => card.path === normalized);
+  return (
+    EVERYDAY_LESSON_CARDS.find((card) => card.path === normalized) ??
+    Object.values(englishCards).find((card) => card.path === normalized)
+  );
 };
 
 export const getCachedEverydayLesson = (path: string): EverydayLesson | undefined =>

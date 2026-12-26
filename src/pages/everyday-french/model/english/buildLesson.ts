@@ -1,0 +1,209 @@
+import type { EverydayLesson, LessonText } from '../types';
+import { englishCards } from './cards';
+
+export const line = (
+  en: string,
+  ru: string,
+  fr: string,
+  de: string,
+  es: string,
+  pt: string,
+  it: string
+): LessonText => ({ en, ru, fr, de, es, pt, it });
+
+type Scene = {
+  title: string;
+  term: LessonText;
+  turns: [LessonText, LessonText, LessonText];
+  alternatives: [string, string];
+  picture?: string;
+};
+
+// A single bracketed answer keeps the spoken, ordered and gap versions of a scene in sync.
+const splitTurn = (translation: LessonText, index: number) => {
+  const marked = translation.en;
+  const match = /\[([^\]]+)\]/.exec(marked);
+  const answer = match?.[1];
+  const text = marked.replace(/[[\]]/g, '');
+
+  return {
+    who: index % 2 === 0 ? 'A' : 'B',
+    translation: { ...translation, en: text },
+    text,
+    answers: answer ? [answer] : [],
+    segments: match
+      ? [marked.slice(0, match.index), marked.slice(match.index + match[0].length)]
+      : [text],
+  };
+};
+
+const examples = {
+  beHave: [
+    [
+      'Be',
+      'I am ready.',
+      'You are ready.',
+      'He is ready.',
+      'She is ready.',
+      'It is ready.',
+      'We are ready.',
+      'They are ready.',
+    ],
+    [
+      'Have',
+      'I have a pen.',
+      'You have a pen.',
+      'He has a pen.',
+      'She has a pen.',
+      'It has a tail.',
+      'We have pens.',
+      'They have pens.',
+    ],
+  ],
+  questions: [
+    ['Be', 'You are ready.', 'Are you ready?', 'Where are you?'],
+    [
+      'Have',
+      'You have a pen.',
+      'Do you have a pen?',
+      'Does she have a pen?',
+      'What does she have?',
+    ],
+  ],
+  possessives: [
+    ['One person or thing', 'I → my', 'you → your', 'he → his', 'she → her', 'it → its'],
+    ['More than one person', 'we → our', 'you → your', 'they → their'],
+  ],
+  room: [['Where is it?', 'It’s in the box.', 'It’s on the box.', 'It’s under the box.']],
+  feelings: [
+    [
+      'How do you feel?',
+      'I’m happy.',
+      'I’m not sad.',
+      'Are you tired?',
+      'Yes, I am.',
+      'No, I’m not.',
+    ],
+  ],
+  adjectives: [
+    [
+      'Opposites',
+      'big and small',
+      'cheap and expensive',
+      'dark and light',
+      'good and bad',
+      'new and old',
+      'short and long',
+    ],
+    [
+      'Colours',
+      'a red bag',
+      'a blue pen',
+      'a green book',
+      'a yellow pencil',
+      'a black bag',
+      'grey glasses',
+      'white boots',
+    ],
+  ],
+  introductions: [
+    [
+      'Hello!',
+      'Good morning!',
+      'Good afternoon!',
+      'Good evening!',
+      'Hi! I’m Sam.',
+      'Nice to meet you.',
+    ],
+    ['Goodbye!', 'See you soon!', 'See you tomorrow!', 'Good night!', 'Bye!'],
+  ],
+  countries: [
+    [
+      'Where are you from?',
+      'France — French',
+      'Italy — Italian',
+      'Spain — Spanish',
+      'Brazil — Brazilian',
+      'Japan — Japanese',
+    ],
+    [
+      'What nationality are you?',
+      'China — Chinese',
+      'Canada — Canadian',
+      'Mexico — Mexican',
+      'Portugal — Portuguese',
+      'India — Indian',
+    ],
+  ],
+  classroom: [
+    [
+      'The teacher',
+      'Stand up, please.',
+      'Sit down, please.',
+      'Open your book.',
+      'Close your book.',
+      'Look at the board.',
+    ],
+    [
+      'The student',
+      'I don’t understand.',
+      'Can you help me?',
+      'Can you repeat that, please?',
+      'How do you spell it?',
+    ],
+  ],
+} satisfies Record<keyof typeof englishCards, [string, ...string[]][]>;
+
+const COLOUR_SWATCHES: Record<string, string> = {
+  'a red bag': '/english/colour-red.svg',
+  'a blue pen': '/english/colour-blue.svg',
+  'a green book': '/english/colour-green.svg',
+  'a yellow pencil': '/english/colour-yellow.svg',
+  'a black bag': '/english/colour-black.svg',
+  'grey glasses': '/english/colour-grey.svg',
+  'white boots': '/english/colour-white.svg',
+};
+
+export const buildLesson = (
+  id: keyof typeof englishCards,
+  intro: LessonText,
+  scenes: Scene[]
+): EverydayLesson => {
+  const dialogues = scenes.map(({ title, turns, alternatives, picture, term }) => {
+    const lines = turns.map(splitTurn);
+    const answers = lines.flatMap((turn) => turn.answers);
+
+    if (answers.length !== 1) {
+      throw new Error('Expected one gap in ' + title);
+    }
+
+    return {
+      title,
+      turns: lines,
+      wordBank: [...answers, ...alternatives],
+      ...(picture && { picture, pictureLabel: term }),
+    };
+  });
+
+  return {
+    ...englishCards[id],
+    intro,
+    dialogues,
+    gapDialogues: dialogues,
+    phrases: examples[id].map(([title, ...phrases]) => ({
+      title,
+      phrases,
+      ...(id === 'adjectives' &&
+        title === 'Colours' && {
+          swatches: phrases.map((phrase) => COLOUR_SWATCHES[phrase] ?? ''),
+        }),
+    })),
+    words: scenes.map(({ term, picture }, index) => ({
+      word: term.en,
+      meaning: term,
+      translations: term,
+      example: dialogues[index]?.turns.find((turn) => turn.answers.length)?.text ?? term.en,
+      ...(picture && { picture }),
+    })),
+  };
+};
