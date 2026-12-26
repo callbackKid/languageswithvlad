@@ -26,5 +26,8 @@
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
   ],
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/level-test", "destination": "/level-test.html" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

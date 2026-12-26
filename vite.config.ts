@@ -5,12 +5,13 @@ import { defineConfig } from 'vite';
 
 import { excalidrawLifecycle } from './build-tools/excalidrawLifecycle';
 import { interfaceCatalogs } from './build-tools/interfaceCatalogs';
+import { publicPages } from './build-tools/publicPages';
 import { zoomRuntime } from './build-tools/zoomRuntime';
 
 const EXCALIDRAW_PRODUCTION_PATH = '/node_modules/@excalidraw/excalidraw/dist/prod/';
 
 export default defineConfig({
-  plugins: [interfaceCatalogs(), zoomRuntime(), excalidrawLifecycle(), react()],
+  plugins: [interfaceCatalogs(), zoomRuntime(), excalidrawLifecycle(), react(), publicPages()],
   build: {
     rollupOptions: {
       output: {

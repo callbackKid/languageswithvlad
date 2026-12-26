@@ -15,7 +15,7 @@ What checks the code today, how to run each check, and the plan for real tests, 
 
 ## What runs now
 
-Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on it. The suite starts with a grading unit test and runs as part of `yarn verify` and the pre-commit hook. Run `yarn perf:budget` to check the production startup gzip budgets for JavaScript, the largest language catalog, and CSS.
+Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on it. The suite starts with a grading unit test and runs as part of `yarn verify` and the pre-commit hook. Run `yarn perf:budget` to check the production startup gzip budgets for JavaScript, the largest language catalog, and CSS. The same command checks Zoom and the largest other lazy chunk separately.
 
 ### Static checks
 
@@ -179,9 +179,9 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 
 ### 5. CI on GitHub Actions
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull request and runs the same `yarn verify` checks, including zero ESLint warnings, API guards and duplicate detection. CI also checks interface texts and the startup budget.
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request and runs the same `yarn verify` checks, including zero ESLint warnings, API guards and duplicate detection. CI also checks interface texts and startup and secondary bundle budgets.
 
-- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `npx --yes tsx .agents/skills/audit-app/check-texts.ts`, and `yarn perf:budget`.
+- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `yarn check:texts`, and `yarn perf:budget`.
 - [x] Node 22 comes from `.nvmrc`. CI requires a clean production `yarn audit`, reports development advisories separately and fails on an incomplete audit. Knip ignores the Yarn built-in `audit` as a standalone binary. Dependabot checks npm and GitHub Actions weekly.
 - [x] Pull requests list manual review candidates with `check-rules.sh`. CI builds the app and runs the fixture-based Chrome and axe-core sweep at 390 px in both themes.
 - [ ] Later in the same workflow: the Playwright tests (install Chrome with `npx playwright install --with-deps chromium`).
@@ -207,3 +207,11 @@ Ideas to revisit once steps 1–5 are in place; none are required up front.
 - **Lighthouse CI / Core Web Vitals:** extend `yarn perf:budget` with runtime checks (LCP, CLS, PWA installability) on the built app in CI.
 - **Cross-browser E2E:** add WebKit (and optionally Firefox) to Playwright to catch iOS Safari quirks (speech synthesis, `localStorage`, viewport behavior).
 - **Mutation testing** (e.g. Stryker): only worth considering once a large unit test suite already exists.
+
+### Additional regression cases for the owner
+
+- [ ] Speech should read `le garçon / la fille` as `le garçon`, `il/elle/on se lève` as `il se lève`, and `allé(e)s` as `allés`.
+- [ ] Check `Проспрягать parler — présent` and `Conjuguer aimer — PC` open the correct drill. Match `l'eau` against `L’eau` and verify a genuinely missing choice still becomes a gap.
+- [ ] In each A2-only test, try no answers, all wrong, just below 73% and at least 73%. Expect a recommendation to take A1 below the threshold and A2 above it. Check the copied report too.
+- [ ] In a lesson with English menus and Russian translations, inspect both phonetics requests for `explainIn: ru`. Reopen the tab, reload and switch only the interface language to confirm compatible results are reused.
+- [ ] Delay health and return `ai: false`. Check for zero automatic analysis requests. Check keyboard word lookup, Escape, phrase selection and axe on a failed standalone level-test download.

@@ -158,3 +158,15 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 4. New text: all seven interface languages filled in, and it reads naturally in each.
 5. New feature or route change: update `README.md` (including the Pages table), `public/robots.txt`, `TESTING.md`, a guide or step in the Tutorial, validate any dynamic sub-slugs, and remove completed items from local `DEVEL/` task notes.
 6. A change students will notice: an entry for today in `src/pages/news/model/news.ts`, so it shows on the News page.
+
+## Lesson correctness and release safeguards
+
+- Resolve teaching explanations and practice prompts with the effective translation language. Use the same language for requests, cached explanations and their HTML `lang`. Keep navigation and action labels in the interface language.
+- Separate whole-phrase speech alternatives from inline grammatical variants. Preserve the subject and predicate of the selected reading.
+- Wait for a positive capability check for the current document before starting automatic paid work. Keep local reading available while waiting and on failure.
+- Estimate proficiency only for assessed levels. Recommend a lower test when its prerequisites are unknown. Parse homework labels and tense aliases consistently when detecting and extracting tasks.
+- Match choices exactly first, then normalize case, whitespace and apostrophes with `normalizeWordText`. Grade against the actual displayed option.
+- Give loading, error and retry screens the same landmark and heading guarantees as loaded routes. Preserve keyboard access, focus return and text selection in interactive reading passages.
+- Run CI tools from exact project dependencies or explicit versions. Scope transitive overrides to compatible consumers and recheck them when upgrading their parents.
+- Budget gzip sizes for Zoom and other lazy chunks separately from startup resources. Reserve layout space for asynchronously decoded previews.
+- Provide initial share metadata with absolute URLs for public pages. Keep the sitemap limited to public routes and exclude student documents.

@@ -43,3 +43,15 @@ Self-review and PR checklist tailored to this project (React + TypeScript + Vite
 - [ ] Run `yarn verify` for lint, formatting, types, FSD, Knip, API security, duplicate code and unit tests. Record missing coverage for new logic or bug fixes in `TESTING.md`.
 - [ ] Run `yarn build` and `yarn perf:budget` when touching startup code, routes, or dependencies.
 - [ ] Check the change in the running app (and run `check-a11y` for UI changes).
+
+## Lesson and release regressions
+
+- [ ] Change only the translation language, then only the interface language. Inspect explanation requests, cache reuse, `lang` attributes and practice prompts.
+- [ ] Check spoken slash-separated phrases, subject alternatives and optional agreement endings.
+- [ ] Delay or fail health, disable AI and change documents. Confirm local reading works and no automatic analysis starts before authorization and capability checks succeed.
+- [ ] Check empty, partial, borderline and perfect scores for mixed and single-level tests. Try abbreviated homework tenses and verb instructions in each supported language.
+- [ ] Match options with straight and curly apostrophes and mixed case. Verify exact answers win and missing ones fall back safely.
+- [ ] Run axe on loading, failed imports and render errors. Use the keyboard to open and dismiss word lookup, confirm focus returns, and select a phrase with the mouse.
+- [ ] Check pinned CI executables, both dependency audits and tools affected by dependency overrides.
+- [ ] Run startup and lazy bundle budgets. Check board previews on a narrow screen and record real-device timings for heavy pages when hardware is available.
+- [ ] Inspect built sharing tags and sitemap URLs alongside public routes, robots rules and the README.
