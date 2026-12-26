@@ -43,7 +43,7 @@ jobs:
       - run: yarn install --frozen-lockfile
       - name: Verify the project, including API security and duplicate code
         run: yarn verify
-      - run: npx --yes tsx .agents/skills/audit-app/check-texts.ts
+      - run: yarn check:texts
       - run: yarn perf:budget
       - name: List code review candidates
         if: github.event_name == 'pull_request'

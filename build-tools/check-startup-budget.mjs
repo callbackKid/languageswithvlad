@@ -51,9 +51,20 @@ if (!startupCss) {
   throw new Error('Startup bundle has no styles.');
 }
 
-const limits = { scriptAndCatalog: 176_000, css: 13_000 };
+// Allow the large Zoom SDK, while keeping other lazy chunks below the whiteboard font bundle budget.
+const secondary = [...chunks.values()].filter((chunk) => !visited.has(chunk.fileName));
+const zoom = secondary.filter((chunk) =>
+  chunk.moduleIds.some((id) => id.includes('/@zoom/meetingsdk/'))
+);
+const largest = (items) => Math.max(0, ...items.map((item) => bytesOf(item.code)));
+const limits = { scriptAndCatalog: 176_000, css: 13_000, zoom: 1_200_000, secondary: 750_000 };
 const largestCatalog = Math.max(...catalogs.map((item) => bytesOf(item.source)));
-const measured = { scriptAndCatalog: startupJs + largestCatalog, css: startupCss };
+const measured = {
+  scriptAndCatalog: startupJs + largestCatalog,
+  css: startupCss,
+  zoom: largest(zoom),
+  secondary: largest(secondary.filter((chunk) => !zoom.includes(chunk))),
+};
 
 process.stdout.write(`${JSON.stringify({ gzipBytes: measured, limits })}\n`);
 
