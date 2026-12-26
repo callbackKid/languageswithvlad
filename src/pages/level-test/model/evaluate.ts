@@ -159,13 +159,8 @@ export const evaluateTest = (
   let estimatedLevel: EstimatedLevel;
 
   if (levelTotals.A1.total === 0 && levelTotals.A2.total > 0 && levelTotals.B1.total === 0) {
-    if (a2Share >= MASTERY_THRESHOLD) {
-      estimatedLevel = 'A2';
-    } else if (a2Share >= EMERGING_THRESHOLD) {
-      estimatedLevel = 'A1+';
-    } else {
-      estimatedLevel = 'A1';
-    }
+    // A standalone A2 test has no evidence of A1 mastery.
+    estimatedLevel = a2Share >= MASTERY_THRESHOLD ? 'A2' : 'below-A2';
   } else {
     estimatedLevel = estimateCefrLevel(a1Share, a2Share, b1Share);
   }

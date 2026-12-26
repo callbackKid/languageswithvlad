@@ -4,32 +4,45 @@ import { type Section, parsePath } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
 import { Button, Note, Spinner } from '@/shared/ui/controls';
 
-const PageUnavailable: FC = () => {
+// Some lazy pages supply their own main landmark once the module loads.
+const UnavailableMessage: FC<{ standalone?: boolean }> = ({ standalone = false }) => {
   const { t } = useTranslation(common);
 
-  return (
+  const message = (
     <Note tone="err" role="alert">
-      <p>{t('somethingWrong')}</p>
+      <h1>{t('somethingWrong')}</h1>
       <Button onClick={() => window.location.reload()}>{t('tryAgain')}</Button>
     </Note>
   );
+
+  return standalone ? <main className="page">{message}</main> : message;
 };
+
+const PageUnavailable: FC = () => <UnavailableMessage />;
+const StandaloneUnavailable: FC = () => <UnavailableMessage standalone />;
 
 type PageLoadingProps = {
   title: string;
+  standalone?: boolean;
 };
 
-export const PageLoading: FC<PageLoadingProps> = ({ title }) => (
-  <p className="hint" role="status">
-    <Spinner /> {title}…
-  </p>
-);
+export const PageLoading: FC<PageLoadingProps> = ({ title, standalone }) => {
+  const message = (
+    <div role="status">
+      <h1 className="hint">
+        <Spinner /> {title}…
+      </h1>
+    </div>
+  );
+
+  return standalone ? <main className="page">{message}</main> : message;
+};
 
 const loadLessons = () => import('@/pages/lessons');
 export const Lessons = lazy(() =>
   loadLessons().then(
     ({ Lessons }) => ({ default: Lessons }),
-    () => ({ default: PageUnavailable })
+    () => ({ default: StandaloneUnavailable })
   )
 );
 
@@ -158,7 +171,7 @@ const loadLessonDocument = () => import('@/pages/document');
 export const LessonDocument = lazy(() =>
   loadLessonDocument().then(
     ({ LessonDocument }) => ({ default: LessonDocument }),
-    () => ({ default: PageUnavailable })
+    () => ({ default: StandaloneUnavailable })
   )
 );
 
@@ -166,7 +179,7 @@ const loadLevelTest = () => import('@/pages/level-test');
 export const LevelTest = lazy(() =>
   loadLevelTest().then(
     ({ LevelTest }) => ({ default: LevelTest }),
-    () => ({ default: PageUnavailable })
+    () => ({ default: UnavailableMessage })
   )
 );
 

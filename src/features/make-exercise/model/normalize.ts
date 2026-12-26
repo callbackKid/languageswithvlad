@@ -1,7 +1,7 @@
 import { type Language, asUiLanguage } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 import { asArray, asObject, asTexts } from '@/shared/lib/json';
-import { asText } from '@/shared/lib/util';
+import { asText, normalizeWordText } from '@/shared/lib/util';
 
 import { type ExerciseQuestion, type MadeExercise } from './types';
 
@@ -21,11 +21,15 @@ export const normalizeExercise = (
       const answer = asText(item.answer);
       const options = asTexts(item.options);
       const kind = asText(item.type);
+      // Keep the displayed spelling so the round can compare the chosen option exactly.
+      const matchingOption = options.includes(answer)
+        ? answer
+        : options.find((option) => normalizeWordText(option) === normalizeWordText(answer));
       let type: ExerciseQuestion['type'] = 'gap';
 
       if (kind === 'translate') {
         type = 'translate';
-      } else if (kind === 'choice' && options.length > 1 && options.includes(answer)) {
+      } else if (kind === 'choice' && options.length > 1 && matchingOption) {
         type = 'choice';
       }
 
@@ -33,7 +37,7 @@ export const normalizeExercise = (
         type,
         prompt: asText(item.prompt),
         options: type === 'choice' ? options : [],
-        answer,
+        answer: type === 'choice' ? (matchingOption ?? answer) : answer,
         accept: asTexts(item.accept),
         ru: asText(item.ru),
         explanation: asText(item.explanation),

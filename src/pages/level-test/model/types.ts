@@ -13,7 +13,16 @@ export type TestKind = (typeof TEST_KINDS)[number];
 export const TEST_LEVELS = ['A1', 'A2', 'B1'] as const;
 export type TestLevel = (typeof TEST_LEVELS)[number];
 
-export const ESTIMATED_LEVELS = ['pre-A1', 'A1-start', 'A1', 'A1+', 'A2', 'A2+', 'B1'] as const;
+export const ESTIMATED_LEVELS = [
+  'below-A2',
+  'pre-A1',
+  'A1-start',
+  'A1',
+  'A1+',
+  'A2',
+  'A2+',
+  'B1',
+] as const;
 export type EstimatedLevel = (typeof ESTIMATED_LEVELS)[number];
 
 export type OptionIndex = 0 | 1 | 2 | 3;

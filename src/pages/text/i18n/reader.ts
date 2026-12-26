@@ -15,7 +15,7 @@ export const reader = defineMessages({
     delete: 'Delete',
     deleteConfirm: 'Delete “{title}”?',
     readingHint:
-      'Click a word, or select a few words, to open the menu: translation, definition, examples. The words you look up are listed under the text.',
+      'Click a word or select a phrase to open the menu. With the keyboard, use the left and right arrows to move between words and Enter to look one up. Words you look up appear below the text.',
     translate: 'Translate the text',
     translating: 'Translating the text…',
     translateFailed: 'Couldn’t translate the text. Try again.',
@@ -54,7 +54,7 @@ export const reader = defineMessages({
     delete: 'Удалить',
     deleteConfirm: 'Удалить «{title}»?',
     readingHint:
-      'Нажмите на слово или выделите несколько слов, чтобы открыть меню: перевод, определение, примеры. Под текстом — список слов, которые вы уже посмотрели.',
+      'Нажмите на слово или выделите фразу, чтобы открыть меню. На клавиатуре переходите от слова к слову стрелками влево и вправо. Чтобы узнать значение слова, нажмите Enter. Слова, которые вы посмотрели, появятся под текстом.',
     translate: 'Перевести текст',
     translating: 'Перевожу текст…',
     translateFailed: 'Не удалось перевести текст. Попробуйте ещё раз.',
@@ -93,7 +93,7 @@ export const reader = defineMessages({
     delete: 'Supprimer',
     deleteConfirm: 'Supprimer « {title} » ?',
     readingHint:
-      'Cliquez sur un mot, ou sélectionnez quelques mots, pour ouvrir le menu : traduction, définition, exemples. Les mots consultés sont listés sous le texte.',
+      'Cliquez sur un mot ou sélectionnez une expression pour ouvrir le menu. Au clavier, utilisez les flèches gauche et droite pour passer d’un mot à l’autre et appuyez sur Entrée pour en connaître le sens. Les mots consultés apparaissent sous le texte.',
     translate: 'Traduire le texte',
     translating: 'Traduction du texte…',
     translateFailed: 'Impossible de traduire le texte. Réessayez.',
@@ -132,7 +132,7 @@ export const reader = defineMessages({
     delete: 'Löschen',
     deleteConfirm: '„{title}“ löschen?',
     readingHint:
-      'Klicke auf ein Wort oder markiere ein paar Wörter, um das Menü zu öffnen: Übersetzung, Definition, Beispiele. Die Wörter, die du nachschlägst, stehen in einer Liste unter dem Text.',
+      'Klicke auf ein Wort oder markiere eine Wortgruppe, um das Menü zu öffnen. Mit der linken und rechten Pfeiltaste wechselst du von Wort zu Wort. Drücke die Eingabetaste, um ein Wort nachzuschlagen. Die nachgeschlagenen Wörter erscheinen unter dem Text.',
     translate: 'Text übersetzen',
     translating: 'Der Text wird übersetzt…',
     translateFailed: 'Der Text konnte nicht übersetzt werden. Versuch es nochmal.',
@@ -172,7 +172,7 @@ export const reader = defineMessages({
     delete: 'Eliminar',
     deleteConfirm: '¿Eliminar «{title}»?',
     readingHint:
-      'Haz clic en una palabra o selecciona unas cuantas para abrir el menú: traducción, definición, ejemplos. Las palabras que consultas aparecen en una lista bajo el texto.',
+      'Haz clic en una palabra o selecciona una frase para abrir el menú. Con el teclado, usa las flechas izquierda y derecha para pasar de una palabra a otra y pulsa Intro para consultar su significado. Las palabras que consultes aparecerán debajo del texto.',
     translate: 'Traducir el texto',
     translating: 'Traduciendo el texto…',
     translateFailed: 'No se pudo traducir el texto. Inténtalo de nuevo.',
@@ -212,7 +212,7 @@ export const reader = defineMessages({
     delete: 'Apagar',
     deleteConfirm: 'Apagar «{title}»?',
     readingHint:
-      'Clique numa palavra ou selecione algumas para abrir o menu: tradução, definição, exemplos. As palavras que consultar ficam numa lista por baixo do texto.',
+      'Clique numa palavra ou selecione uma expressão para abrir o menu. No teclado, use as setas para a esquerda e para a direita para passar de uma palavra para outra e prima Enter para consultar o seu significado. As palavras que consultar aparecem por baixo do texto.',
     translate: 'Traduzir o texto',
     translating: 'A traduzir o texto…',
     translateFailed: 'Não foi possível traduzir o texto. Tente de novo.',
@@ -252,7 +252,7 @@ export const reader = defineMessages({
     delete: 'Elimina',
     deleteConfirm: 'Eliminare «{title}»?',
     readingHint:
-      'Clicca su una parola, o selezionane alcune, per aprire il menu: traduzione, definizione, esempi. Le parole che cerchi compaiono in un elenco sotto il testo.',
+      'Clicca su una parola o seleziona un’espressione per aprire il menu. Sulla tastiera, usa le frecce sinistra e destra per passare da una parola all’altra e premi Invio per cercarne il significato. Le parole che cerchi compaiono sotto il testo.',
     translate: 'Traduci il testo',
     translating: 'Traduzione del testo…',
     translateFailed: 'Impossibile tradurre il testo. Riprova.',

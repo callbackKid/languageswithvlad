@@ -41,6 +41,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
   const [error, setError] = useState('');
   const [adding, setAdding] = useState<'idle' | 'saving' | 'done' | 'error'>('idle');
   const [addError, setAddError] = useState('');
+  const keyboardTrigger = useRef<HTMLButtonElement | null>(null);
   const menu = useRef<HTMLDivElement>(null);
   // counts selections so an answer that arrives after a newer one is dropped
   const pickCount = useRef(0);
@@ -59,6 +60,11 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
   }, []);
 
   const handleDismiss = useCallback(() => {
+    if (menu.current?.contains(document.activeElement)) {
+      keyboardTrigger.current?.focus({ preventScroll: true });
+    }
+
+    keyboardTrigger.current = null;
     setPicked(null);
   }, []);
 
@@ -76,6 +82,17 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
 
     menu.current.style.setProperty('--word-top', `${picked.top}px`);
     menu.current.style.setProperty('--word-left', `${picked.left}px`);
+
+    const trigger = document.activeElement;
+    const dialog = menu.current;
+
+    if (
+      trigger instanceof HTMLButtonElement &&
+      trigger.matches('[data-word-source] button:focus-visible')
+    ) {
+      keyboardTrigger.current = trigger;
+      dialog.focus({ preventScroll: true });
+    }
   }, [picked]);
 
   const report = (found: WordCard) => {
@@ -189,6 +206,7 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
       data-word-menu=""
       className={styles['word-actions']}
       role="dialog"
+      tabIndex={-1}
       aria-label={t('dialogLabel', { word: picked.text })}
     >
       <div className={styles['word-actions-head']}>

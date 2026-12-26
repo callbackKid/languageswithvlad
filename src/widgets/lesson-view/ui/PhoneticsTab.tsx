@@ -9,7 +9,7 @@ import {
 import { normalizeExercise, RoundLoader } from '@/features/make-exercise';
 import { api, ApiError } from '@/shared/api';
 import { type Language, getSettings } from '@/shared/config';
-import { common, getUiLanguage, paper, translator, useTranslation } from '@/shared/i18n';
+import { type UiLanguage, common, paper, translator, useTranslation } from '@/shared/i18n';
 import { requestOnce } from '@/shared/lib/once';
 import { hasReadyVoice } from '@/shared/lib/speech';
 import { save } from '@/shared/lib/storage';
@@ -21,6 +21,7 @@ import { readPhonetics } from '../model/phonetics';
 type PhoneticsTabProps = {
   body: string;
   storageKey: string;
+  explainIn: UiLanguage;
   // the language the lesson teaches, while Claude's answer hasn't said it yet
   language: Language;
   hasClaude: boolean;
@@ -30,8 +31,15 @@ type PhoneticsTabProps = {
 
 /** The lesson's pronunciation points (sounds, reading rules, liaison, stress), each explained like
     a grammar rule with a round of questions. Read by Claude the first time the tab opens, apart
-    from the Grammar tab's reading, and kept for this lesson text and interface language. */
-const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasClaude, onRead }) => {
+    from the Grammar tab's reading, and kept for this lesson text and explanation language. */
+const PhoneticsTab: FC<PhoneticsTabProps> = ({
+  body,
+  storageKey,
+  explainIn,
+  language,
+  hasClaude,
+  onRead,
+}) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
   const [phonetics, setPhonetics] = useState<LessonPhonetics | null>(() =>
@@ -53,15 +61,15 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
     }
 
     let alive = true;
-    void requestOnce(storageKey, () => api.lessonPhonetics(body, getUiLanguage()))
+    void requestOnce(storageKey, () => api.lessonPhonetics(body, explainIn))
       .then((raw) => {
         const read = normalizePhonetics(raw);
         // Claude's answer as it came, so it is read back the same way; kept even if the tab was
         // left meanwhile: the answer is paid for
         save(storageKey, raw);
-        latestOnRead.current?.(read.topics.length);
 
         if (alive) {
+          latestOnRead.current?.(read.topics.length);
           setPhonetics(read);
         }
       })
@@ -78,7 +86,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
     return () => {
       alive = false;
     };
-  }, [storageKey, body, hasClaude, attempt, phonetics]);
+  }, [storageKey, explainIn, body, hasClaude, attempt, phonetics]);
 
   const lessonLanguage = phonetics?.language ?? language;
 
@@ -90,7 +98,6 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
         language={lessonLanguage}
         waiting={t('writingPhonetics')}
         load={async () => {
-          const explainIn = getUiLanguage();
           const made = normalizeExercise(
             await api.phoneticsPractice({
               language: lessonLanguage,
@@ -117,7 +124,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
             throw new Error('empty');
           }
 
-          // the questions are asked in the interface language, the options are in the lesson's
+          // the questions are asked in the explanation language, the options are in the lesson's
           return { ...made, questions, promptIn: explainIn };
         }}
         onClose={() => setPractising(null)}
@@ -159,6 +166,7 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
         <GrammarRuleBox
           key={topic.title}
           rule={topic}
+          explanationLanguage={explainIn}
           language={lessonLanguage}
           label={topic.title}
           // right under the lesson's title
@@ -166,9 +174,10 @@ const PhoneticsTab: FC<PhoneticsTabProps> = ({ body, storageKey, language, hasCl
           open={index === 0}
           formationLabel={t('phoneticsRules')}
         >
-          <div className="row-actions">
+          <div className="row-actions" lang={commonText.language}>
             <Button
               variant="primary"
+              disabled={!hasClaude}
               onClick={() => {
                 setPractising(topic);
                 setRound((previous) => previous + 1);

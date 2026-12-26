@@ -1,6 +1,5 @@
-import { type FC, type MouseEvent, useMemo } from 'react';
+import { type FC, useMemo } from 'react';
 
-import { lookUp, menuPlace, sentenceAround } from '@/features/look-up-word';
 import { useTranslationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
 import { Button, FormField, Note, Select, Textarea } from '@/shared/ui/controls';
@@ -13,6 +12,7 @@ import { reader } from '../i18n/reader';
 import { MAX_TEXT_LENGTH, WORD_SOURCE, useReaderTexts } from '../model/useReaderTexts';
 import styles from './Reader.module.css';
 import ReaderStudy from './ReaderStudy';
+import ReaderWords from './ReaderWords';
 
 // a word: letters, with apostrophes and hyphens inside (l'ami, peut-être)
 const WORD = /(\p{L}[\p{L}\p{M}'’-]*)/u;
@@ -27,7 +27,6 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
   const commonText = useTranslation(common);
   const {
     texts,
-    currentId,
     current,
     language,
     draft,
@@ -58,27 +57,6 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
 
   // single words the student already asked about are underlined in the text
   const asked = new Set((current?.notes ?? []).map((note) => note.fr.toLowerCase()));
-
-  const lookUpWord = (event: MouseEvent<HTMLElement>) => {
-    const target = event.target;
-
-    if (!(target instanceof HTMLElement) || !target.hasAttribute('data-reader-word')) {
-      return;
-    }
-
-    if (!window.getSelection()?.isCollapsed) {
-      return;
-    }
-
-    const word = target.textContent ?? '';
-    lookUp({
-      text: word,
-      context: sentenceAround(target.closest('p')?.textContent ?? '', word),
-      language,
-      ...menuPlace(target.getBoundingClientRect()),
-      source: WORD_SOURCE + currentId,
-    });
-  };
 
   if (!hasClaude) {
     return (
@@ -192,34 +170,19 @@ const Reader: FC<ReaderProps> = ({ hasClaude }) => {
               {translating === 'loading' && (
                 <WaitingFact language={language}>{t('translating')}</WaitingFact>
               )}
-              {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- delegated word-click handler; words stay spans so phrase selection works */}
               <div
                 className={styles['reader-text']}
                 lang={language}
                 data-word-source={WORD_SOURCE + current.id}
-                onClick={lookUpWord}
               >
                 {tokenizedParagraphs.map((parts, index) => (
                   <div key={index} className={styles['reader-paragraph']}>
-                    <p>
-                      {parts.map((part, position) =>
-                        // split() with a capturing group puts the words at the odd positions
-                        position % 2 ? (
-                          <span
-                            key={position}
-                            data-reader-word=""
-                            className={
-                              styles['reader-word'] +
-                              (asked.has(part.toLowerCase()) ? ` ${styles.asked}` : '')
-                            }
-                          >
-                            {part}
-                          </span>
-                        ) : (
-                          part
-                        )
-                      )}
-                    </p>
+                    <ReaderWords
+                      parts={parts}
+                      asked={asked}
+                      language={language}
+                      source={WORD_SOURCE + current.id}
+                    />
                     {showTranslation && aligned && (
                       <p
                         className={styles['reader-translation']}

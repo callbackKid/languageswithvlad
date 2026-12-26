@@ -18,6 +18,7 @@ type GrammarRuleBoxProps = {
   open?: boolean;
   // the language of the examples' translations, when not the interface's (Discuss: Translations in)
   translationLanguage?: UiLanguage;
+  explanationLanguage?: UiLanguage;
   // the heading of the formation lines, when they aren't how a form is built (Phonetics: how it sounds)
   formationLabel?: string;
   // buttons under the explanation
@@ -33,6 +34,7 @@ const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
   level = 3,
   open = false,
   translationLanguage,
+  explanationLanguage,
   formationLabel,
   children,
 }) => {
@@ -43,14 +45,14 @@ const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
 
   return (
     <details className={styles['grammar-rule']} open={open}>
-      <summary>
+      <summary lang={explanationLanguage}>
         <Title className={styles['grammar-rule-title']}>{label}</Title>
       </summary>
-      <div className={styles['grammar-rule-body']} lang={uiLanguage}>
+      <div className={styles['grammar-rule-body']} lang={explanationLanguage ?? uiLanguage}>
         {rule.summary && <p>{rule.summary}</p>}
         {rule.formation.length > 0 && (
           <>
-            <Part>{formationLabel ?? t('ruleFormation')}</Part>
+            <Part lang={uiLanguage}>{formationLabel ?? t('ruleFormation')}</Part>
             <ul>
               {rule.formation.map((line) => (
                 <li key={line}>{line}</li>
@@ -60,7 +62,7 @@ const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
         )}
         {rule.usage.length > 0 && (
           <>
-            <Part>{t('ruleUsage')}</Part>
+            <Part lang={uiLanguage}>{t('ruleUsage')}</Part>
             <ul>
               {rule.usage.map((line) => (
                 <li key={line}>{line}</li>
@@ -70,7 +72,7 @@ const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
         )}
         {rule.examples.length > 0 && (
           <>
-            <Part>{t('ruleExamples')}</Part>
+            <Part lang={uiLanguage}>{t('ruleExamples')}</Part>
             <ul className={styles['grammar-examples']}>
               {rule.examples.map((example) => (
                 <li key={example.text}>
@@ -86,7 +88,7 @@ const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
                     <span
                       className="translation"
                       data-no-word-actions
-                      lang={translationLanguage ?? uiLanguage}
+                      lang={translationLanguage ?? explanationLanguage ?? uiLanguage}
                     >
                       {' '}
                       — {example.translation}
@@ -99,7 +101,7 @@ const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
         )}
         {rule.pitfall && (
           <p className={styles['grammar-pitfall']}>
-            <b>⚠️ {t('rulePitfall')}:</b> {rule.pitfall}
+            <b lang={uiLanguage}>⚠️ {t('rulePitfall')}:</b> {rule.pitfall}
           </p>
         )}
         {children}

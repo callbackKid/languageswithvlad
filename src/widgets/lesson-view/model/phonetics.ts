@@ -1,7 +1,7 @@
 import { type LessonPhonetics, normalizePhonetics } from '@/entities/lesson';
 import { loadChecked } from '@/shared/lib/storage';
 
-export const phoneticsKey = (hash: string, uiLanguage: string) => `phonetics:${hash}:${uiLanguage}`;
+export const phoneticsKey = (hash: string, explainIn: string) => `phonetics:${hash}:${explainIn}`;
 
 export const readPhonetics = (key: string): LessonPhonetics | null => {
   return loadChecked(key, (raw) => {

@@ -16,6 +16,7 @@ import {
   type LessonTab,
   LESSON_TABS,
   isVerbLanguage,
+  resolveTranslationLanguage,
   useSettings,
   useTeacher,
 } from '@/shared/config';
@@ -111,7 +112,12 @@ const LessonView: FC<LessonViewProps> = ({
   const homework = homeworkTasks(lesson.body, extras?.homework ?? null);
   const hasTeacherHomework = homeworkItems(lesson.body).length > 0;
 
-  const phoneticsStorageKey = phoneticsKey(lesson.hash, uiLanguage);
+  const explainIn = resolveTranslationLanguage(
+    translateTo,
+    uiLanguage,
+    analysis?.language ?? headingLanguage
+  );
+  const phoneticsStorageKey = phoneticsKey(lesson.hash, explainIn);
 
   const [phoneticsFound, setPhoneticsFound] = useState<{ key: string; count: number } | null>(null);
 
@@ -262,6 +268,7 @@ const LessonView: FC<LessonViewProps> = ({
                       key={phoneticsStorageKey}
                       body={lesson.body}
                       storageKey={phoneticsStorageKey}
+                      explainIn={explainIn}
                       language={analysis?.language ?? headingLanguage}
                       hasClaude={hasClaude}
                       onRead={(count) => setPhoneticsFound({ key: phoneticsStorageKey, count })}

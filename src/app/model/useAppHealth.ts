@@ -7,7 +7,11 @@ import { loadText } from '@/shared/lib/storage';
 
 export const useAppHealth = (section: Section, docId: string | null) => {
   const [needsCode, setNeedsCode] = useState(false);
-  const [hasClaude, setHasClaude] = useState(true);
+  // Use local lessons until the current document's capabilities are confirmed.
+  const [capability, setCapability] = useState<{
+    documentId: string | null;
+    available: boolean;
+  } | null>(null);
   const [docWriter, setDocWriter] = useState<string | null>(null);
   const [hasFeedback, setHasFeedback] = useState(false);
   const [zoomReady, setZoomReady] = useState(false);
@@ -40,7 +44,7 @@ export const useAppHealth = (section: Section, docId: string | null) => {
             return;
           }
 
-          setHasClaude(health.ai);
+          setCapability({ documentId: docId, available: health.ai });
           setDocWriter(health.docWriter);
           setHasFeedback(health.feedback);
           setZoomReady(health.zoom);
@@ -73,7 +77,7 @@ export const useAppHealth = (section: Section, docId: string | null) => {
   return {
     needsCode,
     setNeedsCode,
-    hasClaude,
+    hasClaude: !skipHealth && capability?.documentId === docId && capability.available,
     docWriter,
     hasFeedback,
     zoomReady,

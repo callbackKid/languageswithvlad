@@ -39,7 +39,7 @@ const start = async () => {
     appRoot.render(
       <main className="page">
         <Note tone="err" role="alert">
-          <p>{somethingWrong}</p>
+          <h1>{somethingWrong}</h1>
           <Button onClick={() => void start()}>{tryAgain}</Button>
         </Note>
       </main>

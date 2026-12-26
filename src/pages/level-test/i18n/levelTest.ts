@@ -57,6 +57,7 @@ export const levelTest = defineMessages({
     // Report
     estimatedLevel: 'Estimated level',
     'level.pre-A1': 'Below A1',
+    'level.below-A2': 'Below A2 — take the A1 test',
     'level.A1-start': 'A1 (in progress)',
     'level.A1': 'A1',
     'level.A1+': 'A1+ (towards A2)',
@@ -346,6 +347,7 @@ export const levelTest = defineMessages({
     // Report
     estimatedLevel: 'Ориентировочный уровень',
     'level.pre-A1': 'Ниже A1',
+    'level.below-A2': 'Ниже A2 — пройдите тест на A1',
     'level.A1-start': 'A1 (в процессе)',
     'level.A1': 'A1',
     'level.A1+': 'A1+ (на пути к A2)',
@@ -646,6 +648,7 @@ export const levelTest = defineMessages({
     // Report
     estimatedLevel: 'Niveau estimé',
     'level.pre-A1': 'Inférieur à A1',
+    'level.below-A2': 'Inférieur à A2 — passez le test A1',
     'level.A1-start': 'A1 (en cours)',
     'level.A1': 'A1',
     'level.A1+': 'A1+ (vers A2)',
@@ -937,6 +940,7 @@ export const levelTest = defineMessages({
     // Report
     estimatedLevel: 'Geschätztes Niveau',
     'level.pre-A1': 'Unter A1',
+    'level.below-A2': 'Unter A2 — mach den A1-Test',
     'level.A1-start': 'A1 (im Aufbau)',
     'level.A1': 'A1',
     'level.A1+': 'A1+ (Richtung A2)',
@@ -1225,6 +1229,7 @@ export const levelTest = defineMessages({
     // Report
     estimatedLevel: 'Nivel estimado',
     'level.pre-A1': 'Por debajo de A1',
+    'level.below-A2': 'Por debajo de A2 — haz la prueba de A1',
     'level.A1-start': 'A1 (en progreso)',
     'level.A1': 'A1',
     'level.A1+': 'A1+ (hacia A2)',
@@ -1519,6 +1524,7 @@ export const levelTest = defineMessages({
     // Report
     estimatedLevel: 'Nível estimado',
     'level.pre-A1': 'Abaixo de A1',
+    'level.below-A2': 'Abaixo de A2 — faça o teste de A1',
     'level.A1-start': 'A1 (em progresso)',
     'level.A1': 'A1',
     'level.A1+': 'A1+ (rumo a A2)',
@@ -1812,6 +1818,7 @@ export const levelTest = defineMessages({
     // Report
     estimatedLevel: 'Livello stimato',
     'level.pre-A1': 'Sotto A1',
+    'level.below-A2': 'Sotto A2 — fai il test A1',
     'level.A1-start': 'A1 (in corso)',
     'level.A1': 'A1',
     'level.A1+': 'A1+ (verso A2)',

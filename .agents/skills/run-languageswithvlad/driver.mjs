@@ -144,7 +144,10 @@ for (const theme of options.themes.split(',')) {
         await page.goto(BASE_URL + rest);
         // The spinner may not have mounted yet when navigation resolves.
         await page.locator('main h1').first().waitFor();
-        await page.waitForFunction(() => !document.querySelector('p.hint[role="status"] .spinner'));
+        await page.waitForFunction(
+          () =>
+            !document.querySelector('[role="status"] h1 .spinner, p.hint[role="status"] .spinner')
+        );
       } else if (command === 'scenario') {
         if (!SCENARIOS.includes(rest)) {
           throw new Error(`scenario is one of ${SCENARIOS.join(', ')}`);

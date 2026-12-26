@@ -721,8 +721,17 @@ export const stopSpeaking = () => {
 
 // "il/elle/on se lève" → "il se lève", "allé(e)s" → "allés": read one natural form, not the notation.
 export const forSpeech = (text: string): string => {
-  return text
-    .replace(/(\p{L}+)(?:\s*\/\s*\p{L}+)+/gu, '$1')
+  // Spaced slashes separate phrases. Keep shared predicates on subject lists.
+  const alternatives =
+    text
+      .replace(
+        /\b(il|elle|ils|elles|er|sie|es|lui|lei|ele|ela|on)(?:\s*\/\s*(?:il|elle|ils|elles|er|sie|es|lui|lei|ele|ela|on)\b)+/giu,
+        '$1'
+      )
+      .split(/\s+\/\s+/u)[0] ?? '';
+
+  return alternatives
+    .replace(/(\p{L}+)(?:\/\p{L}+)+/gu, '$1')
     .replace(/\([^)]*\)/g, '')
     .replace(/(['’])\s+/g, '$1')
     .replace(/\s+/g, ' ')

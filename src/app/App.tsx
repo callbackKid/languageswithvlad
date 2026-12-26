@@ -181,7 +181,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
       <>
         {headMetadata}
         <ErrorBoundary key={section}>
-          <Suspense fallback={<PageLoading title={t('section.level-test')} />}>
+          <Suspense fallback={<PageLoading standalone title={t('section.level-test')} />}>
             <LevelTest standalone />
           </Suspense>
         </ErrorBoundary>

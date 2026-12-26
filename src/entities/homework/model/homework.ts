@@ -71,10 +71,11 @@ export type Homework = {
 
 // what an item asks for, in the app's languages; checked in this order
 const GAPS = /trous|\bgaps?\b|lücken|huecos|lacunas|spazi vuoti|пропуск/iu;
-const VERBS = /\b(?:verbes?|verbs?|verben|verbos?|verbi)\b|conjug|konjug|coniug|глагол|спряж/iu;
+const VERBS =
+  /\b(?:verbes?|verbs?|verben|verbos?|verbi)\b|conjug|konjug|coniug|глагол|спр(?:яж|яг)/iu;
 // the same words whole, to take them out of the list of verbs
 const VERB_WORDS =
-  /\b(?:verbes?|verbs?|verben|verbos?|verbi)\b|\S*(?:conjug|konjug|coniug|спряж)\S*|глагол\S*/giu;
+  /\b(?:verbes?|verbs?|verben|verbos?|verbi)\b|\S*(?:conjug|konjug|coniug|спр(?:яж|яг))\S*|глагол\S*/giu;
 // "aller et venir au passé composé": what is left after the tense's name
 const TRAILING_PREPOSITION = /\s+(?:au|aux|à|en|in|im|the|no|na|al|nel|в)\s*$/iu;
 // between two verbs: "être et avoir", "ser y estar", "глаголы être и avoir"; \b knows only Latin
@@ -88,6 +89,11 @@ const TENSE_NAMES: {
 } = {
   fr: {
     présent: 'présent',
+    prés: 'présent',
+    pc: 'passé composé',
+    impf: 'imparfait',
+    fp: 'futur proche',
+    fs: 'futur simple',
     'passé composé': 'passé composé',
     imparfait: 'imparfait',
     'futur proche': 'futur proche',

@@ -113,7 +113,7 @@ const AppContent: FC<AppContentProps> = ({
       ) : (
         <ErrorBoundary key={section}>
           {section === 'document' && (
-            <Suspense fallback={<PageLoading title={t('section.document')} />}>
+            <Suspense fallback={<PageLoading standalone title={t('section.document')} />}>
               <LessonDocument url={docUrl} isNotion={isNotionDoc} />
             </Suspense>
           )}
@@ -135,7 +135,7 @@ const AppContent: FC<AppContentProps> = ({
             </main>
           )}
           {(section === 'lessons' || section === 'practice') && (
-            <Suspense fallback={<PageLoading title={t(`section.${section}`)} />}>
+            <Suspense fallback={<PageLoading standalone title={t(`section.${section}`)} />}>
               <Lessons
                 tab={section}
                 lessons={lessons}

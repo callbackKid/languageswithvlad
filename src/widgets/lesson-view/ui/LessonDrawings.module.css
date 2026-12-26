@@ -6,14 +6,20 @@
   font-size: 16px;
 }
 :where(.lesson-drawings) :global(.board-picture) {
-  min-height: 160px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  max-height: 65vh;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 /* at its own size, smaller only when it doesn't fit */
 :where(.lesson-drawings) :global(.board-picture) svg,
 :where(.lesson-drawings) :global(.board-picture) img {
   display: block;
   max-width: 100%;
-  height: auto;
+  max-height: 100%;
+  object-fit: contain;
   border: 1px solid var(--line);
   border-radius: 10px;
 }

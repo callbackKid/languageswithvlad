@@ -13,6 +13,7 @@ export type ButtonProps = Pick<
   | 'disabled'
   | 'onClick'
   | 'onFocus'
+  | 'onKeyDown'
   | 'aria-controls'
   | 'aria-expanded'
   | 'aria-haspopup'
@@ -40,6 +41,7 @@ const Button: FC<ButtonProps> = ({
   disabled,
   onClick,
   onFocus,
+  onKeyDown,
   'aria-controls': ariaControls,
   'aria-expanded': ariaExpanded,
   'aria-haspopup': ariaHasPopup,
@@ -63,6 +65,7 @@ const Button: FC<ButtonProps> = ({
       disabled={disabled}
       onClick={onClick}
       onFocus={onFocus}
+      onKeyDown={onKeyDown}
       aria-controls={ariaControls}
       aria-expanded={ariaExpanded}
       aria-haspopup={ariaHasPopup}

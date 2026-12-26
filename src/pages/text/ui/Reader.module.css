@@ -21,9 +21,17 @@
   margin: 0 0 14px;
 }
 .reader-word {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  user-select: text;
   cursor: pointer;
   border-radius: 3px;
 }
+.reader-word:focus-visible,
 .reader-word:hover {
   background: var(--soft);
 }

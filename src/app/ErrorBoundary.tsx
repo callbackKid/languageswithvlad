@@ -46,7 +46,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     return (
       <main className="page">
         <Note tone="err" role="alert">
-          <p>{t('somethingWrong')}</p>
+          <h1>{t('somethingWrong')}</h1>
           <Button onClick={this.handleRetry}>{t('tryAgain')}</Button>
         </Note>
       </main>

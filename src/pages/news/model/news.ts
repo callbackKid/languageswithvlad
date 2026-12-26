@@ -51,6 +51,23 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        text: {
+          en: 'Lesson phonetics now uses your translation language for rules and practice. The reader supports keyboard word lookup, and A2 tests suggest the A1 test when needed.',
+          ru: 'На вкладке «Фонетика» урока правила и задания теперь даны на языке перевода. В разделе «Разбор текста» можно узнать значение слова с помощью клавиатуры. Если по результатам теста на A2 стоит пройти тест на A1, вы увидите рекомендацию.',
+          fr: 'Dans l’onglet « Phonétique » de chaque leçon, les règles et les exercices sont désormais dans votre langue de traduction. Dans « Analyse de texte », vous pouvez consulter le sens d’un mot au clavier. Selon vos résultats au test A2, l’application peut vous proposer de passer le test A1.',
+          de: 'Im Tab „Aussprache“ jeder Lektion siehst du die Regeln und Übungen jetzt in deiner Übersetzungssprache. In der „Textanalyse“ kannst du Wörter per Tastatur nachschlagen. Je nach Ergebnis empfiehlt dir die App nach dem A2-Test den A1-Test.',
+          es: 'En la pestaña «Fonética» de cada lección, las reglas y los ejercicios aparecen ahora en el idioma de traducción que has elegido. En «Análisis de texto» puedes consultar el significado de las palabras con el teclado. Según tu resultado en la prueba de A2, la aplicación puede recomendarte hacer la de A1.',
+          pt: 'No separador «Fonética» de cada lição, as regras e os exercícios aparecem agora na língua de tradução que escolheu. Em «Análise de texto», pode consultar o significado das palavras com o teclado. Consoante o resultado do teste de A2, a aplicação pode sugerir que faça o teste de A1.',
+          it: 'Nella scheda «Fonetica» di ogni lezione, le regole e gli esercizi ora sono nella lingua che hai scelto per le traduzioni. In «Analisi del testo» puoi consultare il significato delle parole con la tastiera. In base al risultato del test A2, l’app può suggerirti di fare il test A1.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-25',
+    items: [
+      {
         kind: 'new',
         languages: ['fr'],
         text: {
