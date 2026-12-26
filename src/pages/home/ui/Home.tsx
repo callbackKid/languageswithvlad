@@ -1,20 +1,15 @@
-import type { FC } from 'react';
+import { type FC, useMemo } from 'react';
 
 import { findHomework, homeworkKey } from '@/entities/homework';
-import {
-  type Bank,
-  type Lesson,
-  BankNote,
-  buildQuiz,
-  pickForms,
-  pickWords,
-} from '@/entities/lesson';
-import { dailyStats, getProgress, isLearned, useProgress, wordStatOf } from '@/entities/word';
+import { type Bank, type Lesson, BankNote, buildQuiz, pickForms } from '@/entities/lesson';
+import { dailyStats, isLearned, useProgress, wordStatOf } from '@/entities/word';
 import { WordQuiz } from '@/features/quiz';
 import { isStudied, useSettings } from '@/shared/config';
 import { pages, useTranslation } from '@/shared/i18n';
 import PageHead from '@/shared/ui/PageHead';
 
+import { dailyReview } from '../model/dailyReview';
+import { useToday } from '../model/useToday';
 import styles from './Home.module.css';
 import HomeworkCard from './HomeworkCard';
 import LessonSummary from './LessonSummary';
@@ -37,6 +32,9 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
   const progress = useProgress();
   const { dailyGoal } = useSettings();
 
+  const day = useToday();
+  const review = useMemo(() => dailyReview(bank.words, progress, day), [bank.words, progress, day]);
+
   const learned = bank.words.filter((word) => isLearned(wordStatOf(progress, word))).length;
   const hard = Object.values(progress.words).filter(
     (stat) => stat.hard && isStudied(stat.language)
@@ -46,14 +44,9 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
   const newest = lessons[lessons.length - 1];
 
   const make = () => {
-    const currentProgress = getProgress();
-    const forms = pickForms(bank.verbs, currentProgress, FORMS);
+    const forms = pickForms(bank.verbs, progress, FORMS);
 
-    return buildQuiz(
-      pickWords(bank.words, currentProgress, ROUND - forms.length),
-      bank.words,
-      forms
-    );
+    return buildQuiz(review.choose(ROUND - forms.length), bank.words, forms);
   };
 
   return (
@@ -72,6 +65,7 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
           <span className={styles.streak}>
             {streak > 0 ? t('streak', { count: streak }) : t('startStreak')}
           </span>
+          <span>{t('reviewDue', { count: review.dueCount })}</span>
           <span className={styles.goal}>
             <span className={styles['goal-bar']} aria-hidden="true">
               <span style={{ width: `${Math.min(today / dailyGoal, 1) * 100}%` }} />
@@ -116,7 +110,7 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
       )}
       <BankNote bank={bank} />
       {bank.words.length ? (
-        <WordQuiz title={t('randomExercises')} make={make} speakAtOnce={false} />
+        <WordQuiz key={docId} title={t('dailyExercises')} make={make} speakAtOnce={false} />
       ) : (
         !bank.pending && <p className="empty">{t('noWordsYet')}</p>
       )}

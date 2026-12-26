@@ -14,6 +14,7 @@ import { asObject } from '@/shared/lib/json';
 import { asFields, loadChecked, trySave, watchStorage } from '@/shared/lib/storage';
 import { isOneOf } from '@/shared/lib/util';
 
+import { type Review, nextReview, readReview } from './review';
 import { type Word } from './types';
 
 // Correct answers in a row that make a word learned (and take it off the hard list).
@@ -32,6 +33,7 @@ export type WordStat = {
   last: number;
   // on the "Words to learn" list: starred by hand or missed in an exercise
   hard: boolean;
+  review?: Review;
 };
 export type FormStat = {
   inf: string;
@@ -78,7 +80,9 @@ const asProgress = (raw: unknown): Progress => {
       continue;
     }
 
+    const review = readReview(stat.review, fields.last);
     words[key] = {
+      ...(review && { review }),
       ...fields,
       tr: typeof stat.tr === 'string' ? stat.tr : '',
       kind: typeof stat.kind === 'string' ? stat.kind : 'other',
@@ -334,6 +338,7 @@ export const recordWord = (word: Word, ok: boolean) => {
       stat.hard = true;
     }
 
+    stat.review = nextReview(stat.review, ok, answeredAt);
     stat.last = answeredAt;
 
     return withAnswer(withWordStat(current, word, stat), answeredAt);

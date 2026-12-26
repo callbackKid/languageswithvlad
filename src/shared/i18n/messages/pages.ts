@@ -10,13 +10,16 @@ export const pages = defineMessages({
       other: '{learned} of {count} words learned',
     },
     homeOnMyWords: ', {hard} in Words to learn',
-    homeIntro:
-      '. Each round mixes words from every lesson, with the ones you miss coming back more often.',
+    homeIntro: '. Each round prioritizes words due for review, then adds new words.',
+    reviewDue: {
+      one: '{count} word due for review',
+      other: '{count} words due for review',
+    },
     streak: { one: '🔥 {count} day in a row', other: '🔥 {count} days in a row' },
     startStreak: 'Start a streak today',
     goalDone: 'Today’s goal done: {count} answers',
     goalProgress: 'Today: {count} of {goal} answers',
-    randomExercises: 'Random exercises',
+    dailyExercises: 'Daily exercises',
     noWordsYet: 'No words yet. Once a lesson has vocabulary, exercises appear here.',
     // Words to learn
     myWordsTitle: 'Words to learn',
@@ -93,7 +96,13 @@ export const pages = defineMessages({
     },
     homeOnMyWords: ', в «Словах на изучении»: {hard}',
     homeIntro:
-      '. В каждом раунде слова из всех уроков, а те, в которых вы ошибаетесь, возвращаются чаще.',
+      '. Для каждого раунда сначала выбираются слова, которые пора повторить, а затем добавляются новые.',
+    reviewDue: {
+      one: 'Пора повторить {count} слово',
+      few: 'Пора повторить {count} слова',
+      many: 'Пора повторить {count} слов',
+      other: 'Пора повторить {count} слова',
+    },
     streak: {
       one: '🔥 {count} день подряд',
       few: '🔥 {count} дня подряд',
@@ -103,7 +112,7 @@ export const pages = defineMessages({
     startStreak: 'Начните серию сегодня',
     goalDone: 'Цель на сегодня выполнена: ответов — {count}',
     goalProgress: 'Сегодня: {count} из {goal} ответов',
-    randomExercises: 'Случайные упражнения',
+    dailyExercises: 'Упражнения на каждый день',
     noWordsYet: 'Слов пока нет. Как только в уроке появится лексика, здесь будут упражнения.',
     myWordsTitle: 'Слова на изучении',
     myWordsIntro: {
@@ -182,12 +191,16 @@ export const pages = defineMessages({
     },
     homeOnMyWords: ', {hard} dans les Mots à apprendre',
     homeIntro:
-      '. Chaque tour mélange les mots de toutes les leçons, et ceux que vous ratez reviennent plus souvent.',
+      '. Pour chaque tour, les mots à réviser sont prioritaires. On complète le tour avec de nouveaux mots.',
+    reviewDue: {
+      one: '{count} mot à réviser',
+      other: '{count} mots à réviser',
+    },
     streak: { one: '🔥 {count} jour d’affilée', other: '🔥 {count} jours d’affilée' },
     startStreak: 'Commencez une série aujourd’hui',
     goalDone: 'Objectif du jour atteint : {count} réponses',
     goalProgress: 'Aujourd’hui : {count} / {goal} réponses',
-    randomExercises: 'Exercices au hasard',
+    dailyExercises: 'Exercices du jour',
     noWordsYet:
       'Pas encore de mots. Dès qu’une leçon contient du vocabulaire, les exercices apparaissent ici.',
     myWordsTitle: 'Mots à apprendre',
@@ -261,12 +274,16 @@ export const pages = defineMessages({
     },
     homeOnMyWords: ', {hard} in den Lernwörtern',
     homeIntro:
-      '. Jede Runde mischt Wörter aus allen Lektionen; die, bei denen du Fehler machst, kommen öfter.',
+      '. Für jede Runde werden zuerst die Wörter ausgewählt, die zur Wiederholung anstehen. Dann kommen neue Wörter dazu.',
+    reviewDue: {
+      one: '{count} Wort zur Wiederholung',
+      other: '{count} Wörter zur Wiederholung',
+    },
     streak: { one: '🔥 {count} Tag in Folge', other: '🔥 {count} Tage in Folge' },
     startStreak: 'Starte heute eine Serie',
     goalDone: 'Tagesziel erreicht: {count} Antworten',
     goalProgress: 'Heute: {count} von {goal} Antworten',
-    randomExercises: 'Gemischte Übungen',
+    dailyExercises: 'Tägliche Übungen',
     noWordsYet: 'Noch keine Wörter. Sobald eine Lektion Vokabeln hat, erscheinen hier die Übungen.',
     myWordsTitle: 'Lernwörter',
     myWordsIntro: {
@@ -338,12 +355,16 @@ export const pages = defineMessages({
     },
     homeOnMyWords: ', {hard} en Palabras por aprender',
     homeIntro:
-      '. Cada ronda mezcla palabras de todas las lecciones, y las que fallas vuelven más a menudo.',
+      '. Para cada ronda se da prioridad a las palabras que toca repasar y luego se añaden palabras nuevas.',
+    reviewDue: {
+      one: '{count} palabra para repasar',
+      other: '{count} palabras para repasar',
+    },
     streak: { one: '🔥 {count} día seguido', other: '🔥 {count} días seguidos' },
     startStreak: 'Empieza una racha hoy',
     goalDone: 'Objetivo de hoy cumplido: {count} respuestas',
     goalProgress: 'Hoy: {count} de {goal} respuestas',
-    randomExercises: 'Ejercicios al azar',
+    dailyExercises: 'Ejercicios diarios',
     noWordsYet:
       'Aún no hay palabras. En cuanto una lección tenga vocabulario, aquí aparecerán ejercicios.',
     myWordsTitle: 'Palabras por aprender',
@@ -415,12 +436,17 @@ export const pages = defineMessages({
       other: '{learned} de {count} palavras aprendidas',
     },
     homeOnMyWords: ', {hard} nas Palavras por aprender',
-    homeIntro: '. Cada ronda mistura palavras de todas as lições, e as que erra voltam mais vezes.',
+    homeIntro:
+      '. Em cada ronda, dá-se prioridade às palavras que deve rever e depois acrescentam-se palavras novas.',
+    reviewDue: {
+      one: '{count} palavra para rever',
+      other: '{count} palavras para rever',
+    },
     streak: { one: '🔥 {count} dia seguido', other: '🔥 {count} dias seguidos' },
     startStreak: 'Comece uma série hoje',
     goalDone: 'Objetivo de hoje cumprido: {count} respostas',
     goalProgress: 'Hoje: {count} de {goal} respostas',
-    randomExercises: 'Exercícios aleatórios',
+    dailyExercises: 'Exercícios diários',
     noWordsYet:
       'Ainda não há palavras. Assim que uma lição tiver vocabulário, os exercícios aparecem aqui.',
     myWordsTitle: 'Palavras por aprender',
@@ -493,12 +519,16 @@ export const pages = defineMessages({
     },
     homeOnMyWords: ', {hard} nelle Parole da imparare',
     homeIntro:
-      '. Ogni turno mescola parole di tutte le lezioni, e quelle che sbagli tornano più spesso.',
+      '. In ogni turno si dà la precedenza alle parole da ripassare, poi si aggiungono parole nuove.',
+    reviewDue: {
+      one: '{count} parola da ripassare',
+      other: '{count} parole da ripassare',
+    },
     streak: { one: '🔥 {count} giorno di fila', other: '🔥 {count} giorni di fila' },
     startStreak: 'Inizia una serie oggi',
     goalDone: 'Obiettivo di oggi raggiunto: {count} risposte',
     goalProgress: 'Oggi: {count}/{goal} risposte',
-    randomExercises: 'Esercizi casuali',
+    dailyExercises: 'Esercizi quotidiani',
     noWordsYet:
       'Ancora nessuna parola. Appena una lezione ha del lessico, qui compaiono gli esercizi.',
     myWordsTitle: 'Parole da imparare',

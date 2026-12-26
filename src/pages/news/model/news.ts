@@ -51,6 +51,23 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        text: {
+          en: 'Today’s practice shows how many words are due for review. Getting a word right when it’s due gradually increases the gap between reviews. Miss a word and it returns tomorrow.',
+          ru: 'В разделе «Тренировка на сегодня» видно, сколько слов пора повторить. Если вы правильно отвечаете, когда пора повторить слово, интервал между повторениями постепенно растёт. Если вы ошибётесь в слове, оно вернётся завтра.',
+          fr: 'Dans « L’entraînement du jour », vous voyez combien de mots sont à réviser. Si vous répondez correctement quand vient le moment de réviser un mot, les révisions s’espacent peu à peu. Si vous vous trompez sur un mot, il revient demain.',
+          de: 'Unter „Heutiges Training“ siehst du, wie viele Wörter zur Wiederholung anstehen. Wenn du ein Wort weißt, sobald es wieder an der Reihe ist, werden die Abstände zwischen den Wiederholungen nach und nach länger. Machst du bei einem Wort einen Fehler, kommt es morgen wieder.',
+          es: 'En «La práctica de hoy» verás cuántas palabras te toca repasar. Si aciertas una palabra cuando toca repasarla, el tiempo entre repasos aumenta poco a poco. Si fallas una palabra, volverá a aparecer mañana.',
+          pt: 'Em «A prática de hoje», pode ver quantas palavras deve rever. Se acertar numa palavra quando estiver na altura de a rever, o intervalo entre revisões aumenta gradualmente. Se errar uma palavra, ela volta a aparecer amanhã.',
+          it: 'In «L’esercizio di oggi» puoi vedere quante parole devi ripassare. Se rispondi correttamente quando è il momento di ripassare una parola, l’intervallo tra i ripassi aumenta gradualmente. Se sbagli una parola, la ritroverai domani.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-26',
+    items: [
+      {
         kind: 'better',
         text: {
           en: 'Lesson phonetics now uses your translation language for rules and practice. The reader supports keyboard word lookup, and A2 tests suggest the A1 test when needed.',

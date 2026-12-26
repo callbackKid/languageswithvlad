@@ -215,3 +215,6 @@ Ideas to revisit once steps 1–5 are in place; none are required up front.
 - [ ] In each A2-only test, try no answers, all wrong, just below 73% and at least 73%. Expect a recommendation to take A1 below the threshold and A2 above it. Check the copied report too.
 - [ ] In a lesson with English menus and Russian translations, inspect both phonetics requests for `explainIn: ru`. Reopen the tab, reload and switch only the interface language to confirm compatible results are reused.
 - [ ] Delay health and return `ai: false`. Check for zero automatic analysis requests. Check keyboard word lookup, Escape, phrase selection and axe on a failed standalone level-test download.
+
+- [ ] In `src/entities/word/model/review.ts`, check the 1, 3, 7, 14, 30, 30 day sequence. Try an early correct answer and a mistake at the longest interval. Check local midnight, a daylight saving transition and a legacy word with only a last answer time.
+- [ ] In `src/pages/home/model/dailyReview.ts`, fill a round with overdue, new and extra words. Check the oldest reviews take priority, missing translations are skipped and the same spelling in different languages has separate dates. Switch documents and confirm the current quiz and count change together.

@@ -70,9 +70,9 @@ export const tutorial = defineMessages({
     'header.mock': 'the top bar',
 
     'home.title': 'Home',
-    'home.summary': 'A daily round of 10 mixed questions',
+    'home.summary': 'A daily round of up to 10 mixed questions',
     'home.intro':
-      'The quickest way to practise every day: 10 questions from all your lessons, with the words you miss coming back more often.',
+      'Practise up to 10 questions from your lessons. Words come back after 1, 3, 7, 14 and 30 days. If you miss a word, review it tomorrow.',
     'home.step1':
       'Answer each question: pick a translation, pick the word in the language you learn, type it, or write what you hear.',
     'home.step2':
@@ -379,9 +379,9 @@ export const tutorial = defineMessages({
     'header.mock': 'верхняя панель',
 
     'home.title': 'Главная',
-    'home.summary': 'Ежедневный раунд из 10 вопросов вперемешку',
+    'home.summary': 'Ежедневный раунд из разных вопросов, до 10 за раз',
     'home.intro':
-      'Самый быстрый способ заниматься каждый день: 10 вопросов из всех уроков, причём слова с ошибками возвращаются чаще.',
+      'Ответьте на вопросы по своим урокам. В раунде до 10 вопросов. Слова возвращаются через 1, 3, 7, 14 и 30 дней. Если вы ошиблись в слове, повторите его завтра.',
     'home.step1':
       'Отвечайте на каждый вопрос: выберите перевод, выберите слово на изучаемом языке, напечатайте его или запишите то, что услышали.',
     'home.step2':
@@ -689,9 +689,9 @@ export const tutorial = defineMessages({
     'header.mock': 'la barre du haut',
 
     'home.title': 'Accueil',
-    'home.summary': 'Un tour quotidien de 10 questions variées',
+    'home.summary': 'Un tour quotidien de 10 questions variées au maximum',
     'home.intro':
-      'Le moyen le plus rapide de pratiquer chaque jour : 10 questions de toutes vos leçons, et les mots ratés reviennent plus souvent.',
+      'Répondez à 10 questions au maximum sur vos leçons. Les mots reviennent après 1, 3, 7, 14 et 30 jours. Si vous vous trompez sur un mot, revoyez-le demain.',
     'home.step1':
       'Répondez à chaque question : choisissez une traduction, choisissez le mot dans la langue apprise, tapez-le ou écrivez ce que vous entendez.',
     'home.step2':
@@ -1003,9 +1003,9 @@ export const tutorial = defineMessages({
     'header.mock': 'die obere Leiste',
 
     'home.title': 'Startseite',
-    'home.summary': 'Eine tägliche Runde mit 10 gemischten Fragen',
+    'home.summary': 'Täglich eine Runde mit bis zu 10 gemischten Fragen',
     'home.intro':
-      'Der schnellste Weg, jeden Tag zu üben: 10 Fragen aus allen Lektionen, und Wörter, bei denen du Fehler machst, kommen öfter.',
+      'Beantworte bis zu 10 Fragen zu deinen Lektionen. Die Wörter kommen nach 1, 3, 7, 14 und 30 Tagen wieder. Wenn du bei einem Wort einen Fehler machst, wiederhole es morgen.',
     'home.step1':
       'Beantworte jede Frage: Wähle eine Übersetzung, wähle das Wort in der Lernsprache, tippe es oder schreib, was du hörst.',
     'home.step2':
@@ -1315,9 +1315,9 @@ export const tutorial = defineMessages({
     'header.mock': 'la barra superior',
 
     'home.title': 'Inicio',
-    'home.summary': 'Una ronda diaria de 10 preguntas variadas',
+    'home.summary': 'Una ronda diaria de hasta 10 preguntas variadas',
     'home.intro':
-      'La forma más rápida de practicar cada día: 10 preguntas de todas tus lecciones, y las palabras que fallas vuelven más a menudo.',
+      'Responde a un máximo de 10 preguntas sobre tus lecciones. Las palabras vuelven a aparecer al cabo de 1, 3, 7, 14 y 30 días. Si fallas una palabra, repásala mañana.',
     'home.step1':
       'Responde a cada pregunta: elige una traducción, elige la palabra en el idioma que aprendes, escríbela o escribe lo que oyes.',
     'home.step2':
@@ -1628,9 +1628,9 @@ export const tutorial = defineMessages({
     'header.mock': 'a barra superior',
 
     'home.title': 'Início',
-    'home.summary': 'Uma ronda diária de 10 perguntas variadas',
+    'home.summary': 'Uma ronda diária de até 10 perguntas variadas',
     'home.intro':
-      'A forma mais rápida de praticar todos os dias: 10 perguntas de todas as suas lições, e as palavras que erra voltam mais vezes.',
+      'Responda a um máximo de 10 perguntas sobre as suas lições. As palavras voltam a aparecer ao fim de 1, 3, 7, 14 e 30 dias. Se errar uma palavra, reveja-a amanhã.',
     'home.step1':
       'Responda a cada pergunta: escolha uma tradução, escolha a palavra na língua que aprende, escreva-a ou escreva o que ouve.',
     'home.step2':
@@ -1941,9 +1941,9 @@ export const tutorial = defineMessages({
     'header.mock': 'la barra in alto',
 
     'home.title': 'Home',
-    'home.summary': 'Un turno quotidiano di 10 domande miste',
+    'home.summary': 'Un turno quotidiano con un massimo di 10 domande miste',
     'home.intro':
-      'Il modo più veloce per esercitarsi ogni giorno: 10 domande da tutte le tue lezioni, e le parole che sbagli tornano più spesso.',
+      'Rispondi a un massimo di 10 domande sulle tue lezioni. Le parole ricompaiono dopo 1, 3, 7, 14 e 30 giorni. Se sbagli una parola, ripassala domani.',
     'home.step1':
       'Rispondi a ogni domanda: scegli una traduzione, scegli la parola nella lingua che studi, scrivila o scrivi quello che senti.',
     'home.step2':
