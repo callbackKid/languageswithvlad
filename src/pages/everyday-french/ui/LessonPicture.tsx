@@ -19,8 +19,8 @@ const LessonPicture: FC<LessonPictureProps> = ({ picture, label, language, decor
       src={'/english/' + picture + '.svg'}
       alt={decorative ? '' : label}
       lang={decorative ? undefined : language}
-      width={128}
-      height={84}
+      width={160}
+      height={108}
     />
   ) : (
     <span

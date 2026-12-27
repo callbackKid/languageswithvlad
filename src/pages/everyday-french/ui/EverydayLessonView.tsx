@@ -150,7 +150,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
       <section aria-labelledby={wordsId}>
         <h3 id={wordsId}>{t('wordsHeading')}</h3>
         {language === 'fr' && <SoundMarkupBar />}
-        <ul className={styles.words}>
+        <ul className={`${styles.words} ${pictures ? styles['words-pictured'] : ''}`.trim()}>
           {lesson.words.map((item) => (
             <WordCard
               key={item.word}

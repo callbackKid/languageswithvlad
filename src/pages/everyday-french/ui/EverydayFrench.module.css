@@ -313,6 +313,41 @@
   white-space: nowrap;
 }
 
+.words-pictured {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 144px), 1fr));
+}
+
+.words-pictured .word-face {
+  padding: 8px 10px;
+}
+
+.words-pictured .word-term {
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.words-pictured .word-term > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.words-pictured .word-meaning {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.words-pictured .word-translation {
+  overflow-wrap: break-word;
+}
+
+.words-pictured .picture {
+  max-width: none;
+  height: auto;
+  aspect-ratio: 160 / 108;
+  margin: 2px 0;
+}
+
 .swatch {
   margin-inline-end: 8px;
   vertical-align: middle;
