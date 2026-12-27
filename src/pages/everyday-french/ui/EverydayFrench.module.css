@@ -172,10 +172,15 @@
 }
 
 .word-translation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  text-align: center;
   color: var(--ink);
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
+  overflow-wrap: break-word;
 }
 
 .word-footer {
@@ -318,7 +323,8 @@
 }
 
 .words-pictured .word-face {
-  padding: 8px 10px;
+  gap: 4px;
+  padding: 8px 10px 4px;
 }
 
 .words-pictured .word-term {
@@ -333,19 +339,19 @@
 }
 
 .words-pictured .word-meaning {
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.35;
 }
 
-.words-pictured .word-translation {
-  overflow-wrap: break-word;
+.words-pictured .word-flip {
+  padding: 4px 6px;
 }
 
 .words-pictured .picture {
   max-width: none;
   height: auto;
   aspect-ratio: 160 / 108;
-  margin: 2px 0;
+  margin: 0;
 }
 
 .swatch {
