@@ -32,7 +32,7 @@ nav /everyday-french
 wait-for h1
 a11y everyday-french
 nav /everyday-french/commander-une-boisson
-wait-text Les mots utiles
+wait-text Useful words
 a11y everyday-french-drink
 nav /everyday-english
 wait-for h1

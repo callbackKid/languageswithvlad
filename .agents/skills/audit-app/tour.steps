@@ -63,7 +63,7 @@ shot all-lessons
 nav /everyday-french
 shot everyday-french
 nav /everyday-french/commander-une-boisson
-wait-text Les mots utiles
+wait-text Useful words
 shot everyday-french-drink
 nav /everyday-english
 shot everyday-english
