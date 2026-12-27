@@ -25,13 +25,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'What’s your name?',
-          'Как вас зовут?',
-          'Comment vous appelez-vous ?',
-          'Wie heißt du?',
-          '¿Cómo te llamas?',
-          'Como se chama?',
-          'Come ti chiami?'
+          'Hello! What’s your name?',
+          'Здравствуйте! Как вас зовут?',
+          'Bonjour ! Comment vous appelez-vous ?',
+          'Hallo! Wie heißt du?',
+          '¡Hola! ¿Cómo te llamas?',
+          'Olá! Como se chama?',
+          'Ciao! Come ti chiami?'
         ),
         line(
           '[My] name is Ali.',
@@ -43,13 +43,31 @@ export default buildLesson(
           'Mi chiamo Ali.'
         ),
         line(
-          'Hello, Ali!',
-          'Здравствуйте, Али!',
-          'Bonjour, Ali !',
-          'Hallo, Ali!',
-          '¡Hola, Ali!',
-          'Olá, Ali!',
-          'Ciao, Ali!'
+          'Nice to meet you, Ali! Where are you from?',
+          'Приятно познакомиться, Али! Откуда вы?',
+          'Enchanté, Ali ! D’où venez-vous ?',
+          'Freut mich, Ali! Woher kommst du?',
+          '¡Mucho gusto, Ali! ¿De dónde eres?',
+          'Muito prazer, Ali! De onde é?',
+          'Piacere, Ali! Da dove vieni?'
+        ),
+        line(
+          'I’m from London, and my family lives near the park.',
+          'Я из Лондона, и моя семья живёт рядом с парком.',
+          'Je viens de Londres, et ma famille habite près du parc.',
+          'Ich komme aus London, und meine Familie wohnt am Park.',
+          'Soy de Londres y mi familia vive cerca del parque.',
+          'Sou de Londres e a minha família mora perto do parque.',
+          'Vengo da Londra e la mia famiglia abita vicino al parco.'
+        ),
+        line(
+          'Welcome to our school, Ali!',
+          'Добро пожаловать в нашу школу, Али!',
+          'Bienvenue dans notre école, Ali !',
+          'Willkommen an unserer Schule, Ali!',
+          '¡Bienvenido a nuestra escuela, Ali!',
+          'Bem-vindo à nossa escola, Ali!',
+          'Benvenuto nella nostra scuola, Ali!'
         ),
       ],
       alternatives: ['His', 'Their'],
@@ -67,31 +85,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Where do I sit?',
-          'Куда мне сесть?',
-          'Où dois-je m’asseoir ?',
-          'Wo soll ich sitzen?',
-          '¿Dónde me siento?',
-          'Onde me sento?',
-          'Dove mi siedo?'
+          'Excuse me, where do I sit?',
+          'Извините, куда мне сесть?',
+          'Excusez-moi, où dois-je m’asseoir ?',
+          'Entschuldigung, wo soll ich sitzen?',
+          'Disculpa, ¿dónde me siento?',
+          'Desculpe, onde me sento?',
+          'Scusa, dove mi siedo?'
         ),
         line(
-          'This is [your] seat.',
-          'Вот ваше место.',
-          'Voici votre place.',
-          'Das ist dein Platz.',
-          'Este es tu asiento.',
-          'Este é o seu lugar.',
-          'Questo è il tuo posto.'
+          'This is [your] seat, by the window.',
+          'Вот ваше место, у окна.',
+          'Voici votre place, près de la fenêtre.',
+          'Das ist dein Platz, am Fenster.',
+          'Este es tu asiento, junto a la ventana.',
+          'Este é o seu lugar, junto à janela.',
+          'Questo è il tuo posto, vicino al finestrino.'
         ),
         line(
-          'Thanks. I’ll sit here.',
-          'Спасибо. Я сяду здесь.',
-          'Merci. Je vais m’asseoir ici.',
-          'Danke. Ich setze mich hierhin.',
-          'Gracias. Me sentaré aquí.',
-          'Obrigado. Vou sentar-me aqui.',
-          'Grazie. Mi siedo qui.'
+          'Thanks! Where can I put my bag?',
+          'Спасибо! Куда мне поставить сумку?',
+          'Merci ! Où puis-je poser mon sac ?',
+          'Danke! Wo kann ich meine Tasche hinstellen?',
+          '¡Gracias! ¿Dónde puedo poner mi bolso?',
+          'Obrigado! Onde posso pôr a minha mala?',
+          'Grazie! Dove posso mettere la mia borsa?'
+        ),
+        line(
+          'Put your bag under the seat.',
+          'Поставьте сумку под сиденье.',
+          'Mettez votre sac sous le siège.',
+          'Stell deine Tasche unter den Sitz.',
+          'Pon tu bolso debajo del asiento.',
+          'Ponha a sua mala debaixo do assento.',
+          'Metti la tua borsa sotto il sedile.'
+        ),
+        line(
+          'Great, I’m ready for the trip!',
+          'Отлично, я готов к поездке!',
+          'Super, je suis prêt pour le voyage !',
+          'Super, ich bin bereit für die Fahrt!',
+          '¡Genial, estoy listo para el viaje!',
+          'Ótimo, estou pronto para a viagem!',
+          'Bene, sono pronto per il viaggio!'
         ),
       ],
       alternatives: ['his', 'their'],
@@ -109,13 +145,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Is this Tom’s coat?',
-          'Это пальто Тома?',
-          'C’est le manteau de Tom ?',
-          'Ist das Toms Mantel?',
-          '¿Es este el abrigo de Tom?',
-          'Este é o casaco do Tom?',
-          'È il cappotto di Tom?'
+          'Look at this blue coat. Is it Tom’s coat?',
+          'Посмотри на это синее пальто. Это пальто Тома?',
+          'Regarde ce manteau bleu. C’est le manteau de Tom ?',
+          'Schau dir diesen blauen Mantel an. Ist das Toms Mantel?',
+          'Mira este abrigo azul. ¿Es el abrigo de Tom?',
+          'Olha para este casaco azul. É o casaco do Tom?',
+          'Guarda questo cappotto blu. È il cappotto di Tom?'
         ),
         line(
           'Yes, it’s [his] coat.',
@@ -127,13 +163,31 @@ export default buildLesson(
           'Sì, è il suo cappotto.'
         ),
         line(
-          'I’ll give it to Tom.',
-          'Я отдам его Тому.',
-          'Je vais le donner à Tom.',
-          'Ich gebe ihn Tom.',
-          'Se lo daré a Tom.',
-          'Vou dá-lo ao Tom.',
-          'Lo darò a Tom.'
+          'Is this yellow scarf his too?',
+          'Этот жёлтый шарф тоже его?',
+          'Cette écharpe jaune est à lui aussi ?',
+          'Gehört dieser gelbe Schal auch ihm?',
+          '¿Esta bufanda amarilla también es suya?',
+          'Este cachecol amarelo também é dele?',
+          'Anche questa sciarpa gialla è sua?'
+        ),
+        line(
+          'Yes, he left both on the chair.',
+          'Да, он оставил и то, и другое на стуле.',
+          'Oui, il a laissé les deux sur la chaise.',
+          'Ja, er hat beides auf dem Stuhl liegen lassen.',
+          'Sí, dejó las dos cosas encima de la silla.',
+          'Sim, deixou as duas coisas em cima da cadeira.',
+          'Sì, ha lasciato entrambi sulla sedia.'
+        ),
+        line(
+          'I’ll take them to Tom before it rains.',
+          'Я отнесу их Тому, пока не пошёл дождь.',
+          'Je vais les apporter à Tom avant qu’il ne pleuve.',
+          'Ich bringe sie Tom, bevor es regnet.',
+          'Se los llevaré a Tom antes de que llueva.',
+          'Vou levá-los ao Tom antes que chova.',
+          'Li porto a Tom prima che piova.'
         ),
       ],
       alternatives: ['her', 'our'],
@@ -151,13 +205,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Is that Mia’s bag?',
-          'Это сумка Мии?',
-          'C’est le sac de Mia ?',
-          'Ist das Mias Tasche?',
-          '¿Es ese el bolso de Mia?',
-          'Aquela é a mala da Mia?',
-          'Quella è la borsa di Mia?'
+          'Someone forgot a green bag here. Is that Mia’s bag?',
+          'Кто-то забыл здесь зелёную сумку. Это сумка Мии?',
+          'Quelqu’un a oublié un sac vert ici. C’est le sac de Mia ?',
+          'Jemand hat hier eine grüne Tasche vergessen. Ist das Mias Tasche?',
+          'Alguien ha olvidado un bolso verde aquí. ¿Es el bolso de Mia?',
+          'Alguém esqueceu-se aqui de uma mala verde. É a mala da Mia?',
+          'Qualcuno ha dimenticato qui una borsa verde. È la borsa di Mia?'
         ),
         line(
           'Yes, it’s [her] bag.',
@@ -169,13 +223,31 @@ export default buildLesson(
           'Sì, è la sua borsa.'
         ),
         line(
-          'I’ll take it to Mia.',
-          'Я отнесу её Мие.',
-          'Je vais l’apporter à Mia.',
-          'Ich bringe sie Mia.',
-          'Se lo llevaré a Mia.',
-          'Vou levá-la à Mia.',
-          'La porto a Mia.'
+          'Are her glasses inside?',
+          'Её очки внутри?',
+          'Ses lunettes sont dedans ?',
+          'Ist ihre Brille darin?',
+          '¿Están sus gafas dentro?',
+          'Os óculos dela estão lá dentro?',
+          'I suoi occhiali sono dentro?'
+        ),
+        line(
+          'Yes, her glasses and her English book are in it.',
+          'Да, там её очки и её учебник английского.',
+          'Oui, ses lunettes et son livre d’anglais sont dedans.',
+          'Ja, ihre Brille und ihr Englischbuch sind drin.',
+          'Sí, sus gafas y su libro de inglés están dentro.',
+          'Sim, os óculos e o livro de inglês dela estão lá dentro.',
+          'Sì, ci sono i suoi occhiali e il suo libro di inglese.'
+        ),
+        line(
+          'I’ll run and give it to Mia now.',
+          'Я сбегаю и отдам её Мие прямо сейчас.',
+          'Je cours la lui rendre tout de suite.',
+          'Ich laufe schnell und bringe sie Mia.',
+          'Voy corriendo a dárselo a Mia ahora mismo.',
+          'Vou a correr entregá-la à Mia agora.',
+          'Corro subito a portarla a Mia.'
         ),
       ],
       alternatives: ['his', 'their'],
@@ -193,13 +265,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Look at that dog!',
-          'Посмотрите на эту собаку!',
-          'Regardez ce chien !',
-          'Schau dir den Hund da an!',
-          '¡Mira ese perro!',
-          'Olhe para aquele cão!',
-          'Guarda quel cane!'
+          'Look at that little dog by the bench!',
+          'Посмотри на эту маленькую собачку у скамейки!',
+          'Regarde ce petit chien près du banc !',
+          'Schau dir den kleinen Hund an der Bank an!',
+          '¡Mira ese perrito junto al banco!',
+          'Olha para aquele cãozinho junto ao banco!',
+          'Guarda quel cagnolino vicino alla panchina!'
         ),
         line(
           'Wow! [Its] tail is so long.',
@@ -211,13 +283,31 @@ export default buildLesson(
           'Wow! Ha una coda lunghissima.'
         ),
         line(
-          'And its ears are so small!',
-          'А уши такие маленькие!',
-          'Et ses oreilles sont si petites !',
-          'Und seine Ohren sind so klein!',
-          '¡Y qué orejas tan pequeñas!',
-          'E tem umas orelhas tão pequenas!',
-          'E ha le orecchie così piccole!'
+          'And its ears are so small and soft!',
+          'А уши такие маленькие и мягкие!',
+          'Et ses oreilles sont si petites et douces !',
+          'Und seine Ohren sind so klein und weich!',
+          '¡Y qué orejas tan pequeñas y suaves!',
+          'E as orelhas são tão pequenas e macias!',
+          'E le sue orecchie sono così piccole e morbide!'
+        ),
+        line(
+          'Is it friendly?',
+          'Она дружелюбная?',
+          'Il est gentil ?',
+          'Ist er freundlich?',
+          '¿Es cariñoso?',
+          'É meiguinho?',
+          'È amichevole?'
+        ),
+        line(
+          'Yes! Look, it wants to play with our ball.',
+          'Да! Смотри, она хочет поиграть с нашим мячом.',
+          'Oui ! Regarde, il veut jouer avec notre ballon.',
+          'Ja! Schau, er will mit unserem Ball spielen.',
+          '¡Sí! Mira, quiere jugar con nuestra pelota.',
+          'Sim! Olha, quer brincar com a nossa bola.',
+          'Sì! Guarda, vuole giocare con la nostra palla.'
         ),
       ],
       alternatives: ['Our', 'Your'],
@@ -235,13 +325,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Do you and I live here now?',
-          'Мы с вами теперь здесь живём?',
-          'Vous et moi, on habite ici maintenant ?',
-          'Wohnen wir beide jetzt hier?',
-          '¿Ahora vivimos aquí tú y yo?',
-          'Agora vivemos aqui os dois?',
-          'Adesso io e te abitiamo qui?'
+          'Look at the white door and the garden. Do we live here now?',
+          'Посмотри на белую дверь и сад. Мы теперь здесь живём?',
+          'Regarde la porte blanche et le jardin. On habite ici maintenant ?',
+          'Schau dir die weiße Tür und den Garten an. Wohnen wir jetzt hier?',
+          'Mira la puerta blanca y el jardín. ¿Ahora vivimos aquí?',
+          'Olha para a porta branca e para o jardim. Agora vivemos aqui?',
+          'Guarda la porta bianca e il giardino. Adesso abitiamo qui?'
         ),
         line(
           'Yes, this is [our] house.',
@@ -253,13 +343,31 @@ export default buildLesson(
           'Sì, questa è casa nostra.'
         ),
         line(
-          'I love our new home!',
-          'Мне так нравится наш новый дом!',
-          'J’adore notre nouvelle maison !',
-          'Ich liebe unser neues Zuhause!',
-          '¡Me encanta nuestra nueva casa!',
-          'Adoro a nossa casa nova!',
-          'Adoro la nostra nuova casa!'
+          'Is our kitchen upstairs or downstairs?',
+          'Наша кухня наверху или внизу?',
+          'Notre cuisine est en haut ou en bas ?',
+          'Ist unsere Küche oben oder unten?',
+          '¿Nuestra cocina está arriba o abajo?',
+          'A nossa cozinha é lá em cima ou cá em baixo?',
+          'La nostra cucina è di sopra o di sotto?'
+        ),
+        line(
+          'It’s downstairs, and our bedrooms are upstairs.',
+          'Внизу, а наши спальни наверху.',
+          'Elle est en bas, et nos chambres sont à l’étage.',
+          'Sie ist unten, und unsere Schlafzimmer sind oben.',
+          'Está abajo y nuestros dormitorios están arriba.',
+          'É cá em baixo e os nossos quartos são lá em cima.',
+          'È di sotto, e le nostre camere sono di sopra.'
+        ),
+        line(
+          'I love our new home! Let’s open the door.',
+          'Мне так нравится наш новый дом! Давай откроем дверь.',
+          'J’adore notre nouvelle maison ! Ouvrons la porte.',
+          'Ich liebe unser neues Zuhause! Machen wir die Tür auf.',
+          '¡Me encanta nuestra nueva casa! Vamos a abrir la puerta.',
+          'Adoro a nossa casa nova! Vamos abrir a porta.',
+          'Adoro la nostra nuova casa! Apriamo la porta.'
         ),
       ],
       alternatives: ['his', 'their'],
@@ -277,13 +385,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Are these Ben and Anna’s bikes?',
-          'Это велосипеды Бена и Анны?',
-          'Ce sont les vélos de Ben et d’Anna ?',
-          'Sind das die Fahrräder von Ben und Anna?',
-          '¿Son estas las bicis de Ben y Anna?',
-          'Estas são as bicicletas do Ben e da Anna?',
-          'Queste sono le biciclette di Ben e Anna?'
+          'Look near the tree. Are these Ben and Anna’s bikes?',
+          'Посмотри у дерева. Это велосипеды Бена и Анны?',
+          'Regarde près de l’arbre. Ce sont les vélos de Ben et d’Anna ?',
+          'Schau beim Baum. Sind das die Fahrräder von Ben und Anna?',
+          'Mira cerca del árbol. ¿Son estas las bicis de Ben y Anna?',
+          'Olha perto da árvore. Estas são as bicicletas do Ben e da Anna?',
+          'Guarda vicino all’albero. Queste sono le biciclette di Ben e Anna?'
         ),
         line(
           'Yes, these are [their] bikes.',
@@ -295,13 +403,31 @@ export default buildLesson(
           'Sì, sono le loro biciclette.'
         ),
         line(
-          'Let’s wait for them here.',
-          'Давайте подождём их здесь.',
-          'Attendons-les ici.',
-          'Warten wir hier auf sie.',
-          'Vamos a esperarlos aquí.',
-          'Vamos esperar por eles aqui.',
-          'Aspettiamoli qui.'
+          'So Ben and Anna are in the park right now!',
+          'Значит, Бен и Анна прямо сейчас в парке!',
+          'Alors Ben et Anna sont dans le parc en ce moment !',
+          'Dann sind Ben und Anna gerade im Park!',
+          '¡Entonces Ben y Anna están en el parque ahora mismo!',
+          'Então o Ben e a Anna estão agora mesmo no parque!',
+          'Allora Ben e Anna sono al parco proprio adesso!'
+        ),
+        line(
+          'Yes, they’re buying ice cream over there.',
+          'Да, они там покупают мороженое.',
+          'Oui, ils achètent des glaces là-bas.',
+          'Ja, sie kaufen dort drüben Eis.',
+          'Sí, están comprando helados allí.',
+          'Sim, estão a comprar gelados ali.',
+          'Sì, stanno comprando il gelato laggiù.'
+        ),
+        line(
+          'Let’s wait for them here by their bikes.',
+          'Давайте подождём их здесь, у их велосипедов.',
+          'Attendons-les ici, près de leurs vélos.',
+          'Warten wir hier bei ihren Fahrrädern auf sie.',
+          'Vamos a esperarlos aquí junto a sus bicis.',
+          'Vamos esperar por eles aqui junto às bicicletas deles.',
+          'Aspettiamoli qui vicino alle loro biciclette.'
         ),
       ],
       alternatives: ['his', 'her'],
@@ -319,22 +445,40 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Do you have a sister?',
-          'У вас есть сестра?',
-          'Vous avez une sœur ?',
-          'Hast du eine Schwester?',
-          '¿Tienes hermana?',
-          'Tem alguma irmã?',
-          'Hai una sorella?'
+          'Do you have a big family?',
+          'У вас большая семья?',
+          'Vous avez une grande famille ?',
+          'Hast du eine große Familie?',
+          '¿Tienes una familia grande?',
+          'Tem uma família grande?',
+          'Hai una famiglia numerosa?'
         ),
         line(
-          'Yes, [my] sister is six.',
-          'Да, моей сестре шесть лет.',
-          'Oui, ma sœur a six ans.',
-          'Ja, meine Schwester ist sechs.',
-          'Sí, mi hermana tiene seis años.',
-          'Sim, a minha irmã tem seis anos.',
-          'Sì, mia sorella ha sei anni.'
+          'Not very big. I have one sister.',
+          'Не очень. У меня есть одна сестра.',
+          'Pas très grande. J’ai une sœur.',
+          'Nicht sehr groß. Ich habe eine Schwester.',
+          'No muy grande. Tengo una hermana.',
+          'Não muito grande. Tenho uma irmã.',
+          'Non molto grande. Ho una sorella.'
+        ),
+        line(
+          'How old is she?',
+          'Сколько ей лет?',
+          'Quel âge a-t-elle ?',
+          'Wie alt ist sie?',
+          '¿Cuántos años tiene?',
+          'Quantos anos tem ela?',
+          'Quanti anni ha?'
+        ),
+        line(
+          '[My] sister is six.',
+          'Моей сестре шесть лет.',
+          'Ma sœur a six ans.',
+          'Meine Schwester ist sechs.',
+          'Mi hermana tiene seis años.',
+          'A minha irmã tem seis anos.',
+          'Mia sorella ha sei anni.'
         ),
         line(
           'What’s her name?',
@@ -345,8 +489,17 @@ export default buildLesson(
           'Como se chama ela?',
           'Come si chiama?'
         ),
+        line(
+          'Her name is Lily. She loves drawing cats.',
+          'Её зовут Лили. Она любит рисовать кошек.',
+          'Elle s’appelle Lily. Elle adore dessiner des chats.',
+          'Sie heißt Lily. Sie malt sehr gern Katzen.',
+          'Se llama Lily. Le encanta dibujar gatos.',
+          'Chama-se Lily. Adora desenhar gatos.',
+          'Si chiama Lily. Le piace tantissimo disegnare gatti.'
+        ),
       ],
-      alternatives: ['your', 'his'],
+      alternatives: ['Your', 'His'],
     },
     {
       title: 'A desk',
@@ -361,13 +514,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Is this book for me?',
-          'Эта книга для меня?',
-          'Ce livre est pour moi ?',
-          'Ist dieses Buch für mich?',
-          '¿Este libro es para mí?',
-          'Este livro é para mim?',
-          'Questo libro è per me?'
+          'There’s a new English book on my desk. Is it for me?',
+          'У меня на парте новая книга по английскому. Это для меня?',
+          'Il y a un nouveau livre d’anglais sur mon bureau. C’est pour moi ?',
+          'Auf meinem Tisch liegt ein neues Englischbuch. Ist das für mich?',
+          'Hay un libro nuevo de inglés en mi pupitre. ¿Es para mí?',
+          'Há um livro novo de inglês na minha carteira. É para mim?',
+          'C’è un nuovo libro di inglese sul mio banco. È per me?'
         ),
         line(
           'Yes, it’s [your] book.',
@@ -379,13 +532,31 @@ export default buildLesson(
           'Sì, è il tuo libro.'
         ),
         line(
-          'Thank you. I love it!',
-          'Спасибо. Она мне очень нравится!',
-          'Merci. Je l’adore !',
-          'Danke. Ich finde es toll!',
-          'Gracias. ¡Me encanta!',
-          'Obrigado. Adoro o livro!',
-          'Grazie. Mi piace tantissimo!'
+          'Does it have pictures and dialogues?',
+          'В ней есть картинки и диалоги?',
+          'Il y a des images et des dialogues dedans ?',
+          'Hat es Bilder und Dialoge?',
+          '¿Tiene dibujos y diálogos?',
+          'Tem imagens e diálogos?',
+          'Ci sono immagini e dialoghi?'
+        ),
+        line(
+          'Yes, and write your name on page one.',
+          'Да, и напишите своё имя на первой странице.',
+          'Oui, et écrivez votre nom à la page une.',
+          'Ja, und schreib deinen Namen auf Seite eins.',
+          'Sí, y escribe tu nombre en la página uno.',
+          'Sim, e escreva o seu nome na página um.',
+          'Sì, e scrivi il tuo nome a pagina uno.'
+        ),
+        line(
+          'Thank you! I’ll write my name right now.',
+          'Спасибо! Я напишу имя прямо сейчас.',
+          'Merci ! Je vais écrire mon nom tout de suite.',
+          'Danke! Ich schreibe meinen Namen gleich hinein.',
+          '¡Gracias! Escribiré mi nombre ahora mismo.',
+          'Obrigado! Vou escrever o meu nome já.',
+          'Grazie! Scrivo subito il mio nome.'
         ),
       ],
       alternatives: ['her', 'their'],
@@ -403,13 +574,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Are we in Mr Lee’s class?',
-          'Мы в классе мистера Ли?',
-          'On est dans la classe de M. Lee ?',
-          'Sind wir in der Klasse von Herrn Lee?',
-          '¿Estamos en la clase del señor Lee?',
-          'Estamos na turma do professor Lee?',
-          'Siamo nella classe del signor Lee?'
+          'Is this room six? Are we in Mr Lee’s class?',
+          'Это шестой кабинет? Мы в классе мистера Ли?',
+          'C’est bien la salle six ? On est dans la classe de M. Lee ?',
+          'Ist das Raum sechs? Sind wir in der Klasse von Herrn Lee?',
+          '¿Es esta el aula seis? ¿Estamos en la clase del señor Lee?',
+          'Esta é a sala seis? Estamos na turma do professor Lee?',
+          'Questa è l’aula sei? Siamo nella classe del signor Lee?'
         ),
         line(
           'Yes, he’s [our] teacher.',
@@ -421,13 +592,31 @@ export default buildLesson(
           'Sì, è il nostro insegnante.'
         ),
         line(
-          'Let’s say hello to him.',
-          'Давайте с ним поздороваемся.',
-          'Allons lui dire bonjour.',
-          'Gehen wir zu ihm und sagen Hallo.',
-          'Vamos a saludarlo.',
-          'Vamos cumprimentá-lo.',
-          'Andiamo a salutarlo.'
+          'Where is he from?',
+          'Откуда он?',
+          'D’où vient-il ?',
+          'Woher kommt er?',
+          '¿De dónde es?',
+          'De onde é ele?',
+          'Da dove viene?'
+        ),
+        line(
+          'He’s from Canada, and he’s very friendly.',
+          'Он из Канады, и он очень дружелюбный.',
+          'Il vient du Canada et il est très sympa.',
+          'Er kommt aus Kanada und ist sehr freundlich.',
+          'Es de Canadá y es muy simpático.',
+          'É do Canadá e é muito simpático.',
+          'Viene dal Canada ed è molto simpatico.'
+        ),
+        line(
+          'Look, he’s at the board now. Let’s go and say hello to him.',
+          'Смотрите, он уже у доски. Давайте подойдём и поздороваемся.',
+          'Regardez, il est déjà au tableau. Allons lui dire bonjour.',
+          'Schau, er steht schon an der Tafel. Gehen wir hin und sagen Hallo.',
+          'Mira, ya está en la pizarra. Vamos a saludarlo.',
+          'Olha, já está junto ao quadro. Vamos cumprimentá-lo.',
+          'Guarda, è già alla lavagna. Andiamo a salutarlo.'
         ),
       ],
       alternatives: ['their', 'her'],

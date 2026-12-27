@@ -17,13 +17,13 @@ export default buildLesson(
       term: line('France', 'Франция', 'France', 'Frankreich', 'Francia', 'França', 'Francia'),
       turns: [
         line(
-          'Where are you from?',
-          'Ты откуда?',
-          'Tu viens d’où ?',
-          'Woher kommst du?',
-          '¿De dónde eres?',
-          'De onde és?',
-          'Da dove vieni?'
+          'Hi! Welcome to our language club. Where are you from?',
+          'Привет! Добро пожаловать в наш языковой клуб. Ты откуда?',
+          'Salut ! Bienvenue dans notre club de langues. Tu viens d’où ?',
+          'Hi! Willkommen in unserem Sprachclub. Woher kommst du?',
+          '¡Hola! Bienvenido a nuestro club de idiomas. ¿De dónde eres?',
+          'Olá! Bem-vindo ao nosso clube de línguas. De onde és?',
+          'Ciao! Benvenuto nel nostro club di lingue. Da dove vieni?'
         ),
         line(
           'I’m from [France].',
@@ -35,13 +35,31 @@ export default buildLesson(
           'Vengo dalla Francia.'
         ),
         line(
-          'Oh, you’re French!',
-          'А, ты француз!',
-          'Ah, tu es français !',
-          'Ach, du bist Franzose!',
-          '¡Ah, eres francés!',
-          'Ah, és francês!',
-          'Ah, sei francese!'
+          'Oh, you’re French! Do you live in Paris?',
+          'А, ты француз! Ты живёшь в Париже?',
+          'Ah, tu es français ! Tu habites à Paris ?',
+          'Ach, du bist Franzose! Wohnst du in Paris?',
+          '¡Ah, eres francés! ¿Vives en París?',
+          'Ah, és francês! Moras em Paris?',
+          'Ah, sei francese! Abiti a Parigi?'
+        ),
+        line(
+          'Yes, near the Seine. Do you speak any French?',
+          'Да, рядом с Сеной. Ты немного говоришь по-французски?',
+          'Oui, près de la Seine. Tu parles un peu français ?',
+          'Ja, in der Nähe der Seine. Sprichst du ein bisschen Französisch?',
+          'Sí, cerca del Sena. ¿Hablas algo de francés?',
+          'Sim, perto do Sena. Falas um pouco de francês?',
+          'Sì, vicino alla Senna. Parli un po’ di francese?'
+        ),
+        line(
+          'Just “bonjour” and “merci” — maybe you can teach me more!',
+          'Только «bonjour» и «merci» — может, ты научишь меня ещё чему-нибудь!',
+          'Juste « bonjour » et « merci » — tu pourras peut-être m’en apprendre plus !',
+          'Nur „bonjour“ und „merci“ — vielleicht kannst du mir noch mehr beibringen!',
+          'Solo «bonjour» y «merci», ¡a lo mejor puedes enseñarme más!',
+          'Só «bonjour» e «merci» — talvez possas ensinar-me mais!',
+          'Solo «bonjour» e «merci» — magari puoi insegnarmene di più!'
         ),
       ],
       alternatives: ['French', 'Italy'],
@@ -52,13 +70,13 @@ export default buildLesson(
       term: line('Italy', 'Италия', 'Italie', 'Italien', 'Italia', 'Itália', 'Italia'),
       turns: [
         line(
-          'Are you from Italy?',
-          'Ты из Италии?',
-          'Tu viens d’Italie ?',
-          'Kommst du aus Italien?',
-          '¿Eres de Italia?',
-          'És de Itália?',
-          'Vieni dall’Italia?'
+          'Your surname sounds Italian! Are you from Italy?',
+          'У тебя итальянская фамилия! Ты из Италии?',
+          'Ton nom de famille sonne italien ! Tu viens d’Italie ?',
+          'Dein Nachname klingt italienisch! Kommst du aus Italien?',
+          '¡Tu apellido suena italiano! ¿Eres de Italia?',
+          'O teu apelido soa a italiano! És de Itália?',
+          'Il tuo cognome sembra italiano! Vieni dall’Italia?'
         ),
         line(
           'Yes, I’m [Italian].',
@@ -78,6 +96,24 @@ export default buildLesson(
           'De que cidade de Itália és?',
           'Di quale città italiana sei?'
         ),
+        line(
+          'I’m from Rome. It’s very sunny and warm there.',
+          'Я из Рима. Там очень солнечно и тепло.',
+          'Je viens de Rome. Il y fait très chaud et ensoleillé.',
+          'Ich komme aus Rom. Dort ist es sehr sonnig und warm.',
+          'Soy de Roma. Allí hace mucho sol y calor.',
+          'Sou de Roma. Lá faz muito sol e calor.',
+          'Sono di Roma. Lì c’è tanto sole e fa caldo.'
+        ),
+        line(
+          'I love Rome! Especially Italian pizza and gelato.',
+          'Я обожаю Рим! Особенно итальянскую пиццу и мороженое.',
+          'J’adore Rome ! Surtout la pizza et les glaces italiennes.',
+          'Ich liebe Rom! Besonders italienische Pizza und Eis.',
+          '¡Me encanta Roma! Sobre todo la pizza y el helado italianos.',
+          'Adoro Roma! Sobretudo a pizza e os gelados italianos.',
+          'Adoro Roma! Soprattutto la pizza e il gelato italiani.'
+        ),
       ],
       alternatives: ['Italy', 'Spanish'],
       picture: '🇮🇹',
@@ -87,13 +123,13 @@ export default buildLesson(
       term: line('Spain', 'Испания', 'Espagne', 'Spanien', 'España', 'Espanha', 'Spagna'),
       turns: [
         line(
-          'Are you Italian?',
-          'Ты итальянец?',
-          'Tu es italien ?',
-          'Bist du Italiener?',
-          '¿Eres italiano?',
-          'És italiano?',
-          'Sei italiano?'
+          'Excuse me, are you Italian?',
+          'Извини, ты итальянец?',
+          'Excuse-moi, tu es italien ?',
+          'Entschuldigung, bist du Italiener?',
+          'Perdona, ¿eres italiano?',
+          'Desculpa, és italiano?',
+          'Scusa, sei italiano?'
         ),
         line(
           'No, I’m from [Spain].',
@@ -105,13 +141,31 @@ export default buildLesson(
           'No, vengo dalla Spagna.'
         ),
         line(
-          'So you’re Spanish!',
-          'Значит, ты испанец!',
-          'Alors tu es espagnol !',
-          'Dann bist du also Spanier!',
-          '¡Entonces eres español!',
-          'Então és espanhol!',
-          'Allora sei spagnolo!'
+          'Oh, so you’re Spanish! Do you live in Madrid?',
+          'А, значит, ты испанец! Ты живёшь в Мадриде?',
+          'Ah, alors tu es espagnol ! Tu habites à Madrid ?',
+          'Ach, dann bist du also Spanier! Wohnst du in Madrid?',
+          '¡Ah, entonces eres español! ¿Vives en Madrid?',
+          'Ah, então és espanhol! Moras em Madrid?',
+          'Ah, allora sei spagnolo! Abiti a Madrid?'
+        ),
+        line(
+          'Yes, right in the centre of Madrid.',
+          'Да, прямо в центре Мадрида.',
+          'Oui, en plein centre de Madrid.',
+          'Ja, mitten im Zentrum von Madrid.',
+          'Sí, justo en el centro de Madrid.',
+          'Sim, mesmo no centro de Madrid.',
+          'Sì, proprio nel centro di Madrid.'
+        ),
+        line(
+          'I’m learning Spanish too! It’s a lovely language.',
+          'Я тоже учу испанский! Очень красивый язык.',
+          'Moi aussi, j’apprends l’espagnol ! C’est une belle langue.',
+          'Ich lerne auch Spanisch! Es ist eine schöne Sprache.',
+          '¡Yo también estoy aprendiendo español! Es un idioma precioso.',
+          'Eu também estou a aprender espanhol! É uma língua muito bonita.',
+          'Anch’io studio lo spagnolo! È una lingua bellissima.'
         ),
       ],
       alternatives: ['Spanish', 'Portugal'],
@@ -122,13 +176,13 @@ export default buildLesson(
       term: line('Brazil', 'Бразилия', 'Brésil', 'Brasilien', 'Brasil', 'Brasil', 'Brasile'),
       turns: [
         line(
-          'Where is Ana from?',
-          'Откуда Ана?',
-          'D’où vient Ana ?',
-          'Woher kommt Ana?',
-          '¿De dónde es Ana?',
-          'De onde é a Ana?',
-          'Da dove viene Ana?'
+          'Who is the new student in our group? Where is Ana from?',
+          'Кто новая ученица в нашей группе? Откуда Ана?',
+          'Qui est la nouvelle élève dans notre groupe ? D’où vient Ana ?',
+          'Wer ist die neue Schülerin in unserer Gruppe? Woher kommt Ana?',
+          '¿Quién es la nueva alumna de nuestro grupo? ¿De dónde es Ana?',
+          'Quem é a nova aluna do nosso grupo? De onde é a Ana?',
+          'Chi è la nuova studentessa del nostro gruppo? Da dove viene Ana?'
         ),
         line(
           'She’s from Brazil. She’s [Brazilian].',
@@ -140,13 +194,31 @@ export default buildLesson(
           'Viene dal Brasile. È brasiliana.'
         ),
         line(
-          'Is she from Rio?',
-          'Она из Рио?',
-          'Elle vient de Rio ?',
-          'Kommt sie aus Rio?',
-          '¿Es de Río?',
-          'É do Rio?',
-          'Viene da Rio?'
+          'Does she speak Portuguese?',
+          'Она говорит по-португальски?',
+          'Elle parle portugais ?',
+          'Spricht sie Portugiesisch?',
+          '¿Habla portugués?',
+          'Ela fala português?',
+          'Parla portoghese?'
+        ),
+        line(
+          'Yes, Portuguese and English!',
+          'Да, по-португальски и по-английски!',
+          'Oui, portugais et anglais !',
+          'Ja, Portugiesisch und Englisch!',
+          '¡Sí, portugués e inglés!',
+          'Sim, português e inglês!',
+          'Sì, portoghese e inglese!'
+        ),
+        line(
+          'Is she from Rio? Let’s go and say hello to her.',
+          'Она из Рио? Давай подойдём и поздороваемся с ней.',
+          'Elle vient de Rio ? Allons lui dire bonjour.',
+          'Kommt sie aus Rio? Gehen wir hin und sagen ihr Hallo.',
+          '¿Es de Río? Vamos a saludarla.',
+          'É do Rio? Vamos cumprimentá-la.',
+          'Viene da Rio? Andiamo a salutarla.'
         ),
       ],
       alternatives: ['Brazil', 'Mexican'],
@@ -157,13 +229,13 @@ export default buildLesson(
       term: line('Japan', 'Япония', 'Japon', 'Japan', 'Japón', 'Japão', 'Giappone'),
       turns: [
         line(
-          'Are your friends Japanese?',
-          'Твои друзья японцы?',
-          'Tes amis sont japonais ?',
-          'Sind deine Freunde Japaner?',
-          '¿Tus amigos son japoneses?',
-          'Os teus amigos são japoneses?',
-          'I tuoi amici sono giapponesi?'
+          'Are your new friends Ken and Yuki Japanese?',
+          'Твои новые друзья Кен и Юки — японцы?',
+          'Tes nouveaux amis Ken et Yuki sont japonais ?',
+          'Sind deine neuen Freunde Ken und Yuki Japaner?',
+          '¿Tus nuevos amigos Ken y Yuki son japoneses?',
+          'Os teus novos amigos Ken e Yuki são japoneses?',
+          'I tuoi nuovi amici Ken e Yuki sono giapponesi?'
         ),
         line(
           'Yes, they’re from [Japan].',
@@ -183,6 +255,24 @@ export default buildLesson(
           'Moram em Tóquio?',
           'Abitano a Tokyo?'
         ),
+        line(
+          'Yes, they live in Tokyo, and they are visiting London this week.',
+          'Да, они живут в Токио, а на этой неделе приехали в Лондон.',
+          'Oui, ils habitent à Tokyo, et ils visitent Londres cette semaine.',
+          'Ja, sie wohnen in Tokio und besuchen diese Woche London.',
+          'Sí, viven en Tokio y están visitando Londres esta semana.',
+          'Sim, moram em Tóquio e estão a visitar Londres esta semana.',
+          'Sì, abitano a Tokyo e questa settimana sono in visita a Londra.'
+        ),
+        line(
+          'How exciting! Show them the museums and parks.',
+          'Как здорово! Покажи им музеи и парки.',
+          'Comme c’est chouette ! Montre-leur les musées et les parcs.',
+          'Wie spannend! Zeig ihnen die Museen und Parks.',
+          '¡Qué genial! Enséñales los museos y los parques.',
+          'Que giro! Mostra-lhes os museus e os parques.',
+          'Che bello! Fai vedere loro i musei e i parchi.'
+        ),
       ],
       alternatives: ['Japanese', 'China'],
       picture: '🇯🇵',
@@ -192,13 +282,13 @@ export default buildLesson(
       term: line('China', 'Китай', 'Chine', 'China', 'China', 'China', 'Cina'),
       turns: [
         line(
-          'Where is Li from?',
-          'Откуда Ли?',
-          'D’où vient Li ?',
-          'Woher kommt Li?',
-          '¿De dónde es Li?',
-          'De onde é o Li?',
-          'Da dove viene Li?'
+          'Where is Li from? He plays ping-pong so well!',
+          'Откуда Ли? Он так здорово играет в настольный теннис!',
+          'D’où vient Li ? Il joue tellement bien au ping-pong !',
+          'Woher kommt Li? Er spielt so gut Tischtennis!',
+          '¿De dónde es Li? ¡Juega genial al ping-pong!',
+          'De onde é o Li? Ele joga ténis de mesa tão bem!',
+          'Da dove viene Li? Gioca benissimo a ping-pong!'
         ),
         line(
           'He’s from China. He’s [Chinese].',
@@ -218,6 +308,24 @@ export default buildLesson(
           'É de Pequim?',
           'Viene da Pechino?'
         ),
+        line(
+          'Yes, his family lives in Beijing.',
+          'Да, его семья живёт в Пекине.',
+          'Oui, sa famille habite à Pékin.',
+          'Ja, seine Familie wohnt in Peking.',
+          'Sí, su familia vive en Pekín.',
+          'Sim, a família dele mora em Pequim.',
+          'Sì, la sua famiglia abita a Pechino.'
+        ),
+        line(
+          'Ask him if he wants to play a match with us!',
+          'Спроси, не хочет ли он сыграть с нами партию!',
+          'Demande-lui s’il veut faire une partie avec nous !',
+          'Frag ihn, ob er ein Spiel mit uns spielen möchte!',
+          '¡Pregúntale si quiere echar una partida con nosotros!',
+          'Pergunta-lhe se quer jogar uma partida connosco!',
+          'Chiedigli se vuole fare una partita con noi!'
+        ),
       ],
       alternatives: ['China', 'Japanese'],
       picture: '🇨🇳',
@@ -227,13 +335,13 @@ export default buildLesson(
       term: line('Canada', 'Канада', 'Canada', 'Kanada', 'Canadá', 'Canadá', 'Canada'),
       turns: [
         line(
-          'Are you Canadian?',
-          'Ты канадец?',
-          'Tu es canadien ?',
-          'Bist du Kanadier?',
-          '¿Eres canadiense?',
-          'És canadiano?',
-          'Sei canadese?'
+          'I see a red leaf on your backpack! Are you Canadian?',
+          'Я вижу красный лист на твоём рюкзаке! Ты канадец?',
+          'Je vois une feuille rouge sur ton sac à dos ! Tu es canadien ?',
+          'Ich sehe ein rotes Blatt auf deinem Rucksack! Bist du Kanadier?',
+          '¡Veo una hoja roja en tu mochila! ¿Eres canadiense?',
+          'Vejo uma folha vermelha na tua mochila! És canadiano?',
+          'Vedo una foglia rossa sul tuo zaino! Sei canadese?'
         ),
         line(
           'Yes, I’m from [Canada].',
@@ -245,13 +353,31 @@ export default buildLesson(
           'Sì, vengo dal Canada.'
         ),
         line(
-          'Where in Canada?',
-          'А откуда именно?',
-          'D’où au Canada ?',
-          'Woher genau in Kanada?',
-          '¿De qué parte de Canadá?',
-          'De que parte do Canadá?',
-          'Di che parte del Canada?'
+          'Where in Canada are you from?',
+          'А откуда именно в Канаде?',
+          'D’où viens-tu au Canada ?',
+          'Woher genau in Kanada kommst du?',
+          '¿De qué parte de Canadá eres?',
+          'De que parte do Canadá és?',
+          'Di che parte del Canada sei?'
+        ),
+        line(
+          'I’m from Toronto. It’s very cold in winter, with lots of snow!',
+          'Я из Торонто. Зимой там очень холодно и много снега!',
+          'Je viens de Toronto. Il fait très froid en hiver, avec beaucoup de neige !',
+          'Ich komme aus Toronto. Im Winter ist es dort sehr kalt, mit viel Schnee!',
+          'Soy de Toronto. En invierno hace mucho frío y nieva muchísimo.',
+          'Sou de Toronto. No inverno faz muito frio e há muita neve!',
+          'Sono di Toronto. D’inverno fa molto freddo e c’è tanta neve!'
+        ),
+        line(
+          'That sounds amazing! I love snowy winters.',
+          'Звучит здорово! Я люблю снежные зимы.',
+          'Ça a l’air génial ! J’adore les hivers enneigés.',
+          'Das klingt toll! Ich liebe schneereiche Winter.',
+          '¡Suena increíble! Me encantan los inviernos con nieve.',
+          'Parece incrível! Adoro invernos com neve.',
+          'Sembra fantastico! Adoro gli inverni con la neve.'
         ),
       ],
       alternatives: ['Canadian', 'France'],
@@ -288,6 +414,24 @@ export default buildLesson(
           'Mora na Cidade do México?',
           'Abita a Città del Messico?'
         ),
+        line(
+          'Yes, he says it’s a huge, lively city with great food.',
+          'Да, он говорит, что это огромный, оживлённый город с вкусной едой.',
+          'Oui, il dit que c’est une ville immense et animée où l’on mange très bien.',
+          'Ja, er sagt, es ist eine riesige, lebendige Stadt mit tollem Essen.',
+          'Sí, dice que es una ciudad enorme y muy animada con comida buenísima.',
+          'Sim, ele diz que é uma cidade enorme e animada com comida ótima.',
+          'Sì, dice che è una città enorme e vivace dove si mangia benissimo.'
+        ),
+        line(
+          'I’d love to try Mexican tacos one day!',
+          'Очень хочу однажды попробовать настоящие мексиканские тако!',
+          'J’aimerais beaucoup goûter de vrais tacos mexicains un jour !',
+          'Ich würde gern einmal mexikanische Tacos probieren!',
+          '¡Me encantaría probar unos tacos mexicanos algún día!',
+          'Adorava experimentar tacos mexicanos um dia!',
+          'Mi piacerebbe molto assaggiare i tacos messicani un giorno!'
+        ),
       ],
       alternatives: ['Mexico', 'Canadian'],
       picture: '🇲🇽',
@@ -305,13 +449,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Are you from Lisbon?',
-          'Вы из Лиссабона?',
-          'Vous venez de Lisbonne ?',
-          'Kommt ihr aus Lissabon?',
-          '¿Sois de Lisboa?',
-          'São de Lisboa?',
-          'Venite da Lisbona?'
+          'Hello! Are you two from Lisbon?',
+          'Здравствуйте! Вы двое из Лиссабона?',
+          'Bonjour ! Vous venez tous les deux de Lisbonne ?',
+          'Hallo! Kommt ihr beide aus Lissabon?',
+          '¡Hola! ¿Sois los dos de Lisboa?',
+          'Olá! Vocês os dois são de Lisboa?',
+          'Ciao! Siete entrambi di Lisbona?'
         ),
         line(
           'Yes, we’re [Portuguese].',
@@ -323,13 +467,31 @@ export default buildLesson(
           'Sì, siamo portoghesi.'
         ),
         line(
-          'I love Portugal!',
-          'Я люблю Португалию!',
-          'J’adore le Portugal !',
-          'Ich liebe Portugal!',
-          '¡Me encanta Portugal!',
-          'Adoro Portugal!',
-          'Adoro il Portogallo!'
+          'I love Portugal! I visited Lisbon last summer.',
+          'Я обожаю Португалию! Прошлым летом я был в Лиссабоне.',
+          'J’adore le Portugal ! J’ai visité Lisbonne l’été dernier.',
+          'Ich liebe Portugal! Letzten Sommer war ich in Lissabon.',
+          '¡Me encanta Portugal! Visité Lisboa el verano pasado.',
+          'Adoro Portugal! Visitei Lisboa no verão passado.',
+          'Adoro il Portogallo! Ho visitato Lisbona l’estate scorsa.'
+        ),
+        line(
+          'Did you ride the yellow trams?',
+          'Вы катались на жёлтых трамваях?',
+          'Vous avez pris les tramways jaunes ?',
+          'Bist du mit den gelben Straßenbahnen gefahren?',
+          '¿Subiste a los tranvías amarillos?',
+          'Andou nos elétricos amarelos?',
+          'Hai preso i tram gialli?'
+        ),
+        line(
+          'Yes, and I ate warm pastries every morning!',
+          'Да, и каждое утро ел тёплые пирожные!',
+          'Oui, et j’ai mangé des pâtisseries chaudes tous les matins !',
+          'Ja, und jeden Morgen habe ich warmes Gebäck gegessen!',
+          '¡Sí, y comí pastelitos calientes todas las mañanas!',
+          'Sim, e comi pastéis quentes todas as manhãs!',
+          'Sì, e ogni mattina mangiavo pasticcini caldi!'
         ),
       ],
       alternatives: ['Portugal', 'Brazilian'],
@@ -340,13 +502,13 @@ export default buildLesson(
       term: line('India', 'Индия', 'Inde', 'Indien', 'India', 'Índia', 'India'),
       turns: [
         line(
-          'Is Priya Indian?',
-          'Прия индианка?',
-          'Priya est indienne ?',
-          'Ist Priya Inderin?',
-          '¿Priya es india?',
-          'A Priya é indiana?',
-          'Priya è indiana?'
+          'Is Priya Indian? I heard her speaking Hindi on the phone.',
+          'Прия индианка? Я слышал, как она говорила на хинди по телефону.',
+          'Priya est indienne ? Je l’ai entendue parler hindi au téléphone.',
+          'Ist Priya Inderin? Ich habe gehört, wie sie am Telefon Hindi sprach.',
+          '¿Priya es india? La oí hablar en hindi por teléfono.',
+          'A Priya é indiana? Ouvi-a falar hindi ao telefone.',
+          'Priya è indiana? L’ho sentita parlare hindi al telefono.'
         ),
         line(
           'Yes, she’s from [India].',
@@ -365,6 +527,24 @@ export default buildLesson(
           '¿Vive en Delhi?',
           'Mora em Deli?',
           'Abita a Delhi?'
+        ),
+        line(
+          'Her parents live in Delhi, and she studies here in England.',
+          'Её родители живут в Дели, а сама она учится здесь, в Англии.',
+          'Ses parents habitent à Delhi, et elle étudie ici, en Angleterre.',
+          'Ihre Eltern wohnen in Delhi, und sie studiert hier in England.',
+          'Sus padres viven en Delhi y ella estudia aquí, en Inglaterra.',
+          'Os pais dela moram em Deli e ela estuda aqui, em Inglaterra.',
+          'I suoi genitori abitano a Delhi e lei studia qui, in Inghilterra.'
+        ),
+        line(
+          'She’s very kind — she shared spiced tea with us yesterday!',
+          'Она очень добрая — вчера она угостила нас чаем со специями!',
+          'Elle est très gentille — elle a partagé du thé aux épices avec nous hier !',
+          'Sie ist sehr nett — gestern hat sie Gewürztee mit uns geteilt!',
+          'Es muy amable: ¡ayer compartió té con especias con nosotros!',
+          'Ela é muito simpática — ontem partilhou chá com especiarias connosco!',
+          'È gentilissima: ieri ha condiviso del tè speziato con noi!'
         ),
       ],
       alternatives: ['Indian', 'Japan'],

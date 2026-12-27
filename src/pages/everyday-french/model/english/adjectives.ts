@@ -25,31 +25,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Which bag do you need?',
-          'Какая сумка тебе нужна?',
-          'De quel sac as-tu besoin ?',
-          'Welche Tasche brauchst du?',
-          '¿Qué bolsa necesitas?',
-          'De que saco precisas?',
-          'Quale borsa ti serve?'
+          'We’re packing for school. Which bag do you need?',
+          'Мы собираемся в школу. Какая сумка тебе нужна?',
+          'On prépare les affaires d’école. De quel sac as-tu besoin ?',
+          'Wir packen für die Schule. Welche Tasche brauchst du?',
+          'Estamos preparando las cosas del cole. ¿Qué bolsa necesitas?',
+          'Estamos a preparar as coisas para a escola. De que saco precisas?',
+          'Prepariamo le cose per la scuola. Quale borsa ti serve?'
         ),
         line(
-          'The [big] bag. I have ten books.',
-          'Большая. У меня десять книг.',
-          'Le grand sac. J’ai dix livres.',
-          'Die große Tasche. Ich habe zehn Bücher.',
-          'La grande. Tengo diez libros.',
-          'O grande. Tenho dez livros.',
-          'Quella grande. Ho dieci libri.'
+          'The [big] bag. I have ten books today.',
+          'Большая сумка. У меня сегодня десять книг.',
+          'Le grand sac. J’ai dix livres aujourd’hui.',
+          'Die große Tasche. Ich habe heute zehn Bücher.',
+          'La bolsa grande. Hoy llevo diez libros.',
+          'O saco grande. Hoje levo dez livros.',
+          'La borsa grande. Oggi ho dieci libri.'
         ),
         line(
-          'Here’s the large one.',
-          'Вот большая.',
-          'Voilà le grand.',
-          'Hier ist die große.',
-          'Aquí tienes la grande.',
-          'Aqui tens o grande.',
-          'Ecco quella grande.'
+          'Do you want the blue one or the small green one?',
+          'Тебе дать синюю или маленькую зелёную?',
+          'Tu veux le bleu ou le petit vert ?',
+          'Möchtest du die blaue oder die kleine grüne?',
+          '¿Quieres la azul o la pequeña verde?',
+          'Queres o azul ou o verde pequeno?',
+          'Vuoi quella blu o quella verde piccola?'
+        ),
+        line(
+          'The blue one, please. The green one is too small.',
+          'Синюю, пожалуйста. Зелёная слишком маленькая.',
+          'Le bleu, s’il te plaît. Le vert est trop petit.',
+          'Die blaue, bitte. Die grüne ist zu klein.',
+          'La azul, por favor. La verde es demasiado pequeña.',
+          'O azul, por favor. O verde é pequeno demais.',
+          'Quella blu, per favore. Quella verde è troppo piccola.'
+        ),
+        line(
+          'Here you are! Now all your books fit inside.',
+          'Держи! Теперь все твои книги поместятся.',
+          'Tiens ! Maintenant tous tes livres rentrent dedans.',
+          'Bitte sehr! Jetzt passen alle deine Bücher rein.',
+          '¡Toma! Ahora te caben todos los libros dentro.',
+          'Aqui tens! Agora cabem todos os teus livros lá dentro.',
+          'Ecco a te! Adesso ci stanno tutti i tuoi libri.'
         ),
       ],
       alternatives: ['small', 'short'],
@@ -68,13 +86,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Is your book white?',
-          'Твоя книга белая?',
-          'Ton livre est blanc ?',
-          'Ist dein Buch weiß?',
-          '¿Tu libro es blanco?',
-          'O teu livro é branco?',
-          'Il tuo libro è bianco?'
+          'There are two notebooks on the shelf. Is yours white?',
+          'На полке две тетради. Твоя белая?',
+          'Il y a deux livres sur l’étagère. Le tien est blanc ?',
+          'Auf dem Regal liegen zwei Bücher. Ist deins weiß?',
+          'Hay dos libros en el estante. ¿El tuyo es blanco?',
+          'Há dois livros na prateleira. O teu é branco?',
+          'Ci sono due libri sullo scaffale. Il tuo è bianco?'
         ),
         line(
           'No, it’s [black].',
@@ -86,13 +104,31 @@ export default buildLesson(
           'No, è nero.'
         ),
         line(
-          'Here’s the black one.',
-          'Вот чёрная.',
-          'Voilà le noir.',
-          'Hier ist das schwarze.',
-          'Aquí tienes el negro.',
-          'Aqui tens o preto.',
-          'Ecco quello nero.'
+          'Does it have a white label on the cover?',
+          'На обложке есть белая наклейка?',
+          'Il a une étiquette blanche sur la couverture ?',
+          'Hat es ein weißes Etikett auf dem Einband?',
+          '¿Tiene una etiqueta blanca en la portada?',
+          'Tem uma etiqueta branca na capa?',
+          'Ha un’etichetta bianca sulla copertina?'
+        ),
+        line(
+          'Yes, with my name written on it.',
+          'Да, и на ней написано моё имя.',
+          'Oui, avec mon prénom écrit dessus.',
+          'Ja, da steht mein Name drauf.',
+          'Sí, con mi nombre escrito.',
+          'Sim, com o meu nome escrito.',
+          'Sì, con il mio nome scritto sopra.'
+        ),
+        line(
+          'Found it! Here’s your black book.',
+          'Нашёл! Вот твоя чёрная книга.',
+          'Trouvé ! Voilà ton livre noir.',
+          'Gefunden! Hier ist dein schwarzes Buch.',
+          '¡Encontrado! Aquí tienes tu libro negro.',
+          'Encontrei! Aqui tens o teu livro preto.',
+          'Trovato! Ecco il tuo libro nero.'
         ),
       ],
       alternatives: ['white', 'red'],
@@ -111,31 +147,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'How much are these boots?',
-          'Сколько стоят эти сапоги?',
-          'Combien coûtent ces bottes ?',
-          'Wie viel kosten diese Stiefel?',
-          '¿Cuánto cuestan estas botas?',
-          'Quanto custam estas botas?',
-          'Quanto costano questi stivali?'
+          'Look at those brown boots in the window!',
+          'Посмотри на те коричневые сапоги на витрине!',
+          'Regarde ces bottes marron dans la vitrine !',
+          'Schau dir die braunen Stiefel im Schaufenster an!',
+          '¡Mira esas botas marrones en el escaparate!',
+          'Olha para aquelas botas castanhas na montra!',
+          'Guarda quegli stivali marroni in vetrina!'
         ),
         line(
-          'Only £5. They’re [cheap]!',
-          'Всего 5 фунтов. Совсем недорого!',
-          'Seulement 5 livres. Elles ne sont pas chères !',
-          'Nur 5 Pfund. Die sind günstig!',
-          'Solo 5 libras. ¡Son baratas!',
-          'Só 5 libras. São baratas!',
-          'Solo 5 sterline. Costano poco!'
+          'How much are they?',
+          'Сколько они стоят?',
+          'Combien coûtent-elles ?',
+          'Wie viel kosten sie?',
+          '¿Cuánto cuestan?',
+          'Quanto custam?',
+          'Quanto costano?'
         ),
         line(
-          'I’ll take them.',
-          'Беру.',
-          'Je les prends.',
-          'Ich nehme sie.',
-          'Me las llevo.',
-          'Levo-as.',
-          'Li prendo.'
+          'Only £5! They’re very [cheap].',
+          'Всего 5 фунтов! Они совсем недорогие.',
+          'Seulement 5 livres ! Elles sont vraiment bon marché.',
+          'Nur 5 Pfund! Die sind sehr günstig.',
+          '¡Solo 5 libras! Son muy baratas.',
+          'Só 5 libras! São muito baratas.',
+          'Solo 5 sterline! Sono davvero economiche.'
+        ),
+        line(
+          'Do they have your size?',
+          'У них есть твой размер?',
+          'Ils ont ta pointure ?',
+          'Haben sie deine Größe?',
+          '¿Tienen tu talla?',
+          'Têm o teu número?',
+          'Hanno la tua misura?'
+        ),
+        line(
+          'Yes, size 38! I’ll try them on and take them.',
+          'Да, 38-й! Я примерю и возьму их.',
+          'Oui, du 38 ! Je vais les essayer et les prendre.',
+          'Ja, Größe 38! Ich probiere sie an und nehme sie.',
+          '¡Sí, la 38! Me las pruebo y me las llevo.',
+          'Sim, o 38! Vou experimentá-las e levá-las.',
+          'Sì, il 38! Li provo e li prendo.'
         ),
       ],
       alternatives: ['expensive', 'blue'],
@@ -154,31 +208,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Can you see the city?',
-          'Видишь город?',
-          'Tu vois la ville ?',
-          'Siehst du die Stadt?',
-          '¿Ves la ciudad?',
-          'Consegues ver a cidade?',
-          'Vedi la città?'
+          'Look out of the train window. Can you see the city?',
+          'Посмотри в окно поезда. Видишь город?',
+          'Regarde par la fenêtre du train. Tu vois la ville ?',
+          'Schau aus dem Zugfenster. Siehst du die Stadt?',
+          'Mira por la ventanilla del tren. ¿Ves la ciudad?',
+          'Olha pela janela do comboio. Consegues ver a cidade?',
+          'Guarda dal finestrino del treno. Vedi la città?'
         ),
         line(
-          'No, it’s very [dark].',
-          'Нет, очень темно.',
-          'Non, il fait très sombre.',
-          'Nein, es ist sehr dunkel.',
-          'No, está muy oscuro.',
-          'Não, está muito escuro.',
-          'No, è molto buio.'
+          'No, it’s very [dark] outside.',
+          'Нет, на улице очень темно.',
+          'Non, il fait très sombre dehors.',
+          'Nein, draußen ist es sehr dunkel.',
+          'No, está muy oscuro fuera.',
+          'Não, está muito escuro lá fora.',
+          'No, fuori è molto buio.'
         ),
         line(
-          'Let’s wait for the sun.',
-          'Давай подождём, пока взойдёт солнце.',
-          'Attendons que le soleil se lève.',
-          'Warten wir, bis die Sonne aufgeht.',
-          'Esperemos a que salga el sol.',
-          'Vamos esperar que o sol nasça.',
-          'Aspettiamo che sorga il sole.'
+          'Can you see the yellow lights in the buildings?',
+          'А жёлтые огни в домах видишь?',
+          'Tu vois les lumières jaunes dans les immeubles ?',
+          'Siehst du die gelben Lichter in den Häusern?',
+          '¿Ves las luces amarillas en los edificios?',
+          'Vês as luzes amarelas nos prédios?',
+          'Vedi le luci gialle nei palazzi?'
+        ),
+        line(
+          'Yes! And the moon and stars look so bright.',
+          'Да! И луна со звёздами такие яркие.',
+          'Oui ! Et la lune et les étoiles brillent tellement.',
+          'Ja! Und der Mond und die Sterne leuchten so hell.',
+          '¡Sí! Y la luna y las estrellas brillan muchísimo.',
+          'Sim! E a lua e as estrelas brilham tanto.',
+          'Sì! E la luna e le stelle splendono tantissimo.'
+        ),
+        line(
+          'Let’s explore the city tomorrow morning in the sun.',
+          'Давай погуляем по городу завтра утром, при солнце.',
+          'Allons explorer la ville demain matin au soleil.',
+          'Erkunden wir die Stadt morgen früh in der Sonne.',
+          'Exploremos la ciudad mañana por la mañana con el sol.',
+          'Vamos explorar a cidade amanhã de manhã, ao sol.',
+          'Esploriamo la città domani mattina con il sole.'
         ),
       ],
       alternatives: ['bright', 'short'],
@@ -197,31 +269,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'How is your day?',
-          'Как проходит твой день?',
-          'Comment se passe ta journée ?',
-          'Wie läuft dein Tag?',
-          '¿Qué tal va el día?',
-          'Como está a correr o teu dia?',
-          'Come va la giornata?'
+          'Hi! How is your day going?',
+          'Привет! Как проходит твой день?',
+          'Salut ! Comment se passe ta journée ?',
+          'Hi! Wie läuft dein Tag?',
+          '¡Hola! ¿Qué tal va el día?',
+          'Olá! Como está a correr o teu dia?',
+          'Ciao! Come va la giornata?'
         ),
         line(
-          'It’s a [good] day. I’m happy!',
-          'Сегодня хороший день. Я счастлив!',
-          'C’est une bonne journée. Je suis heureux !',
-          'Heute ist ein guter Tag. Ich bin glücklich!',
-          'Es un buen día. ¡Estoy feliz!',
-          'É um bom dia. Estou feliz!',
-          'È una bella giornata. Sono felice!'
+          'It’s a [good] day! The sun is shining and I’m happy.',
+          'Сегодня хороший день! Светит солнце, и я счастлив.',
+          'C’est une bonne journée ! Le soleil brille et je suis heureux.',
+          'Heute ist ein guter Tag! Die Sonne scheint und ich bin glücklich.',
+          '¡Es un buen día! Hace sol y estoy feliz.',
+          'É um bom dia! O sol está a brilhar e estou feliz.',
+          'È una bella giornata! C’è il sole e sono felice.'
         ),
         line(
-          'I’m happy too!',
-          'Я тоже счастлив!',
-          'Moi aussi, je suis heureux !',
-          'Ich bin auch glücklich!',
-          '¡Yo también estoy feliz!',
-          'Eu também estou feliz!',
-          'Anch’io sono felice!'
+          'Did you finish your homework already?',
+          'Ты уже сделал домашнее задание?',
+          'Tu as déjà fini tes devoirs ?',
+          'Hast du deine Hausaufgaben schon fertig?',
+          '¿Ya has terminado los deberes?',
+          'Já terminaste os trabalhos de casa?',
+          'Hai già finito i compiti?'
+        ),
+        line(
+          'Yes, so now I have the whole afternoon free!',
+          'Да, так что теперь у меня свободен весь день!',
+          'Oui, alors j’ai tout l’après-midi de libre !',
+          'Ja, deshalb habe ich den ganzen Nachmittag frei!',
+          '¡Sí, así que tengo toda la tarde libre!',
+          'Sim, por isso tenho a tarde toda livre!',
+          'Sì, così ora ho tutto il pomeriggio libero!'
+        ),
+        line(
+          'Me too! Let’s walk in the park and get ice cream.',
+          'Я тоже! Пойдём погуляем в парке и купим мороженое.',
+          'Moi aussi ! Allons marcher dans le parc et manger une glace.',
+          'Ich auch! Gehen wir in den Park und essen ein Eis.',
+          '¡Yo también! Vamos a pasear por el parque y tomar un helado.',
+          'Eu também! Vamos passear no parque e comer um gelado.',
+          'Anch’io! Facciamo una passeggiata al parco e prendiamo un gelato.'
         ),
       ],
       alternatives: ['bad', 'grey'],
@@ -240,13 +330,13 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Which glasses are yours?',
-          'Какие очки твои?',
-          'Quelles sont tes lunettes ?',
-          'Welche Brille gehört dir?',
-          '¿Cuáles son tus gafas?',
-          'Quais são os teus óculos?',
-          'Quali sono i tuoi occhiali?'
+          'There are two pairs of glasses on the desk. Which ones are yours?',
+          'На парте две пары очков. Какие из них твои?',
+          'Il y a deux paires de lunettes sur le bureau. Lesquelles sont les tiennes ?',
+          'Auf dem Tisch liegen zwei Brillen. Welche gehört dir?',
+          'Hay dos pares de gafas en el escritorio. ¿Cuáles son las tuyas?',
+          'Há dois pares de óculos na secretária. Quais são os teus?',
+          'Ci sono due paia di occhiali sulla scrivania. Quali sono i tuoi?'
         ),
         line(
           'The [grey] ones.',
@@ -258,13 +348,31 @@ export default buildLesson(
           'Quelli grigi.'
         ),
         line(
-          'Here are your grey glasses.',
-          'Вот твои серые очки.',
-          'Voilà tes lunettes grises.',
-          'Hier ist deine graue Brille.',
-          'Aquí tienes tus gafas grises.',
-          'Aqui tens os teus óculos cinzentos.',
-          'Ecco i tuoi occhiali grigi.'
+          'Are the black ones Mia’s?',
+          'А чёрные — Мии?',
+          'Et les noires, ce sont celles de Mia ?',
+          'Und gehört die schwarze Mia?',
+          '¿Las negras son de Mia?',
+          'E os pretos são da Mia?',
+          'E quelli neri sono di Mia?'
+        ),
+        line(
+          'Yes, she left them here during class.',
+          'Да, она оставила их здесь на уроке.',
+          'Oui, elle les a laissées ici pendant le cours.',
+          'Ja, sie hat sie im Unterricht hier liegen lassen.',
+          'Sí, se las dejó aquí durante la clase.',
+          'Sim, ela deixou-os aqui durante a aula.',
+          'Sì, li ha lasciati qui durante la lezione.'
+        ),
+        line(
+          'Here are your grey glasses. I’ll keep Mia’s safe for her.',
+          'Вот твои серые очки. А очки Мии я приберегу для неё.',
+          'Voilà tes lunettes grises. Je garde celles de Mia en lieu sûr.',
+          'Hier ist deine graue Brille. Ich hebe Mias Brille für sie auf.',
+          'Aquí tienes tus gafas grises. Guardaré bien las de Mia para dárselas.',
+          'Aqui tens os teus óculos cinzentos. Vou guardar os da Mia em segurança.',
+          'Ecco i tuoi occhiali grigi. Tengo al sicuro quelli di Mia.'
         ),
       ],
       alternatives: ['red', 'green'],
@@ -283,31 +391,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Are those jeans old?',
-          'Эти джинсы старые?',
-          'Ce jean est vieux ?',
-          'Ist die Jeans alt?',
-          '¿Son viejos esos vaqueros?',
-          'Essas calças de ganga são velhas?',
-          'Quei jeans sono vecchi?'
+          'I like your blue jeans! Are they old?',
+          'Мне нравятся твои синие джинсы! Они старые?',
+          'J’aime bien ton jean bleu ! Il est vieux ?',
+          'Mir gefällt deine blaue Jeans! Ist sie alt?',
+          '¡Me gustan tus vaqueros azules! ¿Son viejos?',
+          'Gosto das tuas calças de ganga azuis! São velhas?',
+          'Mi piacciono i tuoi jeans blu! Sono vecchi?'
         ),
         line(
-          'No, they’re [new].',
-          'Нет, они новые.',
-          'Non, il est neuf.',
-          'Nein, sie ist neu.',
-          'No, son nuevos.',
-          'Não, são novas.',
-          'No, sono nuovi.'
+          'No, they’re [new]. I bought them yesterday.',
+          'Нет, они новые. Я купил их вчера.',
+          'Non, il est neuf. Je l’ai acheté hier.',
+          'Nein, sie ist neu. Ich habe sie gestern gekauft.',
+          'No, son nuevos. Los compré ayer.',
+          'Não, são novas. Comprei-as ontem.',
+          'No, sono nuovi. Li ho comprati ieri.'
         ),
         line(
-          'They look great!',
-          'Отлично смотрятся!',
-          'Il est super beau !',
-          'Die sieht toll aus!',
-          '¡Son muy bonitos!',
-          'São muito bonitas!',
-          'Sono bellissimi!'
+          'Where did you find them?',
+          'Где ты их нашёл?',
+          'Tu l’as trouvé où ?',
+          'Wo hast du sie gefunden?',
+          '¿Dónde los encontraste?',
+          'Onde os encontraste?',
+          'Dove li hai trovati?'
+        ),
+        line(
+          'At the little shop near the station. They were cheap too!',
+          'В маленьком магазине у вокзала. И стоили недорого!',
+          'Dans la petite boutique près de la gare. Et il n’était pas cher !',
+          'In dem kleinen Laden am Bahnhof. Sie war auch günstig!',
+          'En la tienda pequeña cerca de la estación. ¡Además eran baratos!',
+          'Na lojinha perto da estação. E também foram baratas!',
+          'Nel negozietto vicino alla stazione. E costavano anche poco!'
+        ),
+        line(
+          'They look great on you!',
+          'Они на тебе отлично смотрятся!',
+          'Il te va super bien !',
+          'Sie steht dir richtig gut!',
+          '¡Te quedan genial!',
+          'Ficam-te lindamente!',
+          'Ti stanno benissimo!'
         ),
       ],
       alternatives: ['old', 'black'],
@@ -326,31 +452,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'Is this a photo of Mum as a baby?',
-          'Это мама на фото, когда она была совсем маленькой?',
-          'C’est une photo de maman quand elle était bébé ?',
-          'Ist das ein Foto von Mama als Baby?',
-          '¿Es una foto de mamá de bebé?',
-          'É uma fotografia da mãe em bebé?',
-          'È una foto della mamma da neonata?'
+          'Look what I found in this album! Is that Mum as a baby?',
+          'Смотри, что я нашёл в этом альбоме! Это мама, когда она была малышкой?',
+          'Regarde ce que j’ai trouvé dans cet album ! C’est maman bébé ?',
+          'Schau mal, was ich in diesem Album gefunden habe! Ist das Mama als Baby?',
+          '¡Mira qué encontré en este álbum! ¿Es mamá de bebé?',
+          'Olha o que encontrei neste álbum! É a mãe em bebé?',
+          'Guarda cosa ho trovato in questo album! È la mamma da neonata?'
         ),
         line(
-          'Yes, it’s an [old] photo.',
-          'Да, это старая фотография.',
-          'Oui, c’est une vieille photo.',
-          'Ja, das ist ein altes Foto.',
-          'Sí, es una foto antigua.',
-          'Sim, é uma fotografia antiga.',
-          'Sì, è una vecchia foto.'
+          'Yes, it’s an [old] photo from 1950.',
+          'Да, это старая фотография 1950 года.',
+          'Oui, c’est une vieille photo de 1950.',
+          'Ja, das ist ein altes Foto von 1950.',
+          'Sí, es una foto antigua de 1950.',
+          'Sim, é uma fotografia antiga de 1950.',
+          'Sì, è una vecchia foto del 1950.'
         ),
         line(
-          'She was so small!',
-          'Она была такая маленькая!',
-          'Elle était si petite !',
-          'Sie war so klein!',
-          '¡Era tan pequeña!',
-          'Era tão pequenina!',
-          'Era così piccola!'
+          'Wait — that must be Grandma, not Mum!',
+          'Подожди — тогда это бабушка, а не мама!',
+          'Attends — alors c’est grand-mère, pas maman !',
+          'Warte — dann ist das Oma, nicht Mama!',
+          '¡Espera, entonces es la abuela, no mamá!',
+          'Espera — então é a avó, não é a mãe!',
+          'Aspetta — allora è la nonna, non la mamma!'
+        ),
+        line(
+          'You’re right! Look at the date written at the bottom.',
+          'Ты прав! Посмотри на дату, написанную внизу.',
+          'Tu as raison ! Regarde la date écrite en bas.',
+          'Du hast recht! Schau auf das Datum unten.',
+          '¡Tienes razón! Mira la fecha escrita abajo.',
+          'Tens razão! Olha para a data escrita em baixo.',
+          'Hai ragione! Guarda la data scritta in basso.'
+        ),
+        line(
+          'She was so small and cute! Let’s show Grandma.',
+          'Она была такая маленькая и милая! Давай покажем бабушке.',
+          'Elle était si petite et mignonne ! Montrons-la à grand-mère.',
+          'Sie war so klein und süß! Zeigen wir es Oma.',
+          '¡Era tan pequeña y mona! Vamos a enseñársela a la abuela.',
+          'Era tão pequenina e querida! Vamos mostrar à avó.',
+          'Era così piccola e carina! Facciamola vedere alla nonna.'
         ),
       ],
       alternatives: ['orange', 'expensive'],
@@ -368,6 +512,24 @@ export default buildLesson(
         'una storia breve'
       ),
       turns: [
+        line(
+          'What are you reading for English class?',
+          'Что ты читаешь к уроку английского?',
+          'Qu’est-ce que tu lis pour le cours d’anglais ?',
+          'Was liest du für den Englischunterricht?',
+          '¿Qué estás leyendo para la clase de inglés?',
+          'O que estás a ler para a aula de inglês?',
+          'Cosa stai leggendo per la lezione di inglese?'
+        ),
+        line(
+          'A story about a clever cat in London.',
+          'Рассказ про умного кота в Лондоне.',
+          'Une histoire sur un chat malin à Londres.',
+          'Eine Geschichte über eine kluge Katze in London.',
+          'Un cuento sobre un gato listo en Londres.',
+          'Uma história sobre um gato esperto em Londres.',
+          'Una storia su un gatto furbo a Londra.'
+        ),
         line(
           'Is the story long?',
           'Рассказ длинный?',
@@ -387,13 +549,13 @@ export default buildLesson(
           'No, è breve. Solo una pagina.'
         ),
         line(
-          'Let’s read it now.',
-          'Давай прочитаем его сейчас.',
-          'Lisons-la maintenant.',
-          'Lass sie uns jetzt lesen.',
-          'Vamos a leerlo ahora.',
-          'Vamos lê-la agora.',
-          'Leggiamola adesso.'
+          'Let’s read it aloud together right now!',
+          'Давай прочитаем его вместе вслух прямо сейчас!',
+          'Lisons-la ensemble à voix haute maintenant !',
+          'Lesen wir sie jetzt zusammen laut vor!',
+          '¡Vamos a leerlo juntos en voz alta ahora mismo!',
+          'Vamos lê-la juntos em voz alta agora!',
+          'Leggiamola insieme ad alta voce adesso!'
         ),
       ],
       alternatives: ['long', 'dark'],
@@ -412,31 +574,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          'What colour is your bag?',
-          'Какого цвета твоя сумка?',
-          'De quelle couleur est ton sac ?',
-          'Welche Farbe hat deine Tasche?',
-          '¿De qué color es tu bolsa?',
-          'De que cor é o teu saco?',
-          'Di che colore è la tua borsa?'
+          'Excuse me, I lost my bag on the bus.',
+          'Извините, я потерял сумку в автобусе.',
+          'Excusez-moi, j’ai perdu mon sac dans le bus.',
+          'Entschuldigung, ich habe meine Tasche im Bus vergessen.',
+          'Disculpa, he perdido mi bolsa en el autobús.',
+          'Desculpe, perdi o meu saco no autocarro.',
+          'Scusi, ho perso la mia borsa sull’autobus.'
+        ),
+        line(
+          'We have a few bags here. What colour is yours?',
+          'У нас здесь несколько сумок. Какого цвета ваша?',
+          'Nous avons plusieurs sacs ici. De quelle couleur est le vôtre ?',
+          'Wir haben hier einige Taschen. Welche Farbe hat deine?',
+          'Tenemos varias bolsas aquí. ¿De qué color es la tuya?',
+          'Temos vários sacos aqui. De que cor é o seu?',
+          'Abbiamo alcune borse qui. Di che colore è la sua?'
         ),
         line(
           'It’s [red], like an apple.',
-          'Красная, как яблоко.',
-          'Il est rouge comme une pomme.',
+          'Она красная, как яблоко.',
+          'Il est rouge, comme une pomme.',
           'Sie ist rot wie ein Apfel.',
-          'Es roja como una manzana.',
-          'É vermelho como uma maçã.',
-          'È rossa come una mela.'
+          'Es roja, como una manzana.',
+          'É vermelho, como uma maçã.',
+          'È rossa, come una mela.'
         ),
         line(
-          'Is this red bag yours?',
-          'Эта красная сумка твоя?',
-          'Ce sac rouge est à toi ?',
-          'Gehört diese rote Tasche dir?',
-          '¿Es tuya esta bolsa roja?',
-          'Este saco vermelho é teu?',
-          'Questa borsa rossa è tua?'
+          'Does it have a white pocket on the front?',
+          'У неё спереди есть белый карман?',
+          'Il a une poche blanche sur le devant ?',
+          'Hat sie vorne eine weiße Tasche?',
+          '¿Tiene un bolsillo blanco delante?',
+          'Tem um bolso branco à frente?',
+          'Ha una tasca bianca davanti?'
+        ),
+        line(
+          'Yes, that’s my red bag! Thank you so much.',
+          'Да, это моя красная сумка! Большое спасибо.',
+          'Oui, c’est bien mon sac rouge ! Merci beaucoup.',
+          'Ja, das ist meine rote Tasche! Vielen Dank.',
+          '¡Sí, esa es mi bolsa roja! Muchas gracias.',
+          'Sim, esse é o meu saco vermelho! Muito obrigado.',
+          'Sì, è proprio la mia borsa rossa! Grazie mille.'
         ),
       ],
       alternatives: ['blue', 'green'],

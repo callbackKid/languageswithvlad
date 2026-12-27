@@ -49,6 +49,11 @@ export const buildOrderDialogueRounds = (
     .filter((round) => round.expected.length >= 3);
 };
 
+export const reshuffleOrderRound = (round: OrderDialogueRound): OrderDialogueRound => ({
+  ...round,
+  shuffled: shuffleDifferent(round.expected),
+});
+
 export const gradeOrderDialogue = (
   placed: readonly OrderDialogueLine[],
   expected: readonly OrderDialogueLine[]

@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['en', 'fr'],
+        text: {
+          en: 'In Vocabulary dialogue exercises, you can now jump straight to any dialogue from the numbered row and redo a dialogue immediately when you make a mistake. English A0 topics also have longer dialogues and varied conjugation examples.',
+          ru: 'В упражнениях с диалогами в разделе «Лексика» теперь можно сразу перейти к любому диалогу из ряда с номерами, а если вы ошиблись, тут же пройти его заново. Кроме того, в темах по английскому уровня A0 диалоги стали длиннее, а примеры спряжения — разнообразнее.',
+          fr: 'Dans les exercices de dialogue de « Vocabulaire », vous pouvez désormais passer directement au dialogue de votre choix depuis la rangée numérotée et le recommencer tout de suite en cas d’erreur. Les thèmes d’anglais A0 proposent aussi des dialogues plus longs et des exemples de conjugaison variés.',
+          de: 'In den Dialogübungen unter „Wortschatz“ kannst du jetzt über die nummerierte Reihe direkt zu jedem Dialog springen und ihn bei einem Fehler sofort wiederholen. Die Englischthemen auf Niveau A0 bieten außerdem längere Dialoge und abwechslungsreiche Konjugationsbeispiele.',
+          es: 'En los ejercicios de diálogo de «Vocabulario», ahora puedes ir directamente a cualquier diálogo desde la fila numerada y repetirlo enseguida si te equivocas. Los temas de inglés A0 también tienen diálogos más largos y ejemplos variados de conjugación.',
+          pt: 'Nos exercícios de diálogo de «Vocabulário», pode agora ir diretamente para qualquer diálogo a partir da linha numerada e repeti-lo de imediato se cometer um erro. Os temas de inglês A0 também têm diálogos mais longos e exemplos variados de conjugação.',
+          it: 'Negli esercizi con i dialoghi di «Lessico» ora puoi passare direttamente a qualsiasi dialogo dalla riga numerata e ripeterlo subito se sbagli. I temi di inglese A0 hanno anche dialoghi più lunghi ed esempi di coniugazione più vari.',
+        },
+      },
+      {
         kind: 'new',
         languages: ['en'],
         text: {

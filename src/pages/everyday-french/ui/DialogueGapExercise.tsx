@@ -10,8 +10,14 @@ import Speak from '@/shared/ui/Speak';
 
 import { everydayFrenchText } from '../i18n/everydayFrench';
 import { collectDialogueBlanks, formatCompleteTurn, gradeDialogueGaps } from '../model/gapDialogue';
-import { practiceRound } from '../model/round';
+import {
+  type RoundScore,
+  nextUncheckedRound,
+  practiceRound,
+  totalRoundScores,
+} from '../model/round';
 import type { EverydayGapDialogue } from '../model/types';
+import DialoguePicker, { type RoundStatus } from './DialoguePicker';
 import styles from './EverydayExercises.module.css';
 import LessonPicture from './LessonPicture';
 
@@ -60,8 +66,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
   const [filledIds, setFilledIds] = useState<(number | null)[]>(() => blanks.map(() => null));
   const [activeBlank, setActiveBlank] = useState(0);
   const [results, setResults] = useState<boolean[] | null>(null);
-  const [totalRight, setTotalRight] = useState(0);
-  const [totalBlanks, setTotalBlanks] = useState(0);
+  const [scores, setScores] = useState<Map<number, RoundScore>>(() => new Map());
   const [finished, setFinished] = useState(false);
 
   useEffect(() => () => stopSpeaking(), []);
@@ -77,9 +82,18 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
     setResults(null);
   };
 
+  const retryRound = () => {
+    setScores((previous) => {
+      const next = new Map(previous);
+      next.delete(roundIndex);
+
+      return next;
+    });
+    loadRound(roundIndex);
+  };
+
   const restart = () => {
-    setTotalRight(0);
-    setTotalBlanks(0);
+    setScores(new Map());
     setFinished(false);
     const next = practiceRound(source, language);
     setDialogues(next);
@@ -87,6 +101,8 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
   };
 
   if (finished || !current) {
+    const totals = totalRoundScores(scores);
+
     return (
       <div className="ex">
         <ExerciseHead
@@ -95,7 +111,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
           closeLabel={t('backToTopic')}
         />
         <p className="score">
-          {commonText.t('scoreLine', { score: totalRight, total: totalBlanks })}
+          {commonText.t('scoreLine', { score: totals.right, total: totals.total })}
         </p>
         <div className="row-actions">
           <Button variant="primary" onClick={restart}>
@@ -110,6 +126,12 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
   const choiceById = new Map(choices.map((choice) => [choice.id, choice.text]));
   const usedIds = new Set(filledIds.filter((id): id is number => id !== null));
   const allFilled = filledIds.every((id) => id !== null);
+  const roundScore = results ? results.filter(Boolean).length : 0;
+  const allRight = results !== null && roundScore === blanks.length;
+  const nextIndex = nextUncheckedRound(dialogues.length, roundIndex, scores);
+  const statuses = new Map<number, RoundStatus>(
+    [...scores].map(([index, { right, total }]) => [index, right === total ? 'ok' : 'bad'])
+  );
 
   const pickWord = (choiceId: number) => {
     if (results !== null || usedIds.has(choiceId)) {
@@ -155,23 +177,25 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
     const filledWords = filledIds.map((id) => (id === null ? null : (choiceById.get(id) ?? null)));
     const graded = gradeDialogueGaps(filledWords, blanks);
     setResults(graded);
-    setTotalRight((previous) => previous + graded.filter(Boolean).length);
-    setTotalBlanks((previous) => previous + graded.length);
+    setScores((previous) =>
+      new Map(previous).set(roundIndex, {
+        right: graded.filter(Boolean).length,
+        total: graded.length,
+      })
+    );
   };
 
   const advance = () => {
-    stopSpeaking();
-
-    if (roundIndex + 1 >= dialogues.length) {
+    if (nextIndex === null) {
+      stopSpeaking();
       setFinished(true);
 
       return;
     }
 
-    loadRound(roundIndex + 1);
+    loadRound(nextIndex);
   };
 
-  const roundScore = results ? results.filter(Boolean).length : 0;
   const blankIndexMap = new Map(
     blanks.map((blank) => [`${blank.turnIndex}:${blank.blankInTurn}`, blank])
   );
@@ -190,6 +214,13 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
       <p className="hint" lang={translationLanguage}>
         {instructions.t('gapHint')}
       </p>
+      <DialoguePicker
+        label={t('chooseDialogue')}
+        titles={dialogues.map((dialogue) => dialogue.title)}
+        currentIndex={roundIndex}
+        statuses={statuses}
+        onSelect={(index) => loadRound(index)}
+      />
       <h3 className={styles['dialogue-title']} lang={language}>
         {current.title}
       </h3>
@@ -313,8 +344,13 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
             {commonText.t('scoreLine', { score: roundScore, total: blanks.length })}
           </p>
           <div className="row-actions">
-            <Button variant="primary" onClick={advance}>
-              {roundIndex + 1 < dialogues.length ? t('nextDialogue') : commonText.t('seeScore')}
+            {!allRight && (
+              <Button variant="primary" onClick={retryRound}>
+                {t('retryDialogue')}
+              </Button>
+            )}
+            <Button variant={allRight ? 'primary' : undefined} onClick={advance}>
+              {nextIndex !== null ? t('nextDialogue') : commonText.t('seeScore')}
             </Button>
           </div>
         </div>

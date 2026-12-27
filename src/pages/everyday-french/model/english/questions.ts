@@ -25,31 +25,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          '[Are] you ready?',
-          'Вы готовы?',
-          'Vous êtes prêt ?',
-          'Bist du bereit?',
-          '¿Estás listo?',
-          'Está pronto?',
-          'Sei pronto?'
+          '[Are] you ready? The bus is in five minutes.',
+          'Вы готовы? Автобус через пять минут.',
+          'Vous êtes prêt ? Le bus passe dans cinq minutes.',
+          'Bist du bereit? Der Bus kommt in fünf Minuten.',
+          '¿Estás listo? El autobús sale en cinco minutos.',
+          'Está pronto? O autocarro passa daqui a cinco minutos.',
+          'Sei pronto? L’autobus passa tra cinque minuti.'
         ),
         line(
-          'Yes, I am.',
-          'Да, готов.',
-          'Oui, je suis prêt.',
-          'Ja, bin ich.',
-          'Sí, estoy listo.',
-          'Sim, estou.',
-          'Sì, sono pronto.'
+          'Almost! Where are my keys?',
+          'Почти! Где мои ключи?',
+          'Presque ! Où sont mes clés ?',
+          'Fast! Wo sind meine Schlüssel?',
+          '¡Casi! ¿Dónde están mis llaves?',
+          'Quase! Onde estão as minhas chaves?',
+          'Quasi! Dove sono le mie chiavi?'
         ),
         line(
-          'Good. Let’s go!',
-          'Хорошо. Пойдёмте!',
-          'Bien. Allons-y !',
-          'Gut. Los geht’s!',
-          'Bien. ¡Vamos!',
-          'Muito bem. Vamos!',
-          'Bene. Andiamo!'
+          'They’re on the table next to your bag.',
+          'Они на столе рядом с вашей сумкой.',
+          'Elles sont sur la table, à côté de votre sac.',
+          'Sie liegen auf dem Tisch neben deiner Tasche.',
+          'Están encima de la mesa, al lado de tu bolso.',
+          'Estão em cima da mesa, ao lado da sua mala.',
+          'Sono sul tavolo accanto alla tua borsa.'
+        ),
+        line(
+          'Got them! Do I need a coat?',
+          'Нашёл! Мне нужно пальто?',
+          'Je les ai ! J’ai besoin d’un manteau ?',
+          'Hab sie! Brauche ich einen Mantel?',
+          '¡Ya las tengo! ¿Necesito abrigo?',
+          'Já as tenho! Preciso de casaco?',
+          'Trovate! Mi serve il cappotto?'
+        ),
+        line(
+          'Yes, it’s cold today. Let’s go!',
+          'Да, сегодня холодно. Пойдёмте!',
+          'Oui, il fait froid aujourd’hui. Allons-y !',
+          'Ja, heute ist es kalt. Los geht’s!',
+          'Sí, hoy hace frío. ¡Vamos!',
+          'Sim, hoje está frio. Vamos!',
+          'Sì, oggi fa freddo. Andiamo!'
         ),
       ],
       alternatives: ['Is', 'Am'],
@@ -67,31 +85,58 @@ export default buildLesson(
       ),
       turns: [
         line(
-          '[Is] Eva here?',
-          'Ева здесь?',
-          'Eva est là ?',
-          'Ist Eva hier?',
-          '¿Está Eva aquí?',
-          'A Eva está cá?',
-          'Eva è qui?'
+          'Hello! [Is] Eva here?',
+          'Здравствуйте! Ева здесь?',
+          'Bonjour ! Eva est là ?',
+          'Hallo! Ist Eva hier?',
+          '¡Hola! ¿Está Eva aquí?',
+          'Olá! A Eva está cá?',
+          'Ciao! Eva è qui?'
         ),
         line(
-          'Yes, she’s upstairs.',
-          'Да, она наверху.',
-          'Oui, elle est à l’étage.',
-          'Ja, sie ist oben.',
-          'Sí, está arriba.',
-          'Sim, está lá em cima.',
-          'Sì, è di sopra.'
+          'Yes, she’s upstairs in her room.',
+          'Да, она наверху в своей комнате.',
+          'Oui, elle est en haut, dans sa chambre.',
+          'Ja, sie ist oben in ihrem Zimmer.',
+          'Sí, está arriba, en su habitación.',
+          'Sim, está lá em cima, no quarto dela.',
+          'Sì, è di sopra, in camera sua.'
         ),
         line(
-          'Can you call her, please?',
-          'Можете её позвать, пожалуйста?',
-          'Vous pouvez l’appeler, s’il vous plaît ?',
-          'Kannst du sie bitte rufen?',
-          '¿Puedes llamarla, por favor?',
-          'Pode chamá-la, por favor?',
-          'Puoi chiamarla, per favore?'
+          'Is she busy right now?',
+          'Она сейчас занята?',
+          'Elle est occupée en ce moment ?',
+          'Ist sie gerade beschäftigt?',
+          '¿Está ocupada ahora mismo?',
+          'Está ocupada agora?',
+          'È occupata in questo momento?'
+        ),
+        line(
+          'No, she’s just reading a book.',
+          'Нет, она просто читает книгу.',
+          'Non, elle lit simplement un livre.',
+          'Nein, sie liest nur ein Buch.',
+          'No, solo está leyendo un libro.',
+          'Não, está só a ler um livro.',
+          'No, sta solo leggendo un libro.'
+        ),
+        line(
+          'Can you call her, please? I have her notes.',
+          'Можете её позвать, пожалуйста? Я принёс её конспекты.',
+          'Vous pouvez l’appeler, s’il vous plaît ? J’ai ses notes.',
+          'Kannst du sie bitte rufen? Ich habe ihre Notizen.',
+          '¿Puedes llamarla, por favor? Traigo sus apuntes.',
+          'Pode chamá-la, por favor? Tenho os apontamentos dela.',
+          'Puoi chiamarla, per favore? Ho i suoi appunti.'
+        ),
+        line(
+          'Of course! Eva, Sam is at the door!',
+          'Конечно! Ева, к тебе пришёл Сэм!',
+          'Bien sûr ! Eva, Sam est à la porte !',
+          'Natürlich! Eva, Sam steht vor der Tür!',
+          '¡Claro! ¡Eva, Sam está en la puerta!',
+          'Claro! Eva, o Sam está à porta!',
+          'Certo! Eva, c’è Sam alla porta!'
         ),
       ],
       alternatives: ['Are', 'Do'],
@@ -109,31 +154,49 @@ export default buildLesson(
       ),
       turns: [
         line(
-          '[Do] you have a pen?',
-          'У вас есть ручка?',
-          'Vous avez un stylo ?',
-          'Hast du einen Stift?',
-          '¿Tienes un boli?',
-          'Tem uma caneta?',
-          'Hai una penna?'
+          'Excuse me. [Do] you have a pen?',
+          'Извините, у вас есть ручка?',
+          'Excusez-moi, vous avez un stylo ?',
+          'Entschuldigung, hast du einen Stift?',
+          'Disculpa, ¿tienes un boli?',
+          'Desculpe, tem uma caneta?',
+          'Scusa, hai una penna?'
         ),
         line(
-          'Yes, here you are.',
-          'Да, держите.',
-          'Oui, tenez.',
-          'Ja, hier, bitte.',
-          'Sí, toma.',
-          'Sim, aqui tem.',
-          'Sì, ecco a te.'
+          'Yes, I have a blue pen and a black one.',
+          'Да, у меня есть синяя ручка и чёрная.',
+          'Oui, j’ai un stylo bleu et un noir.',
+          'Ja, ich habe einen blauen und einen schwarzen Stift.',
+          'Sí, tengo un boli azul y uno negro.',
+          'Sim, tenho uma caneta azul e uma preta.',
+          'Sì, ho una penna blu e una nera.'
         ),
         line(
-          'Thanks for the pen.',
-          'Спасибо за ручку.',
-          'Merci pour le stylo.',
-          'Danke für den Stift.',
-          'Gracias por el boli.',
-          'Obrigado pela caneta.',
-          'Grazie per la penna.'
+          'Can I borrow the blue one, please?',
+          'Можно одолжить синюю, пожалуйста?',
+          'Je peux emprunter le bleu, s’il vous plaît ?',
+          'Kann ich mir bitte den blauen ausleihen?',
+          '¿Me prestas el azul, por favor?',
+          'Posso pedir emprestada a azul, por favor?',
+          'Posso prendere in prestito quella blu, per favore?'
+        ),
+        line(
+          'Sure, here you are. Do you need paper too?',
+          'Конечно, держите. Вам бумага тоже нужна?',
+          'Bien sûr, tenez. Vous avez besoin de papier aussi ?',
+          'Klar, bitte sehr. Brauchst du auch Papier?',
+          'Claro, toma. ¿Necesitas papel también?',
+          'Claro, aqui tem. Também precisa de papel?',
+          'Certo, ecco a te. Ti serve anche della carta?'
+        ),
+        line(
+          'No, I have my notebook. Thanks for the pen!',
+          'Нет, у меня есть тетрадь. Спасибо за ручку!',
+          'Non, j’ai mon cahier. Merci pour le stylo !',
+          'Nein, ich habe mein Heft. Danke für den Stift!',
+          'No, tengo mi cuaderno. ¡Gracias por el boli!',
+          'Não, tenho o meu caderno. Obrigado pela caneta!',
+          'No, ho il mio quaderno. Grazie per la penna!'
         ),
       ],
       alternatives: ['Does', 'Are'],
@@ -151,22 +214,40 @@ export default buildLesson(
       ),
       turns: [
         line(
-          '[Does] Leo have a car?',
-          'У Лео есть машина?',
-          'Léo a une voiture ?',
-          'Hat Leo ein Auto?',
-          '¿Tiene coche Leo?',
-          'O Leo tem carro?',
-          'Leo ha la macchina?'
+          'It’s raining hard. [Does] Leo have a car?',
+          'Идёт сильный дождь. У Лео есть машина?',
+          'Il pleut fort. Léo a une voiture ?',
+          'Es regnet stark. Hat Leo ein Auto?',
+          'Está lloviendo fuerte. ¿Tiene coche Leo?',
+          'Está a chover muito. O Leo tem carro?',
+          'Piove forte. Leo ha la macchina?'
         ),
         line(
-          'Yes, he does.',
-          'Да, есть.',
-          'Oui, il en a une.',
-          'Ja, hat er.',
-          'Sí, tiene.',
-          'Sim, tem.',
-          'Sì, ce l’ha.'
+          'Yes, he does. It’s parked outside.',
+          'Да, есть. Она припаркована на улице.',
+          'Oui, il en a une. Elle est garée dehors.',
+          'Ja, hat er. Es parkt draußen.',
+          'Sí, tiene. Está aparcado fuera.',
+          'Sim, tem. Está estacionado lá fora.',
+          'Sì, ce l’ha. È parcheggiata fuori.'
+        ),
+        line(
+          'Is he going home now?',
+          'Он сейчас едет домой?',
+          'Il rentre chez lui maintenant ?',
+          'Fährt er jetzt nach Hause?',
+          '¿Se va a casa ahora?',
+          'Ele vai para casa agora?',
+          'Sta tornando a casa adesso?'
+        ),
+        line(
+          'Yes, in ten minutes.',
+          'Да, через десять минут.',
+          'Oui, dans dix minutes.',
+          'Ja, in zehn Minuten.',
+          'Sí, dentro de diez minutos.',
+          'Sim, daqui a dez minutos.',
+          'Sì, tra dieci minuti.'
         ),
         line(
           'Can he drive us home?',
@@ -177,6 +258,15 @@ export default buildLesson(
           'Pode levar-nos a casa de carro?',
           'Può accompagnarci a casa in macchina?'
         ),
+        line(
+          'Let’s ask him! He lives on our street.',
+          'Давайте спросим у него! Он живёт на нашей улице.',
+          'Demandons-lui ! Il habite dans notre rue.',
+          'Fragen wir ihn! Er wohnt in unserer Straße.',
+          '¡Vamos a preguntarle! Vive en nuestra calle.',
+          'Vamos perguntar-lhe! Ele mora na nossa rua.',
+          'Chiediamoglielo! Abita nella nostra strada.'
+        ),
       ],
       alternatives: ['Do', 'Is'],
     },
@@ -185,31 +275,49 @@ export default buildLesson(
       term: line('what', 'что', 'que / quoi', 'was', 'qué', 'o que', 'che cosa'),
       turns: [
         line(
-          '[What] is your name?',
-          'Как вас зовут?',
-          'Comment vous appelez-vous ?',
-          'Wie heißt du?',
-          '¿Cómo te llamas?',
-          'Como se chama?',
-          'Come ti chiami?'
+          'Hi! [What] is your name?',
+          'Привет! Как вас зовут?',
+          'Bonjour ! Comment vous appelez-vous ?',
+          'Hi! Wie heißt du?',
+          '¡Hola! ¿Cómo te llamas?',
+          'Olá! Como se chama?',
+          'Ciao! Come ti chiami?'
         ),
         line(
-          'My name is Jo.',
-          'Меня зовут Джо.',
-          'Je m’appelle Jo.',
-          'Ich heiße Jo.',
-          'Me llamo Jo.',
-          'Chamo-me Jo.',
-          'Mi chiamo Jo.'
+          'My name is Jo. And you?',
+          'Меня зовут Джо. А вас?',
+          'Je m’appelle Jo. Et vous ?',
+          'Ich heiße Jo. Und du?',
+          'Me llamo Jo. ¿Y tú?',
+          'Chamo-me Jo. E você?',
+          'Mi chiamo Jo. E tu?'
         ),
         line(
-          'Nice to meet you, Jo.',
-          'Приятно познакомиться, Джо.',
-          'Enchanté, Jo.',
-          'Freut mich, Jo.',
-          'Encantado, Jo.',
-          'Muito prazer, Jo.',
-          'Piacere, Jo.'
+          'I’m Nina. Nice to meet you, Jo.',
+          'Я Нина. Приятно познакомиться, Джо.',
+          'Je suis Nina. Enchantée, Jo.',
+          'Ich bin Nina. Freut mich, Jo.',
+          'Soy Nina. Encantada, Jo.',
+          'Sou a Nina. Muito prazer, Jo.',
+          'Sono Nina. Piacere, Jo.'
+        ),
+        line(
+          'Nice to meet you too, Nina. Are you a student here?',
+          'Мне тоже приятно, Нина. Вы здесь учитесь?',
+          'Moi aussi, Nina. Vous êtes étudiante ici ?',
+          'Freut mich auch, Nina. Bist du hier Schülerin?',
+          'Igualmente, Nina. ¿Estudias aquí?',
+          'Igualmente, Nina. É estudante aqui?',
+          'Piacere mio, Nina. Sei una studentessa qui?'
+        ),
+        line(
+          'Yes, I’m in room four. Let’s go in!',
+          'Да, я в четвёртом кабинете. Пойдёмте внутрь!',
+          'Oui, je suis en salle quatre. Entrons !',
+          'Ja, ich bin in Raum vier. Gehen wir rein!',
+          'Sí, estoy en el aula cuatro. ¡Vamos dentro!',
+          'Sim, estou na sala quatro. Vamos entrar!',
+          'Sì, sono in aula quattro. Entriamo!'
         ),
       ],
       alternatives: ['Where', 'When'],
@@ -219,13 +327,13 @@ export default buildLesson(
       term: line('who', 'кто', 'qui', 'wer', 'quién', 'quem', 'chi'),
       turns: [
         line(
-          '[Who] is that girl?',
-          'Кто эта девочка?',
-          'Qui est cette fille ?',
-          'Wer ist das Mädchen da?',
-          '¿Quién es esa chica?',
-          'Quem é aquela rapariga?',
-          'Chi è quella ragazza?'
+          '[Who] is that girl near the window?',
+          'Кто эта девочка у окна?',
+          'Qui est cette fille près de la fenêtre ?',
+          'Wer ist das Mädchen da am Fenster?',
+          '¿Quién es esa chica cerca de la ventana?',
+          'Quem é aquela rapariga perto da janela?',
+          'Chi è quella ragazza vicino alla finestra?'
         ),
         line(
           'She’s my friend Kim.',
@@ -237,13 +345,40 @@ export default buildLesson(
           'È la mia amica Kim.'
         ),
         line(
-          'How old is Kim?',
-          'Сколько лет Ким?',
-          'Quel âge a Kim ?',
-          'Wie alt ist Kim?',
-          '¿Cuántos años tiene Kim?',
-          'Quantos anos tem a Kim?',
-          'Quanti anni ha Kim?'
+          'Where is Kim from?',
+          'Откуда Ким?',
+          'D’où vient Kim ?',
+          'Woher kommt Kim?',
+          '¿De dónde es Kim?',
+          'De onde é a Kim?',
+          'Da dove viene Kim?'
+        ),
+        line(
+          'She’s from Canada. She speaks English and French.',
+          'Она из Канады. Она говорит по-английски и по-французски.',
+          'Elle vient du Canada. Elle parle anglais et français.',
+          'Sie kommt aus Kanada. Sie spricht Englisch und Französisch.',
+          'Es de Canadá. Habla inglés y francés.',
+          'É do Canadá. Fala inglês e francês.',
+          'Viene dal Canada. Parla inglese e francese.'
+        ),
+        line(
+          'How old is she?',
+          'Сколько ей лет?',
+          'Quel âge a-t-elle ?',
+          'Wie alt ist sie?',
+          '¿Cuántos años tiene?',
+          'Quantos anos tem ela?',
+          'Quanti anni ha?'
+        ),
+        line(
+          'She’s eleven, the same age as me.',
+          'Ей одиннадцать, столько же, сколько мне.',
+          'Elle a onze ans, le même âge que moi.',
+          'Sie ist elf, genauso alt wie ich.',
+          'Tiene once años, la misma edad que yo.',
+          'Tem onze anos, a mesma idade que eu.',
+          'Ha undici anni, la mia stessa età.'
         ),
       ],
       alternatives: ['When', 'Why'],
@@ -253,31 +388,49 @@ export default buildLesson(
       term: line('where', 'где', 'où', 'wo', 'dónde', 'onde', 'dove'),
       turns: [
         line(
-          '[Where] is my bag?',
-          'Где моя сумка?',
-          'Où est mon sac ?',
-          'Wo ist meine Tasche?',
-          '¿Dónde está mi bolso?',
-          'Onde está a minha mala?',
-          'Dov’è la mia borsa?'
+          '[Where] is my bag? I can’t find it.',
+          'Где моя сумка? Я не могу её найти.',
+          'Où est mon sac ? Je ne le trouve pas.',
+          'Wo ist meine Tasche? Ich finde sie nicht.',
+          '¿Dónde está mi bolso? No lo encuentro.',
+          'Onde está a minha mala? Não a encontro.',
+          'Dov’è la mia borsa? Non la trovo.'
         ),
         line(
-          'It’s under the chair.',
-          'Она под стулом.',
-          'Il est sous la chaise.',
-          'Sie ist unter dem Stuhl.',
-          'Está debajo de la silla.',
-          'Está debaixo da cadeira.',
-          'È sotto la sedia.'
+          'What colour is your bag?',
+          'Какого цвета ваша сумка?',
+          'De quelle couleur est votre sac ?',
+          'Welche Farbe hat deine Tasche?',
+          '¿De qué color es tu bolso?',
+          'De que cor é a sua mala?',
+          'Di che colore è la tua borsa?'
         ),
         line(
-          'Oh, there it is!',
-          'А, вот она!',
-          'Ah, le voilà !',
-          'Ach, da ist sie ja!',
-          '¡Ah, ahí está!',
-          'Ah, ali está ela!',
-          'Ah, eccola!'
+          'It’s red, with a yellow pocket.',
+          'Она красная, с жёлтым карманом.',
+          'Il est rouge, avec une poche jaune.',
+          'Sie ist rot, mit einer gelben Tasche vorne.',
+          'Es rojo, con un bolsillo amarillo.',
+          'É vermelha, com um bolso amarelo.',
+          'È rossa, con una tasca gialla.'
+        ),
+        line(
+          'Look! It’s under the chair in the corner.',
+          'Смотрите! Она под стулом в углу.',
+          'Regardez ! Il est sous la chaise, dans le coin.',
+          'Schau! Sie steht unter dem Stuhl in der Ecke.',
+          '¡Mira! Está debajo de la silla, en la esquina.',
+          'Olhe! Está debaixo da cadeira, ao canto.',
+          'Guarda! È sotto la sedia nell’angolo.'
+        ),
+        line(
+          'Oh, there it is! Thank you so much.',
+          'А, вот она! Большое спасибо.',
+          'Ah, le voilà ! Merci beaucoup.',
+          'Ach, da ist sie ja! Vielen Dank.',
+          '¡Ah, ahí está! Muchas gracias.',
+          'Ah, ali está ela! Muito obrigado.',
+          'Ah, eccola! Grazie mille.'
         ),
       ],
       alternatives: ['Who', 'When'],
@@ -296,22 +449,40 @@ export default buildLesson(
           'Quando è il tuo compleanno?'
         ),
         line(
-          'It’s in May.',
-          'В мае.',
-          'C’est en mai.',
-          'Im Mai.',
-          'En mayo.',
-          'Em maio.',
-          'A maggio.'
+          'It’s in May, on the tenth.',
+          'В мае, десятого числа.',
+          'C’est en mai, le dix.',
+          'Im Mai, am zehnten.',
+          'En mayo, el día diez.',
+          'Em maio, no dia dez.',
+          'A maggio, il dieci.'
         ),
         line(
-          'Mine is in May too!',
-          'У меня тоже в мае!',
-          'Le mien aussi est en mai !',
-          'Ich habe auch im Mai Geburtstag!',
-          '¡El mío también es en mayo!',
-          'Também faço anos em maio!',
-          'Anche il mio è a maggio!'
+          'No way! Mine is in May too!',
+          'Не может быть! У меня тоже в мае!',
+          'Pas possible ! Le mien aussi est en mai !',
+          'Echt jetzt? Ich habe auch im Mai Geburtstag!',
+          '¡No puede ser! ¡El mío también es en mayo!',
+          'A sério? Também faço anos em maio!',
+          'Non ci credo! Anche il mio è a maggio!'
+        ),
+        line(
+          'Really? Which day in May?',
+          'Правда? Какого числа в мае?',
+          'Vraiment ? Quel jour en mai ?',
+          'Wirklich? An welchem Tag im Mai?',
+          '¿De verdad? ¿Qué día de mayo?',
+          'A sério? Em que dia de maio?',
+          'Davvero? Che giorno di maggio?'
+        ),
+        line(
+          'On the twelfth! Let’s celebrate together.',
+          'Двенадцатого! Давайте отпразднуем вместе.',
+          'Le douze ! Fêtons-le ensemble.',
+          'Am zwölften! Feiern wir zusammen.',
+          '¡El doce! Vamos a celebrarlo juntos.',
+          'No dia doze! Vamos festejar juntos.',
+          'Il dodici! Festeggiamo insieme.'
         ),
       ],
       alternatives: ['Where', 'Who'],
@@ -321,31 +492,49 @@ export default buildLesson(
       term: line('why', 'почему', 'pourquoi', 'warum', 'por qué', 'porquê', 'perché'),
       turns: [
         line(
-          '[Why] are you happy?',
-          'Почему вы так рады?',
-          'Pourquoi êtes-vous si content ?',
-          'Warum bist du so glücklich?',
-          '¿Por qué estás tan contento?',
-          'Porque é que está tão contente?',
-          'Perché sei così felice?'
+          'You have a big smile today! [Why] are you so happy?',
+          'Вы сегодня так широко улыбаетесь! Почему вы так рады?',
+          'Vous avez un grand sourire aujourd’hui ! Pourquoi êtes-vous si content ?',
+          'Du lächelst heute so breit! Warum bist du so glücklich?',
+          '¡Tienes una gran sonrisa hoy! ¿Por qué estás tan contento?',
+          'Está com um grande sorriso hoje! Porque é que está tão contente?',
+          'Hai un gran sorriso oggi! Perché sei così felice?'
         ),
         line(
-          'Because it’s my birthday.',
-          'Потому что у меня день рождения.',
-          'Parce que c’est mon anniversaire.',
-          'Weil ich Geburtstag habe.',
-          'Porque es mi cumpleaños.',
-          'Porque faço anos.',
-          'Perché è il mio compleanno.'
+          'Because it’s my birthday today!',
+          'Потому что у меня сегодня день рождения!',
+          'Parce que c’est mon anniversaire aujourd’hui !',
+          'Weil ich heute Geburtstag habe!',
+          '¡Porque hoy es mi cumpleaños!',
+          'Porque faço anos hoje!',
+          'Perché oggi è il mio compleanno!'
         ),
         line(
-          'Happy birthday!',
-          'С днём рождения!',
-          'Joyeux anniversaire !',
-          'Alles Gute zum Geburtstag!',
-          '¡Feliz cumpleaños!',
-          'Parabéns!',
-          'Buon compleanno!'
+          'Happy birthday! Do you have plans tonight?',
+          'С днём рождения! У вас есть планы на вечер?',
+          'Joyeux anniversaire ! Vous avez des plans ce soir ?',
+          'Alles Gute zum Geburtstag! Hast du heute Abend Pläne?',
+          '¡Feliz cumpleaños! ¿Tienes planes esta noche?',
+          'Parabéns! Tem planos para hoje à noite?',
+          'Buon compleanno! Hai programmi per stasera?'
+        ),
+        line(
+          'Yes, dinner with my family and a big cake.',
+          'Да, ужин с семьёй и большой торт.',
+          'Oui, un dîner en famille et un grand gâteau.',
+          'Ja, Abendessen mit meiner Familie und ein großer Kuchen.',
+          'Sí, cena con mi familia y una tarta grande.',
+          'Sim, jantar com a minha família e um bolo grande.',
+          'Sì, cena con la mia famiglia e una grande torta.'
+        ),
+        line(
+          'Have a wonderful evening!',
+          'Прекрасного вам вечера!',
+          'Passez une merveilleuse soirée !',
+          'Hab einen wunderschönen Abend!',
+          '¡Que pases una noche estupenda!',
+          'Tenha uma noite maravilhosa!',
+          'Buona serata!'
         ),
       ],
       alternatives: ['Who', 'Where'],
@@ -364,22 +553,49 @@ export default buildLesson(
           'Quanti anni hai?'
         ),
         line(
-          'I’m nine.',
-          'Мне девять.',
-          'J’ai neuf ans.',
-          'Ich bin neun.',
-          'Tengo nueve años.',
-          'Tenho nove anos.',
-          'Ho nove anni.'
+          'I’m nine. And how old are you?',
+          'Мне девять. А вам сколько лет?',
+          'J’ai neuf ans. Et vous, quel âge avez-vous ?',
+          'Ich bin neun. Und wie alt bist du?',
+          'Tengo nueve años. ¿Y cuántos años tienes tú?',
+          'Tenho nove anos. E quantos anos tem você?',
+          'Ho nove anni. E tu quanti anni hai?'
         ),
         line(
-          'I’m nine too!',
-          'Мне тоже девять!',
-          'Moi aussi, j’ai neuf ans !',
-          'Ich bin auch neun!',
-          '¡Yo también tengo nueve años!',
-          'Também tenho nove anos!',
-          'Anch’io ho nove anni!'
+          'I’m nine too! Do you have any brothers or sisters?',
+          'Мне тоже девять! У вас есть братья или сёстры?',
+          'Moi aussi, j’ai neuf ans ! Vous avez des frères ou des sœurs ?',
+          'Ich bin auch neun! Hast du Geschwister?',
+          '¡Yo también tengo nueve años! ¿Tienes hermanos o hermanas?',
+          'Também tenho nove anos! Tem irmãos ou irmãs?',
+          'Anch’io ho nove anni! Hai fratelli o sorelle?'
+        ),
+        line(
+          'Yes, I have one little brother.',
+          'Да, у меня есть один младший брат.',
+          'Oui, j’ai un petit frère.',
+          'Ja, ich habe einen kleinen Bruder.',
+          'Sí, tengo un hermano pequeño.',
+          'Sim, tenho um irmão mais novo.',
+          'Sì, ho un fratellino.'
+        ),
+        line(
+          'How old is he?',
+          'Сколько ему лет?',
+          'Quel âge a-t-il ?',
+          'Wie alt ist er?',
+          '¿Cuántos años tiene?',
+          'Quantos anos tem ele?',
+          'Quanti anni ha?'
+        ),
+        line(
+          'He’s five. He starts school next year.',
+          'Ему пять. Он пойдёт в школу в следующем году.',
+          'Il a cinq ans. Il entre à l’école l’année prochaine.',
+          'Er ist fünf. Nächstes Jahr kommt er in die Schule.',
+          'Tiene cinco años. Empieza el colegio el año que viene.',
+          'Tem cinco anos. Começa a escola no próximo ano.',
+          'Ha cinque anni. Inizia la scuola l’anno prossimo.'
         ),
       ],
       alternatives: ['What', 'Who'],

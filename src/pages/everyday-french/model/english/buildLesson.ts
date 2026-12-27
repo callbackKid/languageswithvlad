@@ -14,7 +14,7 @@ export const line = (
 type Scene = {
   title: string;
   term: LessonText;
-  turns: [LessonText, LessonText, LessonText];
+  turns: readonly [LessonText, LessonText, LessonText, LessonText, LessonText, ...LessonText[]];
   alternatives: [string, string];
   picture?: string;
 };
@@ -41,48 +41,76 @@ const examples = {
   beHave: [
     [
       'Be',
-      'I am ready.',
-      'You are ready.',
-      'He is ready.',
-      'She is ready.',
-      'It is ready.',
-      'We are ready.',
-      'They are ready.',
+      'I am Sam.',
+      'You are my friend.',
+      'He is a teacher.',
+      'She is at home.',
+      'It is cold today.',
+      'We are in class.',
+      'They are ten years old.',
     ],
     [
       'Have',
-      'I have a pen.',
-      'You have a pen.',
-      'He has a pen.',
-      'She has a pen.',
-      'It has a tail.',
-      'We have pens.',
-      'They have pens.',
+      'I have a cat.',
+      'You have a nice bag.',
+      'He has a blue bike.',
+      'She has two brothers.',
+      'It has a long tail.',
+      'We have a big house.',
+      'They have red pencils.',
     ],
   ],
   questions: [
-    ['Be', 'You are ready.', 'Are you ready?', 'Where are you?'],
+    [
+      'Be',
+      'Are you ready?',
+      'Is she at school?',
+      'Are they from Spain?',
+      'Where is my bag?',
+      'Who is that boy?',
+      'How old is your sister?',
+    ],
     [
       'Have',
-      'You have a pen.',
-      'Do you have a pen?',
-      'Does she have a pen?',
-      'What does she have?',
+      'Do you have a pet?',
+      'Does he have a car?',
+      'Do they have tickets?',
+      'What does she have in her bag?',
+      'When do we have English class?',
+      'Why do you have two coats?',
     ],
   ],
   possessives: [
-    ['One person or thing', 'I → my', 'you → your', 'he → his', 'she → her', 'it → its'],
-    ['More than one person', 'we → our', 'you → your', 'they → their'],
+    [
+      'One person or thing',
+      'I → my name',
+      'you → your seat',
+      'he → his coat',
+      'she → her bag',
+      'it → its tail',
+    ],
+    ['More than one person', 'we → our house', 'you → your books', 'they → their bikes'],
   ],
-  room: [['Where is it?', 'It’s in the box.', 'It’s on the box.', 'It’s under the box.']],
+  room: [
+    [
+      'Where is it?',
+      'The ball is in the box.',
+      'The book is on the table.',
+      'The cat is under the chair.',
+      'My bag is on the bed.',
+      'The cup is in the cupboard.',
+      'Your shoes are under the bed.',
+    ],
+  ],
   feelings: [
     [
       'How do you feel?',
-      'I’m happy.',
-      'I’m not sad.',
+      'I’m happy today.',
+      'He isn’t sad.',
+      'She is hungry.',
       'Are you tired?',
       'Yes, I am.',
-      'No, I’m not.',
+      'No, we aren’t cold.',
     ],
   ],
   adjectives: [

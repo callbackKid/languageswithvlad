@@ -14,9 +14,16 @@ import {
   type OrderDialogueRound,
   buildOrderDialogueRounds,
   gradeOrderDialogue,
+  reshuffleOrderRound,
 } from '../model/orderDialogue';
-import { practiceRound } from '../model/round';
+import {
+  type RoundScore,
+  nextUncheckedRound,
+  practiceRound,
+  totalRoundScores,
+} from '../model/round';
 import type { EverydayDialogue } from '../model/types';
+import DialoguePicker, { type RoundStatus } from './DialoguePicker';
 import styles from './EverydayExercises.module.css';
 
 type OrderDialogueExerciseProps = {
@@ -45,13 +52,34 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   const [roundIndex, setRoundIndex] = useState(0);
   const [placed, setPlaced] = useState<OrderDialogueLine[]>([]);
   const [results, setResults] = useState<boolean[] | null>(null);
-  const [totalRight, setTotalRight] = useState(0);
-  const [totalLines, setTotalLines] = useState(0);
+  const [scores, setScores] = useState<Map<number, RoundScore>>(() => new Map());
   const [finished, setFinished] = useState(false);
 
   useEffect(() => () => stopSpeaking(), []);
 
   const current = rounds[roundIndex];
+
+  const selectRound = (nextIndex: number) => {
+    stopSpeaking();
+    setRoundIndex(nextIndex);
+    setPlaced([]);
+    setResults(null);
+  };
+
+  const retryRound = () => {
+    stopSpeaking();
+    setRounds((previous) =>
+      previous.map((round, index) => (index === roundIndex ? reshuffleOrderRound(round) : round))
+    );
+    setScores((previous) => {
+      const next = new Map(previous);
+      next.delete(roundIndex);
+
+      return next;
+    });
+    setPlaced([]);
+    setResults(null);
+  };
 
   const restart = () => {
     stopSpeaking();
@@ -59,12 +87,13 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
     setRoundIndex(0);
     setPlaced([]);
     setResults(null);
-    setTotalRight(0);
-    setTotalLines(0);
+    setScores(new Map());
     setFinished(false);
   };
 
   if (finished || !current) {
+    const totals = totalRoundScores(scores);
+
     return (
       <div className="ex">
         <ExerciseHead
@@ -73,7 +102,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
           closeLabel={t('backToTopic')}
         />
         <p className="score">
-          {commonText.t('scoreLine', { score: totalRight, total: totalLines })}
+          {commonText.t('scoreLine', { score: totals.right, total: totals.total })}
         </p>
         <div className="row-actions">
           <Button variant="primary" onClick={restart}>
@@ -90,6 +119,10 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   const allPlaced = remaining.length === 0;
   const roundScore = results ? results.filter(Boolean).length : 0;
   const allRight = results !== null && roundScore === current.expected.length;
+  const nextIndex = nextUncheckedRound(rounds.length, roundIndex, scores);
+  const statuses = new Map<number, RoundStatus>(
+    [...scores].map(([index, { right, total }]) => [index, right === total ? 'ok' : 'bad'])
+  );
 
   const addLine = (line: OrderDialogueLine) => {
     if (results !== null) {
@@ -141,22 +174,23 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
 
     const graded = gradeOrderDialogue(placed, current.expected);
     setResults(graded);
-    setTotalRight((previous) => previous + graded.filter(Boolean).length);
-    setTotalLines((previous) => previous + graded.length);
+    setScores((previous) =>
+      new Map(previous).set(roundIndex, {
+        right: graded.filter(Boolean).length,
+        total: graded.length,
+      })
+    );
   };
 
   const advance = () => {
-    stopSpeaking();
-
-    if (roundIndex + 1 >= rounds.length) {
+    if (nextIndex === null) {
+      stopSpeaking();
       setFinished(true);
 
       return;
     }
 
-    setRoundIndex((previous) => previous + 1);
-    setPlaced([]);
-    setResults(null);
+    selectRound(nextIndex);
   };
 
   return (
@@ -173,6 +207,13 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
       <p className="hint" lang={translationLanguage}>
         {instructions.t('orderHint')}
       </p>
+      <DialoguePicker
+        label={t('chooseDialogue')}
+        titles={rounds.map((round) => round.title)}
+        currentIndex={roundIndex}
+        statuses={statuses}
+        onSelect={selectRound}
+      />
       <h3 className={styles['dialogue-title']} lang={language}>
         {current.title}
       </h3>
@@ -292,8 +333,13 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
             </div>
           )}
           <div className="row-actions">
-            <Button variant="primary" onClick={advance}>
-              {roundIndex + 1 < rounds.length ? t('nextDialogue') : commonText.t('seeScore')}
+            {!allRight && (
+              <Button variant="primary" onClick={retryRound}>
+                {t('retryDialogue')}
+              </Button>
+            )}
+            <Button variant={allRight ? 'primary' : undefined} onClick={advance}>
+              {nextIndex !== null ? t('nextDialogue') : commonText.t('seeScore')}
             </Button>
           </div>
         </div>
