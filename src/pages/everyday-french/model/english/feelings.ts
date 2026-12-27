@@ -15,6 +15,7 @@ export default buildLesson(
     {
       title: 'A present',
       term: line('happy', 'счастливый', 'heureux', 'glücklich', 'feliz', 'feliz', 'felice'),
+      example: 'I am happy today.',
       turns: [
         line(
           'Open your birthday gift! Do you like it?',
@@ -68,6 +69,7 @@ export default buildLesson(
     {
       title: 'A goodbye',
       term: line('sad', 'грустный', 'triste', 'traurig', 'triste', 'triste', 'triste'),
+      example: 'I am sad. I miss my friend.',
       turns: [
         line(
           'Are you OK? Why are you crying?',
@@ -121,6 +123,7 @@ export default buildLesson(
     {
       title: 'A broken toy',
       term: line('angry', 'сердитый', 'en colère', 'wütend', 'enfadado', 'zangado', 'arrabbiato'),
+      example: 'He is angry about the broken toy.',
       turns: [
         line(
           'What happened? Why are you shouting?',
@@ -182,6 +185,7 @@ export default buildLesson(
         'ter sede',
         'avere sete'
       ),
+      example: 'I am thirsty. I need some water.',
       turns: [
         line(
           'That was a fast run! Do you want some water?',
@@ -235,6 +239,7 @@ export default buildLesson(
     {
       title: 'In the sun',
       term: line('hot', 'жарко', 'avoir chaud', 'heiß', 'tener calor', 'ter calor', 'avere caldo'),
+      example: 'I am hot. It is sunny today.',
       turns: [
         line(
           'Why are you sitting under that tree?',
@@ -296,6 +301,7 @@ export default buildLesson(
         'ter fome',
         'avere fame'
       ),
+      example: 'I am hungry. I want a sandwich.',
       turns: [
         line(
           'It’s twelve thirty. Do you want a sandwich?',
@@ -349,6 +355,7 @@ export default buildLesson(
     {
       title: 'Bedtime',
       term: line('tired', 'уставший', 'fatigué', 'müde', 'cansado', 'cansado', 'stanco'),
+      example: 'I am tired. I need sleep.',
       turns: [
         line(
           'It’s only nine o’clock! Why are you in bed already?',
@@ -410,6 +417,7 @@ export default buildLesson(
         'sob tensão',
         'stressato'
       ),
+      example: 'I am stressed. I have too much work.',
       turns: [
         line(
           'Hey, are you OK? You look worried.',
@@ -471,6 +479,7 @@ export default buildLesson(
         'ter frio',
         'avere freddo'
       ),
+      example: 'I am cold. It is snowing outside.',
       turns: [
         line(
           'Why are you shaking? Come inside!',
@@ -532,6 +541,7 @@ export default buildLesson(
         'aborrecido',
         'annoiato'
       ),
+      example: 'I am bored. There is nothing to do.',
       turns: [
         line(
           'Why do you keep looking at the clock?',
@@ -593,6 +603,7 @@ export default buildLesson(
         'preocupado',
         'preoccupato'
       ),
+      example: 'I am worried. The bus is late.',
       turns: [
         line(
           'Why do you keep calling Ben?',
@@ -654,6 +665,7 @@ export default buildLesson(
         'assustado',
         'spaventato'
       ),
+      example: 'I am frightened of the big dog.',
       turns: [
         line(
           'Hey, why are you hiding behind the sofa?',

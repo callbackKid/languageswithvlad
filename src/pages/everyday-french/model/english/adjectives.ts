@@ -23,6 +23,7 @@ export default buildLesson(
         'um saco grande',
         'una borsa grande'
       ),
+      example: 'I have a big blue bag.',
       turns: [
         line(
           'We’re packing for school. Which bag do you need?',
@@ -84,6 +85,7 @@ export default buildLesson(
         'um livro preto',
         'un libro nero'
       ),
+      example: 'This is a black book.',
       turns: [
         line(
           'There are two notebooks on the shelf. Is yours white?',
@@ -145,6 +147,7 @@ export default buildLesson(
         'umas botas baratas',
         'degli stivali economici'
       ),
+      example: 'These brown boots are cheap.',
       turns: [
         line(
           'Look at those brown boots in the window!',
@@ -206,6 +209,7 @@ export default buildLesson(
         'uma cidade escura',
         'una città buia'
       ),
+      example: 'The city is dark at night.',
       turns: [
         line(
           'Look out of the train window. Can you see the city?',
@@ -267,6 +271,7 @@ export default buildLesson(
         'um bom dia',
         'una bella giornata'
       ),
+      example: 'Today is a good day.',
       turns: [
         line(
           'Hi! How is your day going?',
@@ -328,6 +333,7 @@ export default buildLesson(
         'uns óculos cinzentos',
         'degli occhiali grigi'
       ),
+      example: 'She wears grey glasses.',
       turns: [
         line(
           'There are two pairs of glasses on the desk. Which ones are yours?',
@@ -389,6 +395,7 @@ export default buildLesson(
         'umas calças de ganga novas',
         'dei jeans nuovi'
       ),
+      example: 'He has new blue jeans.',
       turns: [
         line(
           'I like your blue jeans! Are they old?',
@@ -450,6 +457,7 @@ export default buildLesson(
         'uma fotografia antiga',
         'una vecchia foto'
       ),
+      example: 'This is an old family photo.',
       turns: [
         line(
           'Look what I found in this album! Is that Mum as a baby?',
@@ -511,6 +519,7 @@ export default buildLesson(
         'uma história curta',
         'una storia breve'
       ),
+      example: 'This story is short — just one page.',
       turns: [
         line(
           'What are you reading for English class?',
@@ -572,6 +581,7 @@ export default buildLesson(
         'um saco vermelho',
         'una borsa rossa'
       ),
+      example: 'My bag is red, like an apple.',
       turns: [
         line(
           'Excuse me, I lost my bag on the bus.',

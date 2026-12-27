@@ -23,6 +23,7 @@ export default buildLesson(
         'um lápis',
         'una matita'
       ),
+      example: 'Draw a cat with a pencil.',
       turns: [
         line(
           'Can I draw a cat in my notebook?',
@@ -76,6 +77,7 @@ export default buildLesson(
     {
       title: 'Reading',
       term: line('a book', 'книга', 'un livre', 'ein Buch', 'un libro', 'um livro', 'un libro'),
+      example: 'Open your book to page ten.',
       turns: [
         line(
           'Good morning, teacher! What do we read today?',
@@ -137,6 +139,7 @@ export default buildLesson(
         'uma caneta',
         'una penna'
       ),
+      example: 'Write with a blue pen, please.',
       turns: [
         line(
           'We have a short test today. Can I write in pencil?',
@@ -198,6 +201,7 @@ export default buildLesson(
         'uma carteira',
         'un banco'
       ),
+      example: 'Put your book on your desk.',
       turns: [
         line(
           'Class starts in one minute. Where do I put my book?',
@@ -258,6 +262,7 @@ export default buildLesson(
         'uma cadeira',
         'una sedia'
       ),
+      example: 'Take a chair in the front row.',
       turns: [
         line(
           'Excuse me, I’m new here. Can I sit down?',
@@ -319,6 +324,7 @@ export default buildLesson(
         'uma régua',
         'un righello'
       ),
+      example: 'Use a ruler for straight lines.',
       turns: [
         line(
           'How do I draw a neat table in my notebook?',
@@ -380,6 +386,7 @@ export default buildLesson(
         'o quadro',
         'la lavagna'
       ),
+      example: 'Look at the words on the board.',
       turns: [
         line(
           'Excuse me, where is the new word for today?',
@@ -432,6 +439,7 @@ export default buildLesson(
     {
       title: 'An audio lesson',
       term: line('Listen.', 'Слушайте.', 'Écoutez.', 'Hör zu.', 'Escucha.', 'Ouça.', 'Ascolta.'),
+      example: 'Listen to the recording carefully.',
       turns: [
         line(
           'What do we do first in this exercise?',
@@ -493,6 +501,7 @@ export default buildLesson(
         'Pode repetir?',
         'Può ripetere?'
       ),
+      example: 'I don’t understand. Can you repeat that, please?',
       turns: [
         line(
           'For homework, please open your books to page twelve and do task two.',
@@ -553,6 +562,7 @@ export default buildLesson(
         'Como se soletra?',
         'Come si scrive?'
       ),
+      example: 'How do you spell “desk”?',
       turns: [
         line(
           'Now write the word “desk” under your drawing.',

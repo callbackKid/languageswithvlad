@@ -15,6 +15,7 @@ export default buildLesson(
     {
       title: 'At the door',
       term: line('I am', 'я…', 'je suis', 'ich bin', 'yo soy / estoy', 'eu sou / estou', 'io sono'),
+      example: 'I am Sam.',
       turns: [
         line(
           'Hello! Who are you?',
@@ -76,6 +77,7 @@ export default buildLesson(
     {
       title: 'A new face',
       term: line('you are', 'вы…', 'vous êtes', 'du bist', 'tú eres / estás', 'é / está', 'tu sei'),
+      example: 'You are in my class.',
       turns: [
         line(
           'Excuse me, am I in your class?',
@@ -137,6 +139,7 @@ export default buildLesson(
     {
       title: 'A photo',
       term: line('he is', 'он…', 'il est', 'er ist', 'él es / está', 'ele é / está', 'lui è'),
+      example: 'He is my brother.',
       turns: [
         line(
           'Look at this photo. Who is that boy?',
@@ -206,6 +209,7 @@ export default buildLesson(
         'ela é / está',
         'lei è'
       ),
+      example: 'She is in the kitchen.',
       turns: [
         line(
           'Hello, I’m here to see Mia. Where is she?',
@@ -266,6 +270,7 @@ export default buildLesson(
         'nós somos / estamos',
         'noi siamo'
       ),
+      example: 'We are hungry.',
       turns: [
         line(
           'It’s one o’clock. Are you and Ben hungry?',
@@ -326,6 +331,7 @@ export default buildLesson(
         'eles são / estão',
         'loro sono'
       ),
+      example: 'They are ten years old.',
       turns: [
         line(
           'Are Max and Leo twins?',
@@ -387,6 +393,7 @@ export default buildLesson(
     {
       title: 'A pet',
       term: line('I have', 'у меня есть', 'j’ai', 'ich habe', 'yo tengo', 'eu tenho', 'io ho'),
+      example: 'I have a cat.',
       turns: [
         line(
           'Do you have a pet at home?',
@@ -448,6 +455,7 @@ export default buildLesson(
     {
       title: 'The key',
       term: line('he has', 'у него есть', 'il a', 'er hat', 'él tiene', 'ele tem', 'lui ha'),
+      example: 'He has the key.',
       turns: [
         line(
           'The classroom door is locked. Who has the key?',
@@ -500,6 +508,7 @@ export default buildLesson(
     {
       title: 'A bike ride',
       term: line('she has', 'у неё есть', 'elle a', 'sie hat', 'ella tiene', 'ela tem', 'lei ha'),
+      example: 'She has a blue bike.',
       turns: [
         line(
           'We’re going to the park by bike. Can Anna come with us?',
@@ -560,6 +569,7 @@ export default buildLesson(
         'nós temos',
         'noi abbiamo'
       ),
+      example: 'We have a ball.',
       turns: [
         line(
           'It’s sunny outside. Can we play football?',

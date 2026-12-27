@@ -23,6 +23,7 @@ export default buildLesson(
         'o meu nome',
         'il mio nome'
       ),
+      example: 'My name is Ali.',
       turns: [
         line(
           'Hello! What’s your name?',
@@ -83,6 +84,7 @@ export default buildLesson(
         'o seu lugar',
         'il tuo posto'
       ),
+      example: 'This is your seat.',
       turns: [
         line(
           'Excuse me, where do I sit?',
@@ -143,6 +145,7 @@ export default buildLesson(
         'o casaco dele',
         'il suo cappotto (di lui)'
       ),
+      example: 'This is his coat.',
       turns: [
         line(
           'Look at this blue coat. Is it Tom’s coat?',
@@ -203,6 +206,7 @@ export default buildLesson(
         'a mala dela',
         'la sua borsa (di lei)'
       ),
+      example: 'That is her green bag.',
       turns: [
         line(
           'Someone forgot a green bag here. Is that Mia’s bag?',
@@ -263,6 +267,7 @@ export default buildLesson(
         'a sua cauda (de um animal)',
         'la sua coda (di un animale)'
       ),
+      example: 'The dog is small, and its tail is long.',
       turns: [
         line(
           'Look at that little dog by the bench!',
@@ -323,6 +328,7 @@ export default buildLesson(
         'a nossa casa',
         'la nostra casa'
       ),
+      example: 'This is our new house.',
       turns: [
         line(
           'Look at the white door and the garden. Do we live here now?',
@@ -383,6 +389,7 @@ export default buildLesson(
         'as bicicletas deles',
         'le loro biciclette'
       ),
+      example: 'These are their bikes.',
       turns: [
         line(
           'Look near the tree. Are these Ben and Anna’s bikes?',
@@ -443,6 +450,7 @@ export default buildLesson(
         'a minha irmã',
         'mia sorella'
       ),
+      example: 'My sister is six years old.',
       turns: [
         line(
           'Do you have a big family?',
@@ -512,6 +520,7 @@ export default buildLesson(
         'o seu livro',
         'il tuo libro'
       ),
+      example: 'Here is your English book.',
       turns: [
         line(
           'There’s a new English book on my desk. Is it for me?',
@@ -572,6 +581,7 @@ export default buildLesson(
         'o nosso professor',
         'il nostro insegnante'
       ),
+      example: 'Mr Lee is our teacher.',
       turns: [
         line(
           'Is this room six? Are we in Mr Lee’s class?',

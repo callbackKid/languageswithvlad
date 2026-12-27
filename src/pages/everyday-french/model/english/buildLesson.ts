@@ -14,6 +14,7 @@ export const line = (
 type Scene = {
   title: string;
   term: LessonText;
+  example: string;
   turns: readonly [LessonText, LessonText, LessonText, LessonText, LessonText, ...LessonText[]];
   alternatives: [string, string];
   picture?: string;
@@ -226,11 +227,11 @@ export const buildLesson = (
           swatches: phrases.map((phrase) => COLOUR_SWATCHES[phrase] ?? ''),
         }),
     })),
-    words: scenes.map(({ term, picture }, index) => ({
+    words: scenes.map(({ term, example, picture }) => ({
       word: term.en,
       meaning: term,
       translations: term,
-      example: dialogues[index]?.turns.find((turn) => turn.answers.length)?.text ?? term.en,
+      example,
       ...(picture && { picture }),
     })),
   };

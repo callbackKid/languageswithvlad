@@ -15,6 +15,7 @@ export default buildLesson(
     {
       title: 'A new neighbour',
       term: line('Hello!', 'Привет!', 'Bonjour !', 'Hallo!', '¡Hola!', 'Olá!', 'Ciao!'),
+      example: 'Hello! I’m Tom.',
       turns: [
         line(
           '[Hello]! I’m Tom. I just moved in next door.',
@@ -75,6 +76,7 @@ export default buildLesson(
         'Chamo-me…',
         'Mi chiamo…'
       ),
+      example: 'My name is Ben.',
       turns: [
         line(
           'Hi! Is this your first English lesson? What’s your name?',
@@ -135,6 +137,7 @@ export default buildLesson(
         'Muito prazer.',
         'Piacere di conoscerti.'
       ),
+      example: 'Nice to meet you, Kim!',
       turns: [
         line(
           'Hey, Leo! This is my friend Kim.',
@@ -195,6 +198,7 @@ export default buildLesson(
         'Sou de…',
         'Vengo da…'
       ),
+      example: 'I’m from Italy.',
       turns: [
         line(
           'Hi! Where are you from?',
@@ -255,6 +259,7 @@ export default buildLesson(
         'Moro em…',
         'Abito a…'
       ),
+      example: 'I live in London.',
       turns: [
         line(
           'Where do you live?',
@@ -315,6 +320,7 @@ export default buildLesson(
         'Tenho dez anos.',
         'Ho dieci anni.'
       ),
+      example: 'I’m ten years old.',
       turns: [
         line(
           'Happy birthday! How old are you today?',
@@ -375,6 +381,7 @@ export default buildLesson(
         'Estou bem, obrigado.',
         'Sto bene, grazie.'
       ),
+      example: 'I’m fine, thanks. And you?',
       turns: [
         line(
           'Hi, Jo! Good to see you again. How are you?',
@@ -435,6 +442,7 @@ export default buildLesson(
         'Bom dia!',
         'Buongiorno!'
       ),
+      example: 'Good morning, Eva!',
       turns: [
         line(
           'Good [morning], Eva!',
@@ -495,6 +503,7 @@ export default buildLesson(
         'Até amanhã!',
         'A domani!'
       ),
+      example: 'See you tomorrow at ten!',
       turns: [
         line(
           'That was a great lesson! Is our next class tomorrow?',
@@ -555,6 +564,7 @@ export default buildLesson(
         'Adeus!',
         'Arrivederci!'
       ),
+      example: 'Goodbye, Lily!',
       turns: [
         line(
           'Look at the time — it’s six o’clock. I must go home.',

@@ -23,6 +23,7 @@ export default buildLesson(
         'Está pronto?',
         'Sei pronto?'
       ),
+      example: 'Are you ready for school?',
       turns: [
         line(
           '[Are] you ready? The bus is in five minutes.',
@@ -83,6 +84,7 @@ export default buildLesson(
         'Ela está cá?',
         'Lei è qui?'
       ),
+      example: 'Is Eva here today?',
       turns: [
         line(
           'Hello! [Is] Eva here?',
@@ -152,6 +154,7 @@ export default buildLesson(
         'Tem uma caneta?',
         'Hai una penna?'
       ),
+      example: 'Do you have a blue pen?',
       turns: [
         line(
           'Excuse me. [Do] you have a pen?',
@@ -212,6 +215,7 @@ export default buildLesson(
         'Ele tem carro?',
         'Lui ha la macchina?'
       ),
+      example: 'Does Leo have a car?',
       turns: [
         line(
           'It’s raining hard. [Does] Leo have a car?',
@@ -273,6 +277,7 @@ export default buildLesson(
     {
       title: 'A name',
       term: line('what', 'что', 'que / quoi', 'was', 'qué', 'o que', 'che cosa'),
+      example: 'What is your name?',
       turns: [
         line(
           'Hi! [What] is your name?',
@@ -325,6 +330,7 @@ export default buildLesson(
     {
       title: 'A friend',
       term: line('who', 'кто', 'qui', 'wer', 'quién', 'quem', 'chi'),
+      example: 'Who is that girl?',
       turns: [
         line(
           '[Who] is that girl near the window?',
@@ -386,6 +392,7 @@ export default buildLesson(
     {
       title: 'A lost bag',
       term: line('where', 'где', 'où', 'wo', 'dónde', 'onde', 'dove'),
+      example: 'Where is my bag?',
       turns: [
         line(
           '[Where] is my bag? I can’t find it.',
@@ -438,6 +445,7 @@ export default buildLesson(
     {
       title: 'A date',
       term: line('when', 'когда', 'quand', 'wann', 'cuándo', 'quando', 'quando'),
+      example: 'When is your birthday?',
       turns: [
         line(
           '[When] is your birthday?',
@@ -490,6 +498,7 @@ export default buildLesson(
     {
       title: 'A smile',
       term: line('why', 'почему', 'pourquoi', 'warum', 'por qué', 'porquê', 'perché'),
+      example: 'Why are you happy?',
       turns: [
         line(
           'You have a big smile today! [Why] are you so happy?',
@@ -542,6 +551,7 @@ export default buildLesson(
     {
       title: 'Age',
       term: line('how', 'как', 'comment', 'wie', 'cómo', 'como', 'come'),
+      example: 'How old are you?',
       turns: [
         line(
           '[How] old are you?',

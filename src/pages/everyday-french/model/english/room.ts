@@ -23,6 +23,7 @@ export default buildLesson(
         'dentro da caixa',
         'nella scatola'
       ),
+      example: 'The ball is in the box.',
       turns: [
         line(
           'Where’s the red ball? I want to play.',
@@ -84,6 +85,7 @@ export default buildLesson(
         'em cima da mesa',
         'sul tavolo'
       ),
+      example: 'The ball is on the table.',
       turns: [
         line(
           'Can you see the ball? We need to set the table.',
@@ -145,6 +147,7 @@ export default buildLesson(
         'debaixo da cadeira',
         'sotto la sedia'
       ),
+      example: 'The ball is under the chair.',
       turns: [
         line(
           'Where is my ball? It isn’t on the table.',
@@ -206,6 +209,7 @@ export default buildLesson(
         'em cima da cama',
         'sul letto'
       ),
+      example: 'The ball is on the bed.',
       turns: [
         line(
           'Is the ball on the floor in your bedroom?',
@@ -267,6 +271,7 @@ export default buildLesson(
         'dentro do saco',
         'nella borsa'
       ),
+      example: 'The ball is in my bag.',
       turns: [
         line(
           'We’re at the park! Do you have the ball?',
@@ -328,6 +333,7 @@ export default buildLesson(
         'debaixo da mesa',
         'sotto il tavolo'
       ),
+      example: 'The ball is under the table.',
       turns: [
         line(
           'What’s that red thing on the kitchen floor?',
@@ -389,6 +395,7 @@ export default buildLesson(
         'em cima da cadeira',
         'sulla sedia'
       ),
+      example: 'The ball is on the chair.',
       turns: [
         line(
           'I’m tired! Can I sit on this chair?',
@@ -450,6 +457,7 @@ export default buildLesson(
         'dentro do armário',
         'nell’armadio'
       ),
+      example: 'The ball is in the cupboard.',
       turns: [
         line(
           'I’m looking for the ball. Is it near the door?',
@@ -511,6 +519,7 @@ export default buildLesson(
         'debaixo da cama',
         'sotto il letto'
       ),
+      example: 'The ball is under the bed.',
       turns: [
         line(
           'Where’s the red ball? It isn’t in the cupboard.',
@@ -572,6 +581,7 @@ export default buildLesson(
         'em cima da caixa',
         'sulla scatola'
       ),
+      example: 'The ball is on the box.',
       turns: [
         line(
           'Is the ball inside the toy box?',

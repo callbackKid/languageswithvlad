@@ -15,6 +15,7 @@ export default buildLesson(
     {
       title: 'Paris',
       term: line('France', 'Франция', 'France', 'Frankreich', 'Francia', 'França', 'Francia'),
+      example: 'I’m from France. I’m French.',
       turns: [
         line(
           'Hi! Welcome to our language club. Where are you from?',
@@ -68,6 +69,7 @@ export default buildLesson(
     {
       title: 'Rome',
       term: line('Italy', 'Италия', 'Italie', 'Italien', 'Italia', 'Itália', 'Italia'),
+      example: 'I’m from Italy. I’m Italian.',
       turns: [
         line(
           'Your surname sounds Italian! Are you from Italy?',
@@ -121,6 +123,7 @@ export default buildLesson(
     {
       title: 'Madrid',
       term: line('Spain', 'Испания', 'Espagne', 'Spanien', 'España', 'Espanha', 'Spagna'),
+      example: 'I’m from Spain. I’m Spanish.',
       turns: [
         line(
           'Excuse me, are you Italian?',
@@ -174,6 +177,7 @@ export default buildLesson(
     {
       title: 'Rio',
       term: line('Brazil', 'Бразилия', 'Brésil', 'Brasilien', 'Brasil', 'Brasil', 'Brasile'),
+      example: 'She’s from Brazil. She’s Brazilian.',
       turns: [
         line(
           'Who is the new student in our group? Where is Ana from?',
@@ -227,6 +231,7 @@ export default buildLesson(
     {
       title: 'Tokyo',
       term: line('Japan', 'Япония', 'Japon', 'Japan', 'Japón', 'Japão', 'Giappone'),
+      example: 'They’re from Japan. They’re Japanese.',
       turns: [
         line(
           'Are your new friends Ken and Yuki Japanese?',
@@ -280,6 +285,7 @@ export default buildLesson(
     {
       title: 'Beijing',
       term: line('China', 'Китай', 'Chine', 'China', 'China', 'China', 'Cina'),
+      example: 'He’s from China. He’s Chinese.',
       turns: [
         line(
           'Where is Li from? He plays ping-pong so well!',
@@ -333,6 +339,7 @@ export default buildLesson(
     {
       title: 'Toronto',
       term: line('Canada', 'Канада', 'Canada', 'Kanada', 'Canadá', 'Canadá', 'Canada'),
+      example: 'I’m from Canada. I’m Canadian.',
       turns: [
         line(
           'I see a red leaf on your backpack! Are you Canadian?',
@@ -386,6 +393,7 @@ export default buildLesson(
     {
       title: 'Mexico City',
       term: line('Mexico', 'Мексика', 'Mexique', 'Mexiko', 'México', 'México', 'Messico'),
+      example: 'He’s from Mexico. He’s Mexican.',
       turns: [
         line(
           'Is Luis from Mexico?',
@@ -447,6 +455,7 @@ export default buildLesson(
         'Portugal',
         'Portogallo'
       ),
+      example: 'We’re from Portugal. We’re Portuguese.',
       turns: [
         line(
           'Hello! Are you two from Lisbon?',
@@ -500,6 +509,7 @@ export default buildLesson(
     {
       title: 'Delhi',
       term: line('India', 'Индия', 'Inde', 'Indien', 'India', 'Índia', 'India'),
+      example: 'She’s from India. She’s Indian.',
       turns: [
         line(
           'Is Priya Indian? I heard her speaking Hindi on the phone.',
