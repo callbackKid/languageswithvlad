@@ -417,3 +417,73 @@
 .passage > button {
   justify-self: start;
 }
+
+.alphabet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.alphabet-legend {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.alphabet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 138px), 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.letter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.letter-vowel {
+  border-color: var(--accent);
+}
+
+.letter-head,
+.letter-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.letter-glyph {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.letter-example {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.vowel-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--soft);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}

@@ -92,6 +92,7 @@ const VERB_SLUGS: readonly string[] = [
 
 // Keep in step with FRENCH_PHONETICS in src/pages/phonetics/model/frenchPhonetics.ts.
 const PHONETICS_SLUGS: readonly string[] = [
+  'alphabet',
   'ou',
   'au',
   'u',

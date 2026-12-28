@@ -52,6 +52,9 @@ a11y verbs-premier-groupe
 nav /phonetics
 wait-for h1
 a11y phonetics
+nav /phonetics/alphabet
+wait-text L’alphabet français
+a11y phonetics-alphabet
 nav /phonetics/ou
 wait-text bonjour
 a11y phonetics-ou

@@ -1,6 +1,7 @@
 import { type UiLanguage, translator } from '@/shared/i18n';
 
 import { phoneticsText } from '../i18n/phonetics';
+import { FRENCH_ALPHABET_SPOKEN } from './alphabet';
 import type { Pronunciation } from './types';
 
 type SoundRecording = {
@@ -28,6 +29,18 @@ const SOUND_RECORDINGS: Readonly<Record<string, SoundRecording>> = {
   '[ɡ]': { audio: 'gare', revealWord: 'gare' },
   '[ʒ]': { audio: 'jupe', revealWord: 'jupe' },
   '[k]': { audio: 'kilo', revealWord: 'kilo' },
+  '[be]': { audio: 'bé' },
+  '[se]': { audio: 'cé' },
+  '[ʒe]': { audio: 'gé' },
+  '[ʒi]': { audio: 'ji' },
+  '[aʃ]': { audio: 'hache' },
+  '[i]': { audio: 'i' },
+  '[i.ɡʁɛk]': { audio: 'i grec' },
+  '[ka]': { audio: 'ka' },
+  '[ky]': { audio: 'ku' },
+  '[du.blə.ve]': { audio: 'double vé' },
+  '[ve]': { audio: 'vé' },
+  '[zɛd]': { audio: 'zède' },
 };
 
 export const soundRecording = (sound: string): SoundRecording | undefined =>
@@ -35,6 +48,12 @@ export const soundRecording = (sound: string): SoundRecording | undefined =>
 
 // A lead-in keeps the initial consonant audible when playback clips the start of a short word.
 export const spokenExample = (word: string) => {
+  const spokenLetter = FRENCH_ALPHABET_SPOKEN[word];
+
+  if (spokenLetter) {
+    return spokenLetter;
+  }
+
   if (word === 'goût') {
     return 'Le goût. Goût.';
   }
@@ -54,6 +73,8 @@ export const explainSound = (word: string, reading: Pronunciation, language: UiL
       return t('soundRule', { word, letters: reading.letters, sound: reading.sound });
     case 'odd':
       return t('oddRule', { word, sound: reading.sound, other: reading.other });
+    case 'oddLetter':
+      return t('oddLetterRule', { word, sound: reading.sound, other: reading.other });
     case 'silent':
     case 'final':
       return t(reading.kind === 'silent' ? 'silentRule' : 'finalRule', {
@@ -63,5 +84,7 @@ export const explainSound = (word: string, reading: Pronunciation, language: UiL
     case 'liaison':
     case 'separate':
       return t(reading.kind === 'liaison' ? 'liaisonRule' : 'noLiaisonRule', { word });
+    case 'letter':
+      return t('letterRule', { word, sound: reading.ipa });
   }
 };

@@ -20,10 +20,10 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Review the present-tense table (affirmative and negative) with audio, then practise with the five built-in exercises.',
     'phonetics-section.title': 'Phonetics',
-    'phonetics-section.summary': 'French sounds, reading rules and silent H',
+    'phonetics-section.summary': 'French alphabet, sounds, reading rules and silent H',
     'phonetics-section.intro': 'This section is available when you’re studying French.',
     'phonetics-section.step1':
-      'Choose a sound or reading rule. Compare pairs at normal or slow speed, or read the five short texts and dialogues below the lessons together.',
+      'Start with the French alphabet (all 26 letters, vowels and accents) or choose a sound or reading rule. Compare pairs at normal or slow speed, or read the five short texts and dialogues below the lessons together.',
     'phonetics-section.step2':
       'Rules and exercise hints use the language selected under “Translations in”. Answer correctly to see the meaning of the French word or phrase. Turn on colour coding to highlight sounds and cross out silent letters in examples, pairs, sentences and the reading passages.',
     title: 'Tutorial',
@@ -326,10 +326,10 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Изучите таблицу настоящего времени (утверждение и отрицание) с озвучкой, затем потренируйтесь с помощью пяти встроенных упражнений.',
     'phonetics-section.title': 'Фонетика',
-    'phonetics-section.summary': 'Французские звуки, правила чтения и немое h',
+    'phonetics-section.summary': 'Французский алфавит, звуки, правила чтения и немое h',
     'phonetics-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
     'phonetics-section.step1':
-      'Выберите звук или правило чтения. Сравните звучание пар слов в обычном или замедленном темпе или прочитайте вместе пять коротких текстов и диалогов под уроками.',
+      'Начните с французского алфавита (все 26 букв, гласные и диакритические знаки) либо выберите звук или правило чтения. Сравните звучание пар в обычном или замедленном темпе или прочитайте вместе пять коротких текстов и диалогов под уроками.',
     'phonetics-section.step2':
       'Правила и подсказки к упражнениям отображаются на языке, выбранном в настройке «Язык переводов». Ответьте правильно, чтобы увидеть перевод французского слова или фразы. Включите цветовую подсветку, чтобы выделить звуки и зачеркнуть немые буквы в примерах, парах слов, предложениях и текстах для чтения.',
     title: 'Инструкция',
@@ -637,10 +637,11 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Consultez le tableau au présent (forme affirmative et négative) avec l’audio, puis entraînez-vous avec les cinq exercices intégrés.',
     'phonetics-section.title': 'Phonétique',
-    'phonetics-section.summary': 'Les sons du français, les règles de lecture et le h muet',
+    'phonetics-section.summary':
+      'L’alphabet français, les sons, les règles de lecture et le h muet',
     'phonetics-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
     'phonetics-section.step1':
-      'Choisissez un son ou une règle de lecture. Comparez les paires de mots à vitesse normale ou au ralenti, ou lisez ensemble les cinq courts textes et dialogues sous les leçons.',
+      'Commencez par l’alphabet français (les 26 lettres, les voyelles et les accents) ou choisissez un son ou une règle de lecture. Comparez les paires à vitesse normale ou au ralenti, ou lisez ensemble les cinq courts textes et dialogues sous les leçons.',
     'phonetics-section.step2':
       'Les règles et les indices des exercices s’affichent dans la langue choisie sous « Langue des traductions ». Répondez correctement pour voir le sens du mot ou de l’expression en français. Activez le code couleur pour mettre les sons en évidence et barrer les lettres muettes dans les exemples, les paires de mots, les phrases et les passages à lire.',
     title: 'Guide',
@@ -952,10 +953,10 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Sieh dir die Präsenstabelle (bejaht und verneint) mit Audio an und übe dann mit den fünf integrierten Übungen.',
     'phonetics-section.title': 'Aussprache',
-    'phonetics-section.summary': 'Französische Laute, Leseregeln und das stumme H',
+    'phonetics-section.summary': 'Französisches Alphabet, Laute, Leseregeln und das stumme H',
     'phonetics-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
     'phonetics-section.step1':
-      'Wähle einen Laut oder eine Leseregel. Vergleiche Wortpaare in normalem oder langsamem Tempo oder lest gemeinsam die fünf kurzen Texte und Dialoge unter den Lektionen.',
+      'Beginne mit dem französischen Alphabet (alle 26 Buchstaben, Vokale und Akzente) oder wähle einen Laut oder eine Leseregel. Vergleiche Paare in normalem oder langsamem Tempo oder lest gemeinsam die fünf kurzen Texte und Dialoge unter den Lektionen.',
     'phonetics-section.step2':
       'Regeln und Übungshinweise erscheinen in der Sprache, die du unter „Übersetzungssprache“ gewählt hast. Bei einer richtigen Antwort siehst du, was das französische Wort oder der Ausdruck bedeutet. Schalte die farbige Markierung ein, um in Beispielen, Wortpaaren, Sätzen und den Lesetexten Laute hervorzuheben und stumme Buchstaben durchzustreichen.',
     title: 'Anleitung',
@@ -1266,10 +1267,10 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Repasa la tabla de presente (afirmativa y negativa) con audio y practica después con los cinco ejercicios integrados.',
     'phonetics-section.title': 'Fonética',
-    'phonetics-section.summary': 'Sonidos del francés, reglas de lectura y h muda',
+    'phonetics-section.summary': 'Alfabeto francés, sonidos, reglas de lectura y h muda',
     'phonetics-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
     'phonetics-section.step1':
-      'Elige un sonido o una regla de lectura. Compara pares de palabras a velocidad normal o reducida, o lee con otra persona los cinco textos y diálogos breves que hay debajo de las lecciones.',
+      'Empieza por el alfabeto francés (las 26 letras, las vocales y los acentos) o elige un sonido o una regla de lectura. Compara pares a velocidad normal o reducida, o lee con otra persona los cinco textos y diálogos breves que hay debajo de las lecciones.',
     'phonetics-section.step2':
       'Las reglas y las pistas de los ejercicios aparecen en el idioma que has elegido en «Idioma de las traducciones». Acierta para ver el significado de la palabra o expresión en francés. Activa el código de colores para resaltar los sonidos y tachar las letras mudas en los ejemplos, los pares de palabras, las frases y los textos de lectura.',
     title: 'Guía',
@@ -1580,10 +1581,10 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Consulte a tabela do presente (afirmativa e negativa) com áudio e pratique depois com os cinco exercícios integrados.',
     'phonetics-section.title': 'Fonética',
-    'phonetics-section.summary': 'Sons do francês, regras de leitura e o h mudo',
+    'phonetics-section.summary': 'Alfabeto francês, sons, regras de leitura e o h mudo',
     'phonetics-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
     'phonetics-section.step1':
-      'Escolha um som ou uma regra de leitura. Compare pares de palavras à velocidade normal ou reduzida, ou leia com outra pessoa os cinco textos e diálogos curtos abaixo das lições.',
+      'Comece pelo alfabeto francês (as 26 letras, as vogais e os acentos) ou escolha um som ou uma regra de leitura. Compare pares à velocidade normal ou reduzida, ou leia com outra pessoa os cinco textos e diálogos curtos abaixo das lições.',
     'phonetics-section.step2':
       'As regras e as pistas dos exercícios aparecem no idioma escolhido em «Idioma das traduções». Responda corretamente para ver o significado da palavra ou expressão em francês. Ative o código de cores para destacar os sons e riscar as letras mudas nos exemplos, nos pares de palavras, nas frases e nos textos de leitura.',
     title: 'Guia',
@@ -1893,10 +1894,10 @@ export const tutorial = defineMessages({
     'verbs-section.step2':
       'Ripassa la tabella del presente (affermativa e negativa) con l’audio, poi esercitati con i cinque esercizi integrati.',
     'phonetics-section.title': 'Fonetica',
-    'phonetics-section.summary': 'Suoni del francese, regole di lettura e h muta',
+    'phonetics-section.summary': 'Alfabeto francese, suoni, regole di lettura e h muta',
     'phonetics-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
     'phonetics-section.step1':
-      'Scegli un suono o una regola di lettura. Confronta le coppie di parole a velocità normale o ridotta oppure leggi insieme a un’altra persona i cinque brevi testi e dialoghi sotto le lezioni.',
+      'Inizia dall’alfabeto francese (tutte e 26 le lettere, le vocali e gli accenti) oppure scegli un suono o una regola di lettura. Confronta le coppie a velocità normale o ridotta oppure leggi insieme a un’altra persona i cinque brevi testi e dialoghi sotto le lezioni.',
     'phonetics-section.step2':
       'Le regole e i suggerimenti degli esercizi appaiono nella lingua scelta in «Lingua delle traduzioni». Rispondi correttamente per vedere il significato della parola o dell’espressione in francese. Attiva il codice a colori per evidenziare i suoni e barrare le lettere mute negli esempi, nelle coppie di parole, nelle frasi e nei brani di lettura.',
     title: 'Guida',

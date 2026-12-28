@@ -51,6 +51,24 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Phonetics now starts with the French alphabet: listen to all 26 letters individually or straight through, review vowels and accents, compare tricky pairs like G/J and U/W, and practise with three built-in exercises.',
+          ru: 'Раздел «Фонетика» теперь начинается с французского алфавита: послушайте все 26 букв по отдельности или подряд, повторите гласные и диакритические знаки, сравните коварные пары вроде G/J и U/W и потренируйтесь с помощью трёх встроенных упражнений.',
+          fr: 'La rubrique « Phonétique » commence désormais par l’alphabet français : écoutez les 26 lettres une par une ou d’affilée, revoyez les voyelles et les accents, comparez des paires piégeuses comme G/J et U/W et entraînez-vous avec trois exercices intégrés.',
+          de: 'Der Bereich „Aussprache“ beginnt jetzt mit dem französischen Alphabet: Hör dir alle 26 Buchstaben einzeln oder am Stück an, wiederhole Vokale und Akzente, vergleiche knifflige Paare wie G/J und U/W und übe mit drei integrierten Übungen.',
+          es: '«Fonética» empieza ahora por el alfabeto francés: escucha las 26 letras una a una o seguidas, repasa las vocales y los acentos, compara pares que suelen confundirse como G/J y U/W y practica con tres ejercicios integrados.',
+          pt: '«Fonética» começa agora pelo alfabeto francês: ouça as 26 letras uma a uma ou todas seguidas, reveja as vogais e os acentos, compare pares fáceis de confundir como G/J e U/W e pratique com três exercícios integrados.',
+          it: '«Fonetica» ora inizia con l’alfabeto francese: ascolta tutte e 26 le lettere una per una o di seguito, ripassa le vocali e gli accenti, confronta coppie insidiose come G/J e U/W ed esercitati con tre esercizi integrati.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-27',
+    items: [
+      {
         kind: 'better',
         languages: ['en', 'fr'],
         text: {

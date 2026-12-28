@@ -35,6 +35,8 @@ export type PhoneticsQuizQuestion = {
 type PhoneticsQuizExerciseProps = {
   title: string;
   hint: string;
+  backLabel?: string;
+  listenLabel?: string;
   questions: readonly PhoneticsQuizQuestion[];
   onClose: () => void;
 };
@@ -62,6 +64,8 @@ const prepareQuestions = (questions: readonly PhoneticsQuizQuestion[]): Phonetic
 const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
   title,
   hint,
+  backLabel,
+  listenLabel,
   questions,
   onClose,
 }) => {
@@ -71,6 +75,8 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
   const language = useTranslationLanguage()('fr');
 
   const canHearFrench = hasVoice('fr');
+  const closeText = backLabel ?? t('backToSound');
+  const listenText = listenLabel ?? t('listenButton');
 
   const [round, setRound] = useState(() => prepareQuestions(questions));
   const [index, setIndex] = useState(0);
@@ -103,13 +109,13 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
   if (isFinished) {
     return (
       <div className="ex">
-        <ExerciseHead title={title} onClose={onClose} closeLabel={t('backToSound')} />
+        <ExerciseHead title={title} onClose={onClose} closeLabel={closeText} />
         <p className="score">{commonText.t('scoreLine', { score, total: round.length })}</p>
         <div className="row-actions">
           <Button variant="primary" onClick={restart}>
             {t('again')}
           </Button>
-          <Button onClick={onClose}>{t('backToSound')}</Button>
+          <Button onClick={onClose}>{closeText}</Button>
         </div>
       </div>
     );
@@ -154,7 +160,7 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
 
   return (
     <div className="ex">
-      <ExerciseHead title={title} onClose={onClose} closeLabel={t('backToSound')}>
+      <ExerciseHead title={title} onClose={onClose} closeLabel={closeText}>
         <span className="progress">
           {t('progress', { current: index + 1, total: round.length })}
         </span>
@@ -166,7 +172,7 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
       {current.audioWord && canHearFrench && (
         <div className={styles['quiz-prompt']}>
           <Button className="big" onClick={() => speak(audio, 'fr')}>
-            <Volume2 size={18} aria-hidden="true" /> {t('listenButton')}
+            <Volume2 size={18} aria-hidden="true" /> {listenText}
           </Button>
           <Button onClick={() => speak(audio, 'fr', 'slow')}>{t('slowReplay')}</Button>
         </div>
@@ -276,7 +282,11 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
             <strong lang="fr">
               {current.speakAfter} {current.explanation.ipa}
             </strong>
-            <Speak text={spokenExample(current.speakAfter)} language="fr" />
+            <Speak
+              text={spokenExample(current.speakAfter)}
+              language="fr"
+              label={commonText.t('listenTo', { text: current.speakAfter })}
+            />
             {meaning && <span lang={language}>{meaning}</span>}
           </div>
           <p lang={language}>{explainSound(current.speakAfter, current.explanation, language)}</p>

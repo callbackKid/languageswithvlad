@@ -2,7 +2,7 @@ import { type FC, Fragment, useState } from 'react';
 
 import { SoundMarkupBar, SoundText, useSoundColours } from '@/features/sound-markup';
 import { useTranslationLanguage } from '@/shared/config';
-import { translator, useTranslation } from '@/shared/i18n';
+import { common, translator, useTranslation } from '@/shared/i18n';
 import { speak, stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
@@ -10,6 +10,7 @@ import Speak from '@/shared/ui/Speak';
 import { phoneticsText } from '../i18n/phonetics';
 import { soundRecording, spokenExample } from '../model/pronunciation';
 import type { MinimalPair, PhoneticsLesson } from '../model/types';
+import AlphabetGrid from './AlphabetGrid';
 import styles from './Phonetics.module.css';
 import PhoneticsQuizExercise, { type PhoneticsQuizQuestion } from './PhoneticsQuizExercise';
 import PronunciationWord from './PronunciationWord';
@@ -17,8 +18,13 @@ import RuleText from './RuleText';
 
 type ExerciseMode = 'listen' | 'odd-one-out' | 'classify';
 
-const PairCard: FC<{ pair: MinimalPair; showColours: boolean }> = ({ pair, showColours }) => {
+const PairCard: FC<{ pair: MinimalPair; showColours: boolean; compareLabel: string }> = ({
+  pair,
+  showColours,
+  compareLabel,
+}) => {
   const { t } = useTranslation(phoneticsText);
+  const commonText = useTranslation(common);
   const hasVoice = useVoiceAvailability();
 
   const comparison = pair.comparison ?? `${pair.first.word}. ${pair.second.word}.`;
@@ -34,13 +40,17 @@ const PairCard: FC<{ pair: MinimalPair; showColours: boolean }> = ({ pair, showC
           )}
           <div className={styles['pair-side']}>
             <PronunciationWord word={item.word} ipa={item.ipa} showColours={showColours} />
-            <Speak text={spokenExample(item.word)} language="fr" />
+            <Speak
+              text={spokenExample(item.word)}
+              language="fr"
+              label={commonText.t('listenTo', { text: item.word })}
+            />
           </div>
         </Fragment>
       ))}
       {hasVoice('fr') && (
         <div className={styles.compare}>
-          <Button onClick={() => speak(comparison, 'fr', 'normal')}>{t('compareSounds')}</Button>
+          <Button onClick={() => speak(comparison, 'fr', 'normal')}>{compareLabel}</Button>
           <Button onClick={() => speak(comparison, 'fr', 'slow')}>{t('slowReplay')}</Button>
         </div>
       )}
@@ -70,6 +80,14 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
     setExercise(null);
   };
 
+  const isAlphabet = Boolean(lesson.alphabet);
+  const listenHint = instructions.t(isAlphabet ? 'listenLetterHint' : 'listenHint');
+  const oddTitle = t(isAlphabet ? 'oddLetterTitle' : 'oddOneOutTitle');
+  const oddHint = instructions.t(isAlphabet ? 'oddLetterHint' : 'oddOneOutHint');
+  const backLabel = t(isAlphabet ? 'backToAlphabet' : 'backToSound');
+  const listenLabel = t(isAlphabet ? 'listenLetterButton' : 'listenButton');
+  const compareLabel = t(isAlphabet ? 'compareLetters' : 'compareSounds');
+
   if (exercise === 'listen') {
     const questions: PhoneticsQuizQuestion[] = lesson.listenExercise.map((item, position) => ({
       id: `listen-${position}`,
@@ -83,7 +101,9 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
     return (
       <PhoneticsQuizExercise
         title={`${t('listenTitle')} — ${lesson.title}`}
-        hint={instructions.t('listenHint')}
+        hint={listenHint}
+        backLabel={backLabel}
+        listenLabel={listenLabel}
         questions={questions}
         onClose={closeExercise}
       />
@@ -101,8 +121,9 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
 
     return (
       <PhoneticsQuizExercise
-        title={`${t('oddOneOutTitle')} — ${lesson.title}`}
-        hint={instructions.t('oddOneOutHint')}
+        title={`${oddTitle} — ${lesson.title}`}
+        hint={oddHint}
+        backLabel={backLabel}
         questions={questions}
         onClose={closeExercise}
       />
@@ -141,6 +162,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
       <PhoneticsQuizExercise
         title={`${t('classifyTitle')} — ${lesson.title}`}
         hint={classifyHint}
+        backLabel={backLabel}
         questions={questions}
         onClose={closeExercise}
       />
@@ -159,6 +181,13 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
           <RuleText rule={lesson.summary} language={language} />
         </p>
       </header>
+
+      {lesson.alphabet && (
+        <AlphabetGrid
+          letters={lesson.alphabet}
+          {...(lesson.alphabetAudio ? { fullAudio: lesson.alphabetAudio } : {})}
+        />
+      )}
 
       <section aria-labelledby="phonetics-rules">
         <h3 id="phonetics-rules">{t('spellingsHeading')}</h3>
@@ -180,23 +209,25 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         </div>
       </section>
 
-      <section aria-labelledby="phonetics-examples">
-        <h3 id="phonetics-examples">{t('examplesHeading')}</h3>
-        <SoundMarkupBar />
-        <ul className={styles.examples}>
-          {lesson.examples.map((example) => (
-            <li key={example.word} className={styles['example-card']}>
-              <PronunciationWord
-                word={example.word}
-                ipa={example.ipa}
-                highlight={example.highlight}
-                showColours={showColours}
-              />
-              <Speak text={spokenExample(example.word)} language="fr" />
-            </li>
-          ))}
-        </ul>
-      </section>
+      {lesson.examples.length > 0 && (
+        <section aria-labelledby="phonetics-examples">
+          <h3 id="phonetics-examples">{t('examplesHeading')}</h3>
+          <SoundMarkupBar />
+          <ul className={styles.examples}>
+            {lesson.examples.map((example) => (
+              <li key={example.word} className={styles['example-card']}>
+                <PronunciationWord
+                  word={example.word}
+                  ipa={example.ipa}
+                  highlight={example.highlight}
+                  showColours={showColours}
+                />
+                <Speak text={spokenExample(example.word)} language="fr" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="phonetics-pairs">
         <h3 id="phonetics-pairs">{t('minimalPairsHeading')}</h3>
@@ -206,6 +237,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
               key={`${pair.first.word}-${pair.second.word}`}
               pair={pair}
               showColours={showColours}
+              compareLabel={compareLabel}
             />
           ))}
         </ul>
@@ -226,7 +258,9 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
       </section>
 
       <section aria-labelledby="phonetics-exercises">
-        <h3 id="phonetics-exercises">{t('exercisesHeading')}</h3>
+        <h3 id="phonetics-exercises">
+          {t(isAlphabet ? 'alphabetExercisesHeading' : 'exercisesHeading')}
+        </h3>
         <div className={styles['exercise-grid']}>
           {canHearFrench && (
             <Button
@@ -235,7 +269,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
               onClick={() => setExercise('listen')}
             >
               <strong>{t('listenTitle')}</strong>
-              <span lang={language}>{instructions.t('listenHint')}</span>
+              <span lang={language}>{listenHint}</span>
             </Button>
           )}
           <Button
@@ -243,8 +277,8 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
             className={styles['exercise-card']}
             onClick={() => setExercise('odd-one-out')}
           >
-            <strong>{t('oddOneOutTitle')}</strong>
-            <span lang={language}>{instructions.t('oddOneOutHint')}</span>
+            <strong>{oddTitle}</strong>
+            <span lang={language}>{oddHint}</span>
           </Button>
           <Button
             variant="unstyled"

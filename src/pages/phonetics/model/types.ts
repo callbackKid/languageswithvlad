@@ -4,10 +4,18 @@ export type ReadingRule = Record<UiLanguage, string> & { sample?: string };
 
 export type Pronunciation = { ipa: string } & (
   | { kind: 'sound'; letters: string; sound: string }
-  | { kind: 'odd'; sound: string; other: string }
+  | { kind: 'odd' | 'oddLetter'; sound: string; other: string }
   | { kind: 'silent' | 'final'; letters: string }
-  | { kind: 'liaison' | 'separate' }
+  | { kind: 'liaison' | 'separate' | 'letter' }
 );
+
+export type AlphabetLetter = {
+  letter: string;
+  ipa: string;
+  spoken: string;
+  example: string;
+  vowel?: boolean;
+};
 
 export type WordHighlight = {
   before: string;
@@ -61,6 +69,8 @@ export type PhoneticsLesson = {
   eyebrow: string;
   summary: ReadingRule;
   modelWord: string;
+  alphabet?: readonly AlphabetLetter[];
+  alphabetAudio?: string;
   spellings: readonly string[];
   rules: readonly ReadingRule[];
   examples: readonly PhoneticsExample[];

@@ -1,3 +1,4 @@
+import { ALPHABET } from './alphabet';
 import { EI_AI } from './eiAi';
 import { EU_EAU } from './euEau';
 import { FINAL_E } from './finalE';
@@ -21,6 +22,7 @@ const SILENT_OPTIONS: readonly ClassifyOption[] = [
 ];
 
 export const FRENCH_PHONETICS: readonly PhoneticsLesson[] = [
+  ALPHABET,
   {
     slug: 'ou',
     symbol: '[u]',
