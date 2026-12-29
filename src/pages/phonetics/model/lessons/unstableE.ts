@@ -1,0 +1,197 @@
+import { example, listen, odd, pair } from '../soundExercises';
+import type { ClassifyOption, PhoneticsLesson } from '../types';
+
+const CADUC_OPTIONS: readonly ClassifyOption[] = [
+  { kind: 'key', key: 'pronounced' },
+  { kind: 'key', key: 'silent' },
+];
+
+export const UNSTABLE_E: PhoneticsLesson = {
+  slug: 'e-instable',
+  symbol: '[ə]',
+  title: 'Le [ə] instable — petit, samedi',
+  eyebrow: 'Rythme & voyelle · A1',
+  summary: {
+    sample: 'petit, demain, vendredi, samedi, acheter, promenade.',
+    en: 'Know when an unaccented e is pronounced [ə] (to avoid awkward consonant clusters) and when it drops in natural French speech.',
+    ru: 'Узнайте, когда e без надстрочного знака произносится как [ə] (чтобы избежать трудного стечения согласных), а когда выпадает в естественной французской речи.',
+    fr: 'Sachez quand un « e » sans accent se prononce [ə] (pour éviter les suites de consonnes difficiles) et quand il disparaît dans le français parlé naturel : petit, demain, vendredi, samedi, acheter, promenade.',
+    de: 'Erkenne, wann ein e ohne Akzent als [ə] ausgesprochen wird (um schwierige Konsonantenhäufungen zu vermeiden) und wann es im natürlichen Französisch wegfällt.',
+    es: 'Aprende cuándo una e sin acento se pronuncia [ə] (para evitar grupos de consonantes difíciles) y cuándo desaparece en el francés hablado natural.',
+    pt: 'Saiba quando um e sem acento se pronuncia [ə] (para evitar grupos de consoantes difíceis) e quando desaparece no francês falado natural.',
+    it: 'Impara quando una e senza accento si pronuncia [ə] (per evitare gruppi di consonanti difficili) e quando cade nel francese parlato naturale.',
+  },
+  modelWord: 'petit',
+  spellings: ['e [ə]', 'e muet'],
+  rules: [
+    {
+      sample: 'le [lə], de [də], petit [pə.ti], demain [də.mɛ̃], cheval [ʃə.val].',
+      en: 'An unaccented e at the end of a first syllable or in small words (le, de, je, me, te, ne, que) sounds like a light, rounded [ə].',
+      ru: 'Буква e без надстрочного знака в конце первого слога или в коротких словах (le, de, je, me, te, ne, que) звучит как лёгкий огублённый [ə].',
+      fr: 'Un « e » sans accent à la fin d’une première syllabe ou dans les petits mots (le, de, je, me, te, ne, que) se prononce comme un [ə] léger et arrondi : le [lə], de [də], petit [pə.ti], demain [də.mɛ̃], cheval [ʃə.val].',
+      de: 'Ein e ohne Akzent am Ende einer ersten Silbe oder in kurzen Wörtern (le, de, je, me, te, ne, que) klingt wie ein leichtes, gerundetes [ə].',
+      es: 'Una e sin acento al final de una primera sílaba o en palabras cortas (le, de, je, me, te, ne, que) suena como una [ə] suave y redondeada.',
+      pt: 'Um e sem acento no fim de uma primeira sílaba ou em palavras curtas (le, de, je, me, te, ne, que) lê-se como um [ə] leve e arredondado.',
+      it: 'Una e senza accento alla fine della prima sillaba o nelle parole brevi (le, de, je, me, te, ne, que) si pronuncia come una [ə] leggera e arrotondata.',
+    },
+    {
+      sample: 'samedi [sam.di], acheter [aʃ.te], promenade [pʁɔm.nad], médecin [med.sɛ̃].',
+      en: 'Inside a word, when only one consonant comes before it, [ə] usually drops in natural speech: samedi has two syllables, not three.',
+      ru: 'Внутри слова, если перед ним стоит только одна согласная, звук [ə] в естественной речи обычно выпадает: в слове samedi два слога, а не три.',
+      fr: 'À l’intérieur d’un mot, lorsqu’une seule consonne le précède, le [ə] disparaît généralement dans la parole naturelle : samedi [sam.di] compte deux syllabes, pas trois. Autres exemples : acheter [aʃ.te], promenade [pʁɔm.nad], médecin [med.sɛ̃].',
+      de: 'Im Wortinneren fällt [ə] in natürlicher Sprache meist weg, wenn nur ein einzelner Konsonant davor steht: samedi hat zwei Silben, nicht drei.',
+      es: 'En el interior de una palabra, cuando solo lleva una consonante delante, la [ə] suele desaparecer en el habla natural: samedi tiene dos sílabas, no tres.',
+      pt: 'No interior de uma palavra, quando só tem uma consoante antes, o [ə] costuma desaparecer na fala natural: samedi tem duas sílabas, não três.',
+      it: 'All’interno di una parola, quando è preceduta da una sola consonante, la [ə] di solito cade nel parlato naturale: samedi ha due sillabe, non tre.',
+    },
+    {
+      sample: 'vendredi [vɑ̃.dʁə.di], mercredi [mɛʁ.kʁə.di], appartement [a.paʁ.tə.mɑ̃].',
+      en: 'Three-consonant rule: keep [ə] when dropping it would stack three consonants in a row, as in vendredi or mercredi.',
+      ru: 'Правило трёх согласных: сохраняйте [ə], если без него рядом окажутся три согласные подряд, как в vendredi или mercredi.',
+      fr: 'Règle des trois consonnes : gardez le [ə] si le supprimer mettait trois consonnes à la suite, comme dans vendredi [vɑ̃.dʁə.di], mercredi [mɛʁ.kʁə.di] ou appartement [a.paʁ.tə.mɑ̃].',
+      de: 'Drei-Konsonanten-Regel: Behalte [ə] bei, wenn sonst drei Konsonanten aufeinanderfolgen würden, wie in vendredi oder mercredi.',
+      es: 'Regla de las tres consonantes: mantén la [ə] si al eliminarla se juntaran tres consonantes seguidas, como en vendredi o mercredi.',
+      pt: 'Regra das três consoantes: mantenha o [ə] se, ao suprimi-lo, ficassem três consoantes seguidas, como em vendredi ou mercredi.',
+      it: 'Regola delle tre consonanti: mantieni la [ə] quando eliminarla metterebbe tre consonanti di fila, come in vendredi o mercredi.',
+    },
+  ],
+  examples: [
+    example('p', 'e', 'tit', '[pə.ti]'),
+    example('d', 'e', 'main', '[də.mɛ̃]'),
+    example('ch', 'e', 'val', '[ʃə.val]'),
+    example('s', 'e', 'maine', '[sə.mɛn]'),
+    example('vendr', 'e', 'di', '[vɑ̃.dʁə.di]'),
+    example('mercr', 'e', 'di', '[mɛʁ.kʁə.di]'),
+    {
+      word: 'samedi',
+      highlight: { before: 'sam', focus: 'e', after: 'di', silent: true },
+      ipa: '[sam.di]',
+    },
+    {
+      word: 'acheter',
+      highlight: { before: 'ach', focus: 'e', after: 'ter', silent: true },
+      ipa: '[aʃ.te]',
+    },
+    {
+      word: 'promenade',
+      highlight: { before: 'prom', focus: 'e', after: 'nade', silent: true },
+      ipa: '[pʁɔm.nad]',
+    },
+    {
+      word: 'médecin',
+      highlight: { before: 'méd', focus: 'e', after: 'cin', silent: true },
+      ipa: '[med.sɛ̃]',
+    },
+  ],
+  minimalPairs: [
+    pair('vendredi', '[vɑ̃.dʁə.di]', 'samedi', '[sam.di]'),
+    pair('mercredi', '[mɛʁ.kʁə.di]', 'promenade', '[pʁɔm.nad]'),
+    pair('le', '[lə]', 'les', '[le]'),
+    pair('ce', '[sə]', 'ces', '[se]'),
+  ],
+  sentences: [
+    'Mercredi et vendredi, je vais chez le médecin.',
+    'Samedi matin, nous faisons une promenade avant d’acheter du pain.',
+    'Demain, ce petit cheval court toute la semaine.',
+  ],
+  listenExercise: [
+    listen(['vendredi', 'samedi', 'mardi'], 1, {
+      kind: 'silent',
+      letters: 'e',
+      ipa: '[sam.di]',
+    }),
+    listen(['demain', 'matin', 'jardin'], 0, {
+      kind: 'sound',
+      letters: 'e',
+      sound: '[ə]',
+      ipa: '[də.mɛ̃]',
+    }),
+    listen(['cheval', 'château', 'chambre'], 0, {
+      kind: 'sound',
+      letters: 'e',
+      sound: '[ə]',
+      ipa: '[ʃə.val]',
+    }),
+    listen(['semaine', 'salade', 'salon'], 0, {
+      kind: 'sound',
+      letters: 'e',
+      sound: '[ə]',
+      ipa: '[sə.mɛn]',
+    }),
+    listen(['mercredi', 'médecin', 'merci'], 1, {
+      kind: 'silent',
+      letters: 'e',
+      ipa: '[med.sɛ̃]',
+    }),
+  ],
+  oddOneOutExercise: [
+    odd(['vendredi', 'mercredi', 'samedi', 'petit'], 2, {
+      kind: 'silent',
+      letters: 'e',
+      ipa: '[sam.di]',
+    }),
+    odd(['samedi', 'acheter', 'promenade', 'demain'], 3, {
+      kind: 'sound',
+      letters: 'e',
+      sound: '[ə]',
+      ipa: '[də.mɛ̃]',
+    }),
+    odd(['le', 'de', 'ce', 'les'], 3, {
+      kind: 'odd',
+      sound: '[e]',
+      other: '[ə]',
+      ipa: '[le]',
+    }),
+    odd(['médecin', 'samedi', 'acheter', 'cheval'], 3, {
+      kind: 'sound',
+      letters: 'e',
+      sound: '[ə]',
+      ipa: '[ʃə.val]',
+    }),
+  ],
+  classifyExercise: [
+    {
+      word: 'vendredi',
+      highlight: { before: 'vendr', focus: 'e', after: 'di' },
+      options: CADUC_OPTIONS,
+      answerIndex: 0,
+      explanation: { kind: 'sound', letters: 'e', sound: '[ə]', ipa: '[vɑ̃.dʁə.di]' },
+    },
+    {
+      word: 'samedi',
+      highlight: { before: 'sam', focus: 'e', after: 'di', silent: true },
+      options: CADUC_OPTIONS,
+      answerIndex: 1,
+      explanation: { kind: 'silent', letters: 'e', ipa: '[sam.di]' },
+    },
+    {
+      word: 'mercredi',
+      highlight: { before: 'mercr', focus: 'e', after: 'di' },
+      options: CADUC_OPTIONS,
+      answerIndex: 0,
+      explanation: { kind: 'sound', letters: 'e', sound: '[ə]', ipa: '[mɛʁ.kʁə.di]' },
+    },
+    {
+      word: 'acheter',
+      highlight: { before: 'ach', focus: 'e', after: 'ter', silent: true },
+      options: CADUC_OPTIONS,
+      answerIndex: 1,
+      explanation: { kind: 'silent', letters: 'e', ipa: '[aʃ.te]' },
+    },
+    {
+      word: 'promenade',
+      highlight: { before: 'prom', focus: 'e', after: 'nade', silent: true },
+      options: CADUC_OPTIONS,
+      answerIndex: 1,
+      explanation: { kind: 'silent', letters: 'e', ipa: '[pʁɔm.nad]' },
+    },
+    {
+      word: 'cheval',
+      highlight: { before: 'ch', focus: 'e', after: 'val' },
+      options: CADUC_OPTIONS,
+      answerIndex: 0,
+      explanation: { kind: 'sound', letters: 'e', sound: '[ə]', ipa: '[ʃə.val]' },
+    },
+  ],
+  classifyHintKey: 'classifyCaducHint',
+};

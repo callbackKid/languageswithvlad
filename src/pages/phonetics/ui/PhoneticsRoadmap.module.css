@@ -326,10 +326,6 @@
   --ring-color: var(--sound-gold);
 }
 
-.stop-ring-6 {
-  --ring-color: var(--sound-pink);
-}
-
 .check-dot {
   position: absolute;
   top: -4px;

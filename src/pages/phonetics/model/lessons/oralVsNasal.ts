@@ -1,0 +1,161 @@
+import { example, listen, odd, pair, soundQuiz } from '../soundExercises';
+import type { PhoneticsLesson } from '../types';
+
+const quizAO = soundQuiz('[a]', '[ɑ̃]', '[o]', '[ɔ̃]');
+const quizOE = soundQuiz('[o]', '[ɔ̃]', '[ɛ]', '[ɛ̃]');
+const quizEA = soundQuiz('[ɛ]', '[ɛ̃]', '[a]', '[ɑ̃]');
+
+export const ORAL_VS_NASAL: PhoneticsLesson = {
+  slug: 'oral-vs-nasal',
+  symbol: 'a/ɑ̃ o/ɔ̃ ɛ/ɛ̃',
+  title: 'Orale ou nasale ? — [a]/[ɑ̃], [o]/[ɔ̃], [ɛ]/[ɛ̃]',
+  eyebrow: 'Voyelles nasales · A1',
+  summary: {
+    sample: 'chat / chant, beau / bon, paix / pain, bas / banc, mot / mon, lait / lin.',
+    en: 'Contrast each French nasal vowel directly with its oral twin: [a] vs [ɑ̃], [o] vs [ɔ̃], and [ɛ] vs [ɛ̃].',
+    ru: 'Сравните каждую французскую носовую гласную напрямую с её ротовой парой: [a] и [ɑ̃], [o] и [ɔ̃], а также [ɛ] и [ɛ̃].',
+    fr: 'Opposez directement chaque voyelle nasale du français à sa jumelle orale — [a] / [ɑ̃], [o] / [ɔ̃] et [ɛ] / [ɛ̃] : chat / chant, beau / bon, paix / pain, bas / banc, mot / mon, lait / lin.',
+    de: 'Stell jeden französischen Nasalvokal direkt seinem oralen Gegenstück gegenüber: [a] vs. [ɑ̃], [o] vs. [ɔ̃] und [ɛ] vs. [ɛ̃].',
+    es: 'Contrasta directamente cada vocal nasal del francés con su pareja oral: [a] frente a [ɑ̃], [o] frente a [ɔ̃] y [ɛ] frente a [ɛ̃].',
+    pt: 'Contraste diretamente cada vogal nasal do francês com o seu par oral: [a] / [ɑ̃], [o] / [ɔ̃] e [ɛ] / [ɛ̃].',
+    it: 'Metti direttamente a confronto ogni vocale nasale del francese con la sua gemella orale: [a] e [ɑ̃], [o] e [ɔ̃], [ɛ] ed [ɛ̃].',
+  },
+  modelWord: 'chat',
+  spellings: ['[a] ≠ [ɑ̃]', '[o] ≠ [ɔ̃]', '[ɛ] ≠ [ɛ̃]'],
+  rules: [
+    {
+      en: 'Every French nasal vowel pairs with an oral vowel. Let air resonate through the nose as well as the mouth:',
+      ru: 'Каждая французская носовая гласная образует пару с ротовой. Дайте воздуху резонировать не только во рту, но и в носу:',
+      fr: 'Chaque voyelle nasale du français forme une paire avec une voyelle orale. Laissez l’air résonner par le nez autant que par la bouche :',
+      de: 'Zu jedem französischen Nasalvokal gehört ein oraler Vokal. Lass die Luft nicht nur durch den Mund, sondern auch durch die Nase mitschwingen:',
+      es: 'Cada vocal nasal del francés forma pareja con una vocal oral. Deja que el aire resuene tanto por la nariz como por la boca:',
+      pt: 'Cada vogal nasal do francês forma par com uma vogal oral. Deixe o ar ressoar tanto pelo nariz como pela boca:',
+      it: 'Ogni vocale nasale del francese fa coppia con una vocale orale. Lascia risuonare l’aria sia dal naso sia dalla bocca:',
+      points: [
+        '[a] → [ɑ̃] — chat [ʃa] ≠ chant [ʃɑ̃], bas [ba] ≠ banc [bɑ̃], pas [pa] ≠ paon [pɑ̃]',
+        '[o] → [ɔ̃] — beau [bo] ≠ bon [bɔ̃], mot [mo] ≠ mon [mɔ̃], dos [do] ≠ don [dɔ̃]',
+        '[ɛ] → [ɛ̃] — paix [pɛ] ≠ pain [pɛ̃], fait [fɛ] ≠ faim [fɛ̃], lait [lɛ] ≠ lin [lɛ̃]',
+      ],
+    },
+    {
+      sample: 'chat [ʃa] ≠ chant [ʃɑ̃], beau [bo] ≠ bon [bɔ̃].',
+      en: 'Never pronounce a hard [n] or [m] at the end of a nasal vowel: the difference is pure nasal resonance.',
+      ru: 'Никогда не произносите согласные [n] или [m] в конце носовой гласной: вся разница — в чистом носовом резонансе.',
+      fr: 'Ne prononcez jamais un [n] ou un [m] articulé à la fin d’une voyelle nasale : la différence vient uniquement de la résonance nasale (chat [ʃa] ≠ chant [ʃɑ̃], beau [bo] ≠ bon [bɔ̃]).',
+      de: 'Sprich am Ende eines Nasalvokals niemals ein deutliches [n] oder [m] mit: Der Unterschied liegt allein in der nasalen Resonanz.',
+      es: 'No pronuncies nunca una [n] o una [m] marcada al final de una vocal nasal: la diferencia está únicamente en la resonancia nasal.',
+      pt: 'Nunca pronuncie um [n] ou um [m] marcado no fim de uma vogal nasal: a diferença está apenas na ressonância nasal.',
+      it: 'Non pronunciare mai una [n] o una [m] marcata alla fine di una vocale nasale: la differenza sta solo nella risonanza nasale.',
+    },
+    {
+      sample: 'paix [pɛ] ≠ pain [pɛ̃], sa [sa] ≠ sans [sɑ̃], seau [so] ≠ son [sɔ̃].',
+      en: 'One nasal sound often changes the word completely — listen for the mouth shape and the nose resonance together.',
+      ru: 'Один носовой звук часто полностью меняет слово — прислушивайтесь одновременно к форме рта и к носовому резонансу.',
+      fr: 'Un seul son nasal change souvent complètement le mot — faites attention à la fois à la forme de la bouche et à la résonance nasale : paix [pɛ] ≠ pain [pɛ̃], sa [sa] ≠ sans [sɑ̃], seau [so] ≠ son [sɔ̃].',
+      de: 'Ein einziger Nasallaut verändert das Wort oft völlig — achte gleichzeitig auf die Mundform und die nasale Resonanz.',
+      es: 'Un solo sonido nasal suele cambiar por completo la palabra — fíjate a la vez en la forma de la boca y en la resonancia nasal.',
+      pt: 'Um único som nasal muda muitas vezes a palavra por completo — repare ao mesmo tempo na forma da boca e na ressonância nasal.',
+      it: 'Un solo suono nasale cambia spesso del tutto la parola — presta attenzione sia alla forma della bocca sia alla risonanza nasale.',
+    },
+  ],
+  examples: [
+    example('ch', 'a', 't', '[ʃa]'),
+    example('ch', 'an', 't', '[ʃɑ̃]'),
+    example('b', 'a', 's', '[ba]'),
+    example('b', 'an', 'c', '[bɑ̃]'),
+    example('b', 'eau', '', '[bo]'),
+    example('b', 'on', '', '[bɔ̃]'),
+    example('m', 'o', 't', '[mo]'),
+    example('m', 'on', '', '[mɔ̃]'),
+    example('p', 'ai', 'x', '[pɛ]'),
+    example('p', 'ain', '', '[pɛ̃]'),
+    example('l', 'ai', 't', '[lɛ]'),
+    example('l', 'in', '', '[lɛ̃]'),
+  ],
+  minimalPairs: [
+    pair('chat', '[ʃa]', 'chant', '[ʃɑ̃]'),
+    pair('bas', '[ba]', 'banc', '[bɑ̃]'),
+    pair('beau', '[bo]', 'bon', '[bɔ̃]'),
+    pair('mot', '[mo]', 'mon', '[mɔ̃]'),
+    pair('paix', '[pɛ]', 'pain', '[pɛ̃]'),
+    pair('lait', '[lɛ]', 'lin', '[lɛ̃]'),
+  ],
+  sentences: [
+    'Le chat écoute un beau chant sur le banc bas.',
+    'Mon beau mot est court, mais il fait bon ici.',
+    'Il mange du pain avec du lait, en paix, vêtu de lin.',
+  ],
+  listenExercise: [
+    listen(['chat', 'chant', 'chaud'], 1, {
+      kind: 'sound',
+      letters: 'an',
+      sound: '[ɑ̃]',
+      ipa: '[ʃɑ̃]',
+    }),
+    listen(['bas', 'banc', 'bon'], 0, {
+      kind: 'sound',
+      letters: 'a',
+      sound: '[a]',
+      ipa: '[ba]',
+    }),
+    listen(['beau', 'bon', 'bol'], 1, {
+      kind: 'sound',
+      letters: 'on',
+      sound: '[ɔ̃]',
+      ipa: '[bɔ̃]',
+    }),
+    listen(['dos', 'don', 'dans'], 1, {
+      kind: 'sound',
+      letters: 'on',
+      sound: '[ɔ̃]',
+      ipa: '[dɔ̃]',
+    }),
+    listen(['paix', 'pain', 'peu'], 0, {
+      kind: 'sound',
+      letters: 'ai',
+      sound: '[ɛ]',
+      ipa: '[pɛ]',
+    }),
+    listen(['lait', 'lit', 'lin'], 2, {
+      kind: 'sound',
+      letters: 'in',
+      sound: '[ɛ̃]',
+      ipa: '[lɛ̃]',
+    }),
+  ],
+  oddOneOutExercise: [
+    odd(['chat', 'bas', 'pas', 'chant'], 3, {
+      kind: 'odd',
+      sound: '[ɑ̃]',
+      other: '[a]',
+      ipa: '[ʃɑ̃]',
+    }),
+    odd(['beau', 'mot', 'bon', 'dos'], 2, {
+      kind: 'odd',
+      sound: '[ɔ̃]',
+      other: '[o]',
+      ipa: '[bɔ̃]',
+    }),
+    odd(['paix', 'lait', 'fait', 'lin'], 3, {
+      kind: 'odd',
+      sound: '[ɛ̃]',
+      other: '[ɛ]',
+      ipa: '[lɛ̃]',
+    }),
+    odd(['banc', 'sans', 'dans', 'bas'], 3, {
+      kind: 'odd',
+      sound: '[a]',
+      other: '[ɑ̃]',
+      ipa: '[ba]',
+    }),
+  ],
+  classifyExercise: [
+    quizAO(example('ch', 'an', 't', '[ʃɑ̃]'), '[ɑ̃]'),
+    quizAO(example('b', 'a', 's', '[ba]'), '[a]'),
+    quizOE(example('d', 'on', '', '[dɔ̃]'), '[ɔ̃]'),
+    quizOE(example('d', 'o', 's', '[do]'), '[o]'),
+    quizEA(example('l', 'in', '', '[lɛ̃]'), '[ɛ̃]'),
+    quizEA(example('p', 'ai', 'x', '[pɛ]'), '[ɛ]'),
+  ],
+  classifyHintKey: 'classifySoundHint',
+};

@@ -49,6 +49,8 @@ export const phoneticsText = defineMessages({
     classifyListenHint:
       'Listen to the recordings and choose the one with the same sound as the highlighted letters.',
     classifySilentHint: 'Decide whether the highlighted final letter is pronounced or silent.',
+    classifyCaducHint:
+      'Decide whether the highlighted e is pronounced [ə] or usually silent in everyday speech.',
     soundChoice: 'Sound {number}',
     pronounced: 'Pronounced',
     silent: 'Silent',
@@ -141,6 +143,8 @@ export const phoneticsText = defineMessages({
     classifyListenHint:
       'Послушайте записи и выберите ту, в которой слышится тот же звук, что и у выделенных букв.',
     classifySilentHint: 'Определите, произносится ли выделенная конечная буква или она немая.',
+    classifyCaducHint:
+      'Определите, произносится ли выделенная буква e как [ə] или обычно не читается в повседневной речи.',
     soundChoice: 'Звук {number}',
     pronounced: 'Произносится',
     silent: 'Немая',
@@ -244,6 +248,8 @@ export const phoneticsText = defineMessages({
     classifyListenHint:
       'Écoutez les enregistrements et choisissez celui qui correspond au son des lettres mises en évidence.',
     classifySilentHint: 'Indiquez si la lettre finale mise en évidence est prononcée ou muette.',
+    classifyCaducHint:
+      'Indiquez si le « e » mis en évidence se prononce [ə] ou reste généralement muet dans la langue courante.',
     soundChoice: 'Son {number}',
     pronounced: 'Prononcée',
     silent: 'Muette',
@@ -339,6 +345,8 @@ export const phoneticsText = defineMessages({
       'Hör dir die Aufnahmen an und wähle diejenige aus, die zum Laut der markierten Buchstaben passt.',
     classifySilentHint:
       'Entscheide, ob der markierte Endbuchstabe ausgesprochen wird oder stumm ist.',
+    classifyCaducHint:
+      'Entscheide, ob das markierte e als [ə] ausgesprochen wird oder in der Alltagssprache meist stumm bleibt.',
     soundChoice: 'Laut {number}',
     pronounced: 'Ausgesprochen',
     silent: 'Stumm',
@@ -431,6 +439,8 @@ export const phoneticsText = defineMessages({
     classifyListenHint:
       'Escucha las grabaciones y elige la que tiene el mismo sonido que las letras resaltadas.',
     classifySilentHint: 'Decide si la letra final resaltada se pronuncia o es muda.',
+    classifyCaducHint:
+      'Decide si la e resaltada se pronuncia [ə] o suele ser muda en el habla cotidiana.',
     soundChoice: 'Sonido {number}',
     pronounced: 'Pronunciada',
     silent: 'Muda',
@@ -522,6 +532,8 @@ export const phoneticsText = defineMessages({
     classifyListenHint:
       'Ouça as gravações e escolha a que tem o mesmo som que as letras destacadas.',
     classifySilentHint: 'Decida se a letra final destacada é pronunciada ou muda.',
+    classifyCaducHint:
+      'Decida se o e destacado se pronuncia [ə] ou costuma ser mudo na fala do dia a dia.',
     soundChoice: 'Som {number}',
     pronounced: 'Pronunciada',
     silent: 'Muda',
@@ -613,6 +625,8 @@ export const phoneticsText = defineMessages({
     classifyListenHint:
       'Ascolta le registrazioni e scegli quella con lo stesso suono delle lettere evidenziate.',
     classifySilentHint: 'Decidi se la lettera finale evidenziata è pronunciata o muta.',
+    classifyCaducHint:
+      'Decidi se la e evidenziata si pronuncia [ə] o di solito è muta nel parlato di tutti i giorni.',
     soundChoice: 'Suono {number}',
     pronounced: 'Pronunciata',
     silent: 'Muta',

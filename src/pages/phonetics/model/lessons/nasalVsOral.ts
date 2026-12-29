@@ -6,7 +6,7 @@ const classify = soundQuiz('[ɔ̃]', '[ɔ]', '[ɛ̃]', '[y]');
 export const NASAL_VS_ORAL: PhoneticsLesson = {
   slug: 'nasal-vs-oral',
   symbol: '[ɔ̃] [ɔ]',
-  title: 'Nasale ou orale ? — bon / bonne, un / une',
+  title: 'Masculin / féminin — bon / bonne, un / une',
   eyebrow: 'Grammaire & sons · A1',
   summary: {
     sample: 'un / une, bon / bonne, brun / brune, voisin / voisine.',

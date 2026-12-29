@@ -63,7 +63,6 @@ const RING_CLASSES = [
   styles['stop-ring-3'],
   styles['stop-ring-4'],
   styles['stop-ring-5'],
-  styles['stop-ring-6'],
 ] as const;
 
 const buildRoadStops = (): RoadStop[] => {
@@ -268,7 +267,7 @@ const PhoneticsRoadmap: FC = () => {
                       </div>
                       <div className={styles['stop-body']}>
                         <strong className={styles['stop-title']}>{t('roadmapFinish')}</strong>
-                        <span className={styles['stop-meta']}>A0 → A1–A2</span>
+                        <span className={styles['stop-meta']}>A0 → A1</span>
                       </div>
                     </div>
                   );

@@ -85,5 +85,5 @@ export type PhoneticsLesson = {
   listenExercise: readonly ListenQuestion[];
   oddOneOutExercise: readonly OddOneOutQuestion[];
   classifyExercise: readonly ClassifyQuestion[];
-  classifyHintKey: 'classifySoundHint' | 'classifySilentHint' | 'silentHint';
+  classifyHintKey: 'classifySoundHint' | 'classifySilentHint' | 'classifyCaducHint' | 'silentHint';
 };
