@@ -145,6 +145,15 @@ export const ALPHABET: PhoneticsLesson = {
       it: 'Attenzione ai nomi di lettere insidiosi:',
       points: [
         {
+          en: 'A is [a] (like “a” in “car”, not “ay”)',
+          ru: 'A — [a] (как русское «а», а не английское «эй»)',
+          fr: 'A se dit [a] (comme dans « ami »)',
+          de: 'A heißt [a] (wie das deutsche „A“, nicht wie im Englischen)',
+          es: 'La A es [a] (como la «a» en español, no como en inglés)',
+          pt: 'A diz-se [a] (como o «a» aberto em português, não como em inglês)',
+          it: 'A si pronuncia [a] (come la «a» italiana, non come in inglese)',
+        },
+        {
           en: 'G is [ʒe] and J is [ʒi]',
           ru: 'G — [ʒe], а J — [ʒi]',
           fr: 'G se dit [ʒe] et J [ʒi]',
