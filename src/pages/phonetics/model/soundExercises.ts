@@ -12,10 +12,11 @@ export const example = (
   before: string,
   focus: string,
   after: string,
-  ipa: string
+  ipa: string,
+  all = false
 ): PhoneticsExample => ({
   word: before + focus + after,
-  highlight: { before, focus, after },
+  highlight: { before, focus, after, ...(all ? { all: true } : {}) },
   ipa,
 });
 

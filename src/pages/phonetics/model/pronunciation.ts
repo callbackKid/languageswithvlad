@@ -13,6 +13,8 @@ type SoundRecording = {
 // French audio recordings for sound-classification choices. Pure vowels use single-sound words;
 // consonants and position-bound vowels use short reference words absent from the quiz prompts.
 const SOUND_RECORDINGS: Readonly<Record<string, SoundRecording>> = {
+  '[a]': { audio: 'A' },
+  '[ɑ̃]': { audio: 'vent', revealWord: 'vent' },
   '[u]': { audio: 'où' },
   '[o]': { audio: 'eau' },
   '[y]': { audio: 'u' },

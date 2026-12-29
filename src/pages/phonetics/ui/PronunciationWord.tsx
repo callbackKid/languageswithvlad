@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, Fragment } from 'react';
 
 import { colouredSounds } from '../model/soundColours';
 import type { WordHighlight } from '../model/types';
@@ -11,20 +11,33 @@ type PronunciationWordProps = {
   showColours: boolean;
 };
 
+const renderHighlighted = (word: string, highlight: WordHighlight) => {
+  const focusClass = highlight.silent ? styles['letter-silent'] : styles['letter-focus'];
+
+  if (highlight.all && highlight.focus) {
+    const segments = word.split(highlight.focus);
+
+    return segments.map((segment, index) => (
+      <Fragment key={index}>
+        {index > 0 && <span className={focusClass}>{highlight.focus}</span>}
+        {segment}
+      </Fragment>
+    ));
+  }
+
+  return (
+    <>
+      {highlight.before}
+      <span className={focusClass}>{highlight.focus}</span>
+      {highlight.after}
+    </>
+  );
+};
+
 const PronunciationWord: FC<PronunciationWordProps> = ({ word, ipa, highlight, showColours }) => {
   const parts = showColours ? colouredSounds(word, ipa, highlight) : null;
 
-  const plainWord = highlight ? (
-    <>
-      {highlight.before}
-      <span className={highlight.silent ? styles['letter-silent'] : styles['letter-focus']}>
-        {highlight.focus}
-      </span>
-      {highlight.after}
-    </>
-  ) : (
-    word
-  );
+  const plainWord = highlight ? renderHighlighted(word, highlight) : word;
 
   return (
     <div className={styles['example-word']}>

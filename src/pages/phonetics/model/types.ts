@@ -21,6 +21,8 @@ export type WordHighlight = {
   before: string;
   focus: string;
   after: string;
+  // Highlight every occurrence of focus in the word, not only the first match.
+  all?: boolean;
   // Silent letters get a muted/dashed highlight instead of the accented sound highlight.
   silent?: boolean;
 };

@@ -6,6 +6,7 @@ import { LETTER_C } from './letterC';
 import { LETTER_G } from './letterG';
 import { SHORT_WORDS } from './shortWords';
 import { SILENT_H } from './silentH';
+import { SOUND_A } from './soundA';
 import { S_Z } from './sZ';
 import type { ClassifyOption, PhoneticsLesson } from './types';
 
@@ -23,6 +24,7 @@ const SILENT_OPTIONS: readonly ClassifyOption[] = [
 
 export const FRENCH_PHONETICS: readonly PhoneticsLesson[] = [
   ALPHABET,
+  SOUND_A,
   {
     slug: 'ou',
     symbol: '[u]',

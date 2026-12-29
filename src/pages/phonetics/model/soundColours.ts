@@ -44,6 +44,43 @@ const silent = (letters: string): Spelling => [letters, ''];
 // Only mark the sounds being taught and silent letters. Keep the remaining consonants neutral.
 // Each entry follows the spoken order, including the liaison in les hôtels.
 const SPELLINGS: Readonly<Record<string, readonly Spelling[]>> = {
+  la: [sound('a', 'a')],
+  là: [sound('à', 'a')],
+  ma: [sound('a', 'a')],
+  ta: [sound('a', 'a')],
+  sa: [sound('s', 's'), sound('a', 'a')],
+  pas: [sound('a', 'a'), silent('s')],
+  chat: [sound('a', 'a'), silent('t')],
+  rat: [sound('a', 'a'), silent('t')],
+  bras: [sound('a', 'a'), silent('s')],
+  lac: [sound('a', 'a'), sound('c', 'k')],
+  bal: [sound('a', 'a')],
+  bar: [sound('a', 'a')],
+  parc: [sound('a', 'a'), sound('c', 'k')],
+  papa: [sound('a', 'a'), sound('a', 'a')],
+  ami: [sound('a', 'a'), sound('i', 'i')],
+  dame: [sound('a', 'a'), silent('e')],
+  table: [sound('a', 'a'), silent('e')],
+  tasse: [sound('a', 'a'), sound('ss', 's'), silent('e')],
+  salle: [sound('s', 's'), sound('a', 'a'), silent('e')],
+  balle: [sound('a', 'a'), silent('e')],
+  carte: [sound('c', 'k'), sound('a', 'a'), silent('e')],
+  tarte: [sound('a', 'a'), silent('e')],
+  plage: [sound('a', 'a'), sound('g', 'ʒ'), silent('e')],
+  vache: [sound('a', 'a'), silent('e')],
+  sofa: [sound('s', 's'), sound('o', 'ɔ'), sound('a', 'a')],
+  taxi: [sound('a', 'a'), sound('i', 'i')],
+  mardi: [sound('a', 'a'), sound('i', 'i')],
+  déjà: [sound('é', 'e'), sound('j', 'ʒ'), sound('à', 'a')],
+  madame: [sound('a', 'a'), sound('a', 'a'), silent('e')],
+  salade: [sound('s', 's'), sound('a', 'a'), sound('a', 'a'), silent('e')],
+  banane: [sound('a', 'a'), sound('a', 'a'), silent('e')],
+  tomate: [sound('o', 'ɔ'), sound('a', 'a'), silent('e')],
+  malade: [sound('a', 'a'), sound('a', 'a'), silent('e')],
+  pyjama: [sound('y', 'i'), sound('j', 'ʒ'), sound('a', 'a'), sound('a', 'a')],
+  caméra: [sound('c', 'k'), sound('a', 'a'), sound('é', 'e'), sound('a', 'a')],
+  chocolat: [sound('o', 'ɔ'), sound('c', 'k'), sound('o', 'ɔ'), sound('a', 'a'), silent('t')],
+  sec: [sound('s', 's'), sound('e', 'ɛ'), sound('c', 'k')],
   bonjour: [sound('on', 'ɔ̃'), sound('j', 'ʒ'), sound('ou', 'u')],
   vous: [sound('ou', 'u'), silent('s')],
   beaucoup: [sound('eau', 'o'), sound('ou', 'u'), silent('p')],
@@ -315,8 +352,9 @@ const splitSounds = (
 
     const focused =
       focus !== undefined &&
-      start >= focus.before.length &&
-      start < focus.before.length + focus.focus.length;
+      (focus.all
+        ? letters === focus.focus
+        : start >= focus.before.length && start < focus.before.length + focus.focus.length);
     parts.push({ text: token, colour: COLOURS[sound], sound, focused });
     offset = start + token.length;
   }

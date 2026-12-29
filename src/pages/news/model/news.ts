@@ -54,6 +54,24 @@ export const NEWS: NewsDay[] = [
         kind: 'new',
         languages: ['fr'],
         text: {
+          en: 'Phonetics now includes a beginner A [a] lesson right after the alphabet: 40 simple everyday words with audio and IPA, minimal pairs, four starter sentences and three built-in exercises.',
+          ru: 'В разделе «Фонетика» сразу после алфавита появился урок по звуку A [a] для начинающих: 40 простых повседневных слов с озвучкой и транскрипцией МФА, минимальные пары, четыре первых предложения и три встроенных упражнения.',
+          fr: 'La rubrique « Phonétique » propose désormais une leçon pour débutants sur le son A [a] juste après l’alphabet : 40 mots simples du quotidien avec audio et transcription API, des paires minimales, quatre phrases pour commencer et trois exercices intégrés.',
+          de: 'Im Bereich „Aussprache“ gibt es jetzt direkt nach dem Alphabet eine Anfängerlektion zum Laut A [a]: 40 einfache Alltagswörter mit Audio und IPA-Lautschrift, Minimalpaare, vier Einstiegssätze und drei integrierte Übungen.',
+          es: '«Fonética» incluye ahora una lección para principiantes sobre el sonido A [a] justo después del alfabeto: 40 palabras cotidianas sencillas con audio y transcripción AFI, pares mínimos, cuatro frases para empezar y tres ejercicios integrados.',
+          pt: '«Fonética» inclui agora uma lição para principiantes sobre o som A [a] logo a seguir ao alfabeto: 40 palavras simples do dia a dia com áudio e transcrição AFI, pares mínimos, quatro frases para começar e três exercícios integrados.',
+          it: '«Fonetica» ora include una lezione per principianti sul suono A [a] subito dopo l’alfabeto: 40 parole semplici di tutti i giorni con audio e trascrizione IPA, coppie minime, quattro frasi per iniziare e tre esercizi integrati.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-28',
+    items: [
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
           en: 'Phonetics now starts with the French alphabet: listen to all 26 letters individually or straight through, review vowels and accents, compare tricky pairs like G/J and U/W, and practise with three built-in exercises.',
           ru: 'Раздел «Фонетика» теперь начинается с французского алфавита: послушайте все 26 букв по отдельности или подряд, повторите гласные и диакритические знаки, сравните коварные пары вроде G/J и U/W и потренируйтесь с помощью трёх встроенных упражнений.',
           fr: 'La rubrique « Phonétique » commence désormais par l’alphabet français : écoutez les 26 lettres une par une ou d’affilée, revoyez les voyelles et les accents, comparez des paires piégeuses comme G/J et U/W et entraînez-vous avec trois exercices intégrés.',
