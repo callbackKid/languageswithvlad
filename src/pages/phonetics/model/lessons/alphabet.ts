@@ -1,4 +1,4 @@
-import { FRENCH_ALPHABET_SPOKEN } from '../alphabetSpoken';
+import { type FrenchAlphabetLetter, FRENCH_ALPHABET_SPOKEN } from '../alphabetSpoken';
 import { listen, odd } from '../soundExercises';
 import type {
   AlphabetLetter,
@@ -10,46 +10,45 @@ import type {
 } from '../types';
 
 const letterEntry = (
-  letter: string,
+  letter: FrenchAlphabetLetter,
   ipa: string,
-  spoken: string,
   example: string,
   vowel = false
 ): AlphabetLetter => ({
   letter,
   ipa,
-  spoken,
+  spoken: FRENCH_ALPHABET_SPOKEN[letter],
   example,
   ...(vowel ? { vowel: true } : {}),
 });
 
 const ALPHABET_LETTERS: readonly AlphabetLetter[] = [
-  letterEntry('A', '[a]', 'A', 'ami', true),
-  letterEntry('B', '[be]', 'bé', 'bonjour'),
-  letterEntry('C', '[se]', 'cé', 'café'),
-  letterEntry('D', '[de]', 'dé', 'deux'),
-  letterEntry('E', '[ə]', 'euh', 'école', true),
-  letterEntry('F', '[ɛf]', 'effe', 'fleur'),
-  letterEntry('G', '[ʒe]', 'gé', 'gare'),
-  letterEntry('H', '[aʃ]', 'hache', 'hôtel'),
-  letterEntry('I', '[i]', 'i', 'île', true),
-  letterEntry('J', '[ʒi]', 'ji', 'jour'),
-  letterEntry('K', '[ka]', 'ka', 'kilo'),
-  letterEntry('L', '[ɛl]', 'elle', 'lune'),
-  letterEntry('M', '[ɛm]', 'emme', 'maison'),
-  letterEntry('N', '[ɛn]', 'enne', 'nez'),
-  letterEntry('O', '[o]', 'eau', 'orange', true),
-  letterEntry('P', '[pe]', 'pé', 'pain'),
-  letterEntry('Q', '[ky]', 'ku', 'quatre'),
-  letterEntry('R', '[ɛʁ]', 'erre', 'rouge'),
-  letterEntry('S', '[ɛs]', 'esse', 'soleil'),
-  letterEntry('T', '[te]', 'té', 'table'),
-  letterEntry('U', '[y]', 'u', 'usine', true),
-  letterEntry('V', '[ve]', 'vé', 'voiture'),
-  letterEntry('W', '[du.blə.ve]', 'double vé', 'wagon'),
-  letterEntry('X', '[iks]', 'ixe', 'xylophone'),
-  letterEntry('Y', '[i.ɡʁɛk]', 'i grec', 'yaourt', true),
-  letterEntry('Z', '[zɛd]', 'zède', 'zéro'),
+  letterEntry('A', '[a]', 'ami', true),
+  letterEntry('B', '[be]', 'bonjour'),
+  letterEntry('C', '[se]', 'café'),
+  letterEntry('D', '[de]', 'deux'),
+  letterEntry('E', '[ə]', 'école', true),
+  letterEntry('F', '[ɛf]', 'fleur'),
+  letterEntry('G', '[ʒe]', 'gare'),
+  letterEntry('H', '[aʃ]', 'hôtel'),
+  letterEntry('I', '[i]', 'île', true),
+  letterEntry('J', '[ʒi]', 'jour'),
+  letterEntry('K', '[ka]', 'kilo'),
+  letterEntry('L', '[ɛl]', 'lune'),
+  letterEntry('M', '[ɛm]', 'maison'),
+  letterEntry('N', '[ɛn]', 'nez'),
+  letterEntry('O', '[o]', 'orange', true),
+  letterEntry('P', '[pe]', 'pain'),
+  letterEntry('Q', '[ky]', 'quatre'),
+  letterEntry('R', '[ɛʁ]', 'rouge'),
+  letterEntry('S', '[ɛs]', 'soleil'),
+  letterEntry('T', '[te]', 'table'),
+  letterEntry('U', '[y]', 'usine', true),
+  letterEntry('V', '[ve]', 'voiture'),
+  letterEntry('W', '[du.blə.ve]', 'wagon'),
+  letterEntry('X', '[iks]', 'xylophone'),
+  letterEntry('Y', '[i.ɡʁɛk]', 'yaourt', true),
+  letterEntry('Z', '[zɛd]', 'zéro'),
 ];
 
 const ALPHABET_AUDIO = ALPHABET_LETTERS.map((entry) => entry.spoken).join(', ') + '.';
@@ -57,14 +56,14 @@ const ALPHABET_AUDIO = ALPHABET_LETTERS.map((entry) => entry.spoken).join(', ') 
 const letterSound = (ipa: string): Pronunciation => ({ kind: 'letter', ipa });
 
 const letterPair = (
-  first: string,
+  first: FrenchAlphabetLetter,
   firstIpa: string,
-  second: string,
+  second: FrenchAlphabetLetter,
   secondIpa: string
 ): MinimalPair => ({
   first: { word: first, ipa: firstIpa },
   second: { word: second, ipa: secondIpa },
-  comparison: `${FRENCH_ALPHABET_SPOKEN[first] ?? first}. ${FRENCH_ALPHABET_SPOKEN[second] ?? second}.`,
+  comparison: `${FRENCH_ALPHABET_SPOKEN[first]}. ${FRENCH_ALPHABET_SPOKEN[second]}.`,
 });
 
 const letterClassify = (

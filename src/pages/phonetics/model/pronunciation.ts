@@ -1,7 +1,7 @@
 import { type UiLanguage, translator } from '@/shared/i18n';
 
 import { phoneticsText } from '../i18n/phonetics';
-import { FRENCH_ALPHABET_SPOKEN } from './alphabetSpoken';
+import { FRENCH_ALPHABET_SPOKEN, spokenAlphabetLetter } from './alphabetSpoken';
 import type { Pronunciation } from './types';
 
 type SoundRecording = {
@@ -13,13 +13,13 @@ type SoundRecording = {
 // French audio recordings for sound-classification choices. Pure vowels use single-sound words;
 // consonants and position-bound vowels use short reference words absent from the quiz prompts.
 const SOUND_RECORDINGS: Readonly<Record<string, SoundRecording>> = {
-  '[a]': { audio: 'A' },
+  '[a]': { audio: FRENCH_ALPHABET_SPOKEN.A },
   '[ɑ̃]': { audio: 'vent', revealWord: 'vent' },
   '[ɔ̃]': { audio: 'pont', revealWord: 'pont' },
   '[ɔ]': { audio: 'bol', revealWord: 'bol' },
   '[u]': { audio: 'où' },
   '[o]': { audio: 'eau' },
-  '[y]': { audio: 'u' },
+  '[y]': { audio: FRENCH_ALPHABET_SPOKEN.U },
   '[wa]': { audio: 'oie' },
   '[ø]': { audio: 'eux' },
   '[œ]': { audio: 'fleur', revealWord: 'fleur' },
@@ -33,18 +33,18 @@ const SOUND_RECORDINGS: Readonly<Record<string, SoundRecording>> = {
   '[ɡ]': { audio: 'gare', revealWord: 'gare' },
   '[ʒ]': { audio: 'jupe', revealWord: 'jupe' },
   '[k]': { audio: 'kilo', revealWord: 'kilo' },
-  '[be]': { audio: 'bé' },
-  '[se]': { audio: 'cé' },
-  '[ʒe]': { audio: 'gé' },
-  '[ʒi]': { audio: 'ji' },
-  '[aʃ]': { audio: 'hache' },
-  '[i]': { audio: 'i' },
-  '[i.ɡʁɛk]': { audio: 'i grec' },
-  '[ka]': { audio: 'ka' },
-  '[ky]': { audio: 'ku' },
-  '[du.blə.ve]': { audio: 'double vé' },
-  '[ve]': { audio: 'vé' },
-  '[zɛd]': { audio: 'zède' },
+  '[be]': { audio: FRENCH_ALPHABET_SPOKEN.B },
+  '[se]': { audio: FRENCH_ALPHABET_SPOKEN.C },
+  '[ʒe]': { audio: FRENCH_ALPHABET_SPOKEN.G },
+  '[ʒi]': { audio: FRENCH_ALPHABET_SPOKEN.J },
+  '[aʃ]': { audio: FRENCH_ALPHABET_SPOKEN.H },
+  '[i]': { audio: FRENCH_ALPHABET_SPOKEN.I },
+  '[i.ɡʁɛk]': { audio: FRENCH_ALPHABET_SPOKEN.Y },
+  '[ka]': { audio: FRENCH_ALPHABET_SPOKEN.K },
+  '[ky]': { audio: FRENCH_ALPHABET_SPOKEN.Q },
+  '[du.blə.ve]': { audio: FRENCH_ALPHABET_SPOKEN.W },
+  '[ve]': { audio: FRENCH_ALPHABET_SPOKEN.V },
+  '[zɛd]': { audio: FRENCH_ALPHABET_SPOKEN.Z },
 };
 
 export const soundRecording = (sound: string): SoundRecording | undefined =>
@@ -52,7 +52,7 @@ export const soundRecording = (sound: string): SoundRecording | undefined =>
 
 // A lead-in keeps the initial consonant audible when playback clips the start of a short word.
 export const spokenExample = (word: string) => {
-  const spokenLetter = FRENCH_ALPHABET_SPOKEN[word];
+  const spokenLetter = spokenAlphabetLetter(word);
 
   if (spokenLetter) {
     return spokenLetter;
