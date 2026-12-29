@@ -8,7 +8,7 @@
   border-radius: 14px;
   background: var(--surface);
   padding: clamp(16px, 3vw, 22px);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .hero-main {
@@ -111,45 +111,271 @@
   transition: width 0.25s ease;
 }
 
-.stages {
-  display: grid;
-  gap: 16px;
+/* Serpentine winding roadmap */
+.road {
+  --cols: 4;
+  --node-top: 26px;
+  --node-size: 62px;
+  --track-y: calc(var(--node-top) + var(--node-size) / 2);
+  --track-h: 12px;
+  --turn-w: 44px;
+
   margin-bottom: 24px;
 }
 
-.stage {
+.row {
+  position: relative;
+  display: flex;
+  padding: 0 var(--turn-w) 28px;
+}
+
+.row-reverse {
+  flex-direction: row-reverse;
+}
+
+.row-last {
+  padding-bottom: 8px;
+}
+
+.track {
+  position: absolute;
+  top: calc(var(--track-y) - var(--track-h) / 2);
+  height: var(--track-h);
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--margin);
+  transform: translateY(-50%);
+}
+
+.turn-right,
+.turn-left {
+  position: absolute;
+  top: calc(var(--track-y) - var(--track-h) / 2);
+  height: calc(100% + var(--track-h));
+  width: var(--turn-w);
+  box-sizing: border-box;
+  border: var(--track-h) solid var(--soft);
+  pointer-events: none;
+}
+
+.turn-right {
+  right: 0;
+  border-left: none;
+  border-radius: 0 999px 999px 0;
+}
+
+.turn-left {
+  left: 0;
+  border-right: none;
+  border-radius: 999px 0 0 999px;
+}
+
+.turn-dash-right,
+.turn-dash-left {
+  position: absolute;
+  top: calc(var(--track-y) - 1px);
+  height: calc(100% + 2px);
+  width: calc(var(--turn-w) - var(--track-h) / 2 + 1px);
+  box-sizing: border-box;
+  border: 2px dashed var(--margin);
+  pointer-events: none;
+}
+
+.turn-dash-right {
+  right: calc(var(--track-h) / 2 - 1px);
+  border-left: none;
+  border-radius: 0 999px 999px 0;
+}
+
+.turn-dash-left {
+  left: calc(var(--track-h) / 2 - 1px);
+  border-right: none;
+  border-radius: 999px 0 0 999px;
+}
+
+.stop {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 calc(100% / var(--cols));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: 8px;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.stop-arrow {
+  position: absolute;
+  top: calc(var(--track-y) - 8px);
+  right: -8px;
+  width: 16px;
+  height: 16px;
   display: grid;
-  gap: 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.row-reverse .stop-arrow {
+  right: auto;
+  left: -8px;
+}
+
+.stop-top {
+  height: var(--node-top);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding-bottom: 4px;
+  box-sizing: border-box;
+}
+
+.circle {
+  position: relative;
+  width: var(--node-size);
+  height: var(--node-size);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 4px solid var(--ring-color, var(--accent));
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  box-sizing: border-box;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.stop:hover .circle,
+.stop:focus-visible .circle {
+  transform: scale(1.06);
+  background: var(--soft);
+}
+
+.circle-next {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 4px var(--soft);
+}
+
+.stop:hover .circle-next,
+.stop:focus-visible .circle-next {
+  background: var(--accent-hover);
+}
+
+.circle-mastered {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.circle-finish {
+  border-color: var(--line);
   background: var(--surface);
-  padding: clamp(14px, 2.5vw, 20px);
-  min-width: 0;
+  color: var(--muted);
 }
 
-.stage-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+.circle-finish-done {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
 }
 
-.stage-title-group {
-  display: flex;
+.stop-ring-0 {
+  --ring-color: var(--sound-green);
+}
+
+.stop-ring-1 {
+  --ring-color: var(--sound-teal);
+}
+
+.stop-ring-2 {
+  --ring-color: var(--accent);
+}
+
+.stop-ring-3 {
+  --ring-color: var(--sound-indigo);
+}
+
+.stop-ring-4 {
+  --ring-color: var(--sound-violet);
+}
+
+.stop-ring-5 {
+  --ring-color: var(--sound-gold);
+}
+
+.stop-ring-6 {
+  --ring-color: var(--sound-pink);
+}
+
+.check-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--ok);
+  color: var(--on-accent);
+  border: 2px solid var(--bg);
+  box-sizing: border-box;
+}
+
+.stop-body {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  margin-top: 8px;
+  max-width: 196px;
+}
+
+.stop-title {
+  font: 600 15px / 1.25 var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.stop-meta {
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .stage-pill {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--accent-text);
   background: var(--soft);
   border-radius: 999px;
-  padding: 2px 10px;
+  padding: 2px 8px;
   white-space: nowrap;
 }
 
@@ -164,109 +390,6 @@
   white-space: nowrap;
 }
 
-.stage-title {
-  margin: 0;
-  font-size: clamp(17px, 2.2vw, 20px);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.stage-progress {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.stage-meter {
-  width: 72px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--soft);
-  overflow: hidden;
-}
-
-.stage-meta {
-  display: grid;
-  gap: 6px;
-}
-
-.stage-goal {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text);
-  line-height: 1.45;
-}
-
-.grammar-focus {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.grammar-focus strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr));
-  gap: 10px;
-}
-
-.card {
-  display: grid;
-  gap: 6px;
-  align-content: start;
-  border: 1px solid var(--line);
-  border-inline-start: 4px solid var(--accent);
-  border-radius: 12px;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 13px 15px;
-  text-decoration: none;
-  min-width: 0;
-}
-
-.card:hover {
-  background: var(--soft);
-}
-
-.card-next {
-  border-color: var(--accent);
-}
-
-.card-mastered {
-  border-inline-start-color: var(--ok);
-}
-
-.card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.card-badges {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-text);
-}
-
 .symbol {
   font-family: var(--sans);
   font-size: 12px;
@@ -274,7 +397,7 @@
   color: var(--accent-text);
   background: var(--soft);
   border-radius: 6px;
-  padding: 2px 7px;
+  padding: 1px 6px;
   white-space: nowrap;
 }
 
@@ -288,60 +411,92 @@
   white-space: nowrap;
 }
 
-.badge-mastered {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ok);
-  background: var(--ok-soft);
-  border-radius: 999px;
-  padding: 2px 8px;
-  white-space: nowrap;
-}
-
 .badge-progress {
   font-size: 11px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--accent-text);
   background: var(--soft);
   border-radius: 999px;
-  padding: 2px 8px;
+  padding: 2px 7px;
   white-space: nowrap;
 }
 
-.card-title {
+/* Compact stage & related practice reference below the road */
+.overview {
+  margin-bottom: 24px;
+}
+
+.overview-list {
+  list-style: none;
   margin: 0;
-  font: 600 clamp(17px, 2vw, 20px) / 1.24 var(--serif);
-  color: var(--ink);
+  padding: 0;
+  display: grid;
+  gap: 8px;
 }
 
-.card-summary {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
+.overview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 10px 14px;
 }
 
-.card-foot {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 2px;
+.overview-info {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
 }
 
-.related {
+.overview-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding-top: 4px;
-  border-top: 1px solid var(--line);
 }
 
-.related-label {
+.overview-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.overview-count {
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
+}
+
+.overview-goal {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.overview-focus {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.overview-focus strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.related-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 .related-link {
@@ -368,13 +523,44 @@
     grid-template-columns: 1fr;
   }
 
-  .stage-meter {
-    width: 56px;
+  .road {
+    --cols: 2;
+    --node-top: 24px;
+    --node-size: 52px;
+    --track-h: 10px;
+    --turn-w: 24px;
+  }
+
+  .row {
+    padding-bottom: 24px;
+  }
+
+  .circle {
+    font-size: 18px;
+    border-width: 3px;
+  }
+
+  .stop {
+    padding-inline: 4px;
+  }
+
+  .stop-body {
+    max-width: 148px;
+  }
+
+  .stop-title {
+    font-size: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .meter-fill {
+  .meter-fill,
+  .circle {
     transition: none;
+  }
+
+  .stop:hover .circle,
+  .stop:focus-visible .circle {
+    transform: none;
   }
 }

@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUpRight, BookOpen, CheckCircle2 } from 'lucide-react';
-import type { FC } from 'react';
+import { ArrowRight, Check, CheckCircle2, ChevronLeft, ChevronRight, Flag } from 'lucide-react';
+import { type CSSProperties, type FC, useSyncExternalStore } from 'react';
 
 import { PHONETICS_PATH, useTranslationLanguage } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
@@ -13,6 +13,8 @@ import {
   usePhoneticsProgress,
 } from '../model/progress';
 import {
+  type PhoneticsLessonCard,
+  type PhoneticsStage,
   PHONETICS_CARDS,
   PHONETICS_STAGES,
   findNextUnmastered,
@@ -20,18 +22,127 @@ import {
 } from '../model/stages';
 import styles from './PhoneticsRoadmap.module.css';
 import RuleText from './RuleText';
+import StageOverview from './StageOverview';
+
+const PHONE_MEDIA = '(max-width: 760px)';
+const DESKTOP_COLUMNS = 4;
+const PHONE_COLUMNS = 2;
+
+const subscribeNarrow = (listener: () => void) => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return () => {};
+  }
+
+  const query = window.matchMedia(PHONE_MEDIA);
+  query.addEventListener('change', listener);
+
+  return () => query.removeEventListener('change', listener);
+};
+
+const getIsNarrow = (): boolean =>
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia(PHONE_MEDIA).matches
+    : false;
+
+const useIsNarrow = (): boolean => useSyncExternalStore(subscribeNarrow, getIsNarrow, () => false);
+
+type RoadStop =
+  | {
+      kind: 'lesson';
+      step: number;
+      lesson: PhoneticsLessonCard;
+      stage: PhoneticsStage;
+      isStageStart: boolean;
+    }
+  | { kind: 'finish' };
+
+const RING_CLASSES = [
+  styles['stop-ring-0'],
+  styles['stop-ring-1'],
+  styles['stop-ring-2'],
+  styles['stop-ring-3'],
+  styles['stop-ring-4'],
+  styles['stop-ring-5'],
+  styles['stop-ring-6'],
+] as const;
+
+const buildRoadStops = (): RoadStop[] => {
+  const stops: RoadStop[] = [];
+  let step = 0;
+
+  for (const stage of PHONETICS_STAGES) {
+    stage.lessons.forEach((lesson, lessonIndex) => {
+      step += 1;
+      stops.push({
+        kind: 'lesson',
+        step,
+        lesson,
+        stage,
+        isStageStart: lessonIndex === 0,
+      });
+    });
+  }
+
+  stops.push({ kind: 'finish' });
+
+  return stops;
+};
+
+const ALL_STOPS = buildRoadStops();
+
+const chunkRows = (stops: readonly RoadStop[], columns: number): RoadStop[][] => {
+  const rows: RoadStop[][] = [];
+
+  for (let start = 0; start < stops.length; start += columns) {
+    rows.push(stops.slice(start, start + columns));
+  }
+
+  return rows;
+};
+
+const trackStyle = (
+  rowIndex: number,
+  rowCount: number,
+  itemCount: number,
+  columns: number
+): CSSProperties => {
+  const isFirst = rowIndex === 0;
+  const isLast = rowIndex === rowCount - 1;
+  const isReverse = rowIndex % 2 === 1;
+  const edge = 'var(--turn-w)';
+  const firstCenter = `calc(var(--turn-w) + (100% - 2 * var(--turn-w)) / ${columns * 2})`;
+  const stopCenter = `calc(var(--turn-w) + (100% - 2 * var(--turn-w)) * ${columns - itemCount + 0.5} / ${columns})`;
+
+  if (isFirst && isLast) {
+    return { left: firstCenter, right: stopCenter };
+  }
+
+  if (isFirst) {
+    return { left: firstCenter, right: edge };
+  }
+
+  if (isLast) {
+    return isReverse ? { left: stopCenter, right: edge } : { left: edge, right: stopCenter };
+  }
+
+  return { left: edge, right: edge };
+};
 
 const PhoneticsRoadmap: FC = () => {
   const { t } = useTranslation(phoneticsText);
   const language = useTranslationLanguage()('fr');
   const progress = usePhoneticsProgress();
+  const isNarrow = useIsNarrow();
 
+  const columns = isNarrow ? PHONE_COLUMNS : DESKTOP_COLUMNS;
+  const rows = chunkRows(ALL_STOPS, columns);
   const totalLessons = PHONETICS_CARDS.length;
   const masteredLessons = PHONETICS_CARDS.filter((card) =>
     isLessonMastered(progress, card.slug)
   ).length;
   const wordsUnlocked = unlockedWordCount(progress);
   const nextUp = findNextUnmastered(progress);
+  const allMastered = nextUp === null;
   const overallPercent = totalLessons > 0 ? Math.round((masteredLessons / totalLessons) * 100) : 0;
 
   return (
@@ -111,139 +222,131 @@ const PhoneticsRoadmap: FC = () => {
         </div>
       </section>
 
-      <div className={styles.stages}>
-        {PHONETICS_STAGES.map((stage) => {
-          const done = stage.lessons.filter((lesson) =>
-            isLessonMastered(progress, lesson.slug)
-          ).length;
-          const stagePercent =
-            stage.lessons.length > 0 ? Math.round((done / stage.lessons.length) * 100) : 0;
+      <nav className={styles.road} aria-label={t('roadmapEyebrow')}>
+        {rows.map((row, rowIndex) => {
+          const isReverse = rowIndex % 2 === 1;
+          const isLast = rowIndex === rows.length - 1;
+          const rowClass = [
+            styles.row,
+            isReverse ? styles['row-reverse'] : '',
+            isLast ? styles['row-last'] : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
 
           return (
-            <section
-              key={stage.id}
-              className={styles.stage}
-              aria-labelledby={`phonetics-${stage.id}`}
-            >
-              <div className={styles['stage-head']}>
-                <div className={styles['stage-title-group']}>
-                  <span className={styles['stage-pill']}>
-                    {t('stageLabel', { number: stage.number })}
-                  </span>
-                  <span className={styles['cefr-pill']}>{stage.cefr}</span>
-                  <h3 id={`phonetics-${stage.id}`} className={styles['stage-title']}>
-                    <span lang={language}>{stage.title[language]}</span>
-                  </h3>
-                </div>
-                <div className={styles['stage-progress']}>
-                  <span>{t('stageProgress', { done, total: stage.lessons.length })}</span>
+            <div key={rowIndex} className={rowClass}>
+              <div
+                className={styles.track}
+                style={trackStyle(rowIndex, rows.length, row.length, columns)}
+                aria-hidden="true"
+              />
+              {!isLast && (
+                <>
                   <div
-                    className={styles['stage-meter']}
-                    role="progressbar"
-                    aria-label={stage.title[language]}
-                    aria-valuemin={0}
-                    aria-valuemax={stage.lessons.length}
-                    aria-valuenow={done}
-                  >
-                    <div className={styles['meter-fill']} style={{ width: `${stagePercent}%` }} />
-                  </div>
-                </div>
-              </div>
+                    className={isReverse ? styles['turn-left'] : styles['turn-right']}
+                    aria-hidden="true"
+                  />
+                  <div
+                    className={isReverse ? styles['turn-dash-left'] : styles['turn-dash-right']}
+                    aria-hidden="true"
+                  />
+                </>
+              )}
 
-              <div className={styles['stage-meta']}>
-                <p className={styles['stage-goal']} lang={language}>
-                  {stage.goal[language]}
-                </p>
-                <div className={styles['grammar-focus']}>
-                  <BookOpen size={14} aria-hidden="true" />
-                  <strong>{t('grammarFocusLabel')}</strong>
-                  <span aria-hidden="true">·</span>
-                  <span lang={language}>{stage.grammarFocus[language]}</span>
-                </div>
-              </div>
+              {row.map((stop, indexInRow) => {
+                const showArrow = indexInRow < row.length - 1;
 
-              <div className={styles.cards}>
-                {stage.lessons.map((lesson) => {
-                  const lessonPath = `${PHONETICS_PATH}/${lesson.slug}`;
-                  const mastered = isLessonMastered(progress, lesson.slug);
-                  const passed = passedExerciseCount(progress, lesson.slug);
-                  const isNext = nextUp?.lesson.slug === lesson.slug;
-
-                  let stateClass = '';
-
-                  if (mastered) {
-                    stateClass = ` ${styles['card-mastered']}`;
-                  } else if (isNext) {
-                    stateClass = ` ${styles['card-next']}`;
-                  }
-
+                if (stop.kind === 'finish') {
                   return (
-                    <a
-                      key={lesson.slug}
-                      className={`${styles.card}${stateClass}`}
-                      href={hrefFor(lessonPath)}
-                      onClick={(event) => followLink(event, lessonPath)}
-                    >
-                      <div className={styles['card-head']}>
-                        <span className={styles.eyebrow} lang="fr">
-                          {lesson.eyebrow}
-                        </span>
-                        <div className={styles['card-badges']}>
-                          {mastered && (
-                            <span className={styles['badge-mastered']}>
-                              <CheckCircle2 size={12} aria-hidden="true" /> {t('statusMastered')}
-                            </span>
-                          )}
-                          {!mastered && isNext && (
-                            <span className={styles['badge-next']}>{t('statusNext')}</span>
-                          )}
-                          {!mastered && !isNext && passed > 0 && (
-                            <span className={styles['badge-progress']}>
-                              {t('statusInProgress', { done: passed, needed: MASTERY_EXERCISES })}
-                            </span>
-                          )}
-                          <span className={styles.symbol} lang="fr">
-                            {lesson.symbol}
-                          </span>
-                        </div>
+                    <div key="finish" className={styles.stop}>
+                      <div className={styles['stop-top']} />
+                      <div
+                        className={`${styles.circle} ${allMastered ? styles['circle-finish-done'] : styles['circle-finish']}`}
+                      >
+                        <Flag size={22} aria-hidden="true" />
                       </div>
-                      <strong className={styles['card-title']} lang="fr">
+                      <div className={styles['stop-body']}>
+                        <strong className={styles['stop-title']}>{t('roadmapFinish')}</strong>
+                        <span className={styles['stop-meta']}>A0 → A1–A2</span>
+                      </div>
+                    </div>
+                  );
+                }
+
+                const { lesson, stage, step, isStageStart } = stop;
+                const lessonPath = `${PHONETICS_PATH}/${lesson.slug}`;
+                const mastered = isLessonMastered(progress, lesson.slug);
+                const passed = passedExerciseCount(progress, lesson.slug);
+                const isNext = nextUp?.lesson.slug === lesson.slug;
+                const ringClass = RING_CLASSES[stage.number] ?? styles['stop-ring-0'];
+
+                let circleState = '';
+
+                if (mastered) {
+                  circleState = ` ${styles['circle-mastered']}`;
+                } else if (isNext) {
+                  circleState = ` ${styles['circle-next']}`;
+                }
+
+                return (
+                  <a
+                    key={lesson.slug}
+                    className={`${styles.stop} ${ringClass ?? ''}`}
+                    href={hrefFor(lessonPath)}
+                    aria-label={mastered ? `${lesson.title} — ${t('statusMastered')}` : undefined}
+                    onClick={(event) => followLink(event, lessonPath)}
+                  >
+                    {showArrow && (
+                      <span className={styles['stop-arrow']} aria-hidden="true">
+                        {isReverse ? <ChevronLeft size={12} /> : <ChevronRight size={12} />}
+                      </span>
+                    )}
+                    <div className={styles['stop-top']}>
+                      {isNext && <span className={styles['badge-next']}>{t('statusNext')}</span>}
+                      {!isNext && !mastered && passed > 0 && (
+                        <span className={styles['badge-progress']}>
+                          {t('statusInProgress', { done: passed, needed: MASTERY_EXERCISES })}
+                        </span>
+                      )}
+                      {!isNext && isStageStart && (
+                        <span className={styles['stage-pill']}>
+                          {t('stageLabel', { number: stage.number })}
+                        </span>
+                      )}
+                    </div>
+                    <div className={`${styles.circle}${circleState}`}>
+                      <span>{step}</span>
+                      {mastered && (
+                        <span className={styles['check-dot']} aria-hidden="true">
+                          <Check size={12} strokeWidth={3} />
+                        </span>
+                      )}
+                    </div>
+                    <div className={styles['stop-body']}>
+                      <strong className={styles['stop-title']} lang="fr">
                         {lesson.title}
                       </strong>
-                      <span className={styles['card-summary']}>
-                        <RuleText rule={lesson.summary} language={language} />
+                      <span className={styles['stop-meta']}>
+                        <span className={styles.symbol} lang="fr">
+                          {lesson.symbol}
+                        </span>
+                        <span>
+                          {lesson.isAlphabet
+                            ? t('letterCount')
+                            : t('wordCount', { count: lesson.wordCount })}
+                        </span>
                       </span>
-                      <span className={styles['card-foot']}>
-                        {lesson.isAlphabet
-                          ? t('letterCount')
-                          : t('wordCount', { count: lesson.wordCount })}
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-
-              {stage.crossLinks.length > 0 && (
-                <div className={styles.related}>
-                  <span className={styles['related-label']}>{t('relatedLinksLabel')}</span>
-                  {stage.crossLinks.map((link) => (
-                    <a
-                      key={link.path}
-                      className={styles['related-link']}
-                      href={hrefFor(link.path)}
-                      lang={link.frenchLabel ? 'fr' : undefined}
-                      onClick={(event) => followLink(event, link.path)}
-                    >
-                      {link.frenchLabel ?? (link.labelKey ? t(link.labelKey) : link.path)}
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </section>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
           );
         })}
-      </div>
+      </nav>
+
+      <StageOverview progress={progress} />
     </>
   );
 };

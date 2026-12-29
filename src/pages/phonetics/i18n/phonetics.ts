@@ -90,6 +90,8 @@ export const phoneticsText = defineMessages({
     linkVocabAirport: 'At the airport',
     linkVocabSmallTalk: 'Small talk',
     linkVerbGroup1: '-er verbs',
+    roadmapFinish: 'Finish',
+    stagesOverviewHeading: 'Stages & related practice',
   },
   ru: {
     slowReplay: 'Слушать медленно',
@@ -187,6 +189,8 @@ export const phoneticsText = defineMessages({
     linkVocabAirport: 'В аэропорту',
     linkVocabSmallTalk: 'Непринуждённая беседа',
     linkVerbGroup1: 'Глаголы на -er',
+    roadmapFinish: 'Финиш',
+    stagesOverviewHeading: 'Этапы и дополнительная практика',
   },
   fr: {
     slowReplay: 'Écouter au ralenti',
@@ -281,6 +285,8 @@ export const phoneticsText = defineMessages({
     linkVocabAirport: 'À l’aéroport',
     linkVocabSmallTalk: 'Faire la conversation',
     linkVerbGroup1: 'Verbes en -er',
+    roadmapFinish: 'Arrivée',
+    stagesOverviewHeading: 'Étapes et pratique associée',
   },
   de: {
     slowReplay: 'Langsam anhören',
@@ -374,6 +380,8 @@ export const phoneticsText = defineMessages({
     linkVocabAirport: 'Am Flughafen',
     linkVocabSmallTalk: 'Smalltalk',
     linkVerbGroup1: 'Verben auf -er',
+    roadmapFinish: 'Ziel',
+    stagesOverviewHeading: 'Stufen & passende Übungen',
   },
   es: {
     slowReplay: 'Escuchar más despacio',
@@ -464,6 +472,8 @@ export const phoneticsText = defineMessages({
     linkVocabAirport: 'En el aeropuerto',
     linkVocabSmallTalk: 'Conversación informal',
     linkVerbGroup1: 'Verbos en -er',
+    roadmapFinish: 'Meta',
+    stagesOverviewHeading: 'Etapas y práctica relacionada',
   },
   pt: {
     slowReplay: 'Ouvir mais devagar',
@@ -553,6 +563,8 @@ export const phoneticsText = defineMessages({
     linkVocabAirport: 'No aeroporto',
     linkVocabSmallTalk: 'Conversa informal',
     linkVerbGroup1: 'Verbos em -er',
+    roadmapFinish: 'Meta',
+    stagesOverviewHeading: 'Etapas e prática relacionada',
   },
   it: {
     slowReplay: 'Ascolta lentamente',
@@ -642,5 +654,7 @@ export const phoneticsText = defineMessages({
     linkVocabAirport: 'In aeroporto',
     linkVocabSmallTalk: 'Conversazione informale',
     linkVerbGroup1: 'Verbi in -er',
+    roadmapFinish: 'Traguardo',
+    stagesOverviewHeading: 'Tappe ed esercizi collegati',
   },
 });
