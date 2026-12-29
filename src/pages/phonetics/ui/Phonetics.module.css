@@ -87,8 +87,22 @@
   margin: 0;
   padding-inline-start: 18px;
   display: grid;
-  gap: 12px;
+  gap: 14px;
   line-height: 1.5;
+}
+
+.rule-lead {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rule-points {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 2px 0 2px 12px;
+  border-inline-start: 2px solid var(--line);
+  display: grid;
+  gap: 4px;
 }
 
 .examples {

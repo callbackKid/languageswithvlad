@@ -1,6 +1,10 @@
 import type { UiLanguage } from '@/shared/i18n';
 
-export type ReadingRule = Record<UiLanguage, string> & { sample?: string };
+export type ReadingRule = Record<UiLanguage, string> & {
+  sample?: string;
+  // Optional grouped sub-points rendered as a compact list below the rule lead-in.
+  points?: readonly (Record<UiLanguage, string> | string)[];
+};
 
 export type Pronunciation = { ipa: string } & (
   | { kind: 'sound'; letters: string; sound: string }
