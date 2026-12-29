@@ -15,6 +15,8 @@ type SoundRecording = {
 const SOUND_RECORDINGS: Readonly<Record<string, SoundRecording>> = {
   '[a]': { audio: 'A' },
   '[ɑ̃]': { audio: 'vent', revealWord: 'vent' },
+  '[ɔ̃]': { audio: 'pont', revealWord: 'pont' },
+  '[ɔ]': { audio: 'bol', revealWord: 'bol' },
   '[u]': { audio: 'où' },
   '[o]': { audio: 'eau' },
   '[y]': { audio: 'u' },

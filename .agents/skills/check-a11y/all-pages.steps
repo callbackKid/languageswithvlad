@@ -58,6 +58,12 @@ a11y phonetics-alphabet
 nav /phonetics/a
 wait-text papa
 a11y phonetics-a
+nav /phonetics/on
+wait-text bonjour
+a11y phonetics-on
+nav /phonetics/nasal-vs-oral
+wait-text bonne
+a11y phonetics-nasal-vs-oral
 nav /phonetics/ou
 wait-text bonjour
 a11y phonetics-ou

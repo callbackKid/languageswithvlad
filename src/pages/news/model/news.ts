@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Four nasal-vowel lessons are now in Phonetics (Stage 3): ON / OM [ɔ̃], AN / EN [ɑ̃], IN / AIN / UN [ɛ̃], and a Nasal vs Oral grammar bridge (un/une, bon/bonne, voisin/voisine, italien/italienne) with audio, colour-coded spellings and three exercises each.',
+          ru: 'В разделе «Фонетика» (Этап 3) появились четыре урока по носовым гласным: ON / OM [ɔ̃], AN / EN [ɑ̃], IN / AIN / UN [ɛ̃], а также урок на связь с грамматикой «Носовая или ротовая» (un/une, bon/bonne, voisin/voisine, italien/italienne) — с озвучкой, цветовой подсветкой написаний и тремя упражнениями в каждом.',
+          fr: 'Quatre leçons sur les voyelles nasales sont désormais disponibles dans « Phonétique » (Étape 3) : ON / OM [ɔ̃], AN / EN [ɑ̃], IN / AIN / UN [ɛ̃] et une passerelle vers la grammaire « Nasale ou orale ? » (un/une, bon/bonne, voisin/voisine, italien/italienne), chacune avec audio, graphies avec code couleur et trois exercices.',
+          de: 'Im Bereich „Aussprache“ (Stufe 3) gibt es jetzt vier Lektionen zu den Nasalvokalen: ON / OM [ɔ̃], AN / EN [ɑ̃], IN / AIN / UN [ɛ̃] sowie eine Grammatikbrücke „Nasal oder oral“ (un/une, bon/bonne, voisin/voisine, italien/italienne) — jeweils mit Audio, farbig markierten Schreibweisen und drei Übungen.',
+          es: 'En «Fonética» (Etapa 3) ya hay cuatro lecciones sobre vocales nasales: ON / OM [ɔ̃], AN / EN [ɑ̃], IN / AIN / UN [ɛ̃] y un puente hacia la gramática sobre vocal nasal u oral (un/une, bon/bonne, voisin/voisine, italien/italienne), cada una con audio, grafías con código de colores y tres ejercicios.',
+          pt: 'Em «Fonética» (Etapa 3) há agora quatro lições sobre vogais nasais: ON / OM [ɔ̃], AN / EN [ɑ̃], IN / AIN / UN [ɛ̃] e uma ponte para a gramática «Nasal ou oral» (un/une, bon/bonne, voisin/voisine, italien/italienne), cada uma com áudio, grafias com código de cores e três exercícios.',
+          it: 'In «Fonetica» (Tappa 3) ci sono ora quattro lezioni sulle vocali nasali: ON / OM [ɔ̃], AN / EN [ɑ̃], IN / AIN / UN [ɛ̃] e un ponte verso la grammatica tra vocale nasale e orale (un/une, bon/bonne, voisin/voisine, italien/italienne), ciascuna con audio, grafie con codice a colori e tre esercizi.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['fr'],
         text: {
