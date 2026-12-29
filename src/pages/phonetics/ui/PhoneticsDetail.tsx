@@ -1,62 +1,33 @@
-import { type FC, Fragment, useState } from 'react';
+import { Check, CheckCircle2 } from 'lucide-react';
+import { type FC, useState } from 'react';
 
 import { SoundMarkupBar, SoundText, useSoundColours } from '@/features/sound-markup';
 import { useTranslationLanguage } from '@/shared/config';
-import { common, translator, useTranslation } from '@/shared/i18n';
-import { speak, stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
+import { translator, useTranslation } from '@/shared/i18n';
+import { stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
 import { phoneticsText } from '../i18n/phonetics';
+import {
+  MASTERY_EXERCISES,
+  hasPassedExercise,
+  isLessonMastered,
+  passedExerciseCount,
+  recordExerciseResult,
+  usePhoneticsProgress,
+} from '../model/progress';
 import { soundRecording, spokenExample } from '../model/pronunciation';
-import type { MinimalPair, PhoneticsLesson } from '../model/types';
+import { findPhoneticsCard, nextPhoneticsCard } from '../model/stages';
+import type { PhoneticsLesson } from '../model/types';
 import AlphabetGrid from './AlphabetGrid';
+import MinimalPairCard from './MinimalPairCard';
 import styles from './Phonetics.module.css';
 import PhoneticsQuizExercise, { type PhoneticsQuizQuestion } from './PhoneticsQuizExercise';
 import PronunciationWord from './PronunciationWord';
 import RuleText from './RuleText';
 
 type ExerciseMode = 'listen' | 'odd-one-out' | 'classify';
-
-const PairCard: FC<{ pair: MinimalPair; showColours: boolean; compareLabel: string }> = ({
-  pair,
-  showColours,
-  compareLabel,
-}) => {
-  const { t } = useTranslation(phoneticsText);
-  const commonText = useTranslation(common);
-  const hasVoice = useVoiceAvailability();
-
-  const comparison = pair.comparison ?? `${pair.first.word}. ${pair.second.word}.`;
-
-  return (
-    <li className={styles['pair-card']}>
-      {[pair.first, pair.second].map((item, index) => (
-        <Fragment key={item.word}>
-          {index === 1 && (
-            <span className={styles['pair-vs']} aria-hidden="true">
-              ≠
-            </span>
-          )}
-          <div className={styles['pair-side']}>
-            <PronunciationWord word={item.word} ipa={item.ipa} showColours={showColours} />
-            <Speak
-              text={spokenExample(item.word)}
-              language="fr"
-              label={commonText.t('listenTo', { text: item.word })}
-            />
-          </div>
-        </Fragment>
-      ))}
-      {hasVoice('fr') && (
-        <div className={styles.compare}>
-          <Button onClick={() => speak(comparison, 'fr', 'normal')}>{compareLabel}</Button>
-          <Button onClick={() => speak(comparison, 'fr', 'slow')}>{t('slowReplay')}</Button>
-        </div>
-      )}
-    </li>
-  );
-};
 
 type PhoneticsDetailProps = {
   lesson: PhoneticsLesson;
@@ -72,13 +43,35 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
   const canHearFrench = hasVoice('fr');
 
   const showColours = useSoundColours();
+  const progress = usePhoneticsProgress();
 
   const [exercise, setExercise] = useState<ExerciseMode | null>(null);
+  const [masteredNow, setMasteredNow] = useState(false);
 
   const closeExercise = () => {
     stopSpeaking();
     setExercise(null);
+    setMasteredNow(false);
   };
+
+  const card = findPhoneticsCard(lesson.slug);
+  const nextCard = nextPhoneticsCard(lesson.slug);
+  const mastered = isLessonMastered(progress, lesson.slug);
+  const passedCount = passedExerciseCount(progress, lesson.slug);
+
+  const handleComplete = (mode: ExerciseMode, result: { score: number; total: number }) => {
+    const outcome = recordExerciseResult(lesson.slug, mode, result.score, result.total);
+
+    if (outcome.masteredNow) {
+      setMasteredNow(true);
+    }
+  };
+
+  const masteredBanner = masteredNow
+    ? t('lessonMasteredNote', { count: card?.wordCount ?? lesson.examples.length })
+    : undefined;
+  const nextLessonProp =
+    mastered && nextCard ? { slug: nextCard.slug, title: nextCard.title } : undefined;
 
   const isAlphabet = Boolean(lesson.alphabet);
   const listenHint = instructions.t(isAlphabet ? 'listenLetterHint' : 'listenHint');
@@ -104,7 +97,10 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         hint={listenHint}
         backLabel={backLabel}
         listenLabel={listenLabel}
+        {...(masteredBanner ? { masteredBanner } : {})}
+        {...(nextLessonProp ? { nextLesson: nextLessonProp } : {})}
         questions={questions}
+        onComplete={(result) => handleComplete('listen', result)}
         onClose={closeExercise}
       />
     );
@@ -124,7 +120,10 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         title={`${oddTitle} — ${lesson.title}`}
         hint={oddHint}
         backLabel={backLabel}
+        {...(masteredBanner ? { masteredBanner } : {})}
+        {...(nextLessonProp ? { nextLesson: nextLessonProp } : {})}
         questions={questions}
+        onComplete={(result) => handleComplete('odd-one-out', result)}
         onClose={closeExercise}
       />
     );
@@ -163,7 +162,10 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         title={`${t('classifyTitle')} — ${lesson.title}`}
         hint={classifyHint}
         backLabel={backLabel}
+        {...(masteredBanner ? { masteredBanner } : {})}
+        {...(nextLessonProp ? { nextLesson: nextLessonProp } : {})}
         questions={questions}
+        onComplete={(result) => handleComplete('classify', result)}
         onClose={closeExercise}
       />
     );
@@ -233,7 +235,7 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         <h3 id="phonetics-pairs">{t('minimalPairsHeading')}</h3>
         <ul className={styles.pairs}>
           {lesson.minimalPairs.map((pair) => (
-            <PairCard
+            <MinimalPairCard
               key={`${pair.first.word}-${pair.second.word}`}
               pair={pair}
               showColours={showColours}
@@ -261,6 +263,17 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
         <h3 id="phonetics-exercises">
           {t(isAlphabet ? 'alphabetExercisesHeading' : 'exercisesHeading')}
         </h3>
+        <p
+          className={`${styles['mastery-note']}${mastered ? ` ${styles['mastery-note-done']}` : ''}`}
+        >
+          {mastered ? (
+            <>
+              <CheckCircle2 size={15} aria-hidden="true" /> {t('lessonMastered')}
+            </>
+          ) : (
+            t('masteryProgress', { done: passedCount, needed: MASTERY_EXERCISES })
+          )}
+        </p>
         <div className={styles['exercise-grid']}>
           {canHearFrench && (
             <Button
@@ -268,7 +281,14 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
               className={styles['exercise-card']}
               onClick={() => setExercise('listen')}
             >
-              <strong>{t('listenTitle')}</strong>
+              <div className={styles['exercise-card-head']}>
+                <strong>{t('listenTitle')}</strong>
+                {hasPassedExercise(progress, lesson.slug, 'listen') && (
+                  <span className={styles['exercise-passed']}>
+                    <Check size={12} aria-hidden="true" /> {t('exercisePassed')}
+                  </span>
+                )}
+              </div>
               <span lang={language}>{listenHint}</span>
             </Button>
           )}
@@ -277,7 +297,14 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
             className={styles['exercise-card']}
             onClick={() => setExercise('odd-one-out')}
           >
-            <strong>{oddTitle}</strong>
+            <div className={styles['exercise-card-head']}>
+              <strong>{oddTitle}</strong>
+              {hasPassedExercise(progress, lesson.slug, 'odd-one-out') && (
+                <span className={styles['exercise-passed']}>
+                  <Check size={12} aria-hidden="true" /> {t('exercisePassed')}
+                </span>
+              )}
+            </div>
             <span lang={language}>{oddHint}</span>
           </Button>
           <Button
@@ -285,7 +312,14 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
             className={styles['exercise-card']}
             onClick={() => setExercise('classify')}
           >
-            <strong>{t('classifyTitle')}</strong>
+            <div className={styles['exercise-card-head']}>
+              <strong>{t('classifyTitle')}</strong>
+              {hasPassedExercise(progress, lesson.slug, 'classify') && (
+                <span className={styles['exercise-passed']}>
+                  <Check size={12} aria-hidden="true" /> {t('exercisePassed')}
+                </span>
+              )}
+            </div>
             <span lang={language}>{classifyHint}</span>
           </Button>
         </div>

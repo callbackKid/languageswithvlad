@@ -1,5 +1,5 @@
-import { example, listen, odd, pair } from './soundExercises';
-import type { ClassifyQuestion, PhoneticsLesson, Pronunciation } from './types';
+import { example, listen, odd, pair } from '../soundExercises';
+import type { ClassifyQuestion, PhoneticsLesson, Pronunciation } from '../types';
 
 const link = (ipa: string): Pronunciation => ({ kind: 'liaison', ipa });
 const separate = (ipa: string): Pronunciation => ({ kind: 'separate', ipa });

@@ -1,5 +1,5 @@
-import { example, listen, odd, pair, soundQuiz } from './soundExercises';
-import type { PhoneticsLesson } from './types';
+import { example, listen, odd, pair, soundQuiz } from '../soundExercises';
+import type { PhoneticsLesson } from '../types';
 
 const classify = soundQuiz('[e]', '[ɛʁ]');
 

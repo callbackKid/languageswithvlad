@@ -90,7 +90,7 @@ const VERB_SLUGS: readonly string[] = [
   'premier-groupe',
 ];
 
-// Keep in step with FRENCH_PHONETICS in src/pages/phonetics/model/frenchPhonetics.ts.
+// Keep in step with PHONETICS_STAGES in src/pages/phonetics/model/stages.ts.
 const PHONETICS_SLUGS: readonly string[] = [
   'alphabet',
   'a',

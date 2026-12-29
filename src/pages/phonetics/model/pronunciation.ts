@@ -1,7 +1,7 @@
 import { type UiLanguage, translator } from '@/shared/i18n';
 
 import { phoneticsText } from '../i18n/phonetics';
-import { FRENCH_ALPHABET_SPOKEN } from './alphabet';
+import { FRENCH_ALPHABET_SPOKEN } from './alphabetSpoken';
 import type { Pronunciation } from './types';
 
 type SoundRecording = {

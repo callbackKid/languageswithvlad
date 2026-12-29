@@ -1,8 +1,9 @@
-import { Volume2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Volume2 } from 'lucide-react';
 import { type FC, useEffect, useRef, useState } from 'react';
 
-import { useTranslationLanguage } from '@/shared/config';
+import { PHONETICS_PATH, useTranslationLanguage } from '@/shared/config';
 import { common, useTranslation } from '@/shared/i18n';
+import { followLink, hrefFor } from '@/shared/lib/router';
 import { speak, stopSpeaking, useVoiceAvailability } from '@/shared/lib/speech';
 import { shuffle } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
@@ -37,7 +38,10 @@ type PhoneticsQuizExerciseProps = {
   hint: string;
   backLabel?: string;
   listenLabel?: string;
+  masteredBanner?: string;
+  nextLesson?: { slug: string; title: string };
   questions: readonly PhoneticsQuizQuestion[];
+  onComplete?: (result: { score: number; total: number }) => void;
   onClose: () => void;
 };
 
@@ -66,7 +70,10 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
   hint,
   backLabel,
   listenLabel,
+  masteredBanner,
+  nextLesson,
   questions,
+  onComplete,
   onClose,
 }) => {
   const { t } = useTranslation(phoneticsText);
@@ -111,11 +118,29 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} closeLabel={closeText} />
         <p className="score">{commonText.t('scoreLine', { score, total: round.length })}</p>
+        {masteredBanner && (
+          <p className={styles['mastered-banner']} role="status">
+            <CheckCircle2 size={16} aria-hidden="true" /> {masteredBanner}
+          </p>
+        )}
         <div className="row-actions">
           <Button variant="primary" onClick={restart}>
             {t('again')}
           </Button>
           <Button onClick={onClose}>{closeText}</Button>
+          {nextLesson && (
+            <a
+              className={`btn ${styles['next-lesson-link']}`}
+              href={hrefFor(`${PHONETICS_PATH}/${nextLesson.slug}`)}
+              onClick={(event) => {
+                stopSpeaking();
+                followLink(event, `${PHONETICS_PATH}/${nextLesson.slug}`);
+              }}
+            >
+              <span>{t('nextLessonButton', { title: nextLesson.title })}</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     );
@@ -296,7 +321,13 @@ const PhoneticsQuizExercise: FC<PhoneticsQuizExerciseProps> = ({
               variant="primary"
               onClick={() => {
                 stopSpeaking();
-                setIndex((previous) => previous + 1);
+                const nextIndex = index + 1;
+
+                if (nextIndex >= round.length) {
+                  onComplete?.({ score, total: round.length });
+                }
+
+                setIndex(nextIndex);
                 setSelected(null);
                 setPicked(null);
               }}

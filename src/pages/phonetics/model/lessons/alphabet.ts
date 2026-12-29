@@ -1,4 +1,5 @@
-import { listen, odd } from './soundExercises';
+import { FRENCH_ALPHABET_SPOKEN } from '../alphabetSpoken';
+import { listen, odd } from '../soundExercises';
 import type {
   AlphabetLetter,
   ClassifyOption,
@@ -6,7 +7,7 @@ import type {
   MinimalPair,
   PhoneticsLesson,
   Pronunciation,
-} from './types';
+} from '../types';
 
 const letterEntry = (
   letter: string,
@@ -50,11 +51,6 @@ const ALPHABET_LETTERS: readonly AlphabetLetter[] = [
   letterEntry('Y', '[i.ɡʁɛk]', 'i grec', 'yaourt', true),
   letterEntry('Z', '[zɛd]', 'zède', 'zéro'),
 ];
-
-// Spoken letter names so both WaveNet and browser French voices pronounce single letters reliably.
-export const FRENCH_ALPHABET_SPOKEN: Readonly<Record<string, string>> = Object.fromEntries(
-  ALPHABET_LETTERS.map((entry) => [entry.letter, entry.spoken])
-);
 
 const ALPHABET_AUDIO = ALPHABET_LETTERS.map((entry) => entry.spoken).join(', ') + '.';
 

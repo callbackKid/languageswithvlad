@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'Phonetics now has a step-by-step French reading path across seven stages: see your next recommended lesson, track mastered lessons and words you can read, and jump directly to matching Vocabulary and Verbs topics while still opening any lesson freely.',
+          ru: 'В разделе «Фонетика» появился пошаговый путь к чтению по-французски из семи этапов: смотрите следующий рекомендованный урок, отслеживайте освоенные уроки и слова, которые вы умеете читать, и переходите прямо к подходящим темам в разделах «Лексика» и «Глаголы» — при этом любой урок по-прежнему можно открыть свободно.',
+          fr: 'La rubrique « Phonétique » propose désormais un parcours progressif de lecture en français en sept étapes : voyez la prochaine leçon recommandée, suivez vos leçons maîtrisées et les mots que vous savez lire, et accédez directement aux thèmes correspondants de « Vocabulaire » et « Verbes », tout en restant libre d’ouvrir n’importe quelle leçon.',
+          de: 'Im Bereich „Aussprache“ gibt es jetzt einen schrittweisen Lesepfad für Französisch in sieben Stufen: Du siehst deine nächste empfohlene Lektion, verfolgst gemeisterte Lektionen und Wörter, die du lesen kannst, und springst direkt zu passenden Themen in „Wortschatz“ und „Verben“ — jede Lektion lässt sich weiterhin frei öffnen.',
+          es: '«Fonética» cuenta ahora con una ruta de lectura en francés paso a paso en siete etapas: consulta tu próxima lección recomendada, lleva el control de las lecciones dominadas y las palabras que puedes leer, y ve directamente a los temas relacionados de «Vocabulario» y «Verbos», aunque puedes seguir abriendo cualquier lección libremente.',
+          pt: '«Fonética» tem agora um percurso de leitura em francês passo a passo em sete etapas: veja a próxima lição recomendada, acompanhe as lições dominadas e as palavras que consegue ler, e vá diretamente para os temas correspondentes de «Vocabulário» e «Verbos», sem deixar de poder abrir qualquer lição livremente.',
+          it: '«Fonetica» offre ora un percorso di lettura in francese passo dopo passo in sette tappe: vedi la prossima lezione consigliata, tieni traccia delle lezioni assimilate e delle parole che sai leggere e vai direttamente ai temi collegati di «Lessico» e «Verbi», potendo sempre aprire liberamente qualsiasi lezione.',
+        },
+      },
+      {
         kind: 'new',
         languages: ['fr'],
         text: {

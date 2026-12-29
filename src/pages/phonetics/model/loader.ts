@@ -1,0 +1,44 @@
+import type { PhoneticsLesson } from './types';
+
+const LOADERS: Readonly<Record<string, () => Promise<PhoneticsLesson>>> = {
+  alphabet: () => import('./lessons/alphabet').then((module) => module.ALPHABET),
+  a: () => import('./lessons/soundA').then((module) => module.SOUND_A),
+  ou: () => import('./lessons/ou').then((module) => module.SOUND_OU),
+  au: () => import('./lessons/au').then((module) => module.SOUND_AU),
+  u: () => import('./lessons/u').then((module) => module.SOUND_U),
+  oi: () => import('./lessons/oi').then((module) => module.SOUND_OI),
+  'silent-final-letters': () =>
+    import('./lessons/silentFinal').then((module) => module.SILENT_FINAL),
+  'ei-ai': () => import('./lessons/eiAi').then((module) => module.EI_AI),
+  'eu-eau': () => import('./lessons/euEau').then((module) => module.EU_EAU),
+  'de-des': () => import('./lessons/shortWords').then((module) => module.SHORT_WORDS),
+  'ez-e-er': () => import('./lessons/finalE').then((module) => module.FINAL_E),
+  's-z': () => import('./lessons/sZ').then((module) => module.S_Z),
+  g: () => import('./lessons/letterG').then((module) => module.LETTER_G),
+  c: () => import('./lessons/letterC').then((module) => module.LETTER_C),
+  'h-muet': () => import('./lessons/silentH').then((module) => module.SILENT_H),
+};
+
+const loadedLessons = new Map<string, PhoneticsLesson>();
+
+export const getCachedPhoneticsLesson = (slug: string): PhoneticsLesson | undefined =>
+  loadedLessons.get(slug);
+
+export const loadPhoneticsLesson = async (slug: string): Promise<PhoneticsLesson | null> => {
+  const cached = loadedLessons.get(slug);
+
+  if (cached) {
+    return cached;
+  }
+
+  const load = LOADERS[slug];
+
+  if (!load) {
+    return null;
+  }
+
+  const lesson = await load();
+  loadedLessons.set(slug, lesson);
+
+  return lesson;
+};

@@ -46,11 +46,11 @@
 
 **Steps:**
 
-- [ ] **Step 1:** Split the 15 existing lessons into `model/lessons/*.ts`, add `model/stages.ts` and `model/loader.ts`, and verify every existing `/phonetics/<slug>` loads lazily with error + retry UI.
-- [ ] **Step 2:** Implement `model/progress.ts` (`load`/`save` through `@/shared/lib/storage`, `useSyncExternalStore`, defensive `asPhoneticsProgress`, mastery threshold `≥ 80%` across ≥ 2 exercises or full check, cumulative decodable word count).
-- [ ] **Step 3:** Build `PhoneticsRoadmap.tsx` with the top Hero Strip ("Next step" CTA, mastered count, "Words you can now read" counter), 7 stage sections with progress bars, soft-unlock status badges (`New` / `In progress` / `Mastered ★`), and clickable cross-links to matching `/everyday-french` and `/verbs` topics.
-- [ ] **Step 4:** Wire `PhoneticsQuizExercise` completion callback into `recordExerciseResult`, translate all new strings into 7 languages, update `README.md`, `TESTING.md`, and `news.ts`.
-- [ ] **Step 5:** Verify with `yarn verify`, `yarn check:texts`, `yarn build`, `yarn perf:budget`, and headless Chrome at 390 px / 1280 px (light & dark, axe-core 0 violations).
+- [x] **Step 1:** Split the 15 existing lessons into `model/lessons/*.ts`, add `model/stages.ts` and `model/loader.ts`, and verify every existing `/phonetics/<slug>` loads lazily with error + retry UI.
+- [x] **Step 2:** Implement `model/progress.ts` (`load`/`save` through `@/shared/lib/storage`, `useSyncExternalStore`, defensive `asPhoneticsProgress`, mastery threshold `≥ 80%` across ≥ 2 exercises or full check, cumulative decodable word count).
+- [x] **Step 3:** Build `PhoneticsRoadmap.tsx` with the top Hero Strip ("Next step" CTA, mastered count, "Words you can now read" counter), 7 stage sections with progress bars, soft-unlock status badges (`New` / `In progress` / `Mastered ★`), and clickable cross-links to matching `/everyday-french` and `/verbs` topics.
+- [x] **Step 4:** Wire `PhoneticsQuizExercise` completion callback into `recordExerciseResult`, translate all new strings into 7 languages, update `README.md`, `TESTING.md`, and `news.ts`.
+- [x] **Step 5:** Verify with `yarn verify`, `yarn check:texts`, `yarn build`, `yarn perf:budget`, and headless Chrome at 390 px / 1280 px (light & dark, axe-core 0 violations).
 
 ---
 

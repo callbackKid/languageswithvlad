@@ -4,13 +4,6 @@
   min-width: 0;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-  gap: 12px;
-}
-
-.card,
 .intro {
   display: grid;
   gap: 6px;
@@ -20,43 +13,7 @@
   background: var(--surface);
   color: var(--ink);
   min-width: 0;
-}
-
-.intro {
   padding: clamp(14px, 3vw, 22px);
-}
-
-.card {
-  padding: 14px 16px;
-  text-decoration: none;
-  align-content: start;
-}
-
-.card:hover {
-  background: var(--soft);
-}
-
-.card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.symbol {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent-text);
-  background: var(--soft);
-  border-radius: 6px;
-  padding: 2px 8px;
-  white-space: nowrap;
-}
-
-.card strong {
-  margin: 0;
-  font: 600 clamp(18px, 2.2vw, 22px) / 1.24 var(--serif);
 }
 
 .intro h2 {
@@ -73,12 +30,6 @@
 
 .intro p {
   margin: 0;
-}
-
-.card-summary {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.45;
 }
 
 .eyebrow,
@@ -343,6 +294,59 @@
   font-size: 13px;
   color: var(--muted);
   line-height: 1.4;
+}
+
+.exercise-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exercise-passed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.mastery-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.mastery-note-done {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.mastered-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.next-lesson-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .quiz-prompt {
