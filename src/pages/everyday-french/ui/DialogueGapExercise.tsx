@@ -19,12 +19,16 @@ import {
 import type { EverydayGapDialogue } from '../model/types';
 import DialoguePicker, { type RoundStatus } from './DialoguePicker';
 import styles from './EverydayExercises.module.css';
+import ExerciseOutcome, { type NextLessonLink } from './ExerciseOutcome';
 import LessonPicture from './LessonPicture';
 
 type DialogueGapExerciseProps = {
   language: 'en' | 'fr';
   lessonTitle: string;
   dialogues: readonly EverydayGapDialogue[];
+  masteredBanner?: string;
+  nextLesson?: NextLessonLink;
+  onComplete?: (result: { score: number; total: number }) => void;
   onClose: () => void;
 };
 
@@ -45,6 +49,9 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
   language,
   lessonTitle,
   dialogues: source,
+  masteredBanner,
+  nextLesson,
+  onComplete,
   onClose,
 }) => {
   const { t } = useTranslation(everydayFrenchText);
@@ -104,22 +111,15 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
     const totals = totalRoundScores(scores);
 
     return (
-      <div className="ex">
-        <ExerciseHead
-          title={`${t('gapTitle')} — ${lessonTitle}`}
-          onClose={onClose}
-          closeLabel={t('backToTopic')}
-        />
-        <p className="score">
-          {commonText.t('scoreLine', { score: totals.right, total: totals.total })}
-        </p>
-        <div className="row-actions">
-          <Button variant="primary" onClick={restart}>
-            {t('again')}
-          </Button>
-          <Button onClick={onClose}>{t('backToTopic')}</Button>
-        </div>
-      </div>
+      <ExerciseOutcome
+        title={`${t('gapTitle')} — ${lessonTitle}`}
+        score={totals.right}
+        total={totals.total}
+        {...(masteredBanner ? { masteredBanner } : {})}
+        {...(nextLesson ? { nextLesson } : {})}
+        onRestart={restart}
+        onClose={onClose}
+      />
     );
   }
 
@@ -188,7 +188,9 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
   const advance = () => {
     if (nextIndex === null) {
       stopSpeaking();
+      const totals = totalRoundScores(scores);
       setFinished(true);
+      onComplete?.({ score: totals.right, total: totals.total });
 
       return;
     }

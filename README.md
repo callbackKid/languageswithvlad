@@ -73,7 +73,7 @@ A download arrow next to a lesson in the list marks one already prepared on the 
 
 **Vocabulary** is available in the sidebar when English or French is selected in Settings. Students learning both can switch languages above the topic cards.
 
-**English A0** (`/everyday-english`) covers present forms of **be** and **have**, questions, possessive adjectives, **in/on/under** in a room, feelings, adjectives and colours, introductions and farewells, countries and nationalities, and classroom English. Each topic has spoken examples, cards with translations and short dialogues. Each exercise has ten tasks. Reorder ten dialogues, fill ten gaps or match ten pairs in groups of five. Room, feelings and adjective topics use picture matching. Each feelings exercise draws ten of the twelve examples. Each topic loads on demand without an AI request.
+**English** (`/everyday-english`) presents a step-by-step **grammar and vocabulary learning path** (14 live lessons across Stages 0–2 from A0 to A1, designed to grow to A2, with a **Next step** card, mastered lesson count, cumulative **Words unlocked** counter, stage-coloured stops badged **Grammar** or **Vocabulary**, soft unlocks so any lesson opens freely, and a stage overview below the road). Passing two exercises (≥80%) marks a lesson mastered on the device (`english-roadmap-progress`). Stage 0 and Stage 1 cover the nine A0 topics (greetings and introductions, present forms of **be** and **have**, countries and nationalities, questions, possessive adjectives, classroom English, adjectives and colours, **in/on/under** in a room, and feelings), with picture matching for room, feelings and adjectives and ten-task exercises. Stage 2 adds five A1 lessons (**Present Simple: I work, she works**, **Daily routine and telling time**, **Always, sometimes, never**, **Free time and hobbies**, and **Do you…? Does she…?**) with structured **Grammar and usage rules** cards, **Don’t confuse** contrast pairs, flippable word cards, spoken phrases, dialogues, and six built-in zero-AI exercises (**Choose the right form**, **Build the sentence**, **Fix the mistake**, **Complete the dialogue**, **Put the dialogue in order**, and **Match the translation**). Every topic loads lazily on demand without an AI request.
 
 **French** (`/everyday-french`) includes sixteen topics from A0 to B2 — **Se présenter et parler de soi** (A0), **Prendre un taxi** (A1), **Prendre les transports en commun** (A1), **Parler de la météo** (A1), **À l’aéroport** (A1), **À la frontière et à la douane** (A1), **Saluer, prendre congé et être poli** (A1–B1), **Faire la conversation** (A1–B1), **Les rencontres amoureuses** (A1–B1), **Faire les courses** (A1–A2), **Acheter des vêtements** (A1–B1), **Aller au musée et au cinéma** (A2–B1), **Commander et recevoir une livraison** (A2–B1), **Aller à la pharmacie** (A2–B1), **Commander une boisson** (B1–B2), and **Aller au marché aux puces** (B1–B2) — each with flippable vocabulary cards (tap the eye icon for the translation), ready-to-use phrases with pronunciation, short dialogues, a **Colour-code sounds** toggle with a colour legend that highlights multi-letter sounds (`ou`, `au`/`eau`, `eu`/`œu`, `oi`, `oin`, `ai`/`ei`, `an`/`en`, `on`, `in`/`ain`/`ein`) and crosses out silent letters, and three built-in exercises (put dialogue phrases in order, complete a dialogue with missing words, and match translation pairs). The introduction, definitions and exercise hints use **Translations in**. Check a dialogue to see a translation below each correctly placed line or fully correct gap sentence. The lessons ship with the app and make no AI calls of their own.
 
@@ -250,27 +250,27 @@ During local development without Supabase, two tabs of the same browser share th
 
 Every section has its own address, so links can be shared and the browser’s Back button works.
 
-| Page                      | Address                                                                                                        |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Home                      | `/`                                                                                                            |
-| Lesson history            | `/lessons` (newest), `/lessons/2026-11-12_7` (one lesson)                                                      |
-| Downloaded lessons        | `/all-lessons` (a tab of Lesson history)                                                                       |
-| Vocabulary                | `/everyday-english` (nine A0 topics) and `/everyday-french` (sixteen A0–B2 topics), each with `/<topic>` links |
-| Verbs                     | `/verbs`, `/verbs/aller`… (core French verbs in the present tense and built-in exercises)                      |
-| Phonetics                 | `/phonetics`, `/phonetics/alphabet`, `/phonetics/a`… (French alphabet, core sounds and exercises)              |
-| Games                     | `/games` (Crossword built from the vocabulary of studied languages)                                            |
-| A question for discussion | `/discuss`                                                                                                     |
-| Level test                | `/level-test` (also works standalone without a document)                                                       |
-| Document                  | `/document`                                                                                                    |
-| Words to learn            | `/my-words`                                                                                                    |
-| Mistakes                  | `/mistakes`                                                                                                    |
-| Stats                     | `/stats`                                                                                                       |
-| Text analysis             | `/text`                                                                                                        |
-| Photo parsing             | `/photo`                                                                                                       |
-| Tutorial                  | `/tutorial`                                                                                                    |
-| News                      | `/news`                                                                                                        |
-| Settings                  | `/settings`                                                                                                    |
-| Lesson space              | `/call` (opened by **Lesson space**, not in the menu)                                                          |
+| Page                      | Address                                                                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Home                      | `/`                                                                                                                                   |
+| Lesson history            | `/lessons` (newest), `/lessons/2026-11-12_7` (one lesson)                                                                             |
+| Downloaded lessons        | `/all-lessons` (a tab of Lesson history)                                                                                              |
+| Vocabulary                | `/everyday-english` (A0–A1 grammar & vocabulary path, 14 topics) and `/everyday-french` (16 A0–B2 topics), each with `/<topic>` links |
+| Verbs                     | `/verbs`, `/verbs/aller`… (core French verbs in the present tense and built-in exercises)                                             |
+| Phonetics                 | `/phonetics`, `/phonetics/alphabet`, `/phonetics/a`… (French alphabet, core sounds and exercises)                                     |
+| Games                     | `/games` (Crossword built from the vocabulary of studied languages)                                                                   |
+| A question for discussion | `/discuss`                                                                                                                            |
+| Level test                | `/level-test` (also works standalone without a document)                                                                              |
+| Document                  | `/document`                                                                                                                           |
+| Words to learn            | `/my-words`                                                                                                                           |
+| Mistakes                  | `/mistakes`                                                                                                                           |
+| Stats                     | `/stats`                                                                                                                              |
+| Text analysis             | `/text`                                                                                                                               |
+| Photo parsing             | `/photo`                                                                                                                              |
+| Tutorial                  | `/tutorial`                                                                                                                           |
+| News                      | `/news`                                                                                                                               |
+| Settings                  | `/settings`                                                                                                                           |
+| Lesson space              | `/call` (opened by **Lesson space**, not in the menu)                                                                                 |
 
 `vercel.json` sends every address except `/api/…` to the app, so refreshing any page works.
 

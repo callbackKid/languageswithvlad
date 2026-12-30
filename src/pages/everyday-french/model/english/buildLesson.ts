@@ -21,20 +21,35 @@ type Scene = {
 };
 
 // A single bracketed answer keeps the spoken, ordered and gap versions of a scene in sync.
-const splitTurn = (translation: LessonText, index: number) => {
+export const splitTurn = (translation: LessonText, index: number) => {
   const marked = translation.en;
-  const match = /\[([^\]]+)\]/.exec(marked);
-  const answer = match?.[1];
+  const answers: string[] = [];
+  const segments: string[] = [];
+  const pattern = /\[([^\]]+)\]/g;
+  let lastIndex = 0;
+  let match = pattern.exec(marked);
+
+  while (match !== null) {
+    segments.push(marked.slice(lastIndex, match.index));
+    const answer = match[1];
+
+    if (answer) {
+      answers.push(answer);
+    }
+
+    lastIndex = match.index + match[0].length;
+    match = pattern.exec(marked);
+  }
+
+  segments.push(marked.slice(lastIndex));
   const text = marked.replace(/[[\]]/g, '');
 
   return {
     who: index % 2 === 0 ? 'A' : 'B',
     translation: { ...translation, en: text },
     text,
-    answers: answer ? [answer] : [],
-    segments: match
-      ? [marked.slice(0, match.index), marked.slice(match.index + match[0].length)]
-      : [text],
+    answers,
+    segments,
   };
 };
 
@@ -181,7 +196,9 @@ const examples = {
       'How do you spell it?',
     ],
   ],
-} satisfies Record<keyof typeof englishCards, [string, ...string[]][]>;
+} as const satisfies Record<string, [string, ...string[]][]>;
+
+type A0TopicId = keyof typeof examples;
 
 const COLOUR_SWATCHES: Record<string, string> = {
   'a red bag': '/english/colour-red.svg',
@@ -193,11 +210,7 @@ const COLOUR_SWATCHES: Record<string, string> = {
   'white boots': '/english/colour-white.svg',
 };
 
-export const buildLesson = (
-  id: keyof typeof englishCards,
-  intro: LessonText,
-  scenes: Scene[]
-): EverydayLesson => {
+export const buildLesson = (id: A0TopicId, intro: LessonText, scenes: Scene[]): EverydayLesson => {
   const dialogues = scenes.map(({ title, turns, alternatives, picture, term }) => {
     const lines = turns.map(splitTurn);
     const answers = lines.flatMap((turn) => turn.answers);

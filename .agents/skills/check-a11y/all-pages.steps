@@ -40,6 +40,21 @@ a11y everyday-english
 nav /everyday-english/feelings
 wait-text How do you feel?
 a11y everyday-english-feelings
+nav /everyday-english/present-simple
+wait-text Present Simple: I work, she works
+a11y everyday-english-present-simple
+nav /everyday-english/daily-routine
+wait-text Daily routine and telling time
+a11y everyday-english-daily-routine
+nav /everyday-english/frequency-adverbs
+wait-text Always, sometimes, never
+a11y everyday-english-frequency-adverbs
+nav /everyday-english/free-time
+wait-text Free time and hobbies
+a11y everyday-english-free-time
+nav /everyday-english/present-simple-questions
+wait-text Do you…? Does she…?
+a11y everyday-english-present-simple-questions
 nav /verbs
 wait-for h1
 a11y verbs

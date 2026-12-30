@@ -1,22 +1,30 @@
+import { Check, CheckCircle2 } from 'lucide-react';
 import { type FC, useState } from 'react';
 
 import { SoundMarkupBar, SoundText, useSoundColours } from '@/features/sound-markup';
 import { useTranslationLanguage } from '@/shared/config';
 import { translator, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
-import { type MatchPair, Match } from '@/widgets/word-list';
 
 import { everydayFrenchText } from '../i18n/everydayFrench';
+import {
+  MASTERY_EXERCISES,
+  hasPassedExercise,
+  isLessonMastered,
+  passedExerciseCount,
+  recordEnglishExerciseResult,
+  useEnglishProgress,
+} from '../model/english/progress';
+import { findEnglishStageLesson, nextEnglishLesson } from '../model/english/stages';
 import { practiceRound } from '../model/round';
-import { type EverydayLesson, wordTranslation } from '../model/types';
-import DialogueGapExercise from './DialogueGapExercise';
+import type { EverydayLesson } from '../model/types';
+import grammarStyles from './EnglishGrammar.module.css';
+import EnglishGrammarSections from './EnglishGrammarSections';
+import EverydayExerciseRunner, { type EverydayExerciseMode } from './EverydayExerciseRunner';
 import styles from './EverydayFrench.module.css';
-import LessonPicture from './LessonPicture';
-import OrderDialogueExercise from './OrderDialogueExercise';
 import WordCard from './WordCard';
-
-type ExerciseMode = 'order' | 'gaps' | 'match';
 
 type EverydayLessonViewProps = {
   lesson: EverydayLesson;
@@ -25,20 +33,32 @@ type EverydayLessonViewProps = {
 const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
   const { t } = useTranslation(everydayFrenchText);
   const translationOf = useTranslationLanguage();
+  const progress = useEnglishProgress();
 
   const language = lesson.language ?? 'fr';
+  const isEnglish = language === 'en';
 
   const showColours = useSoundColours() && language === 'fr';
 
   const pictures =
-    lesson.id !== 'countries' && language === 'en' && lesson.words.every((item) => item.picture);
-
+    lesson.id !== 'countries' && isEnglish && lesson.words.every((item) => item.picture);
   const translationLanguage = translationOf(language);
 
-  const [exercise, setExercise] = useState<ExerciseMode | null>(null);
+  const [exercise, setExercise] = useState<EverydayExerciseMode | null>(null);
   const [matchRound, setMatchRound] = useState(0);
-
+  const [masteredNow, setMasteredNow] = useState(false);
   const [selection, setSelection] = useState(() => practiceRound(lesson.words, language));
+
+  const stageLesson = isEnglish ? findEnglishStageLesson(lesson.id) : undefined;
+  const mastered = isEnglish && isLessonMastered(progress, lesson.id);
+  const passedCount = isEnglish ? passedExerciseCount(progress, lesson.id) : 0;
+  const nextLesson = isEnglish && mastered ? nextEnglishLesson(lesson.id) : undefined;
+
+  const closeExercise = () => {
+    stopSpeaking();
+    setExercise(null);
+    setMasteredNow(false);
+  };
 
   const startMatch = () => {
     setSelection(practiceRound(lesson.words, language));
@@ -46,63 +66,40 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
     setExercise('match');
   };
 
+  const handleComplete = (mode: EverydayExerciseMode, result: { score: number; total: number }) => {
+    if (!isEnglish) {
+      return;
+    }
+
+    const outcome = recordEnglishExerciseResult(lesson.id, mode, result.score, result.total);
+
+    if (outcome.masteredNow) {
+      setMasteredNow(true);
+    }
+  };
+
+  const masteredBanner = masteredNow
+    ? t('lessonMasteredNote', { count: stageLesson?.wordCount ?? lesson.words.length })
+    : undefined;
+
   const matchHint = pictures ? 'pictureHint' : 'matchHint';
   const instructions = translator(everydayFrenchText, translationLanguage);
 
-  if (exercise === 'order') {
+  if (exercise !== null) {
     return (
-      <OrderDialogueExercise
+      <EverydayExerciseRunner
+        mode={exercise}
+        lesson={lesson}
         language={language}
-        lessonTitle={lesson.title}
-        dialogues={lesson.dialogues}
-        onClose={() => setExercise(null)}
-      />
-    );
-  }
-
-  if (exercise === 'gaps') {
-    return (
-      <DialogueGapExercise
-        language={language}
-        lessonTitle={lesson.title}
-        dialogues={lesson.gapDialogues}
-        onClose={() => setExercise(null)}
-      />
-    );
-  }
-
-  if (exercise === 'match') {
-    const matchPairs: MatchPair[] = selection.map((item) => {
-      const translation = wordTranslation(item, translationLanguage);
-
-      return {
-        id: item.word,
-        a: item.word,
-        b: translation,
-        ...(pictures &&
-          item.picture && {
-            visual: (
-              <LessonPicture
-                picture={item.picture}
-                label={translation}
-                language={translationLanguage}
-              />
-            ),
-          }),
-      };
-    });
-
-    return (
-      <Match
-        key={matchRound}
-        pairs={matchPairs}
-        title={t(pictures ? 'pictureTitle' : 'matchTitle')}
-        mode="words"
-        hint={<span lang={translationLanguage}>{instructions.t(matchHint)}</span>}
-        language={language}
-        closeLabel={t('backToTopic')}
-        onClose={() => setExercise(null)}
-        onRestart={startMatch}
+        translationLanguage={translationLanguage}
+        pictures={pictures}
+        matchRound={matchRound}
+        selection={selection}
+        {...(masteredBanner ? { masteredBanner } : {})}
+        {...(nextLesson ? { nextLesson } : {})}
+        onRestartMatch={startMatch}
+        onComplete={handleComplete}
+        onClose={closeExercise}
       />
     );
   }
@@ -113,39 +110,125 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
   const dialoguesId = `${lesson.id}-dialogues`;
   const exercisesId = `${lesson.id}-exercises`;
 
+  const exerciseCards: {
+    mode: EverydayExerciseMode;
+    title: string;
+    hint: string;
+    onStart: () => void;
+  }[] = [
+    ...(lesson.choiceExercise && lesson.choiceExercise.length > 0
+      ? [
+          {
+            mode: 'choice' as const,
+            title: t('choiceTitle'),
+            hint: instructions.t('choiceHint'),
+            onStart: () => setExercise('choice'),
+          },
+        ]
+      : []),
+    ...(lesson.sentenceExercise && lesson.sentenceExercise.length > 0
+      ? [
+          {
+            mode: 'sentence' as const,
+            title: t('sentenceTitle'),
+            hint: instructions.t('sentenceHint'),
+            onStart: () => setExercise('sentence'),
+          },
+        ]
+      : []),
+    ...(lesson.spotFixExercise && lesson.spotFixExercise.length > 0
+      ? [
+          {
+            mode: 'spot-fix' as const,
+            title: t('spotFixTitle'),
+            hint: instructions.t('spotFixHint'),
+            onStart: () => setExercise('spot-fix'),
+          },
+        ]
+      : []),
+    {
+      mode: 'gaps',
+      title: t('gapTitle'),
+      hint: instructions.t('gapHint'),
+      onStart: () => setExercise('gaps'),
+    },
+    {
+      mode: 'order',
+      title: t('orderTitle'),
+      hint: instructions.t('orderHint'),
+      onStart: () => setExercise('order'),
+    },
+    {
+      mode: 'match',
+      title: t(pictures ? 'pictureTitle' : 'matchTitle'),
+      hint: instructions.t(matchHint),
+      onStart: startMatch,
+    },
+  ];
+
   return (
     <article aria-labelledby={titleId}>
-      <header className={styles.intro} lang={language}>
-        <p className={styles.eyebrow}>{lesson.eyebrow}</p>
-        <h2 id={titleId}>{lesson.title}</h2>
+      <header className={styles.intro}>
+        <p className={styles.eyebrow} lang={language}>
+          {lesson.eyebrow}
+        </p>
+        <h2 id={titleId} lang={language}>
+          {lesson.title}
+        </h2>
         <p lang={translationLanguage}>{lesson.intro[translationLanguage]}</p>
+        {isEnglish && (
+          <p
+            className={`${grammarStyles['mastery-bar']} ${mastered ? grammarStyles['mastery-done'] : ''}`.trim()}
+          >
+            <CheckCircle2 size={15} aria-hidden="true" />
+            <span>
+              {mastered
+                ? t('lessonMastered')
+                : t('masteryProgress', {
+                    done: Math.min(passedCount, MASTERY_EXERCISES),
+                    needed: MASTERY_EXERCISES,
+                  })}
+            </span>
+          </p>
+        )}
       </header>
 
       <section aria-labelledby={exercisesId}>
         <h3 id={exercisesId}>{t('exercisesHeading')}</h3>
         <div className={styles['exercise-grid']}>
-          <Button
-            variant="unstyled"
-            className={styles['exercise-card']}
-            onClick={() => setExercise('order')}
-          >
-            <strong>{t('orderTitle')}</strong>
-            <span lang={translationLanguage}>{instructions.t('orderHint')}</span>
-          </Button>
-          <Button
-            variant="unstyled"
-            className={styles['exercise-card']}
-            onClick={() => setExercise('gaps')}
-          >
-            <strong>{t('gapTitle')}</strong>
-            <span lang={translationLanguage}>{instructions.t('gapHint')}</span>
-          </Button>
-          <Button variant="unstyled" className={styles['exercise-card']} onClick={startMatch}>
-            <strong>{t(pictures ? 'pictureTitle' : 'matchTitle')}</strong>
-            <span lang={translationLanguage}>{instructions.t(matchHint)}</span>
-          </Button>
+          {exerciseCards.map((item) => {
+            const passed = isEnglish && hasPassedExercise(progress, lesson.id, item.mode);
+
+            return (
+              <Button
+                key={item.mode}
+                variant="unstyled"
+                className={styles['exercise-card']}
+                onClick={item.onStart}
+              >
+                <span className={grammarStyles['exercise-card-head']}>
+                  <strong>{item.title}</strong>
+                  {passed && (
+                    <span className={grammarStyles['passed-badge']}>
+                      <Check size={12} aria-hidden="true" /> {t('exercisePassed')}
+                    </span>
+                  )}
+                </span>
+                <span lang={translationLanguage}>{item.hint}</span>
+              </Button>
+            );
+          })}
         </div>
       </section>
+
+      {isEnglish && (
+        <EnglishGrammarSections
+          lessonId={lesson.id}
+          {...(lesson.grammarRules ? { grammarRules: lesson.grammarRules } : {})}
+          {...(lesson.contrasts ? { contrasts: lesson.contrasts } : {})}
+          translationLanguage={translationLanguage}
+        />
+      )}
 
       <section aria-labelledby={wordsId}>
         <h3 id={wordsId}>{t('wordsHeading')}</h3>

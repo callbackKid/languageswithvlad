@@ -45,6 +45,48 @@ export type EverydayGapDialogue = {
   turns: readonly EverydayGapTurn[];
 };
 
+export type GrammarRuleExample = {
+  sentence: string;
+  translation: LessonText;
+};
+
+export type GrammarRuleCard = {
+  title: string;
+  pattern?: string;
+  explanation: LessonText;
+  examples: readonly GrammarRuleExample[];
+};
+
+export type ContrastPair = {
+  first: string;
+  second: string;
+  // Marks a common learner mistake so only natural English forms get speech playback.
+  wrong?: 'first' | 'second';
+  note: LessonText;
+};
+
+export type EnglishChoiceQuestion = {
+  prompt: string;
+  options: readonly [string, string, string];
+  answerIndex: 0 | 1 | 2;
+  completed: string;
+  explanation: LessonText;
+};
+
+export type SentenceBuilderQuestion = {
+  translation: LessonText;
+  tokens: readonly string[];
+  sentence: string;
+  explanation: LessonText;
+};
+
+export type SpotFixQuestion = {
+  mistake: string;
+  options: readonly [string, string, string];
+  answerIndex: 0 | 1 | 2;
+  explanation: LessonText;
+};
+
 export type EverydayLesson = {
   language?: 'fr' | 'en';
   id: string;
@@ -54,10 +96,15 @@ export type EverydayLesson = {
   cardSummary: string;
   intro: LessonText;
   dialoguesTitle?: string;
+  grammarRules?: readonly GrammarRuleCard[];
+  contrasts?: readonly ContrastPair[];
   words: readonly EverydayWord[];
   phrases: readonly EverydayPhraseGroup[];
   dialogues: readonly EverydayDialogue[];
   gapDialogues: readonly EverydayGapDialogue[];
+  choiceExercise?: readonly EnglishChoiceQuestion[];
+  sentenceExercise?: readonly SentenceBuilderQuestion[];
+  spotFixExercise?: readonly SpotFixQuestion[];
 };
 
 export const wordTranslation = (word: EverydayWord, translationLanguage: UiLanguage): string =>

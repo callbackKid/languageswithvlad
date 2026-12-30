@@ -118,8 +118,8 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 
 **Building exercises and rounds:**
 
-- [ ] Open Vocabulary with English only, French only and both selected. Open each English A0 topic directly, flip a card and change the translation language. Check English audio and French-only sound colouring.
-- [ ] Check that each English exercise has ten tasks, including retries with twelve feelings. Check both matching groups, dialogue order (5–6 turns), picking any dialogue from the numbered selector, redoing a dialogue after mistakes, one gap per dialogue, translated feedback and the position of the red ball in each room picture.
+- [ ] Open Vocabulary with English only, French only and both selected. On `/everyday-english`, check the winding serpentine roadmap (Stages 0–2, 14 lessons), Grammar/Vocabulary badges, **Next step** card, stage overview, lazy loading of each `/everyday-english/<slug>` lesson, and mastery persistence (`english-roadmap-progress`) after passing two exercises at ≥80% (plus safe fallback on corrupted storage). Open each Stage 2 A1 lesson (`present-simple`, `daily-routine`, `frequency-adverbs`, `free-time`, `present-simple-questions`), check **Grammar and usage rules**, **Don’t confuse** pairs, card flips across translation languages, and all six exercises (**Choose the right form**, **Build the sentence**, **Fix the mistake**, **Complete the dialogue**, **Put the dialogue in order**, **Match the translation**).
+- [ ] Check that each English A0 exercise has ten tasks, including retries with twelve feelings. Check both matching groups, dialogue order (5–6 turns), picking any dialogue from the numbered selector, redoing a dialogue after mistakes, one gap per dialogue, translated feedback and the position of the red ball in each room picture.
 
 - [ ] `toCrosswordLetters`, `toAnswer`, `generateCrossword` (`src/pages/games/lib/crossword.ts`): article stripping, `œ`/`æ`/`ß`, length bounds, every word crosses another, no side-by-side touching, cell numbering.
 - [ ] `overlaps` / `distractors` (`src/entities/lesson/model/quiz.ts`).

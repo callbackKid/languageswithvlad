@@ -36,6 +36,11 @@ export const ENGLISH_TOPICS = {
   introductions: 'introductions',
   countries: 'countries',
   classroom: 'classroom',
+  presentSimple: 'present-simple',
+  dailyRoutine: 'daily-routine',
+  frequencyAdverbs: 'frequency-adverbs',
+  freeTime: 'free-time',
+  presentSimpleQuestions: 'present-simple-questions',
 } as const;
 
 export const ORDER_A_DRINK_PATH = EVERYDAY_FRENCH_PATH + '/commander-une-boisson';

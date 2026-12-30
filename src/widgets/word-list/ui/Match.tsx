@@ -63,6 +63,8 @@ type MatchProps = {
   closeLabel?: string;
   hint?: ReactNode;
   title?: string;
+  completionExtra?: ReactNode;
+  onComplete?: (result: { score: number; total: number }) => void;
   onClose: () => void;
   onRestart: () => void;
 };
@@ -74,6 +76,8 @@ const Match: FC<MatchProps> = ({
   closeLabel,
   hint,
   title: customTitle,
+  completionExtra,
+  onComplete,
   onClose,
   onRestart,
 }) => {
@@ -118,11 +122,16 @@ const Match: FC<MatchProps> = ({
     const word = byId[leftId]?.word;
 
     if (leftId === rightId) {
+      const finishedRound = done.size + 1 === round.length && rest.length === 0;
       setDone((previous) => new Set(previous).add(leftId));
       setCleared((previous) => previous + 1);
 
       if (word) {
         recordWord(word, true);
+      }
+
+      if (finishedRound && onComplete) {
+        onComplete({ score: pairs.length, total: pairs.length + mistakes });
       }
     } else {
       setWrong([leftId, rightId]);
@@ -203,11 +212,13 @@ const Match: FC<MatchProps> = ({
       <div className="ex">
         <ExerciseHead title={title} onClose={onClose} closeLabel={closeLabel} />
         <p className="score">{t('pairsDone', { count: pairs.length, mistakes })}</p>
+        {completionExtra}
         {grid}
         <div className="row-actions">
           <Button variant="primary" onClick={onRestart}>
             {t('playAgain')}
           </Button>
+          {closeLabel && <Button onClick={onClose}>{closeLabel}</Button>}
         </div>
       </div>
     );

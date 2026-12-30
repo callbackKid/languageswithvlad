@@ -1,0 +1,327 @@
+.mastery-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mastery-done {
+  color: var(--ok);
+}
+
+.exercise-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.passed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.mastered-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--ok);
+  border-radius: 10px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.next-lesson-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Grammar rules & Don't confuse cards */
+.rules-grid,
+.contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
+}
+
+.rule-card,
+.contrast-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rule-head h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rule-pattern {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.rule-explanation,
+.contrast-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.rule-examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.rule-example {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.rule-example-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rule-example-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rule-example-text span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contrast-pair {
+  display: grid;
+  gap: 6px;
+}
+
+.contrast-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.contrast-item-wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--ink);
+}
+
+.contrast-item-wrong svg {
+  color: var(--bad-text);
+  flex-shrink: 0;
+}
+
+.contrast-item-right {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ink);
+}
+
+.contrast-item-right svg {
+  color: var(--ok);
+  flex-shrink: 0;
+}
+
+.contrast-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Zero-AI grammar exercises */
+.prompt-box {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font: 600 clamp(17px, 2.8vw, 21px) / 1.35 var(--serif);
+  color: var(--ink);
+}
+
+.mistake-box {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--bad);
+  border-radius: 10px;
+  background: var(--bad-soft);
+}
+
+.mistake-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mistake-text {
+  margin: 0;
+  font: 600 clamp(16px, 2.6vw, 19px) / 1.35 var(--serif);
+  color: var(--ink);
+}
+
+.feedback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.feedback-sentence {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.feedback-note {
+  margin: 0 0 10px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* Sentence builder tile area */
+.builder-prompt {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.builder-zone {
+  min-height: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px dashed var(--margin);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.builder-zone-ok {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.builder-zone-bad {
+  border-style: solid;
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.builder-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tile-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.word-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.word-tile:hover:not(:disabled) {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+.word-tile-placed {
+  background: var(--paper);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.word-tile-used {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

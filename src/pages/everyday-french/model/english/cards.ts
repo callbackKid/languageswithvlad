@@ -1,13 +1,18 @@
 import { ENGLISH_PATH, ENGLISH_TOPICS } from '@/shared/config';
 
-type Topic = keyof typeof ENGLISH_TOPICS;
+export type EnglishTopicId = keyof typeof ENGLISH_TOPICS;
 
-const card = (id: Topic, title: string, cardSummary: string) => ({
+const card = (
+  id: EnglishTopicId,
+  title: string,
+  cardSummary: string,
+  cefr: 'A0' | 'A1' = 'A0'
+) => ({
   id,
   path: ENGLISH_PATH + '/' + ENGLISH_TOPICS[id],
   title,
   cardSummary,
-  eyebrow: 'English · A0',
+  eyebrow: `English · ${cefr}`,
   language: 'en' as const,
 });
 
@@ -52,5 +57,35 @@ export const englishCards = {
     'classroom',
     'In the classroom',
     'Name classroom objects and ask your teacher for help.'
+  ),
+  presentSimple: card(
+    'presentSimple',
+    'Present Simple: I work, she works',
+    'Talk about habits and facts: add -s for he/she/it and use don’t or doesn’t.',
+    'A1'
+  ),
+  dailyRoutine: card(
+    'dailyRoutine',
+    'Daily routine and telling time',
+    'Wake up, have breakfast, go to work, and say the time with half past and quarter to.',
+    'A1'
+  ),
+  frequencyAdverbs: card(
+    'frequencyAdverbs',
+    'Always, sometimes, never',
+    'Put frequency adverbs before the main verb and after am, is or are.',
+    'A1'
+  ),
+  freeTime: card(
+    'freeTime',
+    'Free time and hobbies',
+    'Talk about weekends and hobbies with play, go and do collocations.',
+    'A1'
+  ),
+  presentSimpleQuestions: card(
+    'presentSimpleQuestions',
+    'Do you…? Does she…?',
+    'Ask yes/no and wh-questions in the Present Simple and give short answers.',
+    'A1'
   ),
 };

@@ -25,11 +25,15 @@ import {
 import type { EverydayDialogue } from '../model/types';
 import DialoguePicker, { type RoundStatus } from './DialoguePicker';
 import styles from './EverydayExercises.module.css';
+import ExerciseOutcome, { type NextLessonLink } from './ExerciseOutcome';
 
 type OrderDialogueExerciseProps = {
   language: 'en' | 'fr';
   lessonTitle: string;
   dialogues: readonly EverydayDialogue[];
+  masteredBanner?: string;
+  nextLesson?: NextLessonLink;
+  onComplete?: (result: { score: number; total: number }) => void;
   onClose: () => void;
 };
 
@@ -37,6 +41,9 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   language,
   lessonTitle,
   dialogues,
+  masteredBanner,
+  nextLesson,
+  onComplete,
   onClose,
 }) => {
   const { t } = useTranslation(everydayFrenchText);
@@ -95,22 +102,15 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
     const totals = totalRoundScores(scores);
 
     return (
-      <div className="ex">
-        <ExerciseHead
-          title={`${t('orderTitle')} — ${lessonTitle}`}
-          onClose={onClose}
-          closeLabel={t('backToTopic')}
-        />
-        <p className="score">
-          {commonText.t('scoreLine', { score: totals.right, total: totals.total })}
-        </p>
-        <div className="row-actions">
-          <Button variant="primary" onClick={restart}>
-            {t('again')}
-          </Button>
-          <Button onClick={onClose}>{t('backToTopic')}</Button>
-        </div>
-      </div>
+      <ExerciseOutcome
+        title={`${t('orderTitle')} — ${lessonTitle}`}
+        score={totals.right}
+        total={totals.total}
+        {...(masteredBanner ? { masteredBanner } : {})}
+        {...(nextLesson ? { nextLesson } : {})}
+        onRestart={restart}
+        onClose={onClose}
+      />
     );
   }
 
@@ -185,7 +185,9 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   const advance = () => {
     if (nextIndex === null) {
       stopSpeaking();
+      const totals = totalRoundScores(scores);
       setFinished(true);
+      onComplete?.({ score: totals.right, total: totals.total });
 
       return;
     }

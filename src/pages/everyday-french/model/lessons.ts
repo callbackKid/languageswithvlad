@@ -171,6 +171,15 @@ const LOADERS: Record<string, () => Promise<EverydayLesson>> = {
     import('./english/countries').then((module) => module.default),
   [englishCards.classroom.path]: () =>
     import('./english/classroom').then((module) => module.default),
+  [englishCards.presentSimple.path]: () =>
+    import('./english/presentSimple').then((module) => module.default),
+  [englishCards.dailyRoutine.path]: () =>
+    import('./english/dailyRoutine').then((module) => module.default),
+  [englishCards.frequencyAdverbs.path]: () =>
+    import('./english/frequencyAdverbs').then((module) => module.default),
+  [englishCards.freeTime.path]: () => import('./english/freeTime').then((module) => module.default),
+  [englishCards.presentSimpleQuestions.path]: () =>
+    import('./english/presentSimpleQuestions').then((module) => module.default),
   [INTRODUCE_YOURSELF_PATH]: () =>
     import('./introduceYourself').then((module) => module.INTRODUCE_YOURSELF_LESSON),
   [TAXI_PATH]: () => import('./taxi').then((module) => module.TAXI_LESSON),

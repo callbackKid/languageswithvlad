@@ -52,6 +52,24 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'new',
+        languages: ['en'],
+        text: {
+          en: 'English in Vocabulary now follows a winding grammar and vocabulary learning path with a Next step card, mastery tracking, Grammar and Vocabulary badges, and five new Stage 2 (A1) lessons — Present Simple, Daily routine and telling time, Always / sometimes / never, Free time and hobbies, and Do you…? Does she…? — complete with grammar rule cards, Don’t confuse pairs and three new exercises (Choose the right form, Build the sentence, and Fix the mistake).',
+          ru: 'Английский в разделе «Лексика» теперь оформлен как пошаговый путь по грамматике и лексике с карточкой «Следующий шаг», отслеживанием освоения, метками «Грамматика» и «Лексика» и пятью новыми уроками этапа 2 (A1) — Present Simple, распорядок дня и время, наречия частотности, свободное время и хобби, а также вопросы с Do / Does — с карточками правил, парами «Не путайте» и тремя новыми упражнениями («Выбрать правильную форму», «Собрать предложение» и «Исправить ошибку»).',
+          fr: 'L’anglais dans « Vocabulaire » suit désormais un parcours progressif de grammaire et de vocabulaire avec une carte « Prochaine étape », le suivi de la maîtrise, des badges « Grammaire » et « Vocabulaire » et cinq nouvelles leçons de l’étape 2 (A1) — Present Simple, routine quotidienne et heure, adverbes de fréquence, temps libre et loisirs, et questions avec Do / Does — accompagnées de cartes de règles, de paires « À ne pas confondre » et de trois nouveaux exercices (« Choisir la bonne forme », « Construire la phrase » et « Corriger l’erreur »).',
+          de: 'Englisch im Bereich „Wortschatz“ folgt jetzt einem schrittweisen Grammatik- und Wortschatzpfad mit einer Karte für den nächsten Schritt, Fortschrittsverfolgung, Kennzeichnungen für Grammatik und Wortschatz sowie fünf neuen Lektionen der Stufe 2 (A1) — Present Simple, Tagesablauf und Uhrzeit, Häufigkeitsadverbien, Freizeit und Hobbys sowie Fragen mit Do / Does — samt Regelkarten, „Nicht verwechseln“-Paaren und drei neuen Übungen („Richtige Form wählen“, „Satz bauen“ und „Fehler korrigieren“).',
+          es: 'El inglés en «Vocabulario» sigue ahora una ruta progresiva de gramática y vocabulario con la tarjeta «Siguiente paso», seguimiento de las lecciones dominadas, etiquetas de «Gramática» y «Vocabulario» y cinco nuevas lecciones de la etapa 2 (A1) — Present Simple, rutina diaria y la hora, adverbios de frecuencia, tiempo libre y aficiones, y preguntas con Do / Does — con tarjetas de reglas, pares «No confundir» y tres nuevos ejercicios («Elegir la forma correcta», «Construir la frase» y «Corregir el error»).',
+          pt: 'O inglês em «Vocabulário» segue agora um percurso progressivo de gramática e vocabulário com o cartão «Próximo passo», acompanhamento das lições dominadas, etiquetas «Gramática» e «Vocabulário» e cinco novas lições da etapa 2 (A1) — Present Simple, rotina diária e horas, advérbios de frequência, tempos livres e passatempos, e perguntas com Do / Does — com cartões de regras, pares «Não confundir» e três novos exercícios («Escolher a forma certa», «Construir a frase» e «Corrigir o erro»).',
+          it: 'L’inglese in «Lessico» segue ora un percorso progressivo di grammatica e lessico con la scheda «Prossimo passo», il monitoraggio delle lezioni assimilate, le etichette «Grammatica» e «Lessico» e cinque nuove lezioni della tappa 2 (A1) — Present Simple, routine quotidiana e l’ora, avverbi di frequenza, tempo libero e hobby, e domande con Do / Does — con schede di regole, coppie «Da non confondere» e tre nuovi esercizi («Scegli la forma giusta», «Costruisci la frase» e «Correggi l’errore»).',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-29',
+    items: [
+      {
+        kind: 'new',
         languages: ['fr'],
         text: {
           en: 'Phonetics now follows a six-stage French reading path (30 lessons) with 11 new vowel and contrast lessons — I / Y [i], OU / U [u] vs [y], [i] – [y] – [u], [e] – [ɛ], EU / ŒU [ø] vs [œ], [o] – [ɔ], /E/ – /Œ/ – /O/, unstable [ə], [ɔ̃] – [ɑ̃], [ɛ̃] – [ɑ̃] – [ɔ̃] and oral vs nasal pairs — earlier consonant rules in Stage 2, and clearer alphabet pronunciation.',
