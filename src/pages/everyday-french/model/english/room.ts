@@ -100,22 +100,22 @@ export default buildLesson(
           'È sul tavolo, lì!'
         ),
         line(
-          'And the red ball is on the table, too!',
-          'И красный мяч тоже на столе!',
-          'Et le ballon rouge est sur la table aussi !',
-          'Und der rote Ball ist auch auf dem Tisch!',
-          '¡Y la pelota roja también está sobre la mesa!',
-          'E a bola vermelha também está em cima da mesa!',
-          'E anche la palla rossa è sul tavolo!'
+          'Thanks, Ana! Is my cup on the table, too?',
+          'Спасибо, Ана! А моя чашка тоже на столе?',
+          'Merci, Ana ! Ma tasse est-elle aussi sur la table ?',
+          'Danke, Ana! Steht meine Tasse auch auf dem Tisch?',
+          '¡Gracias, Ana! ¿Mi taza también está sobre la mesa?',
+          'Obrigado, Ana! A minha chávena também está em cima da mesa?',
+          'Grazie, Ana! Anche la mia tazza è sul tavolo?'
         ),
         line(
-          'Thanks, Sam!',
-          'Спасибо, Сэм!',
-          'Merci, Sam !',
-          'Danke, Sam!',
-          '¡Gracias, Sam!',
-          'Obrigada, Sam!',
-          'Grazie, Sam!'
+          'Yes, your cup is there, too!',
+          'Да, твоя чашка тоже там!',
+          'Oui, ta tasse est là aussi !',
+          'Ja, deine Tasse steht auch dort!',
+          '¡Sí, tu taza también está allí!',
+          'Sim, a tua chávena também está ali!',
+          'Sì, anche la tua tazza è lì!'
         ),
       ],
       alternatives: ['in', 'under'],
@@ -533,13 +533,13 @@ export default buildLesson(
           'E la palla rossa è sulla scatola?'
         ),
         line(
-          'Yes, look there! Thanks!',
-          'Да, посмотри туда! Спасибо!',
-          'Oui, regarde là ! Merci !',
-          'Ja, schau mal dort! Danke!',
-          '¡Sí, mira allí! ¡Gracias!',
-          'Sim, olha ali! Obrigado!',
-          'Sì, guarda lì! Grazie!'
+          'Yes, look there! It is on the box.',
+          'Да, посмотри туда! Он на коробке.',
+          'Oui, regarde là ! Il est sur la boîte.',
+          'Ja, schau mal dort! Er ist auf der Kiste.',
+          '¡Sí, mira allí! Está sobre la caja.',
+          'Sim, olha ali! Está em cima da caixa.',
+          'Sì, guarda lì! È sulla scatola.'
         ),
       ],
       alternatives: ['in', 'under'],

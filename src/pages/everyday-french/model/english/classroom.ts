@@ -39,31 +39,31 @@ export default buildLesson(
           'Hai una matita, per favore?'
         ),
         line(
-          'Yes, I have a pencil in my bag.',
-          'Да, у меня есть карандаш в сумке.',
-          'Oui, j’ai un crayon dans mon sac.',
-          'Ja, ich habe einen Bleistift in meiner Tasche.',
-          'Sí, tengo un lápiz en mi bolsa.',
-          'Sim, tenho um lápis no meu saco.',
-          'Sì, ho una matita nella mia borsa.'
+          'Yes, here is a pencil!',
+          'Да, вот карандаш!',
+          'Oui, voici un crayon !',
+          'Ja, hier ist ein Bleistift!',
+          '¡Sí, aquí tienes un lápiz!',
+          'Sim, aqui tens um lápis!',
+          'Sì, ecco una matita!'
         ),
         line(
-          'Thanks, Sam!',
-          'Спасибо, Сэм!',
-          'Merci, Sam !',
-          'Danke, Sam!',
-          '¡Gracias, Sam!',
-          'Obrigada, Sam!',
-          'Grazie, Sam!'
+          'Thanks, Sam! I am ready.',
+          'Спасибо, Сэм! Я готова.',
+          'Merci, Sam ! Je suis prête.',
+          'Danke, Sam! Ich bin bereit.',
+          '¡Gracias, Sam! Estoy lista.',
+          'Obrigada, Sam! Estou pronta.',
+          'Grazie, Sam! Sono pronta.'
         ),
         line(
-          'Are you ready?',
-          'Ты готова?',
-          'Es-tu prête ?',
-          'Bist du bereit?',
-          '¿Estás lista?',
-          'Estás pronta?',
-          'Sei pronta?'
+          'Good! Open your book!',
+          'Отлично! Открывай книгу!',
+          'Bien ! Ouvre ton livre !',
+          'Gut! Schlag dein Buch auf!',
+          '¡Bien! ¡Abre tu libro!',
+          'Ótimo! Abre o teu livro!',
+          'Bene! Apri il libro!'
         ),
       ],
       alternatives: ['chair', 'board'],
@@ -330,40 +330,40 @@ export default buildLesson(
       example: 'Where is the board?',
       turns: [
         line(
-          'Stand up, please, Sam!',
-          'Встань, пожалуйста, Сэм!',
-          'Lève-toi, s’il te plaît, Sam !',
-          'Steh bitte auf, Sam!',
-          '¡Levántate, por favor, Sam!',
-          'Levanta-te, por favor, Sam!',
-          'Alzati, per favore, Sam!'
+          'Good morning! Is the [board] ready?',
+          'Доброе утро! Доска готова?',
+          'Bonjour ! Le tableau est-il prêt ?',
+          'Guten Morgen! Ist die Tafel bereit?',
+          '¡Buenos días! ¿Está lista la pizarra?',
+          'Bom dia! O quadro está pronto?',
+          'Buongiorno! La lavagna è pronta?'
         ),
         line(
-          'Yes, teacher. Where is the [board]?',
-          'Да, учитель. Где доска?',
-          'Oui, professeur. Où est le tableau ?',
-          'Ja, Lehrer. Wo ist die Tafel?',
-          'Sí, profesor. ¿Dónde está la pizarra?',
-          'Sim, professor. Onde está o quadro?',
-          'Sì, insegnante. Dov’è la lavagna?'
+          'Yes, teacher! The board is ready.',
+          'Да, учитель! Доска готова.',
+          'Oui, professeur ! Le tableau est prêt.',
+          'Ja, Lehrer! Die Tafel ist bereit.',
+          '¡Sí, profesor! La pizarra está lista.',
+          'Sim, professor! O quadro está pronto.',
+          'Sì, insegnante! La lavagna è pronta.'
         ),
         line(
-          'The board is here.',
-          'Доска здесь.',
-          'Le tableau est ici.',
-          'Die Tafel ist hier.',
-          'La pizarra está aquí.',
-          'O quadro está aqui.',
-          'La lavagna è qui.'
+          'Good! Stand up, please, Sam.',
+          'Хорошо! Встань, пожалуйста, Сэм.',
+          'Bien ! Lève-toi, s’il te plaît, Sam.',
+          'Gut! Steh bitte auf, Sam.',
+          '¡Bien! Levántate, por favor, Sam.',
+          'Ótimo! Levanta-te, por favor, Sam.',
+          'Bene! Alzati, per favore, Sam.'
         ),
         line(
-          'Good! Thanks!',
-          'Хорошо! Спасибо!',
-          'Bien ! Merci !',
-          'Gut! Danke!',
-          '¡Bien! ¡Gracias!',
-          'Ótimo! Obrigado!',
-          'Bene! Grazie!'
+          'Yes, teacher! I am ready.',
+          'Да, учитель! Я готов.',
+          'Oui, professeur ! Je suis prêt.',
+          'Ja, Lehrer! Ich bin bereit.',
+          '¡Sí, profesor! Estoy listo.',
+          'Sim, professor! Estou pronto.',
+          'Sì, insegnante! Sono pronto.'
         ),
       ],
       alternatives: ['chair', 'pencil'],
@@ -377,38 +377,38 @@ export default buildLesson(
         line(
           'Close your book and [listen], please.',
           'Закройте книги и слушайте, пожалуйста.',
-          'Fermez votre livre et écoutez, s’il vous plaît.',
+          'Fermez vos livres et écoutez, s’il vous plaît.',
           'Schließt bitte eure Bücher und hört zu.',
           'Cerrad el libro y escuchad, por favor.',
           'Fechem o livro e ouçam, por favor.',
           'Chiudete il libro e ascoltate, per favore.'
         ),
         line(
-          'Yes, we are ready!',
-          'Да, мы готовы!',
-          'Oui, nous sommes prêts !',
-          'Ja, wir sind bereit!',
-          '¡Sí, estamos listos!',
-          'Sim, estamos prontos!',
-          'Sì, siamo pronti!'
+          'Yes, teacher! We are ready.',
+          'Да, учитель! Мы готовы.',
+          'Oui, professeur ! Nous sommes prêts.',
+          'Ja, Lehrer! Wir sind bereit.',
+          '¡Sí, profesor! Estamos listos.',
+          'Sim, professor! Estamos prontos.',
+          'Sì, insegnante! Siamo pronti.'
         ),
         line(
-          'Repeat that, please!',
-          'Повторите это, пожалуйста!',
-          'Répétez cela, s’il vous plaît !',
-          'Wiederholt das bitte!',
-          '¡Repetid eso, por favor!',
-          'Repitam isso, por favor!',
-          'Ripetete quello, per favore!'
+          'Good morning! Repeat that, please.',
+          'Доброе утро! Повторите это, пожалуйста.',
+          'Bonjour ! Répétez cela, s’il vous plaît.',
+          'Guten Morgen! Wiederholt das bitte.',
+          '¡Buenos días! Repetid eso, por favor.',
+          'Bom dia! Repitam isso, por favor.',
+          'Buongiorno! Ripetetelo, per favore.'
         ),
         line(
-          'Good! Thanks!',
-          'Отлично! Спасибо!',
-          'Bien ! Merci !',
-          'Gut! Danke!',
-          '¡Bien! ¡Gracias!',
-          'Ótimo! Obrigado!',
-          'Bene! Grazie!'
+          'Good morning!',
+          'Доброе утро!',
+          'Bonjour !',
+          'Guten Morgen!',
+          '¡Buenos días!',
+          'Bom dia!',
+          'Buongiorno!'
         ),
       ],
       alternatives: ['open', 'spell'],
@@ -498,13 +498,13 @@ export default buildLesson(
           'A — N — A.'
         ),
         line(
-          'Thanks, Ana! Close your book. Goodbye!',
-          'Спасибо, Ана! Закрой книгу. До свидания!',
-          'Merci, Ana ! Ferme ton livre. Au revoir !',
-          'Danke, Ana! Schließ dein Buch. Tschüss!',
-          '¡Gracias, Ana! Cierra tu libro. ¡Adiós!',
-          'Obrigado, Ana! Fecha o livro. Adeus!',
-          'Grazie, Ana! Chiudi il libro. Ciao!'
+          'Thanks, Ana! Sit down, please.',
+          'Спасибо, Ана! Садись, пожалуйста.',
+          'Merci, Ana ! Assieds-toi, s’il te plaît.',
+          'Danke, Ana! Setz dich bitte.',
+          '¡Gracias, Ana! Siéntate, por favor.',
+          'Obrigado, Ana! Senta-te, por favor.',
+          'Grazie, Ana! Siediti, per favore.'
         ),
       ],
       alternatives: ['open', 'sit'],

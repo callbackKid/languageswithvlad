@@ -639,7 +639,7 @@ export default buildRichLesson({
           'Tuo fratello studia francese?'
         ),
         line(
-          'Yes, he studies [often], at home.',
+          'Yes, he [often] studies at home.',
           'Да, он часто занимается дома.',
           'Oui, il étudie souvent à la maison.',
           'Ja, er lernt oft zu Hause.',

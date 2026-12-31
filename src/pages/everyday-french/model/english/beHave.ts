@@ -82,85 +82,85 @@ export default buildLesson(
       example: 'You are at home.',
       turns: [
         line(
-          'Good morning! You [are] Ana.',
-          'Доброе утро! Ты Ана.',
-          'Bonjour ! Tu es Ana.',
-          'Guten Morgen! Du bist Ana.',
-          '¡Buenos días! Tú eres Ana.',
-          'Bom dia! Tu és a Ana.',
-          'Buongiorno! Tu sei Ana.'
+          'Hi! You [are] Ana, and I am Sam.',
+          'Привет! Ты Ана, а я Сэм.',
+          'Salut ! Tu es Ana, et moi je suis Sam.',
+          'Hi! Du bist Ana, und ich bin Sam.',
+          '¡Hola! Tú eres Ana y yo soy Sam.',
+          'Olá! Tu és a Ana e eu sou o Sam.',
+          'Ciao! Tu sei Ana e io sono Sam.'
         ),
         line(
-          'Yes, I am Ana!',
-          'Да, я Ана!',
-          'Oui, je suis Ana !',
-          'Ja, ich bin Ana!',
-          '¡Sí, soy Ana!',
-          'Sim, eu sou a Ana!',
-          'Sì, sono Ana!'
+          'Yes, I am Ana! Nice to meet you, Sam!',
+          'Да, я Ана! Приятно познакомиться, Сэм!',
+          'Oui, je suis Ana ! Ravie de te rencontrer, Sam !',
+          'Ja, ich bin Ana! Freut mich, Sam!',
+          '¡Sí, soy Ana! ¡Mucho gusto, Sam!',
+          'Sim, eu sou a Ana! Muito prazer, Sam!',
+          'Sì, sono Ana! Piacere, Sam!'
         ),
         line(
-          'You are at home.',
-          'Ты дома.',
-          'Tu es à la maison.',
-          'Du bist zu Hause.',
-          'Estás en casa.',
-          'Estás em casa.',
-          'Sei a casa.'
+          'Nice to meet you, too, Ana!',
+          'Мне тоже приятно познакомиться, Ана!',
+          'Ravi moi aussi, Ana !',
+          'Freut mich auch, Ana!',
+          '¡Igualmente, Ana!',
+          'Igualmente, Ana!',
+          'Piacere mio, Ana!'
         ),
         line(
-          'Yes! See you tomorrow!',
-          'Да! Увидимся завтра!',
-          'Oui ! À demain !',
-          'Ja! Bis morgen!',
-          '¡Sí! ¡Hasta mañana!',
-          'Sim! Até amanhã!',
-          'Sì! A domani!'
+          'See you tomorrow, Sam!',
+          'Увидимся завтра, Сэм!',
+          'À demain, Sam !',
+          'Bis morgen, Sam!',
+          '¡Hasta mañana, Sam!',
+          'Até amanhã, Sam!',
+          'A domani, Sam!'
         ),
       ],
       alternatives: ['am', 'is'],
     },
     {
-      title: 'He is Sam',
+      title: 'He is at home',
       group: 'Verb to be',
       term: line('he is', 'он (есть)', 'il est', 'er ist', 'él es / está', 'ele é / está', 'lui è'),
       example: 'He is at home.',
       turns: [
         line(
-          'Hi, Ana! He [is] Sam.',
-          'Привет, Ана! Это Сэм.',
-          'Salut, Ana ! C’est Sam.',
-          'Hi, Ana! Das ist Sam.',
-          '¡Hola, Ana! Él es Sam.',
-          'Olá, Ana! Ele é o Sam.',
-          'Ciao, Ana! Lui è Sam.'
+          'Good morning, Mia! Is Tom at home?',
+          'Доброе утро, Мия! Том дома?',
+          'Bonjour, Mia ! Tom est-il à la maison ?',
+          'Guten Morgen, Mia! Ist Tom zu Hause?',
+          '¡Buenos días, Mia! ¿Tom está en casa?',
+          'Bom dia, Mia! O Tom está em casa?',
+          'Buongiorno, Mia! Tom è a casa?'
         ),
         line(
-          'Hello, Sam! Nice to meet you.',
-          'Привет, Сэм! Приятно познакомиться.',
-          'Bonjour, Sam ! Ravie de te rencontrer.',
-          'Hallo, Sam! Freut mich.',
-          '¡Hola, Sam! Mucho gusto.',
-          'Olá, Sam! Muito prazer.',
-          'Ciao, Sam! Piacere.'
+          'Yes, he [is] at home.',
+          'Да, он дома.',
+          'Oui, il est à la maison.',
+          'Ja, er ist zu Hause.',
+          'Sí, está en casa.',
+          'Sim, ele está em casa.',
+          'Sì, è a casa.'
         ),
         line(
-          'He is at home.',
-          'Он дома.',
-          'Il est à la maison.',
-          'Er ist zu Hause.',
-          'Él está en casa.',
-          'Ele está em casa.',
-          'Lui è a casa.'
+          'Good! Nice to see you, Mia!',
+          'Отлично! Рад тебя видеть, Мия!',
+          'Bien ! Content de te voir, Mia !',
+          'Gut! Schön, dich zu sehen, Mia!',
+          '¡Bien! ¡Qué alegría verte, Mia!',
+          'Ótimo! Que bom ver-te, Mia!',
+          'Bene! Che piacere vederti, Mia!'
         ),
         line(
-          'Good! Goodbye!',
-          'Отлично! До свидания!',
-          'Bien ! Au revoir !',
-          'Gut! Auf Wiedersehen!',
-          '¡Bien! ¡Adiós!',
-          'Ótimo! Adeus!',
-          'Bene! Arrivederci!'
+          'Nice to see you, too! Goodbye!',
+          'Я тоже рада тебя видеть! До свидания!',
+          'Moi aussi, contente de te voir ! Au revoir !',
+          'Freut mich auch, dich zu sehen! Auf Wiedersehen!',
+          '¡Igualmente! ¡Adiós!',
+          'Igualmente! Adeus!',
+          'Anche per me! Arrivederci!'
         ),
       ],
       alternatives: ['are', 'am'],
@@ -225,33 +225,41 @@ export default buildLesson(
       example: 'We are at home.',
       turns: [
         line(
-          'Good morning! We [are] at home.',
-          'Доброе утро! Мы дома.',
-          'Bonjour ! Nous sommes à la maison.',
-          'Guten Morgen! Wir sind zu Hause.',
-          '¡Buenos días! Estamos en casa.',
-          'Bom dia! Estamos em casa.',
-          'Buongiorno! Siamo a casa.'
+          'Hello, Ana! Are you and Sam at home?',
+          'Привет, Ана! Вы с Сэмом дома?',
+          'Bonjour, Ana ! Sam et toi, vous êtes à la maison ?',
+          'Hallo, Ana! Seid ihr zu Hause, du und Sam?',
+          '¡Hola, Ana! ¿Sam y tú estáis en casa?',
+          'Olá, Ana! Tu e o Sam estão em casa?',
+          'Ciao, Ana! Tu e Sam siete a casa?'
         ),
         line(
-          'Yes, Sam and I are at home.',
-          'Да, мы с Сэмом дома.',
-          'Oui, Sam et moi, nous sommes à la maison.',
-          'Ja, Sam und ich sind zu Hause.',
-          'Sí, Sam y yo estamos en casa.',
-          'Sim, o Sam e eu estamos em casa.',
-          'Sì, Sam e io siamo a casa.'
+          'Yes, we [are] at home!',
+          'Да, мы дома!',
+          'Oui, nous sommes à la maison !',
+          'Ja, wir sind zu Hause!',
+          '¡Sí, estamos en casa!',
+          'Sim, estamos em casa!',
+          'Sì, siamo a casa!'
         ),
         line(
-          'Good! See you!',
-          'Отлично! Увидимся!',
-          'Bien ! À plus !',
-          'Gut! Bis dann!',
-          '¡Bien! ¡Nos vemos!',
-          'Ótimo! Até logo!',
-          'Bene! Ci vediamo!'
+          'Good! See you tomorrow, Ana!',
+          'Отлично! Увидимся завтра, Ана!',
+          'Bien ! À demain, Ana !',
+          'Gut! Bis morgen, Ana!',
+          '¡Bien! ¡Hasta mañana, Ana!',
+          'Ótimo! Até amanhã, Ana!',
+          'Bene! A domani, Ana!'
         ),
-        line('Bye!', 'Пока!', 'Salut !', 'Tschüss!', '¡Chao!', 'Tchau!', 'Ciao!'),
+        line(
+          'See you tomorrow, Tom! Bye!',
+          'Увидимся завтра, Том! Пока!',
+          'À demain, Tom ! Salut !',
+          'Bis morgen, Tom! Tschüss!',
+          '¡Hasta mañana, Tom! ¡Chao!',
+          'Até amanhã, Tom! Tchau!',
+          'A domani, Tom! Ciao!'
+        ),
       ],
       alternatives: ['is', 'am'],
     },
@@ -324,31 +332,31 @@ export default buildLesson(
           'Ciao, Ana! Ho un gatto.'
         ),
         line(
-          'Nice! It is a good cat.',
-          'Здорово! Это хороший кот.',
-          'Chouette ! C’est un gentil chat.',
-          'Schön! Das ist eine liebe Katze.',
-          '¡Qué bien! Es un buen gato.',
-          'Que bom! É um bom gato.',
-          'Bello! È un bravo gatto.'
+          'Nice! Is it at home?',
+          'Здорово! Он дома?',
+          'Chouette ! Il est à la maison ?',
+          'Schön! Ist sie zu Hause?',
+          '¡Qué bien! ¿Está en casa?',
+          'Que bom! Está em casa?',
+          'Bello! È a casa?'
         ),
         line(
-          'Yes! It is at home.',
-          'Да! Он дома.',
-          'Oui ! Il est à la maison.',
-          'Ja! Sie ist zu Hause.',
-          '¡Sí! Está en casa.',
-          'Sim! Está em casa.',
-          'Sì! È a casa.'
+          'Yes, it is at home, and it has a ball.',
+          'Да, он дома, и у него есть мяч.',
+          'Oui, il est à la maison et il a un ballon.',
+          'Ja, sie ist zu Hause und hat einen Ball.',
+          'Sí, está en casa y tiene una pelota.',
+          'Sim, está em casa e tem uma bola.',
+          'Sì, è a casa e ha una palla.'
         ),
         line(
-          'I have a cat and a ball!',
-          'У меня есть кот и мяч!',
-          'J’ai un chat et un ballon !',
-          'Ich habe eine Katze und einen Ball!',
-          '¡Tengo un gato y una pelota!',
-          'Tenho um gato e uma bola!',
-          'Ho un gatto e una palla!'
+          'Good! See you tomorrow, Sam!',
+          'Отлично! Увидимся завтра, Сэм!',
+          'Bien ! À demain, Sam !',
+          'Gut! Bis morgen, Sam!',
+          '¡Bien! ¡Hasta mañana, Sam!',
+          'Ótimo! Até amanhã, Sam!',
+          'Bene! A domani, Sam!'
         ),
       ],
       alternatives: ['has', 'am'],
@@ -413,40 +421,40 @@ export default buildLesson(
       example: 'He has a ball.',
       turns: [
         line(
-          'Hello, Ana! Sam is at home.',
-          'Привет, Ана! Сэм дома.',
-          'Bonjour, Ana ! Sam est à la maison.',
-          'Hallo, Ana! Sam ist zu Hause.',
-          '¡Hola, Ana! Sam está en casa.',
-          'Olá, Ana! O Sam está em casa.',
-          'Ciao, Ana! Sam è a casa.'
+          'Hi, Ana! Is Tom at home?',
+          'Привет, Ана! Том дома?',
+          'Salut, Ana ! Tom est-il à la maison ?',
+          'Hi, Ana! Ist Tom zu Hause?',
+          '¡Hola, Ana! ¿Tom está en casa?',
+          'Olá, Ana! O Tom está em casa?',
+          'Ciao, Ana! Tom è a casa?'
         ),
         line(
-          'He [has] a ball!',
-          'У него есть мяч!',
-          'Il a un ballon !',
-          'Er hat einen Ball!',
-          '¡Él tiene una pelota!',
-          'Ele tem uma bola!',
-          'Lui ha una palla!'
+          'No, Sam is at home, and he [has] a ball!',
+          'Нет, дома Сэм, и у него есть мяч!',
+          'Non, c’est Sam qui est à la maison, et il a un ballon !',
+          'Nein, Sam ist zu Hause, und er hat einen Ball!',
+          'No, Sam está en casa, ¡y tiene una pelota!',
+          'Não, o Sam está em casa e tem uma bola!',
+          'No, c’è Sam a casa, e ha una palla!'
         ),
         line(
-          'No, he has a bag and a ball.',
-          'Нет, у него есть сумка и мяч.',
-          'Non, il a un sac et un ballon.',
-          'Nein, er hat eine Tasche und einen Ball.',
-          'No, tiene una bolsa y una pelota.',
-          'Não, ele tem um saco e uma bola.',
-          'No, ha una borsa e una palla.'
+          'Nice! Is it a good ball?',
+          'Здорово! Это хороший мяч?',
+          'Chouette ! C’est un bon ballon ?',
+          'Schön! Ist das ein guter Ball?',
+          '¡Qué bien! ¿Es una buena pelota?',
+          'Que bom! É uma boa bola?',
+          'Bello! È una buona palla?'
         ),
         line(
-          'Good! See you tomorrow!',
-          'Отлично! Увидимся завтра!',
-          'Bien ! À demain !',
-          'Gut! Bis morgen!',
-          '¡Bien! ¡Hasta mañana!',
-          'Ótimo! Até amanhã!',
-          'Bene! A domani!'
+          'Yes, it is a good ball! See you tomorrow!',
+          'Да, это хороший мяч! Увидимся завтра!',
+          'Oui, c’est un bon ballon ! À demain !',
+          'Ja, das ist ein guter Ball! Bis morgen!',
+          '¡Sí, es una buena pelota! ¡Hasta mañana!',
+          'Sim, é uma boa bola! Até amanhã!',
+          'Sì, è una buona palla! A domani!'
         ),
       ],
       alternatives: ['have', 'is'],
@@ -458,40 +466,40 @@ export default buildLesson(
       example: 'She has a bag.',
       turns: [
         line(
-          'Hi, Sam! She [has] a bag.',
-          'Привет, Сэм! У неё есть сумка.',
-          'Salut, Sam ! Elle a un sac.',
-          'Hi, Sam! Sie hat eine Tasche.',
-          '¡Hola, Sam! Ella tiene una bolsa.',
-          'Olá, Sam! Ela tem um saco.',
-          'Ciao, Sam! Lei ha una borsa.'
+          'Hi, Sam! Mia is at home. She [has] a nice bag.',
+          'Привет, Сэм! Мия дома. У неё красивая сумка.',
+          'Salut, Sam ! Mia est à la maison. Elle a un joli sac.',
+          'Hi, Sam! Mia ist zu Hause. Sie hat eine schöne Tasche.',
+          '¡Hola, Sam! Mia está en casa. Tiene una bolsa bonita.',
+          'Olá, Sam! A Mia está em casa. Ela tem um saco bonito.',
+          'Ciao, Sam! Mia è a casa. Ha una bella borsa.'
         ),
         line(
-          'Nice! It is a good bag.',
-          'Здорово! Это хорошая сумка.',
-          'Chouette ! C’est un bon sac.',
-          'Schön! Das ist eine gute Tasche.',
-          '¡Qué bien! Es una buena bolsa.',
-          'Que bom! É um bom saco.',
-          'Bello! È una buona borsa.'
+          'Yes, it is a good bag!',
+          'Да, это хорошая сумка!',
+          'Oui, c’est un bon sac !',
+          'Ja, das ist eine gute Tasche!',
+          '¡Sí, es una buena bolsa!',
+          'Sim, é um bom saco!',
+          'Sì, è una buona borsa!'
         ),
         line(
-          'And she has a cat at home.',
-          'И дома у неё есть кот.',
-          'Et elle a un chat à la maison.',
-          'Und sie hat eine Katze zu Hause.',
-          'Y tiene un gato en casa.',
-          'E tem um gato em casa.',
-          'E ha un gatto a casa.'
+          'And she has a cat at home, too.',
+          'А ещё у неё дома есть кот.',
+          'Et elle a aussi un chat à la maison.',
+          'Und sie hat auch eine Katze zu Hause.',
+          'Y también tiene un gato en casa.',
+          'E também tem um gato em casa.',
+          'E ha anche un gatto a casa.'
         ),
         line(
-          'See you tomorrow, Ana!',
-          'Увидимся завтра, Ана!',
-          'À demain, Ana !',
-          'Bis morgen, Ana!',
-          '¡Hasta mañana, Ana!',
-          'Até amanhã, Ana!',
-          'A domani, Ana!'
+          'Nice! See you tomorrow, Ana!',
+          'Здорово! Увидимся завтра, Ана!',
+          'Chouette ! À demain, Ana !',
+          'Schön! Bis morgen, Ana!',
+          '¡Qué bien! ¡Hasta mañana, Ana!',
+          'Que bom! Até amanhã, Ana!',
+          'Bello! A domani, Ana!'
         ),
       ],
       alternatives: ['have', 'is'],
@@ -511,40 +519,40 @@ export default buildLesson(
       example: 'We have a ball.',
       turns: [
         line(
-          'Hello, Ana! We [have] a ball.',
-          'Привет, Ана! У нас есть мяч.',
+          'Good morning, Ana! We [have] a ball.',
+          'Доброе утро, Ана! У нас есть мяч.',
           'Bonjour, Ana ! Nous avons un ballon.',
-          'Hallo, Ana! Wir haben einen Ball.',
-          '¡Hola, Ana! Tenemos una pelota.',
-          'Olá, Ana! Temos uma bola.',
-          'Ciao, Ana! Abbiamo una palla.'
+          'Guten Morgen, Ana! Wir haben einen Ball.',
+          '¡Buenos días, Ana! Tenemos una pelota.',
+          'Bom dia, Ana! Temos uma bola.',
+          'Buongiorno, Ana! Abbiamo una palla.'
         ),
         line(
-          'Yes, and we have a cat!',
-          'Да, и у нас есть кот!',
-          'Oui, et nous avons un chat !',
-          'Ja, und wir haben eine Katze!',
-          '¡Sí, y tenemos un gato!',
-          'Sim, e temos um gato!',
-          'Sì, e abbiamo un gatto!'
+          'Nice! And we have a bag, too.',
+          'Здорово! И сумка у нас тоже есть.',
+          'Chouette ! Et nous avons aussi un sac.',
+          'Schön! Und wir haben auch eine Tasche.',
+          '¡Qué bien! Y también tenemos una bolsa.',
+          'Que bom! E também temos um saco.',
+          'Bello! E abbiamo anche una borsa.'
         ),
         line(
-          'It is a nice cat.',
-          'Это милый кот.',
-          'C’est un gentil chat.',
-          'Das ist eine liebe Katze.',
-          'Es un gato simpático.',
-          'É um gato simpático.',
-          'È un gatto simpatico.'
+          'Yes, it is a good bag!',
+          'Да, это хорошая сумка!',
+          'Oui, c’est un bon sac !',
+          'Ja, das ist eine gute Tasche!',
+          '¡Sí, es una buena bolsa!',
+          'Sim, é um bom saco!',
+          'Sì, è una buona borsa!'
         ),
         line(
-          'Goodbye, Sam!',
-          'До свидания, Сэм!',
-          'Au revoir, Sam !',
-          'Auf Wiedersehen, Sam!',
-          '¡Adiós, Sam!',
-          'Adeus, Sam!',
-          'Arrivederci, Sam!'
+          'Good! See you tomorrow, Sam!',
+          'Отлично! Увидимся завтра, Сэм!',
+          'Bien ! À demain, Sam !',
+          'Gut! Bis morgen, Sam!',
+          '¡Bien! ¡Hasta mañana, Sam!',
+          'Ótimo! Até amanhã, Sam!',
+          'Bene! A domani, Sam!'
         ),
       ],
       alternatives: ['has', 'are'],

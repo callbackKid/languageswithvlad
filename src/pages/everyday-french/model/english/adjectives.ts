@@ -260,22 +260,22 @@ export default buildLesson(
           'No, è una bella giornata!'
         ),
         line(
-          'Are you ready?',
-          'Ты готов?',
-          'Es-tu prêt ?',
-          'Bist du bereit?',
-          '¿Estás listo?',
-          'Estás pronto?',
-          'Sei pronto?'
+          'Is your bag ready?',
+          'Твоя сумка собрана?',
+          'Ton sac est-il prêt ?',
+          'Ist deine Tasche fertig?',
+          '¿Tu bolsa está lista?',
+          'O teu saco está pronto?',
+          'La tua borsa è pronta?'
         ),
         line(
-          'Yes! See you tomorrow!',
-          'Да! Увидимся завтра!',
-          'Oui ! À demain !',
-          'Ja! Bis morgen!',
-          '¡Sí! ¡Hasta mañana!',
-          'Sim! Até amanhã!',
-          'Sì! A domani!'
+          'Yes, I am ready!',
+          'Да, я готов!',
+          'Oui, je suis prêt !',
+          'Ja, ich bin bereit!',
+          '¡Sí, estoy listo!',
+          'Sim, estou pronto!',
+          'Sì, sono pronto!'
         ),
       ],
       alternatives: ['bad', 'old'],
@@ -304,31 +304,31 @@ export default buildLesson(
           'Dove sono i miei occhiali grigi?'
         ),
         line(
-          'Your grey glasses are here.',
-          'Твои серые очки здесь.',
-          'Tes lunettes grises sont ici.',
-          'Deine graue Brille ist hier.',
-          'Tus gafas grises están aquí.',
-          'Os teus óculos cinzentos estão aqui.',
-          'I tuoi occhiali grigi sono qui.'
+          'Your grey glasses are here! Are they new?',
+          'Твои серые очки здесь! Они новые?',
+          'Tes lunettes grises sont ici ! Sont-elles neuves ?',
+          'Deine graue Brille ist hier! Ist sie neu?',
+          '¡Tus gafas grises están aquí! ¿Son nuevas?',
+          'Os teus óculos cinzentos estão aqui! São novos?',
+          'I tuoi occhiali grigi sono qui! Sono nuovi?'
         ),
         line(
-          'Thanks! Are they old?',
-          'Спасибо! Они старые?',
-          'Merci ! Sont-elles vieilles ?',
-          'Danke! Ist sie alt?',
-          '¡Gracias! ¿Son viejas?',
-          'Obrigado! São velhos?',
-          'Grazie! Sono vecchi?'
+          'Yes, they are new glasses!',
+          'Да, это новые очки!',
+          'Oui, ce sont de nouvelles lunettes !',
+          'Ja, es ist eine neue Brille!',
+          '¡Sí, son gafas nuevas!',
+          'Sim, são óculos novos!',
+          'Sì, sono occhiali nuovi!'
         ),
         line(
-          'No, they are new glasses!',
-          'Нет, это новые очки!',
-          'Non, ce sont de nouvelles lunettes !',
-          'Nein, es ist eine neue Brille!',
-          '¡No, son gafas nuevas!',
-          'Não, são óculos novos!',
-          'No, sono occhiali nuovi!'
+          'Nice! They are good glasses.',
+          'Здорово! Хорошие очки.',
+          'Chouette ! Ce sont de bonnes lunettes.',
+          'Schön! Das ist eine gute Brille.',
+          '¡Qué bien! Son unas buenas gafas.',
+          'Que bom! São uns bons óculos.',
+          'Bello! Sono dei buoni occhiali.'
         ),
       ],
       alternatives: ['green', 'red'],
@@ -525,22 +525,22 @@ export default buildLesson(
           'Sì, è una borsa rossa!'
         ),
         line(
-          'And my pen is blue.',
-          'А моя ручка синяя.',
-          'Et mon stylo est bleu.',
-          'Und mein Stift ist blau.',
-          'Y mi bolígrafo es azul.',
-          'E a minha caneta é azul.',
-          'E la mia penna è blu.'
+          'Is it a big bag?',
+          'Это большая сумка?',
+          'C’est un grand sac ?',
+          'Ist es eine große Tasche?',
+          '¿Es una bolsa grande?',
+          'É um saco grande?',
+          'È una borsa grande?'
         ),
         line(
-          'Nice! See you tomorrow!',
-          'Здорово! Увидимся завтра!',
-          'Chouette ! À demain !',
-          'Schön! Bis morgen!',
-          '¡Qué bien! ¡Hasta mañana!',
-          'Que bom! Até amanhã!',
-          'Bene! A domani!'
+          'Yes, it is big and light!',
+          'Да, она большая и лёгкая!',
+          'Oui, il est grand et léger !',
+          'Ja, sie ist groß und leicht!',
+          '¡Sí, es grande y ligera!',
+          'Sim, é grande e leve!',
+          'Sì, è grande e leggera!'
         ),
       ],
       alternatives: ['grey', 'green'],

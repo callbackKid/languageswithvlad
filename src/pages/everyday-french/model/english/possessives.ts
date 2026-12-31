@@ -288,43 +288,43 @@ export default buildLesson(
       example: 'Our house is in Spain.',
       turns: [
         line(
-          'Where is [our] house?',
-          'Где наш дом?',
-          'Où est notre maison ?',
-          'Wo ist unser Haus?',
-          '¿Dónde está nuestra casa?',
-          'Onde fica a nossa casa?',
-          'Dov’è la nostra casa?'
+          'Hi, Sam! [Our] house is in Portugal.',
+          'Привет, Сэм! Наш дом в Португалии.',
+          'Salut, Sam ! Notre maison est au Portugal.',
+          'Hi, Sam! Unser Haus ist in Portugal.',
+          '¡Hola, Sam! Nuestra casa está en Portugal.',
+          'Olá, Sam! A nossa casa fica em Portugal.',
+          'Ciao, Sam! La nostra casa è in Portogallo.'
         ),
         line(
-          'Our house is in Portugal.',
-          'Наш дом в Португалии.',
-          'Notre maison est au Portugal.',
-          'Unser Haus ist in Portugal.',
-          'Nuestra casa está en Portugal.',
-          'A nossa casa fica em Portugal.',
-          'La nostra casa è in Portogallo.'
+          'Nice! Is your cat in your house?',
+          'Здорово! А ваш кот у вас дома?',
+          'Chouette ! Votre chat est-il dans votre maison ?',
+          'Schön! Ist eure Katze in eurem Haus?',
+          '¡Qué bien! ¿Vuestro gato está en vuestra casa?',
+          'Que bom! O vosso gato está em vossa casa?',
+          'Bello! Il vostro gatto è a casa vostra?'
         ),
         line(
-          'Is our cat in our house?',
-          'Наш кот в нашем доме?',
-          'Notre chat est-il dans notre maison ?',
-          'Ist unsere Katze in unserem Haus?',
-          '¿Nuestro gato está en nuestra casa?',
-          'O nosso gato está em nossa casa?',
-          'Il nostro gatto è in casa nostra?'
+          'Yes, our cat is at home!',
+          'Да, наш кот дома!',
+          'Oui, notre chat est à la maison !',
+          'Ja, unsere Katze ist zu Hause!',
+          '¡Sí, nuestro gato está en casa!',
+          'Sim, o nosso gato está em casa!',
+          'Sì, il nostro gatto è a casa!'
         ),
         line(
-          'Yes, it is at home!',
-          'Да, он дома!',
-          'Oui, il est à la maison !',
-          'Ja, sie ist zu Hause!',
-          '¡Sí, está en casa!',
-          'Sim, está em casa!',
-          'Sì, è a casa!'
+          'Good! Nice to see you, Ana!',
+          'Отлично! Рад тебя видеть, Ана!',
+          'Bien ! Content de te voir, Ana !',
+          'Gut! Schön, dich zu sehen, Ana!',
+          '¡Bien! ¡Qué alegría verte, Ana!',
+          'Ótimo! Que bom ver-te, Ana!',
+          'Bene! Che piacere vederti, Ana!'
         ),
       ],
-      alternatives: ['my', 'their'],
+      alternatives: ['My', 'Their'],
     },
     {
       title: 'Their bikes',

@@ -736,13 +736,13 @@ export default buildRichLesson({
           'Sì, cuciniamo e mangiamo a casa nostra.'
         ),
         line(
-          'Do they live in our city?',
-          'Они живут в нашем городе?',
-          'Habitent-ils dans notre ville ?',
-          'Wohnen sie in unserer Stadt?',
-          '¿Viven en nuestra ciudad?',
-          'Eles vivem na nossa cidade?',
-          'Abitano nella nostra città?'
+          'Do Tom and Mia live in our city?',
+          'Том и Мия живут в нашем городе?',
+          'Tom et Mia habitent-ils dans notre ville ?',
+          'Wohnen Tom und Mia in unserer Stadt?',
+          '¿Tom y Mia viven en nuestra ciudad?',
+          'O Tom e a Mia vivem na nossa cidade?',
+          'Tom e Mia abitano nella nostra città?'
         ),
         line(
           'No, they [don’t] live here. They live in Italy.',

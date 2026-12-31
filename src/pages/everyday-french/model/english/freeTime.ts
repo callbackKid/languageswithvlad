@@ -600,13 +600,13 @@ export default buildRichLesson({
       distractors: ['play', 'do'],
       turns: [
         line(
-          'Where are their bikes?',
-          'Где их велосипеды?',
-          'Où sont leurs vélos ?',
-          'Wo sind ihre Fahrräder?',
-          '¿Dónde están sus bicis?',
-          'Onde estão as bicicletas deles?',
-          'Dove sono le loro bici?'
+          'Where are Tom and Mia?',
+          'Где Том и Мия?',
+          'Où sont Tom et Mia ?',
+          'Wo sind Tom und Mia?',
+          '¿Dónde están Tom y Mia?',
+          'Onde estão o Tom e a Mia?',
+          'Dove sono Tom e Mia?'
         ),
         line(
           'They are in the park! They [go] cycling on Sunday.',

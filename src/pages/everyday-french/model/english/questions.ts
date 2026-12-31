@@ -153,22 +153,22 @@ export default buildLesson(
           'Sì, ho una penna nella borsa.'
         ),
         line(
-          'Thanks, Sam!',
-          'Спасибо, Сэм!',
-          'Merci, Sam !',
-          'Danke, Sam!',
-          '¡Gracias, Sam!',
-          'Obrigado, Sam!',
-          'Grazie, Sam!'
+          'Good! And do you have a book?',
+          'Отлично! А книга у тебя есть?',
+          'Bien ! Et as-tu un livre ?',
+          'Gut! Und hast du ein Buch?',
+          '¡Bien! ¿Y tienes un libro?',
+          'Ótimo! E tens um livro?',
+          'Bene! E hai un libro?'
         ),
         line(
-          'Do you have a book?',
-          'А книга у тебя есть?',
-          'As-tu un livre ?',
-          'Hast du ein Buch?',
-          '¿Tienes un libro?',
-          'Tens um livro?',
-          'Hai un libro?'
+          'Yes, here is the book!',
+          'Да, вот книга!',
+          'Oui, voici le livre !',
+          'Ja, hier ist das Buch!',
+          '¡Sí, aquí está el libro!',
+          'Sim, aqui está o livro!',
+          'Sì, ecco il libro!'
         ),
       ],
       alternatives: ['Does', 'Are'],

@@ -208,13 +208,13 @@ export default buildLesson(
           'Sì, la mia tazza bianca è sul tavolo.'
         ),
         line(
-          'Here is water, Sam! Thanks!',
-          'Вот вода, Сэм! Спасибо!',
-          'Voici de l’eau, Sam ! Merci !',
-          'Hier ist Wasser, Sam! Danke!',
-          '¡Aquí tienes agua, Sam! ¡Gracias!',
-          'Aqui tens água, Sam! Obrigado!',
-          'Ecco l’acqua, Sam! Grazie!'
+          'Here is cold water, Sam!',
+          'Вот холодная вода, Сэм!',
+          'Voici de l’eau fraîche, Sam !',
+          'Hier ist kaltes Wasser, Sam!',
+          '¡Aquí tienes agua fría, Sam!',
+          'Aqui tens água fria, Sam!',
+          'Ecco dell’acqua fredda, Sam!'
         ),
       ],
       alternatives: ['hungry', 'cold'],
