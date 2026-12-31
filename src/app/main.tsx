@@ -15,8 +15,11 @@ import { Button, Note } from '@/shared/ui/controls';
 import App from './App';
 import ErrorBoundary from './ErrorBoundary';
 import { preloadSecondaryPage } from './lazyPages';
+import { installChunkReloadHandler, reloadForStaleAssets } from './model/chunkReload';
 import { reportError } from './model/errorReporting';
 import { initializeDocumentId } from './model/useDocumentSync';
+
+installChunkReloadHandler();
 
 const root = document.getElementById('root');
 
@@ -34,13 +37,17 @@ const start = async () => {
   try {
     await prepareUiLanguage();
   } catch (error) {
+    if (reloadForStaleAssets()) {
+      return;
+    }
+
     reportError(error, 'Language startup');
     const { somethingWrong, tryAgain } = getUiStartupError();
     appRoot.render(
       <main className="page">
         <Note tone="err" role="alert">
           <h1>{somethingWrong}</h1>
-          <Button onClick={() => void start()}>{tryAgain}</Button>
+          <Button onClick={() => window.location.reload()}>{tryAgain}</Button>
         </Note>
       </main>
     );

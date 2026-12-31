@@ -29,6 +29,27 @@ export const save = (key: string, value: unknown): void => {
   trySave(key, value);
 };
 
+// Session-scoped counterparts for state that should not leak across tabs or survive closing.
+export const loadSession = (key: string): unknown => {
+  try {
+    const stored = sessionStorage.getItem(PREFIX + key);
+
+    return stored ? JSON.parse(stored) : null;
+  } catch {
+    return null;
+  }
+};
+
+export const trySaveSession = (key: string, value: unknown): boolean => {
+  try {
+    sessionStorage.setItem(PREFIX + key, JSON.stringify(value));
+
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 // Listen for other tabs writing this key or clearing local storage.
 export const watchStorage = (key: string, notify: () => void): (() => void) => {
   const onStorage = (event: StorageEvent) => {
