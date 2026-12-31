@@ -1,7 +1,7 @@
 import { buildLesson, line } from './buildLesson';
 
-// Lesson 2 new vocabulary (18 new words on top of Lesson 1):
-// are, is, he, she, it, we, they, have, has, a, yes, no, and, at, home, cat, bag, ball.
+// Lesson 2 new vocabulary (17 new words on top of Lesson 1):
+// are, is, he, she, it, we, they, have, has, a, yes, no, at, home, cat, bag, ball.
 export default buildLesson(
   'beHave',
   line(
@@ -354,6 +354,59 @@ export default buildLesson(
       alternatives: ['has', 'am'],
     },
     {
+      title: 'You have a bag',
+      group: 'Verb to have',
+      term: line(
+        'you have',
+        'у тебя / у вас есть',
+        'tu as / vous avez',
+        'du hast',
+        'tú tienes',
+        'tu tens',
+        'tu hai'
+      ),
+      example: 'You have a bag.',
+      turns: [
+        line(
+          'Hi, Ana! You [have] a nice bag.',
+          'Привет, Ана! У тебя красивая сумка.',
+          'Salut, Ana ! Tu as un joli sac.',
+          'Hi, Ana! Du hast eine schöne Tasche.',
+          '¡Hola, Ana! Tienes una bolsa bonita.',
+          'Olá, Ana! Tens um saco bonito.',
+          'Ciao, Ana! Hai una bella borsa.'
+        ),
+        line(
+          'Yes, it is a good bag!',
+          'Да, это хорошая сумка!',
+          'Oui, c’est un bon sac !',
+          'Ja, das ist eine gute Tasche!',
+          '¡Sí, es una buena bolsa!',
+          'Sim, é um bom saco!',
+          'Sì, è una buona borsa!'
+        ),
+        line(
+          'And you have a ball, too.',
+          'И мяч у тебя тоже есть.',
+          'Et tu as aussi un ballon.',
+          'Und du hast auch einen Ball.',
+          'Y también tienes una pelota.',
+          'E também tens uma bola.',
+          'E hai anche una palla.'
+        ),
+        line(
+          'Yes! See you tomorrow, Sam!',
+          'Да! Увидимся завтра, Сэм!',
+          'Oui ! À demain, Sam !',
+          'Ja! Bis morgen, Sam!',
+          '¡Sí! ¡Hasta mañana, Sam!',
+          'Sim! Até amanhã, Sam!',
+          'Sì! A domani, Sam!'
+        ),
+      ],
+      alternatives: ['has', 'are'],
+    },
+    {
       title: 'He has a ball',
       group: 'Verb to have',
       term: line('he has', 'у него есть', 'il a', 'er hat', 'él tiene', 'ele tem', 'lui ha'),
@@ -492,6 +545,59 @@ export default buildLesson(
           '¡Adiós, Sam!',
           'Adeus, Sam!',
           'Arrivederci, Sam!'
+        ),
+      ],
+      alternatives: ['has', 'are'],
+    },
+    {
+      title: 'They have a ball',
+      group: 'Verb to have',
+      term: line(
+        'they have',
+        'у них есть',
+        'ils / elles ont',
+        'sie haben',
+        'ellos / ellas tienen',
+        'eles / elas têm',
+        'loro hanno'
+      ),
+      example: 'They have a ball.',
+      turns: [
+        line(
+          'Hello, Sam! Tom and Mia have a ball.',
+          'Привет, Сэм! У Тома и Мии есть мяч.',
+          'Bonjour, Sam ! Tom et Mia ont un ballon.',
+          'Hallo, Sam! Tom und Mia haben einen Ball.',
+          '¡Hola, Sam! Tom y Mia tienen una pelota.',
+          'Olá, Sam! O Tom e a Mia têm uma bola.',
+          'Ciao, Sam! Tom e Mia hanno una palla.'
+        ),
+        line(
+          'Nice! They [have] a cat, too.',
+          'Здорово! А ещё у них есть кот.',
+          'Chouette ! Ils ont aussi un chat.',
+          'Schön! Sie haben auch eine Katze.',
+          '¡Qué bien! También tienen un gato.',
+          'Que bom! Também têm um gato.',
+          'Bello! Hanno anche un gatto.'
+        ),
+        line(
+          'Yes, they have a cat and a ball.',
+          'Да, у них есть кот и мяч.',
+          'Oui, ils ont un chat et un ballon.',
+          'Ja, sie haben eine Katze und einen Ball.',
+          'Sí, tienen un gato y una pelota.',
+          'Sim, têm um gato e uma bola.',
+          'Sì, hanno un gatto e una palla.'
+        ),
+        line(
+          'Good! See you tomorrow, Ana!',
+          'Отлично! Увидимся завтра, Ана!',
+          'Bien ! À demain, Ana !',
+          'Gut! Bis morgen, Ana!',
+          '¡Bien! ¡Hasta mañana, Ana!',
+          'Ótimo! Até amanhã, Ana!',
+          'Bene! A domani, Ana!'
         ),
       ],
       alternatives: ['has', 'are'],

@@ -57,7 +57,7 @@ export const ENGLISH_STAGES: readonly EnglishStage[] = [
     },
     lessons: [
       { id: 'introductions', stageId: 'stage-0', kind: 'vocabulary', wordCount: 10 },
-      { id: 'beHave', stageId: 'stage-0', kind: 'grammar', wordCount: 10 },
+      { id: 'beHave', stageId: 'stage-0', kind: 'grammar', wordCount: 12 },
       { id: 'countries', stageId: 'stage-0', kind: 'vocabulary', wordCount: 10 },
       { id: 'questions', stageId: 'stage-0', kind: 'grammar', wordCount: 10 },
     ],
