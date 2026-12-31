@@ -91,8 +91,8 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `annotateFrenchSounds` (`src/features/sound-markup/lib/frenchSounds.ts`): multi-letter sounds (`ou`, `au`/`eau`, `eu`/`œu`, `oi`, `oin`, `ai`/`ei`, `an`/`en`, `on`, `in`/`ain`/`ein`), nasal vs non-nasal vowels (`semaine`, `bonne`, `cinéma`), silent 3rd-plural `-ent` vs pronounced `-ment`/`vent`, silent `h`/`qu`/`gu`/final letters, `l’est` vs `il est`.
 - [ ] `parsePath` (`src/shared/config/routes.ts`): `/lessons/…`, an unknown address.
 - [ ] `findCall` (`src/entities/lesson/lib/call.ts`), `notionIdFrom` / `sourceUrl` (`src/entities/lesson/lib/source.ts`), `splitTranscription` / `withTranscription` (`src/entities/word/lib/transcription.ts`).
-- [ ] `sentenceAround`, `cleanSelection`, `learnedLanguage`, `cardKey`, `asLookUp`, `docLine` (`src/features/look-up-word/model/wordActions.ts`).
-- [ ] `buildReport` (`src/features/send-to-teacher/model/report.ts`): excludes verb forms from unstudied languages and sorts misses descending; `homeworkBlock` (`src/features/make-homework/model/makeHomework.ts`).
+- [ ] `sentenceAround`, `cleanSelection`, `learnedLanguage`, `cardKey`, `asLookUp` (`src/features/look-up-word/model/wordActions.ts`).
+- [ ] `buildReport` (`src/features/send-to-teacher/model/report.ts`): excludes verb forms from unstudied languages and sorts misses descending; `homeworkBlock` (`src/widgets/lesson-view/model/makeHomework.ts`).
 - [ ] `messageFor` (`src/shared/api/index.ts`): `401` with `notion_token` returns the Notion token error without dispatching `cahier:need-code`; `401` with `access_code` or no code dispatches `cahier:need-code`.
 
 **Stored data and what Codex returns** (a mistake here breaks saved progress or the cache):
@@ -119,7 +119,7 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 **Building exercises and rounds:**
 
 - [ ] Open Vocabulary with English only, French only and both selected. On `/everyday-english`, check the winding serpentine roadmap (Stages 0–2, 14 lessons), Grammar/Vocabulary badges, **Next step** card, stage overview, lazy loading of each `/everyday-english/<slug>` lesson, and mastery persistence (`english-roadmap-progress`) after passing two exercises at ≥80% (plus safe fallback on corrupted storage). Open each Stage 2 A1 lesson (`present-simple`, `daily-routine`, `frequency-adverbs`, `free-time`, `present-simple-questions`), check **Grammar and usage rules**, **Don’t confuse** pairs, card flips across translation languages, and all six exercises (**Choose the right form**, **Build the sentence**, **Fix the mistake**, **Complete the dialogue**, **Put the dialogue in order**, **Match the translation**).
-- [ ] Check that English lessons keep Lesson 1 at 15 core English words and add at most 15–25 new words per lesson while recycling previous lessons. Check two-column grouped Useful words in `introductions` (Hello / Goodbye), `beHave` (Verb to be / Verb to have) and `questions` (Yes / No questions / Question words), narrower card widths, both matching groups (including retries with twelve feelings), disjoint 5-dialogue sets for **Put the dialogue in order** vs **Complete the dialogue** (zero repeated dialogues between the two exercises), picking any dialogue from the numbered selector, redoing a dialogue after mistakes, translated feedback, and the position of the red ball in each room picture.
+- [ ] Check that English lessons keep Lesson 1 at 15 core English words and add at most 15–25 new words per lesson while recycling previous lessons. Check two-column grouped Useful words in `introductions` (Hello / Goodbye), `beHave` (Verb to be / Verb to have) and `questions` (Yes / No questions / Question words), narrower card widths, the right-hand **Lesson notes** card (`LessonNotesCard` shared with Lesson space — time stamps, Clear confirmation, collapsible, saved per lesson across reloads and exercises, sticky on desktop and stacked cleanly on narrow screens), both matching groups (including retries with twelve feelings), disjoint 5-dialogue sets for **Put the dialogue in order** vs **Complete the dialogue** (zero repeated dialogues between the two exercises), picking any dialogue from the numbered selector, redoing a dialogue after mistakes, translated feedback, and the position of the red ball in each room picture.
 
 - [ ] `toCrosswordLetters`, `toAnswer`, `generateCrossword` (`src/pages/games/lib/crossword.ts`): article stripping, `œ`/`æ`/`ß`, length bounds, every word crosses another, no side-by-side touching, cell numbering.
 - [ ] `overlaps` / `distractors` (`src/entities/lesson/model/quiz.ts`).
@@ -179,7 +179,7 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 ### API checks to add
 
 - [ ] Mock malformed health, call token and document responses. Confirm that an invalid document never replaces the last successful read.
-- [ ] Check malformed Google and Notion reads. Confirm that a successful Notion write with an unreadable body only needs a block ID when another chunk must follow that block.
+- [ ] Check malformed Google and Notion reads.
 - [ ] With and without an access code, check missing, null, foreign and same-origin JSON POSTs. Confirm rejected requests make no upstream calls.
 - [ ] Try malformed Base64, mismatched image signatures, oversized uploads, a valid screenshot and a valid PDF.
 - [ ] Against a disposable Redis database, share a bucket across two handlers. Check simultaneous hits, expiry, independent visitors, code guesses and the 503 response during an outage.

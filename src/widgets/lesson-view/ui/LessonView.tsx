@@ -10,7 +10,6 @@ import {
 } from '@/entities/lesson';
 import { type Word } from '@/entities/word';
 import { VerbsTab } from '@/features/conjugate-verb';
-import { MakeHomework } from '@/features/make-homework';
 import {
   type Language,
   type LessonTab,
@@ -36,6 +35,7 @@ import {
 import LessonDrawings from './LessonDrawings';
 import { BookTab, GrammarTab, HomeworkTab } from './LessonExtrasTabs';
 import styles from './LessonView.module.css';
+import MakeHomework from './MakeHomework';
 import Notes from './Notes';
 import PhoneticsTab from './PhoneticsTab';
 
@@ -61,7 +61,6 @@ type LessonViewProps = {
   lesson: Lesson;
   docId: string;
   hasClaude: boolean;
-  docWriter?: boolean;
   onAnalysis?: LessonAnalysisCallback;
   // Provided by the page because FSD forbids one widget (lesson-view) from importing another (word-list / homework-exercise).
   renderWords: (props: LessonWordsProps) => ReactNode;
@@ -72,7 +71,6 @@ const LessonView: FC<LessonViewProps> = ({
   lesson,
   docId,
   hasClaude,
-  docWriter,
   onAnalysis,
   renderWords,
   renderHomeworkExercise,
@@ -293,28 +291,16 @@ const LessonView: FC<LessonViewProps> = ({
                       }
                     />
                   )}
-                  {tab === 'homework' &&
-                    isTeacher &&
-                    hasClaude &&
-                    docWriter !== undefined &&
-                    tagged && (
-                      <MakeHomework
-                        lesson={lesson}
-                        words={tagged.words}
-                        language={tagged.language}
-                        docId={docId}
-                        docWriter={docWriter}
-                        hasClaude={hasClaude}
-                      />
-                    )}
-                  {tab === 'book' && extrasState !== 'loading' && (
-                    <BookTab
-                      extras={extras}
-                      docId={docId}
-                      lessonKey={lesson.key}
-                      docWriter={docWriter}
+                  {tab === 'homework' && isTeacher && hasClaude && tagged && (
+                    <MakeHomework
+                      lesson={lesson}
+                      words={tagged.words}
+                      language={tagged.language}
                       hasClaude={hasClaude}
                     />
+                  )}
+                  {tab === 'book' && extrasState !== 'loading' && (
+                    <BookTab extras={extras} hasClaude={hasClaude} />
                   )}
                   {wantsExtras && extras && hasClaude && (
                     <p className={`row-actions ${styles['extras-refresh']}`}>

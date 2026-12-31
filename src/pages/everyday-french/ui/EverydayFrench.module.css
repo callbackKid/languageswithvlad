@@ -1,7 +1,40 @@
 .page {
-  max-width: 1120px;
+  max-width: 1200px;
   margin-inline: auto;
   min-width: 0;
+}
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 28%, 320px);
+  gap: 20px;
+  align-items: start;
+}
+
+.lesson-main {
+  min-width: 0;
+}
+
+.notes-aside {
+  position: sticky;
+  top: 16px;
+  min-width: 0;
+}
+
+.notes-card {
+  background: var(--surface);
+  padding: 14px 16px;
+}
+
+.notes-card :global(.ui-button) {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.notes-card textarea:global(.notes) {
+  min-height: 360px;
+  padding: 12px 14px;
+  font: 15px/1.55 var(--serif);
 }
 
 .lessons {
@@ -76,7 +109,7 @@
 
 .exercise-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 270px));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
   gap: 8px;
 }
 
@@ -110,7 +143,7 @@
 
 .words {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 172px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 162px), 1fr));
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -143,12 +176,12 @@
 }
 
 .word-group .words {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 158px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr));
 }
 
 .phrase-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 340px));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 340px));
   gap: 10px;
   margin: 0;
 }
@@ -390,6 +423,20 @@
 .swatch {
   margin-inline-end: 8px;
   vertical-align: middle;
+}
+
+@media (max-width: 980px) {
+  .lesson-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notes-aside {
+    position: static;
+  }
+
+  .notes-card textarea:global(.notes) {
+    min-height: 200px;
+  }
 }
 
 @media (max-width: 760px) {

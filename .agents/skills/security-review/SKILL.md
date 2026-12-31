@@ -11,14 +11,14 @@ Inspect `api/_lib/http.ts` and every file in `api/*.ts`:
 
 - Every endpoint checks `onlyPost` (or explicit method check) and `checkAccess` before reading private data or calling paid/external APIs.
 - Teacher-only actions check `checkTeacher` on the server (not only `useTeacher()` in the UI) and compare secrets in constant time (`timingSafeEqual`).
-- `api/health.ts` never leaks `docWriter`, `jitsi`, `board`, or other private details to unauthorized callers, and rate-limits failed teacher-code guesses.
+- `api/health.ts` never leaks `jitsi`, `board`, or other private details to unauthorized callers, and rate-limits failed teacher-code guesses.
 - Error responses never leak stack traces, environment variables, tokens, or raw upstream error bodies.
 
 ## 2. Input validation, injection & abuse
 
 - Every request field in `api/*.ts` is read defensively (`text(value, MAX_...)`, `asLanguage`, `asLevel`, `asLevels`, allowlisted `kind`/`action`) with named size limits.
 - IDs interpolated into outbound URLs (Google Doc IDs, Notion IDs) are validated with strict regexes and passed through `encodeURIComponent` — no SSRF or path traversal.
-- Paid AI endpoints, `append`, and `feedback` enforce `checkRateLimit`; image/PDF uploads enforce MIME allowlists, count caps, and total base64 size caps.
+- Paid AI endpoints and `feedback` enforce `checkRateLimit`; image/PDF uploads enforce MIME allowlists, count caps, and total base64 size caps.
 - Prompts in `api/_lib/prompts.ts` isolate untrusted user/document text and never trust model output without client `normalizeX` validation.
 
 ## 3. Client & transport security

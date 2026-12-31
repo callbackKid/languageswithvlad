@@ -1,14 +1,12 @@
 import { X } from 'lucide-react';
 import { type FC, type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-import { type Lesson } from '@/entities/lesson';
 import { type WordCard, normalizeWordCard } from '@/entities/word';
 import {
   type CardFound,
   type LookUp,
   CARD_EVENT,
   cardWord,
-  docLine,
   readWordCard,
   saveWordCard,
 } from '@/features/look-up-word';
@@ -26,12 +24,9 @@ import WordCardBody, { type WordActionView, WORD_ACTION_VIEWS } from './WordCard
 
 type WordActionsProps = {
   hasClaude: boolean;
-  docId: string;
-  lesson: Lesson | null;
-  canWrite: boolean;
 };
 
-const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite }) => {
+const WordActions: FC<WordActionsProps> = ({ hasClaude }) => {
   const { t, rich } = useTranslation(wordActions);
   const commonText = useTranslation(common);
   const [picked, setPicked] = useState<LookUp | null>(null);
@@ -39,8 +34,6 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
   const [view, setView] = useState<WordActionView | null>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
   const [error, setError] = useState('');
-  const [adding, setAdding] = useState<'idle' | 'saving' | 'done' | 'error'>('idle');
-  const [addError, setAddError] = useState('');
   const keyboardTrigger = useRef<HTMLButtonElement | null>(null);
   const menu = useRef<HTMLDivElement>(null);
   // counts selections so an answer that arrives after a newer one is dropped
@@ -55,8 +48,6 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
     setView(null);
     setState('idle');
     setError('');
-    setAdding('idle');
-    setAddError('');
   }, []);
 
   const handleDismiss = useCallback(() => {
@@ -160,26 +151,6 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
     void cardNow();
   };
 
-  const addToLesson = async () => {
-    if (!card || !lesson) {
-      return;
-    }
-
-    setAdding('saving');
-    setAddError('');
-
-    try {
-      await api.append(docId, docLine(card), lesson.key);
-      setAdding('done');
-      window.dispatchEvent(new Event('cahier:doc-changed'));
-    } catch (failure) {
-      setAdding('error');
-      setAddError(
-        failure instanceof ApiError ? failure.message : translator(common).t('addFailed')
-      );
-    }
-  };
-
   if (!picked) {
     return null;
   }
@@ -190,14 +161,6 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
     (candidate) => candidate !== 'conjugate' || hasTables
   );
   const wordElement = (chunk: ReactNode) => <b lang={language}>{chunk}</b>;
-
-  let addLabel = lesson ? t('addToLesson', { n: lesson.n }) : '';
-
-  if (adding === 'saving') {
-    addLabel = commonText.t('adding');
-  } else if (adding === 'done') {
-    addLabel = commonText.t('added');
-  }
 
   // Rendered at the top of App, outside any positioned container, so coordinates stay page-relative.
   return (
@@ -257,33 +220,6 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude, docId, lesson, canWrite 
           hasClaude={hasClaude}
           wordElement={wordElement}
         />
-      )}
-
-      {card && lesson && (
-        <div className={`row-actions ${styles['word-actions-add']}`}>
-          {canWrite ? (
-            <>
-              <Button
-                disabled={adding === 'saving' || adding === 'done'}
-                onClick={() => void addToLesson()}
-              >
-                {addLabel}
-              </Button>
-              {adding === 'done' && (
-                <span className="hint" role="status">
-                  {t('addedToLesson', { n: lesson.n })}
-                </span>
-              )}
-              {adding === 'error' && (
-                <span className="hint err" role="alert">
-                  {addError}
-                </span>
-              )}
-            </>
-          ) : (
-            <p className="hint">{commonText.t('docWriterMissing')}</p>
-          )}
-        </div>
       )}
     </div>
   );

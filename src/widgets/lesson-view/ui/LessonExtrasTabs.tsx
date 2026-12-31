@@ -207,14 +207,10 @@ export const HomeworkTab: FC<HomeworkTabProps> = ({
 
 type BookTabProps = {
   extras: LessonExtras | null;
-  docId: string;
-  lessonKey: string;
-  // whether the server can write to this document; undefined: the lesson isn't in it
-  docWriter: boolean | undefined;
   hasClaude: boolean;
 };
 
-export const BookTab: FC<BookTabProps> = ({ extras, docId, lessonKey, docWriter, hasClaude }) => {
+export const BookTab: FC<BookTabProps> = ({ extras, hasClaude }) => {
   const { t } = useTranslation(paper);
 
   const exercises = extras?.book ?? [];
@@ -244,9 +240,7 @@ export const BookTab: FC<BookTabProps> = ({ extras, docId, lessonKey, docWriter,
         ) : (
           <p className="empty">{t('noBook')}</p>
         ))}
-      {hasClaude && docWriter !== undefined && (
-        <BookImport docId={docId} lessonKey={lessonKey} docWriter={docWriter} />
-      )}
+      {hasClaude && <BookImport />}
     </>
   );
 };

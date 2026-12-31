@@ -1,8 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { GOOGLE_DOC_ID } from './_lib/google.js';
 import { checkAccess, checkRateLimit, fail } from './_lib/http.js';
 import { NOTION_ID, readNotion } from './_lib/notion.js';
+
+// What a Google Docs id looks like; only such ids ever reach a Google URL.
+const GOOGLE_DOC_ID = /^[a-zA-Z0-9_-]{20,100}$/;
 
 // Longest wait for Google's plain-text export before failing with 502.
 const GOOGLE_EXPORT_TIMEOUT_MS = 15_000;

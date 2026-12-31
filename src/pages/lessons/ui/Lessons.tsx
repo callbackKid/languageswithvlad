@@ -60,7 +60,6 @@ type LessonsProps = {
   bank: Bank;
   docId: string;
   hasClaude: boolean;
-  canWrite: boolean;
 };
 
 const Lessons: FC<LessonsProps> = ({
@@ -71,7 +70,6 @@ const Lessons: FC<LessonsProps> = ({
   bank,
   docId,
   hasClaude,
-  canWrite,
 }) => {
   const { t, locale } = useTranslation(app);
 
@@ -240,7 +238,6 @@ const Lessons: FC<LessonsProps> = ({
                 lesson={lesson}
                 docId={docId}
                 hasClaude={hasClaude}
-                docWriter={canWrite}
                 onAnalysis={bank.put}
                 renderWords={(props) => <WordsTab grouped {...props} />}
                 renderHomeworkExercise={({ item, language, onClose, onDone }) => (

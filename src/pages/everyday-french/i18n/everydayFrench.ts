@@ -78,6 +78,9 @@ export const everydayFrenchText = defineMessages({
     },
     exercisePassed: 'Passed',
     nextLessonButton: 'Next lesson: {title}',
+    notesHint:
+      'Write new words (word — translation) and notes for this lesson. Saved on this device.',
+    notesPlaceholder: 'word — translation\nWrite new words and notes here…',
   },
   ru: {
     exercisesHeading: 'Потренировать тему',
@@ -163,6 +166,9 @@ export const everydayFrenchText = defineMessages({
     },
     exercisePassed: 'Пройдено',
     nextLessonButton: 'Следующий урок: {title}',
+    notesHint:
+      'Записывайте новые слова (слово — перевод) и заметки к этому уроку. Сохраняется на этом устройстве.',
+    notesPlaceholder: 'слово — перевод\nЗаписывайте новые слова и заметки здесь…',
   },
   fr: {
     exercisesHeading: 'S’entraîner sur ce thème',
@@ -242,6 +248,9 @@ export const everydayFrenchText = defineMessages({
     },
     exercisePassed: 'Réussi',
     nextLessonButton: 'Leçon suivante : {title}',
+    notesHint:
+      'Notez de nouveaux mots (mot — traduction) et vos remarques sur cette leçon. Enregistré sur cet appareil.',
+    notesPlaceholder: 'mot — traduction\nÉcrivez vos nouveaux mots et vos notes ici…',
   },
   de: {
     exercisesHeading: 'Dieses Thema üben',
@@ -320,6 +329,9 @@ export const everydayFrenchText = defineMessages({
     },
     exercisePassed: 'Bestanden',
     nextLessonButton: 'Nächste Lektion: {title}',
+    notesHint:
+      'Notiere neue Wörter (Wort — Übersetzung) und Anmerkungen zu dieser Lektion. Wird auf diesem Gerät gespeichert.',
+    notesPlaceholder: 'Wort — Übersetzung\nSchreibe hier neue Wörter und Notizen auf…',
   },
   es: {
     exercisesHeading: 'Practicar este tema',
@@ -397,6 +409,9 @@ export const everydayFrenchText = defineMessages({
     },
     exercisePassed: 'Superado',
     nextLessonButton: 'Siguiente lección: {title}',
+    notesHint:
+      'Anota palabras nuevas (palabra — traducción) y apuntes de esta lección. Se guarda en este dispositivo.',
+    notesPlaceholder: 'palabra — traducción\nEscribe aquí palabras nuevas y notas…',
   },
   pt: {
     exercisesHeading: 'Praticar este tema',
@@ -474,6 +489,9 @@ export const everydayFrenchText = defineMessages({
     },
     exercisePassed: 'Superado',
     nextLessonButton: 'Próxima lição: {title}',
+    notesHint:
+      'Aponte palavras novas (palavra — tradução) e notas desta lição. Guardado neste dispositivo.',
+    notesPlaceholder: 'palavra — tradução\nEscreva aqui palavras novas e notas…',
   },
   it: {
     exercisesHeading: 'Esercitati su questo tema',
@@ -551,5 +569,8 @@ export const everydayFrenchText = defineMessages({
     },
     exercisePassed: 'Superato',
     nextLessonButton: 'Prossima lezione: {title}',
+    notesHint:
+      'Annota parole nuove (parola — traduzione) e appunti su questa lezione. Salvato su questo dispositivo.',
+    notesPlaceholder: 'parola — traduzione\nScrivi qui parole nuove e appunti…',
   },
 });

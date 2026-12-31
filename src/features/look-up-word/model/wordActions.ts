@@ -185,15 +185,6 @@ export const cardNote = (card: WordCard): PhotoItem => ({
   language: card.language,
 });
 
-// "avoir raison — был прав (avait raison, imparfait, il)": one line of a lesson in the document.
-export const docLine = (item: PhotoItem): string => {
-  const notes = [item.base && item.base !== item.fr ? item.fr : '', item.tense]
-    .filter(Boolean)
-    .join(', ');
-
-  return `${item.base || item.fr} — ${item.ru}${notes ? ` (${notes})` : ''}`;
-};
-
 // The card as a word for Words to learn: its dictionary form with that form's translation.
 export const cardWord = (card: WordCard): Word => ({
   fr: card.base || card.fr,

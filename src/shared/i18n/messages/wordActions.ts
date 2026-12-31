@@ -1,6 +1,6 @@
 import { defineMessages } from '../core';
 
-// The menu on a word or phrase selected anywhere in the app: translate, define, examples, conjugate, add to the lesson.
+// The menu on a word or phrase selected anywhere in the app: translate, define, examples, conjugate.
 export const wordActions = defineMessages({
   en: {
     dialogLabel: 'Actions for “{word}”',
@@ -13,8 +13,6 @@ export const wordActions = defineMessages({
     failed: 'Couldn’t get an answer from Claude.',
     dictionaryForm: 'Dictionary form: <b>{base}</b>',
     notAVerb: '“{word}” isn’t a verb, so it has no tables.',
-    addToLesson: 'Add to lesson {n}',
-    addedToLesson: 'Added under lesson {n}: it reaches the exercises with the next sync.',
     lookUpLabel: 'Look up a word',
     lookUpPlaceholder: 'Look up a word or phrase…',
     lookUpLanguage: 'Language of the word',
@@ -31,8 +29,6 @@ export const wordActions = defineMessages({
     failed: 'Не удалось получить ответ от Claude.',
     dictionaryForm: 'Словарная форма: <b>{base}</b>',
     notAVerb: '«{word}» — не глагол, поэтому таблиц спряжения нет.',
-    addToLesson: 'Добавить в урок {n}',
-    addedToLesson: 'Добавлено в урок {n}: попадёт в упражнения после следующей синхронизации.',
     lookUpLabel: 'Найти слово',
     lookUpPlaceholder: 'Найти слово или фразу…',
     lookUpLanguage: 'Язык слова',
@@ -49,9 +45,6 @@ export const wordActions = defineMessages({
     failed: 'Impossible d’obtenir une réponse de Claude.',
     dictionaryForm: 'Forme du dictionnaire : <b>{base}</b>',
     notAVerb: '« {word} » n’est pas un verbe, il n’y a donc pas de tableaux de conjugaison.',
-    addToLesson: 'Ajouter à la leçon {n}',
-    addedToLesson:
-      'Ajouté sous la leçon {n} : il rejoindra les exercices à la prochaine synchronisation.',
     lookUpLabel: 'Chercher un mot',
     lookUpPlaceholder: 'Chercher un mot ou une expression…',
     lookUpLanguage: 'Langue du mot',
@@ -68,9 +61,6 @@ export const wordActions = defineMessages({
     failed: 'Von Claude kam keine Antwort.',
     dictionaryForm: 'Grundform: <b>{base}</b>',
     notAVerb: '„{word}“ ist kein Verb und hat deshalb keine Konjugationstabellen.',
-    addToLesson: 'Zu Lektion {n} hinzufügen',
-    addedToLesson:
-      'Unter Lektion {n} hinzugefügt: Beim nächsten Synchronisieren kommt es in die Übungen.',
     lookUpLabel: 'Wort nachschlagen',
     lookUpPlaceholder: 'Wort oder Wendung nachschlagen…',
     lookUpLanguage: 'Sprache des Wortes',
@@ -87,9 +77,6 @@ export const wordActions = defineMessages({
     failed: 'No se pudo obtener una respuesta de Claude.',
     dictionaryForm: 'Forma del diccionario: <b>{base}</b>',
     notAVerb: '«{word}» no es un verbo, así que no tiene tablas de conjugación.',
-    addToLesson: 'Añadir a la lección {n}',
-    addedToLesson:
-      'Añadido a la lección {n}: llegará a los ejercicios con la próxima sincronización.',
     lookUpLabel: 'Buscar una palabra',
     lookUpPlaceholder: 'Buscar una palabra o expresión…',
     lookUpLanguage: 'Idioma de la palabra',
@@ -106,8 +93,6 @@ export const wordActions = defineMessages({
     failed: 'Não foi possível obter uma resposta do Claude.',
     dictionaryForm: 'Forma do dicionário: <b>{base}</b>',
     notAVerb: '«{word}» não é um verbo, por isso não tem tabelas de conjugação.',
-    addToLesson: 'Acrescentar à lição {n}',
-    addedToLesson: 'Acrescentado à lição {n}: entra nos exercícios na próxima sincronização.',
     lookUpLabel: 'Procurar uma palavra',
     lookUpPlaceholder: 'Procurar uma palavra ou expressão…',
     lookUpLanguage: 'Língua da palavra',
@@ -124,9 +109,6 @@ export const wordActions = defineMessages({
     failed: 'Impossibile ottenere una risposta da Claude.',
     dictionaryForm: 'Forma del dizionario: <b>{base}</b>',
     notAVerb: '«{word}» non è un verbo, quindi non ha tabelle di coniugazione.',
-    addToLesson: 'Aggiungi alla lezione {n}',
-    addedToLesson:
-      'Aggiunto alla lezione {n}: entrerà negli esercizi con la prossima sincronizzazione.',
     lookUpLabel: 'Cerca una parola',
     lookUpPlaceholder: 'Cerca una parola o un’espressione…',
     lookUpLanguage: 'Lingua della parola',

@@ -92,16 +92,9 @@ const ERROR_TEXTS: Record<string, CommonKey> = {
   bad_id: 'badDocLink',
   unreachable: 'docUnreachable',
   delivery_failed: 'deliveryFailed',
-  lesson_not_found: 'lessonNotFound',
-  google_off: 'googleOff',
-  google_key: 'googleKey',
-  google_no_edit: 'googleNoEdit',
-  google_unreachable: 'googleUnreachable',
-  google_rejected: 'googleRejected',
   notion_off: 'notionOff',
   notion_token: 'notionToken',
   notion_not_shared: 'notionNotShared',
-  notion_no_write: 'notionNoWrite',
   notion_unreachable: 'notionUnreachable',
   notion_validation: 'notionUnreachable',
   nothing_sent: 'nothingSent',
@@ -143,7 +136,6 @@ const messageFor = (status: number, errorCode: string, fields: Record<string, un
 
   if (key) {
     return t(key, {
-      email: typeof fields.email === 'string' ? fields.email : '',
       count: Number(fields.count) || 0,
     });
   }
@@ -214,11 +206,9 @@ const health = async (teacherCode?: string) => {
     teacherCode: data.teacherCode === true,
     teacher: data.teacher === true,
     ai: data.ai,
-    docWriter: typeof data.docWriter === 'string' ? data.docWriter : null,
     feedback: data.feedback === true,
     zoom: data.zoom === true,
     jitsi: typeof data.jitsi === 'string' ? data.jitsi : null,
-    notion: data.notion === true,
     speech: data.speech === true,
     board: asFields(data.board, { url: 'string', key: 'string' }),
   };
@@ -247,12 +237,6 @@ export const api = {
     }).then((data) => asFields(data, { token: 'string', roomName: 'string' }) ?? invalidResponse()),
   feedback: (report: FeedbackReport) =>
     request('/api/feedback', { method: 'POST', body: JSON.stringify(report) }).then(confirmWrite),
-  // adds a new lesson at the end of the document, or, with a lesson key, lines under that lesson
-  append: (docId: string, text: string, lesson?: string) =>
-    request('/api/append', {
-      method: 'POST',
-      body: JSON.stringify({ docId, text, lesson }),
-    }).then(confirmWrite),
   doc: (id: string, signal?: AbortSignal) =>
     request(`/api/doc?id=${encodeURIComponent(id)}`, { signal: signal ?? null }).then(
       (data) => asFields(data, { title: 'string', text: 'string' }) ?? invalidResponse()

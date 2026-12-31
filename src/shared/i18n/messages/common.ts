@@ -6,6 +6,8 @@ export const common = defineMessages({
     tryAgain: 'Try again',
     cancel: 'Cancel',
     close: 'Close',
+    copy: 'Copy',
+    copied: 'Copied',
     next: 'Next',
     check: 'Check',
     seeScore: 'See score',
@@ -75,16 +77,7 @@ export const common = defineMessages({
       'The server’s Notion key is wrong or was revoked. Check NOTION_TOKEN (see README).',
     notionNotShared:
       'The app can’t see this Notion page. In Notion, open ••• → Connections and add the app’s integration, then try again.',
-    notionNoWrite:
-      'The app may read this Notion page but not add to it. Give the integration the “Insert content” capability (see README).',
     notionUnreachable: 'Notion didn’t answer. Try again in a moment.',
-    googleOff:
-      'Adding to the Google Doc isn’t set up on this server yet (GOOGLE_SERVICE_ACCOUNT, see README).',
-    googleKey: 'The server’s Google key was refused. Check GOOGLE_SERVICE_ACCOUNT (see README).',
-    googleNoEdit:
-      'The app can’t edit this document. In Google Docs, share it with {email} as Editor, then try again.',
-    googleUnreachable: 'Google Docs didn’t answer. Try again in a moment.',
-    googleRejected: 'Google Docs didn’t accept the change. Try again in a moment.',
     nothingSent: 'Something the server needs didn’t come through. Fill it in and try again.',
     badRequest:
       'The app and the server don’t understand each other: the app may be out of date. Reload the page and try again.',
@@ -108,27 +101,15 @@ export const common = defineMessages({
     speechOff: 'Server speech isn’t set up on this server yet (GOOGLE_TTS_API_KEY, see README).',
     speechUnavailable: 'Couldn’t synthesise speech right now. Try again in a moment.',
     deliveryFailed: 'The message couldn’t be delivered. Try again later.',
-    // adding to the Google Doc
-    docWriterMissing:
-      'Adding to the Google Doc isn’t set up on the server yet (GOOGLE_SERVICE_ACCOUNT, see README).',
-    addAsLesson: 'Add to the document as Leçon {number}',
-    addWhere: 'Add to',
-    asNewLesson: 'a new lesson, Leçon {number}',
-    underLesson: '{lesson} of {date}',
-    addUnder: 'Add under {lesson}',
-    addedUnder: 'Added under {lesson}.',
-    adding: 'Adding…',
-    added: 'Added ✓',
-    addedAs: 'Added to the document as Leçon {number}.',
-    addFailed: 'Couldn’t add to the document. Try again.',
     // the fact shown while Claude works
     nextFact: 'Next fact →',
-    lessonNotFound: 'This lesson wasn’t found in the document. Sync and try again.',
   },
   ru: {
     tryAgain: 'Попробовать ещё раз',
     cancel: 'Отмена',
     close: 'Закрыть',
+    copy: 'Скопировать',
+    copied: 'Скопировано',
     next: 'Дальше',
     check: 'Проверить',
     seeScore: 'Результат',
@@ -208,16 +189,7 @@ export const common = defineMessages({
       'Ключ Notion на сервере неверный или отозван. Проверьте NOTION_TOKEN (см. README).',
     notionNotShared:
       'Приложение не видит эту страницу Notion. В Notion откройте ••• → Connections (Подключения) и добавьте интеграцию приложения, затем попробуйте ещё раз.',
-    notionNoWrite:
-      'Приложение может читать эту страницу Notion, но не может добавлять в неё. Дайте интеграции право «Insert content» (см. README).',
     notionUnreachable: 'Notion не отвечает. Попробуйте через минуту.',
-    googleOff:
-      'Добавление в Google-документ ещё не настроено на сервере (GOOGLE_SERVICE_ACCOUNT, см. README).',
-    googleKey: 'Google отклонил ключ сервера. Проверьте GOOGLE_SERVICE_ACCOUNT (см. README).',
-    googleNoEdit:
-      'Приложение не может редактировать этот документ. В Google Docs откройте доступ для {email} с ролью «Редактор», затем попробуйте ещё раз.',
-    googleUnreachable: 'Google Docs не отвечает. Попробуйте через минуту.',
-    googleRejected: 'Google Docs не принял изменение. Попробуйте через минуту.',
     nothingSent: 'Сервер получил не всё, что нужно. Заполните пропущенное и попробуйте ещё раз.',
     badRequest:
       'Приложение и сервер не понимают друг друга: возможно, приложение устарело. Перезагрузите страницу и попробуйте ещё раз.',
@@ -243,25 +215,14 @@ export const common = defineMessages({
     speechOff: 'Синтез речи ещё не настроен на этом сервере (GOOGLE_TTS_API_KEY, см. README).',
     speechUnavailable: 'Сейчас не удалось синтезировать речь. Попробуйте ещё раз чуть позже.',
     deliveryFailed: 'Сообщение не удалось доставить. Попробуйте позже.',
-    docWriterMissing:
-      'Добавление в Google-документ ещё не настроено на сервере (GOOGLE_SERVICE_ACCOUNT, см. README).',
-    addAsLesson: 'Добавить в документ как Leçon {number}',
-    addWhere: 'Куда добавить',
-    asNewLesson: 'новый урок, Leçon {number}',
-    underLesson: '{lesson} от {date}',
-    addUnder: 'Добавить к {lesson}',
-    addedUnder: 'Добавлено к {lesson}.',
-    adding: 'Добавляю…',
-    added: 'Добавлено ✓',
-    addedAs: 'Добавлено в документ как Leçon {number}.',
-    addFailed: 'Не удалось добавить в документ. Попробуйте ещё раз.',
     nextFact: 'Следующий факт →',
-    lessonNotFound: 'Этот урок не найден в документе. Синхронизируйте и попробуйте ещё раз.',
   },
   fr: {
     tryAgain: 'Réessayer',
     cancel: 'Annuler',
     close: 'Fermer',
+    copy: 'Copier',
+    copied: 'Copié',
     next: 'Suivant',
     check: 'Vérifier',
     seeScore: 'Voir le score',
@@ -331,17 +292,7 @@ export const common = defineMessages({
       'La clé Notion du serveur est fausse ou révoquée. Vérifiez NOTION_TOKEN (voir README).',
     notionNotShared:
       'L’application ne voit pas cette page Notion. Dans Notion, ouvrez ••• → Connexions et ajoutez l’intégration de l’application, puis réessayez.',
-    notionNoWrite:
-      'L’application peut lire cette page Notion mais ne peut pas y ajouter de contenu. Donnez à l’intégration le droit « Insert content » (voir README).',
     notionUnreachable: 'Notion ne répond pas. Réessayez dans un instant.',
-    googleOff:
-      'L’ajout au Google Doc n’est pas encore configuré sur ce serveur (GOOGLE_SERVICE_ACCOUNT, voir README).',
-    googleKey:
-      'La clé Google du serveur a été refusée. Vérifiez GOOGLE_SERVICE_ACCOUNT (voir README).',
-    googleNoEdit:
-      'L’application ne peut pas modifier ce document. Dans Google Docs, partagez-le avec {email} en tant qu’Éditeur, puis réessayez.',
-    googleUnreachable: 'Google Docs ne répond pas. Réessayez dans un instant.',
-    googleRejected: 'Google Docs n’a pas accepté la modification. Réessayez dans un instant.',
     nothingSent:
       'Une information nécessaire n’est pas parvenue au serveur. Renseignez-la et réessayez.',
     badRequest:
@@ -370,25 +321,14 @@ export const common = defineMessages({
     speechUnavailable:
       'Impossible de synthétiser la voix pour le moment. Réessayez dans un instant.',
     deliveryFailed: 'Le message n’a pas pu être envoyé. Réessayez plus tard.',
-    docWriterMissing:
-      'L’ajout au Google Doc n’est pas encore configuré sur le serveur (GOOGLE_SERVICE_ACCOUNT, voir README).',
-    addAsLesson: 'Ajouter au document comme Leçon {number}',
-    addWhere: 'Ajouter à',
-    asNewLesson: 'une nouvelle leçon, Leçon {number}',
-    underLesson: '{lesson} du {date}',
-    addUnder: 'Ajouter sous {lesson}',
-    addedUnder: 'Ajouté sous {lesson}.',
-    adding: 'Ajout…',
-    added: 'Ajouté ✓',
-    addedAs: 'Ajouté au document comme Leçon {number}.',
-    addFailed: 'Impossible d’ajouter au document. Réessayez.',
     nextFact: 'Fait suivant →',
-    lessonNotFound: 'Cette leçon est introuvable dans le document. Synchronisez et réessayez.',
   },
   de: {
     tryAgain: 'Nochmal versuchen',
     cancel: 'Abbrechen',
     close: 'Schließen',
+    copy: 'Kopieren',
+    copied: 'Kopiert',
     next: 'Weiter',
     check: 'Prüfen',
     seeScore: 'Ergebnis',
@@ -458,17 +398,7 @@ export const common = defineMessages({
       'Der Notion-Schlüssel des Servers ist falsch oder widerrufen. Prüfe NOTION_TOKEN (siehe README).',
     notionNotShared:
       'Die App sieht diese Notion-Seite nicht. Öffne in Notion ••• → Verbindungen und füge die Integration der App hinzu, dann versuch es nochmal.',
-    notionNoWrite:
-      'Die App darf diese Notion-Seite lesen, aber nichts hinzufügen. Gib der Integration die Berechtigung „Insert content“ (siehe README).',
     notionUnreachable: 'Notion antwortet nicht. Versuch es gleich nochmal.',
-    googleOff:
-      'Das Hinzufügen zum Google-Dokument ist auf diesem Server noch nicht eingerichtet (GOOGLE_SERVICE_ACCOUNT, siehe README).',
-    googleKey:
-      'Der Google-Schlüssel des Servers wurde abgelehnt. Prüfe GOOGLE_SERVICE_ACCOUNT (siehe README).',
-    googleNoEdit:
-      'Die App kann dieses Dokument nicht bearbeiten. Gib es in Google Docs für {email} als Bearbeiter frei, dann versuch es nochmal.',
-    googleUnreachable: 'Google Docs antwortet nicht. Versuch es gleich nochmal.',
-    googleRejected: 'Google Docs hat die Änderung nicht angenommen. Versuch es gleich nochmal.',
     nothingSent:
       'Etwas, das der Server braucht, ist nicht angekommen. Füll es aus und versuch es nochmal.',
     badRequest:
@@ -497,26 +427,14 @@ export const common = defineMessages({
     speechUnavailable:
       'Die Sprachausgabe konnte gerade nicht erzeugt werden. Versuch es gleich nochmal.',
     deliveryFailed: 'Die Nachricht konnte nicht zugestellt werden. Versuch es später nochmal.',
-    docWriterMissing:
-      'Das Hinzufügen zum Google-Dokument ist auf dem Server noch nicht eingerichtet (GOOGLE_SERVICE_ACCOUNT, siehe README).',
-    addAsLesson: 'Als Leçon {number} zum Dokument hinzufügen',
-    addWhere: 'Hinzufügen zu',
-    asNewLesson: 'neue Lektion, Leçon {number}',
-    underLesson: '{lesson} vom {date}',
-    addUnder: 'Unter {lesson} hinzufügen',
-    addedUnder: 'Unter {lesson} hinzugefügt.',
-    adding: 'Wird hinzugefügt…',
-    added: 'Hinzugefügt ✓',
-    addedAs: 'Als Leçon {number} zum Dokument hinzugefügt.',
-    addFailed: 'Konnte nicht zum Dokument hinzugefügt werden. Versuch es nochmal.',
     nextFact: 'Nächster Fakt →',
-    lessonNotFound:
-      'Diese Lektion wurde im Dokument nicht gefunden. Synchronisiere und versuch es noch einmal.',
   },
   es: {
     tryAgain: 'Intentar de nuevo',
     cancel: 'Cancelar',
     close: 'Cerrar',
+    copy: 'Copiar',
+    copied: 'Copiado',
     next: 'Siguiente',
     check: 'Comprobar',
     seeScore: 'Ver la puntuación',
@@ -586,17 +504,7 @@ export const common = defineMessages({
       'La clave de Notion del servidor es incorrecta o fue revocada. Comprueba NOTION_TOKEN (ver README).',
     notionNotShared:
       'La aplicación no ve esta página de Notion. En Notion, abre ••• → Conexiones, añade la integración de la aplicación e inténtalo de nuevo.',
-    notionNoWrite:
-      'La aplicación puede leer esta página de Notion, pero no añadirle nada. Da a la integración el permiso «Insert content» (ver README).',
     notionUnreachable: 'Notion no ha respondido. Inténtalo de nuevo en un momento.',
-    googleOff:
-      'Añadir al Google Doc aún no está configurado en este servidor (GOOGLE_SERVICE_ACCOUNT, ver README).',
-    googleKey:
-      'Google ha rechazado la clave del servidor. Comprueba GOOGLE_SERVICE_ACCOUNT (ver README).',
-    googleNoEdit:
-      'La aplicación no puede editar este documento. En Google Docs, compártelo con {email} como Editor e inténtalo de nuevo.',
-    googleUnreachable: 'Google Docs no ha respondido. Inténtalo de nuevo en un momento.',
-    googleRejected: 'Google Docs no ha aceptado el cambio. Inténtalo de nuevo en un momento.',
     nothingSent: 'No ha llegado algo que el servidor necesita. Rellénalo e inténtalo de nuevo.',
     badRequest:
       'La aplicación y el servidor no se entienden: puede que la aplicación esté desactualizada. Recarga la página e inténtalo de nuevo.',
@@ -624,25 +532,14 @@ export const common = defineMessages({
     speechUnavailable:
       'No se ha podido sintetizar la voz ahora mismo. Inténtalo de nuevo en un momento.',
     deliveryFailed: 'No se pudo entregar el mensaje. Inténtalo más tarde.',
-    docWriterMissing:
-      'Añadir al Google Doc aún no está configurado en el servidor (GOOGLE_SERVICE_ACCOUNT, ver README).',
-    addAsLesson: 'Añadir al documento como Leçon {number}',
-    addWhere: 'Añadir a',
-    asNewLesson: 'una lección nueva, Leçon {number}',
-    underLesson: '{lesson} del {date}',
-    addUnder: 'Añadir bajo {lesson}',
-    addedUnder: 'Añadido bajo {lesson}.',
-    adding: 'Añadiendo…',
-    added: 'Añadido ✓',
-    addedAs: 'Añadido al documento como Leçon {number}.',
-    addFailed: 'No se pudo añadir al documento. Inténtalo de nuevo.',
     nextFact: 'Siguiente dato →',
-    lessonNotFound: 'No se encontró esta lección en el documento. Sincroniza e inténtalo de nuevo.',
   },
   pt: {
     tryAgain: 'Tentar de novo',
     cancel: 'Cancelar',
     close: 'Fechar',
+    copy: 'Copiar',
+    copied: 'Copiado',
     next: 'Seguinte',
     check: 'Verificar',
     seeScore: 'Ver a pontuação',
@@ -712,17 +609,7 @@ export const common = defineMessages({
       'A chave do Notion do servidor está errada ou foi revogada. Verifique NOTION_TOKEN (ver README).',
     notionNotShared:
       'A aplicação não vê esta página do Notion. No Notion, abra ••• → Adicionar conexões, escolha a integração da aplicação e tente de novo.',
-    notionNoWrite:
-      'A aplicação pode ler esta página do Notion, mas não acrescentar nada. Dê à integração a permissão «Insert content» (ver README).',
     notionUnreachable: 'O Notion não respondeu. Tente de novo daqui a pouco.',
-    googleOff:
-      'Acrescentar ao Google Doc ainda não está configurado neste servidor (GOOGLE_SERVICE_ACCOUNT, ver README).',
-    googleKey:
-      'A chave do Google do servidor foi recusada. Verifique GOOGLE_SERVICE_ACCOUNT (ver README).',
-    googleNoEdit:
-      'A aplicação não consegue editar este documento. No Google Docs, partilhe-o com {email} como Editor e tente de novo.',
-    googleUnreachable: 'O Google Docs não respondeu. Tente de novo daqui a pouco.',
-    googleRejected: 'O Google Docs não aceitou a alteração. Tente de novo daqui a pouco.',
     nothingSent: 'Falta uma informação de que o servidor precisa. Preencha-a e tente de novo.',
     badRequest:
       'A aplicação e o servidor não se entendem: a aplicação pode estar desatualizada. Recarregue a página e tente de novo.',
@@ -751,25 +638,14 @@ export const common = defineMessages({
     speechUnavailable:
       'Não foi possível sintetizar a voz neste momento. Tente de novo daqui a pouco.',
     deliveryFailed: 'Não foi possível entregar a mensagem. Tente mais tarde.',
-    docWriterMissing:
-      'Acrescentar ao Google Doc ainda não está configurado no servidor (GOOGLE_SERVICE_ACCOUNT, ver README).',
-    addAsLesson: 'Acrescentar ao documento como Leçon {number}',
-    addWhere: 'Acrescentar a',
-    asNewLesson: 'uma nova lição, Leçon {number}',
-    underLesson: '{lesson} de {date}',
-    addUnder: 'Acrescentar por baixo de {lesson}',
-    addedUnder: 'Acrescentado por baixo de {lesson}.',
-    adding: 'A acrescentar…',
-    added: 'Acrescentado ✓',
-    addedAs: 'Acrescentado ao documento como Leçon {number}.',
-    addFailed: 'Não foi possível acrescentar ao documento. Tente de novo.',
     nextFact: 'Curiosidade seguinte →',
-    lessonNotFound: 'Esta lição não foi encontrada no documento. Sincronize e tente de novo.',
   },
   it: {
     tryAgain: 'Riprova',
     cancel: 'Annulla',
     close: 'Chiudi',
+    copy: 'Copia',
+    copied: 'Copiato',
     next: 'Avanti',
     check: 'Controlla',
     seeScore: 'Vedi il punteggio',
@@ -838,17 +714,7 @@ export const common = defineMessages({
       'La chiave Notion del server è sbagliata o è stata revocata. Controlla NOTION_TOKEN (vedi README).',
     notionNotShared:
       'L’app non vede questa pagina Notion. In Notion apri ••• → Connessioni, aggiungi l’integrazione dell’app e riprova.',
-    notionNoWrite:
-      'L’app può leggere questa pagina Notion ma non aggiungervi nulla. Dai all’integrazione il permesso «Insert content» (vedi README).',
     notionUnreachable: 'Notion non ha risposto. Riprova tra un momento.',
-    googleOff:
-      'L’aggiunta al Google Doc non è ancora configurata su questo server (GOOGLE_SERVICE_ACCOUNT, vedi README).',
-    googleKey:
-      'La chiave Google del server è stata rifiutata. Controlla GOOGLE_SERVICE_ACCOUNT (vedi README).',
-    googleNoEdit:
-      'L’app non può modificare questo documento. In Google Docs condividilo con {email} come Editor, poi riprova.',
-    googleUnreachable: 'Google Docs non ha risposto. Riprova tra un momento.',
-    googleRejected: 'Google Docs non ha accettato la modifica. Riprova tra un momento.',
     nothingSent: 'Al server manca un dato che gli serve. Inseriscilo e riprova.',
     badRequest:
       'L’app e il server non si capiscono: forse l’app non è aggiornata. Ricarica la pagina e riprova.',
@@ -876,20 +742,7 @@ export const common = defineMessages({
     speechUnavailable:
       'Impossibile sintetizzare la voce in questo momento. Riprova tra un momento.',
     deliveryFailed: 'Impossibile consegnare il messaggio. Riprova più tardi.',
-    docWriterMissing:
-      'L’aggiunta al Google Doc non è ancora configurata sul server (GOOGLE_SERVICE_ACCOUNT, vedi README).',
-    addAsLesson: 'Aggiungi al documento come Leçon {number}',
-    addWhere: 'Aggiungi a',
-    asNewLesson: 'una nuova lezione, Leçon {number}',
-    underLesson: '{lesson} del {date}',
-    addUnder: 'Aggiungi sotto {lesson}',
-    addedUnder: 'Aggiunto sotto {lesson}.',
-    adding: 'Aggiunta…',
-    added: 'Aggiunto ✓',
-    addedAs: 'Aggiunto al documento come Leçon {number}.',
-    addFailed: 'Impossibile aggiungere al documento. Riprova.',
     nextFact: 'Curiosità successiva →',
-    lessonNotFound: 'Questa lezione non è stata trovata nel documento. Sincronizza e riprova.',
   },
 });
 

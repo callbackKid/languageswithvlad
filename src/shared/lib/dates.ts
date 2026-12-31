@@ -16,10 +16,6 @@ export const daysBetween = (from: Date, to: Date): number =>
 export const dayKey = (date: Date): string =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
-// A date as a lesson heading in the document writes it: "19.11.2026".
-export const documentDate = (date: Date): string =>
-  `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
-
 // The time as "18:05", for the stamps in lesson notes: the same in every language.
 export const clockTime = (date: Date): string =>
   `${pad(date.getHours())}:${pad(date.getMinutes())}`;

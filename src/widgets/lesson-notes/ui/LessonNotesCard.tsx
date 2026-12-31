@@ -1,10 +1,8 @@
 import { type FC, useRef, useState } from 'react';
 
-import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
 import { call, useTranslation } from '@/shared/i18n';
-import { clockTime, dayKey } from '@/shared/lib/dates';
+import { clockTime } from '@/shared/lib/dates';
 import { loadText, remove, save } from '@/shared/lib/storage';
-import { hash } from '@/shared/lib/util';
 import CallCard from '@/shared/ui/CallCard';
 import { Button, Textarea } from '@/shared/ui/controls';
 import InlineConfirm from '@/shared/ui/InlineConfirm';
@@ -12,14 +10,21 @@ import InlineConfirm from '@/shared/ui/InlineConfirm';
 import styles from './LessonNotesCard.module.css';
 
 type LessonNotesCardProps = {
-  docId: string;
-  target: DocTarget;
+  storageKey: string;
+  cardId?: string;
+  hint?: string;
+  placeholder?: string;
+  className?: string | undefined;
 };
 
-const LessonNotesCard: FC<LessonNotesCardProps> = ({ docId, target }) => {
+const LessonNotesCard: FC<LessonNotesCardProps> = ({
+  storageKey,
+  cardId = 'notes',
+  hint,
+  placeholder,
+  className = '',
+}) => {
   const { t } = useTranslation(call);
-
-  const storageKey = `call-notes:${docId}:${dayKey(new Date())}`;
 
   const [text, setText] = useState(() => loadText(storageKey) ?? '');
   const [isAskingToClear, setAskingToClear] = useState(false);
@@ -48,11 +53,11 @@ const LessonNotesCard: FC<LessonNotesCardProps> = ({ docId, target }) => {
 
   return (
     <CallCard
-      id="notes"
+      id={cardId}
       title={t('notesTitle')}
-      className={styles['call-notes']}
+      className={`${styles['call-notes']} ${className}`.trim()}
       actions={
-        <>
+        <div className={styles.actions}>
           <Button variant="ghost" onClick={insertTime}>
             {t('insertTime')}
           </Button>
@@ -64,7 +69,7 @@ const LessonNotesCard: FC<LessonNotesCardProps> = ({ docId, target }) => {
           >
             {t('clearNotes')}
           </Button>
-        </>
+        </div>
       }
     >
       {isAskingToClear && (
@@ -79,17 +84,15 @@ const LessonNotesCard: FC<LessonNotesCardProps> = ({ docId, target }) => {
           onNo={() => setAskingToClear(false)}
         />
       )}
-      <p className="hint">{t('notesHint')}</p>
+      <p className="hint">{hint ?? t('notesHint')}</p>
       <Textarea
         ref={area}
         className="notes"
         value={text}
-        placeholder={t('notesPlaceholder')}
+        placeholder={placeholder ?? t('notesPlaceholder')}
         aria-label={t('notesTitle')}
         onChange={(event) => change(event.target.value)}
       />
-      {/* a new key per text: after "Added", editing the notes makes the button live again */}
-      <AddToDoc key={hash(text)} target={target} lines={text.split('\n')} />
     </CallCard>
   );
 };

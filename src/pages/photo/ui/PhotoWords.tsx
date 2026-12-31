@@ -1,9 +1,6 @@
 import { type FC, useEffect, useRef, useState } from 'react';
 
-import { type Lesson } from '@/entities/lesson';
 import { type PhotoItem, normalizePhotoItems } from '@/entities/word';
-import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
-import { docLine } from '@/features/look-up-word';
 import { api, ApiError } from '@/shared/api';
 import { common, paper, translator, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
@@ -30,11 +27,9 @@ type LastScan = {
 
 type PhotoWordsProps = {
   hasClaude: boolean;
-  target: DocTarget;
-  lessons: Lesson[];
 };
 
-const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
+const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
   const [previews, setPreviews] = useState<string[]>([]);
@@ -181,12 +176,6 @@ const PhotoWords: FC<PhotoWordsProps> = ({ hasClaude, target, lessons }) => {
                   <p>{t('parseMistakesNote')}</p>
                 </Note>
                 <WordNotesTable items={scan.items} firstColumn={t('colUnderlined')} />
-                <AddToDoc
-                  key={scan.at}
-                  target={target}
-                  lines={scan.items.map(docLine)}
-                  lessons={lessons}
-                />
               </>
             ) : (
               <p className="empty">{t('noUnderlined')}</p>

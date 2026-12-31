@@ -1,9 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-import { serviceAccount } from './_lib/google.js';
 import { checkRateLimit, fail, verifyAccess, verifyTeacher } from './_lib/http.js';
 import { jitsiAppId } from './_lib/jitsi.js';
-import { notionConfigured } from './_lib/notion.js';
 import { telegramConfigured } from './_lib/telegram.js';
 import { ttsConfigured } from './_lib/tts.js';
 import { zoomConfigured } from './_lib/zoom.js';
@@ -48,13 +46,10 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       teacherCode: !!process.env.APP_TEACHER_CODE,
       teacher,
       ai: !!process.env.ANTHROPIC_API_KEY,
-      // the email the document has to be shared with, so the app can say so (only once authorized)
-      docWriter: authorized ? (serviceAccount()?.client_email ?? null) : null,
       feedback: telegramConfigured(),
       zoom: zoomConfigured(),
       // the JaaS AppID when video calls on Jitsi can run inside the app (it is part of every call's address)
       jitsi: authorized ? jitsiAppId() : null,
-      notion: notionConfigured(),
       speech: ttsConfigured(),
       // where the lesson board is shared live (Supabase Realtime); the key is the project's
       // public one, made to be used in browsers

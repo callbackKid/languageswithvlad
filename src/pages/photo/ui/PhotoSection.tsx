@@ -1,7 +1,5 @@
 import { type FC, useState } from 'react';
 
-import { type Lesson } from '@/entities/lesson';
-import { type DocTarget } from '@/features/add-to-doc';
 import { paper, useTranslation } from '@/shared/i18n';
 import { load, save } from '@/shared/lib/storage';
 import { Button, Segmented } from '@/shared/ui/controls';
@@ -17,11 +15,9 @@ type Mode = (typeof MODES)[number];
 
 type PhotoSectionProps = {
   hasClaude: boolean;
-  target: DocTarget;
-  lessons: Lesson[];
 };
 
-const PhotoSection: FC<PhotoSectionProps> = ({ hasClaude, target, lessons }) => {
+const PhotoSection: FC<PhotoSectionProps> = ({ hasClaude }) => {
   const { t } = useTranslation(paper);
   const [mode, setMode] = useState<Mode>(() => {
     const saved = load('photo:mode');
@@ -49,13 +45,11 @@ const PhotoSection: FC<PhotoSectionProps> = ({ hasClaude, target, lessons }) => 
           </Button>
         ))}
       </Segmented>
-      {mode === 'underlined' && (
-        <PhotoWords hasClaude={hasClaude} target={target} lessons={lessons} />
-      )}
+      {mode === 'underlined' && <PhotoWords hasClaude={hasClaude} />}
       {mode === 'translate' && <PhotoTranslate hasClaude={hasClaude} />}
       {(mode === 'handwritten' || mode === 'textbook') && (
         // a separate instance per mode, so each keeps its own saved lessons
-        <HandwrittenNotes key={mode} hasClaude={hasClaude} target={target} source={mode} />
+        <HandwrittenNotes key={mode} hasClaude={hasClaude} source={mode} />
       )}
     </>
   );

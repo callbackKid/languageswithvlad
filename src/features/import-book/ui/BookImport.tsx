@@ -5,6 +5,7 @@ import { common, paper, translator, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
 import { asObjectText } from '@/shared/lib/json';
 import { extractPages, pdfPageCount } from '@/shared/lib/pdf';
+import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
 import { Button, Checkbox, FileButton, Input, Textarea } from '@/shared/ui/controls';
 import WaitingFact from '@/shared/ui/WaitingFact';
 
@@ -14,26 +15,22 @@ import styles from './BookImport.module.css';
 const MAX_PHOTOS = 4;
 const MAX_SIDE = 1600;
 
-type Step = 'idle' | 'review' | 'done';
+type Step = 'idle' | 'review';
 
 type BookImportProps = {
-  docId: string;
-  lessonKey: string;
-  docWriter: boolean;
   // inside a card that already has the title (lesson mode)
   embedded?: boolean;
 };
 
 /** Pages of the student's book, photographed or picked from a PDF: Claude copies out the parts
-    ticked (the exercises, the text, the grammar) without any answers, the teacher or student
-    checks the text, and it is written under this lesson in the document, so both of them see it
-    on every device. */
-const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded = false }) => {
+    ticked (the exercises, the text, the grammar) without any answers for the teacher or student
+    to check and copy. */
+const BookImport: FC<BookImportProps> = ({ embedded = false }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
+  const { isCopied, copy } = useCopyFeedback();
   const [step, setStep] = useState<Step>('idle');
   const [isReading, startReading] = useTransition();
-  const [isSaving, startSaving] = useTransition();
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [parts, setParts] = useState<BookPart[]>(['exercises']);
@@ -113,130 +110,105 @@ const BookImport: FC<BookImportProps> = ({ docId, lessonKey, docWriter, embedded
     });
   };
 
-  const add = () => {
-    setError('');
-    startSaving(async () => {
-      try {
-        await api.append(docId, text, lessonKey);
-        setStep('done');
-        // the app syncs, and the exercises come back as part of this lesson
-        window.dispatchEvent(new Event('cahier:doc-changed'));
-      } catch (failure) {
-        setError(failure instanceof ApiError ? failure.message : commonText.t('addFailed'));
-      }
-    });
-  };
-
   return (
     <section className={styles['book-import'] + (embedded ? ` ${styles.embedded}` : '')}>
       {!embedded && <h2>{t('importBook')}</h2>}
-      {!docWriter ? (
-        <p className="hint">{commonText.t('docWriterMissing')}</p>
-      ) : (
-        <>
-          <p className="hint">{t('importBookHint', { count: MAX_PHOTOS })}</p>
-          {!isReading && (step === 'idle' || step === 'done') && (
-            <fieldset className={styles['book-parts']}>
-              <legend>{t('takeFromPage')}</legend>
-              {BOOK_PARTS.map((part) => (
-                <Checkbox
-                  key={part}
-                  className="check"
-                  checked={parts.includes(part)}
-                  onChange={(checked) =>
-                    setParts(
-                      checked
-                        ? BOOK_PARTS.filter((kept) => kept === part || parts.includes(kept))
-                        : parts.filter((kept) => kept !== part)
-                    )
-                  }
-                >
-                  {t(`part.${part}`)}
-                </Checkbox>
-              ))}
-              {!parts.length && <span className="hint">{t('pickPart')}</span>}
-            </fieldset>
-          )}
-          {!isReading && (step === 'idle' || step === 'done') && parts.length > 0 && (
-            <div className="row-actions">
-              <FileButton accept="image/*" multiple onFiles={readPhotos}>
-                {t('choosePhotos')}
-              </FileButton>
-              <FileButton
-                accept="application/pdf"
-                onFiles={(files) => {
-                  const file = files[0];
+      <p className="hint">{t('importBookHint', { count: MAX_PHOTOS })}</p>
+      {!isReading && step === 'idle' && (
+        <fieldset className={styles['book-parts']}>
+          <legend>{t('takeFromPage')}</legend>
+          {BOOK_PARTS.map((part) => (
+            <Checkbox
+              key={part}
+              className="check"
+              checked={parts.includes(part)}
+              onChange={(checked) =>
+                setParts(
+                  checked
+                    ? BOOK_PARTS.filter((kept) => kept === part || parts.includes(kept))
+                    : parts.filter((kept) => kept !== part)
+                )
+              }
+            >
+              {t(`part.${part}`)}
+            </Checkbox>
+          ))}
+          {!parts.length && <span className="hint">{t('pickPart')}</span>}
+        </fieldset>
+      )}
+      {!isReading && step === 'idle' && parts.length > 0 && (
+        <div className="row-actions">
+          <FileButton accept="image/*" multiple onFiles={readPhotos}>
+            {t('choosePhotos')}
+          </FileButton>
+          <FileButton
+            accept="application/pdf"
+            onFiles={(files) => {
+              const file = files[0];
 
-                  if (file) {
-                    void openPdf(file);
-                  }
-                }}
-              >
-                {pdf ? t('anotherPdf') : t('choosePdf')}
-              </FileButton>
-            </div>
-          )}
-          {pdf && !isReading && step === 'idle' && (
-            <form className="pdf-pages" action={readPdf}>
-              <span className="pdf-name">
-                {pdf.file.name} · {t('pageCount', { count: pdf.pageCount })}
-              </span>
-              <label>
-                {t('fromPage')}{' '}
-                <Input
-                  type="number"
-                  min={1}
-                  max={pdf.pageCount}
-                  value={firstPage}
-                  onChange={(event) => setFirstPage(Number(event.target.value))}
-                />
-              </label>
-              <label>
-                {t('toPage')}{' '}
-                <Input
-                  type="number"
-                  min={1}
-                  max={pdf.pageCount}
-                  value={lastPage}
-                  onChange={(event) => setLastPage(Number(event.target.value))}
-                />
-              </label>
-              <Button variant="primary" type="submit">
-                {t('readPages')}
-              </Button>
-            </form>
-          )}
-          {isReading && <WaitingFact>{t('readingBook')}</WaitingFact>}
-          {!isReading && step === 'review' && (
-            <>
-              <p className="hint">{t('checkBook')}</p>
-              <Textarea
-                className={`notes ${styles['book-text']}`}
-                value={text}
-                aria-label={t('importBook')}
-                onChange={(event) => setText(event.target.value)}
-              />
-              <div className="row-actions">
-                <Button variant="primary" disabled={isSaving || !text.trim()} onClick={add}>
-                  {isSaving ? commonText.t('adding') : t('addToLesson')}
-                </Button>
-                <Button variant="ghost" disabled={isSaving} onClick={() => setStep('idle')}>
-                  {commonText.t('cancel')}
-                </Button>
-              </div>
-            </>
-          )}
-          {!isReading && step === 'done' && (
-            <p className="hint" role="status">
-              {t('addedToLesson')}
-            </p>
-          )}
-          {error && (
-            <p className="field-error" role="alert">
-              {error}
-            </p>
-          )}
+              if (file) {
+                void openPdf(file);
+              }
+            }}
+          >
+            {pdf ? t('anotherPdf') : t('choosePdf')}
+          </FileButton>
+        </div>
+      )}
+      {pdf && !isReading && step === 'idle' && (
+        <form className="pdf-pages" action={readPdf}>
+          <span className="pdf-name">
+            {pdf.file.name} · {t('pageCount', { count: pdf.pageCount })}
+          </span>
+          <label>
+            {t('fromPage')}{' '}
+            <Input
+              type="number"
+              min={1}
+              max={pdf.pageCount}
+              value={firstPage}
+              onChange={(event) => setFirstPage(Number(event.target.value))}
+            />
+          </label>
+          <label>
+            {t('toPage')}{' '}
+            <Input
+              type="number"
+              min={1}
+              max={pdf.pageCount}
+              value={lastPage}
+              onChange={(event) => setLastPage(Number(event.target.value))}
+            />
+          </label>
+          <Button variant="primary" type="submit">
+            {t('readPages')}
+          </Button>
+        </form>
+      )}
+      {isReading && <WaitingFact>{t('readingBook')}</WaitingFact>}
+      {!isReading && step === 'review' && (
+        <>
+          <p className="hint">{t('checkBook')}</p>
+          <Textarea
+            className={`notes ${styles['book-text']}`}
+            value={text}
+            aria-label={t('importBook')}
+            onChange={(event) => setText(event.target.value)}
+          />
+          <div className="row-actions">
+            <Button variant="primary" disabled={!text.trim()} onClick={() => void copy(text)}>
+              {commonText.t(isCopied ? 'copied' : 'copy')}
+            </Button>
+            <Button variant="ghost" onClick={() => setStep('idle')}>
+              {commonText.t('close')}
+            </Button>
+          </div>
         </>
+      )}
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
       )}
     </section>
   );

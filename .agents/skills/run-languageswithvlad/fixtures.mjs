@@ -536,8 +536,6 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
       ai: true,
       teacherCode: true,
       feedback: true,
-      // adding to the document needs the service account's email (Make homework, Send to the teacher)
-      docWriter: 'cahier@test-project.iam.gserviceaccount.com',
       teacher: headers['x-teacher-code'] === TEACHER_CODE,
       // Jitsi calls in lesson mode: a made-up AppID, so the card shows (8x8 refuses its token)
       jitsi: 'vpaas-magic-cookie-test',
@@ -662,10 +660,6 @@ export function answerFor(url, body, headers = {}, scenario = 'upcoming') {
     }
 
     return GAPS;
-  }
-
-  if (path === '/api/append') {
-    return { ok: true };
   }
 
   if (path === '/api/call-token' && body?.kind === 'jitsi') {

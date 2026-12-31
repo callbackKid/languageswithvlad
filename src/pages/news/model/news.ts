@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['en', 'fr'],
+        text: {
+          en: 'Every Vocabulary lesson now has a collapsible Lesson notes card on the right (the same notes card as in Lesson space), with a Time stamp and a Clear button, where you can jot down new words and notes as you study. Notes save automatically per lesson on your device.',
+          ru: 'В каждом уроке раздела «Лексика» справа появилась сворачиваемая карточка «Заметки урока» (та же, что и в «Пространстве урока»), с отметкой «Время» и кнопкой «Очистить», куда можно записывать новые слова и пометки во время занятий. Они автоматически сохраняются отдельно для каждого урока на вашем устройстве.',
+          fr: 'Chaque leçon de « Vocabulaire » dispose désormais à droite d’une carte repliable « Notes du cours » (la même que dans « Espace cours »), avec un bouton « Heure » pour horodater et un bouton « Effacer », pour noter de nouveaux mots et vos remarques pendant que vous étudiez. Les notes sont enregistrées automatiquement pour chaque leçon sur votre appareil.',
+          de: 'Jede Lektion unter „Wortschatz“ hat jetzt rechts eine einklappbare Karte „Notizen zur Stunde“ (dieselbe wie im „Unterrichtsraum“) mit Zeitstempel („Uhrzeit“) und „Leeren“-Knopf, in der du beim Lernen neue Wörter und Anmerkungen festhalten kannst. Sie werden pro Lektion automatisch auf deinem Gerät gespeichert.',
+          es: 'Cada lección de «Vocabulario» cuenta ahora a la derecha con una tarjeta plegable «Notas de la clase» (la misma que en «Espacio de clase»), con marca de «Hora» y botón «Borrar», para apuntar palabras nuevas y apuntes mientras estudias. Se guardan automáticamente para cada lección en tu dispositivo.',
+          pt: 'Cada lição de «Vocabulário» tem agora à direita um cartão recolhível «Notas da aula» (o mesmo do «Espaço de aula»), com marca de «Hora» e botão «Limpar», onde pode apontar palavras novas e notas enquanto estuda. As notas ficam guardadas automaticamente para cada lição no seu dispositivo.',
+          it: 'Ogni lezione di «Lessico» ha ora sulla destra un riquadro richiudibile «Appunti della lezione» (lo stesso di «Spazio lezione»), con pulsante «Ora» per inserire l’orario e pulsante «Cancella», in cui annotare parole nuove e note mentre studi. Gli appunti vengono salvati automaticamente per ogni lezione sul tuo dispositivo.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['en'],
         text: {

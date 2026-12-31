@@ -108,10 +108,9 @@ type StatsProps = {
   bank: Bank;
   lessons: Lesson[];
   docId: string;
-  canWrite: boolean;
 };
 
-const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
+const Stats: FC<StatsProps> = ({ bank, lessons, docId }) => {
   const { t, language: uiLanguage } = useTranslation(pages);
   const progress = useProgress();
   const settings = useSettings();
@@ -318,7 +317,7 @@ const Stats: FC<StatsProps> = ({ bank, lessons, docId, canWrite }) => {
       </section>
       <section className="panel solo">
         <div className="body">
-          <SendToTeacher lessons={lessons} docId={docId} canWrite={canWrite} />
+          <SendToTeacher lessons={lessons} docId={docId} />
         </div>
       </section>
     </>

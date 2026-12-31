@@ -24,10 +24,9 @@ type HomeProps = {
   hasClaude: boolean;
   docId: string;
   docText: string;
-  canWrite: boolean;
 };
 
-const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrite }) => {
+const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText }) => {
   const { t } = useTranslation(pages);
   const progress = useProgress();
   const { dailyGoal } = useSettings();
@@ -105,7 +104,6 @@ const Home: FC<HomeProps> = ({ bank, lessons, hasClaude, docId, docText, canWrit
           hasClaude={hasClaude}
           docId={docId}
           docText={docText}
-          canWrite={canWrite}
         />
       )}
       <BankNote bank={bank} />

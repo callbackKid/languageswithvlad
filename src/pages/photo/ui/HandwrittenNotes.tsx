@@ -1,6 +1,5 @@
 import { type FC, useState, useTransition } from 'react';
 
-import { type DocTarget, AddToDoc } from '@/features/add-to-doc';
 import { api, ApiError } from '@/shared/api';
 import { common, paper, useTranslation } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
@@ -36,11 +35,10 @@ const MAX_SIDE = 1600;
 
 type HandwrittenNotesProps = {
   hasClaude: boolean;
-  target: DocTarget;
   source: PaperSource;
 };
 
-const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source }) => {
+const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, source }) => {
   const { t } = useTranslation(paper);
   const commonText = useTranslation(common);
 
@@ -313,11 +311,6 @@ const HandwrittenNotes: FC<HandwrittenNotesProps> = ({ hasClaude, target, source
                 />
               )}
             </div>
-            <AddToDoc
-              key={current.id + hash(current.text)}
-              target={target}
-              lines={current.text.split('\n')}
-            />
             {(() => {
               const entryLesson = toHandwrittenLesson(
                 current,

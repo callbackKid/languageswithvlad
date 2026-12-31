@@ -10,7 +10,6 @@ import {
   warmUpRound,
 } from '@/entities/lesson';
 import { getProgress } from '@/entities/word';
-import { type DocTarget } from '@/features/add-to-doc';
 import { BookImport } from '@/features/import-book';
 import { MakeExercise, makeExerciseText } from '@/features/make-exercise';
 import { WordQuiz } from '@/features/quiz';
@@ -24,6 +23,7 @@ import CallCard from '@/shared/ui/CallCard';
 import { Button, Tab, TabList, TabPanel, Tabs } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 import { Discuss } from '@/widgets/discussion';
+import { LessonNotesCard } from '@/widgets/lesson-notes';
 
 import { game } from '../i18n/game';
 import CallBar, { type JoinedCall } from './CallBar';
@@ -31,7 +31,6 @@ import HomeworkNotesCard from './HomeworkNotesCard';
 import JitsiCall from './JitsiCall';
 import LessonBoard from './LessonBoard';
 import styles from './LessonMode.module.css';
-import LessonNotesCard from './LessonNotesCard';
 import LessonWordsCard from './LessonWordsCard';
 import QuizGame, {
   GAME_QUESTIONS,
@@ -95,22 +94,12 @@ const MakeExerciseCard: FC<MakeExerciseCardProps> = ({ bank, lesson }) => {
   );
 };
 
-type BookCardProps = {
-  docId: string;
-  lesson: Lesson;
-  canWrite: boolean;
-};
-
-const BookCard: FC<BookCardProps> = ({ docId, lesson, canWrite }) => {
+const BookCard: FC = () => {
   const { t } = useTranslation(paper);
-  const callText = useTranslation(call);
 
   return (
     <CallCard id="book" title={t('importBook')}>
-      <p className="hint">
-        {callText.t('bookUnder', { lesson: lesson.title ?? `${lesson.word} ${lesson.n}` })}
-      </p>
-      <BookImport docId={docId} lessonKey={lesson.key} docWriter={canWrite} embedded />
+      <BookImport embedded />
     </CallCard>
   );
 };
@@ -207,7 +196,6 @@ type LessonModeProps = {
   docId: string;
   bank: Bank;
   lessons: Lesson[];
-  target: DocTarget;
   zoomReady: boolean;
   jitsiAppId: string | null;
   boardServer: BoardServer | null;
@@ -219,7 +207,6 @@ const LessonMode: FC<LessonModeProps> = ({
   docId,
   bank,
   lessons,
-  target,
   zoomReady,
   jitsiAppId,
   boardServer,
@@ -320,9 +307,7 @@ const LessonMode: FC<LessonModeProps> = ({
               {hasClaude && <MakeExerciseCard bank={bank} lesson={newest} />}
               <WrittenHomeworkCard lesson={earlier} docId={docId} />
               <LessonWordsCard bank={bank} lesson={newest} />
-              {hasClaude && newest && (
-                <BookCard docId={docId} lesson={newest} canWrite={!!target.docWriter} />
-              )}
+              {hasClaude && <BookCard />}
             </TabPanel>
             <TabPanel id="activities" className={styles['call-tab-panel']} keepMounted>
               {!activity && (
@@ -339,7 +324,7 @@ const LessonMode: FC<LessonModeProps> = ({
             </TabPanel>
           </Tabs>
         </div>
-        <LessonNotesCard docId={docId} target={target} />
+        <LessonNotesCard storageKey={`call-notes:${docId}:${dayKey(new Date())}`} />
       </div>
       {/* the room is the same for the teacher and the student on this document today; the day is
           counted in UTC, so people in different time zones still meet on one board. This device
@@ -349,7 +334,7 @@ const LessonMode: FC<LessonModeProps> = ({
         room={`board:${hash(docId)}:${utcDay()}`}
         server={boardServer}
       />
-      <HomeworkNotesCard docId={docId} target={target} lessons={lessons} />
+      <HomeworkNotesCard docId={docId} />
     </>
   );
 };

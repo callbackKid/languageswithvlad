@@ -1,7 +1,6 @@
 import { type FC, Suspense } from 'react';
 
 import { type Bank, type Lesson } from '@/entities/lesson';
-import { type DocTarget } from '@/features/add-to-doc';
 import { Home } from '@/pages/home';
 import { type BoardServer } from '@/shared/api';
 import { type Section, NEEDS_LESSONS } from '@/shared/config';
@@ -38,7 +37,6 @@ type AppContentProps = {
   docId: string;
   docUrl: string;
   isNotionDoc: boolean;
-  docTarget: DocTarget;
   sync: SyncStatus;
   lessons: Lesson[];
   lesson: Lesson | null;
@@ -59,7 +57,6 @@ const AppContent: FC<AppContentProps> = ({
   docId,
   docUrl,
   isNotionDoc,
-  docTarget,
   sync,
   lessons,
   lesson,
@@ -125,7 +122,6 @@ const AppContent: FC<AppContentProps> = ({
                   docId={docId}
                   bank={bank}
                   lessons={lessons}
-                  target={docTarget}
                   zoomReady={zoomReady}
                   jitsiAppId={jitsiAppId}
                   boardServer={boardServer}
@@ -144,7 +140,6 @@ const AppContent: FC<AppContentProps> = ({
                 bank={bank}
                 docId={docId}
                 hasClaude={hasClaude}
-                canWrite={!!docTarget.docWriter}
               />
             </Suspense>
           )}
@@ -174,7 +169,6 @@ const AppContent: FC<AppContentProps> = ({
                     hasClaude={hasClaude}
                     docId={docId}
                     docText={doc?.text ?? ''}
-                    canWrite={!!docTarget.docWriter}
                   />
                 )}
                 {section === 'everyday-french' && (
@@ -209,12 +203,7 @@ const AppContent: FC<AppContentProps> = ({
                 )}
                 {section === 'stats' && (
                   <Suspense fallback={<PageLoading title={t('section.stats')} />}>
-                    <Stats
-                      bank={bank}
-                      lessons={lessons}
-                      docId={docId}
-                      canWrite={!!docTarget.docWriter}
-                    />
+                    <Stats bank={bank} lessons={lessons} docId={docId} />
                   </Suspense>
                 )}
                 {section === 'tutorial' && (
@@ -246,7 +235,7 @@ const AppContent: FC<AppContentProps> = ({
                 )}
                 {section === 'photo' && (
                   <Suspense fallback={<PageLoading title={t('section.photo')} />}>
-                    <PhotoSection hasClaude={hasClaude} target={docTarget} lessons={lessons} />
+                    <PhotoSection hasClaude={hasClaude} />
                   </Suspense>
                 )}
                 {section === 'text' && (

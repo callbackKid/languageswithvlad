@@ -60,8 +60,7 @@ export const call = defineMessages({
       'Write during the lesson: new words as “mot — перевод”, mistakes to work on, homework. Saved on this device.',
     notesPlaceholder: 'la boulangerie — пекарня\nil faisait beau — была хорошая погода',
     homeworkTitle: 'Homework',
-    homeworkHint:
-      'One task per line, as you’d write it in the document. It goes under the lesson you pick as a homework block, and the student gets it on Home as a checklist, each task with its exercise.',
+    homeworkHint: 'One task per line, as you’d note it for the next lesson. Saved on this device.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
     insertTime: '⏱ Time',
@@ -69,8 +68,6 @@ export const call = defineMessages({
     clearConfirm: 'Clear the notes of this lesson?',
     // words
     wordsTitle: 'Words of the last lesson',
-    // the card that imports pages of the book; {lesson}: "Leçon 7"
-    bookUnder: 'What you tick goes under {lesson} in the document.',
     noWords: 'No words prepared yet.',
     openLesson: 'Open the lesson',
     // warm-up
@@ -147,15 +144,13 @@ export const call = defineMessages({
     notesPlaceholder: 'la boulangerie — пекарня\nil faisait beau — была хорошая погода',
     homeworkTitle: 'Домашнее задание',
     homeworkHint:
-      'По одному заданию на строку, как вы написали бы в документе. Задания попадут блоком домашнего задания под выбранный вами урок, а ученик увидит их на Главной чек-листом, каждое со своим упражнением.',
+      'По одному заданию на строку — как заметка к следующему уроку. Сохраняется на этом устройстве.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
     insertTime: '⏱ Время',
     clearNotes: 'Очистить',
     clearConfirm: 'Очистить заметки этого урока?',
     wordsTitle: 'Слова последнего урока',
-    // the card that imports pages of the book; {lesson}: "Leçon 7"
-    bookUnder: 'То, что вы отметите, попадёт в документ под «{lesson}».',
     noWords: 'Слова ещё не подготовлены.',
     openLesson: 'Открыть урок',
     // warm-up
@@ -233,15 +228,13 @@ export const call = defineMessages({
     notesPlaceholder: 'la boulangerie — пекарня\nil faisait beau — была хорошая погода',
     homeworkTitle: 'Devoirs',
     homeworkHint:
-      'Une tâche par ligne, comme vous l’écririez dans le document. Les tâches vont sous la leçon choisie, dans un bloc de devoirs, et l’élève les retrouve sur l’Accueil en liste à cocher, chacune avec son exercice.',
+      'Une tâche par ligne, comme vous la noteriez pour le prochain cours. Enregistré sur cet appareil.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
     insertTime: '⏱ Heure',
     clearNotes: 'Effacer',
     clearConfirm: 'Effacer les notes de ce cours ?',
     wordsTitle: 'Mots de la dernière leçon',
-    // the card that imports pages of the book; {lesson}: "Leçon 7"
-    bookUnder: 'Ce que vous cochez est ajouté sous {lesson} dans le document.',
     noWords: 'Aucun mot préparé pour l’instant.',
     openLesson: 'Ouvrir la leçon',
     // warm-up
@@ -320,15 +313,13 @@ export const call = defineMessages({
     notesPlaceholder: 'die Bäckerei — пекарня\nes war schön — была хорошая погода',
     homeworkTitle: 'Hausaufgaben',
     homeworkHint:
-      'Eine Aufgabe pro Zeile, so wie du sie ins Dokument schreiben würdest. Die Aufgaben kommen als Hausaufgabenblock unter die Lektion, die du auswählst, und die Schülerin oder der Schüler sieht sie auf der Startseite als Checkliste, jede Aufgabe mit ihrer Übung.',
+      'Eine Aufgabe pro Zeile, wie du sie dir für die nächste Stunde notierst. Wird auf diesem Gerät gespeichert.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
     insertTime: '⏱ Uhrzeit',
     clearNotes: 'Leeren',
     clearConfirm: 'Die Notizen dieser Stunde leeren?',
     wordsTitle: 'Wörter der letzten Lektion',
-    // the card that imports pages of the book; {lesson}: "Leçon 7"
-    bookUnder: 'Was du ankreuzt, kommt im Dokument unter {lesson}.',
     noWords: 'Noch keine Wörter vorbereitet.',
     openLesson: 'Lektion öffnen',
     // warm-up
@@ -408,15 +399,13 @@ export const call = defineMessages({
     notesPlaceholder: 'la panadería — пекарня\nhacía buen tiempo — была хорошая погода',
     homeworkTitle: 'Deberes',
     homeworkHint:
-      'Una tarea por línea, como la escribirías en el documento. Las tareas van como bloque de deberes debajo de la lección que elijas, y el alumno las ve en Inicio como lista, cada una con su ejercicio.',
+      'Una tarea por línea, tal como la anotarías para la próxima clase. Se guarda en este dispositivo.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
     insertTime: '⏱ Hora',
     clearNotes: 'Borrar',
     clearConfirm: '¿Borrar las notas de esta clase?',
     wordsTitle: 'Palabras de la última lección',
-    // the card that imports pages of the book; {lesson}: "Leçon 7"
-    bookUnder: 'Lo que marques va debajo de {lesson} en el documento.',
     noWords: 'Aún no hay palabras preparadas.',
     openLesson: 'Abrir la lección',
     // warm-up
@@ -497,15 +486,13 @@ export const call = defineMessages({
     notesPlaceholder: 'a padaria — пекарня\nestava bom tempo — была хорошая погода',
     homeworkTitle: 'Trabalhos de casa',
     homeworkHint:
-      'Uma tarefa por linha, como a escreveria no documento. As tarefas ficam por baixo da lição que escolher, num bloco de trabalhos de casa, e o aluno vê-as no Início como lista, cada uma com o seu exercício.',
+      'Uma tarefa por linha, como a apontaria para a próxima aula. Fica guardado neste dispositivo.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
     insertTime: '⏱ Hora',
     clearNotes: 'Limpar',
     clearConfirm: 'Limpar as notas desta aula?',
     wordsTitle: 'Palavras da última lição',
-    // the card that imports pages of the book; {lesson}: "Leçon 7"
-    bookUnder: 'O que marcar fica por baixo de {lesson} no documento.',
     noWords: 'Ainda não há palavras preparadas.',
     openLesson: 'Abrir a lição',
     // warm-up
@@ -585,15 +572,13 @@ export const call = defineMessages({
     notesPlaceholder: 'la panetteria — пекарня\nfaceva bel tempo — была хорошая погода',
     homeworkTitle: 'Compiti',
     homeworkHint:
-      'Un compito per riga, come lo scriveresti nel documento. I compiti vanno sotto la lezione che scegli, in un blocco di compiti, e lo studente li vede nella Home come lista, ognuno con il suo esercizio.',
+      'Un compito per riga, come lo annoteresti per la prossima lezione. Si salva su questo dispositivo.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
     insertTime: '⏱ Ora',
     clearNotes: 'Cancella',
     clearConfirm: 'Cancellare gli appunti di questa lezione?',
     wordsTitle: 'Parole dell’ultima lezione',
-    // the card that imports pages of the book; {lesson}: "Leçon 7"
-    bookUnder: 'Ciò che spunti va sotto {lesson} nel documento.',
     noWords: 'Nessuna parola ancora pronta.',
     openLesson: 'Apri la lezione',
     // warm-up

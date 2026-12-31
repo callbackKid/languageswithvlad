@@ -84,7 +84,7 @@ export const tutorial = defineMessages({
     'home.tip2':
       'A written task (<ex>5 phrases au passé composé</ex>, a translation, “describe your day”) has <btn>Write</btn>: write your answer and press <pbtn>Check</pbtn>. Claude fixes the mistakes, explains each one like a tutor and says whether the answer does what the task asks. In the lesson space, <b>Written homework</b> shows the corrected answers to the teacher.',
     'home.tip3':
-      '<btn>Prepare the report</btn> under the homework (and at the bottom of Stats) writes a short report for the teacher: the homework done, answers and mistakes since the lesson, your written answers as Claude corrected them. Read it, change it if you like, and <pbtn>Add to the document</pbtn> puts it under the lesson.',
+      '<btn>Prepare the report</btn> under the homework (and at the bottom of Stats) writes a short report for the teacher: the homework done, answers and mistakes since the lesson, your written answers as Claude corrected them. Read it, change it if you like, and press <pbtn>Copy</pbtn> to send it.',
     'home.tip4':
       'On the day of a lesson and the day after, Home sums it up: “Today, lesson 7: 12 new words, 2 verbs”, its words (key words first) and grammar, with <pbtn>Start revising</pbtn>. ✕ hides it.',
     'home.tip5':
@@ -104,7 +104,7 @@ export const tutorial = defineMessages({
     'lessons.step4':
       'Press 🔊 to hear a word and ☆ to put it on <b>Words to learn</b>. ✕ takes a word out of the lesson’s list and its exercises (one Claude picked up by mistake); <b>Bring back removed words</b> under the list puts them back.',
     'lessons.step5':
-      'Double-click any word or phrase in the language you learn (on a phone, hold it) for its menu: <b>Translate</b> in that sentence, <b>Define</b>, <b>Examples</b> and, for a verb, <b>Conjugate</b>. <btn>Add to lesson 1</btn> writes it under the lesson, and it joins the exercises.',
+      'Double-click any word or phrase in the language you learn (on a phone, hold it) for its menu: <b>Translate</b> in that sentence, <b>Define</b>, <b>Examples</b> and, for a verb, <b>Conjugate</b>.',
     'lessons.tip1': '<added>✱</added> marks a translation Claude added that isn’t in the notes.',
     'lessons.tip2':
       '<b>Flashcards</b>: <key>Space</key> flips the card, <key>←</key> means “again”, <key>→</key> means “I know it”. The toggle on top switches the direction.',
@@ -113,11 +113,11 @@ export const tutorial = defineMessages({
     'lessons.tip4':
       '<b>My notes</b> is your notepad for the lesson, saved as you type. <b>Original</b> shows the lesson exactly as written.',
     'lessons.tip5':
-      '<b>Grammar</b> explains every grammar point of the lesson, with <pbtn>Practise this rule</pbtn> for sentences on it. <b>Homework</b> lists what to do; tick tasks off as you finish. <b>Book exercises</b> shows exercises from the book, and <pbtn>Import from the book</pbtn> brings in book pages from photos or a PDF: tick the exercises, the text and/or the grammar, and Claude copies them into the lesson in the document, never with the answers. Under <b>My notes</b> you find the board and the notes from the lesson space of that day.',
+      '<b>Grammar</b> explains every grammar point of the lesson, with <pbtn>Practise this rule</pbtn> for sentences on it. <b>Homework</b> lists what to do; tick tasks off as you finish. <b>Book exercises</b> shows exercises from the book, and <pbtn>Import from the book</pbtn> copies out book pages from photos or a PDF without any answers, ready to review and copy. Under <b>My notes</b> you find the board and the notes from the lesson space of that day.',
     'lessons.tip6':
       'A word the teacher marks with ★ in the document (<ex>★ la boulangerie — пекарня</ex>) is a <b>key word</b>: it has a <b>key</b> badge and comes up more often in exercises.',
     'lessons.tip7':
-      'For the teacher: under <b>Homework</b>, <btn>Make homework with Claude</btn> writes a <ex>Devoirs:</ex> block from the lesson’s words and grammar (key words first). Check it, press <pbtn>Add to this lesson</pbtn>, and the student finds it on Home as a checklist.',
+      'For the teacher: under <b>Homework</b>, <btn>Make homework with Claude</btn> writes a <ex>Devoirs:</ex> block from the lesson’s words and grammar (key words first). Check it and press <pbtn>Copy</pbtn>.',
     'lessons.tip8':
       'The words are sorted into groups by meaning, such as food or time. Choose a group next to <b>Filter words</b> to see only its words: the exercises then use only them. <btn>Exercise</btn> next to a group’s name makes 15 mixed questions by Claude on its ticked words.',
     'lessons.tip9':
@@ -202,7 +202,7 @@ export const tutorial = defineMessages({
     'photo.step3':
       '<b>Textbook PDF</b>: press <pbtn>Choose a PDF</pbtn>, enter the pages of one chapter (up to 20), then <pbtn>Read these pages</pbtn>. Claude writes lesson notes: words, phrases, grammar and examples. Check them and press <pbtn>Prepare lesson</pbtn>.',
     'photo.step4':
-      '<btn>Add to the document as Leçon 8</btn> adds what was read to the end of the document as a new lesson (needs a one-time setup on the server, see the README). For underlined words, <b>Add to</b> can also put them under one of your lessons instead.',
+      '<b>Translate a photo</b>: take or choose a photo of a page, sign or note to read the text and translate it into your chosen language, side by side with a <btn>Copy translation</btn> button.',
     'photo.tip1':
       'Take the photo straight on, in good light, with the whole marked line in the frame.',
     'photo.tip2': '☆ next to a word puts its dictionary form on Words to learn.',
@@ -271,7 +271,7 @@ export const tutorial = defineMessages({
     'call.step3':
       'Write in <b>Lesson notes</b> during the lesson: new words as “mot — перевод”, mistakes, homework. <btn>⏱ Time</btn> marks when something came up.',
     'call.step4':
-      'After the lesson, <btn>Add to the document as Leçon 8</btn> puts the notes into the document as a new lesson, ready for exercises.',
+      'Your notes save automatically on this device for each day and also appear later under <b>My notes</b> on the lesson of that day.',
     'call.step5':
       '<pbtn>Open the board</pbtn> under the notes: write, draw and paste pictures. With live sharing set up, the teacher and the student draw on the same board at once and see each other’s pointer; otherwise share your screen in the call. <b>Full screen</b> and <b>Save as picture</b> are above it.',
     'call.step6':
@@ -287,7 +287,7 @@ export const tutorial = defineMessages({
     'call.tip6':
       'The cards under the call sit in two tabs: <b>Lesson</b> (Create an exercise, the written homework, the lesson’s words, the book) and <b>Warm-up and games</b> (the warm-up, the quiz game and A question for discussion, as on its own page). The call goes on whichever tab is open, and the app remembers the tab.',
     'call.tip7':
-      '<b>Homework</b> at the end: write the tasks one per line during the lesson, then <pbtn>Add under Leçon 7</pbtn> puts them under that lesson, and the student gets them on Home as a checklist.',
+      '<b>Homework</b> at the end: jot down tasks one per line during the lesson; they are saved on this device.',
     'call.tip8':
       '<b>Create an exercise</b> writes a round for the student to do on the spot. Type a grammar point and/or tick the lesson’s words, choose the level and the number of questions. The round mixes choosing the answer, filling the gap and translating, and every answer is checked and explained.',
     'call.tip1':
@@ -394,7 +394,7 @@ export const tutorial = defineMessages({
     'home.tip2':
       'У письменного задания (<ex>5 phrases au passé composé</ex>, перевод, «опишите свой день») есть кнопка <btn>Написать</btn>: напишите ответ и нажмите <pbtn>Проверить</pbtn>. Claude исправит ошибки, коротко объяснит каждую, как репетитор, и скажет, выполнено ли задание. В пространстве урока <b>Письменное домашнее задание</b> показывает преподавателю исправленные ответы.',
     'home.tip3':
-      '<btn>Подготовить отчёт</btn> под домашним заданием (и внизу Статистики) собирает короткий отчёт для преподавателя: что сделано, ответы и ошибки с урока, письменные ответы, исправленные Claude. Прочитайте, при желании поправьте, и <pbtn>Добавить в документ</pbtn> поместит его под урок.',
+      '<btn>Подготовить отчёт</btn> под домашним заданием (и внизу Статистики) собирает короткий отчёт для преподавателя: что сделано, ответы и ошибки с урока, письменные ответы, исправленные Claude. Прочитайте, при желании поправьте и нажмите <pbtn>Скопировать</pbtn>, чтобы отправить его.',
     'home.tip4':
       'В день урока и на следующий день Главная подводит его итог: «Сегодня, урок 7: 12 новых слов, 2 глагола», его слова (сначала ключевые) и грамматика, с кнопкой <pbtn>Начать повторение</pbtn>. ✕ скрывает карточку.',
     'home.tip5':
@@ -414,7 +414,7 @@ export const tutorial = defineMessages({
     'lessons.step4':
       'Нажмите 🔊, чтобы услышать слово, и ☆, чтобы добавить его в <b>Слова на изучении</b>. ✕ убирает слово из списка урока и из упражнений (если Claude взял его по ошибке); <b>Вернуть убранные слова</b> под списком возвращает их.',
     'lessons.step5':
-      'Дважды щёлкните по любому слову или фразе на изучаемом языке (на телефоне — удерживайте палец), чтобы открыть меню: <b>Перевести</b> в этом предложении, <b>Определение</b>, <b>Примеры</b> и, для глагола, <b>Проспрягать</b>. <btn>Добавить в урок 1</btn> добавляет слово в урок, и оно попадает в упражнения.',
+      'Дважды щёлкните по любому слову или фразе на изучаемом языке (на телефоне — удерживайте палец), чтобы открыть меню: <b>Перевести</b> в этом предложении, <b>Определение</b>, <b>Примеры</b> и, для глагола, <b>Проспрягать</b>.',
     'lessons.tip1':
       '<added>✱</added> отмечает перевод, который добавил Claude: в записях его не было.',
     'lessons.tip2':
@@ -424,11 +424,11 @@ export const tutorial = defineMessages({
     'lessons.tip4':
       '<b>Мои заметки</b> — ваш блокнот к уроку, сохраняется по мере набора. <b>Оригинал</b> показывает урок так, как он записан.',
     'lessons.tip5':
-      '<b>Грамматика</b> объясняет каждую тему урока, а <pbtn>Потренировать это правило</pbtn> даёт предложения на неё. <b>Домашнее задание</b> — список того, что нужно сделать; отмечайте выполненное. Вкладка <b>Упражнения из учебника</b> показывает упражнения из книги, а <pbtn>Добавить из учебника</pbtn> берёт страницы учебника с фото или из PDF: отметьте упражнения, текст и/или грамматику, и Claude перепишет их в урок в документе, всегда без ответов. В <b>Моих заметках</b> — доска и заметки из пространства урока за тот день.',
+      '<b>Грамматика</b> объясняет каждую тему урока, а <pbtn>Потренировать это правило</pbtn> даёт предложения на неё. <b>Домашнее задание</b> — список того, что нужно сделать; отмечайте выполненное. Вкладка <b>Упражнения из учебника</b> показывает упражнения из книги, а <pbtn>Добавить из учебника</pbtn> переписывает страницы учебника с фото или из PDF без ответов — останется проверить и скопировать. В <b>Моих заметках</b> — доска и заметки из пространства урока за тот день.',
     'lessons.tip6':
       'Слово, которое преподаватель отметил в документе звёздочкой (<ex>★ la boulangerie — пекарня</ex>), — <b>ключевое</b>: у него метка <b>ключевое</b>, и в упражнениях оно встречается чаще.',
     'lessons.tip7':
-      'Для преподавателя: во вкладке <b>Домашнее задание</b> кнопка <btn>Составить с Claude</btn> пишет блок <ex>Devoirs:</ex> по словам и грамматике урока (сначала ключевые слова). Проверьте, нажмите <pbtn>Добавить в этот урок</pbtn>, и ученик увидит его на Главной чек-листом.',
+      'Для преподавателя: во вкладке <b>Домашнее задание</b> кнопка <btn>Составить с Claude</btn> пишет блок <ex>Devoirs:</ex> по словам и грамматике урока (сначала ключевые слова). Проверьте его и нажмите <pbtn>Скопировать</pbtn>.',
     'lessons.tip8':
       'Слова разделены на группы по смыслу, например еда или время. Выберите группу рядом с <b>Найти слово</b>, чтобы видеть только её слова: упражнения тогда будут только по ним. По кнопке <btn>Упражнение</btn> рядом с названием группы Claude составит 15 вопросов разных типов по её отмеченным словам.',
     'lessons.tip9':
@@ -513,7 +513,7 @@ export const tutorial = defineMessages({
     'photo.step3':
       '<b>Учебник (PDF)</b>: нажмите <pbtn>Выбрать PDF</pbtn>, укажите страницы одной главы (до 20), затем <pbtn>Прочитать эти страницы</pbtn>. Claude составит записи урока: слова, фразы, грамматику и примеры. Проверьте их и нажмите <pbtn>Подготовить урок</pbtn>.',
     'photo.step4':
-      '<btn>Добавить в документ как Leçon 8</btn> добавляет прочитанное в конец документа новым уроком (нужна разовая настройка на сервере, см. README). Подчёркнутые слова можно вместо этого добавить к одному из ваших уроков: выберите его в списке <b>Куда добавить</b>.',
+      '<b>Перевести фото</b>: сфотографируйте или выберите фото страницы, вывески или записки, чтобы прочитать текст и перевести его на выбранный язык — рядом с оригиналом и кнопкой <btn>Скопировать перевод</btn>.',
     'photo.tip1': 'Снимайте прямо, при хорошем свете, чтобы вся отмеченная строка попала в кадр.',
     'photo.tip2': '☆ рядом со словом добавляет его словарную форму в «Слова на изучении».',
     'photo.mock': 'результат фото с подчёркнутыми словами',
@@ -581,7 +581,7 @@ export const tutorial = defineMessages({
     'call.step3':
       'Во время урока пишите в <b>Заметки урока</b>: новые слова в виде «mot — перевод», ошибки, домашнее задание. <btn>⏱ Время</btn> отмечает, когда что-то прозвучало.',
     'call.step4':
-      'После урока <btn>Добавить в документ как Leçon 8</btn> переносит заметки в документ новым уроком — сразу с упражнениями.',
+      'Ваши заметки автоматически сохраняются на этом устройстве отдельно на каждый день, а позже появляются во вкладке <b>Мои заметки</b> в уроке за этот день.',
     'call.step5':
       '<pbtn>Открыть доску</pbtn> под заметками: пишите, рисуйте, вставляйте картинки. Если настроен общий доступ, преподаватель и ученик рисуют на одной доске одновременно и видят указатель друг друга; иначе покажите экран в звонке. Над ней — <b>На весь экран</b> и <b>Сохранить картинкой</b>.',
     'call.step6':
@@ -597,7 +597,7 @@ export const tutorial = defineMessages({
     'call.tip6':
       'Карточки под звонком разложены по двум вкладкам: <b>Урок</b> («Составить упражнение», письменное домашнее задание, слова урока, учебник) и <b>Разминка и игры</b> (разминка, игра-квиз и «Вопрос для обсуждения», как на его отдельной странице). Звонок продолжается на любой открытой вкладке, а приложение запоминает вкладку.',
     'call.tip7':
-      '<b>Домашнее задание</b> в конце: во время урока запишите задания по одному на строку, потом <pbtn>Добавить к Leçon 7</pbtn> добавит их под этот урок, а ученик увидит их на Главной чек-листом.',
+      '<b>Домашнее задание</b> в конце: записывайте задания по одному на строку во время урока — они сохраняются на этом устройстве.',
     'call.tip8':
       'В карточке <b>Составить упражнение</b> Claude составляет раунд, который ученик проходит прямо на уроке. Введите грамматическую тему и/или отметьте слова урока, выберите уровень и число вопросов. В раунде нужно выбрать ответ, вставить пропущенное слово и перевести; каждый ответ проверяется и объясняется.',
     'call.tip1':
@@ -706,7 +706,7 @@ export const tutorial = defineMessages({
     'home.tip2':
       'Une tâche écrite (<ex>5 phrases au passé composé</ex>, une traduction, « décrivez votre journée ») a <btn>Écrire</btn> : écrivez votre réponse et appuyez sur <pbtn>Vérifier</pbtn>. Claude corrige les erreurs, explique chacune comme un professeur particulier et dit si la réponse répond à la consigne. Dans l’espace cours, <b>Devoirs écrits</b> montre les réponses corrigées au professeur.',
     'home.tip3':
-      '<btn>Préparer le rapport</btn> sous les devoirs (et en bas des Statistiques) rédige un court rapport pour le professeur : les devoirs faits, les réponses et les erreurs depuis le cours, vos réponses écrites corrigées par Claude. Relisez-le, modifiez-le si vous voulez, et <pbtn>Ajouter au document</pbtn> le place sous la leçon.',
+      '<btn>Préparer le rapport</btn> sous les devoirs (et en bas des Statistiques) rédige un court rapport pour le professeur : les devoirs faits, les réponses et les erreurs depuis le cours, vos réponses écrites corrigées par Claude. Relisez-le, modifiez-le si vous voulez, et appuyez sur <pbtn>Copier</pbtn> pour l’envoyer.',
     'home.tip4':
       'Le jour d’une leçon et le lendemain, l’Accueil la résume : « Aujourd’hui, leçon 7 : 12 nouveaux mots, 2 verbes », ses mots (les mots clés d’abord) et sa grammaire, avec <pbtn>Commencer la révision</pbtn>. ✕ masque la carte.',
     'home.tip5':
@@ -726,7 +726,7 @@ export const tutorial = defineMessages({
     'lessons.step4':
       'Appuyez sur 🔊 pour entendre un mot et sur ☆ pour l’ajouter aux <b>Mots à apprendre</b>. ✕ retire un mot de la liste de la leçon et de ses exercices (un mot que Claude a relevé par erreur) ; <b>Remettre les mots retirés</b>, sous la liste, les remet.',
     'lessons.step5':
-      'Double-cliquez sur un mot ou une expression dans la langue que vous apprenez (sur un téléphone, maintenez le doigt dessus) pour ouvrir son menu : <b>Traduire</b> dans cette phrase, <b>Définir</b>, <b>Exemples</b> et, pour un verbe, <b>Conjuguer</b>. <btn>Ajouter à la leçon 1</btn> l’inscrit sous la leçon, et il rejoint les exercices.',
+      'Double-cliquez sur un mot ou une expression dans la langue que vous apprenez (sur un téléphone, maintenez le doigt dessus) pour ouvrir son menu : <b>Traduire</b> dans cette phrase, <b>Définir</b>, <b>Exemples</b> et, pour un verbe, <b>Conjuguer</b>.',
     'lessons.tip1': '<added>✱</added> marque une traduction ajoutée par Claude, absente des notes.',
     'lessons.tip2':
       '<b>Cartes</b> : <key>Espace</key> retourne la carte, <key>←</key> veut dire « encore », <key>→</key> « je sais ». Le bouton du haut change le sens.',
@@ -735,11 +735,11 @@ export const tutorial = defineMessages({
     'lessons.tip4':
       '<b>Mes notes</b> est votre bloc-notes pour la leçon, enregistré pendant la saisie. <b>Original</b> montre la leçon telle qu’elle est écrite.',
     'lessons.tip5':
-      '<b>Grammaire</b> explique chaque point de grammaire de la leçon, avec <pbtn>S’entraîner sur cette règle</pbtn> pour des phrases dessus. <b>Devoirs</b> liste ce qu’il faut faire ; cochez au fur et à mesure. <b>Exercices du manuel</b> affiche les exercices du livre, et <pbtn>Importer du manuel</pbtn> reprend des pages du manuel depuis des photos ou un PDF : cochez les exercices, le texte et/ou la grammaire, et Claude les recopie dans la leçon du document, jamais avec les réponses. Sous <b>Mes notes</b>, vous trouvez le tableau et les notes de l’espace cours de ce jour-là.',
+      '<b>Grammaire</b> explique chaque point de grammaire de la leçon, avec <pbtn>S’entraîner sur cette règle</pbtn> pour des phrases dessus. <b>Devoirs</b> liste ce qu’il faut faire ; cochez au fur et à mesure. <b>Exercices du manuel</b> affiche les exercices du livre, et <pbtn>Importer du manuel</pbtn> recopie des pages du manuel depuis des photos ou un PDF sans les réponses, prêtes à être relues et copiées. Sous <b>Mes notes</b>, vous trouvez le tableau et les notes de l’espace cours de ce jour-là.',
     'lessons.tip6':
       'Un mot que le professeur marque d’une ★ dans le document (<ex>★ la boulangerie — пекарня</ex>) est un <b>mot clé</b> : il porte l’étiquette <b>clé</b> et revient plus souvent dans les exercices.',
     'lessons.tip7':
-      'Pour le professeur : sous <b>Devoirs</b>, <btn>Préparer les devoirs avec Claude</btn> rédige un bloc <ex>Devoirs:</ex> à partir des mots et de la grammaire de la leçon (mots clés d’abord). Vérifiez-le, appuyez sur <pbtn>Ajouter à cette leçon</pbtn>, et l’élève le trouve sur l’Accueil en liste à cocher.',
+      'Pour le professeur : sous <b>Devoirs</b>, <btn>Préparer les devoirs avec Claude</btn> rédige un bloc <ex>Devoirs:</ex> à partir des mots et de la grammaire de la leçon (mots clés d’abord). Vérifiez-le et appuyez sur <pbtn>Copier</pbtn>.',
     'lessons.tip8':
       'Les mots sont classés en groupes par sens, par exemple la nourriture ou le temps. Choisissez un groupe à côté de <b>Filtrer les mots</b> pour ne voir que ses mots : les exercices n’utilisent alors qu’eux. À côté du nom d’un groupe, <btn>Exercice</btn> fait écrire à Claude 15 questions variées sur ses mots cochés.',
     'lessons.tip9':
@@ -826,7 +826,7 @@ export const tutorial = defineMessages({
     'photo.step3':
       '<b>Manuel en PDF</b> : appuyez sur <pbtn>Choisir un PDF</pbtn>, indiquez les pages d’un chapitre (jusqu’à 20), puis <pbtn>Lire ces pages</pbtn>. Claude rédige des notes de cours : mots, expressions, grammaire et exemples. Vérifiez-les et appuyez sur <pbtn>Préparer la leçon</pbtn>.',
     'photo.step4':
-      '<btn>Ajouter au document comme Leçon 8</btn> ajoute ce qui a été lu à la fin du document comme nouvelle leçon (une configuration unique du serveur est nécessaire, voir le README). Pour les mots soulignés, <b>Ajouter à</b> permet aussi de les placer plutôt sous l’une de vos leçons.',
+      '<b>Traduire une photo</b> : prenez ou choisissez une photo d’une page, d’un panneau ou d’une note pour en lire le texte et le traduire dans la langue choisie, côte à côte avec un bouton <btn>Copier la traduction</btn>.',
     'photo.tip1':
       'Prenez la photo bien en face, avec une bonne lumière, toute la ligne marquée dans le cadre.',
     'photo.tip2': '☆ à côté d’un mot ajoute sa forme du dictionnaire aux Mots à apprendre.',
@@ -896,7 +896,7 @@ export const tutorial = defineMessages({
     'call.step3':
       'Pendant le cours, écrivez dans <b>Notes du cours</b> : les nouveaux mots sous la forme « mot — перевод », les erreurs, les devoirs. <btn>⏱ Heure</btn> marque le moment.',
     'call.step4':
-      'Après le cours, <btn>Ajouter au document comme Leçon 8</btn> met les notes dans le document comme nouvelle leçon, prête pour les exercices.',
+      'Vos notes s’enregistrent automatiquement sur cet appareil pour chaque jour et apparaissent ensuite sous <b>Mes notes</b> dans la leçon de ce jour-là.',
     'call.step5':
       '<pbtn>Ouvrir le tableau</pbtn> sous les notes : écrivez, dessinez, collez des images. Avec le partage en direct configuré, le professeur et l’élève dessinent sur le même tableau en même temps et voient le pointeur de l’autre ; sinon, partagez votre écran dans l’appel. <b>Plein écran</b> et <b>Enregistrer en image</b> sont au-dessus.',
     'call.step6':
@@ -912,7 +912,7 @@ export const tutorial = defineMessages({
     'call.tip6':
       'Les cartes sous l’appel sont réparties en deux onglets : <b>Cours</b> (« Créer un exercice », les devoirs écrits, les mots de la leçon, le manuel) et <b>Échauffement et jeux</b> (l’échauffement, le Quiz chrono et « Une question à discuter », comme sur sa propre page). L’appel continue quel que soit l’onglet ouvert, et l’application retient l’onglet.',
     'call.tip7':
-      '<b>Devoirs</b> à la fin : écrivez les tâches une par ligne pendant le cours, puis <pbtn>Ajouter sous Leçon 7</pbtn> les place sous cette leçon, et l’élève les retrouve sur l’Accueil en liste à cocher.',
+      '<b>Devoirs</b> à la fin : notez les tâches une par ligne pendant le cours ; elles sont enregistrées sur cet appareil.',
     'call.tip8':
       'Avec <b>Créer un exercice</b>, Claude écrit un tour que l’élève fait sur-le-champ. Tapez un point de grammaire et/ou cochez les mots de la leçon, choisissez le niveau et le nombre de questions. Au programme : choisir la réponse, compléter les trous et traduire, chaque réponse étant vérifiée et expliquée.',
     'call.tip1':
@@ -1021,7 +1021,7 @@ export const tutorial = defineMessages({
     'home.tip2':
       'Eine schriftliche Aufgabe (<ex>5 phrases au passé composé</ex>, eine Übersetzung, „beschreib deinen Tag“) hat <btn>Schreiben</btn>: Schreib deine Antwort und drück auf <pbtn>Prüfen</pbtn>. Claude korrigiert die Fehler, erklärt jeden wie ein Nachhilfelehrer und sagt, ob die Antwort die Aufgabe erfüllt. Im Unterrichtsraum zeigt <b>Schriftliche Hausaufgaben</b> der Lehrkraft die korrigierten Antworten.',
     'home.tip3':
-      '<btn>Bericht vorbereiten</btn> unter den Hausaufgaben (und unten in der Statistik) schreibt einen kurzen Bericht für die Lehrkraft: erledigte Hausaufgaben, Antworten und Fehler seit der Stunde, deine schriftlichen Antworten, wie Claude sie korrigiert hat. Lies ihn, ändere ihn bei Bedarf, und <pbtn>Ins Dokument einfügen</pbtn> setzt ihn unter die Lektion.',
+      '<btn>Bericht vorbereiten</btn> unter den Hausaufgaben (und unten in der Statistik) schreibt einen kurzen Bericht für die Lehrkraft: erledigte Hausaufgaben, Antworten und Fehler seit der Stunde, deine schriftlichen Antworten, wie Claude sie korrigiert hat. Lies ihn, ändere ihn bei Bedarf und tippe auf <pbtn>Kopieren</pbtn>, um ihn zu schicken.',
     'home.tip4':
       'Am Tag einer Lektion und am Tag danach fasst die Startseite sie zusammen: „Heute, Lektion 7: 12 neue Wörter, 2 Verben“, ihre Wörter (Schlüsselwörter zuerst) und Grammatik, mit <pbtn>Wiederholung starten</pbtn>. ✕ blendet die Karte aus.',
     'home.tip5':
@@ -1041,7 +1041,7 @@ export const tutorial = defineMessages({
     'lessons.step4':
       'Tippe auf 🔊, um ein Wort zu hören, und auf ☆, um es zu den <b>Lernwörtern</b> hinzuzufügen. ✕ nimmt ein Wort aus der Wortliste der Lektion und aus ihren Übungen (etwa eines, das Claude versehentlich aufgenommen hat); <b>Entfernte Wörter zurückholen</b> unter der Liste holt sie zurück.',
     'lessons.step5':
-      'Doppelklicke auf ein Wort oder eine Wendung in der Sprache, die du lernst (auf dem Handy: gedrückt halten), um das Menü zu öffnen: <b>Übersetzen</b> in diesem Satz, <b>Definieren</b>, <b>Beispiele</b> und bei einem Verb <b>Konjugieren</b>. <btn>Zu Lektion 1 hinzufügen</btn> schreibt es unter die Lektion, und es kommt in die Übungen.',
+      'Doppelklicke auf ein Wort oder eine Wendung in der Sprache, die du lernst (auf dem Handy: gedrückt halten), um das Menü zu öffnen: <b>Übersetzen</b> in diesem Satz, <b>Definieren</b>, <b>Beispiele</b> und bei einem Verb <b>Konjugieren</b>.',
     'lessons.tip1':
       '<added>✱</added> markiert eine Übersetzung, die Claude ergänzt hat und die nicht in den Notizen steht.',
     'lessons.tip2':
@@ -1051,11 +1051,11 @@ export const tutorial = defineMessages({
     'lessons.tip4':
       '<b>Meine Notizen</b> ist dein Notizblock zur Lektion, wird beim Tippen gespeichert. <b>Original</b> zeigt die Lektion so, wie sie geschrieben ist.',
     'lessons.tip5':
-      '<b>Grammatik</b> erklärt jedes Grammatikthema der Lektion, mit <pbtn>Diese Regel üben</pbtn> für Sätze dazu. <b>Hausaufgaben</b> zeigt, was zu tun ist; hake Erledigtes ab. <b>Übungen aus dem Lehrbuch</b> zeigt Übungen aus dem Buch, und <pbtn>Aus dem Lehrbuch importieren</pbtn> holt Lehrbuchseiten aus Fotos oder einem PDF: Kreuze die Übungen, den Text und/oder die Grammatik an, und Claude schreibt sie in die Lektion im Dokument ab, nie mit den Lösungen. Unter <b>Meine Notizen</b> findest du die Tafel und die Notizen aus dem Unterrichtsraum von diesem Tag.',
+      '<b>Grammatik</b> erklärt jedes Grammatikthema der Lektion, mit <pbtn>Diese Regel üben</pbtn> für Sätze dazu. <b>Hausaufgaben</b> zeigt, was zu tun ist; hake Erledigtes ab. <b>Übungen aus dem Lehrbuch</b> zeigt Übungen aus dem Buch, und <pbtn>Aus dem Lehrbuch importieren</pbtn> schreibt Lehrbuchseiten aus Fotos oder einem PDF ohne Lösungen ab, bereit zum Prüfen und Kopieren. Unter <b>Meine Notizen</b> findest du die Tafel und die Notizen aus dem Unterrichtsraum von diesem Tag.',
     'lessons.tip6':
       'Ein Wort, das die Lehrkraft im Dokument mit ★ markiert (<ex>★ la boulangerie — пекарня</ex>), ist ein <b>Schlüsselwort</b>: Es trägt das Etikett <b>Schlüsselwort</b> und kommt in den Übungen öfter dran.',
     'lessons.tip7':
-      'Für die Lehrkraft: Unter <b>Hausaufgaben</b> schreibt <btn>Mit Claude erstellen</btn> einen Block <ex>Devoirs:</ex> aus den Wörtern und der Grammatik der Lektion (Schlüsselwörter zuerst). Prüfe ihn, drück auf <pbtn>Zu dieser Lektion hinzufügen</pbtn>, und die Schülerin oder der Schüler findet ihn auf der Startseite als Checkliste.',
+      'Für die Lehrkraft: Unter <b>Hausaufgaben</b> schreibt <btn>Mit Claude erstellen</btn> einen Block <ex>Devoirs:</ex> aus den Wörtern und der Grammatik der Lektion (Schlüsselwörter zuerst). Prüfe ihn und tippe auf <pbtn>Kopieren</pbtn>.',
     'lessons.tip8':
       'Die Wörter sind nach Bedeutung in Gruppen sortiert, etwa Essen oder Zeit. Wähle neben <b>Wörter filtern</b> eine Gruppe, um nur ihre Wörter zu sehen: Die Übungen verwenden dann nur diese. <btn>Übung</btn> neben dem Namen einer Gruppe lässt Claude 15 gemischte Fragen zu ihren angehakten Wörtern schreiben.',
     'lessons.tip9':
@@ -1141,7 +1141,7 @@ export const tutorial = defineMessages({
     'photo.step3':
       '<b>Lehrbuch-PDF</b>: Tippe auf <pbtn>PDF auswählen</pbtn>, gib die Seiten eines Kapitels an (bis zu 20) und tippe dann auf <pbtn>Diese Seiten lesen</pbtn>. Claude schreibt Unterrichtsnotizen: Wörter, Wendungen, Grammatik und Beispiele. Prüfe sie und tippe auf <pbtn>Lektion vorbereiten</pbtn>.',
     'photo.step4':
-      '<btn>Als Leçon 8 zum Dokument hinzufügen</btn> hängt das Gelesene als neue Lektion ans Ende des Dokuments (braucht eine einmalige Einrichtung auf dem Server, siehe README). Unterstrichene Wörter kann <b>Hinzufügen zu</b> stattdessen auch unter eine deiner Lektionen setzen.',
+      '<b>Foto übersetzen</b>: Mach oder wähle ein Foto einer Seite, eines Schilds oder einer Notiz, um den Text zu lesen und in deine gewählte Sprache zu übersetzen — nebeneinander mit dem Knopf <btn>Übersetzung kopieren</btn>.',
     'photo.tip1':
       'Fotografiere gerade von vorn, bei gutem Licht, mit der ganzen markierten Zeile im Bild.',
     'photo.tip2': '☆ neben einem Wort fügt seine Grundform zu den Lernwörtern hinzu.',
@@ -1211,7 +1211,7 @@ export const tutorial = defineMessages({
     'call.step3':
       'Schreib während der Stunde in die <b>Notizen zur Stunde</b>: neue Wörter als „Wort — перевод“, Fehler, Hausaufgaben. <btn>⏱ Uhrzeit</btn> markiert, wann etwas vorkam.',
     'call.step4':
-      'Nach der Stunde legt <btn>Als Leçon 8 zum Dokument hinzufügen</btn> die Notizen als neue Lektion ins Dokument, bereit für Übungen.',
+      'Deine Notizen werden auf diesem Gerät automatisch für jeden Tag gespeichert und erscheinen später auch unter <b>Meine Notizen</b> in der Lektion dieses Tages.',
     'call.step5':
       '<pbtn>Tafel öffnen</pbtn> unter den Notizen: schreiben, zeichnen, Bilder einfügen. Ist das Live-Teilen eingerichtet, zeichnen Lehrkraft und Schüler gleichzeitig auf derselben Tafel und sehen den Zeiger des anderen; sonst teile deinen Bildschirm im Anruf. <b>Vollbild</b> und <b>Als Bild speichern</b> stehen darüber.',
     'call.step6':
@@ -1227,7 +1227,7 @@ export const tutorial = defineMessages({
     'call.tip6':
       'Die Karten unter dem Anruf liegen in zwei Tabs: <b>Unterricht</b> („Übung erstellen“, die schriftlichen Hausaufgaben, die Wörter der Lektion, das Lehrbuch) und <b>Aufwärmen und Spiele</b> (das Aufwärmen, das Quizspiel und „Eine Frage zum Diskutieren“, wie auf ihrer eigenen Seite). Der Anruf läuft weiter, egal welcher Tab offen ist, und die App merkt sich den Tab.',
     'call.tip7':
-      '<b>Hausaufgaben</b> am Ende: Schreib während der Stunde die Aufgaben auf, eine pro Zeile, dann setzt <pbtn>Unter Leçon 7 hinzufügen</pbtn> sie unter diese Lektion, und der Schüler sieht sie auf der Startseite als Checkliste.',
+      '<b>Hausaufgaben</b> am Ende: Notiere während der Stunde die Aufgaben, eine pro Zeile; sie werden auf diesem Gerät gespeichert.',
     'call.tip8':
       'In <b>Übung erstellen</b> schreibt Claude eine Runde, die der Schüler sofort löst. Gib ein Grammatikthema ein und/oder hake die Wörter der Lektion an, wähle das Niveau und die Anzahl der Fragen. In der Runde wählt man die Antwort, füllt die Lücke und übersetzt; jede Antwort wird geprüft und erklärt.',
     'call.tip1':
@@ -1334,7 +1334,7 @@ export const tutorial = defineMessages({
     'home.tip2':
       'Una tarea escrita (<ex>5 phrases au passé composé</ex>, una traducción, «describe tu día») tiene <btn>Escribir</btn>: escribe tu respuesta y pulsa <pbtn>Comprobar</pbtn>. Claude corrige los errores, explica cada uno como un profesor particular y dice si la respuesta cumple la tarea. En el espacio de clase, <b>Deberes escritos</b> muestra las respuestas corregidas al profesor.',
     'home.tip3':
-      '<btn>Preparar el informe</btn> debajo de los deberes (y al final de Estadísticas) redacta un breve informe para el profesor: los deberes hechos, las respuestas y los errores desde la clase, tus respuestas escritas corregidas por Claude. Léelo, cámbialo si quieres, y <pbtn>Añadir al documento</pbtn> lo pone debajo de la lección.',
+      '<btn>Preparar el informe</btn> debajo de los deberes (y al final de Estadísticas) redacta un breve informe para el profesor: los deberes hechos, las respuestas y los errores desde la clase, tus respuestas escritas corregidas por Claude. Léelo, cámbialo si quieres y pulsa <pbtn>Copiar</pbtn> para enviarlo.',
     'home.tip4':
       'El día de una lección y el siguiente, Inicio la resume: «Hoy, lección 7: 12 palabras nuevas, 2 verbos», sus palabras (primero las clave) y su gramática, con <pbtn>Empezar el repaso</pbtn>. ✕ oculta la tarjeta.',
     'home.tip5':
@@ -1354,7 +1354,7 @@ export const tutorial = defineMessages({
     'lessons.step4':
       'Pulsa 🔊 para oír una palabra y ☆ para ponerla en <b>Palabras por aprender</b>. ✕ quita una palabra de la lista de la lección y de sus ejercicios (una que Claude cogió por error); <b>Recuperar las palabras quitadas</b>, debajo de la lista, las devuelve.',
     'lessons.step5':
-      'Haz doble clic en cualquier palabra o expresión en el idioma que aprendes (en el móvil, mantenla pulsada) para abrir su menú: <b>Traducir</b> en esa frase, <b>Definir</b>, <b>Ejemplos</b> y, si es un verbo, <b>Conjugar</b>. <btn>Añadir a la lección 1</btn> la escribe bajo la lección, y pasa a los ejercicios.',
+      'Haz doble clic en cualquier palabra o expresión en el idioma que aprendes (en el móvil, mantenla pulsada) para abrir su menú: <b>Traducir</b> en esa frase, <b>Definir</b>, <b>Ejemplos</b> y, si es un verbo, <b>Conjugar</b>.',
     'lessons.tip1':
       '<added>✱</added> marca una traducción que añadió Claude y que no está en las notas.',
     'lessons.tip2':
@@ -1364,11 +1364,11 @@ export const tutorial = defineMessages({
     'lessons.tip4':
       '<b>Mis notas</b> es tu bloc de notas de la lección, se guarda mientras escribes. <b>Original</b> muestra la lección tal como está escrita.',
     'lessons.tip5':
-      '<b>Gramática</b> explica cada punto de gramática de la lección, con <pbtn>Practicar esta regla</pbtn> para hacer frases. <b>Deberes</b> muestra lo que hay que hacer; marca las tareas al terminarlas. <b>Ejercicios del libro</b> muestra los ejercicios del libro, y <pbtn>Importar del libro</pbtn> trae páginas del libro desde fotos o un PDF: marca los ejercicios, el texto y/o la gramática, y Claude los copia en la lección del documento, nunca con las soluciones. En <b>Mis notas</b> están la pizarra y las notas del espacio de clase de ese día.',
+      '<b>Gramática</b> explica cada punto de gramática de la lección, con <pbtn>Practicar esta regla</pbtn> para hacer frases. <b>Deberes</b> muestra lo que hay que hacer; marca las tareas al terminarlas. <b>Ejercicios del libro</b> muestra los ejercicios del libro, y <pbtn>Importar del libro</pbtn> copia páginas del libro desde fotos o un PDF sin las soluciones, listas para revisar y copiar. En <b>Mis notas</b> están la pizarra y las notas del espacio de clase de ese día.',
     'lessons.tip6':
       'Una palabra que el profesor marca con ★ en el documento (<ex>★ la boulangerie — пекарня</ex>) es una <b>palabra clave</b>: lleva la etiqueta <b>clave</b> y sale más a menudo en los ejercicios.',
     'lessons.tip7':
-      'Para el profesor: en <b>Deberes</b>, <btn>Preparar los deberes con Claude</btn> redacta un bloque <ex>Devoirs:</ex> con las palabras y la gramática de la lección (primero las palabras clave). Revísalo, pulsa <pbtn>Añadir a esta lección</pbtn>, y el alumno lo encuentra en Inicio como lista para marcar.',
+      'Para el profesor: en <b>Deberes</b>, <btn>Preparar los deberes con Claude</btn> redacta un bloque <ex>Devoirs:</ex> con las palabras y la gramática de la lección (primero las palabras clave). Revísalo y pulsa <pbtn>Copiar</pbtn>.',
     'lessons.tip8':
       'Las palabras están ordenadas en grupos por significado, como la comida o el tiempo. Elige un grupo junto a <b>Filtrar palabras</b> para ver solo sus palabras: los ejercicios usarán solo esas. <btn>Ejercicio</btn>, junto al nombre de un grupo, pide a Claude 15 preguntas variadas sobre sus palabras marcadas.',
     'lessons.tip9':
@@ -1455,7 +1455,7 @@ export const tutorial = defineMessages({
     'photo.step3':
       '<b>PDF del manual</b>: pulsa <pbtn>Elegir un PDF</pbtn>, indica las páginas de un capítulo (hasta 20) y luego <pbtn>Leer estas páginas</pbtn>. Claude escribe notas de clase: palabras, frases, gramática y ejemplos. Revísalas y pulsa <pbtn>Preparar la lección</pbtn>.',
     'photo.step4':
-      '<btn>Añadir al documento como Leçon 8</btn> añade lo leído al final del documento como una lección nueva (requiere una configuración única en el servidor, ver el README). Para las palabras subrayadas, <b>Añadir a</b> también permite ponerlas bajo una de tus lecciones.',
+      '<b>Traducir una foto</b>: haz o elige una foto de una página, un cartel o una nota para leer el texto y traducirlo al idioma que elijas, lado a lado con un botón <btn>Copiar la traducción</btn>.',
     'photo.tip1':
       'Haz la foto de frente, con buena luz y con toda la línea marcada dentro del encuadre.',
     'photo.tip2': '☆ junto a una palabra pone su forma del diccionario en Palabras por aprender.',
@@ -1525,7 +1525,7 @@ export const tutorial = defineMessages({
     'call.step3':
       'Escribe en <b>Notas de la clase</b> durante la clase: palabras nuevas como «palabra — перевод», errores, deberes. <btn>⏱ Hora</btn> marca cuándo surgió algo.',
     'call.step4':
-      'Después de la clase, <btn>Añadir al documento como Leçon 8</btn> pone las notas en el documento como una lección nueva, lista para los ejercicios.',
+      'Tus notas se guardan automáticamente en este dispositivo para cada día y luego aparecen también en <b>Mis notas</b> dentro de la lección de ese día.',
     'call.step5':
       '<pbtn>Abrir la pizarra</pbtn> debajo de las notas: escribe, dibuja y pega imágenes. Con el uso compartido en directo configurado, el profesor y el alumno dibujan a la vez en la misma pizarra y ven el puntero del otro; si no, comparte la pantalla en la llamada. <b>Pantalla completa</b> y <b>Guardar como imagen</b> están encima.',
     'call.step6':
@@ -1541,7 +1541,7 @@ export const tutorial = defineMessages({
     'call.tip6':
       'Las tarjetas debajo de la llamada están en dos pestañas: <b>Clase</b> («Crear un ejercicio», los deberes escritos, las palabras de la lección, el libro) y <b>Calentamiento y juegos</b> (el calentamiento, el juego de preguntas y «Una pregunta para debatir», como en su propia página). La llamada sigue en cualquier pestaña que esté abierta, y la aplicación recuerda la pestaña.',
     'call.tip7':
-      '<b>Deberes</b> al final: escribe las tareas una por línea durante la clase; luego <pbtn>Añadir bajo Leçon 7</pbtn> las pone bajo esa lección, y el alumno las ve en Inicio como lista.',
+      '<b>Deberes</b> al final: anota las tareas una por línea durante la clase; se guardan en este dispositivo.',
     'call.tip8':
       'En <b>Crear un ejercicio</b>, Claude escribe una ronda que el alumno hace en el momento. Escribe un tema de gramática y/o marca las palabras de la lección, elige el nivel y el número de preguntas. En la ronda hay que elegir la respuesta, rellenar el hueco y traducir, y cada respuesta se corrige y se explica.',
     'call.tip1':
@@ -1648,7 +1648,7 @@ export const tutorial = defineMessages({
     'home.tip2':
       'Uma tarefa escrita (<ex>5 phrases au passé composé</ex>, uma tradução, «descreva o seu dia») tem <btn>Escrever</btn>: escreva a resposta e carregue em <pbtn>Verificar</pbtn>. O Claude corrige os erros, explica cada um como um explicador e diz se a resposta cumpre a tarefa. No espaço de aula, <b>Trabalhos de casa escritos</b> mostra as respostas corrigidas ao professor.',
     'home.tip3':
-      '<btn>Preparar o relatório</btn> por baixo dos trabalhos de casa (e no fim das Estatísticas) escreve um pequeno relatório para o professor: os trabalhos de casa feitos, as respostas e os erros desde a aula, as suas respostas escritas corrigidas pelo Claude. Leia-o, altere-o se quiser, e <pbtn>Acrescentar ao documento</pbtn> coloca-o por baixo da lição.',
+      '<btn>Preparar o relatório</btn> por baixo dos trabalhos de casa (e no fim das Estatísticas) escreve um pequeno relatório para o professor: os trabalhos de casa feitos, as respostas e os erros desde a aula, as suas respostas escritas corrigidas pelo Claude. Leia-o, altere-o se quiser e carregue em <pbtn>Copiar</pbtn> para o enviar.',
     'home.tip4':
       'No dia de uma lição e no dia seguinte, o Início resume-a: «Hoje, lição 7: 12 palavras novas, 2 verbos», as palavras (primeiro as palavras-chave) e a gramática, com <pbtn>Começar a revisão</pbtn>. ✕ oculta o cartão.',
     'home.tip5':
@@ -1668,7 +1668,7 @@ export const tutorial = defineMessages({
     'lessons.step4':
       'Carregue em 🔊 para ouvir uma palavra e em ☆ para a pôr nas <b>Palavras por aprender</b>. ✕ retira uma palavra da lista da lição e dos seus exercícios (uma que o Claude apanhou por engano); <b>Repor as palavras retiradas</b>, por baixo da lista, volta a pô-las.',
     'lessons.step5':
-      'Faça duplo clique em qualquer palavra ou expressão na língua que está a aprender (no telemóvel, mantenha-a premida) para abrir o menu: <b>Traduzir</b> nessa frase, <b>Definir</b>, <b>Exemplos</b> e, se for um verbo, <b>Conjugar</b>. <btn>Acrescentar à lição 1</btn> escreve-a por baixo da lição, e ela passa para os exercícios.',
+      'Faça duplo clique em qualquer palavra ou expressão na língua que está a aprender (no telemóvel, mantenha-a premida) para abrir o menu: <b>Traduzir</b> nessa frase, <b>Definir</b>, <b>Exemplos</b> e, se for um verbo, <b>Conjugar</b>.',
     'lessons.tip1':
       '<added>✱</added> marca uma tradução que o Claude acrescentou e que não está nas notas.',
     'lessons.tip2':
@@ -1678,11 +1678,11 @@ export const tutorial = defineMessages({
     'lessons.tip4':
       '<b>As minhas notas</b> é o seu bloco de notas da lição, guardado enquanto escreve. <b>Original</b> mostra a lição exatamente como está escrita.',
     'lessons.tip5':
-      '<b>Gramática</b> explica cada ponto de gramática da lição, com <pbtn>Praticar esta regra</pbtn> para fazer frases. <b>Trabalhos de casa</b> mostra o que há para fazer; marque as tarefas ao terminá-las. <b>Exercícios do manual</b> mostra os exercícios do livro, e <pbtn>Importar do manual</pbtn> traz páginas do manual a partir de fotos ou de um PDF: marque os exercícios, o texto e/ou a gramática, e o Claude copia-os para a lição no documento, nunca com as soluções. Em <b>As minhas notas</b> estão o quadro e as notas do espaço de aula desse dia.',
+      '<b>Gramática</b> explica cada ponto de gramática da lição, com <pbtn>Praticar esta regra</pbtn> para fazer frases. <b>Trabalhos de casa</b> mostra o que há para fazer; marque as tarefas ao terminá-las. <b>Exercícios do manual</b> mostra os exercícios do livro, e <pbtn>Importar do manual</pbtn> copia páginas do manual a partir de fotos ou de um PDF sem as soluções, prontas a rever e copiar. Em <b>As minhas notas</b> estão o quadro e as notas do espaço de aula desse dia.',
     'lessons.tip6':
       'Uma palavra que o professor marca com ★ no documento (<ex>★ la boulangerie — пекарня</ex>) é uma <b>palavra-chave</b>: tem a etiqueta <b>chave</b> e aparece mais vezes nos exercícios.',
     'lessons.tip7':
-      'Para o professor: em <b>Trabalhos de casa</b>, <btn>Fazer com o Claude</btn> escreve um bloco <ex>Devoirs:</ex> com as palavras e a gramática da lição (primeiro as palavras-chave). Verifique-o, carregue em <pbtn>Acrescentar a esta lição</pbtn>, e o aluno encontra-o no Início como lista para marcar.',
+      'Para o professor: em <b>Trabalhos de casa</b>, <btn>Fazer com o Claude</btn> escreve um bloco <ex>Devoirs:</ex> com as palavras e a gramática da lição (primeiro as palavras-chave). Verifique-o e carregue em <pbtn>Copiar</pbtn>.',
     'lessons.tip8':
       'As palavras estão organizadas em grupos por significado, como a comida ou o tempo. Escolha um grupo ao lado de <b>Filtrar palavras</b> para ver só as palavras dele: os exercícios passam a usar só essas. <btn>Exercício</btn>, ao lado do nome de um grupo, pede ao Claude 15 perguntas variadas sobre as palavras marcadas desse grupo.',
     'lessons.tip9':
@@ -1768,7 +1768,7 @@ export const tutorial = defineMessages({
     'photo.step3':
       '<b>PDF do manual</b>: carregue em <pbtn>Escolher um PDF</pbtn>, indique as páginas de um capítulo (até 20) e depois <pbtn>Ler estas páginas</pbtn>. O Claude escreve notas da aula: palavras, expressões, gramática e exemplos. Reveja-as e carregue em <pbtn>Preparar a lição</pbtn>.',
     'photo.step4':
-      '<btn>Acrescentar ao documento como Leçon 8</btn> acrescenta o que foi lido ao fim do documento como uma nova lição (precisa de uma configuração única no servidor, ver o README). Para as palavras sublinhadas, <b>Acrescentar a</b> também permite pô-las por baixo de uma das suas lições.',
+      '<b>Traduzir uma foto</b>: tire ou escolha uma foto de uma página, placa ou nota para ler o texto e traduzi-lo para o idioma escolhido, lado a lado com o botão <btn>Copiar a tradução</btn>.',
     'photo.tip1':
       'Tire a foto de frente, com boa luz e com toda a linha marcada dentro do enquadramento.',
     'photo.tip2': '☆ ao lado de uma palavra põe a forma do dicionário nas Palavras por aprender.',
@@ -1839,7 +1839,7 @@ export const tutorial = defineMessages({
     'call.step3':
       'Escreva nas <b>Notas da aula</b> durante a aula: palavras novas como «palavra — перевод», erros, trabalhos de casa. <btn>⏱ Hora</btn> marca quando algo surgiu.',
     'call.step4':
-      'Depois da aula, <btn>Acrescentar ao documento como Leçon 8</btn> põe as notas no documento como uma nova lição, pronta para os exercícios.',
+      'As suas notas ficam guardadas automaticamente neste dispositivo para cada dia e aparecem depois também em <b>As minhas notas</b> na lição desse dia.',
     'call.step5':
       '<pbtn>Abrir o quadro</pbtn> por baixo das notas: escreva, desenhe e cole imagens. Com a partilha em direto configurada, o professor e o aluno desenham ao mesmo tempo no mesmo quadro e veem o ponteiro um do outro; caso contrário, partilhe o ecrã na chamada. <b>Ecrã inteiro</b> e <b>Guardar como imagem</b> estão por cima.',
     'call.step6':
@@ -1855,7 +1855,7 @@ export const tutorial = defineMessages({
     'call.tip6':
       'Os cartões por baixo da chamada estão em dois separadores: <b>Aula</b> («Criar um exercício», os trabalhos de casa escritos, as palavras da lição, o manual) e <b>Aquecimento e jogos</b> (o aquecimento, o jogo de perguntas e «Uma pergunta para debate», como na sua própria página). A chamada continua seja qual for o separador aberto, e a aplicação lembra-se do separador.',
     'call.tip7':
-      '<b>Trabalhos de casa</b> no fim: escreva as tarefas uma por linha durante a aula; depois, <pbtn>Acrescentar por baixo de Leçon 7</pbtn> põe-nas por baixo dessa lição, e o aluno vê-as no Início como lista.',
+      '<b>Trabalhos de casa</b> no fim: aponte as tarefas uma por linha durante a aula; ficam guardadas neste dispositivo.',
     'call.tip8':
       'Em <b>Criar um exercício</b>, o Claude escreve uma ronda que o aluno faz no momento. Escreva um tema de gramática e/ou marque as palavras da lição, escolha o nível e o número de perguntas. Na ronda é preciso escolher a resposta, preencher a lacuna e traduzir, e cada resposta é verificada e explicada.',
     'call.tip1':
@@ -1961,7 +1961,7 @@ export const tutorial = defineMessages({
     'home.tip2':
       'Un compito scritto (<ex>5 phrases au passé composé</ex>, una traduzione, «descrivi la tua giornata») ha <btn>Scrivi</btn>: scrivi la risposta e premi <pbtn>Controlla</pbtn>. Claude corregge gli errori, spiega ognuno come un insegnante privato e dice se la risposta rispetta la consegna. Nello spazio lezione, <b>Compiti scritti</b> mostra all’insegnante le risposte corrette.',
     'home.tip3':
-      '<btn>Prepara il resoconto</btn> sotto i compiti (e in fondo alle Statistiche) scrive un breve resoconto per l’insegnante: i compiti fatti, le risposte e gli errori dalla lezione, le tue risposte scritte corrette da Claude. Leggilo, cambialo se vuoi, e <pbtn>Aggiungi al documento</pbtn> lo mette sotto la lezione.',
+      '<btn>Prepara il resoconto</btn> sotto i compiti (e in fondo alle Statistiche) scrive un breve resoconto per l’insegnante: i compiti fatti, le risposte e gli errori dalla lezione, le tue risposte scritte corrette da Claude. Leggilo, cambialo se vuoi e premi <pbtn>Copia</pbtn> per inviarlo.',
     'home.tip4':
       'Il giorno di una lezione e quello dopo, la Home la riassume: «Oggi, lezione 7: 12 parole nuove, 2 verbi», le sue parole (prima quelle chiave) e la grammatica, con <pbtn>Inizia il ripasso</pbtn>. ✕ nasconde la scheda.',
     'home.tip5':
@@ -1981,7 +1981,7 @@ export const tutorial = defineMessages({
     'lessons.step4':
       'Premi 🔊 per ascoltare una parola e ☆ per metterla nelle <b>Parole da imparare</b>. ✕ toglie una parola dalla lista della lezione e dai suoi esercizi (una che Claude ha preso per errore); <b>Recupera le parole tolte</b>, sotto la lista, le rimette.',
     'lessons.step5':
-      'Fai doppio clic su una parola o un’espressione nella lingua che studi (sul telefono, tienila premuta) per aprire il suo menu: <b>Traduci</b> in quella frase, <b>Definisci</b>, <b>Esempi</b> e, per un verbo, <b>Coniuga</b>. <btn>Aggiungi alla lezione 1</btn> la scrive sotto la lezione, ed entra negli esercizi.',
+      'Fai doppio clic su una parola o un’espressione nella lingua che studi (sul telefono, tienila premuta) per aprire il suo menu: <b>Traduci</b> in quella frase, <b>Definisci</b>, <b>Esempi</b> e, per un verbo, <b>Coniuga</b>.',
     'lessons.tip1':
       '<added>✱</added> segna una traduzione aggiunta da Claude che non c’è negli appunti.',
     'lessons.tip2':
@@ -1991,11 +1991,11 @@ export const tutorial = defineMessages({
     'lessons.tip4':
       '<b>I miei appunti</b> è il tuo blocco note per la lezione, salvato mentre scrivi. <b>Originale</b> mostra la lezione esattamente com’è scritta.',
     'lessons.tip5':
-      '<b>Grammatica</b> spiega ogni punto di grammatica della lezione, con <pbtn>Esercitati su questa regola</pbtn> per fare frasi. <b>Compiti</b> elenca cosa fare; spunta i compiti finiti. <b>Esercizi dal libro</b> mostra gli esercizi del libro, e <pbtn>Importa dal libro</pbtn> prende pagine del libro da foto o da un PDF: spunta gli esercizi, il testo e/o la grammatica, e Claude li ricopia nella lezione del documento, mai con le soluzioni. In <b>I miei appunti</b> trovi la lavagna e gli appunti dello spazio lezione di quel giorno.',
+      '<b>Grammatica</b> spiega ogni punto di grammatica della lezione, con <pbtn>Esercitati su questa regola</pbtn> per fare frasi. <b>Compiti</b> elenca cosa fare; spunta i compiti finiti. <b>Esercizi dal libro</b> mostra gli esercizi del libro, e <pbtn>Importa dal libro</pbtn> ricopia pagine del libro da foto o da un PDF senza le soluzioni, pronte da controllare e copiare. In <b>I miei appunti</b> trovi la lavagna e gli appunti dello spazio lezione di quel giorno.',
     'lessons.tip6':
       'Una parola che l’insegnante segna con ★ nel documento (<ex>★ la boulangerie — пекарня</ex>) è una <b>parola chiave</b>: ha l’etichetta <b>chiave</b> e compare più spesso negli esercizi.',
     'lessons.tip7':
-      'Per l’insegnante: in <b>Compiti</b>, <btn>Crea con Claude</btn> scrive un blocco <ex>Devoirs:</ex> con le parole e la grammatica della lezione (prima le parole chiave). Controllalo, premi <pbtn>Aggiungi a questa lezione</pbtn>, e lo studente lo trova nella Home come lista da spuntare.',
+      'Per l’insegnante: in <b>Compiti</b>, <btn>Crea con Claude</btn> scrive un blocco <ex>Devoirs:</ex> con le parole e la grammatica della lezione (prima le parole chiave). Controllalo e premi <pbtn>Copia</pbtn>.',
     'lessons.tip8':
       'Le parole sono divise in gruppi per significato, come il cibo o il tempo. Scegli un gruppo accanto a <b>Filtra le parole</b> per vedere solo le sue parole: gli esercizi useranno solo quelle. <btn>Esercizio</btn>, accanto al nome di un gruppo, chiede a Claude 15 domande di vario tipo sulle sue parole spuntate.',
     'lessons.tip9':
@@ -2081,7 +2081,7 @@ export const tutorial = defineMessages({
     'photo.step3':
       '<b>PDF del manuale</b>: premi <pbtn>Scegli un PDF</pbtn>, indica le pagine di un capitolo (fino a 20), poi <pbtn>Leggi queste pagine</pbtn>. Claude scrive gli appunti della lezione: parole, espressioni, grammatica ed esempi. Controllali e premi <pbtn>Prepara la lezione</pbtn>.',
     'photo.step4':
-      '<btn>Aggiungi al documento come Leçon 8</btn> aggiunge quanto letto in fondo al documento come nuova lezione (serve una configurazione una tantum sul server, vedi il README). Per le parole sottolineate, <b>Aggiungi a</b> può invece metterle sotto una delle tue lezioni.',
+      '<b>Traduci una foto</b>: scatta o scegli una foto di una pagina, un cartello o un appunto per leggere il testo e tradurlo nella lingua scelta, affiancati con il pulsante <btn>Copia la traduzione</btn>.',
     'photo.tip1':
       'Scatta la foto di fronte, con buona luce e con tutta la riga segnata nell’inquadratura.',
     'photo.tip2':
@@ -2153,7 +2153,7 @@ export const tutorial = defineMessages({
     'call.step3':
       'Scrivi negli <b>Appunti della lezione</b> durante la lezione: parole nuove come «parola — перевод», errori, compiti. <btn>⏱ Ora</btn> segna quando è venuto fuori qualcosa.',
     'call.step4':
-      'Dopo la lezione, <btn>Aggiungi al documento come Leçon 8</btn> mette gli appunti nel documento come nuova lezione, pronta per gli esercizi.',
+      'I tuoi appunti si salvano automaticamente su questo dispositivo per ogni giorno e compaiono poi anche in <b>I miei appunti</b> nella lezione di quel giorno.',
     'call.step5':
       '<pbtn>Apri la lavagna</pbtn> sotto gli appunti: scrivi, disegna e incolla immagini. Con la condivisione in diretta configurata, insegnante e studente disegnano insieme sulla stessa lavagna e vedono il puntatore dell’altro; altrimenti condividi lo schermo nella chiamata. <b>Schermo intero</b> e <b>Salva come immagine</b> sono sopra.',
     'call.step6':
@@ -2169,7 +2169,7 @@ export const tutorial = defineMessages({
     'call.tip6':
       'I riquadri sotto la chiamata sono divisi in due schede: <b>Lezione</b> («Crea un esercizio», i compiti scritti, le parole della lezione, il libro) e <b>Riscaldamento e giochi</b> (il riscaldamento, il gioco a quiz e «Una domanda di discussione», come nella sua pagina). La chiamata continua qualunque scheda sia aperta, e l’app ricorda la scheda.',
     'call.tip7':
-      '<b>Compiti</b> alla fine: scrivi i compiti uno per riga durante la lezione, poi <pbtn>Aggiungi sotto Leçon 7</pbtn> li mette sotto quella lezione, e lo studente li vede nella Home come lista.',
+      '<b>Compiti</b> alla fine: annota i compiti uno per riga durante la lezione; si salvano su questo dispositivo.',
     'call.tip8':
       'In <b>Crea un esercizio</b> Claude scrive un giro che lo studente fa sul momento. Scrivi un tema di grammatica e/o spunta le parole della lezione, scegli il livello e il numero di domande. Nel giro si sceglie la risposta, si riempie lo spazio vuoto e si traduce, e ogni risposta viene controllata e spiegata.',
     'call.tip1':

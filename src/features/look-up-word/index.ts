@@ -8,7 +8,6 @@ export {
   cardNote,
   cardWord,
   cleanSelection,
-  docLine,
   learnedLanguage,
   lookUp,
   menuPlace,

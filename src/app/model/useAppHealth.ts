@@ -12,12 +12,10 @@ export const useAppHealth = (section: Section, docId: string | null) => {
     documentId: string | null;
     available: boolean;
   } | null>(null);
-  const [docWriter, setDocWriter] = useState<string | null>(null);
   const [hasFeedback, setHasFeedback] = useState(false);
   const [zoomReady, setZoomReady] = useState(false);
   // the JaaS AppID when video calls on Jitsi run inside the app
   const [jitsiAppId, setJitsiAppId] = useState<string | null>(null);
-  const [notionReady, setNotionReady] = useState(false);
   const [boardServer, setBoardServer] = useState<BoardServer | null>(null);
 
   useEffect(() => {
@@ -45,11 +43,9 @@ export const useAppHealth = (section: Section, docId: string | null) => {
           }
 
           setCapability({ documentId: docId, available: health.ai });
-          setDocWriter(health.docWriter);
           setHasFeedback(health.feedback);
           setZoomReady(health.zoom);
           setJitsiAppId(health.jitsi);
-          setNotionReady(health.notion);
           setServerSpeech(health.speech);
           setBoardServer(health.board);
           applyTeacherHealth(health.teacherCode, health.teacher);
@@ -78,11 +74,9 @@ export const useAppHealth = (section: Section, docId: string | null) => {
     needsCode,
     setNeedsCode,
     hasClaude: !skipHealth && capability?.documentId === docId && capability.available,
-    docWriter,
     hasFeedback,
     zoomReady,
     jitsiAppId,
-    notionReady,
     boardServer,
   };
 };

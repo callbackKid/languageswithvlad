@@ -59,17 +59,8 @@ const App: FC<AppProps> = ({ initialDocId }) => {
     missedPath = noticedPath;
   }
 
-  const {
-    needsCode,
-    setNeedsCode,
-    hasClaude,
-    docWriter,
-    hasFeedback,
-    zoomReady,
-    jitsiAppId,
-    notionReady,
-    boardServer,
-  } = useAppHealth(section, docId);
+  const { needsCode, setNeedsCode, hasClaude, hasFeedback, zoomReady, jitsiAppId, boardServer } =
+    useAppHealth(section, docId);
 
   // a word still being read aloud stops with the page it belongs to, and when the tab is hidden
   useEffect(() => stopSpeaking(), [path]);
@@ -117,14 +108,6 @@ const App: FC<AppProps> = ({ initialDocId }) => {
 
     previousSection.current = section;
   }, [section, syncDocument]);
-
-  // something was just written into the document (a lesson from a photo)
-  useEffect(() => {
-    const onChanged = () => void syncDocument();
-    window.addEventListener('cahier:doc-changed', onChanged);
-
-    return () => window.removeEventListener('cahier:doc-changed', onChanged);
-  }, [syncDocument]);
 
   // split again only when the text changed: a live sync every minute mostly brings back the same text
   const docText = doc?.text;
@@ -221,18 +204,6 @@ const App: FC<AppProps> = ({ initialDocId }) => {
   }
 
   const notion = isNotion(docId);
-  // Notion pages are written with the same integration that reads them
-  let writer = docWriter;
-
-  if (notion) {
-    writer = notionReady ? 'notion' : null;
-  }
-
-  const docTarget = {
-    docId,
-    docWriter: writer,
-    nextLessonNumber: Math.max(0, ...lessons.map((listed) => listed.n)) + 1,
-  };
   const docUrl = sourceUrl(docId);
 
   const toggleMenu = () => {
@@ -273,7 +244,6 @@ const App: FC<AppProps> = ({ initialDocId }) => {
           docId={docId}
           docUrl={docUrl}
           isNotionDoc={notion}
-          docTarget={docTarget}
           sync={sync}
           lessons={lessons}
           lesson={lesson}
@@ -289,13 +259,7 @@ const App: FC<AppProps> = ({ initialDocId }) => {
         />
       </div>
       {/* a new page or lesson closes the menu */}
-      <WordActions
-        key={`${section}:${currentLessonKey ?? ''}`}
-        hasClaude={hasClaude}
-        docId={docId}
-        lesson={section === 'lessons' || section === 'call' ? lesson : null}
-        canWrite={!!docTarget.docWriter}
-      />
+      <WordActions key={`${section}:${currentLessonKey ?? ''}`} hasClaude={hasClaude} />
       <SpeechNote />
       <TooltipLayer />
     </>

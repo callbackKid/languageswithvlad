@@ -68,7 +68,6 @@ type HomeworkCardProps = {
   hasClaude: boolean;
   docId: string;
   docText: string;
-  canWrite: boolean;
 };
 
 const HomeworkCard: FC<HomeworkCardProps> = ({
@@ -78,7 +77,6 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
   hasClaude,
   docId,
   docText,
-  canWrite,
 }) => {
   const { t } = useTranslation(homeworkText);
 
@@ -190,7 +188,7 @@ const HomeworkCard: FC<HomeworkCardProps> = ({
           </Suspense>
         </div>
       )}
-      <SendToTeacher lessons={lessons} docId={docId} canWrite={canWrite} />
+      <SendToTeacher lessons={lessons} docId={docId} />
     </section>
   );
 };
