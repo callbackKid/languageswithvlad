@@ -9,10 +9,10 @@ export default buildRichLesson({
   intro: line(
     'Describe your day from morning to night with everyday routine verbs, and tell the time with at, half past, quarter past and quarter to.',
     'Описывайте свой день с утра до вечера с помощью повседневных глаголов и называйте время с at, half past, quarter past и quarter to.',
-    'Décrivez votre journée du matin au soir avec les verbes de la routine et donnez l’heure avec at, half past, quarter past et quarter to.',
+    'Décrivez votre journée du matin au soir avec les verbes du quotidien et donnez l’heure avec at, half past, quarter past et quarter to.',
     'Beschreibe deinen Tag von morgens bis abends mit Alltagsverben und gib die Uhrzeit mit at, half past, quarter past und quarter to an.',
     'Describe tu día de la mañana a la noche con verbos cotidianos y di la hora con at, half past, quarter past y quarter to.',
-    'Descreva o seu dia de manhã à noite com verbos de rotina e diga as horas com at, half past, quarter past e quarter to.',
+    'Descreva o seu dia de manhã à noite com verbos do dia a dia e diga as horas com at, half past, quarter past e quarter to.',
     'Descrivi la tua giornata dalla mattina alla sera con i verbi della routine e di’ l’ora con at, half past, quarter past e quarter to.'
   ),
   grammarRules: [
@@ -96,12 +96,12 @@ export default buildRichLesson({
           sentence: 'We read in bed at night.',
           translation: line(
             'We read before sleeping.',
-            'Ночью мы читаем в постели.',
-            'La nuit, nous lisons au lit.',
-            'Nachts lesen wir im Bett.',
+            'Вечером мы читаем в постели.',
+            'Le soir, nous lisons au lit.',
+            'Abends lesen wir im Bett.',
             'Por la noche leemos en la cama.',
             'À noite lemos na cama.',
-            'Di notte leggiamo a letto.'
+            'La sera leggiamo a letto.'
           ),
         },
       ],
@@ -605,7 +605,7 @@ export default buildRichLesson({
           'Quand Sam finit-il le travail ?',
           'Wann beendet Sam die Arbeit?',
           '¿Cuándo termina de trabajar Sam?',
-          'Quando acaba o Sam o trabalho?',
+          'Quando é que o Sam acaba o trabalho?',
           'Quando finisce di lavorare Sam?'
         ),
         line(
@@ -633,7 +633,7 @@ export default buildRichLesson({
           'Ja, er geht nach Hause und kocht Abendessen.',
           'Sí, vuelve a casa y prepara la cena.',
           'Sim, vai para casa e faz o jantar.',
-          'Sì, torna a casa e cucina la cena.'
+          'Sì, torna a casa e prepara la cena.'
         ),
       ],
     },
@@ -664,9 +664,9 @@ export default buildRichLesson({
           'Вы готовите ужин каждый день?',
           'Préparez-vous le dîner tous les jours ?',
           'Kocht ihr jeden Tag Abendessen?',
-          '¿Cocináis la cena todos los días?',
+          '¿Preparáis la cena todos los días?',
           'Fazem o jantar todos os dias?',
-          'Cucinate la cena ogni giorno?'
+          'Preparate la cena ogni giorno?'
         ),
         line(
           'Yes, we like hot food at night.',
@@ -697,9 +697,9 @@ export default buildRichLesson({
           'Да! Я заканчиваю работу в полседьмого и иду домой.',
           'Oui ! Je finis le travail à six heures et demie et je rentre chez moi.',
           'Ja! Ich mache um halb sieben Feierabend und gehe nach Hause.',
-          '¡Sí! Termino a las seis y media y vuelvo a casa.',
+          '¡Sí! Termino de trabajar a las seis y media y vuelvo a casa.',
           'Sim! Acabo o trabalho às seis e meia e vou para casa.',
-          'Sì! Finisco alle sei e mezza e torno a casa.'
+          'Sì! Finisco di lavorare alle sei e mezza e torno a casa.'
         ),
         line(
           'Do you read [at] night?',

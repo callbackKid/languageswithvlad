@@ -5,7 +5,7 @@ export default buildLesson(
   'countries',
   line(
     'Learn ten countries and nationalities. Say “I am from Brazil. I am Brazilian.” and ask “Where are you from?”',
-    'Выучите десять стран и национальностей. Говорите «I am from Brazil. I am Brazilian.» и спрашивайте «Where are you from?»',
+    'Выучите названия десяти стран и национальностей. Говорите «I am from Brazil. I am Brazilian.» и спрашивайте «Where are you from?»',
     'Apprenez dix pays et nationalités. Dites « I am from Brazil. I am Brazilian. » et demandez « Where are you from? »',
     'Lerne zehn Länder und Nationalitäten. Sage „I am from Brazil. I am Brazilian.“ und frage „Where are you from?“',
     'Aprende diez países y nacionalidades. Di «I am from Brazil. I am Brazilian.» y pregunta «Where are you from?»',

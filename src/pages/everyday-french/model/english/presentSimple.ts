@@ -8,12 +8,12 @@ export default buildRichLesson({
   id: 'presentSimple',
   intro: line(
     'Use the Present Simple for daily habits and facts. Add -s or -es with he, she and it, and use don’t or doesn’t for negatives.',
-    'Используйте Present Simple для привычек и фактов. С he, she и it добавляйте -s или -es, а для отрицания используйте don’t или doesn’t.',
-    'Utilisez le Present Simple pour les habitudes et les faits. Ajoutez -s ou -es avec he, she et it, et utilisez don’t ou doesn’t à la forme négative.',
-    'Verwende das Present Simple für Gewohnheiten und Fakten. Hänge bei he, she und it -s oder -es an und verneine mit don’t oder doesn’t.',
-    'Usa el Present Simple para hábitos y hechos. Añade -s o -es con he, she e it, y usa don’t o doesn’t para negar.',
-    'Use o Present Simple para hábitos e factos. Acrescente -s ou -es com he, she e it, e use don’t ou doesn’t na negativa.',
-    'Usa il Present Simple per abitudini e fatti. Aggiungi -s o -es con he, she e it, e usa don’t o doesn’t per negare.'
+    'Используйте Present Simple для повседневных привычек и фактов. С he, she и it добавляйте -s или -es, а в отрицаниях ставьте don’t или doesn’t.',
+    'Utilisez le Present Simple pour les habitudes quotidiennes et les faits. Ajoutez -s ou -es avec he, she et it, et employez don’t ou doesn’t à la forme négative.',
+    'Verwende das Present Simple für tägliche Gewohnheiten und Fakten. Hänge bei he, she und it -s oder -es an und verneine mit don’t oder doesn’t.',
+    'Usa el Present Simple para hábitos diarios y hechos. Añade -s o -es con he, she e it, y usa don’t o doesn’t para negar.',
+    'Use o Present Simple para hábitos diários e factos. Acrescente -s ou -es com he, she e it, e use don’t ou doesn’t na negativa.',
+    'Usa il Present Simple per abitudini quotidiane e fatti. Aggiungi -s o -es con he, she e it, e usa don’t o doesn’t per negare.'
   ),
   grammarRules: [
     {
@@ -137,10 +137,10 @@ export default buildRichLesson({
             'No coffee for me at night.',
             'Я не пью кофе на ночь.',
             'Je ne bois pas de café le soir.',
-            'Ich trinke nachts keinen Kaffee.',
+            'Ich trinke abends keinen Kaffee.',
             'No tomo café por la noche.',
             'Não bebo café à noite.',
-            'Non bevo caffè di notte.'
+            'Non bevo caffè la sera.'
           ),
         },
         {
@@ -177,7 +177,7 @@ export default buildRichLesson({
       wrong: 'second',
       note: line(
         'Always add -s to the verb with he, she or it in positive statements.',
-        'В утвердительных предложениях с he, she и it всегда добавляйте -s.',
+        'В утвердительных предложениях с he, she и it всегда добавляйте -s к глаголу.',
         'Ajoutez toujours -s au verbe avec he, she ou it à la forme affirmative.',
         'Hänge bei he, she oder it im positiven Satz immer ein -s an das Verb.',
         'Añade siempre -s al verbo con he, she o it en frases afirmativas.',
@@ -246,7 +246,7 @@ export default buildRichLesson({
       example: 'Ana studies French every day.',
       meaning: line(
         'learn a subject',
-        'учиться, изучать',
+        'учиться / изучать',
         'étudier',
         'lernen',
         'estudiar',
@@ -300,7 +300,7 @@ export default buildRichLesson({
       example: 'I like this music.',
       meaning: line(
         'enjoy something',
-        'любить, нравиться',
+        'любить / нравиться',
         'aimer',
         'mögen',
         'gustar',
@@ -391,7 +391,7 @@ export default buildRichLesson({
       turns: [
         line(
           'Do you like coffee, Sam?',
-          'Тебе нравится кофе, Сэм?',
+          'Ты любишь кофе, Сэм?',
           'Aimes-tu le café, Sam ?',
           'Magst du Kaffee, Sam?',
           '¿Te gusta el café, Sam?',
@@ -402,10 +402,10 @@ export default buildRichLesson({
           'No, I [don’t] drink coffee at night.',
           'Нет, я не пью кофе на ночь.',
           'Non, je ne bois pas de café le soir.',
-          'Nein, ich trinke nachts keinen Kaffee.',
+          'Nein, ich trinke abends keinen Kaffee.',
           'No, no tomo café por la noche.',
           'Não, não bebo café à noite.',
-          'No, non bevo caffè di notte.'
+          'No, non bevo caffè la sera.'
         ),
         line(
           'And Ana? She [doesn’t] like tea.',
@@ -452,7 +452,7 @@ export default buildRichLesson({
         line(
           'Does she like it there?',
           'Ей там нравится?',
-          'Elle aime cet endroit ?',
+          'Ça lui plaît là-bas ?',
           'Gefällt es ihr dort?',
           '¿Le gusta vivir allí?',
           'Ela gosta de viver lá?',
@@ -478,8 +478,8 @@ export default buildRichLesson({
           'Что в твоей сумке, Сэм?',
           'Qu’y a-t-il dans ton sac, Sam ?',
           'Was ist in deiner Tasche, Sam?',
-          '¿Qué hay en tu bolso, Sam?',
-          'O que está na tua mala, Sam?',
+          '¿Qué hay en tu bolsa, Sam?',
+          'O que está no teu saco, Sam?',
           'Cosa c’è nella tua borsa, Sam?'
         ),
         line(
@@ -563,9 +563,9 @@ export default buildRichLesson({
           'Моя сестра вкусно готовит дома.',
           'Ma sœur cuisine de bons plats à la maison.',
           'Meine Schwester kocht zu Hause gut.',
-          'Mi hermana cocina buena comida en casa.',
-          'A minha irmã cozinha boa comida em casa.',
-          'Mia sorella cucina buon cibo a casa.'
+          'Mi hermana cocina muy bien en casa.',
+          'A minha irmã cozinha muito bem em casa.',
+          'Mia sorella cucina molto bene a casa.'
         ),
         line(
           'Does she cook every day?',
@@ -876,10 +876,10 @@ export default buildRichLesson({
         'Say coffee at night is not your habit (I / drink / coffee / at night — negative).',
         'Я не пью кофе на ночь.',
         'Je ne bois pas de café le soir.',
-        'Ich trinke nachts keinen Kaffee.',
+        'Ich trinke abends keinen Kaffee.',
         'No tomo café por la noche.',
         'Não bebo café à noite.',
-        'Non bevo caffè di notte.'
+        'Non bevo caffè la sera.'
       ),
       tokens: ['I', 'don’t', 'drink', 'coffee', 'at', 'night.'],
       sentence: 'I don’t drink coffee at night.',

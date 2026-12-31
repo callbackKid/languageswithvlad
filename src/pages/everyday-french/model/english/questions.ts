@@ -7,11 +7,11 @@ export default buildLesson(
   line(
     'Ask yes/no questions with Are/Is or Do/Does, and use the six question words: what, who, where, when, why and how.',
     'Задавайте общие вопросы с Are/Is или Do/Does и используйте шесть вопросительных слов: what, who, where, when, why и how.',
-    'Posez des questions avec Are/Is ou Do/Does et utilisez les six mots interrogatifs : what, who, where, when, why et how.',
-    'Stelle Fragen mit Are/Is oder Do/Does und nutze die sechs Fragewörter: what, who, where, when, why und how.',
-    'Haz preguntas con Are/Is o Do/Does y usa las seis palabras interrogativas: what, who, where, when, why y how.',
-    'Faça perguntas com Are/Is ou Do/Does e use as seis palavras interrogativas: what, who, where, when, why e how.',
-    'Fai domande con Are/Is o Do/Does e usa le sei parole interrogative: what, who, where, when, why e how.'
+    'Posez des questions fermées avec Are/Is ou Do/Does et utilisez les six mots interrogatifs : what, who, where, when, why et how.',
+    'Stelle Ja/Nein-Fragen mit Are/Is oder Do/Does und nutze die sechs Fragewörter: what, who, where, when, why und how.',
+    'Haz preguntas de sí o no con Are/Is o Do/Does y usa las seis palabras interrogativas: what, who, where, when, why y how.',
+    'Faça perguntas de sim ou não com Are/Is ou Do/Does e use as seis palavras interrogativas: what, who, where, when, why e how.',
+    'Fai domande sì/no con Are/Is o Do/Does e usa le sei parole interrogative: what, who, where, when, why e how.'
   ),
   [
     {
@@ -48,7 +48,7 @@ export default buildLesson(
         ),
         line(
           'Do you have the bag and the book?',
-          'У тебя есть сумка и книга?',
+          'У тебя с собой сумка и книга?',
           'As-tu le sac et le livre ?',
           'Hast du die Tasche und das Buch?',
           '¿Tienes la bolsa y el libro?',
@@ -57,7 +57,7 @@ export default buildLesson(
         ),
         line(
           'Yes, I have the bag and the book!',
-          'Да, у меня есть сумка и книга!',
+          'Да, у меня с собой сумка и книга!',
           'Oui, j’ai le sac et le livre !',
           'Ja, ich habe die Tasche und das Buch!',
           '¡Sí, tengo la bolsa y el libro!',
@@ -75,9 +75,9 @@ export default buildLesson(
         'Она здесь?',
         'Elle est là ?',
         'Ist sie hier?',
-        '¿Está aquí?',
+        '¿Ella está aquí?',
         'Ela está aqui?',
-        'È qui?'
+        'Lei è qui?'
       ),
       example: 'Is she here?',
       turns: [
@@ -86,9 +86,9 @@ export default buildLesson(
           'Привет, Сэм! Она здесь?',
           'Bonjour, Sam ! Est-elle ici ?',
           'Hallo, Sam! Ist sie hier?',
-          '¡Hola, Sam! ¿Está aquí?',
+          '¡Hola, Sam! ¿Está ella aquí?',
           'Olá, Sam! Ela está aqui?',
-          'Ciao, Sam! È qui?'
+          'Ciao, Sam! Lei è qui?'
         ),
         line(
           'No, Ana is at home.',
@@ -110,7 +110,7 @@ export default buildLesson(
         ),
         line(
           'Yes, she is fine, thanks.',
-          'Да, всё хорошо, спасибо.',
+          'Да, с ней всё хорошо, спасибо.',
           'Oui, elle va bien, merci.',
           'Ja, es geht ihr gut, danke.',
           'Sí, está bien, gracias.',
@@ -145,7 +145,7 @@ export default buildLesson(
         ),
         line(
           'Yes, I have a pen in the bag.',
-          'Да, у меня есть ручка в сумке.',
+          'Да, у меня в сумке есть ручка.',
           'Oui, j’ai un stylo dans le sac.',
           'Ja, ich habe einen Stift in der Tasche.',
           'Sí, tengo un bolígrafo en la bolsa.',
@@ -197,13 +197,13 @@ export default buildLesson(
           'Lui ha la macchina?'
         ),
         line(
-          'No, Sam is at home.',
-          'Нет, Сэм дома.',
-          'Non, Sam est à la maison.',
-          'Nein, Sam ist zu Hause.',
-          'No, Sam está en casa.',
-          'Não, o Sam está em casa.',
-          'No, Sam è a casa.'
+          'No, he does not!',
+          'Нет, у него нет машины.',
+          'Non, il n’en a pas.',
+          'Nein, er hat keins.',
+          'No, no tiene.',
+          'Não, não tem.',
+          'No, non ce l’ha.'
         ),
         line(
           'Does he have a pet?',
@@ -253,7 +253,7 @@ export default buildLesson(
         line(
           'And what does Ana have?',
           'А что есть у Аны?',
-          'Et qu’a Ana ?',
+          'Et qu’est-ce qu’Ana a ?',
           'Und was hat Ana?',
           '¿Y qué tiene Ana?',
           'E o que tem a Ana?',
@@ -288,9 +288,9 @@ export default buildLesson(
         ),
         line(
           'He is Sam. He is from Canada.',
-          'Он Сэм. Он из Канады.',
+          'Это Сэм. Он из Канады.',
           'C’est Sam. Il vient du Canada.',
-          'Er ist Sam. Er kommt aus Kanada.',
+          'Das ist Sam. Er kommt aus Kanada.',
           'Es Sam. Es de Canadá.',
           'É o Sam. Ele é do Canadá.',
           'È Sam. Viene dal Canada.'
@@ -306,9 +306,9 @@ export default buildLesson(
         ),
         line(
           'She is Ana. She is from Spain.',
-          'Она Ана. Она из Испании.',
+          'Это Ана. Она из Испании.',
           'C’est Ana. Elle vient d’Espagne.',
-          'Sie ist Ana. Sie kommt aus Spanien.',
+          'Das ist Ana. Sie kommt aus Spanien.',
           'Es Ana. Es de España.',
           'É a Ana. Ela é de Espanha.',
           'È Ana. Viene dalla Spagna.'
@@ -396,7 +396,7 @@ export default buildLesson(
         ),
         line(
           'Yes, we are here tomorrow!',
-          'Да, мы здесь завтра!',
+          'Да, мы будем здесь завтра!',
           'Oui, nous sommes ici demain !',
           'Ja, wir sind morgen hier!',
           '¡Sí, estamos aquí mañana!',
@@ -477,7 +477,7 @@ export default buildLesson(
         ),
         line(
           'I am fine, thanks!',
-          'У меня тоже всё хорошо, спасибо!',
+          'У меня всё хорошо, спасибо!',
           'Je vais bien, merci !',
           'Mir geht es gut, danke!',
           '¡Estoy bien, gracias!',

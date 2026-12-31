@@ -6,12 +6,12 @@ export default buildLesson(
   'possessives',
   line(
     'Say who owns something with my, your, his, her, its, our and their. Use his for a man or boy, her for a woman or girl, and its for an animal or thing.',
-    'Говорите, кому что принадлежит, с помощью my, your, his, her, its, our и their. Используйте his для мужчины, her для женщины и its для животного или предмета.',
-    'Indiquez à qui appartient quelque chose avec my, your, his, her, its, our et their. Utilisez his pour un homme, her pour une femme et its pour un animal ou un objet.',
-    'Sage mit my, your, his, her, its, our und their, wem etwas gehört. Nutze his für Männer, her für Frauen und its für Tiere oder Dinge.',
-    'Di de quién es algo con my, your, his, her, its, our y their. Usa his para hombre, her para mujer e its para animal o cosa.',
-    'Diga a quem pertence algo com my, your, his, her, its, our e their. Use his para homem, her para mulher e its para animal ou coisa.',
-    'Di’ di chi è qualcosa con my, your, his, her, its, our e their. Usa his per un uomo, her per una donna e its per un animale o una cosa.'
+    'Говорите, кому что принадлежит, с помощью my, your, his, her, its, our и their. Используйте his для мужчины или мальчика, her для женщины или девочки и its для животного или предмета.',
+    'Indiquez à qui appartient quelque chose avec my, your, his, her, its, our et their. Utilisez his pour un homme ou un garçon, her pour une femme ou une fille et its pour un animal ou un objet.',
+    'Sage mit my, your, his, her, its, our und their, wem etwas gehört. Nutze his für Männer oder Jungen, her für Frauen oder Mädchen und its für Tiere oder Dinge.',
+    'Di de quién es algo con my, your, his, her, its, our y their. Usa his para un hombre o un niño, her para una mujer o una niña e its para un animal o una cosa.',
+    'Diga a quem pertence algo com my, your, his, her, its, our e their. Use his para um homem ou um rapaz, her para uma mulher ou uma rapariga e its para um animal ou uma coisa.',
+    'Di’ di chi è qualcosa con my, your, his, her, its, our e their. Usa his per un uomo o un ragazzo, her per una donna o una ragazza e its per un animale o una cosa.'
   ),
   [
     {
@@ -123,7 +123,7 @@ export default buildLesson(
       term: line(
         'his coat',
         'его пальто',
-        'son manteau',
+        'son manteau (à lui)',
         'sein Mantel',
         'su abrigo (de él)',
         'o casaco dele',
@@ -203,7 +203,7 @@ export default buildLesson(
         ),
         line(
           'Does she have her book?',
-          'У неё есть её книга?',
+          'У неё с собой своя книга?',
           'A-t-elle son livre ?',
           'Hat sie ihr Buch?',
           '¿Tiene su libro?',
@@ -212,11 +212,11 @@ export default buildLesson(
         ),
         line(
           'Yes, her book is in her bag.',
-          'Да, её книга в её сумке.',
+          'Да, её книга в сумке.',
           'Oui, son livre est dans son sac.',
           'Ja, ihr Buch ist in ihrer Tasche.',
           'Sí, su libro está en su bolsa.',
-          'Sim, o livro dela está no saco dela.',
+          'Sim, o livro dela está no saco.',
           'Sì, il suo libro è nella sua borsa.'
         ),
       ],
@@ -350,7 +350,7 @@ export default buildLesson(
         ),
         line(
           'No, they have [their] bikes.',
-          'Нет, у них есть велосипеды.',
+          'Нет, у них есть свои велосипеды.',
           'Non, ils ont leurs vélos.',
           'Nein, sie haben ihre Fahrräder.',
           'No, tienen sus bicis.',
@@ -402,9 +402,9 @@ export default buildLesson(
         ),
         line(
           'She is [my] sister, Ana.',
-          'Она моя сестра, Ана.',
+          'Это моя сестра, Ана.',
           'C’est ma sœur, Ana.',
-          'Sie ist meine Schwester, Ana.',
+          'Das ist meine Schwester, Ana.',
           'Es mi hermana, Ana.',
           'É a minha irmã, Ana.',
           'È mia sorella, Ana.'
@@ -454,7 +454,7 @@ export default buildLesson(
         ),
         line(
           'Yes, my book is in my bag.',
-          'Да, моя книга в моей сумке.',
+          'Да, моя книга у меня в сумке.',
           'Oui, mon livre est dans mon sac.',
           'Ja, mein Buch ist in meiner Tasche.',
           'Sí, mi libro está en mi bolsa.',
@@ -463,7 +463,7 @@ export default buildLesson(
         ),
         line(
           'Do you have your pen, too?',
-          'А твоя ручка у тебя тоже есть?',
+          'А твоя ручка у тебя тоже с собой?',
           'As-tu ton stylo aussi ?',
           'Hast du auch deinen Stift?',
           '¿Tienes también tu bolígrafo?',
@@ -507,7 +507,7 @@ export default buildLesson(
         line(
           'Our teacher is Sam. He is Canadian.',
           'Наш учитель — Сэм. Он канадец.',
-          'Notre professeur est Sam. Il est canadien.',
+          'Notre professeur, c’est Sam. Il est canadien.',
           'Unser Lehrer ist Sam. Er ist Kanadier.',
           'Nuestro profesor es Sam. Es canadiense.',
           'O nosso professor é o Sam. Ele é canadiano.',

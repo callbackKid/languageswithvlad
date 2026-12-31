@@ -6,9 +6,9 @@ export default buildLesson(
   'beHave',
   line(
     'Use am, is or are to say who people are and where they are. Use have or has for things people own.',
-    'Используйте am, is или are, чтобы сказать, кто это и где он. Используйте have или has, чтобы сказать, что у кого-то есть.',
+    'Используйте am, is или are, чтобы сказать, кто человек и где он находится. Используйте have или has, чтобы сказать, что у кого-то есть.',
     'Utilisez am, is ou are pour dire qui sont les personnes et où elles sont. Utilisez have ou has pour ce que l’on possède.',
-    'Verwende am, is oder are, um zu sagen, wer jemand ist und wo jemand ist. Verwende have oder has für Dinge, die jemand hat.',
+    'Verwende am, is oder are, um zu sagen, wer jemand ist und wo er ist. Verwende have oder has für Dinge, die jemand hat.',
     'Usa am, is o are para decir quién es alguien y dónde está. Usa have o has para lo que alguien tiene.',
     'Use am, is ou are para dizer quem alguém é e onde está. Use have ou has para dizer o que alguém tem.',
     'Usa am, is o are per dire chi è qualcuno e dov’è. Usa have o has per le cose che qualcuno possiede.'
@@ -128,9 +128,9 @@ export default buildLesson(
       turns: [
         line(
           'Hi, Ana! He [is] Sam.',
-          'Привет, Ана! Он Сэм.',
-          'Salut, Ana ! Il est Sam.',
-          'Hi, Ana! Er ist Sam.',
+          'Привет, Ана! Это Сэм.',
+          'Salut, Ana ! C’est Sam.',
+          'Hi, Ana! Das ist Sam.',
           '¡Hola, Ana! Él es Sam.',
           'Olá, Ana! Ele é o Sam.',
           'Ciao, Ana! Lui è Sam.'
@@ -235,8 +235,8 @@ export default buildLesson(
         ),
         line(
           'Yes, Sam and I are at home.',
-          'Да, Сэм и я дома.',
-          'Oui, Sam et moi sommes à la maison.',
+          'Да, мы с Сэмом дома.',
+          'Oui, Sam et moi, nous sommes à la maison.',
           'Ja, Sam und ich sind zu Hause.',
           'Sí, Sam y yo estamos en casa.',
           'Sim, o Sam e eu estamos em casa.',
@@ -387,13 +387,13 @@ export default buildLesson(
           'No, ha una borsa e una palla.'
         ),
         line(
-          'Good! See you, Sam!',
-          'Отлично! Увидимся, Сэм!',
-          'Bien ! À plus, Sam !',
-          'Gut! Bis dann, Sam!',
-          '¡Bien! ¡Nos vemos, Sam!',
-          'Ótimo! Até logo, Sam!',
-          'Bene! Ci vediamo, Sam!'
+          'Good! See you tomorrow!',
+          'Отлично! Увидимся завтра!',
+          'Bien ! À demain !',
+          'Gut! Bis morgen!',
+          '¡Bien! ¡Hasta mañana!',
+          'Ótimo! Até amanhã!',
+          'Bene! A domani!'
         ),
       ],
       alternatives: ['have', 'is'],
@@ -420,7 +420,7 @@ export default buildLesson(
           'Schön! Das ist eine gute Tasche.',
           '¡Qué bien! Es una buena bolsa.',
           'Que bom! É um bom saco.',
-          'Bello! È una bella borsa.'
+          'Bello! È una buona borsa.'
         ),
         line(
           'And she has a cat at home.',

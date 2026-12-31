@@ -129,7 +129,7 @@ export default buildLesson(
       turns: [
         line(
           'Why is Sam [angry]?',
-          'Почему Сэм злой?',
+          'Почему Сэм злится?',
           'Pourquoi Sam est-il en colère ?',
           'Warum ist Sam wütend?',
           '¿Por qué está enfadado Sam?',
@@ -170,8 +170,8 @@ export default buildLesson(
       title: 'Thirsty',
       term: line(
         'thirsty',
-        'хочет пить',
-        'assoiffé',
+        'хочется пить',
+        'avoir soif',
         'durstig',
         'sediento',
         'com sede',
@@ -266,7 +266,15 @@ export default buildLesson(
     },
     {
       title: 'Hungry',
-      term: line('hungry', 'голодный', 'affamé', 'hungrig', 'hambriento', 'com fome', 'affamato'),
+      term: line(
+        'hungry',
+        'голодный',
+        'avoir faim',
+        'hungrig',
+        'hambriento',
+        'com fome',
+        'affamato'
+      ),
       example: 'We are hungry!',
       picture: 'hungry',
       turns: [
@@ -388,7 +396,7 @@ export default buildLesson(
         ),
         line(
           'Sit down here! Here is water.',
-          'Присядь здесь! Вот вода.',
+          'Садись сюда! Вот вода.',
           'Assieds-toi ici ! Voici de l’eau.',
           'Setz dich hierhin! Hier ist Wasser.',
           '¡Siéntate aquí! Aquí tienes agua.',
@@ -464,8 +472,8 @@ export default buildLesson(
       title: 'Bored',
       term: line(
         'bored',
-        'скучающий',
-        'ennuyé',
+        'скучно / скучающий',
+        's’ennuyer',
         'gelangweilt',
         'aburrido',
         'aborrecido',
@@ -485,7 +493,7 @@ export default buildLesson(
         ),
         line(
           'Yes, I am at home and I am bored.',
-          'Да, я дома и мне скучно.',
+          'Да, я дома, и мне скучно.',
           'Oui, je suis à la maison et je m’ennuie.',
           'Ja, ich bin zu Hause und mir ist langweilig.',
           'Sí, estoy en casa y estoy aburrido.',
@@ -582,7 +590,7 @@ export default buildLesson(
       turns: [
         line(
           'Is your cat [frightened]?',
-          'Твой кот испуган?',
+          'Твой кот испугался?',
           'Ton chat est-il effrayé ?',
           'Hat deine Katze Angst?',
           '¿Tu gato está asustado?',

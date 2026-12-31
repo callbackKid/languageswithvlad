@@ -11,7 +11,7 @@ export default buildRichLesson({
     'Задавайте общие и специальные вопросы в Present Simple с Do и Does, оставляйте основной глагол в начальной форме и давайте естественные краткие ответы.',
     'Posez des questions fermées et ouvertes au Present Simple avec Do et Does, gardez la base verbale et donnez des réponses courtes naturelles.',
     'Stelle Entscheidungs- und W-Fragen im Present Simple mit Do und Does, lass das Hauptverb in der Grundform und gib natürliche Kurzantworten.',
-    'Haz preguntas cerradas y abiertas en Present Simple con Do y Does, mantén el verbo en forma base y responde con respuestas cortas naturales.',
+    'Haz preguntas cerradas y abiertas en Present Simple con Do y Does, mantén el verbo en forma base y da respuestas cortas naturales.',
     'Faça perguntas de sim/não e abertas no Present Simple com Do e Does, mantenha o verbo na forma base e dê respostas curtas naturais.',
     'Fai domande chiuse e aperte al Present Simple con Do e Does, mantieni il verbo alla forma base e dai risposte brevi naturali.'
   ),
@@ -60,7 +60,7 @@ export default buildRichLesson({
             'Автобус останавливается рядом со школой?',
             'Le bus s’arrête-t-il près de l’école ?',
             'Hält der Bus in der Nähe der Schule?',
-            '¿El autobús para cerca de la escuela?',
+            '¿El autobús para cerca del colegio?',
             'O autocarro para perto da escola?',
             'L’autobus si ferma vicino alla scuola?'
           ),
@@ -325,7 +325,7 @@ export default buildRichLesson({
       example: 'Does she drive? — No, she doesn’t.',
       meaning: line(
         'short negative reply with doesn’t',
-        'Нет, она нет.',
+        'Нет. (краткий ответ о ней)',
         'Non, elle ne le fait pas.',
         'Nein, tut sie nicht.',
         'No, ella no.',
@@ -363,7 +363,7 @@ export default buildRichLesson({
           '[Do] you live near the station, Sam?',
           'Ты живёшь рядом со станцией, Сэм?',
           'Habites-tu près de la gare, Sam ?',
-          'Wohnst du nahe am Bahnhof, Sam?',
+          'Wohnst du in der Nähe des Bahnhofs, Sam?',
           '¿Vives cerca de la estación, Sam?',
           'Vives perto da estação, Sam?',
           'Abiti vicino alla stazione, Sam?'
@@ -372,7 +372,7 @@ export default buildRichLesson({
           'Yes, I [do]. My house is near the park.',
           'Да. Мой дом рядом с парком.',
           'Oui. Ma maison est près du parc.',
-          'Ja. Mein Haus ist nahe am Park.',
+          'Ja. Mein Haus liegt in der Nähe des Parks.',
           'Sí. Mi casa está cerca del parque.',
           'Sim. A minha casa fica perto do parque.',
           'Sì. La mia casa è vicino al parco.'
@@ -380,11 +380,11 @@ export default buildRichLesson({
         line(
           'Do you drive to work?',
           'Ты ездишь на работу на машине?',
-          'Conduis-tu pour aller au travail ?',
+          'Vas-tu au travail en voiture ?',
           'Fährst du mit dem Auto zur Arbeit?',
-          '¿Conduces hasta el trabajo?',
-          'Conduzes até ao trabalho?',
-          'Guidi per andare al lavoro?'
+          '¿Vas en coche al trabajo?',
+          'Vais de carro para o trabalho?',
+          'Vai al lavoro in macchina?'
         ),
         line(
           'No, I don’t. I go on my bike!',
@@ -465,8 +465,8 @@ export default buildRichLesson({
           'Does it [stop] near the school?',
           'Он останавливается рядом со школой?',
           'S’arrête-t-il près de l’école ?',
-          'Hält er nahe an der Schule?',
-          '¿Para cerca de la escuela?',
+          'Hält er in der Nähe der Schule?',
+          '¿Para cerca del colegio?',
           'Para perto da escola?',
           'Si ferma vicino alla scuola?'
         ),
@@ -497,7 +497,7 @@ export default buildRichLesson({
         ),
         line(
           'Why [do] you study early?',
-          'Почему ты занимаешься рано?',
+          'Почему ты рано занимаешься?',
           'Pourquoi étudies-tu tôt ?',
           'Warum lernst du früh?',
           '¿Por qué estudias temprano?',
@@ -508,7 +508,7 @@ export default buildRichLesson({
           'Because the house is quiet in the morning.',
           'Потому что утром дома тихо.',
           'Parce que la maison est calme le matin.',
-          'Weil das Haus morgens ruhig ist.',
+          'Weil es morgens zu Hause ruhig ist.',
           'Porque la casa está tranquila por la mañana.',
           'Porque a casa está calma de manhã.',
           'Perché la casa è silenziosa al mattino.'
@@ -539,7 +539,7 @@ export default buildRichLesson({
         ),
         line(
           'Does it [open] on Sunday?',
-          'Он открывается в воскресенье?',
+          'Он открывается по воскресеньям?',
           'Ouvre-t-il le dimanche ?',
           'Öffnet er am Sonntag?',
           '¿Abre el domingo?',
@@ -548,7 +548,7 @@ export default buildRichLesson({
         ),
         line(
           'No, it doesn’t open on Sunday.',
-          'Нет, в воскресенье он не открывается.',
+          'Нет, по воскресеньям он не открывается.',
           'Non, il n’ouvre pas le dimanche.',
           'Nein, am Sonntag öffnet er nicht.',
           'No, no abre el domingo.',
@@ -566,7 +566,7 @@ export default buildRichLesson({
           'Во сколько начинаются занятия в школе?',
           'À quelle heure commence l’école ?',
           'Wann beginnt die Schule?',
-          '¿A qué hora empieza la escuela?',
+          '¿A qué hora empieza el colegio?',
           'A que horas começa a escola?',
           'A che ora inizia la scuola?'
         ),
@@ -575,7 +575,7 @@ export default buildRichLesson({
           'Занятия начинаются в полдевятого.',
           'L’école commence à huit heures et demie.',
           'Die Schule beginnt um halb neun.',
-          'La escuela empieza a las ocho y media.',
+          'El colegio empieza a las ocho y media.',
           'A escola começa às oito e meia.',
           'La scuola inizia alle otto e mezza.'
         ),
@@ -592,7 +592,7 @@ export default buildRichLesson({
           'Yes, the bus stops near my house.',
           'Да, автобус останавливается рядом с моим домом.',
           'Oui, le bus s’arrête près de ma maison.',
-          'Ja, der Bus hält nahe an meinem Haus.',
+          'Ja, der Bus hält in der Nähe meines Hauses.',
           'Sí, el autobús para cerca de mi casa.',
           'Sim, o autocarro para perto da minha casa.',
           'Sì, l’autobus si ferma vicino a casa mia.'
@@ -648,11 +648,11 @@ export default buildRichLesson({
         line(
           '[Does] your brother drive to work?',
           'Твой брат ездит на работу на машине?',
-          'Ton frère conduit-il pour aller au travail ?',
+          'Ton frère va-t-il au travail en voiture ?',
           'Fährt dein Bruder mit dem Auto zur Arbeit?',
-          '¿Tu hermano conduce hasta el trabajo?',
-          'O teu irmão conduz até ao trabalho?',
-          'Tuo fratello guida per andare al lavoro?'
+          '¿Tu hermano va en coche al trabajo?',
+          'O teu irmão vai de carro para o trabalho?',
+          'Tuo fratello va al lavoro in macchina?'
         ),
         line(
           'No, he [doesn’t]. He doesn’t have a car.',
@@ -689,7 +689,7 @@ export default buildRichLesson({
       turns: [
         line(
           '[Why] does Sam work at home on Friday?',
-          'Почему Сэм работает дома в пятницу?',
+          'Почему Сэм работает дома по пятницам?',
           'Pourquoi Sam travaille-t-il à la maison le vendredi ?',
           'Warum arbeitet Sam am Freitag zu Hause?',
           '¿Por qué trabaja Sam en casa el viernes?',
@@ -700,14 +700,14 @@ export default buildRichLesson({
           '[Because] his house is quiet!',
           'Потому что у него дома тихо!',
           'Parce que sa maison est calme !',
-          'Weil sein Haus ruhig ist!',
-          '¡Porque su casa está tranquila!',
+          'Weil es bei ihm zu Hause ruhig ist!',
+          '¡Porque su casa es tranquila!',
           'Porque a casa dele é calma!',
           'Perché casa sua è silenziosa!'
         ),
         line(
           'Does he finish work early?',
-          'Он заканчивает работу рано?',
+          'Он рано заканчивает работу?',
           'Finit-il le travail tôt ?',
           'Macht er früh Feierabend?',
           '¿Termina de trabajar temprano?',
@@ -732,7 +732,7 @@ export default buildRichLesson({
         ),
         line(
           'They [play] tennis or go for a walk.',
-          'Они играют в теннис или ходят на прогулку.',
+          'Они играют в теннис или ходят гулять.',
           'Ils jouent au tennis ou vont se promener.',
           'Sie spielen Tennis oder gehen spazieren.',
           'Juegan al tenis o salen a pasear.',
@@ -850,7 +850,7 @@ export default buildRichLesson({
         'Ask if the listener lives close to the station (do / you / live / near the station).',
         'Ты живёшь рядом со станцией?',
         'Habites-tu près de la gare ?',
-        'Wohnst du nahe am Bahnhof?',
+        'Wohnst du in der Nähe des Bahnhofs?',
         '¿Vives cerca de la estación?',
         'Vives perto da estação?',
         'Abiti vicino alla stazione?'
@@ -916,7 +916,7 @@ export default buildRichLesson({
         'Ask when the train departs (what time / does / the train / leave).',
         'Во сколько отправляется поезд?',
         'À quelle heure part le train ?',
-        'Wann fährt der Zug ab?',
+        'Um wie viel Uhr fährt der Zug ab?',
         '¿A qué hora sale el tren?',
         'A que horas parte o comboio?',
         'A che ora parte il treno?'
@@ -958,7 +958,7 @@ export default buildRichLesson({
     {
       translation: line(
         'Ask for the reason she studies early (why / does / she / study / early).',
-        'Почему она занимается рано?',
+        'Почему она рано занимается?',
         'Pourquoi étudie-t-elle tôt ?',
         'Warum lernt sie früh?',
         '¿Por qué estudia temprano?',

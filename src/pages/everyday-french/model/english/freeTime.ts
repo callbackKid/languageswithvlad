@@ -11,7 +11,7 @@ export default buildRichLesson({
     'Рассказывайте, чем вы любите заниматься на выходных, и запомните, с какими хобби используются play, go и do, а также like / love / hate + -ing.',
     'Parlez de vos loisirs du week-end et apprenez quelles activités utilisent play, go ou do, ainsi que like / love / hate + -ing.',
     'Sprich über deine Wochenendhobbys und lerne, welche Aktivitäten mit play, go oder do stehen — sowie like / love / hate + -ing.',
-    'Habla de lo que disfrutas el fin de semana y aprende qué aficiones llevan play, go o do, además de like / love / hate + -ing.',
+    'Habla de lo que te gusta hacer el fin de semana y aprende qué aficiones llevan play, go o do, además de like / love / hate + -ing.',
     'Fale do que gosta de fazer ao fim de semana e aprenda que passatempos usam play, go ou do, além de like / love / hate + -ing.',
     'Parla di quello che ti piace fare nel fine settimana e impara quali hobby usano play, go o do, oltre a like / love / hate + -ing.'
   ),
@@ -45,7 +45,7 @@ export default buildRichLesson({
           sentence: 'We go swimming on Saturday.',
           translation: line(
             'Swimming is our Saturday activity.',
-            'В субботу мы ходим плавать.',
+            'По субботам мы ходим плавать.',
             'Nous allons nager le samedi.',
             'Am Samstag gehen wir schwimmen.',
             'Vamos a nadar el sábado.',
@@ -123,7 +123,7 @@ export default buildRichLesson({
           sentence: 'We often go for a walk after dinner.',
           translation: line(
             'Walking after dinner is a habit.',
-            'Мы часто ходим на прогулку после ужина.',
+            'Мы часто ходим гулять после ужина.',
             'Nous allons souvent nous promener après le dîner.',
             'Wir gehen nach dem Abendessen oft spazieren.',
             'A menudo salimos a pasear después de cenar.',
@@ -209,7 +209,7 @@ export default buildRichLesson({
       example: 'He goes running in the park.',
       meaning: line(
         'run outdoors for exercise',
-        'ходить на пробежку',
+        'выходить на пробежку',
         'aller courir',
         'laufen gehen',
         'salir a correr',
@@ -224,7 +224,7 @@ export default buildRichLesson({
         'ride a bike for fun',
         'кататься на велосипеде',
         'faire du vélo',
-        'Rad fahren gehen',
+        'Rad fahren',
         'montar en bicicleta',
         'andar de bicicleta',
         'andare in bicicletta'
@@ -287,7 +287,7 @@ export default buildRichLesson({
       example: 'We go for a walk in the park.',
       meaning: line(
         'walk outside to relax',
-        'ходить на прогулку',
+        'ходить гулять',
         'aller se promener',
         'spazieren gehen',
         'salir a pasear',
@@ -358,7 +358,7 @@ export default buildRichLesson({
         ),
         line(
           'I [go] swimming at the pool on Saturday.',
-          'В субботу я хожу плавать в бассейн.',
+          'По субботам я хожу плавать в бассейн.',
           'Je vais nager à la piscine le samedi.',
           'Am Samstag gehe ich im Schwimmbad schwimmen.',
           'El sábado voy a nadar a la piscina.',
@@ -400,7 +400,7 @@ export default buildRichLesson({
         ),
         line(
           'She [goes] running in the park every morning.',
-          'Она ходит на пробежку в парк каждое утро.',
+          'Она бегает в парке каждое утро.',
           'Elle va courir au parc chaque matin.',
           'Sie geht jeden Morgen im Park laufen.',
           'Sale a correr por el parque todas las mañanas.',
@@ -409,7 +409,7 @@ export default buildRichLesson({
         ),
         line(
           'Does she go running at night?',
-          'Она ходит на пробежку вечером?',
+          'Она бегает по вечерам?',
           'Va-t-elle courir le soir ?',
           'Geht sie abends laufen?',
           '¿Sale a correr por la noche?',
@@ -437,7 +437,7 @@ export default buildRichLesson({
           'Es-tu libre samedi ?',
           'Hast du am Samstag Zeit?',
           '¿Estás libre el sábado?',
-          'Estás livre ao sábado?',
+          'Estás livre no sábado?',
           'Sei libero sabato?'
         ),
         line(
@@ -460,7 +460,7 @@ export default buildRichLesson({
         ),
         line(
           'Yes, he plays tennis on Sunday.',
-          'Да, он играет в теннис в воскресенье.',
+          'Да, он играет в теннис по воскресеньям.',
           'Oui, il joue au tennis le dimanche.',
           'Ja, er spielt am Sonntag Tennis.',
           'Sí, juega al tenis el domingo.',
@@ -526,7 +526,7 @@ export default buildRichLesson({
         ),
         line(
           'I usually go [for] a walk in the park.',
-          'Я обычно иду на прогулку в парк.',
+          'Я обычно хожу гулять в парк.',
           'D’habitude, je vais me promener au parc.',
           'Normalerweise gehe ich im Park spazieren.',
           'Normalmente salgo a pasear por el parque.',
@@ -628,7 +628,7 @@ export default buildRichLesson({
         ),
         line(
           'Yes, I love cycling in the city!',
-          'Да, я люблю кататься по городу!',
+          'Да, я обожаю кататься по городу!',
           'Oui, j’adore faire du vélo en ville !',
           'Ja, ich fahre gern in der Stadt Rad!',
           '¡Sí, me encanta ir en bici por la ciudad!',
@@ -717,7 +717,7 @@ export default buildRichLesson({
           'Ja, wir kochen sehr gern zu Hause Abendessen!',
           '¡Sí, nos encanta preparar la cena en casa!',
           'Sim, adoramos fazer o jantar em casa!',
-          'Sì, adoriamo cucinare la cena a casa!'
+          'Sì, adoriamo preparare la cena a casa!'
         ),
       ],
     },
@@ -736,12 +736,12 @@ export default buildRichLesson({
         ),
         line(
           'Yes, I [love] cooking Italian food at the weekend!',
-          'Да, я обожаю готовить итальянскую еду на выходных!',
+          'Да, я обожаю готовить итальянские блюда на выходных!',
           'Oui, j’adore cuisiner italien le week-end !',
           'Ja, ich koche am Wochenende sehr gern italienisch!',
-          '¡Sí, me encanta cocinar comida italiana el fin de semana!',
-          'Sim, adoro cozinhar comida italiana ao fim de semana!',
-          'Sì, adoro cucinare cibo italiano nel fine settimana!'
+          '¡Sí, me encanta preparar comida italiana el fin de semana!',
+          'Sim, adoro fazer comida italiana ao fim de semana!',
+          'Sì, adoro cucinare piatti italiani nel fine settimana!'
         ),
         line(
           'And your brother?',
@@ -860,7 +860,7 @@ export default buildRichLesson({
     {
       translation: line(
         'Say swimming on Saturday is your habit (we / go / swimming / on Saturday).',
-        'Мы ходим плавать в субботу.',
+        'По субботам мы ходим плавать.',
         'Nous allons nager le samedi.',
         'Am Samstag gehen wir schwimmen.',
         'Vamos a nadar el sábado.',
@@ -926,7 +926,7 @@ export default buildRichLesson({
     {
       translation: line(
         'Say he walks outdoors after dinner (often / go for a walk).',
-        'Он часто ходит на прогулку после ужина.',
+        'Он часто ходит гулять после ужина.',
         'Il va souvent se promener après le dîner.',
         'Er geht nach dem Abendessen oft spazieren.',
         'Él a menudo sale a pasear después de cenar.',
@@ -948,7 +948,7 @@ export default buildRichLesson({
     {
       translation: line(
         'Say they spend time with friends on Friday (meet friends).',
-        'В пятницу они встречаются с друзьями.',
+        'По пятницам они встречаются с друзьями.',
         'Ils retrouvent des amis le vendredi.',
         'Am Freitag treffen sie Freunde.',
         'Quedan con amigos el viernes.',
@@ -970,7 +970,7 @@ export default buildRichLesson({
     {
       translation: line(
         'Say he dislikes running in the morning (hate / running).',
-        'Он ненавидит бегать по утрам.',
+        'Он терпеть не может бегать по утрам.',
         'Il déteste courir le matin.',
         'Er hasst es, morgens zu laufen.',
         'Él odia correr por la mañana.',

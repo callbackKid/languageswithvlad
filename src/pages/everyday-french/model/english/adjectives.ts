@@ -10,9 +10,9 @@ export default buildLesson(
     'Ставьте прилагательные и цвета перед существительным: a big bag, a black book, grey glasses. Во множественном числе прилагательные не меняются.',
     'Placez les adjectifs et les couleurs avant le nom : a big bag, a black book, grey glasses. Les adjectifs restent invariables au pluriel.',
     'Stelle Adjektive und Farben vor das Nomen: a big bag, a black book, grey glasses. Im Plural ändern sich Adjektive nicht.',
-    'Coloca adjetivos y colores antes del sustantivo: a big bag, a black book, grey glasses. No cambian en plural.',
-    'Coloque adjetivos e cores antes do nome: a big bag, a black book, grey glasses. Não mudam no plural.',
-    'Metti aggettivi e colori prima del nome: a big bag, a black book, grey glasses. Non cambiano al plurale.'
+    'Coloca adjetivos y colores antes del sustantivo: a big bag, a black book, grey glasses. Los adjetivos nunca cambian en plural.',
+    'Coloque adjetivos e cores antes do nome: a big bag, a black book, grey glasses. Os adjetivos nunca mudam no plural.',
+    'Metti aggettivi e colori prima del nome: a big bag, a black book, grey glasses. Gli aggettivi non cambiano mai al plurale.'
   ),
   [
     {

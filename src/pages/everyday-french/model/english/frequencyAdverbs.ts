@@ -47,10 +47,10 @@ export default buildRichLesson({
             'Zero times — no coffee at night.',
             'Он никогда не пьёт кофе на ночь.',
             'Il ne boit jamais de café le soir.',
-            'Er trinkt nachts nie Kaffee.',
+            'Er trinkt abends nie Kaffee.',
             'Él nunca toma café por la noche.',
             'Ele nunca bebe café à noite.',
-            'Non beve mai caffè di notte.'
+            'Non beve mai caffè la sera.'
           ),
         },
         {
@@ -58,11 +58,11 @@ export default buildRichLesson({
           translation: line(
             'Many Sundays we cook together.',
             'По воскресеньям мы часто готовим ужин.',
-            'Nous cuisinons souvent le dîner le dimanche.',
+            'Nous préparons souvent le dîner le dimanche.',
             'Wir kochen sonntags oft Abendessen.',
             'A menudo preparamos la cena el domingo.',
-            'Cozinhamos muitas vezes o jantar ao domingo.',
-            'La domenica cuciniamo spesso la cena.'
+            'Fazemos muitas vezes o jantar ao domingo.',
+            'La domenica prepariamo spesso la cena.'
           ),
         },
       ],
@@ -108,7 +108,7 @@ export default buildRichLesson({
           sentence: 'He is rarely busy on Sunday.',
           translation: line(
             'He usually has free time on Sunday.',
-            'Он редко бывает занят в воскресенье.',
+            'По воскресеньям он редко бывает занят.',
             'Il est rarement occupé le dimanche.',
             'Am Sonntag ist er selten beschäftigt.',
             'Rara vez está ocupado el domingo.',
@@ -422,11 +422,11 @@ export default buildRichLesson({
         line(
           'Do you cook dinner every day?',
           'Ты готовишь ужин каждый день?',
-          'Cuisines-tu le dîner tous les jours ?',
+          'Prépares-tu le dîner tous les jours ?',
           'Kochst du jeden Tag Abendessen?',
-          '¿Cocinas la cena todos los días?',
-          'Cozinhas o jantar todos os dias?',
-          'Cucini la cena ogni giorno?'
+          '¿Preparas la cena todos los días?',
+          'Fazes o jantar todos os dias?',
+          'Prepari la cena ogni giorno?'
         ),
         line(
           'I [usually] cook at home from Monday to Friday.',
@@ -490,7 +490,7 @@ export default buildRichLesson({
         ),
         line(
           'I read a book and go to bed [early].',
-          'Я читаю книгу и ложусь спать рано.',
+          'Я читаю книгу и рано ложусь спать.',
           'Je lis un livre et je me couche tôt.',
           'Ich lese ein Buch und gehe früh ins Bett.',
           'Leo un libro y me acuesto temprano.',
@@ -589,7 +589,7 @@ export default buildRichLesson({
       turns: [
         line(
           'Are you tired in the morning?',
-          'Ты устаёшь по утрам?',
+          'Ты бываешь уставшим по утрам?',
           'Es-tu fatigué le matin ?',
           'Bist du morgens müde?',
           '¿Estás cansado por la mañana?',
@@ -598,7 +598,7 @@ export default buildRichLesson({
         ),
         line(
           'No, I am [never] tired in the morning!',
-          'Нет, утром я никогда не устаю!',
+          'Нет, по утрам я никогда не бываю уставшим!',
           'Non, je ne suis jamais fatigué le matin !',
           'Nein, morgens bin ich nie müde!',
           '¡No, nunca estoy cansado por la mañana!',
@@ -686,12 +686,12 @@ export default buildRichLesson({
           'Nous regardons souvent la télé et mangeons bien.',
           'Wir schauen oft fern und essen gut.',
           'A menudo vemos la tele y comemos bien.',
-          'Vemos muitas vezes televisão e comemos boa comida.',
+          'Vemos muitas vezes televisão e comemos bem.',
           'Guardiamo spesso la TV e mangiamo bene.'
         ),
         line(
           'Do you go to bed early on Friday?',
-          'Вы ложитесь рано в пятницу?',
+          'Вы рано ложитесь по пятницам?',
           'Vous couchez-vous tôt le vendredi ?',
           'Geht ihr freitags früh ins Bett?',
           '¿Os acostáis temprano el viernes?',
@@ -715,7 +715,7 @@ export default buildRichLesson({
       turns: [
         line(
           'Do you work on [Sunday]?',
-          'Ты работаешь в воскресенье?',
+          'Ты работаешь по воскресеньям?',
           'Travailles-tu le dimanche ?',
           'Arbeitest du am Sonntag?',
           '¿Trabajas el domingo?',
@@ -724,7 +724,7 @@ export default buildRichLesson({
         ),
         line(
           'No, I [never] work on Sunday.',
-          'Нет, я никогда не работаю в воскресенье.',
+          'Нет, я никогда не работаю по воскресеньям.',
           'Non, je ne travaille jamais le dimanche.',
           'Nein, ich arbeite nie am Sonntag.',
           'No, nunca trabajo el domingo.',
@@ -736,16 +736,16 @@ export default buildRichLesson({
           'Тебе скучно дома?',
           'T’ennuies-tu à la maison ?',
           'Ist dir zu Hause langweilig?',
-          '¿Estás aburrido en casa?',
+          '¿Te aburres en casa?',
           'Estás aborrecido em casa?',
           'Ti annoi a casa?'
         ),
         line(
           'No, I am rarely bored. I read and listen to music.',
-          'Нет, мне редко скучно. Я читаю и слушаю музыку.',
+          'Нет, мне редко бывает скучно. Я читаю и слушаю музыку.',
           'Non, je m’ennuie rarement. Je lis et j’écoute de la musique.',
           'Nein, mir ist selten langweilig. Ich lese und höre Musik.',
-          'No, rara vez estoy aburrido. Leo y escucho música.',
+          'No, rara vez me aburro. Leo y escucho música.',
           'Não, raramente estou aborrecido. Leio e ouço música.',
           'No, mi annoio raramente. Leggo e ascolto musica.'
         ),

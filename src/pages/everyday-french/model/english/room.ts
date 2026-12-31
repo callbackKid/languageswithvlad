@@ -114,7 +114,7 @@ export default buildLesson(
           'Merci, Sam !',
           'Danke, Sam!',
           '¡Gracias, Sam!',
-          'Obrigado, Sam!',
+          'Obrigada, Sam!',
           'Grazie, Sam!'
         ),
       ],
@@ -180,7 +180,7 @@ export default buildLesson(
         'на кровати',
         'sur le lit',
         'auf dem Bett',
-        'en la cama',
+        'sobre la cama',
         'em cima da cama',
         'sul letto'
       ),
@@ -201,7 +201,7 @@ export default buildLesson(
           'Твоё пальто на кровати.',
           'Ton manteau est sur le lit.',
           'Dein Mantel liegt auf dem Bett.',
-          'Tu abrigo está en la cama.',
+          'Tu abrigo está sobre la cama.',
           'O teu casaco está em cima da cama.',
           'Il tuo cappotto è sul letto.'
         ),
@@ -219,7 +219,7 @@ export default buildLesson(
           'Твоя сумка на кровати, вон там!',
           'Ton sac est sur le lit, là !',
           'Deine Tasche liegt dort auf dem Bett!',
-          '¡Tu bolsa está en la cama, allí!',
+          '¡Tu bolsa está sobre la cama, allí!',
           'O teu saco está em cima da cama, ali!',
           'La tua borsa è sul letto, lì!'
         ),
@@ -324,7 +324,7 @@ export default buildLesson(
           'Yes, look at its tail!',
           'Да, посмотри на его хвост!',
           'Oui, regarde sa queue !',
-          'Ja, schau auf ihren Schwanz!',
+          'Ja, schau dir ihren Schwanz an!',
           '¡Sí, mira su cola!',
           'Sim, olha para a cauda dele!',
           'Sì, guarda la sua coda!'
@@ -339,7 +339,7 @@ export default buildLesson(
         'на стуле',
         'sur la chaise',
         'auf dem Stuhl',
-        'en la silla',
+        'sobre la silla',
         'em cima da cadeira',
         'sulla sedia'
       ),
@@ -360,7 +360,7 @@ export default buildLesson(
           'Они на стуле в твоей комнате.',
           'Il est sur la chaise dans ta chambre.',
           'Sie liegt auf dem Stuhl in deinem Zimmer.',
-          'Están en la silla en tu habitación.',
+          'Están sobre la silla, en tu habitación.',
           'Estão em cima da cadeira no teu quarto.',
           'Sono sulla sedia nella tua stanza.'
         ),
@@ -369,7 +369,7 @@ export default buildLesson(
           'Моё пальто на стуле?',
           'Mon manteau est-il sur la chaise ?',
           'Liegt mein Mantel auf dem Stuhl?',
-          '¿Mi abrigo está en la silla?',
+          '¿Mi abrigo está sobre la silla?',
           'O meu casaco está na cadeira?',
           'Il mio cappotto è sulla sedia?'
         ),
@@ -377,7 +377,7 @@ export default buildLesson(
           'Yes, look there!',
           'Да, посмотри туда!',
           'Oui, regarde là !',
-          'Ja, schau dort!',
+          'Ja, schau mal dort!',
           '¡Sí, mira allí!',
           'Sim, olha ali!',
           'Sì, guarda lì!'
@@ -536,7 +536,7 @@ export default buildLesson(
           'Yes, look there! Thanks!',
           'Да, посмотри туда! Спасибо!',
           'Oui, regarde là ! Merci !',
-          'Ja, schau dort! Danke!',
+          'Ja, schau mal dort! Danke!',
           '¡Sí, mira allí! ¡Gracias!',
           'Sim, olha ali! Obrigado!',
           'Sì, guarda lì! Grazie!'

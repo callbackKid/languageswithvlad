@@ -6,7 +6,7 @@ export default buildLesson(
   'introductions',
   line(
     'Start with 15 simple English words: say hello, say who you are, say nice to meet you, and say goodbye.',
-    'Начните с 15 простых английских слов: поздоровайтесь, назовите себя, скажите «Приятно познакомиться» и попрощайтесь.',
+    'Начните с 15 простых английских слов: поздоровайтесь, представьтесь, скажите «Приятно познакомиться» и попрощайтесь.',
     'Commencez avec 15 mots simples en anglais : saluez, présentez-vous, dites « Enchanté » et « Au revoir ».',
     'Starte mit 15 einfachen englischen Wörtern: Begrüße andere, stelle dich vor, sage „Freut mich“ und verabschiede dich.',
     'Empieza con 15 palabras sencillas en inglés: saluda, preséntate, di «Mucho gusto» y despídete.',
@@ -395,13 +395,13 @@ export default buildLesson(
           'A domani!'
         ),
         line(
-          'Bye, Sam!',
-          'Пока, Сэм!',
-          'Salut, Sam !',
-          'Tschüss, Sam!',
-          '¡Chao, Sam!',
-          'Tchau, Sam!',
-          'Ciao, Sam!'
+          'Bye, Ana!',
+          'Пока, Ана!',
+          'Salut, Ana !',
+          'Tschüss, Ana!',
+          '¡Chao, Ana!',
+          'Tchau, Ana!',
+          'Ciao, Ana!'
         ),
       ],
       alternatives: ['morning', 'hello'],
@@ -439,22 +439,22 @@ export default buildLesson(
           'Piacere, Sam!'
         ),
         line(
-          '[Goodbye], Sam!',
-          'До свидания, Сэм!',
-          'Au revoir, Sam !',
-          'Auf Wiedersehen, Sam!',
-          '¡Adiós, Sam!',
-          'Adeus, Sam!',
-          'Arrivederci, Sam!'
+          '[Goodbye], Ana!',
+          'До свидания, Ана!',
+          'Au revoir, Ana !',
+          'Auf Wiedersehen, Ana!',
+          '¡Adiós, Ana!',
+          'Adeus, Ana!',
+          'Arrivederci, Ana!'
         ),
         line(
-          'Goodbye, Ana! See you tomorrow!',
-          'До свидания, Ана! Увидимся завтра!',
-          'Au revoir, Ana ! À demain !',
-          'Auf Wiedersehen, Ana! Bis morgen!',
-          '¡Adiós, Ana! ¡Hasta mañana!',
-          'Adeus, Ana! Até amanhã!',
-          'Arrivederci, Ana! A domani!'
+          'Goodbye, Sam! See you tomorrow!',
+          'До свидания, Сэм! Увидимся завтра!',
+          'Au revoir, Sam ! À demain !',
+          'Auf Wiedersehen, Sam! Bis morgen!',
+          '¡Adiós, Sam! ¡Hasta mañana!',
+          'Adeus, Sam! Até amanhã!',
+          'Arrivederci, Sam! A domani!'
         ),
       ],
       alternatives: ['Hello', 'Good'],

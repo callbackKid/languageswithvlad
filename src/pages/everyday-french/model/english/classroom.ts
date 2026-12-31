@@ -8,11 +8,11 @@ export default buildLesson(
   line(
     'Name classroom objects, follow simple teacher instructions and ask your teacher to repeat or spell a word.',
     'Называйте предметы в классе, выполняйте простые указания учителя и просите повторить или продиктовать слово по буквам.',
-    'Nommez les objets de la classe, suivez les consignes simples et demandez au professeur de répéter ou d’épeler.',
-    'Benenne Gegenstände im Klassenzimmer, folge einfachen Anweisungen und bitte darum, etwas zu wiederholen oder zu buchstabieren.',
-    'Nombra los objetos de clase, sigue instrucciones sencillas y pide al profesor que repita o deletree.',
-    'Nomeie objetos da sala de aula, siga instruções simples e peça ao professor para repetir ou soletrar.',
-    'Nomina gli oggetti della classe, segui istruzioni semplici e chiedi all’insegnante di ripetere o fare lo spelling.'
+    'Nommez les objets de la classe, suivez les consignes simples et demandez au professeur de répéter ou d’épeler un mot.',
+    'Benenne Gegenstände im Klassenzimmer, folge einfachen Anweisungen und bitte darum, ein Wort zu wiederholen oder zu buchstabieren.',
+    'Nombra los objetos de clase, sigue instrucciones sencillas y pide al profesor que repita o deletree una palabra.',
+    'Nomeie objetos da sala de aula, siga instruções simples e peça ao professor para repetir ou soletrar uma palavra.',
+    'Nomina gli oggetti della classe, segui istruzioni semplici e chiedi all’insegnante di ripetere o fare lo spelling di una parola.'
   ),
   [
     {
@@ -76,8 +76,8 @@ export default buildLesson(
       turns: [
         line(
           'Good morning! Open your [book], please.',
-          'Доброе утро! Откройте книгу, пожалуйста.',
-          'Bonjour ! Ouvrez votre livre, s’il vous plaît.',
+          'Доброе утро! Открой книгу, пожалуйста.',
+          'Bonjour ! Ouvre ton livre, s’il te plaît.',
           'Guten Morgen! Öffne bitte dein Buch.',
           '¡Buenos días! Abre tu libro, por favor.',
           'Bom dia! Abre o teu livro, por favor.',
@@ -94,8 +94,8 @@ export default buildLesson(
         ),
         line(
           'Good! Listen, please.',
-          'Хорошо! Послушайте, пожалуйста.',
-          'Bien ! Écoutez, s’il vous plaît.',
+          'Хорошо! Слушай, пожалуйста.',
+          'Bien ! Écoute, s’il te plaît.',
           'Gut! Hör bitte zu.',
           '¡Bien! Escucha, por favor.',
           'Muito bem! Ouve, por favor.',
@@ -104,7 +104,7 @@ export default buildLesson(
         line(
           'Yes, teacher!',
           'Да, учитель!',
-          'Oui, madame !',
+          'Oui, professeur !',
           'Ja, Lehrer!',
           '¡Sí, profesor!',
           'Sim, professor!',
@@ -245,10 +245,10 @@ export default buildLesson(
           'Yes, that is my chair and my desk.',
           'Да, это мой стул и моя парта.',
           'Oui, c’est ma chaise et mon bureau.',
-          'Ja, das ist mein Stuhl und mein Schreibtisch.',
-          'Sí, esa es mi silla y mi pupitre.',
-          'Sim, essa é a minha cadeira e a minha secretária.',
-          'Sì, quella è la mia sedia e il mio banco.'
+          'Ja, das sind mein Stuhl und mein Schreibtisch.',
+          'Sí, esa es mi silla y ese es mi pupitre.',
+          'Sim, essa é a minha cadeira e essa é a minha secretária.',
+          'Sì, quella è la mia sedia e quello è il mio banco.'
         ),
         line(
           'Sit down, please!',
@@ -376,12 +376,12 @@ export default buildLesson(
       turns: [
         line(
           'Close your book and [listen], please.',
-          'Закройте книгу и послушайте, пожалуйста.',
+          'Закройте книги и слушайте, пожалуйста.',
           'Fermez votre livre et écoutez, s’il vous plaît.',
-          'Schließ bitte dein Buch und hör zu.',
-          'Cierra tu libro y escucha, por favor.',
-          'Fecha o teu livro e ouve, por favor.',
-          'Chiudi il tuo libro e ascolta, per favore.'
+          'Schließt bitte eure Bücher und hört zu.',
+          'Cerrad el libro y escuchad, por favor.',
+          'Fechem o livro e ouçam, por favor.',
+          'Chiudete il libro e ascoltate, per favore.'
         ),
         line(
           'Yes, we are ready!',
@@ -396,10 +396,10 @@ export default buildLesson(
           'Repeat that, please!',
           'Повторите это, пожалуйста!',
           'Répétez cela, s’il vous plaît !',
-          'Wiederhole das bitte!',
-          '¡Repite eso, por favor!',
-          'Repete isso, por favor!',
-          'Ripeti questo, per favore!'
+          'Wiederholt das bitte!',
+          '¡Repetid eso, por favor!',
+          'Repitam isso, por favor!',
+          'Ripetete quello, per favore!'
         ),
         line(
           'Good! Thanks!',
@@ -437,8 +437,8 @@ export default buildLesson(
         ),
         line(
           'Can you [repeat] that, please?',
-          'Можете повторить это, пожалуйста?',
-          'Pouvez-vous répéter cela, s’il vous plaît ?',
+          'Можешь повторить это, пожалуйста?',
+          'Peux-tu répéter cela, s’il te plaît ?',
           'Kannst du das bitte wiederholen?',
           '¿Puedes repetir eso, por favor?',
           'Podes repetir isso, por favor?',
@@ -481,9 +481,9 @@ export default buildLesson(
         ),
         line(
           'How do you [spell] it, please?',
-          'Как это пишется по буквам, пожалуйста?',
-          'Comment l’épelles-tu, s’il te plaît ?',
-          'Wie buchstabiert man das bitte?',
+          'Скажи, пожалуйста, как это пишется по буквам?',
+          'Comment ça s’épelle, s’il te plaît ?',
+          'Wie buchstabiert man das, bitte?',
           '¿Cómo se deletrea, por favor?',
           'Como se soletra, por favor?',
           'Come si scrive, per favore?'
