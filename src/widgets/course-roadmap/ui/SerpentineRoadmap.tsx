@@ -61,9 +61,6 @@ type SerpentineRoadmapProps = {
   masteredLabel: string;
   masteredCount: number;
   totalCount: number;
-  secondaryMetricLabel: string;
-  secondaryMetricValue: number;
-  secondaryMetricHint: string;
   nextBadgeLabel: string;
   finishLabel: string;
   finishRangeLabel: string;
@@ -137,9 +134,6 @@ const SerpentineRoadmap: FC<SerpentineRoadmapProps> = ({
   masteredLabel,
   masteredCount,
   totalCount,
-  secondaryMetricLabel,
-  secondaryMetricValue,
-  secondaryMetricHint,
   nextBadgeLabel,
   finishLabel,
   finishRangeLabel,
@@ -171,9 +165,6 @@ const SerpentineRoadmap: FC<SerpentineRoadmapProps> = ({
         masteredLabel={masteredLabel}
         masteredCount={masteredCount}
         totalCount={totalCount}
-        secondaryMetricLabel={secondaryMetricLabel}
-        secondaryMetricValue={secondaryMetricValue}
-        secondaryMetricHint={secondaryMetricHint}
       />
 
       <nav className={styles.road} aria-label={eyebrow}>

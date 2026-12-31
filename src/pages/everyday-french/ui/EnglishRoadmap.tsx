@@ -21,7 +21,6 @@ import {
   ENGLISH_STAGE_LESSONS,
   ENGLISH_STAGES,
   findNextUnmasteredEnglish,
-  unlockedEnglishWordCount,
 } from '../model/english/stages';
 
 const EnglishRoadmap: FC = () => {
@@ -33,7 +32,6 @@ const EnglishRoadmap: FC = () => {
   const masteredLessons = ENGLISH_STAGE_LESSONS.filter((lesson) =>
     isLessonMastered(progress, lesson.id)
   ).length;
-  const wordsUnlocked = unlockedEnglishWordCount(progress);
   const nextUp = findNextUnmasteredEnglish(progress);
 
   const badgeLabel = (kind: 'grammar' | 'vocabulary') =>
@@ -117,9 +115,6 @@ const EnglishRoadmap: FC = () => {
       masteredLabel={t('lessonsMastered')}
       masteredCount={masteredLessons}
       totalCount={totalLessons}
-      secondaryMetricLabel={t('englishWordsUnlocked')}
-      secondaryMetricValue={wordsUnlocked}
-      secondaryMetricHint={t('wordsMetricHint')}
       nextBadgeLabel={t('statusNext')}
       finishLabel={t('roadmapFinish')}
       finishRangeLabel="A0 → A1"

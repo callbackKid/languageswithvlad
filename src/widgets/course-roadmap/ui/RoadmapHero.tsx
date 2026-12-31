@@ -27,9 +27,6 @@ type RoadmapHeroProps = {
   masteredLabel: string;
   masteredCount: number;
   totalCount: number;
-  secondaryMetricLabel: string;
-  secondaryMetricValue: number;
-  secondaryMetricHint: string;
 };
 
 const badgeClassName = (tone?: 'accent' | 'vocab') =>
@@ -45,9 +42,6 @@ const RoadmapHero: FC<RoadmapHeroProps> = ({
   masteredLabel,
   masteredCount,
   totalCount,
-  secondaryMetricLabel,
-  secondaryMetricValue,
-  secondaryMetricHint,
 }) => {
   const overallPercent = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
 
@@ -95,28 +89,22 @@ const RoadmapHero: FC<RoadmapHeroProps> = ({
         )}
       </div>
 
-      <div className={styles.metrics}>
-        <div className={styles.metric}>
+      <div className={styles.metric}>
+        <div className={styles['metric-head']}>
           <span className={styles['metric-label']}>{masteredLabel}</span>
           <strong className={styles['metric-value']}>
             {masteredCount} / {totalCount}
           </strong>
-          <div
-            className={styles.meter}
-            role="progressbar"
-            aria-label={masteredLabel}
-            aria-valuemin={0}
-            aria-valuemax={totalCount}
-            aria-valuenow={masteredCount}
-          >
-            <div className={styles['meter-fill']} style={{ width: `${overallPercent}%` }} />
-          </div>
         </div>
-
-        <div className={styles.metric}>
-          <span className={styles['metric-label']}>{secondaryMetricLabel}</span>
-          <strong className={styles['metric-value']}>{secondaryMetricValue}</strong>
-          <span className={styles['metric-hint']}>{secondaryMetricHint}</span>
+        <div
+          className={styles.meter}
+          role="progressbar"
+          aria-label={masteredLabel}
+          aria-valuemin={0}
+          aria-valuemax={totalCount}
+          aria-valuenow={masteredCount}
+        >
+          <div className={styles['meter-fill']} style={{ width: `${overallPercent}%` }} />
         </div>
       </div>
     </section>

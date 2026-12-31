@@ -845,9 +845,3 @@ export const findNextUnmastered = (
 
   return null;
 };
-
-export const unlockedWordCount = (progress: PhoneticsProgress): number =>
-  PHONETICS_CARDS.reduce(
-    (sum, card) => (isLessonMastered(progress, card.slug) ? sum + card.wordCount : sum),
-    0
-  );

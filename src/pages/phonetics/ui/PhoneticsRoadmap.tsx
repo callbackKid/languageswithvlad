@@ -16,12 +16,7 @@ import {
   passedExerciseCount,
   usePhoneticsProgress,
 } from '../model/progress';
-import {
-  PHONETICS_CARDS,
-  PHONETICS_STAGES,
-  findNextUnmastered,
-  unlockedWordCount,
-} from '../model/stages';
+import { PHONETICS_CARDS, PHONETICS_STAGES, findNextUnmastered } from '../model/stages';
 import RuleText from './RuleText';
 
 const PhoneticsRoadmap: FC = () => {
@@ -33,7 +28,6 @@ const PhoneticsRoadmap: FC = () => {
   const masteredLessons = PHONETICS_CARDS.filter((card) =>
     isLessonMastered(progress, card.slug)
   ).length;
-  const wordsUnlocked = unlockedWordCount(progress);
   const nextUp = findNextUnmastered(progress);
 
   const nextLesson: RoadmapNextLesson | null = nextUp
@@ -120,9 +114,6 @@ const PhoneticsRoadmap: FC = () => {
       masteredLabel={t('lessonsMastered')}
       masteredCount={masteredLessons}
       totalCount={totalLessons}
-      secondaryMetricLabel={t('wordsYouCanRead')}
-      secondaryMetricValue={wordsUnlocked}
-      secondaryMetricHint={t('wordsMetricHint')}
       nextBadgeLabel={t('statusNext')}
       finishLabel={t('roadmapFinish')}
       finishRangeLabel="A0 → A1"

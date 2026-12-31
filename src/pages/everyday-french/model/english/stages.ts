@@ -180,9 +180,3 @@ export const findNextUnmasteredEnglish = (
 
   return null;
 };
-
-export const unlockedEnglishWordCount = (progress: EnglishProgress): number =>
-  ENGLISH_STAGE_LESSONS.reduce(
-    (sum, lesson) => (isLessonMastered(progress, lesson.id) ? sum + lesson.wordCount : sum),
-    0
-  );
