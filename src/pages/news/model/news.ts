@@ -51,6 +51,24 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['en'],
+        text: {
+          en: 'English lessons now start with 15 core words in Lesson 1 and add at most 15–25 new words per lesson while recycling earlier vocabulary. Cards are more compact, verb to be and verb to have appear in two side-by-side columns, and the two dialogue exercises now use two separate sets of five dialogues with no repeats.',
+          ru: 'Уроки английского теперь начинаются с 15 базовых слов в первом уроке и добавляют не более 15–25 новых слов в каждом следующем уроке, повторяя уже знакомые слова. Карточки стали компактнее, формы глаголов to be и to have разделены на два столбца, а в двух упражнениях с диалогами теперь используются два разных набора по пять диалогов без повторов.',
+          fr: 'Les leçons d’anglais commencent désormais par 15 mots essentiels dès la leçon 1 et n’ajoutent pas plus de 15 à 25 nouveaux mots par leçon tout en réutilisant le vocabulaire précédent. Les cartes sont plus compactes, les verbes to be et to have s’affichent en deux colonnes côte à côte, et les deux exercices de dialogue utilisent maintenant deux séries distinctes de cinq dialogues sans répétition.',
+          de: 'Die Englischlektionen beginnen jetzt mit 15 Grundwörtern in Lektion 1 und führen pro Lektion höchstens 15 bis 25 neue Wörter ein, während der bisherige Wortschatz wiederholt wird. Die Karten sind kompakter, die Verben to be und to have stehen in zwei Spalten nebeneinander, und die beiden Dialogübungen nutzen nun zwei getrennte Gruppen mit je fünf Dialogen ohne Wiederholungen.',
+          es: 'Las lecciones de inglés empiezan ahora con 15 palabras básicas en la lección 1 y añaden un máximo de 15 a 25 palabras nuevas por lección, reutilizando el vocabulario anterior. Las tarjetas son más compactas, los verbos to be y to have aparecen en dos columnas paralelas y los dos ejercicios de diálogo usan dos grupos distintos de cinco diálogos sin repeticiones.',
+          pt: 'As lições de inglês começam agora com 15 palavras essenciais na lição 1 e acrescentam no máximo 15 a 25 palavras novas por lição, reutilizando o vocabulário anterior. Os cartões estão mais compactos, os verbos to be e to have aparecem em duas colunas lado a lado e os dois exercícios de diálogo usam dois conjuntos distintos de cinco diálogos sem repetições.',
+          it: 'Le lezioni di inglese partono ora da 15 parole di base nella lezione 1 e aggiungono al massimo 15–25 parole nuove per lezione, riutilizzando il lessico precedente. Le schede sono più compatte, i verbi to be e to have compaiono in due colonne affiancate e i due esercizi sui dialoghi usano due gruppi distinti di cinque dialoghi senza ripetizioni.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-30',
+    items: [
+      {
         kind: 'new',
         languages: ['en'],
         text: {

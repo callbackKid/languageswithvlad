@@ -19,7 +19,7 @@ import {
 } from '../model/english/progress';
 import { findEnglishStageLesson, nextEnglishLesson } from '../model/english/stages';
 import { practiceRound } from '../model/round';
-import type { EverydayLesson } from '../model/types';
+import type { EverydayLesson, EverydayWord } from '../model/types';
 import grammarStyles from './EnglishGrammar.module.css';
 import EnglishGrammarSections from './EnglishGrammarSections';
 import EverydayExerciseRunner, { type EverydayExerciseMode } from './EverydayExerciseRunner';
@@ -233,17 +233,53 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
       <section aria-labelledby={wordsId}>
         <h3 id={wordsId}>{t('wordsHeading')}</h3>
         {language === 'fr' && <SoundMarkupBar />}
-        <ul className={`${styles.words} ${pictures ? styles['words-pictured'] : ''}`.trim()}>
-          {lesson.words.map((item) => (
-            <WordCard
-              key={item.word}
-              language={language}
-              item={item}
-              translationLanguage={translationLanguage}
-              showColours={showColours}
-            />
-          ))}
-        </ul>
+        {lesson.words.some((item) => item.group) ? (
+          <div className={styles['word-groups']}>
+            {Array.from(
+              lesson.words.reduce((groups, item) => {
+                const name = item.group ?? '';
+                const existing = groups.get(name);
+
+                if (existing) {
+                  existing.push(item);
+                } else {
+                  groups.set(name, [item]);
+                }
+
+                return groups;
+              }, new Map<string, EverydayWord[]>())
+            ).map(([groupTitle, items]) => (
+              <div key={groupTitle} className={styles['word-group']}>
+                {groupTitle && <h4 lang={language}>{groupTitle}</h4>}
+                <ul
+                  className={`${styles.words} ${pictures ? styles['words-pictured'] : ''}`.trim()}
+                >
+                  {items.map((item) => (
+                    <WordCard
+                      key={item.word}
+                      language={language}
+                      item={item}
+                      translationLanguage={translationLanguage}
+                      showColours={showColours}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <ul className={`${styles.words} ${pictures ? styles['words-pictured'] : ''}`.trim()}>
+            {lesson.words.map((item) => (
+              <WordCard
+                key={item.word}
+                language={language}
+                item={item}
+                translationLanguage={translationLanguage}
+                showColours={showColours}
+              />
+            ))}
+          </ul>
+        )}
       </section>
 
       <section aria-labelledby={phrasesId}>

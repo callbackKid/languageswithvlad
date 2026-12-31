@@ -19,7 +19,7 @@ import {
 import {
   type RoundScore,
   nextUncheckedRound,
-  practiceRound,
+  practiceDialogueRound,
   totalRoundScores,
 } from '../model/round';
 import type { EverydayDialogue } from '../model/types';
@@ -54,7 +54,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
   const exerciseText = useTranslation(exercises);
   const commonText = useTranslation(common);
   const [rounds, setRounds] = useState<OrderDialogueRound[]>(() =>
-    buildOrderDialogueRounds(practiceRound(dialogues, language))
+    buildOrderDialogueRounds(practiceDialogueRound(dialogues, language))
   );
   const [roundIndex, setRoundIndex] = useState(0);
   const [placed, setPlaced] = useState<OrderDialogueLine[]>([]);
@@ -90,7 +90,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
 
   const restart = () => {
     stopSpeaking();
-    setRounds(buildOrderDialogueRounds(practiceRound(dialogues, language)));
+    setRounds(buildOrderDialogueRounds(practiceDialogueRound(dialogues, language)));
     setRoundIndex(0);
     setPlaced([]);
     setResults(null);

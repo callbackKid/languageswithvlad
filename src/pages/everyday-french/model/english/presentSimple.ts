@@ -1,16 +1,19 @@
 import { line } from './buildLesson';
 import { buildRichLesson } from './buildRichLesson';
 
+// Lesson 10 new vocabulary (≤ 25 exact new tokens on top of Lessons 1–9):
+// work, works, live, lives, study, studies, read, reads, drink, drinks, cook, cooks,
+// watch, watches, eat, eats, like, likes, don’t, doesn’t, tea, coffee, food, music, every.
 export default buildRichLesson({
   id: 'presentSimple',
   intro: line(
-    'Use the Present Simple for daily habits, routines and facts. Add -s or -es with he, she and it, and use don’t or doesn’t for negatives.',
-    'Используйте Present Simple для привычек, распорядка дня и фактов. С he, she и it добавляйте -s или -es, а для отрицания используйте don’t или doesn’t.',
-    'Utilisez le Present Simple pour les habitudes, la routine et les faits. Ajoutez -s ou -es avec he, she et it, et utilisez don’t ou doesn’t à la forme négative.',
-    'Verwende das Present Simple für Gewohnheiten, Alltag und Fakten. Hänge bei he, she und it -s oder -es an und bilde Verneinungen mit don’t oder doesn’t.',
-    'Usa el Present Simple para hábitos, rutinas y hechos. Añade -s o -es con he, she e it, y usa don’t o doesn’t para negar.',
-    'Use o Present Simple para hábitos, rotinas e factos. Acrescente -s ou -es com he, she e it, e use don’t ou doesn’t na negativa.',
-    'Usa il Present Simple per abitudini, routine e fatti. Aggiungi -s o -es con he, she e it, e usa don’t o doesn’t per negare.'
+    'Use the Present Simple for daily habits and facts. Add -s or -es with he, she and it, and use don’t or doesn’t for negatives.',
+    'Используйте Present Simple для привычек и фактов. С he, she и it добавляйте -s или -es, а для отрицания используйте don’t или doesn’t.',
+    'Utilisez le Present Simple pour les habitudes et les faits. Ajoutez -s ou -es avec he, she et it, et utilisez don’t ou doesn’t à la forme négative.',
+    'Verwende das Present Simple für Gewohnheiten und Fakten. Hänge bei he, she und it -s oder -es an und verneine mit don’t oder doesn’t.',
+    'Usa el Present Simple para hábitos y hechos. Añade -s o -es con he, she e it, y usa don’t o doesn’t para negar.',
+    'Use o Present Simple para hábitos e factos. Acrescente -s ou -es com he, she e it, e use don’t ou doesn’t na negativa.',
+    'Usa il Present Simple per abitudini e fatti. Aggiungi -s o -es con he, she e it, e usa don’t o doesn’t per negare.'
   ),
   grammarRules: [
     {
@@ -27,33 +30,33 @@ export default buildRichLesson({
       ),
       examples: [
         {
-          sentence: 'I work in an office.',
+          sentence: 'I work at home.',
           translation: line(
-            'My workplace is an office.',
-            'Я работаю в офисе.',
-            'Je travaille dans un bureau.',
-            'Ich arbeite in einem Büro.',
-            'Trabajo en una oficina.',
-            'Eu trabalho num escritório.',
-            'Lavoro in un ufficio.'
+            'My workplace is at home.',
+            'Я работаю дома.',
+            'Je travaille à la maison.',
+            'Ich arbeite zu Hause.',
+            'Trabajo en casa.',
+            'Trabalho em casa.',
+            'Lavoro da casa.'
           ),
         },
         {
-          sentence: 'They live near the park.',
+          sentence: 'They live in a big city.',
           translation: line(
-            'Their home is near the park.',
-            'Они живут рядом с парком.',
-            'Ils habitent près du parc.',
-            'Sie wohnen in der Nähe des Parks.',
-            'Viven cerca del parque.',
-            'Eles vivem perto do parque.',
-            'Abitano vicino al parco.'
+            'Their home is in a big city.',
+            'Они живут в большом городе.',
+            'Ils habitent dans une grande ville.',
+            'Sie wohnen in einer großen Stadt.',
+            'Viven en una ciudad grande.',
+            'Eles vivem numa cidade grande.',
+            'Abitano in una grande città.'
           ),
         },
         {
           sentence: 'We drink coffee every morning.',
           translation: line(
-            'Coffee is part of our morning routine.',
+            'Coffee is part of our morning.',
             'Мы пьём кофе каждое утро.',
             'Nous buvons du café chaque matin.',
             'Wir trinken jeden Morgen Kaffee.',
@@ -68,49 +71,49 @@ export default buildRichLesson({
       title: 'he / she / it + -s, -es or -ies',
       pattern: 'works · watches · studies',
       explanation: line(
-        'Add -s to most verbs. Add -es after -ch, -sh, -s, -x, -o (watches, goes). Change consonant + y to -ies (studies). Have becomes has.',
-        'К большинству глаголов добавляйте -s. После -ch, -sh, -s, -x, -o добавляйте -es (watches, goes). После согласной y меняется на -ies (studies). У have особая форма — has.',
-        'Ajoutez -s à la plupart des verbes, -es après -ch, -sh, -s, -x, -o (watches, goes), et remplacez le -y par -ies après une consonne (studies). Have devient has.',
-        'Hänge meistens -s an; nach -ch, -sh, -s, -x, -o kommt -es (watches, goes), und bei Konsonant + y wird -y zu -ies (studies). Have wird zu has.',
-        'Añade -s a la mayoría de los verbos, -es tras -ch, -sh, -s, -x, -o (watches, goes) y cambia la -y final por -ies tras consonante (studies). Have cambia a has.',
-        'Acrescente -s à maioria dos verbos, -es após -ch, -sh, -s, -x, -o (watches, goes), e troque o -y final por -ies após consoante (studies). Have passa a has.',
-        'Aggiungi -s alla maggior parte dei verbi, -es dopo -ch, -sh, -s, -x, -o (watches, goes), e trasforma la -y finale in -ies dopo consonante (studies). Have diventa has.'
+        'Add -s to most verbs. Add -es after -ch, -sh, -s, -x, -o (watches). Change consonant + y to -ies (studies). Have becomes has.',
+        'К большинству глаголов добавляйте -s. После -ch, -sh, -s, -x, -o добавляйте -es (watches). После согласной y меняется на -ies (studies). У have особая форма — has.',
+        'Ajoutez -s à la plupart des verbes, -es après -ch, -sh, -s, -x, -o (watches), et remplacez y par -ies après une consonne (studies). Have devient has.',
+        'Hänge meistens -s an, nach -ch, -sh, -s, -x, -o kommt -es (watches), und nach Konsonant wird y zu -ies (studies). Have wird zu has.',
+        'Añade -s a la mayoría de los verbos, -es tras -ch, -sh, -s, -x, -o (watches) y cambia y por -ies tras consonante (studies). Have pasa a has.',
+        'Acrescente -s à maioria dos verbos, -es após -ch, -sh, -s, -x, -o (watches) e mude y para -ies após consoante (studies). Have passa a has.',
+        'Aggiungi -s alla maggior parte dei verbi, -es dopo -ch, -sh, -s, -x, -o (watches) e cambia y in -ies dopo consonante (studies). Have diventa has.'
       ),
       examples: [
         {
-          sentence: 'She works at a hospital.',
+          sentence: 'She works in Canada.',
           translation: line(
-            'Her workplace is a hospital.',
-            'Она работает в больнице.',
-            'Elle travaille dans un hôpital.',
-            'Sie arbeitet in einem Krankenhaus.',
-            'Ella trabaja en un hospital.',
-            'Ela trabalha num hospital.',
-            'Lei lavora in un ospedale.'
+            'Her job is in Canada.',
+            'Она работает в Канаде.',
+            'Elle travaille au Canada.',
+            'Sie arbeitet in Kanada.',
+            'Ella trabaja en Canadá.',
+            'Ela trabalha no Canadá.',
+            'Lei lavora in Canada.'
           ),
         },
         {
-          sentence: 'He watches the news at eight.',
+          sentence: 'He watches his cat.',
           translation: line(
-            'He turns on the news every evening at eight.',
-            'Он смотрит новости в восемь.',
-            'Il regarde les informations à huit heures.',
-            'Er schaut um acht die Nachrichten.',
-            'Él ve las noticias a las ocho.',
-            'Ele vê as notícias às oito.',
-            'Lui guarda il telegiornale alle otto.'
+            'He looks at his cat.',
+            'Он наблюдает за своим котом.',
+            'Il regarde son chat.',
+            'Er beobachtet seine Katze.',
+            'Él mira a su gato.',
+            'Ele observa o seu gato.',
+            'Lui guarda il suo gatto.'
           ),
         },
         {
-          sentence: 'Anna studies English after work.',
+          sentence: 'Ana studies French every day.',
           translation: line(
-            'Anna practises English when work finishes.',
-            'Анна учит английский после работы.',
-            'Anna étudie l’anglais après le travail.',
-            'Anna lernt nach der Arbeit Englisch.',
-            'Anna estudia inglés después del trabajo.',
-            'A Anna estuda inglês depois do trabalho.',
-            'Anna studia inglese dopo il lavoro.'
+            'Ana practises French daily.',
+            'Ана учит французский каждый день.',
+            'Ana étudie le français tous les jours.',
+            'Ana lernt jeden Tag Französisch.',
+            'Ana estudia francés todos los días.',
+            'A Ana estuda francês todos os dias.',
+            'Ana studia francese ogni giorno.'
           ),
         },
       ],
@@ -121,47 +124,47 @@ export default buildRichLesson({
       explanation: line(
         'Use don’t with I, you, we, they and doesn’t with he, she, it. After doesn’t, the main verb goes back to its base form (no -s).',
         'Используйте don’t с I, you, we, they и doesn’t с he, she, it. После doesn’t основной глагол возвращается в начальную форму (без -s).',
-        'Utilisez don’t avec I, you, we, they et doesn’t avec he, she, it. Après doesn’t, le verbe revient à la base verbale (sans -s).',
-        'Nutze don’t bei I, you, we, they und doesn’t bei he, she, it. Nach doesn’t steht das Verb wieder in der Grundform (ohne -s).',
+        'Utilisez don’t avec I, you, we, they et doesn’t avec he, she, it. Après doesn’t, le verbe principal revient à la base verbale (sans -s).',
+        'Nutze don’t bei I, you, we, they und doesn’t bei he, she, it. Nach doesn’t steht das Hauptverb in der Grundform (ohne -s).',
         'Usa don’t con I, you, we, they y doesn’t con he, she, it. Después de doesn’t, el verbo principal vuelve a su forma base (sin -s).',
         'Use don’t com I, you, we, they e doesn’t com he, she, it. Depois de doesn’t, o verbo principal volta à forma base (sem -s).',
-        'Usa don’t con I, you, we, they e doesn’t con he, she, it. Dopo doesn’t il verbo torna alla forma base (senza -s).'
+        'Usa don’t con I, you, we, they e doesn’t con he, she, it. Dopo doesn’t il verbo principale torna alla forma base (senza -s).'
       ),
       examples: [
         {
-          sentence: 'I don’t eat meat.',
+          sentence: 'I don’t drink coffee at night.',
           translation: line(
-            'Meat is not in my diet.',
-            'Я не ем мясо.',
-            'Je ne mange pas de viande.',
-            'Ich esse kein Fleisch.',
-            'No como carne.',
-            'Eu não como carne.',
-            'Non mangio carne.'
+            'No coffee for me at night.',
+            'Я не пью кофе на ночь.',
+            'Je ne bois pas de café le soir.',
+            'Ich trinke nachts keinen Kaffee.',
+            'No tomo café por la noche.',
+            'Não bebo café à noite.',
+            'Non bevo caffè di notte.'
           ),
         },
         {
-          sentence: 'He doesn’t drive to work.',
+          sentence: 'He doesn’t like cold tea.',
           translation: line(
-            'He takes another way to work, not a car.',
-            'Он не ездит на работу на машине.',
-            'Il ne va pas au travail en voiture.',
-            'Er fährt nicht mit dem Auto zur Arbeit.',
-            'Él no va al trabajo en coche.',
-            'Ele não vai de carro para o trabalho.',
-            'Lui non va al lavoro in auto.'
+            'Cold tea is not for him.',
+            'Он не любит холодный чай.',
+            'Il n’aime pas le thé froid.',
+            'Er mag keinen kalten Tee.',
+            'A él no le gusta el té frío.',
+            'Ele não gosta de chá frio.',
+            'A lui non piace il tè freddo.'
           ),
         },
         {
-          sentence: 'My sister doesn’t like loud music.',
+          sentence: 'She doesn’t cook every day.',
           translation: line(
-            'Loud music bothers my sister.',
-            'Моя сестра не любит громкую музыку.',
-            'Ma sœur n’aime pas la musique forte.',
-            'Meine Schwester mag keine laute Musik.',
-            'A mi hermana no le gusta la música alta.',
-            'A minha irmã não gosta de música alta.',
-            'A mia sorella non piace la musica alta.'
+            'She cooks only on some days.',
+            'Она не готовит каждый день.',
+            'Elle ne cuisine pas tous les jours.',
+            'Sie kocht nicht jeden Tag.',
+            'Ella no cocina todos los días.',
+            'Ela não cozinha todos os dias.',
+            'Lei non cucina ogni giorno.'
           ),
         },
       ],
@@ -169,15 +172,15 @@ export default buildRichLesson({
   ],
   contrasts: [
     {
-      first: 'She works in London.',
-      second: 'She work in London.',
+      first: 'She works in France.',
+      second: 'She work in France.',
       wrong: 'second',
       note: line(
         'Always add -s to the verb with he, she or it in positive statements.',
         'В утвердительных предложениях с he, she и it всегда добавляйте -s.',
         'Ajoutez toujours -s au verbe avec he, she ou it à la forme affirmative.',
         'Hänge bei he, she oder it im positiven Satz immer ein -s an das Verb.',
-        'Añade siempre -s al verbo con he, she o it en oraciones afirmativas.',
+        'Añade siempre -s al verbo con he, she o it en frases afirmativas.',
         'Acrescente sempre -s ao verbo com he, she ou it em frases afirmativas.',
         'Aggiungi sempre -s al verbo con he, she o it nelle frasi affermative.'
       ),
@@ -197,24 +200,24 @@ export default buildRichLesson({
       ),
     },
     {
-      first: 'Tom doesn’t live here.',
-      second: 'Tom don’t live here.',
+      first: 'Sam doesn’t live here.',
+      second: 'Sam don’t live here.',
       wrong: 'second',
       note: line(
-        'Tom = he, so use doesn’t (never don’t) for one person or thing.',
-        'Tom = he, поэтому с одним человеком или предметом используйте doesn’t, а не don’t.',
-        'Tom = he : utilisez donc doesn’t (et non don’t) pour une seule personne ou chose.',
-        'Tom = he, deshalb brauchst du doesn’t statt don’t bei einer einzelnen Person oder Sache.',
-        'Tom = he, así que usa doesn’t (nunca don’t) para una sola persona o cosa.',
-        'Tom = he, por isso use doesn’t (nunca don’t) para uma só pessoa ou coisa.',
-        'Tom = he, quindi usa doesn’t (non don’t) per una sola persona o cosa.'
+        'Sam = he, so use doesn’t (never don’t) for one person or thing.',
+        'Sam = he, поэтому с одним человеком или предметом используйте doesn’t, а не don’t.',
+        'Sam = he : utilisez donc doesn’t (et non don’t) pour une seule personne ou chose.',
+        'Sam = he, deshalb brauchst du doesn’t statt don’t bei einer einzelnen Person oder Sache.',
+        'Sam = he, así que usa doesn’t (nunca don’t) para una sola persona o cosa.',
+        'Sam = he, por isso use doesn’t (nunca don’t) para uma só pessoa ou coisa.',
+        'Sam = he, quindi usa doesn’t (non don’t) per una sola persona o cosa.'
       ),
     },
   ],
   words: [
     {
       word: 'work',
-      example: 'My brother works in a bank.',
+      example: 'She works at home.',
       meaning: line(
         'do a job',
         'работать',
@@ -227,7 +230,7 @@ export default buildRichLesson({
     },
     {
       word: 'live',
-      example: 'We live in a small flat.',
+      example: 'We live in a big city.',
       meaning: line(
         'have your home in a place',
         'жить',
@@ -240,59 +243,35 @@ export default buildRichLesson({
     },
     {
       word: 'study',
-      example: 'She studies Spanish at university.',
+      example: 'Ana studies French every day.',
       meaning: line(
         'learn a subject',
         'учиться, изучать',
         'étudier',
-        'lernen, studieren',
+        'lernen',
         'estudiar',
         'estudar',
         'studiare'
       ),
     },
     {
-      word: 'speak',
-      example: 'Leo speaks two languages.',
-      meaning: line(
-        'talk in a language',
-        'говорить (на языке)',
-        'parler (une langue)',
-        'sprechen',
-        'hablar',
-        'falar',
-        'parlare'
-      ),
+      word: 'read',
+      example: 'He reads a short story.',
+      meaning: line('look at written words', 'читать', 'lire', 'lesen', 'leer', 'ler', 'leggere'),
     },
     {
-      word: 'drive',
-      example: 'He drives to the station.',
-      meaning: line(
-        'operate a car',
-        'водить машину',
-        'conduire',
-        'Auto fahren',
-        'conducir',
-        'conduzir',
-        'guidare'
-      ),
+      word: 'drink',
+      example: 'I drink hot tea.',
+      meaning: line('take in a liquid', 'пить', 'boire', 'trinken', 'beber', 'beber', 'bere'),
     },
     {
-      word: 'watch',
-      example: 'She watches films on Friday.',
-      meaning: line(
-        'look at a screen or show',
-        'смотреть (фильм, ТВ)',
-        'regarder (un film, la télé)',
-        'anschauen',
-        'ver (una película)',
-        'ver (filmes, TV)',
-        'guardare'
-      ),
+      word: 'eat',
+      example: 'They eat good food.',
+      meaning: line('have food', 'есть', 'manger', 'essen', 'comer', 'comer', 'mangiare'),
     },
     {
       word: 'cook',
-      example: 'My dad cooks dinner for us.',
+      example: 'Sam cooks at home.',
       meaning: line(
         'prepare hot food',
         'готовить еду',
@@ -304,89 +283,105 @@ export default buildRichLesson({
       ),
     },
     {
-      word: 'teach',
-      example: 'Claire teaches music at school.',
+      word: 'watch',
+      example: 'She watches the cat.',
       meaning: line(
-        'help students learn',
-        'преподавать',
-        'enseigner',
-        'unterrichten',
-        'enseñar',
-        'ensinar',
-        'insegnare'
+        'look at closely',
+        'смотреть / наблюдать',
+        'regarder',
+        'anschauen',
+        'mirar / ver',
+        'ver / observar',
+        'guardare'
       ),
     },
     {
-      word: 'drink',
-      example: 'I don’t drink coffee at night.',
-      meaning: line('take in a liquid', 'пить', 'boire', 'trinken', 'beber', 'beber', 'bere'),
+      word: 'like',
+      example: 'I like this music.',
+      meaning: line(
+        'enjoy something',
+        'любить, нравиться',
+        'aimer',
+        'mögen',
+        'gustar',
+        'gostar',
+        'piacere'
+      ),
     },
     {
-      word: 'read',
-      example: 'He reads the paper on the train.',
-      meaning: line('look at written words', 'читать', 'lire', 'lesen', 'leer', 'ler', 'leggere'),
+      word: 'every day',
+      example: 'We read every day.',
+      meaning: line(
+        'on all days',
+        'каждый день',
+        'tous les jours',
+        'jeden Tag',
+        'todos los días',
+        'todos os dias',
+        'ogni giorno'
+      ),
     },
   ],
   phrases: [
     {
       title: 'Habits and facts',
       phrases: [
-        'I live near the centre.',
-        'She works from home on Fridays.',
-        'The shop opens at nine.',
-        'He goes to work by bus.',
+        'I live in Spain.',
+        'She works at home.',
+        'He studies every morning.',
+        'We cook good food at home.',
       ],
     },
     {
       title: 'Saying what you don’t do',
       phrases: [
-        'I don’t drink milk.',
-        'We don’t have a car.',
-        'She doesn’t eat sugar.',
-        'It doesn’t rain much here.',
+        'I don’t drink coffee at night.',
+        'We don’t live in a big city.',
+        'She doesn’t like cold tea.',
+        'He doesn’t cook every day.',
       ],
     },
   ],
   dialogues: [
     {
-      title: 'A new colleague',
+      title: 'Home and work',
       distractors: ['work', 'doesn’t'],
       turns: [
         line(
-          'Hi! This is Marta. She [works] in our Madrid office.',
-          'Привет! Это Марта. Она работает в нашем офисе в Мадриде.',
-          'Salut ! Voici Marta. Elle travaille dans notre bureau de Madrid.',
-          'Hallo! Das ist Marta. Sie arbeitet in unserem Büro in Madrid.',
-          '¡Hola! Esta es Marta. Trabaja en nuestra oficina de Madrid.',
-          'Olá! Esta é a Marta. Ela trabalha no nosso escritório de Madrid.',
-          'Ciao! Questa è Marta. Lavora nel nostro ufficio di Madrid.'
+          'Hi, Ana! Where is Sam?',
+          'Привет, Ана! Где Сэм?',
+          'Salut, Ana ! Où est Sam ?',
+          'Hi, Ana! Wo ist Sam?',
+          '¡Hola, Ana! ¿Dónde está Sam?',
+          'Olá, Ana! Onde está o Sam?',
+          'Ciao, Ana! Dov’è Sam?'
         ),
         line(
-          'Nice to meet you, Marta. Do you live in Madrid?',
-          'Приятно познакомиться, Марта. Вы живёте в Мадриде?',
-          'Ravie de vous rencontrer, Marta. Vous habitez à Madrid ?',
-          'Schön, dich kennenzulernen, Marta. Wohnst du in Madrid?',
-          'Encantado, Marta. ¿Vives en Madrid?',
-          'Muito prazer, Marta. Vive em Madrid?',
-          'Piacere, Marta. Abiti a Madrid?'
+          'He [works] at home today.',
+          'Сегодня он работает дома.',
+          'Il travaille à la maison aujourd’hui.',
+          'Er arbeitet heute zu Hause.',
+          'Hoy trabaja en casa.',
+          'Hoje ele trabalha em casa.',
+          'Oggi lavora da casa.'
         ),
         line(
-          'Yes, I [live] near the station, so I walk to work.',
-          'Да, я живу рядом со станцией, поэтому хожу на работу пешком.',
-          'Oui, j’habite près de la gare, donc je vais au travail à pied.',
-          'Ja, ich wohne nahe am Bahnhof, also gehe ich zu Fuß zur Arbeit.',
-          'Sí, vivo cerca de la estación, así que voy andando al trabajo.',
-          'Sim, vivo perto da estação, por isso vou a pé para o trabalho.',
-          'Sì, abito vicino alla stazione, quindi vado al lavoro a piedi.'
+          'Do you work at home, too?',
+          'Ты тоже работаешь дома?',
+          'Travailles-tu à la maison aussi ?',
+          'Arbeitest du auch zu Hause?',
+          '¿Tú también trabajas en casa?',
+          'Também trabalhas em casa?',
+          'Lavori da casa anche tu?'
         ),
         line(
-          'That’s lucky! My brother drives for an hour every day.',
-          'Повезло! Мой брат каждый день по часу за рулём.',
-          'Quelle chance ! Mon frère conduit une heure par jour.',
-          'Du hast es gut! Mein Bruder fährt jeden Tag eine Stunde Auto.',
-          '¡Qué suerte! Mi hermano conduce una hora cada día.',
-          'Que sorte! O meu irmão conduz uma hora todos os dias.',
-          'Che fortuna! Mio fratello guida per un’ora ogni giorno.'
+          'No, I [don’t] work at home.',
+          'Нет, я не работаю дома.',
+          'Non, je ne travaille pas à la maison.',
+          'Nein, ich arbeite nicht zu Hause.',
+          'No, no trabajo en casa.',
+          'Não, não trabalho em casa.',
+          'No, non lavoro da casa.'
         ),
       ],
     },
@@ -395,137 +390,381 @@ export default buildRichLesson({
       distractors: ['likes', 'don’t'],
       turns: [
         line(
-          'Would you like a coffee, Sam?',
-          'Хочешь кофе, Сэм?',
-          'Tu veux un café, Sam ?',
-          'Möchtest du einen Kaffee, Sam?',
-          '¿Quieres un café, Sam?',
-          'Queres um café, Sam?',
-          'Vuoi un caffè, Sam?'
+          'Do you like coffee, Sam?',
+          'Тебе нравится кофе, Сэм?',
+          'Aimes-tu le café, Sam ?',
+          'Magst du Kaffee, Sam?',
+          '¿Te gusta el café, Sam?',
+          'Gostas de café, Sam?',
+          'Ti piace il caffè, Sam?'
         ),
         line(
-          'No, thanks. I [don’t] drink coffee after lunch.',
-          'Нет, спасибо. Я не пью кофе после обеда.',
-          'Non, merci. Je ne bois pas de café après le déjeuner.',
-          'Nein, danke. Ich trinke nach dem Mittagessen keinen Kaffee.',
-          'No, gracias. No tomo café después de comer.',
-          'Não, obrigado. Não bebo café depois do almoço.',
-          'No, grazie. Non bevo caffè dopo pranzo.'
+          'No, I [don’t] drink coffee at night.',
+          'Нет, я не пью кофе на ночь.',
+          'Non, je ne bois pas de café le soir.',
+          'Nein, ich trinke nachts keinen Kaffee.',
+          'No, no tomo café por la noche.',
+          'Não, não bebo café à noite.',
+          'No, non bevo caffè di notte.'
         ),
         line(
-          'What about Emma? She [doesn’t] like tea, right?',
-          'А Эмма? Она не любит чай, верно?',
-          'Et Emma ? Elle n’aime pas le thé, c’est ça ?',
-          'Und Emma? Sie mag keinen Tee, oder?',
-          '¿Y Emma? A ella no le gusta el té, ¿verdad?',
-          'E a Emma? Ela não gosta de chá, certo?',
-          'E Emma? A lei non piace il tè, vero?'
+          'And Ana? She [doesn’t] like tea.',
+          'А Ана? Она не любит чай.',
+          'Et Ana ? Elle n’aime pas le thé.',
+          'Und Ana? Sie mag keinen Tee.',
+          '¿Y Ana? A ella no le gusta el té.',
+          'E a Ana? Ela não gosta de chá.',
+          'E Ana? A lei non piace il tè.'
         ),
         line(
-          'Right. She drinks green tea in the evening, though.',
-          'Верно. Правда, вечером она пьёт зелёный чай.',
-          'C’est ça. Mais le soir, elle boit du thé vert.',
-          'Genau. Aber abends trinkt sie grünen Tee.',
-          'Exacto. Pero por la noche toma té verde.',
-          'Certo. Mas à noite bebe chá verde.',
-          'Esatto. Però la sera beve tè verde.'
-        ),
-      ],
-    },
-    {
-      title: 'Evening habits',
-      distractors: ['study', 'watch'],
-      turns: [
-        line(
-          'What does your flatmate do in the evening?',
-          'Что твой сосед по квартире делает вечером?',
-          'Que fait ton colocataire le soir ?',
-          'Was macht dein Mitbewohner abends?',
-          '¿Qué hace tu compañero de piso por la tarde?',
-          'O que faz o teu colega de casa à noite?',
-          'Cosa fa il tuo coinquilino la sera?'
-        ),
-        line(
-          'He [cooks] dinner and then he [watches] a series.',
-          'Он готовит ужин, а потом смотрит сериал.',
-          'Il prépare le dîner, puis il regarde une série.',
-          'Er kocht das Abendessen und schaut dann eine Serie.',
-          'Cocina la cena y luego ve una serie.',
-          'Ele faz o jantar e depois vê uma série.',
-          'Cucina la cena e poi guarda una serie.'
-        ),
-        line(
-          'Does he study English too?',
-          'Он тоже учит английский?',
-          'Il étudie l’anglais aussi ?',
-          'Lernt er auch Englisch?',
-          '¿Él también estudia inglés?',
-          'Ele também estuda inglês?',
-          'Studia anche inglese?'
-        ),
-        line(
-          'Yes, he studies for twenty minutes before bed.',
-          'Да, он занимается по двадцать минут перед сном.',
-          'Oui, il révise vingt minutes avant de dormir.',
-          'Ja, er lernt zwanzig Minuten vor dem Schlafengehen.',
-          'Sí, estudia veinte minutos antes de dormir.',
-          'Sim, estuda vinte minutos antes de dormir.',
-          'Sì, studia per venti minuti prima di dormire.'
+          'She drinks hot coffee every morning.',
+          'Она пьёт горячий кофе каждое утро.',
+          'Elle boit du café chaud chaque matin.',
+          'Sie trinkt jeden Morgen heißen Kaffee.',
+          'Ella toma café caliente todas las mañanas.',
+          'Ela bebe café quente todas as manhãs.',
+          'Beve caffè caldo ogni mattina.'
         ),
       ],
     },
     {
-      title: 'At the bookshop',
-      distractors: ['open', 'speaks'],
+      title: 'Living in Spain',
+      distractors: ['live', 'doesn’t'],
       turns: [
         line(
-          'Excuse me, what time does the bookshop close?',
-          'Извините, во сколько закрывается книжный магазин?',
-          'Excusez-moi, à quelle heure ferme la librairie ?',
-          'Entschuldigung, wann schließt die Buchhandlung?',
-          'Disculpe, ¿a qué hora cierra la librería?',
-          'Desculpe, a que horas fecha a livraria?',
-          'Scusi, a che ora chiude la libreria?'
+          'Where does your sister live?',
+          'Где живёт твоя сестра?',
+          'Où habite ta sœur ?',
+          'Wo wohnt deine Schwester?',
+          '¿Dónde vive tu hermana?',
+          'Onde vive a tua irmã?',
+          'Dove abita tua sorella?'
         ),
         line(
-          'It [closes] at seven from Monday to Friday.',
-          'Он закрывается в семь с понедельника по пятницу.',
-          'Elle ferme à sept heures du lundi au vendredi.',
-          'Sie schließt montags bis freitags um sieben.',
-          'Cierra a las siete de lunes a viernes.',
-          'Fecha às sete de segunda a sexta.',
-          'Chiude alle sette dal lunedì al venerdì.'
+          'She [lives] in Spain, in a big city.',
+          'Она живёт в Испании, в большом городе.',
+          'Elle habite en Espagne, dans une grande ville.',
+          'Sie wohnt in Spanien, in einer großen Stadt.',
+          'Vive en España, en una ciudad grande.',
+          'Vive em Espanha, numa cidade grande.',
+          'Abita in Spagna, in una grande città.'
         ),
         line(
-          'And on Sunday?',
-          'А в воскресенье?',
-          'Et le dimanche ?',
-          'Und am Sonntag?',
-          '¿Y el domingo?',
-          'E ao domingo?',
-          'E la domenica?'
+          'Does she like it there?',
+          'Ей там нравится?',
+          'Elle aime cet endroit ?',
+          'Gefällt es ihr dort?',
+          '¿Le gusta vivir allí?',
+          'Ela gosta de viver lá?',
+          'Le piace lì?'
         ),
         line(
-          'It [doesn’t] open on Sundays.',
-          'По воскресеньям он не открывается.',
-          'Elle n’ouvre pas le dimanche.',
-          'Sonntags öffnet sie nicht.',
-          'Los domingos no abre.',
-          'Aos domingos não abre.',
-          'La domenica non apre.'
+          'Yes, she [likes] the food and the city!',
+          'Да, ей нравятся еда и город!',
+          'Oui, elle aime la nourriture et la ville !',
+          'Ja, sie mag das Essen und die Stadt!',
+          '¡Sí, le gustan la comida y la ciudad!',
+          'Sim, ela gosta da comida e da cidade!',
+          'Sì, le piacciono il cibo e la città!'
+        ),
+      ],
+    },
+    {
+      title: 'Reading every day',
+      distractors: ['read', 'watches'],
+      turns: [
+        line(
+          'What is in your bag, Sam?',
+          'Что в твоей сумке, Сэм?',
+          'Qu’y a-t-il dans ton sac, Sam ?',
+          'Was ist in deiner Tasche, Sam?',
+          '¿Qué hay en tu bolso, Sam?',
+          'O que está na tua mala, Sam?',
+          'Cosa c’è nella tua borsa, Sam?'
+        ),
+        line(
+          'A new book! I [read] every night.',
+          'Новая книга! Я читаю каждый вечер.',
+          'Un nouveau livre ! Je lis tous les soirs.',
+          'Ein neues Buch! Ich lese jeden Abend.',
+          '¡Un libro nuevo! Leo todas las noches.',
+          'Um livro novo! Leio todas as noites.',
+          'Un libro nuovo! Leggo ogni sera.'
+        ),
+        line(
+          'Does Ana read at night?',
+          'Ана читает по вечерам?',
+          'Ana lit-elle le soir ?',
+          'Liest Ana abends?',
+          '¿Ana lee por la noche?',
+          'A Ana lê à noite?',
+          'Ana legge la sera?'
+        ),
+        line(
+          'Yes, she [reads] a short story every night.',
+          'Да, она читает короткий рассказ каждый вечер.',
+          'Oui, elle lit une histoire courte tous les soirs.',
+          'Ja, sie liest jeden Abend eine kurze Geschichte.',
+          'Sí, lee una historia corta cada noche.',
+          'Sim, lê uma história curta todas as noites.',
+          'Sì, legge una storia breve ogni sera.'
+        ),
+      ],
+    },
+    {
+      title: 'Studying languages',
+      distractors: ['study', 'don’t'],
+      turns: [
+        line(
+          'Do you study French, Ana?',
+          'Ты учишь французский, Ана?',
+          'Étudies-tu le français, Ana ?',
+          'Lernst du Französisch, Ana?',
+          '¿Estudias francés, Ana?',
+          'Estudas francês, Ana?',
+          'Studi francese, Ana?'
+        ),
+        line(
+          'Yes, I [study] French every day.',
+          'Да, я учу французский каждый день.',
+          'Oui, j’étudie le français tous les jours.',
+          'Ja, ich lerne jeden Tag Französisch.',
+          'Sí, estudio francés todos los días.',
+          'Sim, estudo francês todos os dias.',
+          'Sì, studio francese ogni giorno.'
+        ),
+        line('And Sam?', 'А Сэм?', 'Et Sam ?', 'Und Sam?', '¿Y Sam?', 'E o Sam?', 'E Sam?'),
+        line(
+          'He [studies] Spanish and Italian.',
+          'Он учит испанский и итальянский.',
+          'Il étudie l’espagnol et l’italien.',
+          'Er lernt Spanisch und Italienisch.',
+          'Él estudia español e italiano.',
+          'Ele estuda espanhol e italiano.',
+          'Lui studia spagnolo e italiano.'
+        ),
+      ],
+    },
+    {
+      title: 'Cooking at home',
+      distractors: ['cook', 'don’t'],
+      turns: [
+        line(
+          'I am hungry, Sam!',
+          'Я голодна, Сэм!',
+          'J’ai faim, Sam !',
+          'Ich habe Hunger, Sam!',
+          '¡Tengo hambre, Sam!',
+          'Estou com fome, Sam!',
+          'Ho fame, Sam!'
+        ),
+        line(
+          'My sister [cooks] good food at home.',
+          'Моя сестра вкусно готовит дома.',
+          'Ma sœur cuisine de bons plats à la maison.',
+          'Meine Schwester kocht zu Hause gut.',
+          'Mi hermana cocina buena comida en casa.',
+          'A minha irmã cozinha boa comida em casa.',
+          'Mia sorella cucina buon cibo a casa.'
+        ),
+        line(
+          'Does she cook every day?',
+          'Она готовит каждый день?',
+          'Cuisine-t-elle tous les jours ?',
+          'Kocht sie jeden Tag?',
+          '¿Cocina todos los días?',
+          'Ela cozinha todos os dias?',
+          'Cucina ogni giorno?'
+        ),
+        line(
+          'No, she [doesn’t] cook every day.',
+          'Нет, она не готовит каждый день.',
+          'Non, elle ne cuisine pas tous les jours.',
+          'Nein, sie kocht nicht jeden Tag.',
+          'No, no cocina todos los días.',
+          'Não, ela não cozinha todos os dias.',
+          'No, non cucina ogni giorno.'
+        ),
+      ],
+    },
+    {
+      title: 'Good music',
+      distractors: ['like', 'doesn’t'],
+      turns: [
+        line(
+          'Listen! Do you [like] this music?',
+          'Послушай! Тебе нравится эта музыка?',
+          'Écoute ! Aimes-tu cette musique ?',
+          'Hör zu! Magst du diese Musik?',
+          '¡Escucha! ¿Te gusta esta música?',
+          'Ouve! Gostas desta música?',
+          'Ascolta! Ti piace questa musica?'
+        ),
+        line(
+          'Yes, I like Brazilian music!',
+          'Да, мне нравится бразильская музыка!',
+          'Oui, j’aime la musique brésilienne !',
+          'Ja, ich mag brasilianische Musik!',
+          '¡Sí, me gusta la música brasileña!',
+          'Sim, gosto de música brasileira!',
+          'Sì, mi piace la musica brasiliana!'
+        ),
+        line(
+          'Does your sister like it?',
+          'Твоей сестре она нравится?',
+          'Ta sœur aime cette musique ?',
+          'Gefällt sie deiner Schwester?',
+          '¿A tu hermana le gusta?',
+          'A tua irmã gosta?',
+          'A tua sorella piace?'
+        ),
+        line(
+          'Yes, she [likes] it, too!',
+          'Да, ей тоже нравится!',
+          'Oui, elle l’aime aussi !',
+          'Ja, sie mag sie auch!',
+          '¡Sí, a ella también le gusta!',
+          'Sim, ela também gosta!',
+          'Sì, piace anche a lei!'
+        ),
+      ],
+    },
+    {
+      title: 'Our cat',
+      distractors: ['watch', 'eat'],
+      turns: [
+        line(
+          'Look at our cat!',
+          'Посмотри на нашего кота!',
+          'Regarde notre chat !',
+          'Schau dir unsere Katze an!',
+          '¡Mira a nuestro gato!',
+          'Olha para o nosso gato!',
+          'Guarda il nostro gatto!'
+        ),
+        line(
+          'It [watches] the red ball every morning.',
+          'Он смотрит на красный мяч каждое утро.',
+          'Il regarde le ballon rouge chaque matin.',
+          'Sie beobachtet jeden Morgen den roten Ball.',
+          'Mira la pelota roja todas las mañanas.',
+          'Ele observa a bola vermelha todas as manhãs.',
+          'Guarda la palla rossa ogni mattina.'
+        ),
+        line(
+          'Is it hungry today?',
+          'Он сегодня голодный?',
+          'A-t-il faim aujourd’hui ?',
+          'Hat sie heute Hunger?',
+          '¿Tiene hambre hoy?',
+          'Tem fome hoje?',
+          'Ha fame oggi?'
+        ),
+        line(
+          'Yes, it [eats] in the morning and at night.',
+          'Да, он ест утром и вечером.',
+          'Oui, il mange le matin et le soir.',
+          'Ja, sie frisst morgens und abends.',
+          'Sí, come por la mañana y por la noche.',
+          'Sim, come de manhã e à noite.',
+          'Sì, mangia la mattina e la sera.'
+        ),
+      ],
+    },
+    {
+      title: 'Cold water',
+      distractors: ['drinks', 'eats'],
+      turns: [
+        line(
+          'I am hot and thirsty!',
+          'Мне жарко и хочется пить!',
+          'J’ai chaud et soif !',
+          'Mir ist heiß und ich bin durstig!',
+          '¡Tengo calor y sed!',
+          'Estou com calor e com sede!',
+          'Ho caldo e sete!'
+        ),
+        line(
+          'I [drink] cold water every day.',
+          'Я пью холодную воду каждый день.',
+          'Je bois de l’eau fraîche tous les jours.',
+          'Ich trinke jeden Tag kaltes Wasser.',
+          'Bebo agua fría todos los días.',
+          'Bebo água fria todos os dias.',
+          'Bevo acqua fredda ogni giorno.'
+        ),
+        line(
+          'Does Sam drink tea when it is hot?',
+          'Сэм пьёт чай, когда жарко?',
+          'Sam boit-il du thé quand il fait chaud ?',
+          'Trinkt Sam Tee, wenn es heiß ist?',
+          '¿Sam bebe té cuando hace calor?',
+          'O Sam bebe chá quando está calor?',
+          'Sam beve il tè quando fa caldo?'
+        ),
+        line(
+          'No, he [drinks] cold water, too!',
+          'Нет, он тоже пьёт холодную воду!',
+          'Non, il boit de l’eau fraîche aussi !',
+          'Nein, er trinkt auch kaltes Wasser!',
+          '¡No, él también bebe agua fría!',
+          'Não, ele também bebe água fria!',
+          'No, beve acqua fredda anche lui!'
+        ),
+      ],
+    },
+    {
+      title: 'Eating together',
+      distractors: ['cook', 'doesn’t'],
+      turns: [
+        line(
+          'Do you [eat] at home every day?',
+          'Вы едите дома каждый день?',
+          'Mangez-vous à la maison tous les jours ?',
+          'Esst ihr jeden Tag zu Hause?',
+          '¿Coméis en casa todos los días?',
+          'Comem em casa todos os dias?',
+          'Mangiate a casa ogni giorno?'
+        ),
+        line(
+          'Yes, we cook and eat in our house.',
+          'Да, мы готовим и едим у себя дома.',
+          'Oui, nous cuisinons et mangeons chez nous.',
+          'Ja, wir kochen und essen in unserem Haus.',
+          'Sí, cocinamos y comemos en nuestra casa.',
+          'Sim, cozinhamos e comemos em nossa casa.',
+          'Sì, cuciniamo e mangiamo a casa nostra.'
+        ),
+        line(
+          'Do they live in our city?',
+          'Они живут в нашем городе?',
+          'Habitent-ils dans notre ville ?',
+          'Wohnen sie in unserer Stadt?',
+          '¿Viven en nuestra ciudad?',
+          'Eles vivem na nossa cidade?',
+          'Abitano nella nostra città?'
+        ),
+        line(
+          'No, they [don’t] live here. They live in Italy.',
+          'Нет, они здесь не живут. Они живут в Италии.',
+          'Non, ils n’habitent pas ici. Ils habitent en Italie.',
+          'Nein, sie wohnen nicht hier. Sie wohnen in Italien.',
+          'No, no viven aquí. Viven en Italia.',
+          'Não, não vivem aqui. Vivem em Itália.',
+          'No, non abitano qui. Abitano in Italia.'
         ),
       ],
     },
   ],
   choiceExercise: [
     {
-      prompt: 'My sister ___ in a hospital.',
-      options: ['work', 'works', 'working'],
+      prompt: 'My sister ___ in Canada.',
+      options: ['work', 'works', 'don’t work'],
       answerIndex: 1,
-      completed: 'My sister works in a hospital.',
+      completed: 'My sister works in Canada.',
       explanation: line(
         'My sister = she, so add -s to the verb: works.',
-        'My sister = she, поэтому к глаголу добавляем -s: works.',
+        'My sister = she, поэтому к глаголу добавляется -s: works.',
         'My sister = she : on ajoute -s au verbe (works).',
         'My sister = she, daher bekommt das Verb ein -s: works.',
         'My sister = she, así que añadimos -s al verbo: works.',
@@ -534,58 +773,43 @@ export default buildRichLesson({
       ),
     },
     {
-      prompt: 'We ___ coffee in the evening.',
+      prompt: 'We ___ coffee at night.',
       options: ['doesn’t drink', 'don’t drink', 'not drink'],
       answerIndex: 1,
-      completed: 'We don’t drink coffee in the evening.',
+      completed: 'We don’t drink coffee at night.',
       explanation: line(
         'With we, form the negative with don’t + base verb.',
-        'С местоимением we отрицание строится через don’t + начальная форма глагола.',
+        'С we отрицание строится через don’t + начальная форма глагола.',
         'Avec we, la négation se forme avec don’t + base verbale.',
         'Bei we bildet man die Verneinung mit don’t + Grundform.',
         'Con we, la negativa se forma con don’t + forma base del verbo.',
-        'Com we, a negativa forma-se com don’t + verbo na forma base.',
-        'Con we la forma negativa si costruisce con don’t + forma base.'
+        'Com we, a negativa forma-se com don’t + forma base do verbo.',
+        'Con we la negativa si forma con don’t + forma base.'
       ),
     },
     {
-      prompt: 'Leo ___ French and Spanish.',
-      options: ['speak', 'speaks', 'speaking'],
+      prompt: 'Ana ___ French every day.',
+      options: ['study', 'studies', 'don’t study'],
       answerIndex: 1,
-      completed: 'Leo speaks French and Spanish.',
-      explanation: line(
-        'Leo = he, so the verb takes -s: speaks.',
-        'Leo = he, поэтому глагол получает -s: speaks.',
-        'Leo = he : le verbe prend donc -s (speaks).',
-        'Leo = he, also bekommt das Verb ein -s: speaks.',
-        'Leo = he, así que el verbo lleva -s: speaks.',
-        'Leo = he, por isso o verbo leva -s: speaks.',
-        'Leo = he, quindi il verbo prende la -s: speaks.'
-      ),
-    },
-    {
-      prompt: 'She ___ English every evening.',
-      options: ['studys', 'studies', 'study'],
-      answerIndex: 1,
-      completed: 'She studies English every evening.',
+      completed: 'Ana studies French every day.',
       explanation: line(
         'When a verb ends in consonant + y (study), change -y to -ies with he/she/it.',
-        'Если глагол оканчивается на согласную + y (study), с he/she/it -y меняется на -ies.',
-        'Quand un verbe finit par consonne + y (study), le -y devient -ies avec he/she/it.',
-        'Endet ein Verb auf Konsonant + y (study), wird -y bei he/she/it zu -ies.',
-        'Si un verbo termina en consonante + y (study), la -y cambia a -ies con he/she/it.',
-        'Quando um verbo termina em consoante + y (study), o -y muda para -ies com he/she/it.',
-        'Quando un verbo finisce in consonante + y (study), la -y diventa -ies con he/she/it.'
+        'Если глагол оканчивается на согласную + y (study), с he/she/it буква y меняется на -ies.',
+        'Quand un verbe finit par consonne + y (study), le y devient -ies avec he/she/it.',
+        'Endet ein Verb auf Konsonant + y (study), wird y bei he/she/it zu -ies.',
+        'Si un verbo termina en consonante + y (study), la y cambia a -ies con he/she/it.',
+        'Quando um verbo termina em consoante + y (study), o y muda para -ies com he/she/it.',
+        'Quando un verbo finisce in consonante + y (study), la y diventa -ies con he/she/it.'
       ),
     },
     {
-      prompt: 'Tom ___ a car, so he takes the bus.',
+      prompt: 'Sam ___ a car.',
       options: ['doesn’t have', 'doesn’t has', 'don’t have'],
       answerIndex: 0,
-      completed: 'Tom doesn’t have a car, so he takes the bus.',
+      completed: 'Sam doesn’t have a car.',
       explanation: line(
         'Use doesn’t with he/she/it, followed by the base form have.',
-        'С he/she/it используйте doesn’t, а затем начальную форму have.',
+        'С he/she/it используйте doesn’t и начальную форму have.',
         'Utilisez doesn’t avec he/she/it, suivi de la base verbale have.',
         'Nutze doesn’t bei he/she/it und danach die Grundform have.',
         'Usa doesn’t con he/she/it, seguido de la forma base have.',
@@ -594,100 +818,115 @@ export default buildRichLesson({
       ),
     },
     {
-      prompt: 'My father ___ football on Sunday afternoons.',
-      options: ['watch', 'watchs', 'watches'],
-      answerIndex: 2,
-      completed: 'My father watches football on Sunday afternoons.',
+      prompt: 'Our cat ___ the red ball every morning.',
+      options: ['watch', 'watches', 'don’t watch'],
+      answerIndex: 1,
+      completed: 'Our cat watches the red ball every morning.',
       explanation: line(
         'Verbs ending in -ch add -es with he/she/it: watches.',
         'К глаголам на -ch с he/she/it добавляется -es: watches.',
-        'Les verbes terminés par -ch prennent -es avec he/she/it : watches.',
+        'Les verbes en -ch prennent -es avec he/she/it : watches.',
         'Verben auf -ch erhalten bei he/she/it die Endung -es: watches.',
         'Los verbos terminados en -ch añaden -es con he/she/it: watches.',
         'Os verbos terminados em -ch recebem -es com he/she/it: watches.',
-        'I verbi che terminano in -ch aggiungono -es con he/she/it: watches.'
+        'I verbi in -ch aggiungono -es con he/she/it: watches.'
+      ),
+    },
+    {
+      prompt: 'He ___ hot tea every morning.',
+      options: ['drink', 'drinks', 'don’t drink'],
+      answerIndex: 1,
+      completed: 'He drinks hot tea every morning.',
+      explanation: line(
+        'With he, add -s to the verb: drinks.',
+        'С he к глаголу добавляется -s: drinks.',
+        'Avec he, ajoutez -s au verbe : drinks.',
+        'Bei he hängst du -s an das Verb: drinks.',
+        'Con he, añade -s al verbo: drinks.',
+        'Com he, acrescente -s ao verbo: drinks.',
+        'Con he aggiungi -s al verbo: drinks.'
       ),
     },
   ],
   sentenceExercise: [
     {
       translation: line(
-        'Say where her workplace is (she / work / in a bank).',
-        'Она работает в банке.',
-        'Elle travaille dans une banque.',
-        'Sie arbeitet in einer Bank.',
-        'Ella trabaja en un banco.',
-        'Ela trabalha num banco.',
-        'Lei lavora in una banca.'
+        'Say her job is in France (she / work / in France).',
+        'Она работает во Франции.',
+        'Elle travaille en France.',
+        'Sie arbeitet in Frankreich.',
+        'Ella trabaja en Francia.',
+        'Ela trabalha em França.',
+        'Lei lavora in Francia.'
       ),
-      tokens: ['She', 'works', 'in', 'a', 'bank.'],
-      sentence: 'She works in a bank.',
+      tokens: ['She', 'works', 'in', 'France.'],
+      sentence: 'She works in France.',
       explanation: line(
-        'Subject + verb-s + place: She works in a bank.',
-        'Подлежащее + глагол с -s + место: She works in a bank.',
-        'Sujet + verbe en -s + lieu : She works in a bank.',
-        'Subjekt + Verb mit -s + Ort: She works in a bank.',
-        'Sujeto + verbo con -s + lugar: She works in a bank.',
-        'Sujeito + verbo com -s + lugar: She works in a bank.',
-        'Soggetto + verbo con -s + luogo: She works in a bank.'
+        'Subject + verb-s + place: “She works in France.”',
+        'Подлежащее + глагол с -s + место: «She works in France.»',
+        'Sujet + verbe en -s + lieu : « She works in France. »',
+        'Subjekt + Verb mit -s + Ort: „She works in France.“',
+        'Sujeto + verbo con -s + lugar: «She works in France.»',
+        'Sujeito + verbo com -s + lugar: «She works in France.»',
+        'Soggetto + verbo con -s + luogo: «She works in France.»'
       ),
     },
     {
       translation: line(
-        'Say that meat is not in your diet (I / eat / meat — negative).',
-        'Я не ем мясо.',
-        'Je ne mange pas de viande.',
-        'Ich esse kein Fleisch.',
-        'No como carne.',
-        'Eu não como carne.',
-        'Non mangio carne.'
+        'Say coffee at night is not your habit (I / drink / coffee / at night — negative).',
+        'Я не пью кофе на ночь.',
+        'Je ne bois pas de café le soir.',
+        'Ich trinke nachts keinen Kaffee.',
+        'No tomo café por la noche.',
+        'Não bebo café à noite.',
+        'Non bevo caffè di notte.'
       ),
-      tokens: ['I', 'don’t', 'eat', 'meat.'],
-      sentence: 'I don’t eat meat.',
+      tokens: ['I', 'don’t', 'drink', 'coffee', 'at', 'night.'],
+      sentence: 'I don’t drink coffee at night.',
       explanation: line(
-        'Put don’t right before the base verb: I don’t eat meat.',
-        'Ставьте don’t сразу перед основным глаголом: I don’t eat meat.',
-        'Placez don’t juste avant la base verbale : I don’t eat meat.',
-        'Setze don’t direkt vor das Verb: I don’t eat meat.',
-        'Coloca don’t justo antes de la forma base del verbo: I don’t eat meat.',
-        'Coloque don’t logo antes da forma base do verbo: I don’t eat meat.',
-        'Metti don’t subito prima della forma base del verbo: I don’t eat meat.'
+        'Put don’t right before the base verb: “I don’t drink coffee at night.”',
+        'Ставьте don’t сразу перед основным глаголом: «I don’t drink coffee at night.»',
+        'Placez don’t juste avant la base verbale : « I don’t drink coffee at night. »',
+        'Setze don’t direkt vor das Hauptverb: „I don’t drink coffee at night.“',
+        'Coloca don’t justo antes de la forma base: «I don’t drink coffee at night.»',
+        'Coloque don’t logo antes da forma base: «I don’t drink coffee at night.»',
+        'Metti don’t subito prima della forma base: «I don’t drink coffee at night.»'
       ),
     },
     {
       translation: line(
-        'Say that he does not drive to his job.',
-        'Он не ездит на работу на машине.',
-        'Il ne va pas au travail en voiture.',
-        'Er fährt nicht mit dem Auto zur Arbeit.',
-        'Él no conduce hasta el trabajo.',
-        'Ele não conduz até ao trabalho.',
-        'Lui non guida per andare al lavoro.'
+        'Say he dislikes cold tea (he / like / cold tea — negative).',
+        'Он не любит холодный чай.',
+        'Il n’aime pas le thé froid.',
+        'Er mag keinen kalten Tee.',
+        'A él no le gusta el té frío.',
+        'Ele não gosta de chá frio.',
+        'A lui non piace il tè freddo.'
       ),
-      tokens: ['He', 'doesn’t', 'drive', 'to', 'work.'],
-      sentence: 'He doesn’t drive to work.',
+      tokens: ['He', 'doesn’t', 'like', 'cold', 'tea.'],
+      sentence: 'He doesn’t like cold tea.',
       explanation: line(
-        'Use doesn’t + base verb (drive, no -s) with he.',
-        'С he используйте doesn’t + начальную форму (drive, без -s).',
-        'Avec he, utilisez doesn’t + base verbale (drive, sans -s).',
-        'Bei he steht doesn’t + Grundform (drive, ohne -s).',
-        'Con he se usa doesn’t + forma base (drive, sin -s).',
-        'Com he usa-se doesn’t + forma base (drive, sem -s).',
-        'Con he si usa doesn’t + forma base (drive, senza -s).'
+        'Use doesn’t + base verb (like, no -s) with he.',
+        'С he используйте doesn’t + начальную форму (like, без -s).',
+        'Avec he, utilisez doesn’t + base verbale (like, sans -s).',
+        'Bei he steht doesn’t + Grundform (like, ohne -s).',
+        'Con he se usa doesn’t + forma base (like, sin -s).',
+        'Com he usa-se doesn’t + forma base (like, sem -s).',
+        'Con he si usa doesn’t + forma base (like, senza -s).'
       ),
     },
     {
       translation: line(
-        'Say that they live close to the station.',
-        'Они живут рядом со станцией.',
-        'Ils habitent près de la gare.',
-        'Sie wohnen in der Nähe des Bahnhofs.',
-        'Viven cerca de la estación.',
-        'Eles vivem perto da estação.',
-        'Abitano vicino alla stazione.'
+        'Say their home is in a big city (they / live / in a big city).',
+        'Они живут в большом городе.',
+        'Ils habitent dans une grande ville.',
+        'Sie wohnen in einer großen Stadt.',
+        'Viven en una ciudad grande.',
+        'Eles vivem numa cidade grande.',
+        'Abitano in una grande città.'
       ),
-      tokens: ['They', 'live', 'near', 'the', 'station.'],
-      sentence: 'They live near the station.',
+      tokens: ['They', 'live', 'in', 'a', 'big', 'city.'],
+      sentence: 'They live in a big city.',
       explanation: line(
         'They takes the base verb live without -s.',
         'После they глагол live стоит без -s.',
@@ -700,75 +939,67 @@ export default buildRichLesson({
     },
     {
       translation: line(
-        'Say that Claire teaches music at a school.',
-        'Клэр преподаёт музыку в школе.',
-        'Claire enseigne la musique à l’école.',
-        'Claire unterrichtet Musik in der Schule.',
-        'Claire enseña música en la escuela.',
-        'A Claire ensina música na escola.',
-        'Claire insegna musica a scuola.'
+        'Say Ana practises French daily (Ana / study / French / every day).',
+        'Ана учит французский каждый день.',
+        'Ana étudie le français tous les jours.',
+        'Ana lernt jeden Tag Französisch.',
+        'Ana estudia francés todos los días.',
+        'A Ana estuda francês todos os dias.',
+        'Ana studia francese ogni giorno.'
       ),
-      tokens: ['Claire', 'teaches', 'music', 'at', 'school.'],
-      sentence: 'Claire teaches music at school.',
+      tokens: ['Ana', 'studies', 'French', 'every', 'day.'],
+      sentence: 'Ana studies French every day.',
       explanation: line(
-        'Teach ends in -ch, so add -es for Claire (she): teaches.',
-        'Глагол teach оканчивается на -ch, поэтому с Claire (she) пишем teaches.',
-        'Teach se termine par -ch, donc on écrit teaches avec Claire (she).',
-        'Teach endet auf -ch, deshalb heißt es bei Claire (she) teaches.',
-        'Teach termina en -ch, así que con Claire (she) es teaches.',
-        'Teach termina em -ch, por isso com Claire (she) fica teaches.',
-        'Teach termina in -ch, quindi con Claire (she) diventa teaches.'
+        'Study ends in consonant + y, so Ana (she) takes studies.',
+        'Study оканчивается на согласную + y, поэтому с Ana (she) пишем studies.',
+        'Study finit par consonne + y, donc on écrit studies avec Ana (she).',
+        'Study endet auf Konsonant + y, deshalb heißt es bei Ana (she) studies.',
+        'Study termina en consonante + y, así que con Ana (she) es studies.',
+        'Study termina em consoante + y, por isso com Ana (she) fica studies.',
+        'Study finisce in consonante + y, quindi con Ana (she) diventa studies.'
       ),
     },
     {
       translation: line(
-        'Say that the museum stays closed on Mondays (open — negative).',
-        'Музей не открывается по понедельникам.',
-        'Le musée n’ouvre pas le lundi.',
-        'Das Museum öffnet montags nicht.',
-        'El museo no abre los lunes.',
-        'O museu não abre às segundas.',
-        'Il museo non apre il lunedì.'
+        'Say Sam prepares food at home (Sam / cook / at home).',
+        'Сэм готовит дома.',
+        'Sam cuisine à la maison.',
+        'Sam kocht zu Hause.',
+        'Sam cocina en casa.',
+        'O Sam cozinha em casa.',
+        'Sam cucina a casa.'
       ),
-      tokens: ['The', 'museum', 'doesn’t', 'open', 'on', 'Mondays.'],
-      sentence: 'The museum doesn’t open on Mondays.',
+      tokens: ['Sam', 'cooks', 'at', 'home.'],
+      sentence: 'Sam cooks at home.',
       explanation: line(
-        'The museum = it, so use doesn’t open.',
-        'The museum = it, поэтому используется doesn’t open.',
-        'The museum = it : on emploie donc doesn’t open.',
-        'The museum = it, deshalb heißt es doesn’t open.',
-        'The museum = it, así que usamos doesn’t open.',
-        'The museum = it, por isso usamos doesn’t open.',
-        'The museum = it, quindi si usa doesn’t open.'
+        'Sam = he, so add -s to cook: “Sam cooks at home.”',
+        'Sam = he, поэтому к cook добавляем -s: «Sam cooks at home.»',
+        'Sam = he : on ajoute -s à cook (« Sam cooks at home. »).',
+        'Sam = he, daher bekommt cook ein -s: „Sam cooks at home.“',
+        'Sam = he, así que añadimos -s a cook: «Sam cooks at home.»',
+        'Sam = he, por isso acrescentamos -s a cook: «Sam cooks at home.»',
+        'Sam = he, quindi aggiungiamo -s a cook: «Sam cooks at home.»'
       ),
     },
   ],
   spotFixExercise: [
     {
-      mistake: 'She work in a small café.',
-      options: [
-        'She works in a small café.',
-        'She working in a small café.',
-        'She is work in a small café.',
-      ],
+      mistake: 'She work at home.',
+      options: ['She works at home.', 'She don’t works at home.', 'She is work at home.'],
       answerIndex: 0,
       explanation: line(
-        'In the Present Simple, she takes verb + -s: She works.',
-        'В Present Simple с she нужен глагол с -s: She works.',
-        'Au Present Simple, she demande le verbe avec -s : She works.',
-        'Im Present Simple braucht she das Verb mit -s: She works.',
-        'En Present Simple, she lleva el verbo con -s: She works.',
-        'No Present Simple, she pede o verbo com -s: She works.',
-        'Al Present Simple, she vuole il verbo con -s: She works.'
+        'In the Present Simple, she takes verb + -s: “She works at home.”',
+        'В Present Simple с she нужен глагол с -s: «She works at home.»',
+        'Au Present Simple, she demande le verbe avec -s : « She works at home. »',
+        'Im Present Simple braucht she das Verb mit -s: „She works at home.“',
+        'En Present Simple, she lleva el verbo con -s: «She works at home.»',
+        'No Present Simple, she pede o verbo com -s: «She works at home.»',
+        'Al Present Simple, she vuole il verbo con -s: «She works at home.»'
       ),
     },
     {
-      mistake: 'He doesn’t likes loud music.',
-      options: [
-        'He don’t like loud music.',
-        'He doesn’t like loud music.',
-        'He not likes loud music.',
-      ],
+      mistake: 'He doesn’t likes hot tea.',
+      options: ['He don’t like hot tea.', 'He doesn’t like hot tea.', 'He not likes hot tea.'],
       answerIndex: 1,
       explanation: line(
         'After doesn’t, always drop the -s on the main verb: doesn’t like.',
@@ -781,75 +1012,71 @@ export default buildRichLesson({
       ),
     },
     {
-      mistake: 'My brother don’t drink tea.',
+      mistake: 'My sister don’t drink coffee.',
       options: [
-        'My brother doesn’t drinks tea.',
-        'My brother not drink tea.',
-        'My brother doesn’t drink tea.',
+        'My sister doesn’t drinks coffee.',
+        'My sister not drink coffee.',
+        'My sister doesn’t drink coffee.',
       ],
       answerIndex: 2,
       explanation: line(
-        'My brother = he, so use doesn’t + base verb: doesn’t drink.',
-        'My brother = he, поэтому нужно doesn’t + начальная форма: doesn’t drink.',
-        'My brother = he : il faut donc doesn’t + base verbale (doesn’t drink).',
-        'My brother = he, also nutzt man doesn’t + Grundform: doesn’t drink.',
-        'My brother = he, así que se usa doesn’t + forma base: doesn’t drink.',
-        'My brother = he, logo usa-se doesn’t + forma base: doesn’t drink.',
-        'My brother = he, quindi si usa doesn’t + forma base: doesn’t drink.'
+        'My sister = she, so use doesn’t + base verb: doesn’t drink.',
+        'My sister = she, поэтому нужно doesn’t + начальная форма: doesn’t drink.',
+        'My sister = she : il faut donc doesn’t + base verbale (doesn’t drink).',
+        'My sister = she, also nutzt man doesn’t + Grundform: doesn’t drink.',
+        'My sister = she, así que se usa doesn’t + forma base: doesn’t drink.',
+        'My sister = she, logo usa-se doesn’t + forma base: doesn’t drink.',
+        'My sister = she, quindi si usa doesn’t + forma base: doesn’t drink.'
       ),
     },
     {
-      mistake: 'Anna studys English at home.',
+      mistake: 'Ana study French at home.',
       options: [
-        'Anna study English at home.',
-        'Anna studies English at home.',
-        'Anna studyes English at home.',
+        'Ana doesn’t studies French at home.',
+        'Ana studies French at home.',
+        'Ana don’t study French at home.',
       ],
       answerIndex: 1,
       explanation: line(
-        'Consonant + y changes to -ies in the third person singular: studies.',
-        'Согласная + y в третьем лице единственного числа меняется на -ies: studies.',
-        'Consonne + y devient -ies à la 3e personne du singulier : studies.',
-        'Konsonant + y wird in der 3. Person Singular zu -ies: studies.',
-        'Consonante + y cambia a -ies en tercera persona del singular: studies.',
-        'Consoante + y muda para -ies na 3.ª pessoa do singular: studies.',
-        'Consonante + y diventa -ies alla terza persona singolare: studies.'
+        'Consonant + y changes to -ies with he/she/it: studies.',
+        'Согласная + y с he/she/it меняется на -ies: studies.',
+        'Consonne + y devient -ies avec he/she/it : studies.',
+        'Konsonant + y wird bei he/she/it zu -ies: studies.',
+        'Consonante + y cambia a -ies con he/she/it: studies.',
+        'Consoante + y muda para -ies com he/she/it: studies.',
+        'Consonante + y diventa -ies con he/she/it: studies.'
       ),
     },
     {
-      mistake: 'We lives in the same street.',
-      options: [
-        'We live in the same street.',
-        'We living in the same street.',
-        'We does live in the same street.',
-      ],
+      mistake: 'We lives in Spain.',
+      options: ['We live in Spain.', 'We doesn’t live in Spain.', 'We does live in Spain.'],
       answerIndex: 0,
       explanation: line(
-        'Never add -s with I, you, we or they: We live.',
-        'С I, you, we и they окончание -s не добавляется: We live.',
-        'On n’ajoute jamais -s avec I, you, we ou they : We live.',
-        'Bei I, you, we und they wird kein -s angehängt: We live.',
-        'Nunca añadas -s con I, you, we o they: We live.',
-        'Nunca acrescente -s com I, you, we ou they: We live.',
-        'Non si aggiunge mai -s con I, you, we o they: We live.'
+        'Never add -s with I, you, we or they: “We live in Spain.”',
+        'С I, you, we и they окончание -s не добавляется: «We live in Spain.»',
+        'On n’ajoute jamais -s avec I, you, we ou they : « We live in Spain. »',
+        'Bei I, you, we und they wird kein -s angehängt: „We live in Spain.“',
+        'Nunca añadas -s con I, you, we o they: «We live in Spain.»',
+        'Nunca acrescente -s com I, you, we ou they: «We live in Spain.»',
+        'Non si aggiunge mai -s con I, you, we o they: «We live in Spain.»'
       ),
     },
     {
-      mistake: 'Tom go to work by train.',
+      mistake: 'Our cat watch the ball.',
       options: [
-        'Tom gos to work by train.',
-        'Tom going to work by train.',
-        'Tom goes to work by train.',
+        'Our cat don’t watch the ball.',
+        'Our cat doesn’t watches the ball.',
+        'Our cat watches the ball.',
       ],
       answerIndex: 2,
       explanation: line(
-        'Go adds -es with he, she and it: goes.',
-        'Глагол go с he, she и it получает окончание -es: goes.',
-        'Le verbe go prend -es avec he, she et it : goes.',
-        'Bei he, she und it wird aus go die Form goes.',
-        'Con he, she e it, go añade -es: goes.',
-        'Com he, she e it, go recebe -es: goes.',
-        'Con he, she e it, go aggiunge -es: goes.'
+        'Watch ends in -ch, so add -es with it: watches.',
+        'Глагол watch оканчивается на -ch, поэтому с it добавляется -es: watches.',
+        'Watch finit par -ch, donc on ajoute -es avec it : watches.',
+        'Watch endet auf -ch, deshalb steht bei it -es: watches.',
+        'Watch termina en -ch, así que añade -es con it: watches.',
+        'Watch termina em -ch, por isso recebe -es com it: watches.',
+        'Watch finisce in -ch, quindi con it aggiunge -es: watches.'
       ),
     },
   ],

@@ -1,211 +1,181 @@
 import { buildLesson, line } from './buildLesson';
 
+// Lesson 4 new vocabulary (16 new words on top of Lessons 1–3):
+// do, does, ready, here, pen, book, car, pet, what, the, who, when, why, how, fine, thanks.
 export default buildLesson(
   'questions',
   line(
-    'Put am, is or are before the person in a question. Use “Do you have…?” or “Does she have…?” Start with what, who, where, when, why or how to ask for details.',
-    'В вопросе ставьте am, is или are перед подлежащим. Чтобы спросить, есть ли у кого-то что-то, используйте «Do you have…?» или «Does she have…?». Чтобы узнать подробности, начните с what, who, where, when, why или how.',
-    'Dans une question, placez am, is ou are avant le sujet. Utilisez « Do you have…? » ou « Does she have…? » pour demander si quelqu’un a quelque chose. Pour plus de précisions, commencez par what, who, where, when, why ou how.',
-    'Stell am, is oder are in Fragen vor das Subjekt. Frag mit „Do you have…?“ oder „Does she have…?“, ob jemand etwas hat. Für genauere Informationen beginnst du mit what, who, where, when, why oder how.',
-    'En las preguntas, pon am, is o are delante del sujeto. Usa «Do you have…?» o «Does she have…?» para preguntar si alguien tiene algo. Para pedir más detalles, empieza con what, who, where, when, why o how.',
-    'Nas perguntas, coloque am, is ou are antes do sujeito. Use «Do you have…?» ou «Does she have…?» para perguntar se alguém tem alguma coisa. Para saber mais, comece com what, who, where, when, why ou how.',
-    'Nelle domande metti am, is o are prima del soggetto. Usa «Do you have…?» o «Does she have…?» per chiedere se qualcuno ha qualcosa. Per chiedere dettagli, inizia con what, who, where, when, why o how.'
+    'Ask yes/no questions with Are/Is or Do/Does, and use the six question words: what, who, where, when, why and how.',
+    'Задавайте общие вопросы с Are/Is или Do/Does и используйте шесть вопросительных слов: what, who, where, when, why и how.',
+    'Posez des questions avec Are/Is ou Do/Does et utilisez les six mots interrogatifs : what, who, where, when, why et how.',
+    'Stelle Fragen mit Are/Is oder Do/Does und nutze die sechs Fragewörter: what, who, where, when, why und how.',
+    'Haz preguntas con Are/Is o Do/Does y usa las seis palabras interrogativas: what, who, where, when, why y how.',
+    'Faça perguntas com Are/Is ou Do/Does e use as seis palavras interrogativas: what, who, where, when, why e how.',
+    'Fai domande con Are/Is o Do/Does e usa le sei parole interrogative: what, who, where, when, why e how.'
   ),
   [
     {
-      title: 'Leaving home',
+      title: 'Are you ready?',
+      group: 'Yes / No questions',
       term: line(
         'Are you ready?',
-        'Вы готовы?',
-        'Vous êtes prêt ?',
+        'Ты готов?',
+        'Tu es prêt ?',
         'Bist du bereit?',
         '¿Estás listo?',
-        'Está pronto?',
+        'Estás pronto?',
         'Sei pronto?'
       ),
-      example: 'Are you ready for school?',
+      example: 'Are you ready, Sam?',
       turns: [
         line(
-          '[Are] you ready? The bus is in five minutes.',
-          'Вы готовы? Автобус через пять минут.',
-          'Vous êtes prêt ? Le bus passe dans cinq minutes.',
-          'Bist du bereit? Der Bus kommt in fünf Minuten.',
-          '¿Estás listo? El autobús sale en cinco minutos.',
-          'Está pronto? O autocarro passa daqui a cinco minutos.',
-          'Sei pronto? L’autobus passa tra cinque minuti.'
+          'Good morning, Ana! [Are] you ready?',
+          'Доброе утро, Ана! Ты готова?',
+          'Bonjour, Ana ! Es-tu prête ?',
+          'Guten Morgen, Ana! Bist du bereit?',
+          '¡Buenos días, Ana! ¿Estás lista?',
+          'Bom dia, Ana! Estás pronta?',
+          'Buongiorno, Ana! Sei pronta?'
         ),
         line(
-          'Almost! Where are my keys?',
-          'Почти! Где мои ключи?',
-          'Presque ! Où sont mes clés ?',
-          'Fast! Wo sind meine Schlüssel?',
-          '¡Casi! ¿Dónde están mis llaves?',
-          'Quase! Onde estão as minhas chaves?',
-          'Quasi! Dove sono le mie chiavi?'
+          'Yes, I am ready!',
+          'Да, я готова!',
+          'Oui, je suis prête !',
+          'Ja, ich bin bereit!',
+          '¡Sí, estoy lista!',
+          'Sim, estou pronta!',
+          'Sì, sono pronta!'
         ),
         line(
-          'They’re on the table next to your bag.',
-          'Они на столе рядом с вашей сумкой.',
-          'Elles sont sur la table, à côté de votre sac.',
-          'Sie liegen auf dem Tisch neben deiner Tasche.',
-          'Están encima de la mesa, al lado de tu bolso.',
-          'Estão em cima da mesa, ao lado da sua mala.',
-          'Sono sul tavolo accanto alla tua borsa.'
+          'Do you have the bag and the book?',
+          'У тебя есть сумка и книга?',
+          'As-tu le sac et le livre ?',
+          'Hast du die Tasche und das Buch?',
+          '¿Tienes la bolsa y el libro?',
+          'Tens o saco e o livro?',
+          'Hai la borsa e il libro?'
         ),
         line(
-          'Got them! Do I need a coat?',
-          'Нашёл! Мне нужно пальто?',
-          'Je les ai ! J’ai besoin d’un manteau ?',
-          'Hab sie! Brauche ich einen Mantel?',
-          '¡Ya las tengo! ¿Necesito abrigo?',
-          'Já as tenho! Preciso de casaco?',
-          'Trovate! Mi serve il cappotto?'
-        ),
-        line(
-          'Yes, it’s cold today. Let’s go!',
-          'Да, сегодня холодно. Пойдёмте!',
-          'Oui, il fait froid aujourd’hui. Allons-y !',
-          'Ja, heute ist es kalt. Los geht’s!',
-          'Sí, hoy hace frío. ¡Vamos!',
-          'Sim, hoje está frio. Vamos!',
-          'Sì, oggi fa freddo. Andiamo!'
+          'Yes, I have the bag and the book!',
+          'Да, у меня есть сумка и книга!',
+          'Oui, j’ai le sac et le livre !',
+          'Ja, ich habe die Tasche und das Buch!',
+          '¡Sí, tengo la bolsa y el libro!',
+          'Sim, tenho o saco e o livro!',
+          'Sì, ho la borsa e il libro!'
         ),
       ],
-      alternatives: ['Is', 'Am'],
+      alternatives: ['Is', 'Do'],
     },
     {
-      title: 'A visitor',
+      title: 'Is she here?',
+      group: 'Yes / No questions',
       term: line(
         'Is she here?',
         'Она здесь?',
         'Elle est là ?',
         'Ist sie hier?',
-        '¿Ella está aquí?',
-        'Ela está cá?',
-        'Lei è qui?'
+        '¿Está aquí?',
+        'Ela está aqui?',
+        'È qui?'
       ),
-      example: 'Is Eva here today?',
+      example: 'Is she here?',
       turns: [
         line(
-          'Hello! [Is] Eva here?',
-          'Здравствуйте! Ева здесь?',
-          'Bonjour ! Eva est là ?',
-          'Hallo! Ist Eva hier?',
-          '¡Hola! ¿Está Eva aquí?',
-          'Olá! A Eva está cá?',
-          'Ciao! Eva è qui?'
+          'Hello, Sam! [Is] she here?',
+          'Привет, Сэм! Она здесь?',
+          'Bonjour, Sam ! Est-elle ici ?',
+          'Hallo, Sam! Ist sie hier?',
+          '¡Hola, Sam! ¿Está aquí?',
+          'Olá, Sam! Ela está aqui?',
+          'Ciao, Sam! È qui?'
         ),
         line(
-          'Yes, she’s upstairs in her room.',
-          'Да, она наверху в своей комнате.',
-          'Oui, elle est en haut, dans sa chambre.',
-          'Ja, sie ist oben in ihrem Zimmer.',
-          'Sí, está arriba, en su habitación.',
-          'Sim, está lá em cima, no quarto dela.',
-          'Sì, è di sopra, in camera sua.'
+          'No, Ana is at home.',
+          'Нет, Ана дома.',
+          'Non, Ana est à la maison.',
+          'Nein, Ana ist zu Hause.',
+          'No, Ana está en casa.',
+          'Não, a Ana está em casa.',
+          'No, Ana è a casa.'
         ),
         line(
-          'Is she busy right now?',
-          'Она сейчас занята?',
-          'Elle est occupée en ce moment ?',
-          'Ist sie gerade beschäftigt?',
-          '¿Está ocupada ahora mismo?',
-          'Está ocupada agora?',
-          'È occupata in questo momento?'
+          'Is she fine?',
+          'С ней всё хорошо?',
+          'Elle va bien ?',
+          'Geht es ihr gut?',
+          '¿Está bien?',
+          'Ela está bem?',
+          'Sta bene?'
         ),
         line(
-          'No, she’s just reading a book.',
-          'Нет, она просто читает книгу.',
-          'Non, elle lit simplement un livre.',
-          'Nein, sie liest nur ein Buch.',
-          'No, solo está leyendo un libro.',
-          'Não, está só a ler um livro.',
-          'No, sta solo leggendo un libro.'
-        ),
-        line(
-          'Can you call her, please? I have her notes.',
-          'Можете её позвать, пожалуйста? Я принёс её конспекты.',
-          'Vous pouvez l’appeler, s’il vous plaît ? J’ai ses notes.',
-          'Kannst du sie bitte rufen? Ich habe ihre Notizen.',
-          '¿Puedes llamarla, por favor? Traigo sus apuntes.',
-          'Pode chamá-la, por favor? Tenho os apontamentos dela.',
-          'Puoi chiamarla, per favore? Ho i suoi appunti.'
-        ),
-        line(
-          'Of course! Eva, Sam is at the door!',
-          'Конечно! Ева, к тебе пришёл Сэм!',
-          'Bien sûr ! Eva, Sam est à la porte !',
-          'Natürlich! Eva, Sam steht vor der Tür!',
-          '¡Claro! ¡Eva, Sam está en la puerta!',
-          'Claro! Eva, o Sam está à porta!',
-          'Certo! Eva, c’è Sam alla porta!'
+          'Yes, she is fine, thanks.',
+          'Да, всё хорошо, спасибо.',
+          'Oui, elle va bien, merci.',
+          'Ja, es geht ihr gut, danke.',
+          'Sí, está bien, gracias.',
+          'Sim, está bem, obrigado.',
+          'Sì, sta bene, grazie.'
         ),
       ],
-      alternatives: ['Are', 'Do'],
+      alternatives: ['Are', 'Does'],
     },
     {
-      title: 'Writing',
+      title: 'Do you have a pen?',
+      group: 'Yes / No questions',
       term: line(
         'Do you have a pen?',
-        'У вас есть ручка?',
-        'Vous avez un stylo ?',
+        'У тебя есть ручка?',
+        'Tu as un stylo ?',
         'Hast du einen Stift?',
-        '¿Tienes un boli?',
-        'Tem uma caneta?',
+        '¿Tienes un bolígrafo?',
+        'Tens uma caneta?',
         'Hai una penna?'
       ),
-      example: 'Do you have a blue pen?',
+      example: 'Do you have a pen?',
       turns: [
         line(
-          'Excuse me. [Do] you have a pen?',
-          'Извините, у вас есть ручка?',
-          'Excusez-moi, vous avez un stylo ?',
-          'Entschuldigung, hast du einen Stift?',
-          'Disculpa, ¿tienes un boli?',
-          'Desculpe, tem uma caneta?',
-          'Scusa, hai una penna?'
+          '[Do] you have a pen?',
+          'У тебя есть ручка?',
+          'As-tu un stylo ?',
+          'Hast du einen Stift?',
+          '¿Tienes un bolígrafo?',
+          'Tens uma caneta?',
+          'Hai una penna?'
         ),
         line(
-          'Yes, I have a blue pen and a black one.',
-          'Да, у меня есть синяя ручка и чёрная.',
-          'Oui, j’ai un stylo bleu et un noir.',
-          'Ja, ich habe einen blauen und einen schwarzen Stift.',
-          'Sí, tengo un boli azul y uno negro.',
-          'Sim, tenho uma caneta azul e uma preta.',
-          'Sì, ho una penna blu e una nera.'
+          'Yes, I have a pen in the bag.',
+          'Да, у меня есть ручка в сумке.',
+          'Oui, j’ai un stylo dans le sac.',
+          'Ja, ich habe einen Stift in der Tasche.',
+          'Sí, tengo un bolígrafo en la bolsa.',
+          'Sim, tenho uma caneta no saco.',
+          'Sì, ho una penna nella borsa.'
         ),
         line(
-          'Can I borrow the blue one, please?',
-          'Можно одолжить синюю, пожалуйста?',
-          'Je peux emprunter le bleu, s’il vous plaît ?',
-          'Kann ich mir bitte den blauen ausleihen?',
-          '¿Me prestas el azul, por favor?',
-          'Posso pedir emprestada a azul, por favor?',
-          'Posso prendere in prestito quella blu, per favore?'
+          'Thanks, Sam!',
+          'Спасибо, Сэм!',
+          'Merci, Sam !',
+          'Danke, Sam!',
+          '¡Gracias, Sam!',
+          'Obrigado, Sam!',
+          'Grazie, Sam!'
         ),
         line(
-          'Sure, here you are. Do you need paper too?',
-          'Конечно, держите. Вам бумага тоже нужна?',
-          'Bien sûr, tenez. Vous avez besoin de papier aussi ?',
-          'Klar, bitte sehr. Brauchst du auch Papier?',
-          'Claro, toma. ¿Necesitas papel también?',
-          'Claro, aqui tem. Também precisa de papel?',
-          'Certo, ecco a te. Ti serve anche della carta?'
-        ),
-        line(
-          'No, I have my notebook. Thanks for the pen!',
-          'Нет, у меня есть тетрадь. Спасибо за ручку!',
-          'Non, j’ai mon cahier. Merci pour le stylo !',
-          'Nein, ich habe mein Heft. Danke für den Stift!',
-          'No, tengo mi cuaderno. ¡Gracias por el boli!',
-          'Não, tenho o meu caderno. Obrigado pela caneta!',
-          'No, ho il mio quaderno. Grazie per la penna!'
+          'Do you have a book?',
+          'А книга у тебя есть?',
+          'As-tu un livre ?',
+          'Hast du ein Buch?',
+          '¿Tienes un libro?',
+          'Tens um livro?',
+          'Hai un libro?'
         ),
       ],
       alternatives: ['Does', 'Are'],
     },
     {
-      title: 'A lift',
+      title: 'Does he have a car?',
+      group: 'Yes / No questions',
       term: line(
         'Does he have a car?',
         'У него есть машина?',
@@ -215,400 +185,316 @@ export default buildLesson(
         'Ele tem carro?',
         'Lui ha la macchina?'
       ),
-      example: 'Does Leo have a car?',
+      example: 'Does he have a car?',
       turns: [
         line(
-          'It’s raining hard. [Does] Leo have a car?',
-          'Идёт сильный дождь. У Лео есть машина?',
-          'Il pleut fort. Léo a une voiture ?',
-          'Es regnet stark. Hat Leo ein Auto?',
-          'Está lloviendo fuerte. ¿Tiene coche Leo?',
-          'Está a chover muito. O Leo tem carro?',
-          'Piove forte. Leo ha la macchina?'
+          '[Does] he have a car?',
+          'У него есть машина?',
+          'A-t-il une voiture ?',
+          'Hat er ein Auto?',
+          '¿Él tiene coche?',
+          'Ele tem carro?',
+          'Lui ha la macchina?'
         ),
         line(
-          'Yes, he does. It’s parked outside.',
-          'Да, есть. Она припаркована на улице.',
-          'Oui, il en a une. Elle est garée dehors.',
-          'Ja, hat er. Es parkt draußen.',
-          'Sí, tiene. Está aparcado fuera.',
-          'Sim, tem. Está estacionado lá fora.',
-          'Sì, ce l’ha. È parcheggiata fuori.'
+          'No, Sam is at home.',
+          'Нет, Сэм дома.',
+          'Non, Sam est à la maison.',
+          'Nein, Sam ist zu Hause.',
+          'No, Sam está en casa.',
+          'Não, o Sam está em casa.',
+          'No, Sam è a casa.'
         ),
         line(
-          'Is he going home now?',
-          'Он сейчас едет домой?',
-          'Il rentre chez lui maintenant ?',
-          'Fährt er jetzt nach Hause?',
-          '¿Se va a casa ahora?',
-          'Ele vai para casa agora?',
-          'Sta tornando a casa adesso?'
+          'Does he have a pet?',
+          'У него есть питомец?',
+          'A-t-il un animal de compagnie ?',
+          'Hat er ein Haustier?',
+          '¿Tiene mascota?',
+          'Ele tem um animal de estimação?',
+          'Ha un animale domestico?'
         ),
         line(
-          'Yes, in ten minutes.',
-          'Да, через десять минут.',
-          'Oui, dans dix minutes.',
-          'Ja, in zehn Minuten.',
-          'Sí, dentro de diez minutos.',
-          'Sim, daqui a dez minutos.',
-          'Sì, tra dieci minuti.'
-        ),
-        line(
-          'Can he drive us home?',
-          'Он может отвезти нас домой?',
-          'Il peut nous ramener à la maison ?',
-          'Kann er uns nach Hause fahren?',
-          '¿Puede llevarnos a casa en coche?',
-          'Pode levar-nos a casa de carro?',
-          'Può accompagnarci a casa in macchina?'
-        ),
-        line(
-          'Let’s ask him! He lives on our street.',
-          'Давайте спросим у него! Он живёт на нашей улице.',
-          'Demandons-lui ! Il habite dans notre rue.',
-          'Fragen wir ihn! Er wohnt in unserer Straße.',
-          '¡Vamos a preguntarle! Vive en nuestra calle.',
-          'Vamos perguntar-lhe! Ele mora na nossa rua.',
-          'Chiediamoglielo! Abita nella nostra strada.'
+          'Yes, he has a cat at home.',
+          'Да, дома у него есть кот.',
+          'Oui, il a un chat à la maison.',
+          'Ja, er hat zu Hause eine Katze.',
+          'Sí, tiene un gato en casa.',
+          'Sim, tem um gato em casa.',
+          'Sì, ha un gatto a casa.'
         ),
       ],
       alternatives: ['Do', 'Is'],
     },
     {
-      title: 'A name',
-      term: line('what', 'что', 'que / quoi', 'was', 'qué', 'o que', 'che cosa'),
-      example: 'What is your name?',
+      title: 'What is in the bag?',
+      group: 'Question words',
+      term: line('what', 'что / какой', 'quoi / quel', 'was', 'qué', 'o quê / qual', 'che cosa'),
+      example: 'What is in the bag?',
       turns: [
         line(
-          'Hi! [What] is your name?',
-          'Привет! Как вас зовут?',
-          'Bonjour ! Comment vous appelez-vous ?',
-          'Hi! Wie heißt du?',
-          '¡Hola! ¿Cómo te llamas?',
-          'Olá! Como se chama?',
-          'Ciao! Come ti chiami?'
+          'Hi, Sam! [What] is in the bag?',
+          'Привет, Сэм! Что в сумке?',
+          'Salut, Sam ! Qu’y a-t-il dans le sac ?',
+          'Hi, Sam! Was ist in der Tasche?',
+          '¡Hola, Sam! ¿Qué hay en la bolsa?',
+          'Olá, Sam! O que está no saco?',
+          'Ciao, Sam! Cosa c’è nella borsa?'
         ),
         line(
-          'My name is Jo. And you?',
-          'Меня зовут Джо. А вас?',
-          'Je m’appelle Jo. Et vous ?',
-          'Ich heiße Jo. Und du?',
-          'Me llamo Jo. ¿Y tú?',
-          'Chamo-me Jo. E você?',
-          'Mi chiamo Jo. E tu?'
+          'A book and a pen.',
+          'Книга и ручка.',
+          'Un livre et un stylo.',
+          'Ein Buch und ein Stift.',
+          'Un libro y un bolígrafo.',
+          'Um livro e uma caneta.',
+          'Un libro e una penna.'
         ),
         line(
-          'I’m Nina. Nice to meet you, Jo.',
-          'Я Нина. Приятно познакомиться, Джо.',
-          'Je suis Nina. Enchantée, Jo.',
-          'Ich bin Nina. Freut mich, Jo.',
-          'Soy Nina. Encantada, Jo.',
-          'Sou a Nina. Muito prazer, Jo.',
-          'Sono Nina. Piacere, Jo.'
+          'And what does Ana have?',
+          'А что есть у Аны?',
+          'Et qu’a Ana ?',
+          'Und was hat Ana?',
+          '¿Y qué tiene Ana?',
+          'E o que tem a Ana?',
+          'E che cosa ha Ana?'
         ),
         line(
-          'Nice to meet you too, Nina. Are you a student here?',
-          'Мне тоже приятно, Нина. Вы здесь учитесь?',
-          'Moi aussi, Nina. Vous êtes étudiante ici ?',
-          'Freut mich auch, Nina. Bist du hier Schülerin?',
-          'Igualmente, Nina. ¿Estudias aquí?',
-          'Igualmente, Nina. É estudante aqui?',
-          'Piacere mio, Nina. Sei una studentessa qui?'
-        ),
-        line(
-          'Yes, I’m in room four. Let’s go in!',
-          'Да, я в четвёртом кабинете. Пойдёмте внутрь!',
-          'Oui, je suis en salle quatre. Entrons !',
-          'Ja, ich bin in Raum vier. Gehen wir rein!',
-          'Sí, estoy en el aula cuatro. ¡Vamos dentro!',
-          'Sim, estou na sala quatro. Vamos entrar!',
-          'Sì, sono in aula quattro. Entriamo!'
-        ),
-      ],
-      alternatives: ['Where', 'When'],
-    },
-    {
-      title: 'A friend',
-      term: line('who', 'кто', 'qui', 'wer', 'quién', 'quem', 'chi'),
-      example: 'Who is that girl?',
-      turns: [
-        line(
-          '[Who] is that girl near the window?',
-          'Кто эта девочка у окна?',
-          'Qui est cette fille près de la fenêtre ?',
-          'Wer ist das Mädchen da am Fenster?',
-          '¿Quién es esa chica cerca de la ventana?',
-          'Quem é aquela rapariga perto da janela?',
-          'Chi è quella ragazza vicino alla finestra?'
-        ),
-        line(
-          'She’s my friend Kim.',
-          'Это моя подруга Ким.',
-          'C’est mon amie Kim.',
-          'Das ist meine Freundin Kim.',
-          'Es mi amiga Kim.',
-          'É a minha amiga Kim.',
-          'È la mia amica Kim.'
-        ),
-        line(
-          'Where is Kim from?',
-          'Откуда Ким?',
-          'D’où vient Kim ?',
-          'Woher kommt Kim?',
-          '¿De dónde es Kim?',
-          'De onde é a Kim?',
-          'Da dove viene Kim?'
-        ),
-        line(
-          'She’s from Canada. She speaks English and French.',
-          'Она из Канады. Она говорит по-английски и по-французски.',
-          'Elle vient du Canada. Elle parle anglais et français.',
-          'Sie kommt aus Kanada. Sie spricht Englisch und Französisch.',
-          'Es de Canadá. Habla inglés y francés.',
-          'É do Canadá. Fala inglês e francês.',
-          'Viene dal Canada. Parla inglese e francese.'
-        ),
-        line(
-          'How old is she?',
-          'Сколько ей лет?',
-          'Quel âge a-t-elle ?',
-          'Wie alt ist sie?',
-          '¿Cuántos años tiene?',
-          'Quantos anos tem ela?',
-          'Quanti anni ha?'
-        ),
-        line(
-          'She’s eleven, the same age as me.',
-          'Ей одиннадцать, столько же, сколько мне.',
-          'Elle a onze ans, le même âge que moi.',
-          'Sie ist elf, genauso alt wie ich.',
-          'Tiene once años, la misma edad que yo.',
-          'Tem onze anos, a mesma idade que eu.',
-          'Ha undici anni, la mia stessa età.'
-        ),
-      ],
-      alternatives: ['When', 'Why'],
-    },
-    {
-      title: 'A lost bag',
-      term: line('where', 'где', 'où', 'wo', 'dónde', 'onde', 'dove'),
-      example: 'Where is my bag?',
-      turns: [
-        line(
-          '[Where] is my bag? I can’t find it.',
-          'Где моя сумка? Я не могу её найти.',
-          'Où est mon sac ? Je ne le trouve pas.',
-          'Wo ist meine Tasche? Ich finde sie nicht.',
-          '¿Dónde está mi bolso? No lo encuentro.',
-          'Onde está a minha mala? Não a encontro.',
-          'Dov’è la mia borsa? Non la trovo.'
-        ),
-        line(
-          'What colour is your bag?',
-          'Какого цвета ваша сумка?',
-          'De quelle couleur est votre sac ?',
-          'Welche Farbe hat deine Tasche?',
-          '¿De qué color es tu bolso?',
-          'De que cor é a sua mala?',
-          'Di che colore è la tua borsa?'
-        ),
-        line(
-          'It’s red, with a yellow pocket.',
-          'Она красная, с жёлтым карманом.',
-          'Il est rouge, avec une poche jaune.',
-          'Sie ist rot, mit einer gelben Tasche vorne.',
-          'Es rojo, con un bolsillo amarillo.',
-          'É vermelha, com um bolso amarelo.',
-          'È rossa, con una tasca gialla.'
-        ),
-        line(
-          'Look! It’s under the chair in the corner.',
-          'Смотрите! Она под стулом в углу.',
-          'Regardez ! Il est sous la chaise, dans le coin.',
-          'Schau! Sie steht unter dem Stuhl in der Ecke.',
-          '¡Mira! Está debajo de la silla, en la esquina.',
-          'Olhe! Está debaixo da cadeira, ao canto.',
-          'Guarda! È sotto la sedia nell’angolo.'
-        ),
-        line(
-          'Oh, there it is! Thank you so much.',
-          'А, вот она! Большое спасибо.',
-          'Ah, le voilà ! Merci beaucoup.',
-          'Ach, da ist sie ja! Vielen Dank.',
-          '¡Ah, ahí está! Muchas gracias.',
-          'Ah, ali está ela! Muito obrigado.',
-          'Ah, eccola! Grazie mille.'
-        ),
-      ],
-      alternatives: ['Who', 'When'],
-    },
-    {
-      title: 'A date',
-      term: line('when', 'когда', 'quand', 'wann', 'cuándo', 'quando', 'quando'),
-      example: 'When is your birthday?',
-      turns: [
-        line(
-          '[When] is your birthday?',
-          'Когда у вас день рождения?',
-          'Quand est votre anniversaire ?',
-          'Wann hast du Geburtstag?',
-          '¿Cuándo es tu cumpleaños?',
-          'Quando faz anos?',
-          'Quando è il tuo compleanno?'
-        ),
-        line(
-          'It’s in May, on the tenth.',
-          'В мае, десятого числа.',
-          'C’est en mai, le dix.',
-          'Im Mai, am zehnten.',
-          'En mayo, el día diez.',
-          'Em maio, no dia dez.',
-          'A maggio, il dieci.'
-        ),
-        line(
-          'No way! Mine is in May too!',
-          'Не может быть! У меня тоже в мае!',
-          'Pas possible ! Le mien aussi est en mai !',
-          'Echt jetzt? Ich habe auch im Mai Geburtstag!',
-          '¡No puede ser! ¡El mío también es en mayo!',
-          'A sério? Também faço anos em maio!',
-          'Non ci credo! Anche il mio è a maggio!'
-        ),
-        line(
-          'Really? Which day in May?',
-          'Правда? Какого числа в мае?',
-          'Vraiment ? Quel jour en mai ?',
-          'Wirklich? An welchem Tag im Mai?',
-          '¿De verdad? ¿Qué día de mayo?',
-          'A sério? Em que dia de maio?',
-          'Davvero? Che giorno di maggio?'
-        ),
-        line(
-          'On the twelfth! Let’s celebrate together.',
-          'Двенадцатого! Давайте отпразднуем вместе.',
-          'Le douze ! Fêtons-le ensemble.',
-          'Am zwölften! Feiern wir zusammen.',
-          '¡El doce! Vamos a celebrarlo juntos.',
-          'No dia doze! Vamos festejar juntos.',
-          'Il dodici! Festeggiamo insieme.'
-        ),
-      ],
-      alternatives: ['Where', 'Who'],
-    },
-    {
-      title: 'A smile',
-      term: line('why', 'почему', 'pourquoi', 'warum', 'por qué', 'porquê', 'perché'),
-      example: 'Why are you happy?',
-      turns: [
-        line(
-          'You have a big smile today! [Why] are you so happy?',
-          'Вы сегодня так широко улыбаетесь! Почему вы так рады?',
-          'Vous avez un grand sourire aujourd’hui ! Pourquoi êtes-vous si content ?',
-          'Du lächelst heute so breit! Warum bist du so glücklich?',
-          '¡Tienes una gran sonrisa hoy! ¿Por qué estás tan contento?',
-          'Está com um grande sorriso hoje! Porque é que está tão contente?',
-          'Hai un gran sorriso oggi! Perché sei così felice?'
-        ),
-        line(
-          'Because it’s my birthday today!',
-          'Потому что у меня сегодня день рождения!',
-          'Parce que c’est mon anniversaire aujourd’hui !',
-          'Weil ich heute Geburtstag habe!',
-          '¡Porque hoy es mi cumpleaños!',
-          'Porque faço anos hoje!',
-          'Perché oggi è il mio compleanno!'
-        ),
-        line(
-          'Happy birthday! Do you have plans tonight?',
-          'С днём рождения! У вас есть планы на вечер?',
-          'Joyeux anniversaire ! Vous avez des plans ce soir ?',
-          'Alles Gute zum Geburtstag! Hast du heute Abend Pläne?',
-          '¡Feliz cumpleaños! ¿Tienes planes esta noche?',
-          'Parabéns! Tem planos para hoje à noite?',
-          'Buon compleanno! Hai programmi per stasera?'
-        ),
-        line(
-          'Yes, dinner with my family and a big cake.',
-          'Да, ужин с семьёй и большой торт.',
-          'Oui, un dîner en famille et un grand gâteau.',
-          'Ja, Abendessen mit meiner Familie und ein großer Kuchen.',
-          'Sí, cena con mi familia y una tarta grande.',
-          'Sim, jantar com a minha família e um bolo grande.',
-          'Sì, cena con la mia famiglia e una grande torta.'
-        ),
-        line(
-          'Have a wonderful evening!',
-          'Прекрасного вам вечера!',
-          'Passez une merveilleuse soirée !',
-          'Hab einen wunderschönen Abend!',
-          '¡Que pases una noche estupenda!',
-          'Tenha uma noite maravilhosa!',
-          'Buona serata!'
+          'She has a ball!',
+          'У неё есть мяч!',
+          'Elle a un ballon !',
+          'Sie hat einen Ball!',
+          '¡Tiene una pelota!',
+          'Ela tem uma bola!',
+          'Ha una palla!'
         ),
       ],
       alternatives: ['Who', 'Where'],
     },
     {
-      title: 'Age',
-      term: line('how', 'как', 'comment', 'wie', 'cómo', 'como', 'come'),
-      example: 'How old are you?',
+      title: 'Who is he?',
+      group: 'Question words',
+      term: line('who', 'кто', 'qui', 'wer', 'quién', 'quem', 'chi'),
+      example: 'Who is he?',
       turns: [
         line(
-          '[How] old are you?',
-          'Сколько вам лет?',
-          'Quel âge avez-vous ?',
-          'Wie alt bist du?',
-          '¿Cuántos años tienes?',
-          'Quantos anos tem?',
-          'Quanti anni hai?'
+          '[Who] is he?',
+          'Кто он?',
+          'Qui est-il ?',
+          'Wer ist er?',
+          '¿Quién es él?',
+          'Quem é ele?',
+          'Chi è lui?'
         ),
         line(
-          'I’m nine. And how old are you?',
-          'Мне девять. А вам сколько лет?',
-          'J’ai neuf ans. Et vous, quel âge avez-vous ?',
-          'Ich bin neun. Und wie alt bist du?',
-          'Tengo nueve años. ¿Y cuántos años tienes tú?',
-          'Tenho nove anos. E quantos anos tem você?',
-          'Ho nove anni. E tu quanti anni hai?'
+          'He is Sam. He is from Canada.',
+          'Он Сэм. Он из Канады.',
+          'C’est Sam. Il vient du Canada.',
+          'Er ist Sam. Er kommt aus Kanada.',
+          'Es Sam. Es de Canadá.',
+          'É o Sam. Ele é do Canadá.',
+          'È Sam. Viene dal Canada.'
         ),
         line(
-          'I’m nine too! Do you have any brothers or sisters?',
-          'Мне тоже девять! У вас есть братья или сёстры?',
-          'Moi aussi, j’ai neuf ans ! Vous avez des frères ou des sœurs ?',
-          'Ich bin auch neun! Hast du Geschwister?',
-          '¡Yo también tengo nueve años! ¿Tienes hermanos o hermanas?',
-          'Também tenho nove anos! Tem irmãos ou irmãs?',
-          'Anch’io ho nove anni! Hai fratelli o sorelle?'
+          'And who is she?',
+          'А кто она?',
+          'Et qui est-elle ?',
+          'Und wer ist sie?',
+          '¿Y quién es ella?',
+          'E quem é ela?',
+          'E chi è lei?'
         ),
         line(
-          'Yes, I have one little brother.',
-          'Да, у меня есть один младший брат.',
-          'Oui, j’ai un petit frère.',
-          'Ja, ich habe einen kleinen Bruder.',
-          'Sí, tengo un hermano pequeño.',
-          'Sim, tenho um irmão mais novo.',
-          'Sì, ho un fratellino.'
-        ),
-        line(
-          'How old is he?',
-          'Сколько ему лет?',
-          'Quel âge a-t-il ?',
-          'Wie alt ist er?',
-          '¿Cuántos años tiene?',
-          'Quantos anos tem ele?',
-          'Quanti anni ha?'
-        ),
-        line(
-          'He’s five. He starts school next year.',
-          'Ему пять. Он пойдёт в школу в следующем году.',
-          'Il a cinq ans. Il entre à l’école l’année prochaine.',
-          'Er ist fünf. Nächstes Jahr kommt er in die Schule.',
-          'Tiene cinco años. Empieza el colegio el año que viene.',
-          'Tem cinco anos. Começa a escola no próximo ano.',
-          'Ha cinque anni. Inizia la scuola l’anno prossimo.'
+          'She is Ana. She is from Spain.',
+          'Она Ана. Она из Испании.',
+          'C’est Ana. Elle vient d’Espagne.',
+          'Sie ist Ana. Sie kommt aus Spanien.',
+          'Es Ana. Es de España.',
+          'É a Ana. Ela é de Espanha.',
+          'È Ana. Viene dalla Spagna.'
         ),
       ],
-      alternatives: ['What', 'Who'],
+      alternatives: ['What', 'When'],
+    },
+    {
+      title: 'Where is the bag?',
+      group: 'Question words',
+      term: line('where', 'где / куда', 'où', 'wo', 'dónde', 'onde', 'dove'),
+      example: 'Where is the bag?',
+      turns: [
+        line(
+          '[Where] is the bag?',
+          'Где сумка?',
+          'Où est le sac ?',
+          'Wo ist die Tasche?',
+          '¿Dónde está la bolsa?',
+          'Onde está o saco?',
+          'Dov’è la borsa?'
+        ),
+        line(
+          'It is here, in the car.',
+          'Она здесь, в машине.',
+          'Il est ici, dans la voiture.',
+          'Sie ist hier, im Auto.',
+          'Está aquí, en el coche.',
+          'Está aqui, no carro.',
+          'È qui, in macchina.'
+        ),
+        line(
+          'Thanks! Where is the pen?',
+          'Спасибо! Где ручка?',
+          'Merci ! Où est le stylo ?',
+          'Danke! Wo ist der Stift?',
+          '¡Gracias! ¿Dónde está el bolígrafo?',
+          'Obrigado! Onde está a caneta?',
+          'Grazie! Dov’è la penna?'
+        ),
+        line(
+          'It is in the bag.',
+          'Она в сумке.',
+          'Il est dans le sac.',
+          'Er ist in der Tasche.',
+          'Está en la bolsa.',
+          'Está no saco.',
+          'È nella borsa.'
+        ),
+      ],
+      alternatives: ['Who', 'How'],
+    },
+    {
+      title: 'When are you here?',
+      group: 'Question words',
+      term: line('when', 'когда', 'quand', 'wann', 'cuándo', 'quando', 'quando'),
+      example: 'When are you here?',
+      turns: [
+        line(
+          '[When] are you here, Sam?',
+          'Когда ты будешь здесь, Сэм?',
+          'Quand es-tu ici, Sam ?',
+          'Wann bist du hier, Sam?',
+          '¿Cuándo estás aquí, Sam?',
+          'Quando estás aqui, Sam?',
+          'Quando sei qui, Sam?'
+        ),
+        line(
+          'Tomorrow morning!',
+          'Завтра утром!',
+          'Demain matin !',
+          'Morgen früh!',
+          '¡Mañana por la mañana!',
+          'Amanhã de manhã!',
+          'Domani mattina!'
+        ),
+        line(
+          'Is Ana here tomorrow?',
+          'Ана будет здесь завтра?',
+          'Ana est-elle ici demain ?',
+          'Ist Ana morgen hier?',
+          '¿Está Ana aquí mañana?',
+          'A Ana está aqui amanhã?',
+          'Ana è qui domani?'
+        ),
+        line(
+          'Yes, we are here tomorrow!',
+          'Да, мы здесь завтра!',
+          'Oui, nous sommes ici demain !',
+          'Ja, wir sind morgen hier!',
+          '¡Sí, estamos aquí mañana!',
+          'Sim, estamos aqui amanhã!',
+          'Sì, siamo qui domani!'
+        ),
+      ],
+      alternatives: ['Where', 'Who'],
+    },
+    {
+      title: 'Why is he at home?',
+      group: 'Question words',
+      term: line('why', 'почему', 'pourquoi', 'warum', 'por qué', 'porquê', 'perché'),
+      example: 'Why is he at home?',
+      turns: [
+        line(
+          'Hi, Ana! [Why] is Sam at home?',
+          'Привет, Ана! Почему Сэм дома?',
+          'Salut, Ana ! Pourquoi Sam est-il à la maison ?',
+          'Hi, Ana! Warum ist Sam zu Hause?',
+          '¡Hola, Ana! ¿Por qué está Sam en casa?',
+          'Olá, Ana! Porque está o Sam em casa?',
+          'Ciao, Ana! Perché Sam è a casa?'
+        ),
+        line(
+          'He has a pet at home.',
+          'У него дома питомец.',
+          'Il a un animal de compagnie à la maison.',
+          'Er hat zu Hause ein Haustier.',
+          'Tiene una mascota en casa.',
+          'Tem um animal de estimação em casa.',
+          'Ha un animale domestico a casa.'
+        ),
+        line(
+          'Is it a cat?',
+          'Это кот?',
+          'Est-ce un chat ?',
+          'Ist es eine Katze?',
+          '¿Es un gato?',
+          'É um gato?',
+          'È un gatto?'
+        ),
+        line(
+          'Yes, it is a nice cat!',
+          'Да, это милый кот!',
+          'Oui, c’est un gentil chat !',
+          'Ja, es ist eine liebe Katze!',
+          '¡Sí, es un gato simpático!',
+          'Sim, é um gato simpático!',
+          'Sì, è un gatto simpatico!'
+        ),
+      ],
+      alternatives: ['Who', 'What'],
+    },
+    {
+      title: 'How are you?',
+      group: 'Question words',
+      term: line('how', 'как', 'comment', 'wie', 'cómo', 'como', 'come'),
+      example: 'How are you?',
+      turns: [
+        line(
+          'Hello, Ana! [How] are you?',
+          'Привет, Ана! Как ты?',
+          'Bonjour, Ana ! Comment vas-tu ?',
+          'Hallo, Ana! Wie geht es dir?',
+          '¡Hola, Ana! ¿Cómo estás?',
+          'Olá, Ana! Como estás?',
+          'Ciao, Ana! Come stai?'
+        ),
+        line(
+          'I am fine, thanks! And you?',
+          'Хорошо, спасибо! А ты?',
+          'Je vais bien, merci ! Et toi ?',
+          'Mir geht es gut, danke! Und dir?',
+          '¡Estoy bien, gracias! ¿Y tú?',
+          'Estou bem, obrigada! E tu?',
+          'Sto bene, grazie! E tu?'
+        ),
+        line(
+          'I am fine, thanks!',
+          'У меня тоже всё хорошо, спасибо!',
+          'Je vais bien, merci !',
+          'Mir geht es gut, danke!',
+          '¡Estoy bien, gracias!',
+          'Estou bem, obrigado!',
+          'Sto bene, grazie!'
+        ),
+        line(
+          'Good! See you tomorrow!',
+          'Отлично! Увидимся завтра!',
+          'Bien ! À demain !',
+          'Gut! Bis morgen!',
+          '¡Bien! ¡Hasta mañana!',
+          'Ótimo! Até amanhã!',
+          'Bene! A domani!'
+        ),
+      ],
+      alternatives: ['Who', 'When'],
     },
   ]
 );

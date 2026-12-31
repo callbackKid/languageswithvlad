@@ -46,7 +46,7 @@ export const englishCards = {
   introductions: card(
     'introductions',
     'Hello and goodbye',
-    'Introduce yourself. Say your name, age and where you live.'
+    'Say hello, say your name, say nice to meet you, and say goodbye.'
   ),
   countries: card(
     'countries',

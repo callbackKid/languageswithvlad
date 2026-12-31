@@ -1,6 +1,9 @@
 import { line } from './buildLesson';
 import { buildRichLesson } from './buildRichLesson';
 
+// Lesson 14 new vocabulary (21 exact new tokens on top of Lessons 1–13):
+// speak, drive, bus, train, station, school, shop, opens, start, starts, stop, stops, visit,
+// near, because, hard, quiet, year, language, by, with.
 export default buildRichLesson({
   id: 'presentSimpleQuestions',
   intro: line(
@@ -22,20 +25,20 @@ export default buildRichLesson({
         'Commencez par Do (I, you, we, they) ou Does (he, she, it), puis le sujet et la base verbale (sans -s !).',
         'Beginne mit Do (I, you, we, they) oder Does (he, she, it), dann Subjekt und Grundform des Verbs (ohne -s!).',
         'Empieza con Do (I, you, we, they) o Does (he, she, it), luego el sujeto y la forma base del verbo (¡sin -s!).',
-        'Comece com Do (I, you, we, they) ou Does (he, she, it), depois o sujeito e o verbo na forma base (sem -s!).',
-        'Inizia con Do (I, you, we, they) o Does (he, she, it), poi il soggetto e il verbo alla forma base (senza -s!).'
+        'Comece com Do (I, you, we, they) ou Does (he, she, it), depois o sujeito e a forma base do verbo (sem -s!).',
+        'Inizia con Do (I, you, we, they) o Does (he, she, it), poi il soggetto e la forma base del verbo (senza -s!).'
       ),
       examples: [
         {
-          sentence: 'Do you live near here?',
+          sentence: 'Do you live near the station?',
           translation: line(
-            'Is your home close to this place?',
-            'Ты живёшь недалеко отсюда?',
-            'Habites-tu près d’ici ?',
-            'Wohnst du hier in der Nähe?',
-            '¿Vives cerca de aquí?',
-            'Vives perto daqui?',
-            'Abiti qui vicino?'
+            'Is your home close to the station?',
+            'Ты живёшь рядом со станцией?',
+            'Habites-tu près de la gare ?',
+            'Wohnst du in der Nähe des Bahnhofs?',
+            '¿Vives cerca de la estación?',
+            'Vives perto da estação?',
+            'Abiti vicino alla stazione?'
           ),
         },
         {
@@ -51,15 +54,15 @@ export default buildRichLesson({
           ),
         },
         {
-          sentence: 'Does the train stop in York?',
+          sentence: 'Does the bus stop near school?',
           translation: line(
-            'Is York on this train’s route?',
-            'Поезд останавливается в Йорке?',
-            'Le train s’arrête-t-il à York ?',
-            'Hält der Zug in York?',
-            '¿El tren para en York?',
-            'O comboio para em York?',
-            'Il treno si ferma a York?'
+            'Is school on this bus route?',
+            'Автобус останавливается рядом со школой?',
+            'Le bus s’arrête-t-il près de l’école ?',
+            'Hält der Bus in der Nähe der Schule?',
+            '¿El autobús para cerca de la escuela?',
+            'O autocarro para perto da escola?',
+            'L’autobus si ferma vicino alla scuola?'
           ),
         },
       ],
@@ -80,7 +83,7 @@ export default buildRichLesson({
         {
           sentence: 'Yes, I do. / No, I don’t.',
           translation: line(
-            'Short positive or negative reply for I/you/we/they.',
+            'Short reply for I/you/we/they.',
             'Да. / Нет. (с I/you/we/they)',
             'Oui. / Non. (avec I/you/we/they)',
             'Ja. / Nein. (mit I/you/we/they)',
@@ -92,7 +95,7 @@ export default buildRichLesson({
         {
           sentence: 'Yes, he does. / No, he doesn’t.',
           translation: line(
-            'Short positive or negative reply for he/she/it.',
+            'Short reply for he/she/it.',
             'Да. / Нет. (с he/she/it)',
             'Oui. / Non. (avec he/she/it)',
             'Ja. / Nein. (mit he/she/it)',
@@ -104,7 +107,7 @@ export default buildRichLesson({
       ],
     },
     {
-      title: 'Wh-questions: QuASI word order',
+      title: 'Wh-questions word order',
       pattern: 'Question word + do/does + subject + verb?',
       explanation: line(
         'Put the question word first (What, Where, When, What time, How often, Why), then do/does + subject + base verb.',
@@ -119,7 +122,7 @@ export default buildRichLesson({
         {
           sentence: 'Where does your sister work?',
           translation: line(
-            'Ask about your sister’s workplace.',
+            'Ask about your sister’s job place.',
             'Где работает твоя сестра?',
             'Où travaille ta sœur ?',
             'Wo arbeitet deine Schwester?',
@@ -129,27 +132,27 @@ export default buildRichLesson({
           ),
         },
         {
-          sentence: 'What time do you start work?',
+          sentence: 'What time does the shop open?',
           translation: line(
-            'Ask when your workday begins.',
-            'Во сколько ты начинаешь работать?',
-            'À quelle heure commences-tu le travail ?',
-            'Wann fängst du an zu arbeiten?',
-            '¿A qué hora empiezas a trabajar?',
-            'A que horas começas a trabalhar?',
-            'A che ora inizi a lavorare?'
+            'Ask when the shop opens.',
+            'Во сколько открывается магазин?',
+            'À quelle heure ouvre le magasin ?',
+            'Wann öffnet der Laden?',
+            '¿A qué hora abre la tienda?',
+            'A que horas abre a loja?',
+            'A che ora apre il negozio?'
           ),
         },
         {
-          sentence: 'How often do they go to the cinema?',
+          sentence: 'How often do you visit France?',
           translation: line(
-            'Ask about the frequency of their cinema visits.',
-            'Как часто они ходят в кино?',
-            'À quelle fréquence vont-ils au cinéma ?',
-            'Wie oft gehen sie ins Kino?',
-            '¿Con qué frecuencia van al cine?',
-            'Com que frequência vão ao cinema?',
-            'Quanto spesso vanno al cinema?'
+            'Ask how many times you visit France.',
+            'Как часто ты ездишь во Францию?',
+            'À quelle fréquence vas-tu en France ?',
+            'Wie oft besuchst du Frankreich?',
+            '¿Con qué frecuencia visitas Francia?',
+            'Com que frequência visitas França?',
+            'Quanto spesso visiti la Francia?'
           ),
         },
       ],
@@ -157,13 +160,13 @@ export default buildRichLesson({
   ],
   contrasts: [
     {
-      first: 'Does he live in Paris?',
-      second: 'Does he lives in Paris?',
+      first: 'Does he live in France?',
+      second: 'Does he lives in France?',
       wrong: 'second',
       note: line(
         'Does already carries the -s, so the main verb stays in its base form: live.',
-        'Окончание -s уже в слове does, поэтому глагол остаётся в начальной форме: live.',
-        'Does porte déjà le -s : le verbe reste donc à la base verbale (live).',
+        'Окончание -s уже в слове does, поэтому основной глагол остаётся в начальной форме: live.',
+        'Does porte déjà le -s : le verbe principal reste donc à la base verbale (live).',
         'Das -s steckt schon in does, also bleibt das Hauptverb in der Grundform: live.',
         'Does ya lleva la -s, así que el verbo principal va sin -s: live.',
         'Does já traz o -s, por isso o verbo principal fica sem -s: live.',
@@ -185,8 +188,8 @@ export default buildRichLesson({
       ),
     },
     {
-      first: 'Does she like coffee? — Yes, she does.',
-      second: 'Does she like coffee? — Yes, she likes.',
+      first: 'Does she like tea? — Yes, she does.',
+      second: 'Does she like tea? — Yes, she likes.',
       wrong: 'second',
       note: line(
         'Use the helper verb in short answers (Yes, she does), not the main verb.',
@@ -215,7 +218,7 @@ export default buildRichLesson({
     },
     {
       word: 'Does he / she…?',
-      example: 'Does she work on Saturdays?',
+      example: 'Does she speak Spanish?',
       meaning: line(
         'question starter for he, she or it',
         'Он / она… (вопрос)',
@@ -241,7 +244,7 @@ export default buildRichLesson({
     },
     {
       word: 'Where…?',
-      example: 'Where does your brother live?',
+      example: 'Where does your brother work?',
       meaning: line(
         'asks about a place',
         'где? куда?',
@@ -254,7 +257,7 @@ export default buildRichLesson({
     },
     {
       word: 'When…?',
-      example: 'When do your classes start?',
+      example: 'When does school start?',
       meaning: line(
         'asks about a day or time',
         'когда?',
@@ -267,7 +270,7 @@ export default buildRichLesson({
     },
     {
       word: 'What time…?',
-      example: 'What time does the bus arrive?',
+      example: 'What time does the train leave?',
       meaning: line(
         'asks about the exact clock time',
         'во сколько?',
@@ -293,7 +296,7 @@ export default buildRichLesson({
     },
     {
       word: 'Why…?',
-      example: 'Why does she walk to work?',
+      example: 'Why do you study in the morning?',
       meaning: line(
         'asks for a reason',
         'почему?',
@@ -336,197 +339,425 @@ export default buildRichLesson({
       title: 'Getting to know someone',
       phrases: [
         'Where do you live?',
-        'What do you do?',
-        'Do you speak any other languages?',
-        'What do you like doing at the weekend?',
+        'Do you speak French?',
+        'What do you do at the weekend?',
+        'How often do you visit your friends?',
       ],
     },
     {
       title: 'Asking about someone else',
       phrases: [
-        'Where does your brother work?',
-        'Does she live near the centre?',
+        'Where does your sister work?',
+        'Does he drive to work?',
         'What time does the train leave?',
-        'How often does he go to the gym?',
+        'Does the bus stop near the station?',
       ],
     },
   ],
   dialogues: [
     {
-      title: 'At a language café',
+      title: 'Near the station',
       distractors: ['Does', 'don’t'],
       turns: [
         line(
-          '[Do] you come to this language café every week?',
-          'Ты приходишь в это языковое кафе каждую неделю?',
-          'Viens-tu dans ce café des langues chaque semaine ?',
-          'Kommst du jede Woche in dieses Sprachcafé?',
-          '¿Vienes a este café de idiomas cada semana?',
-          'Vens a este café de línguas todas as semanas?',
-          'Vieni in questo caffè linguistico ogni settimana?'
+          '[Do] you live near the station, Sam?',
+          'Ты живёшь рядом со станцией, Сэм?',
+          'Habites-tu près de la gare, Sam ?',
+          'Wohnst du nahe am Bahnhof, Sam?',
+          '¿Vives cerca de la estación, Sam?',
+          'Vives perto da estação, Sam?',
+          'Abiti vicino alla stazione, Sam?'
         ),
         line(
-          'Yes, I [do]. I love meeting new people here.',
-          'Да. Мне нравится знакомиться здесь с новыми людьми.',
-          'Oui. J’adore rencontrer de nouvelles personnes ici.',
-          'Ja. Ich treffe hier sehr gern neue Leute.',
-          'Sí. Me encanta conocer gente nueva aquí.',
-          'Sim. Adoro conhecer pessoas novas aqui.',
-          'Sì. Adoro conoscere persone nuove qui.'
+          'Yes, I [do]. My house is near the park.',
+          'Да. Мой дом рядом с парком.',
+          'Oui. Ma maison est près du parc.',
+          'Ja. Mein Haus ist nahe am Park.',
+          'Sí. Mi casa está cerca del parque.',
+          'Sim. A minha casa fica perto do parque.',
+          'Sì. La mia casa è vicino al parco.'
         ),
         line(
-          'Where do you work?',
-          'Где ты работаешь?',
-          'Où travailles-tu ?',
-          'Wo arbeitest du?',
-          '¿Dónde trabajas?',
-          'Onde trabalhas?',
-          'Dove lavori?'
+          'Do you drive to work?',
+          'Ты ездишь на работу на машине?',
+          'Conduis-tu pour aller au travail ?',
+          'Fährst du mit dem Auto zur Arbeit?',
+          '¿Conduces hasta el trabajo?',
+          'Conduzes até ao trabalho?',
+          'Guidi per andare al lavoro?'
         ),
         line(
-          'I teach maths at a small school near the river.',
-          'Я преподаю математику в небольшой школе у реки.',
-          'J’enseigne les maths dans une petite école près de la rivière.',
-          'Ich unterrichte Mathe an einer kleinen Schule am Fluss.',
-          'Enseño matemáticas en una escuela pequeña cerca del río.',
-          'Ensino matemática numa pequena escola perto do rio.',
-          'Insegno matematica in una piccola scuola vicino al fiume.'
+          'No, I don’t. I go on my bike!',
+          'Нет. Я езжу на велосипеде!',
+          'Non. J’y vais à vélo !',
+          'Nein. Ich fahre mit dem Fahrrad!',
+          'No. ¡Voy en mi bici!',
+          'Não. Vou de bicicleta!',
+          'No. Vado in bici!'
         ),
       ],
     },
     {
-      title: 'Asking about a friend',
-      distractors: ['Do', 'lives'],
+      title: 'Speaking languages',
+      distractors: ['Do', 'speaks'],
       turns: [
         line(
-          '[Does] your friend Maya live in Berlin?',
-          'Твоя подруга Майя живёт в Берлине?',
-          'Ton amie Maya habite-t-elle à Berlin ?',
-          'Wohnt deine Freundin Maya in Berlin?',
-          '¿Tu amiga Maya vive en Berlín?',
-          'A tua amiga Maya vive em Berlim?',
-          'La tua amica Maya abita a Berlino?'
+          '[Does] Ana speak French?',
+          'Ана говорит по-французски?',
+          'Ana parle-t-elle français ?',
+          'Spricht Ana Französisch?',
+          '¿Ana habla francés?',
+          'A Ana fala francês?',
+          'Ana parla francese?'
         ),
         line(
-          'No, she [doesn’t]. She lives in Munich now.',
-          'Нет. Сейчас она живёт в Мюнхене.',
-          'Non. Elle habite à Munich maintenant.',
-          'Nein. Sie wohnt jetzt in München.',
-          'No. Ahora vive en Múnich.',
-          'Não. Agora vive em Munique.',
-          'No. Adesso abita a Monaco di Baviera.'
+          'Yes, she [does]. She studies every day.',
+          'Да. Она занимается каждый день.',
+          'Oui. Elle étudie tous les jours.',
+          'Ja. Sie lernt jeden Tag.',
+          'Sí. Estudia todos los días.',
+          'Sim. Ela estuda todos os dias.',
+          'Sì. Studia ogni giorno.'
         ),
         line(
-          'How often does she visit you?',
-          'Как часто она приезжает к тебе в гости?',
-          'À quelle fréquence te rend-elle visite ?',
-          'Wie oft besucht sie dich?',
-          '¿Con qué frecuencia te visita?',
-          'Com que frequência te visita?',
-          'Quanto spesso viene a trovarti?'
+          'Does she speak Japanese?',
+          'Она говорит по-японски?',
+          'Parle-t-elle japonais ?',
+          'Spricht sie Japanisch?',
+          '¿Habla japonés?',
+          'Fala japonês?',
+          'Parla giapponese?'
         ),
         line(
-          'Twice a year, usually in spring and autumn.',
-          'Два раза в год, обычно весной и осенью.',
-          'Deux fois par an, en général au printemps et en automne.',
-          'Zweimal im Jahr, meistens im Frühling und im Herbst.',
-          'Dos veces al año, normalmente en primavera y otoño.',
-          'Duas vezes por ano, normalmente na primavera e no outono.',
-          'Due volte all’anno, di solito in primavera e in autunno.'
+          'No, she doesn’t. That language is hard!',
+          'Нет. Этот язык сложный!',
+          'Non. C’est une langue difficile !',
+          'Nein. Diese Sprache ist schwer!',
+          'No. ¡Ese idioma es difícil!',
+          'Não. Essa língua é difícil!',
+          'No. Quella lingua è difficile!'
         ),
       ],
     },
     {
-      title: 'At the station',
+      title: 'The next train',
       distractors: ['do', 'stops'],
       turns: [
         line(
-          'Excuse me, what time [does] the next bus to Oxford leave?',
-          'Извините, во сколько отходит следующий автобус в Оксфорд?',
-          'Excusez-moi, à quelle heure part le prochain bus pour Oxford ?',
-          'Entschuldigung, wann fährt der nächste Bus nach Oxford ab?',
-          'Disculpe, ¿a qué hora sale el próximo autobús a Oxford?',
-          'Desculpe, a que horas parte o próximo autocarro para Oxford?',
-          'Scusi, a che ora parte il prossimo autobus per Oxford?'
+          'What time [does] the train leave?',
+          'Во сколько отправляется поезд?',
+          'À quelle heure part le train ?',
+          'Wann fährt der Zug ab?',
+          '¿A qué hora sale el tren?',
+          'A que horas parte o comboio?',
+          'A che ora parte il treno?'
         ),
         line(
-          'It leaves at quarter past three from stop four.',
-          'Он отходит в четверть четвёртого от четвёртой остановки.',
-          'Il part à quinze heures quinze de l’arrêt quatre.',
-          'Er fährt um Viertel nach drei von Haltestelle vier ab.',
-          'Sale a las tres y cuarto desde la parada cuatro.',
-          'Parte às três e um quarto da paragem quatro.',
-          'Parte alle tre e un quarto dalla fermata quattro.'
+          'At quarter past eight.',
+          'В четверть девятого.',
+          'À huit heures et quart.',
+          'Um Viertel nach acht.',
+          'A las ocho y cuarto.',
+          'Às oito e um quarto.',
+          'Alle otto e un quarto.'
         ),
         line(
-          'Does it [stop] near the university?',
-          'Он останавливается рядом с университетом?',
-          'S’arrête-t-il près de l’université ?',
-          'Hält er in der Nähe der Universität?',
-          '¿Para cerca de la universidad?',
-          'Para perto da universidade?',
-          'Si ferma vicino all’università?'
+          'Does it [stop] near the school?',
+          'Он останавливается рядом со школой?',
+          'S’arrête-t-il près de l’école ?',
+          'Hält er nahe an der Schule?',
+          '¿Para cerca de la escuela?',
+          'Para perto da escola?',
+          'Si ferma vicino alla scuola?'
+        ),
+        line('Yes, it does!', 'Да!', 'Oui !', 'Ja!', '¡Sí!', 'Sim!', 'Sì!'),
+      ],
+    },
+    {
+      title: 'Morning study',
+      distractors: ['does', 'Where'],
+      turns: [
+        line(
+          '[How] often do you study French?',
+          'Как часто ты учишь французский?',
+          'À quelle fréquence étudies-tu le français ?',
+          'Wie oft lernst du Französisch?',
+          '¿Con qué frecuencia estudias francés?',
+          'Com que frequência estudas francês?',
+          'Quanto spesso studi francese?'
         ),
         line(
-          'Yes, it does — right outside the main gate.',
-          'Да — прямо у главного входа.',
-          'Oui, juste devant l’entrée principale.',
-          'Ja, genau vor dem Haupteingang.',
-          'Sí, justo delante de la entrada principal.',
-          'Sim, mesmo em frente à entrada principal.',
-          'Sì, proprio davanti all’ingresso principale.'
+          'Every morning at seven.',
+          'Каждое утро в семь.',
+          'Chaque matin à sept heures.',
+          'Jeden Morgen um sieben.',
+          'Todas las mañanas a las siete.',
+          'Todas as manhãs às sete.',
+          'Ogni mattina alle sette.'
+        ),
+        line(
+          'Why [do] you study early?',
+          'Почему ты занимаешься рано?',
+          'Pourquoi étudies-tu tôt ?',
+          'Warum lernst du früh?',
+          '¿Por qué estudias temprano?',
+          'Porque é que estudas cedo?',
+          'Perché studi presto?'
+        ),
+        line(
+          'Because the house is quiet in the morning.',
+          'Потому что утром дома тихо.',
+          'Parce que la maison est calme le matin.',
+          'Weil das Haus morgens ruhig ist.',
+          'Porque la casa está tranquila por la mañana.',
+          'Porque a casa está calma de manhã.',
+          'Perché la casa è silenziosa al mattino.'
         ),
       ],
     },
     {
-      title: 'Daily habits',
-      distractors: ['does', 'Where'],
+      title: 'The local shop',
+      distractors: ['do', 'opens'],
       turns: [
         line(
-          '[How] often do you practise English?',
-          'Как часто ты занимаешься английским?',
-          'À quelle fréquence pratiques-tu l’anglais ?',
-          'Wie oft übst du Englisch?',
-          '¿Con qué frecuencia practicas inglés?',
-          'Com que frequência praticas inglês?',
-          'Quanto spesso fai pratica di inglese?'
+          'When [does] the shop open?',
+          'Когда открывается магазин?',
+          'Quand ouvre le magasin ?',
+          'Wann öffnet der Laden?',
+          '¿Cuándo abre la tienda?',
+          'Quando abre a loja?',
+          'Quando apre il negozio?'
         ),
         line(
-          'Every morning for fifteen minutes.',
-          'Каждое утро по пятнадцать минут.',
-          'Chaque matin pendant quinze minutes.',
-          'Jeden Morgen fünfzehn Minuten lang.',
-          'Todas las mañanas durante quince minutos.',
-          'Todas as manhãs durante quinze minutos.',
-          'Ogni mattina per quindici minuti.'
+          'It opens at eight o’clock.',
+          'Он открывается в восемь часов.',
+          'Il ouvre à huit heures.',
+          'Er öffnet um acht Uhr.',
+          'Abre a las ocho en punto.',
+          'Abre às oito em ponto.',
+          'Apre alle otto in punto.'
         ),
         line(
-          'Why [do] you study in the morning?',
-          'Почему ты занимаешься именно утром?',
-          'Pourquoi étudies-tu le matin ?',
-          'Warum lernst du morgens?',
-          '¿Por qué estudias por la mañana?',
-          'Porque é que estudas de manhã?',
-          'Perché studi la mattina?'
+          'Does it [open] on Sunday?',
+          'Он открывается в воскресенье?',
+          'Ouvre-t-il le dimanche ?',
+          'Öffnet er am Sonntag?',
+          '¿Abre el domingo?',
+          'Abre ao domingo?',
+          'Apre la domenica?'
         ),
         line(
-          'Because my head is fresh and the house is quiet.',
-          'Потому что голова свежая и дома тихо.',
-          'Parce que j’ai l’esprit frais et que la maison est calme.',
-          'Weil mein Kopf frisch ist und das Haus ruhig ist.',
-          'Porque tengo la mente despejada y la casa está tranquila.',
-          'Porque tenho a cabeça fresca e a casa está calma.',
-          'Perché ho la mente fresca e la casa è silenziosa.'
+          'No, it doesn’t open on Sunday.',
+          'Нет, в воскресенье он не открывается.',
+          'Non, il n’ouvre pas le dimanche.',
+          'Nein, am Sonntag öffnet er nicht.',
+          'No, no abre el domingo.',
+          'Não, não abre ao domingo.',
+          'No, la domenica non apre.'
         ),
+      ],
+    },
+    {
+      title: 'School time',
+      distractors: ['do', 'starts'],
+      turns: [
+        line(
+          'What time does school [start]?',
+          'Во сколько начинаются занятия в школе?',
+          'À quelle heure commence l’école ?',
+          'Wann beginnt die Schule?',
+          '¿A qué hora empieza la escuela?',
+          'A que horas começa a escola?',
+          'A che ora inizia la scuola?'
+        ),
+        line(
+          'School starts at half past eight.',
+          'Занятия начинаются в полдевятого.',
+          'L’école commence à huit heures et demie.',
+          'Die Schule beginnt um halb neun.',
+          'La escuela empieza a las ocho y media.',
+          'A escola começa às oito e meia.',
+          'La scuola inizia alle otto e mezza.'
+        ),
+        line(
+          '[Do] you go by bus?',
+          'Ты ездишь на автобусе?',
+          'Y vas-tu en bus ?',
+          'Fährst du mit dem Bus?',
+          '¿Vas en autobús?',
+          'Vais de autocarro?',
+          'Vai in autobus?'
+        ),
+        line(
+          'Yes, the bus stops near my house.',
+          'Да, автобус останавливается рядом с моим домом.',
+          'Oui, le bus s’arrête près de ma maison.',
+          'Ja, der Bus hält nahe an meinem Haus.',
+          'Sí, el autobús para cerca de mi casa.',
+          'Sim, o autocarro para perto da minha casa.',
+          'Sì, l’autobus si ferma vicino a casa mia.'
+        ),
+      ],
+    },
+    {
+      title: 'Visiting Italy',
+      distractors: ['does', 'visits'],
+      turns: [
+        line(
+          'How often [do] you visit Italy?',
+          'Как часто ты бываешь в Италии?',
+          'À quelle fréquence visites-tu l’Italie ?',
+          'Wie oft besuchst du Italien?',
+          '¿Con qué frecuencia visitas Italia?',
+          'Com que frequência visitas Itália?',
+          'Quanto spesso visiti l’Italia?'
+        ),
+        line(
+          'Twice a year, with my sister.',
+          'Два раза в год, с сестрой.',
+          'Deux fois par an, avec ma sœur.',
+          'Zweimal im Jahr, mit meiner Schwester.',
+          'Dos veces al año, con mi hermana.',
+          'Duas vezes por ano, com a minha irmã.',
+          'Due volte all’anno, con mia sorella.'
+        ),
+        line(
+          'Does she [visit] France, too?',
+          'Она во Францию тоже ездит?',
+          'Visite-t-elle aussi la France ?',
+          'Besucht sie auch Frankreich?',
+          '¿También visita Francia?',
+          'Ela também visita França?',
+          'Visita anche la Francia?'
+        ),
+        line(
+          'Yes, once a year!',
+          'Да, раз в год!',
+          'Oui, une fois par an !',
+          'Ja, einmal im Jahr!',
+          '¡Sí, una vez al año!',
+          'Sim, uma vez por ano!',
+          'Sì, una volta all’anno!'
+        ),
+      ],
+    },
+    {
+      title: 'Driving to work',
+      distractors: ['Do', 'drives'],
+      turns: [
+        line(
+          '[Does] your brother drive to work?',
+          'Твой брат ездит на работу на машине?',
+          'Ton frère conduit-il pour aller au travail ?',
+          'Fährt dein Bruder mit dem Auto zur Arbeit?',
+          '¿Tu hermano conduce hasta el trabajo?',
+          'O teu irmão conduz até ao trabalho?',
+          'Tuo fratello guida per andare al lavoro?'
+        ),
+        line(
+          'No, he [doesn’t]. He doesn’t have a car.',
+          'Нет. У него нет машины.',
+          'Non. Il n’a pas de voiture.',
+          'Nein. Er hat kein Auto.',
+          'No. No tiene coche.',
+          'Não. Ele não tem carro.',
+          'No. Non ha la macchina.'
+        ),
+        line(
+          'How does he go to work?',
+          'Как он добирается на работу?',
+          'Comment va-t-il au travail ?',
+          'Wie kommt er zur Arbeit?',
+          '¿Cómo va al trabajo?',
+          'Como vai para o trabalho?',
+          'Come va al lavoro?'
+        ),
+        line(
+          'He goes on the bus!',
+          'Он ездит на автобусе!',
+          'Il prend le bus !',
+          'Er fährt mit dem Bus!',
+          '¡Va en autobús!',
+          'Vai de autocarro!',
+          'Va in autobus!'
+        ),
+      ],
+    },
+    {
+      title: 'Quiet house',
+      distractors: ['do', 'Where'],
+      turns: [
+        line(
+          '[Why] does Sam work at home on Friday?',
+          'Почему Сэм работает дома в пятницу?',
+          'Pourquoi Sam travaille-t-il à la maison le vendredi ?',
+          'Warum arbeitet Sam am Freitag zu Hause?',
+          '¿Por qué trabaja Sam en casa el viernes?',
+          'Porque é que o Sam trabalha em casa à sexta?',
+          'Perché Sam lavora da casa il venerdì?'
+        ),
+        line(
+          '[Because] his house is quiet!',
+          'Потому что у него дома тихо!',
+          'Parce que sa maison est calme !',
+          'Weil sein Haus ruhig ist!',
+          '¡Porque su casa está tranquila!',
+          'Porque a casa dele é calma!',
+          'Perché casa sua è silenziosa!'
+        ),
+        line(
+          'Does he finish work early?',
+          'Он заканчивает работу рано?',
+          'Finit-il le travail tôt ?',
+          'Macht er früh Feierabend?',
+          '¿Termina de trabajar temprano?',
+          'Acaba o trabalho cedo?',
+          'Finisce di lavorare presto?'
+        ),
+        line('Yes, he does!', 'Да!', 'Oui !', 'Ja!', '¡Sí!', 'Sim!', 'Sì!'),
+      ],
+    },
+    {
+      title: 'Free time questions',
+      distractors: ['Does', 'plays'],
+      turns: [
+        line(
+          'What [do] your friends do at the weekend?',
+          'Чем твои друзья занимаются на выходных?',
+          'Que font tes amis le week-end ?',
+          'Was machen deine Freunde am Wochenende?',
+          '¿Qué hacen tus amigos el fin de semana?',
+          'O que fazem os teus amigos ao fim de semana?',
+          'Cosa fanno i tuoi amici nel fine settimana?'
+        ),
+        line(
+          'They [play] tennis or go for a walk.',
+          'Они играют в теннис или ходят на прогулку.',
+          'Ils jouent au tennis ou vont se promener.',
+          'Sie spielen Tennis oder gehen spazieren.',
+          'Juegan al tenis o salen a pasear.',
+          'Jogam ténis ou vão dar um passeio.',
+          'Giocano a tennis o fanno una passeggiata.'
+        ),
+        line(
+          'Do they live near you?',
+          'Они живут рядом с тобой?',
+          'Habitent-ils près de chez toi ?',
+          'Wohnen sie in deiner Nähe?',
+          '¿Viven cerca de ti?',
+          'Vivem perto de ti?',
+          'Abitano vicino a te?'
+        ),
+        line('Yes, they do!', 'Да!', 'Oui !', 'Ja!', '¡Sí!', 'Sim!', 'Sì!'),
       ],
     },
   ],
   choiceExercise: [
     {
-      prompt: '___ your sister live in Madrid?',
+      prompt: '___ your sister live in Spain?',
       options: ['Do', 'Does', 'Is'],
       answerIndex: 1,
-      completed: 'Does your sister live in Madrid?',
+      completed: 'Does your sister live in Spain?',
       explanation: line(
         'Your sister = she, and live is a main verb, so start with Does.',
         'Your sister = she, а live — основной глагол, поэтому вопрос начинается с Does.',
@@ -538,10 +769,10 @@ export default buildRichLesson({
       ),
     },
     {
-      prompt: 'Does Tom ___ coffee in the morning?',
+      prompt: 'Does Sam ___ coffee in the morning?',
       options: ['drink', 'drinks', 'drinking'],
       answerIndex: 0,
-      completed: 'Does Tom drink coffee in the morning?',
+      completed: 'Does Sam drink coffee in the morning?',
       explanation: line(
         'After Does, use the base form drink without -s.',
         'После Does используется начальная форма drink без -s.',
@@ -558,20 +789,20 @@ export default buildRichLesson({
       answerIndex: 2,
       completed: 'Yes, they do.',
       explanation: line(
-        'Echo the helper verb in short answers: Yes, they do.',
-        'В кратких ответах повторяйте вспомогательный глагол: Yes, they do.',
-        'Reprenez l’auxiliaire dans la réponse courte : Yes, they do.',
-        'Wiederhole in der Kurzantwort das Hilfsverb: Yes, they do.',
-        'Repite el auxiliar en la respuesta corta: Yes, they do.',
-        'Repita o auxiliar na resposta curta: Yes, they do.',
-        'Ripeti l’ausiliare nella risposta breve: Yes, they do.'
+        'Echo the helper verb in short answers: “Yes, they do.”',
+        'В кратких ответах повторяйте вспомогательный глагол: «Yes, they do.»',
+        'Reprenez l’auxiliaire dans la réponse courte : « Yes, they do. »',
+        'Wiederhole in der Kurzantwort das Hilfsverb: „Yes, they do.“',
+        'Repite el auxiliar en la respuesta corta: «Yes, they do.»',
+        'Repita o auxiliar na resposta curta: «Yes, they do.»',
+        'Ripeti l’ausiliare nella risposta breve: «Yes, they do.»'
       ),
     },
     {
-      prompt: '___ do you go to the gym? — Twice a week.',
+      prompt: '___ do you go swimming? — Twice a week.',
       options: ['What time', 'How often', 'Where'],
       answerIndex: 1,
-      completed: 'How often do you go to the gym?',
+      completed: 'How often do you go swimming?',
       explanation: line(
         'Ask about frequency (“Twice a week”) with How often.',
         'О частоте («два раза в неделю») спрашивают с помощью How often.',
@@ -583,22 +814,22 @@ export default buildRichLesson({
       ),
     },
     {
-      prompt: 'What time ___ the museum open?',
+      prompt: 'What time ___ the shop open?',
       options: ['do', 'is', 'does'],
       answerIndex: 2,
-      completed: 'What time does the museum open?',
+      completed: 'What time does the shop open?',
       explanation: line(
-        'The museum = it, so use does before the subject and base verb open.',
-        'The museum = it, поэтому перед подлежащим нужно does и начальная форма open.',
-        'The museum = it : utilisez does devant le sujet et la base verbale open.',
-        'The museum = it, also steht does vor dem Subjekt und der Grundform open.',
-        'The museum = it, así que usa does antes del sujeto y la forma base open.',
-        'The museum = it, logo usa-se does antes do sujeito e da forma base open.',
-        'The museum = it, quindi si usa does prima del soggetto e della forma base open.'
+        'The shop = it, so use does before the subject and base verb open.',
+        'The shop = it, поэтому перед подлежащим нужно does и начальная форма open.',
+        'The shop = it : utilisez does devant le sujet et la base verbale open.',
+        'The shop = it, also steht does vor dem Subjekt und der Grundform open.',
+        'The shop = it, así que usa does antes del sujeto y la forma base open.',
+        'The shop = it, logo usa-se does antes do sujeito e da forma base open.',
+        'The shop = it, quindi si usa does prima del soggetto e della forma base open.'
       ),
     },
     {
-      prompt: '“Does Leo play tennis?” — “No, ___.”',
+      prompt: '“Does Sam play tennis?” — “No, ___.”',
       options: ['he don’t', 'he doesn’t', 'he not'],
       answerIndex: 1,
       completed: 'No, he doesn’t.',
@@ -616,19 +847,19 @@ export default buildRichLesson({
   sentenceExercise: [
     {
       translation: line(
-        'Ask if the listener lives close by (do / you / live / near here).',
-        'Ты живёшь недалеко отсюда?',
-        'Habites-tu près d’ici ?',
-        'Wohnst du hier in der Nähe?',
-        '¿Vives cerca de aquí?',
-        'Vives perto daqui?',
-        'Abiti qui vicino?'
+        'Ask if the listener lives close to the station (do / you / live / near the station).',
+        'Ты живёшь рядом со станцией?',
+        'Habites-tu près de la gare ?',
+        'Wohnst du nahe am Bahnhof?',
+        '¿Vives cerca de la estación?',
+        'Vives perto da estação?',
+        'Abiti vicino alla stazione?'
       ),
-      tokens: ['Do', 'you', 'live', 'near', 'here?'],
-      sentence: 'Do you live near here?',
+      tokens: ['Do', 'you', 'live', 'near', 'the', 'station?'],
+      sentence: 'Do you live near the station?',
       explanation: line(
         'Word order: Do + subject (you) + base verb (live).',
-        'Порядок слов: Do + подлежащее (you) + начальная форма глагола (live).',
+        'Порядок слов: Do + подлежащее (you) + начальная форма (live).',
         'Ordre des mots : Do + sujet (you) + base verbale (live).',
         'Wortstellung: Do + Subjekt (you) + Grundform (live).',
         'Orden: Do + sujeto (you) + forma base (live).',
@@ -671,13 +902,13 @@ export default buildRichLesson({
       tokens: ['Where', 'does', 'your', 'brother', 'work?'],
       sentence: 'Where does your brother work?',
       explanation: line(
-        'Question word + does + subject + base verb: Where does your brother work?',
-        'Вопросительное слово + does + подлежащее + начальная форма глагола: Where does your brother work?',
+        'Question word + does + subject + base verb: “Where does your brother work?”',
+        'Вопросительное слово + does + подлежащее + начальная форма глагола: «Where does your brother work?»',
         'Mot interrogatif + does + sujet + base verbale : « Where does your brother work? »',
-        'Fragewort + does + Subjekt + Grundform: Where does your brother work?',
-        'Palabra interrogativa + does + sujeto + forma base: Where does your brother work?',
-        'Palavra interrogativa + does + sujeito + forma base: Where does your brother work?',
-        'Parola interrogativa + does + soggetto + forma base: Where does your brother work?'
+        'Fragewort + does + Subjekt + Grundform: „Where does your brother work?“',
+        'Palabra interrogativa + does + sujeto + forma base: «Where does your brother work?»',
+        'Palavra interrogativa + does + sujeito + forma base: «Where does your brother work?»',
+        'Parola interrogativa + does + soggetto + forma base: «Where does your brother work?»'
       ),
     },
     {
@@ -715,8 +946,8 @@ export default buildRichLesson({
       tokens: ['How', 'often', 'do', 'they', 'play', 'tennis?'],
       sentence: 'How often do they play tennis?',
       explanation: line(
-        'How often + do + subject (they) + base verb (play).',
-        'Порядок слов: How often + do + подлежащее (they) + начальная форма глагола (play).',
+        'Word order: How often + do + subject (they) + base verb (play).',
+        'Порядок слов: How often + do + подлежащее (they) + начальная форма (play).',
         'Ordre des mots : How often + do + sujet (they) + base verbale (play).',
         'Wortstellung: How often + do + Subjekt (they) + Grundform (play).',
         'Orden: How often + do + sujeto (they) + forma base (play).',
@@ -726,44 +957,44 @@ export default buildRichLesson({
     },
     {
       translation: line(
-        'Ask for the reason she walks to her job (why / does / she / walk).',
-        'Почему она ходит на работу пешком?',
-        'Pourquoi va-t-elle au travail à pied ?',
-        'Warum geht sie zu Fuß zur Arbeit?',
-        '¿Por qué va andando al trabajo?',
-        'Porque é que ela vai a pé para o trabalho?',
-        'Perché va al lavoro a piedi?'
+        'Ask for the reason she studies early (why / does / she / study / early).',
+        'Почему она занимается рано?',
+        'Pourquoi étudie-t-elle tôt ?',
+        'Warum lernt sie früh?',
+        '¿Por qué estudia temprano?',
+        'Porque é que ela estuda cedo?',
+        'Perché studia presto?'
       ),
-      tokens: ['Why', 'does', 'she', 'walk', 'to', 'work?'],
-      sentence: 'Why does she walk to work?',
+      tokens: ['Why', 'does', 'she', 'study', 'early?'],
+      sentence: 'Why does she study early?',
       explanation: line(
-        'Why + does + she + walk (base form, no -s).',
-        'Порядок слов: Why + does + she + начальная форма walk (без -s).',
-        'Ordre des mots : Why + does + she + base verbale walk (sans -s).',
-        'Wortstellung: Why + does + she + Grundform walk (ohne -s).',
-        'Orden: Why + does + she + forma base walk (sin -s).',
-        'Ordem: Why + does + she + forma base walk (sem -s).',
-        'Ordine: Why + does + she + forma base walk (senza -s).'
+        'Word order: Why + does + she + study (base form, no -s).',
+        'Порядок слов: Why + does + she + study (начальная форма, без -s).',
+        'Ordre des mots : Why + does + she + study (base verbale, sans -s).',
+        'Wortstellung: Why + does + she + study (Grundform, ohne -s).',
+        'Orden: Why + does + she + study (forma base, sin -s).',
+        'Ordem: Why + does + she + study (forma base, sem -s).',
+        'Ordine: Why + does + she + study (forma base, senza -s).'
       ),
     },
   ],
   spotFixExercise: [
     {
-      mistake: 'Does she works on Saturdays?',
+      mistake: 'Does she works on Saturday?',
       options: [
-        'Does she work on Saturdays?',
-        'Do she work on Saturdays?',
-        'Is she work on Saturdays?',
+        'Does she work on Saturday?',
+        'Do she work on Saturday?',
+        'Is she work on Saturday?',
       ],
       answerIndex: 0,
       explanation: line(
-        'After Does, the main verb never takes -s: Does she work…?',
-        'После Does к основному глаголу -s не добавляется: Does she work…?',
+        'After Does, the main verb never takes -s: “Does she work…?”',
+        'После Does к основному глаголу -s не добавляется: «Does she work…?»',
         'Après Does, le verbe principal ne prend jamais -s : « Does she work…? »',
-        'Nach Does bekommt das Hauptverb kein -s: Does she work…?',
-        'Después de Does, el verbo principal nunca lleva -s: Does she work…?',
-        'Depois de Does, o verbo principal nunca leva -s: Does she work…?',
-        'Dopo Does il verbo principale non prende mai -s: Does she work…?'
+        'Nach Does bekommt das Hauptverb kein -s: „Does she work…?“',
+        'Después de Does, el verbo principal nunca lleva -s: «Does she work…?»',
+        'Depois de Does, o verbo principal nunca leva -s: «Does she work…?»',
+        'Dopo Does il verbo principale non prende mai -s: «Does she work…?»'
       ),
     },
     {
@@ -771,59 +1002,63 @@ export default buildRichLesson({
       options: ['Where are you live?', 'Where do you live?', 'Where does you live?'],
       answerIndex: 1,
       explanation: line(
-        'Put do before you in Present Simple questions: Where do you live?',
-        'В вопросах Present Simple перед you нужен глагол do: Where do you live?',
+        'Put do before you in Present Simple questions: “Where do you live?”',
+        'В вопросах Present Simple перед you нужен глагол do: «Where do you live?»',
         'Mettez do devant you dans les questions au Present Simple : « Where do you live? »',
-        'Stelle bei Fragen im Present Simple do vor you: Where do you live?',
-        'Pon do delante de you en preguntas de Present Simple: Where do you live?',
-        'Ponha do antes de you em perguntas no Present Simple: Where do you live?',
-        'Metti do prima di you nelle domande al Present Simple: Where do you live?'
+        'Stelle bei Fragen im Present Simple do vor you: „Where do you live?“',
+        'Pon do delante de you en preguntas de Present Simple: «Where do you live?»',
+        'Ponha do antes de you em perguntas no Present Simple: «Where do you live?»',
+        'Metti do prima di you nelle domande al Present Simple: «Where do you live?»'
       ),
     },
     {
-      mistake: 'Do he like spicy food?',
-      options: ['Does he likes spicy food?', 'Is he like spicy food?', 'Does he like spicy food?'],
+      mistake: 'Do he like Italian food?',
+      options: [
+        'Does he likes Italian food?',
+        'Is he like Italian food?',
+        'Does he like Italian food?',
+      ],
       answerIndex: 2,
       explanation: line(
-        'With he, she and it, start the question with Does + base verb: Does he like…?',
-        'С he, she и it вопрос начинается с Does + начальная форма глагола: Does he like…?',
+        'With he, she and it, start the question with Does + base verb: “Does he like…?”',
+        'С he, she и it вопрос начинается с Does + начальная форма: «Does he like…?»',
         'Avec he, she et it, commencez par Does + base verbale : « Does he like…? »',
-        'Bei he, she und it beginnt die Frage mit Does + Grundform: Does he like…?',
-        'Con he, she e it, empieza con Does + forma base: Does he like…?',
-        'Com he, she e it, comece com Does + forma base: Does he like…?',
-        'Con he, she e it si inizia con Does + forma base: Does he like…?'
+        'Bei he, she und it beginnt die Frage mit Does + Grundform: „Does he like…?“',
+        'Con he, she e it, empieza con Does + forma base: «Does he like…?»',
+        'Com he, she e it, comece com Does + forma base: «Does he like…?»',
+        'Con he, she e it si inizia con Does + forma base: «Does he like…?»'
       ),
     },
     {
-      mistake: 'What time starts the film?',
+      mistake: 'What time opens the shop?',
       options: [
-        'What time does the film start?',
-        'What time do the film start?',
-        'What time does start the film?',
+        'What time does the shop open?',
+        'What time do the shop open?',
+        'What time does open the shop?',
       ],
       answerIndex: 0,
       explanation: line(
-        'Keep the order: What time + does + subject (the film) + base verb (start).',
-        'Соблюдайте порядок: What time + does + подлежащее (the film) + начальная форма (start).',
-        'Gardez l’ordre : What time + does + sujet (the film) + base verbale (start).',
-        'Halte die Reihenfolge ein: What time + does + Subjekt (the film) + Grundform (start).',
-        'Mantén el orden: What time + does + sujeto (the film) + forma base (start).',
-        'Mantenha a ordem: What time + does + sujeito (the film) + forma base (start).',
-        'Mantieni l’ordine: What time + does + soggetto (the film) + forma base (start).'
+        'Keep the order: What time + does + subject (the shop) + base verb (open).',
+        'Соблюдайте порядок: What time + does + подлежащее (the shop) + начальная форма (open).',
+        'Gardez l’ordre : What time + does + sujet (the shop) + base verbale (open).',
+        'Halte die Reihenfolge ein: What time + does + Subjekt (the shop) + Grundform (open).',
+        'Mantén el orden: What time + does + sujeto (the shop) + forma base (open).',
+        'Mantenha a ordem: What time + does + sujeito (the shop) + forma base (open).',
+        'Mantieni l’ordine: What time + does + soggetto (the shop) + forma base (open).'
       ),
     },
     {
-      mistake: 'Does Anna have a bike? — Yes, she has.',
+      mistake: 'Does Ana have a bike? — Yes, she has.',
       options: ['Yes, she have.', 'Yes, she does.', 'Yes, she do.'],
       answerIndex: 1,
       explanation: line(
-        'Match the question’s helper verb Does in the short answer: Yes, she does.',
-        'Краткий ответ повторяет вспомогательный глагол вопроса Does: Yes, she does.',
-        'La réponse courte reprend l’auxiliaire Does de la question : Yes, she does.',
-        'Die Kurzantwort greift das Hilfsverb Does aus der Frage auf: Yes, she does.',
-        'La respuesta corta repite el auxiliar Does de la pregunta: Yes, she does.',
-        'A resposta curta repete o auxiliar Does da pergunta: Yes, she does.',
-        'La risposta breve riprende l’ausiliare Does della domanda: Yes, she does.'
+        'Match the question’s helper verb Does in the short answer: “Yes, she does.”',
+        'Краткий ответ повторяет вспомогательный глагол вопроса Does: «Yes, she does.»',
+        'La réponse courte reprend l’auxiliaire Does de la question : « Yes, she does. »',
+        'Die Kurzantwort greift das Hilfsverb Does aus der Frage auf: „Yes, she does.“',
+        'La respuesta corta repite el auxiliar Does de la pregunta: «Yes, she does.»',
+        'A resposta curta repete o auxiliar Does da pergunta: «Yes, she does.»',
+        'La risposta breve riprende l’ausiliare Does della domanda: «Yes, she does.»'
       ),
     },
     {
@@ -835,13 +1070,13 @@ export default buildRichLesson({
       ],
       answerIndex: 2,
       explanation: line(
-        'Your brother = he, so use does + base verb go: How often does your brother go running?',
-        'Your brother = he, поэтому нужно does + начальная форма go: How often does your brother go running?',
+        'Your brother = he, so use does + base verb go: “How often does your brother go running?”',
+        'Your brother = he, поэтому нужно does + начальная форма go: «How often does your brother go running?»',
         'Your brother = he : utilisez does + la base verbale go (« How often does your brother go running? »).',
-        'Your brother = he, also nutzt man does + Grundform go: How often does your brother go running?',
-        'Your brother = he, así que usa does + forma base go: How often does your brother go running?',
-        'Your brother = he, logo usa-se does + forma base go: How often does your brother go running?',
-        'Your brother = he, quindi si usa does + forma base go: How often does your brother go running?'
+        'Your brother = he, also nutzt man does + Grundform go: „How often does your brother go running?“',
+        'Your brother = he, así que usa does + forma base go: «How often does your brother go running?»',
+        'Your brother = he, logo usa-se does + forma base go: «How often does your brother go running?»',
+        'Your brother = he, quindi si usa does + forma base go: «How often does your brother go running?»'
       ),
     },
   ],

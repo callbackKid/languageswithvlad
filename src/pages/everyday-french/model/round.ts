@@ -1,6 +1,7 @@
 import { shuffle } from '@/shared/lib/util';
 
 const ENGLISH_TASKS = 10;
+const ENGLISH_DIALOGUE_TASKS = 5;
 
 export type RoundScore = {
   right: number;
@@ -10,6 +11,11 @@ export type RoundScore = {
 export const practiceRound = <Item>(items: readonly Item[], language: 'fr' | 'en') =>
   language === 'en' && items.length > ENGLISH_TASKS
     ? shuffle(items).slice(0, ENGLISH_TASKS)
+    : items;
+
+export const practiceDialogueRound = <Item>(items: readonly Item[], language: 'fr' | 'en') =>
+  language === 'en' && items.length > ENGLISH_DIALOGUE_TASKS
+    ? shuffle(items).slice(0, ENGLISH_DIALOGUE_TASKS)
     : items;
 
 // Finds the next unchecked dialogue after currentIndex, wrapping to earlier ones if needed.

@@ -13,7 +13,7 @@ import { collectDialogueBlanks, formatCompleteTurn, gradeDialogueGaps } from '..
 import {
   type RoundScore,
   nextUncheckedRound,
-  practiceRound,
+  practiceDialogueRound,
   totalRoundScores,
 } from '../model/round';
 import type { EverydayGapDialogue } from '../model/types';
@@ -63,7 +63,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
   const commonText = useTranslation(common);
   const [roundIndex, setRoundIndex] = useState(0);
 
-  const [dialogues, setDialogues] = useState(() => practiceRound(source, language));
+  const [dialogues, setDialogues] = useState(() => practiceDialogueRound(source, language));
 
   const current = dialogues[roundIndex];
   const blanks = current ? collectDialogueBlanks(current) : [];
@@ -102,7 +102,7 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
   const restart = () => {
     setScores(new Map());
     setFinished(false);
-    const next = practiceRound(source, language);
+    const next = practiceDialogueRound(source, language);
     setDialogues(next);
     loadRound(0, next);
   };

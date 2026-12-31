@@ -6,6 +6,7 @@ export type LessonText = Record<UiLanguage, string>;
 
 export type EverydayWord = {
   word: string;
+  group?: string;
   picture?: string;
   example?: string;
   meaning: LessonText;
@@ -101,6 +102,7 @@ export type EverydayLesson = {
   words: readonly EverydayWord[];
   phrases: readonly EverydayPhraseGroup[];
   dialogues: readonly EverydayDialogue[];
+  orderDialogues?: readonly EverydayDialogue[];
   gapDialogues: readonly EverydayGapDialogue[];
   choiceExercise?: readonly EnglishChoiceQuestion[];
   sentenceExercise?: readonly SentenceBuilderQuestion[];

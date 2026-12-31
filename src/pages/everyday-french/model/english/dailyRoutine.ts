@@ -1,6 +1,9 @@
 import { line } from './buildLesson';
 import { buildRichLesson } from './buildRichLesson';
 
+// Lesson 11 new vocabulary (25 exact new tokens on top of Lessons 1–10):
+// wake, get, gets, shower, dressed, breakfast, leave, leaves, lunch, finish, finishes,
+// dinner, go, goes, bike, o’clock, half, quarter, past, six, seven, eight, nine, ten, time.
 export default buildRichLesson({
   id: 'dailyRoutine',
   intro: line(
@@ -19,7 +22,7 @@ export default buildRichLesson({
       explanation: line(
         'Use at before a clock time. Say seven o’clock (7:00), quarter past seven (7:15), half past seven (7:30) and quarter to eight (7:45).',
         'Перед точным временем ставьте предлог at. Говорите seven o’clock (7:00), quarter past seven (7:15), half past seven (7:30) и quarter to eight (7:45).',
-        'Utilisez at devant une heure précise : seven o’clock (7h00), quarter past seven (7h15), half past seven (7h30) et quarter to eight (7h45).',
+        'Utilisez at devant une heure précise : seven o’clock (7 h 00), quarter past seven (7 h 15), half past seven (7 h 30) et quarter to eight (7 h 45).',
         'Vor Uhrzeiten steht at: seven o’clock (7:00), quarter past seven (7:15), half past seven (7:30) und quarter to eight (7:45).',
         'Usa at antes de una hora exacta: seven o’clock (7:00), quarter past seven (7:15), half past seven (7:30) y quarter to eight (7:45).',
         'Use at antes das horas: seven o’clock (7:00), quarter past seven (7:15), half past seven (7:30) e quarter to eight (7:45).',
@@ -29,76 +32,64 @@ export default buildRichLesson({
         {
           sentence: 'I wake up at half past six.',
           translation: line(
-            'My alarm goes off at 6:30.',
+            'My day starts at 6:30.',
             'Я просыпаюсь в полседьмого.',
             'Je me réveille à six heures et demie.',
             'Ich wache um halb sieben auf.',
             'Me despierto a las seis y media.',
-            'Eu acordo às seis e meia.',
+            'Acordo às seis e meia.',
             'Mi sveglio alle sei e mezza.'
           ),
         },
         {
-          sentence: 'Our meeting starts at quarter to ten.',
+          sentence: 'She leaves home at quarter to eight.',
           translation: line(
-            'The meeting begins at 9:45.',
-            'Наша встреча начинается без пятнадцати десять.',
-            'Notre réunion commence à dix heures moins le quart.',
-            'Unser Treffen beginnt um Viertel vor zehn.',
-            'Nuestra reunión empieza a las diez menos cuarto.',
-            'A nossa reunião começa às dez menos um quarto.',
-            'La nostra riunione inizia alle dieci meno un quarto.'
+            'She walks out at 7:45.',
+            'Она выходит из дома без пятнадцати восемь.',
+            'Elle quitte la maison à huit heures moins le quart.',
+            'Sie verlässt das Haus um Viertel vor acht.',
+            'Sale de casa a las ocho menos cuarto.',
+            'Sai de casa às oito menos um quarto.',
+            'Esce di casa alle otto meno un quarto.'
           ),
         },
         {
-          sentence: 'She gets home at six o’clock.',
+          sentence: 'He finishes work at six o’clock.',
           translation: line(
-            'She arrives home at 6:00.',
-            'Она приходит домой в шесть часов.',
-            'Elle rentre chez elle à six heures.',
-            'Sie kommt um sechs Uhr nach Hause.',
-            'Ella llega a casa a las seis en punto.',
-            'Ela chega a casa às seis em ponto.',
-            'Lei torna a casa alle sei in punto.'
+            'His work ends at 6:00.',
+            'Он заканчивает работу в шесть часов.',
+            'Il finit le travail à six heures.',
+            'Er beendet die Arbeit um sechs Uhr.',
+            'Termina de trabajar a las seis en punto.',
+            'Acaba o trabalho às seis em ponto.',
+            'Finisce di lavorare alle sei in punto.'
           ),
         },
       ],
     },
     {
-      title: 'Time prepositions: at, in, on',
-      pattern: 'at 8:00 · in the morning · on Monday',
+      title: 'Time prepositions: at and in',
+      pattern: 'at 8:00 · in the morning · at night',
       explanation: line(
-        'Use at for times and night (at night), in for parts of the day (in the morning / afternoon / evening), and on for days (on Mondays).',
-        'Используйте at для времени и ночи (at night), in для частей дня (in the morning / afternoon / evening) и on для дней недели (on Mondays).',
-        'Utilisez at pour l’heure et la nuit (at night), in pour les moments de la journée (in the morning / afternoon / evening) et on pour les jours (on Mondays).',
-        'Verwende at für Uhrzeiten und die Nacht (at night), in für Tageszeiten (in the morning / afternoon / evening) und on für Wochentage (on Mondays).',
-        'Usa at para horas y la noche (at night), in para partes del día (in the morning / afternoon / evening) y on para días (on Mondays).',
-        'Use at para horas e a noite (at night), in para partes do dia (in the morning / afternoon / evening) e on para dias (on Mondays).',
-        'Usa at per l’ora e la notte (at night), in per le parti del giorno (in the morning / afternoon / evening) e on per i giorni (on Mondays).'
+        'Use at for clock times and night (at seven, at night), and in for parts of the day (in the morning).',
+        'Используйте at для точного времени и ночи (at seven, at night) и in для частей дня (in the morning).',
+        'Utilisez at pour l’heure et la nuit (at seven, at night), et in pour le moment de la journée (in the morning).',
+        'Verwende at für Uhrzeiten und die Nacht (at seven, at night) und in für Tageszeiten (in the morning).',
+        'Usa at para horas y la noche (at seven, at night) e in para partes del día (in the morning).',
+        'Use at para horas e a noite (at seven, at night) e in para partes do dia (in the morning).',
+        'Usa at per l’ora e la notte (at seven, at night) e in per le parti del giorno (in the morning).'
       ),
       examples: [
         {
           sentence: 'I have a shower in the morning.',
           translation: line(
-            'I shower after waking up.',
+            'I wash after waking up.',
             'Я принимаю душ утром.',
             'Je prends une douche le matin.',
             'Ich dusche morgens.',
             'Me ducho por la mañana.',
             'Tomo duche de manhã.',
             'Faccio la doccia la mattina.'
-          ),
-        },
-        {
-          sentence: 'He finishes work early on Fridays.',
-          translation: line(
-            'His Friday workday ends early.',
-            'По пятницам он рано заканчивает работу.',
-            'Le vendredi, il finit le travail tôt.',
-            'Freitags macht er früh Feierabend.',
-            'Los viernes termina de trabajar temprano.',
-            'Às sextas ele acaba o trabalho cedo.',
-            'Il venerdì finisce di lavorare presto.'
           ),
         },
         {
@@ -116,40 +107,40 @@ export default buildRichLesson({
       ],
     },
     {
-      title: 'Everyday routine collocations',
-      pattern: 'have breakfast · go to bed · get dressed',
+      title: 'Everyday routine expressions',
+      pattern: 'have breakfast · go home · go to bed',
       explanation: line(
-        'English uses fixed verb pairs for routines: have breakfast/lunch/dinner, have a shower, get up, get dressed, and go to bed (no “the” before bed or work).',
-        'Для распорядка дня в английском используются устойчивые сочетания: have breakfast/lunch/dinner, have a shower, get up, get dressed, go to bed (без артикля «the» перед bed и work).',
-        'L’anglais utilise des expressions figées : have breakfast/lunch/dinner, have a shower, get up, get dressed et go to bed (sans « the » devant bed ou work).',
-        'Im Englischen gibt es feste Verbindungen: have breakfast/lunch/dinner, have a shower, get up, get dressed und go to bed (ohne „the“ vor bed oder work).',
-        'El inglés usa expresiones fijas: have breakfast/lunch/dinner, have a shower, get up, get dressed y go to bed (sin «the» antes de bed o work).',
-        'O inglês usa expressões fixas: have breakfast/lunch/dinner, have a shower, get up, get dressed e go to bed (sem «the» antes de bed ou work).',
-        'L’inglese usa espressioni fisse: have breakfast/lunch/dinner, have a shower, get up, get dressed e go to bed (senza «the» prima di bed o work).'
+        'English uses fixed verb pairs for routines: have breakfast/lunch/dinner, have a shower, get up, get dressed, go home and go to bed (no “the” before bed or home).',
+        'Для распорядка дня в английском используются устойчивые сочетания: have breakfast/lunch/dinner, have a shower, get up, get dressed, go home и go to bed (без «the» перед bed и home).',
+        'L’anglais utilise des expressions figées : have breakfast/lunch/dinner, have a shower, get up, get dressed, go home et go to bed (sans « the » devant bed ou home).',
+        'Im Englischen gibt es feste Verbindungen: have breakfast/lunch/dinner, have a shower, get up, get dressed, go home und go to bed (ohne „the“ vor bed oder home).',
+        'El inglés usa expresiones fijas: have breakfast/lunch/dinner, have a shower, get up, get dressed, go home y go to bed (sin «the» antes de bed o home).',
+        'O inglês usa expressões fixas: have breakfast/lunch/dinner, have a shower, get up, get dressed, go home e go to bed (sem «the» antes de bed ou home).',
+        'L’inglese usa espressioni fisse: have breakfast/lunch/dinner, have a shower, get up, get dressed, go home e go to bed (senza «the» prima di bed o home).'
       ),
       examples: [
         {
-          sentence: 'She leaves home at quarter past eight.',
+          sentence: 'They have lunch at half past ten.',
           translation: line(
-            'She walks out of her house at 8:15.',
-            'Она выходит из дома в четверть девятого.',
-            'Elle quitte la maison à huit heures et quart.',
-            'Sie verlässt das Haus um Viertel nach acht.',
-            'Sale de casa a las ocho y cuarto.',
-            'Ela sai de casa às oito e um quarto.',
-            'Esce di casa alle otto e un quarto.'
+            'They eat lunch early.',
+            'Они обедают в пол-одиннадцатого.',
+            'Ils déjeunent à dix heures et demie.',
+            'Sie essen um halb elf zu Mittag.',
+            'Almuerzan a las diez y media.',
+            'Almoçam às dez e meia.',
+            'Pranzano alle dieci e mezza.'
           ),
         },
         {
-          sentence: 'We have lunch together at one.',
+          sentence: 'We go to bed at ten o’clock.',
           translation: line(
-            'We eat our midday meal at 1:00.',
-            'Мы обедаем вместе в час.',
-            'Nous déjeunons ensemble à une heure.',
-            'Wir essen um eins zusammen zu Mittag.',
-            'Almorzamos juntos a la una.',
-            'Almoçamos juntos à uma hora.',
-            'Pranziamo insieme all’una.'
+            'We sleep at 10:00.',
+            'Мы ложимся спать в десять часов.',
+            'Nous allons au lit à dix heures.',
+            'Wir gehen um zehn Uhr ins Bett.',
+            'Nos acostamos a las diez en punto.',
+            'Vamos para a cama às dez em ponto.',
+            'Andiamo a letto alle dieci in punto.'
           ),
         },
       ],
@@ -157,12 +148,12 @@ export default buildRichLesson({
   ],
   contrasts: [
     {
-      first: 'I go to bed at eleven.',
-      second: 'I go to the bed at eleven.',
+      first: 'I go to bed at ten.',
+      second: 'I go to the bed at ten.',
       wrong: 'second',
       note: line(
         'Say go to bed, go to work and go home without “the” (and home needs no “to”).',
-        'Говорите go to bed, go to work и go home без артикля «the» (а перед home не нужно и «to»).',
+        'Говорите go to bed, go to work и go home без «the» (а перед home не нужно и «to»).',
         'Dites go to bed, go to work et go home sans « the » (et sans « to » devant home).',
         'Sage go to bed, go to work und go home ohne „the“ (und vor home steht kein „to“).',
         'Di go to bed, go to work y go home sin «the» (y sin «to» antes de home).',
@@ -172,15 +163,16 @@ export default buildRichLesson({
     },
     {
       first: 'He gets up at seven.',
-      second: 'He wakes up at seven.',
+      second: 'He wake up at seven.',
+      wrong: 'second',
       note: line(
-        'Wake up = open your eyes; get up = actually leave the bed.',
-        'Wake up — проснуться (открыть глаза), get up — встать с постели.',
-        'Wake up = ouvrir les yeux ; get up = sortir du lit.',
-        'Wake up = aufwachen (Augen öffnen); get up = aus dem Bett aufstehen.',
-        'Wake up = despertarse (abrir los ojos); get up = levantarse de la cama.',
-        'Wake up = acordar (abrir os olhos); get up = levantar-se da cama.',
-        'Wake up = svegliarsi (aprire gli occhi); get up = alzarsi dal letto.'
+        'With he, she and it, add -s: gets up / wakes up. Wake up = open your eyes; get up = leave the bed.',
+        'С he, she и it добавляйте -s: gets up / wakes up. Wake up — проснуться, get up — встать с кровати.',
+        'Avec he, she et it, ajoutez -s : gets up / wakes up. Wake up = se réveiller ; get up = se lever.',
+        'Mit he, she und it kommt -s dazu: gets up / wakes up. Wake up = aufwachen; get up = aufstehen.',
+        'Con he, she e it añade -s: gets up / wakes up. Wake up = despertarse; get up = levantarse.',
+        'Com he, she e it acrescente -s: gets up / wakes up. Wake up = acordar; get up = levantar-se.',
+        'Con he, she e it aggiungi -s: gets up / wakes up. Wake up = svegliarsi; get up = alzarsi.'
       ),
     },
     {
@@ -214,7 +206,7 @@ export default buildRichLesson({
     },
     {
       word: 'get up',
-      example: 'She gets up five minutes later.',
+      example: 'She gets up at seven o’clock.',
       meaning: line(
         'leave your bed',
         'вставать с постели',
@@ -227,7 +219,7 @@ export default buildRichLesson({
     },
     {
       word: 'have a shower',
-      example: 'He has a shower before breakfast.',
+      example: 'He has a shower in the morning.',
       meaning: line(
         'wash under running water',
         'принимать душ',
@@ -240,7 +232,7 @@ export default buildRichLesson({
     },
     {
       word: 'get dressed',
-      example: 'The children get dressed quickly.',
+      example: 'We get dressed at seven.',
       meaning: line(
         'put on your clothes',
         'одеваться',
@@ -253,7 +245,7 @@ export default buildRichLesson({
     },
     {
       word: 'have breakfast',
-      example: 'We have breakfast at seven thirty.',
+      example: 'I have breakfast at half past seven.',
       meaning: line(
         'eat the morning meal',
         'завтракать',
@@ -266,7 +258,7 @@ export default buildRichLesson({
     },
     {
       word: 'leave home',
-      example: 'I leave home at quarter past eight.',
+      example: 'She leaves home at quarter past eight.',
       meaning: line(
         'go out of your house',
         'выходить из дома',
@@ -279,7 +271,7 @@ export default buildRichLesson({
     },
     {
       word: 'have lunch',
-      example: 'They have lunch at one o’clock.',
+      example: 'We have lunch at half past ten.',
       meaning: line(
         'eat the midday meal',
         'обедать',
@@ -292,7 +284,7 @@ export default buildRichLesson({
     },
     {
       word: 'finish work',
-      example: 'He finishes work at half past five.',
+      example: 'He finishes work at six o’clock.',
       meaning: line(
         'end your workday',
         'заканчивать работу',
@@ -305,10 +297,10 @@ export default buildRichLesson({
     },
     {
       word: 'go home',
-      example: 'After class, I go home by bus.',
+      example: 'I go home at seven.',
       meaning: line(
         'return to your house',
-        'идти / ехать домой',
+        'идти домой',
         'rentrer chez soi',
         'nach Hause gehen',
         'volver a casa',
@@ -318,7 +310,7 @@ export default buildRichLesson({
     },
     {
       word: 'go to bed',
-      example: 'We go to bed at eleven o’clock.',
+      example: 'They go to bed at ten o’clock.',
       meaning: line(
         'lie down to sleep',
         'ложиться спать',
@@ -334,258 +326,510 @@ export default buildRichLesson({
     {
       title: 'Telling the time',
       phrases: [
-        'It’s seven o’clock.',
-        'It’s quarter past eight.',
-        'It’s half past nine.',
-        'It’s quarter to ten.',
+        'It is seven o’clock.',
+        'It is quarter past eight.',
+        'It is half past nine.',
+        'It is quarter to ten.',
       ],
     },
     {
-      title: 'My day in order',
+      title: 'My day',
       phrases: [
-        'First, I wake up and have a shower.',
-        'Then I get dressed and have breakfast.',
-        'In the afternoon, I finish work at five.',
-        'At night, I read and go to bed at eleven.',
+        'I wake up and have a shower.',
+        'I get dressed and have breakfast.',
+        'I finish work at six.',
+        'I go to bed at ten.',
       ],
     },
   ],
   dialogues: [
     {
-      title: 'Early bird',
+      title: 'Early morning',
       distractors: ['in', 'on'],
       turns: [
         line(
-          'What time do you wake up on weekdays?',
-          'Во сколько ты просыпаешься по будням?',
-          'À quelle heure te réveilles-tu en semaine ?',
-          'Wann wachst du unter der Woche auf?',
-          '¿A qué hora te despiertas entre semana?',
-          'A que horas acordas nos dias úteis?',
-          'A che ora ti svegli nei giorni feriali?'
+          'What time do you wake up, Sam?',
+          'Во сколько ты просыпаешься, Сэм?',
+          'À quelle heure te réveilles-tu, Sam ?',
+          'Wann wachst du auf, Sam?',
+          '¿A qué hora te despiertas, Sam?',
+          'A que horas acordas, Sam?',
+          'A che ora ti svegli, Sam?'
         ),
         line(
-          'I wake up [at] half past six, and I get up ten minutes later.',
-          'Я просыпаюсь в полседьмого, а встаю через десять минут.',
-          'Je me réveille à six heures et demie, et je me lève dix minutes plus tard.',
-          'Ich wache um halb sieben auf und stehe zehn Minuten später auf.',
-          'Me despierto a las seis y media y me levanto diez minutos después.',
-          'Acordo às seis e meia e levanto-me dez minutos depois.',
-          'Mi sveglio alle sei e mezza e mi alzo dieci minuti dopo.'
+          'I wake up [at] half past six.',
+          'Я просыпаюсь в полседьмого.',
+          'Je me réveille à six heures et demie.',
+          'Ich wache um halb sieben auf.',
+          'Me despierto a las seis y media.',
+          'Acordo às seis e meia.',
+          'Mi sveglio alle sei e mezza.'
         ),
         line(
-          'That’s early! When do you leave home?',
-          'Рано! Когда ты выходишь из дома?',
-          'C’est tôt ! Quand pars-tu de chez toi ?',
-          'Das ist früh! Wann verlässt du das Haus?',
-          '¡Qué temprano! ¿Cuándo sales de casa?',
-          'Isso é cedo! Quando sais de casa?',
-          'Che presto! Quando esci di casa?'
+          'When do you get up?',
+          'Когда ты встаёшь?',
+          'Quand te lèves-tu ?',
+          'Wann stehst du auf?',
+          '¿Cuándo te levantas?',
+          'Quando te levantas?',
+          'Quando ti alzi?'
         ),
         line(
-          'At quarter [to] eight. My train leaves at eight o’clock.',
-          'Без пятнадцати восемь. Мой поезд отходит в восемь.',
-          'À huit heures moins le quart. Mon train part à huit heures.',
-          'Um Viertel vor acht. Mein Zug fährt um acht Uhr ab.',
-          'A las ocho menos cuarto. Mi tren sale a las ocho.',
-          'Às oito menos um quarto. O meu comboio parte às oito.',
-          'Alle otto meno un quarto. Il mio treno parte alle otto.'
+          'I get up at quarter [to] seven.',
+          'Я встаю без пятнадцати семь.',
+          'Je me lève à sept heures moins le quart.',
+          'Ich stehe um Viertel vor sieben auf.',
+          'Me levanto a las siete menos cuarto.',
+          'Levanto-me às sete menos um quarto.',
+          'Mi alzo alle sette meno un quarto.'
         ),
       ],
     },
     {
-      title: 'Lunch break',
-      distractors: ['make', 'to'],
+      title: 'What time is it?',
+      distractors: ['at', 'to'],
       turns: [
         line(
-          'I’m hungry! What time is it now?',
-          'Я голоден! Который сейчас час?',
-          'J’ai faim ! Quelle heure est-il maintenant ?',
-          'Ich habe Hunger! Wie spät ist es jetzt?',
-          '¡Tengo hambre! ¿Qué hora es ahora?',
-          'Estou com fome! Que horas são agora?',
-          'Ho fame! Che ore sono adesso?'
+          'What time is it, Ana?',
+          'Который час, Ана?',
+          'Quelle heure est-il, Ana ?',
+          'Wie spät ist es, Ana?',
+          '¿Qué hora es, Ana?',
+          'Que horas são, Ana?',
+          'Che ore sono, Ana?'
         ),
         line(
-          'It’s quarter [past] twelve.',
-          'Четверть первого.',
-          'Il est midi et quart.',
-          'Es ist Viertel nach zwölf.',
-          'Son las doce y cuarto.',
-          'É meio-dia e um quarto.',
-          'Sono le dodici e un quarto.'
+          'It is quarter [past] eight.',
+          'Четверть девятого.',
+          'Il est huit heures et quart.',
+          'Es ist Viertel nach acht.',
+          'Son las ocho y cuarto.',
+          'São oito e um quarto.',
+          'Sono le otto e un quarto.'
         ),
         line(
-          'Great. Let’s [have] lunch at half past twelve.',
-          'Отлично. Давай пообедаем в полпервого.',
-          'Super. Déjeunons à midi et demie.',
-          'Super. Lass uns um halb eins zu Mittag essen.',
-          'Genial. Almorcemos a las doce y media.',
-          'Ótimo. Vamos almoçar ao meio-dia e meia.',
-          'Ottimo. Pranziamo a mezzogiorno e mezza.'
+          'Are you ready?',
+          'Ты готова?',
+          'Es-tu prête ?',
+          'Bist du bereit?',
+          '¿Estás lista?',
+          'Estás pronta?',
+          'Sei pronta?'
         ),
         line(
-          'Good idea. There’s a nice café across the street.',
-          'Хорошая идея. Через дорогу есть отличное кафе.',
-          'Bonne idée. Il y a un café sympa en face.',
-          'Gute Idee. Gegenüber gibt es ein schönes Café.',
-          'Buena idea. Hay un buen café enfrente.',
-          'Boa ideia. Há um bom café do outro lado da rua.',
-          'Buona idea. C’è un bel bar dall’altra parte della strada.'
+          'Yes! I [leave] home at half past eight.',
+          'Да! Я выхожу из дома в полдевятого.',
+          'Oui ! Je quitte la maison à huit heures et demie.',
+          'Ja! Ich verlasse das Haus um halb neun.',
+          '¡Sí! Salgo de casa a las ocho y media.',
+          'Sim! Saio de casa às oito e meia.',
+          'Sì! Esco di casa alle otto e mezza.'
         ),
       ],
     },
     {
-      title: 'After work',
+      title: 'Breakfast time',
+      distractors: ['do', 'in'],
+      turns: [
+        line(
+          'Are you hungry, Sam?',
+          'Ты голоден, Сэм?',
+          'As-tu faim, Sam ?',
+          'Hast du Hunger, Sam?',
+          '¿Tienes hambre, Sam?',
+          'Estás com fome, Sam?',
+          'Hai fame, Sam?'
+        ),
+        line(
+          'Yes! I [have] breakfast at seven o’clock.',
+          'Да! Я завтракаю в семь часов.',
+          'Oui ! Je prends mon petit-déjeuner à sept heures.',
+          'Ja! Ich frühstücke um sieben Uhr.',
+          '¡Sí! Desayuno a las siete en punto.',
+          'Sim! Tomo o pequeno-almoço às sete em ponto.',
+          'Sì! Faccio colazione alle sette in punto.'
+        ),
+        line(
+          'What do you drink in the morning?',
+          'Что ты пьёшь утром?',
+          'Que bois-tu le matin ?',
+          'Was trinkst du morgens?',
+          '¿Qué bebes por la mañana?',
+          'O que bebes de manhã?',
+          'Cosa bevi la mattina?'
+        ),
+        line(
+          'I drink hot coffee [at] breakfast.',
+          'Я пью горячий кофе за завтраком.',
+          'Je bois du café chaud au petit-déjeuner.',
+          'Ich trinke heißen Kaffee zum Frühstück.',
+          'Tomo café caliente en el desayuno.',
+          'Bebo café quente ao pequeno-almoço.',
+          'Bevo caffè caldo a colazione.'
+        ),
+      ],
+    },
+    {
+      title: 'A morning shower',
+      distractors: ['gets', 'has'],
+      turns: [
+        line(
+          'Where is your sister?',
+          'Где твоя сестра?',
+          'Où est ta sœur ?',
+          'Wo ist deine Schwester?',
+          '¿Dónde está tu hermana?',
+          'Onde está a tua irmã?',
+          'Dov’è tua sorella?'
+        ),
+        line(
+          'She is in the house. She [has] a shower at seven.',
+          'Она дома. Она принимает душ в семь.',
+          'Elle est à la maison. Elle prend une douche à sept heures.',
+          'Sie ist im Haus. Sie duscht um sieben.',
+          'Está en casa. Se ducha a las siete.',
+          'Está em casa. Toma duche às sete.',
+          'È in casa. Fa la doccia alle sette.'
+        ),
+        line(
+          'When does she get [dressed]?',
+          'Когда она одевается?',
+          'Quand s’habille-t-elle ?',
+          'Wann zieht sie sich an?',
+          '¿Cuándo se viste?',
+          'Quando se veste?',
+          'Quando si veste?'
+        ),
+        line(
+          'At quarter past seven!',
+          'В четверть восьмого!',
+          'À sept heures et quart !',
+          'Um Viertel nach sieben!',
+          '¡A las siete y cuarto!',
+          'Às sete e um quarto!',
+          'Alle sette e un quarto!'
+        ),
+      ],
+    },
+    {
+      title: 'Leaving home',
+      distractors: ['leave', 'go'],
+      turns: [
+        line(
+          'What time does Ana leave home?',
+          'Во сколько Ана выходит из дома?',
+          'À quelle heure Ana quitte-t-elle la maison ?',
+          'Wann verlässt Ana das Haus?',
+          '¿A qué hora sale Ana de casa?',
+          'A que horas sai a Ana de casa?',
+          'A che ora esce di casa Ana?'
+        ),
+        line(
+          'She [leaves] home at eight o’clock.',
+          'Она выходит из дома в восемь часов.',
+          'Elle quitte la maison à huit heures.',
+          'Sie verlässt das Haus um acht Uhr.',
+          'Sale de casa a las ocho en punto.',
+          'Sai de casa às oito em ponto.',
+          'Esce di casa alle otto in punto.'
+        ),
+        line(
+          'Does she go in her car?',
+          'Она едет на своей машине?',
+          'Part-elle en voiture ?',
+          'Fährt sie mit dem Auto?',
+          '¿Va en su coche?',
+          'Vai no carro dela?',
+          'Va in macchina?'
+        ),
+        line(
+          'No, she [goes] on her bike!',
+          'Нет, она едет на велосипеде!',
+          'Non, elle y va à vélo !',
+          'Nein, sie fährt mit dem Fahrrad!',
+          '¡No, va en su bici!',
+          'Não, vai de bicicleta!',
+          'No, va in bici!'
+        ),
+      ],
+    },
+    {
+      title: 'Lunch together',
+      distractors: ['dinner', 'bed'],
+      turns: [
+        line(
+          'I am hungry! What time is it?',
+          'Я голодна! Который час?',
+          'J’ai faim ! Quelle heure est-il ?',
+          'Ich habe Hunger! Wie spät ist es?',
+          '¡Tengo hambre! ¿Qué hora es?',
+          'Estou com fome! Que horas são?',
+          'Ho fame! Che ore sono?'
+        ),
+        line(
+          'It is half [past] ten.',
+          'Половина одиннадцатого.',
+          'Il est dix heures et demie.',
+          'Es ist halb elf.',
+          'Son las diez y media.',
+          'São dez e meia.',
+          'Sono le dieci e mezza.'
+        ),
+        line(
+          'Do you have [lunch] at home?',
+          'Ты обедаешь дома?',
+          'Déjeunes-tu à la maison ?',
+          'Isst du zu Hause zu Mittag?',
+          '¿Almuerzas en casa?',
+          'Almoças em casa?',
+          'Pranzi a casa?'
+        ),
+        line(
+          'Yes, we cook lunch at home.',
+          'Да, мы готовим обед дома.',
+          'Oui, nous préparons le déjeuner à la maison.',
+          'Ja, wir kochen zu Hause Mittagessen.',
+          'Sí, preparamos el almuerzo en casa.',
+          'Sim, fazemos o almoço em casa.',
+          'Sì, prepariamo il pranzo a casa.'
+        ),
+      ],
+    },
+    {
+      title: 'Finishing work',
+      distractors: ['finish', 'goes'],
+      turns: [
+        line(
+          'When does Sam finish work?',
+          'Когда Сэм заканчивает работу?',
+          'Quand Sam finit-il le travail ?',
+          'Wann beendet Sam die Arbeit?',
+          '¿Cuándo termina de trabajar Sam?',
+          'Quando acaba o Sam o trabalho?',
+          'Quando finisce di lavorare Sam?'
+        ),
+        line(
+          'He [finishes] work at six o’clock.',
+          'Он заканчивает работу в шесть часов.',
+          'Il finit le travail à six heures.',
+          'Er beendet die Arbeit um sechs Uhr.',
+          'Termina de trabajar a las seis en punto.',
+          'Acaba o trabalho às seis em ponto.',
+          'Finisce di lavorare alle sei in punto.'
+        ),
+        line(
+          'Does he go home at six?',
+          'Он идёт домой в шесть?',
+          'Rentre-t-il chez lui à six heures ?',
+          'Geht er um sechs nach Hause?',
+          '¿Vuelve a casa a las seis?',
+          'Vai para casa às seis?',
+          'Torna a casa alle sei?'
+        ),
+        line(
+          'Yes, he [goes] home and cooks dinner.',
+          'Да, он идёт домой и готовит ужин.',
+          'Oui, il rentre chez lui et prépare le dîner.',
+          'Ja, er geht nach Hause und kocht Abendessen.',
+          'Sí, vuelve a casa y prepara la cena.',
+          'Sim, vai para casa e faz o jantar.',
+          'Sì, torna a casa e cucina la cena.'
+        ),
+      ],
+    },
+    {
+      title: 'Dinner at seven',
+      distractors: ['breakfast', 'in'],
+      turns: [
+        line(
+          'What time do you have [dinner]?',
+          'Во сколько вы ужинаете?',
+          'À quelle heure dînez-vous ?',
+          'Wann esst ihr zu Abend?',
+          '¿A qué hora cenáis?',
+          'A que horas jantam?',
+          'A che ora cenate?'
+        ),
+        line(
+          'We have dinner [at] seven o’clock.',
+          'Мы ужинаем в семь часов.',
+          'Nous dînons à sept heures.',
+          'Wir essen um sieben Uhr zu Abend.',
+          'Cenamos a las siete en punto.',
+          'Jantamos às sete em ponto.',
+          'Ceniamo alle sette in punto.'
+        ),
+        line(
+          'Do you cook dinner every day?',
+          'Вы готовите ужин каждый день?',
+          'Préparez-vous le dîner tous les jours ?',
+          'Kocht ihr jeden Tag Abendessen?',
+          '¿Cocináis la cena todos los días?',
+          'Fazem o jantar todos os dias?',
+          'Cucinate la cena ogni giorno?'
+        ),
+        line(
+          'Yes, we like hot food at night.',
+          'Да, вечером мы любим горячую еду.',
+          'Oui, nous aimons les plats chauds le soir.',
+          'Ja, abends mögen wir warmes Essen.',
+          'Sí, nos gusta la comida caliente por la noche.',
+          'Sim, gostamos de comida quente à noite.',
+          'Sì, la sera ci piace il cibo caldo.'
+        ),
+      ],
+    },
+    {
+      title: 'Going home',
       distractors: ['to', 'the'],
       turns: [
         line(
-          'When do you finish work today?',
-          'Когда ты сегодня заканчиваешь работу?',
-          'Quand finis-tu le travail aujourd’hui ?',
-          'Wann machst du heute Feierabend?',
-          '¿Cuándo terminas de trabajar hoy?',
-          'Quando acabas o trabalho hoje?',
-          'Quando finisci di lavorare oggi?'
+          'Are you tired, Ana?',
+          'Ты устала, Ана?',
+          'Es-tu fatiguée, Ana ?',
+          'Bist du müde, Ana?',
+          '¿Estás cansada, Ana?',
+          'Estás cansada, Ana?',
+          'Sei stanca, Ana?'
         ),
         line(
-          'I finish work at five, then I go [home] and cook dinner.',
-          'Я заканчиваю работу в пять, потом иду домой и готовлю ужин.',
-          'Je finis le travail à cinq heures, puis je rentre et je prépare le dîner.',
-          'Ich mache um fünf Feierabend, gehe dann nach Hause und koche Abendessen.',
-          'Termino a las cinco, luego vuelvo a casa y preparo la cena.',
-          'Acabo o trabalho às cinco, depois vou para casa e faço o jantar.',
-          'Finisco alle cinque, poi torno a casa e cucino la cena.'
+          'Yes! I finish work at half past six and go [home].',
+          'Да! Я заканчиваю работу в полседьмого и иду домой.',
+          'Oui ! Je finis le travail à six heures et demie et je rentre chez moi.',
+          'Ja! Ich mache um halb sieben Feierabend und gehe nach Hause.',
+          '¡Sí! Termino a las seis y media y vuelvo a casa.',
+          'Sim! Acabo o trabalho às seis e meia e vou para casa.',
+          'Sì! Finisco alle sei e mezza e torno a casa.'
         ),
         line(
-          'Do you go to bed early?',
-          'Ты рано ложишься спать?',
-          'Tu te couches tôt ?',
-          'Gehst du früh ins Bett?',
-          '¿Te acuestas temprano?',
-          'Deitas-te cedo?',
-          'Vai a letto presto?'
+          'Do you read [at] night?',
+          'Ты читаешь по вечерам?',
+          'Lis-tu le soir ?',
+          'Liest du abends?',
+          '¿Lees por la noche?',
+          'Lês à noite?',
+          'Leggi la sera?'
         ),
         line(
-          'Usually at half past ten, because I read [at] night.',
-          'Обычно в пол-одиннадцатого, потому что ночью я читаю.',
-          'D’habitude à dix heures et demie, parce que je lis la nuit.',
-          'Normalerweise um halb elf, weil ich nachts lese.',
-          'Normalmente a las diez y media, porque leo por la noche.',
-          'Normalmente às dez e meia, porque leio à noite.',
-          'Di solito alle dieci e mezza, perché leggo di notte.'
+          'Yes, I read in bed at nine.',
+          'Да, в девять я читаю в постели.',
+          'Oui, je lis au lit à neuf heures.',
+          'Ja, um neun lese ich im Bett.',
+          'Sí, leo en la cama a las nueve.',
+          'Sim, leio na cama às nove.',
+          'Sì, leggo a letto alle nove.'
         ),
       ],
     },
     {
-      title: 'Sunday mornings',
-      distractors: ['at', 'does'],
+      title: 'Bedtime',
+      distractors: ['the', 'in'],
       turns: [
         line(
-          'What do you do [in] the morning on Sundays?',
-          'Что ты делаешь утром по воскресеньям?',
-          'Que fais-tu le dimanche matin ?',
-          'Was machst du sonntagmorgens?',
-          '¿Qué haces los domingos por la mañana?',
-          'O que fazes aos domingos de manhã?',
-          'Cosa fai la domenica mattina?'
+          'It is quarter [to] ten, Sam!',
+          'Без пятнадцати десять, Сэм!',
+          'Il est dix heures moins le quart, Sam !',
+          'Es ist Viertel vor zehn, Sam!',
+          '¡Son las diez menos cuarto, Sam!',
+          'São dez menos um quarto, Sam!',
+          'Sono le dieci meno un quarto, Sam!'
         ),
         line(
-          'I sleep late! I get [up] at nine o’clock.',
-          'Я долго сплю! Встаю в девять часов.',
-          'Je fais la grasse matinée ! Je me lève à neuf heures.',
-          'Ich schlafe lange! Ich stehe um neun Uhr auf.',
-          '¡Duermo hasta tarde! Me levanto a las nueve.',
-          'Durmo até tarde! Levanto-me às nove horas.',
-          'Dormo fino a tardi! Mi alzo alle nove.'
+          'I am tired today.',
+          'Я сегодня устал.',
+          'Je suis fatigué aujourd’hui.',
+          'Ich bin heute müde.',
+          'Hoy estoy cansado.',
+          'Hoje estou cansado.',
+          'Oggi sono stanco.'
         ),
         line(
-          'And then?',
-          'А потом?',
-          'Et ensuite ?',
-          'Und danach?',
-          '¿Y después?',
-          'E depois?',
-          'E poi?'
+          'Go to [bed] at ten o’clock!',
+          'Ложись спать в десять часов!',
+          'Va au lit à dix heures !',
+          'Geh um zehn Uhr ins Bett!',
+          '¡Acuéstate a las diez en punto!',
+          'Vai para a cama às dez em ponto!',
+          'Vai a letto alle dieci in punto!'
         ),
         line(
-          'I have a shower, get dressed and make pancakes.',
-          'Я принимаю душ, одеваюсь и пеку блинчики.',
-          'Je prends une douche, je m’habille et je fais des crêpes.',
-          'Ich dusche, ziehe mich an und mache Pfannkuchen.',
-          'Me ducho, me visto y hago tortitas.',
-          'Tomo duche, visto-me e faço panquecas.',
-          'Faccio la doccia, mi vesto e preparo i pancake.'
+          'Good night, Ana! See you tomorrow!',
+          'Спокойной ночи, Ана! Увидимся завтра!',
+          'Bonne nuit, Ana ! À demain !',
+          'Gute Nacht, Ana! Bis morgen!',
+          '¡Buenas noches, Ana! ¡Hasta mañana!',
+          'Boa noite, Ana! Até amanhã!',
+          'Buonanotte, Ana! A domani!'
         ),
       ],
     },
   ],
   choiceExercise: [
     {
-      prompt: 'The train leaves ___ half past eight.',
+      prompt: 'I wake up ___ half past six.',
       options: ['in', 'at', 'on'],
       answerIndex: 1,
-      completed: 'The train leaves at half past eight.',
+      completed: 'I wake up at half past six.',
       explanation: line(
-        'Always use at before clock times: at half past eight.',
-        'Перед точным временем всегда ставится предлог at: at half past eight.',
-        'On utilise toujours at devant une heure : at half past eight.',
-        'Vor Uhrzeiten steht immer at: at half past eight.',
-        'Siempre se usa at delante de una hora: at half past eight.',
-        'Usa-se sempre at antes das horas: at half past eight.',
-        'Davanti all’ora si usa sempre at: at half past eight.'
+        'Always use at before clock times: “at half past six”.',
+        'Перед точным временем всегда ставится предлог at: «at half past six».',
+        'On utilise toujours at devant une heure : « at half past six ».',
+        'Vor Uhrzeiten steht immer at: „at half past six“.',
+        'Siempre se usa at delante de una hora: «at half past six».',
+        'Usa-se sempre at antes das horas: «at half past six».',
+        'Davanti all’ora si usa sempre at: «at half past six».'
       ),
     },
     {
-      prompt: 'It’s 7:45 — it’s ___ eight.',
+      prompt: 'It is 7:45 — it is ___ eight.',
       options: ['quarter past', 'half past', 'quarter to'],
       answerIndex: 2,
-      completed: 'It’s 7:45 — it’s quarter to eight.',
+      completed: 'It is 7:45 — it is quarter to eight.',
       explanation: line(
-        '7:45 is 15 minutes before 8:00, so say quarter to eight.',
-        '7:45 — это без пятнадцати восемь: quarter to eight.',
-        '7h45, c’est 15 minutes avant 8h00 : quarter to eight.',
-        '7:45 ist 15 Minuten vor 8:00 Uhr: quarter to eight.',
-        'Las 7:45 son quince minutos antes de las 8:00: quarter to eight.',
-        '7:45 são quinze minutos antes das 8:00: quarter to eight.',
-        'Le 7:45 sono quindici minuti prima delle 8:00: quarter to eight.'
+        '7:45 is 15 minutes before 8:00, so say “quarter to eight”.',
+        '7:45 — это без пятнадцати восемь: «quarter to eight».',
+        '7 h 45, c’est 15 minutes avant 8 h 00 : « quarter to eight ».',
+        '7:45 ist 15 Minuten vor 8:00 Uhr: „quarter to eight“.',
+        'Las 7:45 son quince minutos antes de las 8:00: «quarter to eight».',
+        '7:45 são quinze minutos antes das 8:00: «quarter to eight».',
+        'Le 7:45 sono quindici minuti prima delle 8:00: «quarter to eight».'
       ),
     },
     {
-      prompt: 'She ___ breakfast at seven thirty.',
-      options: ['does', 'has', 'makes'],
+      prompt: 'She ___ breakfast at half past seven.',
+      options: ['does', 'has', 'goes'],
       answerIndex: 1,
-      completed: 'She has breakfast at seven thirty.',
+      completed: 'She has breakfast at half past seven.',
       explanation: line(
-        'Use have/has for meals: she has breakfast.',
-        'С приёмами пищи используется have/has: she has breakfast.',
-        'Pour les repas, on utilise have/has : she has breakfast.',
-        'Für Mahlzeiten verwendet man have/has: she has breakfast.',
-        'Para las comidas se usa have/has: she has breakfast.',
-        'Para as refeições usa-se have/has: she has breakfast.',
-        'Per i pasti si usa have/has: she has breakfast.'
+        'Use have/has for meals: “she has breakfast”.',
+        'С приёмами пищи используется have/has: «she has breakfast».',
+        'Pour les repas, on utilise have/has : « she has breakfast ».',
+        'Für Mahlzeiten verwendet man have/has: „she has breakfast“.',
+        'Para las comidas se usa have/has: «she has breakfast».',
+        'Para as refeições usa-se have/has: «she has breakfast».',
+        'Per i pasti si usa have/has: «she has breakfast».'
       ),
     },
     {
-      prompt: 'I study English ___ the evening.',
+      prompt: 'I have a shower ___ the morning.',
       options: ['at', 'on', 'in'],
       answerIndex: 2,
-      completed: 'I study English in the evening.',
+      completed: 'I have a shower in the morning.',
       explanation: line(
-        'Use in with morning, afternoon and evening: in the evening.',
-        'С morning, afternoon и evening используется in: in the evening.',
-        'On emploie in avec morning, afternoon et evening : in the evening.',
-        'Mit morning, afternoon und evening steht in: in the evening.',
-        'Se usa in con morning, afternoon y evening: in the evening.',
-        'Usa-se in com morning, afternoon e evening: in the evening.',
-        'Con morning, afternoon ed evening si usa in: in the evening.'
+        'Use in with parts of the day: “in the morning”.',
+        'С частями дня используется предлог in: «in the morning».',
+        'On emploie in avec les moments de la journée : « in the morning ».',
+        'Bei Tageszeiten steht in: „in the morning“.',
+        'Se usa in con las partes del día: «in the morning».',
+        'Usa-se in com as partes do dia: «in the morning».',
+        'Con le parti del giorno si usa in: «in the morning».'
       ),
     },
     {
-      prompt: 'After work, he goes ___ by bike.',
+      prompt: 'He goes ___ at six o’clock.',
       options: ['home', 'to home', 'the home'],
       answerIndex: 0,
-      completed: 'After work, he goes home by bike.',
+      completed: 'He goes home at six o’clock.',
       explanation: line(
         'Go home never uses “to” or “the”.',
         'Выражение go home употребляется без «to» и без «the».',
@@ -597,18 +841,18 @@ export default buildRichLesson({
       ),
     },
     {
-      prompt: 'We don’t work ___ Saturdays.',
-      options: ['in', 'at', 'on'],
+      prompt: 'We read in bed ___ night.',
+      options: ['in', 'on', 'at'],
       answerIndex: 2,
-      completed: 'We don’t work on Saturdays.',
+      completed: 'We read in bed at night.',
       explanation: line(
-        'Use on with days of the week: on Saturdays.',
-        'С днями недели используется предлог on: on Saturdays.',
-        'On emploie on avec les jours de la semaine : on Saturdays.',
-        'Bei Wochentagen steht on: on Saturdays.',
-        'Se usa on con los días de la semana: on Saturdays.',
-        'Usa-se on com os dias da semana: on Saturdays.',
-        'Con i giorni della settimana si usa on: on Saturdays.'
+        'Say in the morning, but “at night”.',
+        'Говорите in the morning, но «at night».',
+        'On dit in the morning, mais « at night ».',
+        'Man sagt in the morning, aber „at night“.',
+        'Se dice in the morning, pero «at night».',
+        'Diz-se in the morning, mas «at night».',
+        'Si dice in the morning, ma «at night».'
       ),
     },
   ],
@@ -620,19 +864,19 @@ export default buildRichLesson({
         'Je me réveille à six heures et demie.',
         'Ich wache um halb sieben auf.',
         'Me despierto a las seis y media.',
-        'Eu acordo às seis e meia.',
+        'Acordo às seis e meia.',
         'Mi sveglio alle sei e mezza.'
       ),
       tokens: ['I', 'wake', 'up', 'at', 'half', 'past', 'six.'],
       sentence: 'I wake up at half past six.',
       explanation: line(
-        'Put the time phrase at the end: at half past six.',
-        'Указание времени ставьте в конце: at half past six.',
-        'Placez l’heure à la fin : at half past six.',
-        'Die Uhrzeit steht am Satzende: at half past six.',
-        'Coloca la hora al final: at half past six.',
-        'Coloque a hora no fim: at half past six.',
-        'Metti l’ora alla fine della frase: at half past six.'
+        'Put the clock time at the end with at: “I wake up at half past six.”',
+        'Указание времени с at ставьте в конце: «I wake up at half past six.»',
+        'Placez l’heure à la fin avec at : « I wake up at half past six. »',
+        'Die Uhrzeit steht mit at am Satzende: „I wake up at half past six.“',
+        'Coloca la hora al final con at: «I wake up at half past six.»',
+        'Coloque a hora no fim com at: «I wake up at half past six.»',
+        'Metti l’ora alla fine con at: «I wake up at half past six.»'
       ),
     },
     {
@@ -648,13 +892,13 @@ export default buildRichLesson({
       tokens: ['She', 'leaves', 'home', 'at', 'quarter', 'past', 'eight.'],
       sentence: 'She leaves home at quarter past eight.',
       explanation: line(
-        'Add -s to leave with she (leaves home) and use at before the clock time: “She leaves home at quarter past eight.”',
-        'С she к глаголу добавляется -s (leaves home), а перед точным временем ставится at: «She leaves home at quarter past eight.»',
-        'Avec she, le verbe prend -s (leaves home), et l’heure est précédée de at : « She leaves home at quarter past eight. »',
-        'Bei she bekommt das Verb ein -s (leaves home), und vor der Uhrzeit steht at: „She leaves home at quarter past eight.“',
-        'Con she, el verbo lleva -s (leaves home) y la hora va precedida de at: «She leaves home at quarter past eight.»',
-        'Com she, o verbo leva -s (leaves home) e a hora é precedida de at: «She leaves home at quarter past eight.»',
-        'Con she il verbo prende la -s (leaves home) e l’ora è preceduta da at: «She leaves home at quarter past eight.»'
+        'Add -s to leave with she (leaves home) and use at before the clock time.',
+        'С she к leave добавляется -s (leaves home), а перед временем ставится at.',
+        'Ajoutez -s à leave avec she (leaves home) et utilisez at devant l’heure.',
+        'Bei she bekommt leave ein -s (leaves home), und vor der Uhrzeit steht at.',
+        'Añade -s a leave con she (leaves home) y usa at delante de la hora.',
+        'Acrescente -s a leave com she (leaves home) e use at antes das horas.',
+        'Aggiungi -s a leave con she (leaves home) e usa at prima dell’ora.'
       ),
     },
     {
@@ -681,79 +925,79 @@ export default buildRichLesson({
     },
     {
       translation: line(
-        'Say we eat our midday meal at 1:00 (have lunch).',
-        'Мы обедаем в час дня.',
-        'Nous déjeunons à une heure.',
-        'Wir essen um ein Uhr zu Mittag.',
-        'Almorzamos a la una.',
-        'Almoçamos à uma hora.',
-        'Pranziamo all’una.'
+        'Say he ends his workday at 6:00 (finish work / six o’clock).',
+        'Он заканчивает работу в шесть часов.',
+        'Il finit le travail à six heures.',
+        'Er beendet die Arbeit um sechs Uhr.',
+        'Él termina de trabajar a las seis en punto.',
+        'Ele acaba o trabalho às seis em ponto.',
+        'Lui finisce di lavorare alle sei in punto.'
       ),
-      tokens: ['We', 'have', 'lunch', 'at', 'one', 'o’clock.'],
-      sentence: 'We have lunch at one o’clock.',
+      tokens: ['He', 'finishes', 'work', 'at', 'six', 'o’clock.'],
+      sentence: 'He finishes work at six o’clock.',
       explanation: line(
-        'Have lunch takes no article, and clock times take at.',
-        'Have lunch употребляется без артикля, а время — с предлогом at.',
-        'Have lunch s’emploie sans article, et l’heure prend at.',
-        'Have lunch steht ohne Artikel und die Uhrzeit mit at.',
-        'Have lunch va sin artículo y la hora lleva at.',
-        'Have lunch não leva artigo e a hora leva at.',
-        'Have lunch non vuole articolo e l’ora prende at.'
+        'Finish ends in -sh, so he takes -es: “He finishes work at six o’clock.”',
+        'Finish оканчивается на -sh, поэтому с he добавляем -es: «He finishes work at six o’clock.»',
+        'Finish finit par -sh, donc on écrit finishes avec he : « He finishes work at six o’clock. »',
+        'Finish endet auf -sh, daher heißt es bei he finishes: „He finishes work at six o’clock.“',
+        'Finish termina en -sh, así que con he es finishes: «He finishes work at six o’clock.»',
+        'Finish termina em -sh, por isso com he fica finishes: «He finishes work at six o’clock.»',
+        'Finish termina in -sh, quindi con he diventa finishes: «He finishes work at six o’clock.»'
       ),
     },
     {
       translation: line(
-        'Say he ends his workday at 5:30 (finish work).',
-        'Он заканчивает работу в полшестого.',
-        'Il finit le travail à cinq heures et demie.',
-        'Er beendet die Arbeit um halb sechs.',
-        'Él termina de trabajar a las cinco y media.',
-        'Ele acaba o trabalho às cinco e meia.',
-        'Lui finisce di lavorare alle cinque e mezza.'
+        'Say they lie down to sleep at 10:00 (go to bed / ten).',
+        'Они ложатся спать в десять.',
+        'Ils vont au lit à dix heures.',
+        'Sie gehen um zehn Uhr ins Bett.',
+        'Se acuestan a las diez.',
+        'Vão para a cama às dez.',
+        'Vanno a letto alle dieci.'
       ),
-      tokens: ['He', 'finishes', 'work', 'at', 'half', 'past', 'five.'],
-      sentence: 'He finishes work at half past five.',
-      explanation: line(
-        'Finish ends in -sh, so he takes -es: finishes work.',
-        'Глагол finish оканчивается на -sh, поэтому с he добавляем -es: finishes work.',
-        'Finish se termine par -sh, donc on écrit finishes work avec he.',
-        'Finish endet auf -sh, daher heißt es bei he finishes work.',
-        'Finish termina en -sh, así que con he se escribe finishes work.',
-        'Finish termina em -sh, por isso com he escreve-se finishes work.',
-        'Finish termina in -sh, quindi con he diventa finishes work.'
-      ),
-    },
-    {
-      translation: line(
-        'Say they lie down to sleep at 11:00 (go to bed).',
-        'Они ложатся спать в одиннадцать.',
-        'Ils vont au lit à onze heures.',
-        'Sie gehen um elf Uhr ins Bett.',
-        'Se acuestan a las once.',
-        'Eles vão dormir às onze horas.',
-        'Vanno a letto alle undici.'
-      ),
-      tokens: ['They', 'go', 'to', 'bed', 'at', 'eleven.'],
-      sentence: 'They go to bed at eleven.',
+      tokens: ['They', 'go', 'to', 'bed', 'at', 'ten.'],
+      sentence: 'They go to bed at ten.',
       explanation: line(
         'Go to bed never uses “the”.',
         'В выражении go to bed артикль «the» не нужен.',
-        'L’expression go to bed ne prend pas d’article.',
-        'Bei go to bed steht kein Artikel.',
-        'La expresión go to bed no lleva artículo.',
-        'A expressão go to bed não leva artigo.',
-        'L’espressione go to bed non vuole l’articolo.'
+        'L’expression go to bed ne prend pas d’article « the ».',
+        'Bei go to bed steht kein Artikel „the“.',
+        'La expresión go to bed no lleva «the».',
+        'A expressão go to bed não leva «the».',
+        'L’espressione go to bed non vuole «the».'
+      ),
+    },
+    {
+      translation: line(
+        'Say we eat our evening meal at 7:00 (have dinner).',
+        'Мы ужинаем в семь часов.',
+        'Nous dînons à sept heures.',
+        'Wir essen um sieben Uhr zu Abend.',
+        'Cenamos a las siete en punto.',
+        'Jantamos às sete em ponto.',
+        'Ceniamo alle sette in punto.'
+      ),
+      tokens: ['We', 'have', 'dinner', 'at', 'seven', 'o’clock.'],
+      sentence: 'We have dinner at seven o’clock.',
+      explanation: line(
+        'Use have dinner without an article and at before the time.',
+        'Используйте have dinner без артикля и at перед временем.',
+        'Utilisez have dinner sans article et at devant l’heure.',
+        'Nutze have dinner ohne Artikel und at vor der Uhrzeit.',
+        'Usa have dinner sin artículo y at antes de la hora.',
+        'Use have dinner sem artigo e at antes das horas.',
+        'Usa have dinner senza articolo e at prima dell’ora.'
       ),
     },
   ],
   spotFixExercise: [
     {
-      mistake: 'I go to the bed at eleven.',
-      options: ['I go to bed at eleven.', 'I go bed at eleven.', 'I go in bed at eleven.'],
+      mistake: 'I go to the bed at ten.',
+      options: ['I go to bed at ten.', 'I go bed at ten.', 'I go in bed at ten.'],
       answerIndex: 0,
       explanation: line(
         'Say go to bed (no “the”) when you mean going to sleep.',
-        'Чтобы сказать «ложиться спать», говорите go to bed (без «the»).',
+        'Говорите go to bed (без «the»), когда речь о том, чтобы лечь спать.',
         'On dit go to bed (sans « the ») pour aller se coucher.',
         'Man sagt go to bed (ohne „the“), wenn man schlafen geht.',
         'Di go to bed (sin «the») cuando te refieres a irte a dormir.',
@@ -766,31 +1010,31 @@ export default buildRichLesson({
       options: ['She goes at home at six.', 'She goes home at six.', 'She go home at six.'],
       answerIndex: 1,
       explanation: line(
-        'Never put “to” before home after go: She goes home.',
-        'После go перед home предлог «to» не ставится: She goes home.',
-        'On ne met jamais « to » devant home après go : She goes home.',
-        'Nach go steht vor home kein „to“: She goes home.',
-        'Nunca pongas «to» antes de home después de go: She goes home.',
-        'Nunca ponha «to» antes de home depois de go: She goes home.',
-        'Non si mette mai «to» prima di home dopo go: She goes home.'
+        'Never put “to” before home after go: “She goes home.”',
+        'После go перед home предлог «to» не ставится: «She goes home.»',
+        'On ne met jamais « to » devant home après go : « She goes home. »',
+        'Nach go steht vor home kein „to“: „She goes home.“',
+        'Nunca pongas «to» antes de home después de go: «She goes home.»',
+        'Nunca ponha «to» antes de home depois de go: «She goes home.»',
+        'Non si mette mai «to» prima di home dopo go: «She goes home.»'
       ),
     },
     {
-      mistake: 'My class starts in nine o’clock.',
+      mistake: 'I wake up in seven o’clock.',
       options: [
-        'My class starts on nine o’clock.',
-        'My class starts to nine o’clock.',
-        'My class starts at nine o’clock.',
+        'I wake up on seven o’clock.',
+        'I wake up to seven o’clock.',
+        'I wake up at seven o’clock.',
       ],
       answerIndex: 2,
       explanation: line(
-        'Clock times always take at: at nine o’clock.',
-        'С точным временем всегда используется предлог at: at nine o’clock.',
-        'Les heures précises demandent toujours at : at nine o’clock.',
-        'Bei Uhrzeiten steht immer at: at nine o’clock.',
-        'Las horas exactas siempre llevan at: at nine o’clock.',
-        'As horas exatas levam sempre at: at nine o’clock.',
-        'Con l’ora precisa si usa sempre at: at nine o’clock.'
+        'Clock times always take at: “at seven o’clock”.',
+        'С точным временем всегда используется предлог at: «at seven o’clock».',
+        'Les heures précises demandent toujours at : « at seven o’clock ».',
+        'Bei Uhrzeiten steht immer at: „at seven o’clock“.',
+        'Las horas exactas siempre llevan at: «at seven o’clock».',
+        'As horas exatas levam sempre at: «at seven o’clock».',
+        'Con l’ora precisa si usa sempre at: «at seven o’clock».'
       ),
     },
     {
@@ -802,13 +1046,13 @@ export default buildRichLesson({
       ],
       answerIndex: 0,
       explanation: line(
-        'Use have/has for meals: He has breakfast.',
-        'Для приёмов пищи используйте have/has: He has breakfast.',
-        'Pour les repas, utilisez have/has : He has breakfast.',
-        'Für Mahlzeiten nutzt man have/has: He has breakfast.',
-        'Para las comidas se usa have/has: He has breakfast.',
-        'Para as refeições usa-se have/has: He has breakfast.',
-        'Per i pasti si usa have/has: He has breakfast.'
+        'Use have/has for meals: “He has breakfast.”',
+        'Для приёмов пищи используйте have/has: «He has breakfast.»',
+        'Pour les repas, utilisez have/has : « He has breakfast. »',
+        'Für Mahlzeiten nutzt man have/has: „He has breakfast.“',
+        'Para las comidas se usa have/has: «He has breakfast.»',
+        'Para as refeições usa-se have/has: «He has breakfast.»',
+        'Per i pasti si usa have/has: «He has breakfast.»'
       ),
     },
     {
@@ -816,21 +1060,21 @@ export default buildRichLesson({
       options: ['I read a book on night.', 'I read a book at night.', 'I read a book to night.'],
       answerIndex: 1,
       explanation: line(
-        'Say in the morning/afternoon/evening, but at night.',
-        'Говорите in the morning/afternoon/evening, но at night.',
-        'On dit in the morning/afternoon/evening, mais at night.',
-        'Man sagt in the morning/afternoon/evening, aber at night.',
-        'Se dice in the morning/afternoon/evening, pero at night.',
-        'Diz-se in the morning/afternoon/evening, mas at night.',
-        'Si dice in the morning/afternoon/evening, ma at night.'
+        'Say in the morning, but “at night”.',
+        'Говорите in the morning, но «at night».',
+        'On dit in the morning, mais « at night ».',
+        'Man sagt in the morning, aber „at night“.',
+        'Se dice in the morning, pero «at night».',
+        'Diz-se in the morning, mas «at night».',
+        'Si dice in the morning, ma «at night».'
       ),
     },
     {
-      mistake: 'She finishs work at five thirty.',
+      mistake: 'She finish work at six.',
       options: [
-        'She finish work at five thirty.',
-        'She finishing work at five thirty.',
-        'She finishes work at five thirty.',
+        'She finishs work at six.',
+        'She go finish work at six.',
+        'She finishes work at six.',
       ],
       answerIndex: 2,
       explanation: line(

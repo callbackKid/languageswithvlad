@@ -13,6 +13,7 @@ import { type EnglishTopicId, englishCards } from './cards';
 
 export type RichWordEntry = {
   word: string;
+  group?: string;
   example: string;
   meaning: LessonText;
 };
@@ -52,13 +53,17 @@ export const buildRichLesson = (input: RichEnglishLessonInput): EverydayLesson =
     };
   });
 
+  const orderDialogues = dialogues.filter((_dialogue, index) => index % 2 === 0);
+  const gapDialogues = dialogues.filter((_dialogue, index) => index % 2 === 1);
+
   return {
     ...englishCards[input.id],
     intro: input.intro,
     grammarRules: input.grammarRules,
     contrasts: input.contrasts,
-    words: input.words.map(({ word, example, meaning }) => ({
+    words: input.words.map(({ word, group, example, meaning }) => ({
       word,
+      ...(group ? { group } : {}),
       example,
       meaning,
       translations: {
@@ -72,7 +77,8 @@ export const buildRichLesson = (input: RichEnglishLessonInput): EverydayLesson =
     })),
     phrases: input.phrases,
     dialogues,
-    gapDialogues: dialogues,
+    orderDialogues,
+    gapDialogues,
     choiceExercise: input.choiceExercise,
     sentenceExercise: input.sentenceExercise,
     spotFixExercise: input.spotFixExercise,

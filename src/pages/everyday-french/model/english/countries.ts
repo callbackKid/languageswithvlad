@@ -1,451 +1,380 @@
 import { buildLesson, line } from './buildLesson';
 
+// Lesson 3 new vocabulary (strictly the 10 countries + 10 nationalities + from, where, in, not = 24):
 export default buildLesson(
   'countries',
   line(
-    'Use “I’m from” with a country and “I’m” with a nationality. Start both with a capital letter. “I’m from Brazil. I’m Brazilian.”',
-    'Перед названием страны ставьте «I’m from», а перед словом, обозначающим национальность, — «I’m». В английском и то и другое пишется с заглавной буквы. «I’m from Brazil. I’m Brazilian.»',
-    'Utilisez « I’m from » devant un nom de pays et « I’m » devant un adjectif de nationalité. En anglais, les deux prennent une majuscule. « I’m from Brazil. I’m Brazilian. »',
-    'Sag „I’m from“ vor einem Land und „I’m“ vor einer Nationalität. Im Englischen schreibst du beides groß. „I’m from Brazil. I’m Brazilian.“',
-    'Usa «I’m from» con un país e «I’m» con una nacionalidad. En inglés, ambos se escriben con mayúscula inicial. «I’m from Brazil. I’m Brazilian.»',
-    'Use «I’m from» com o nome do país e «I’m» com a nacionalidade. Em inglês, ambos se escrevem com maiúscula inicial. «I’m from Brazil. I’m Brazilian.»',
-    'Usa «I’m from» prima del nome di un Paese e «I’m» prima di un aggettivo di nazionalità. In inglese entrambi si scrivono con l’iniziale maiuscola. «I’m from Brazil. I’m Brazilian.»'
+    'Learn ten countries and nationalities. Say “I am from Brazil. I am Brazilian.” and ask “Where are you from?”',
+    'Выучите десять стран и национальностей. Говорите «I am from Brazil. I am Brazilian.» и спрашивайте «Where are you from?»',
+    'Apprenez dix pays et nationalités. Dites « I am from Brazil. I am Brazilian. » et demandez « Where are you from? »',
+    'Lerne zehn Länder und Nationalitäten. Sage „I am from Brazil. I am Brazilian.“ und frage „Where are you from?“',
+    'Aprende diez países y nacionalidades. Di «I am from Brazil. I am Brazilian.» y pregunta «Where are you from?»',
+    'Aprenda dez países e nacionalidades. Diga «I am from Brazil. I am Brazilian.» e pergunte «Where are you from?»',
+    'Impara dieci paesi e nazionalità. Di’ «I am from Brazil. I am Brazilian.» e chiedi «Where are you from?»'
   ),
   [
     {
-      title: 'Paris',
+      title: 'France',
       term: line('France', 'Франция', 'France', 'Frankreich', 'Francia', 'França', 'Francia'),
-      example: 'I’m from France. I’m French.',
-      turns: [
-        line(
-          'Hi! Welcome to our language club. Where are you from?',
-          'Привет! Добро пожаловать в наш языковой клуб. Ты откуда?',
-          'Salut ! Bienvenue dans notre club de langues. Tu viens d’où ?',
-          'Hi! Willkommen in unserem Sprachclub. Woher kommst du?',
-          '¡Hola! Bienvenido a nuestro club de idiomas. ¿De dónde eres?',
-          'Olá! Bem-vindo ao nosso clube de línguas. De onde és?',
-          'Ciao! Benvenuto nel nostro club di lingue. Da dove vieni?'
-        ),
-        line(
-          'I’m from [France].',
-          'Я из Франции.',
-          'Je viens de France.',
-          'Ich komme aus Frankreich.',
-          'Soy de Francia.',
-          'Sou de França.',
-          'Vengo dalla Francia.'
-        ),
-        line(
-          'Oh, you’re French! Do you live in Paris?',
-          'А, ты француз! Ты живёшь в Париже?',
-          'Ah, tu es français ! Tu habites à Paris ?',
-          'Ach, du bist Franzose! Wohnst du in Paris?',
-          '¡Ah, eres francés! ¿Vives en París?',
-          'Ah, és francês! Moras em Paris?',
-          'Ah, sei francese! Abiti a Parigi?'
-        ),
-        line(
-          'Yes, near the Seine. Do you speak any French?',
-          'Да, рядом с Сеной. Ты немного говоришь по-французски?',
-          'Oui, près de la Seine. Tu parles un peu français ?',
-          'Ja, in der Nähe der Seine. Sprichst du ein bisschen Französisch?',
-          'Sí, cerca del Sena. ¿Hablas algo de francés?',
-          'Sim, perto do Sena. Falas um pouco de francês?',
-          'Sì, vicino alla Senna. Parli un po’ di francese?'
-        ),
-        line(
-          'Just “bonjour” and “merci” — maybe you can teach me more!',
-          'Только «bonjour» и «merci» — может, ты научишь меня ещё чему-нибудь!',
-          'Juste « bonjour » et « merci » — tu pourras peut-être m’en apprendre plus !',
-          'Nur „bonjour“ und „merci“ — vielleicht kannst du mir noch mehr beibringen!',
-          'Solo «bonjour» y «merci», ¡a lo mejor puedes enseñarme más!',
-          'Só «bonjour» e «merci» — talvez possas ensinar-me mais!',
-          'Solo «bonjour» e «merci» — magari puoi insegnarmene di più!'
-        ),
-      ],
-      alternatives: ['French', 'Italy'],
+      example: 'I am from France. I am French.',
       picture: '🇫🇷',
+      turns: [
+        line(
+          'Hello! Where are you from?',
+          'Привет! Откуда ты?',
+          'Bonjour ! D’où viens-tu ?',
+          'Hallo! Woher kommst du?',
+          '¡Hola! ¿De dónde eres?',
+          'Olá! De onde és?',
+          'Ciao! Di dove sei?'
+        ),
+        line(
+          'I am from [France]. I am French.',
+          'Я из Франции. Я француз.',
+          'Je viens de France. Je suis français.',
+          'Ich komme aus Frankreich. Ich bin Franzose.',
+          'Soy de Francia. Soy francés.',
+          'Sou de França. Sou francês.',
+          'Vengo dalla Francia. Sono francese.'
+        ),
+        line(
+          'Nice to meet you! I am Sam.',
+          'Приятно познакомиться! Я Сэм.',
+          'Ravi de te rencontrer ! Je suis Sam.',
+          'Freut mich! Ich bin Sam.',
+          '¡Mucho gusto! Soy Sam.',
+          'Muito prazer! Eu sou o Sam.',
+          'Piacere! Sono Sam.'
+        ),
+        line(
+          'Nice to meet you, Sam!',
+          'Приятно познакомиться, Сэм!',
+          'Ravi de te rencontrer, Sam !',
+          'Freut mich, Sam!',
+          '¡Mucho gusto, Sam!',
+          'Muito prazer, Sam!',
+          'Piacere, Sam!'
+        ),
+      ],
+      alternatives: ['Spain', 'Italy'],
     },
     {
-      title: 'Rome',
+      title: 'Italy',
       term: line('Italy', 'Италия', 'Italie', 'Italien', 'Italia', 'Itália', 'Italia'),
-      example: 'I’m from Italy. I’m Italian.',
-      turns: [
-        line(
-          'Your surname sounds Italian! Are you from Italy?',
-          'У тебя итальянская фамилия! Ты из Италии?',
-          'Ton nom de famille sonne italien ! Tu viens d’Italie ?',
-          'Dein Nachname klingt italienisch! Kommst du aus Italien?',
-          '¡Tu apellido suena italiano! ¿Eres de Italia?',
-          'O teu apelido soa a italiano! És de Itália?',
-          'Il tuo cognome sembra italiano! Vieni dall’Italia?'
-        ),
-        line(
-          'Yes, I’m [Italian].',
-          'Да, я итальянец.',
-          'Oui, je suis italien.',
-          'Ja, ich bin Italiener.',
-          'Sí, soy italiano.',
-          'Sim, sou italiano.',
-          'Sì, sono italiano.'
-        ),
-        line(
-          'Which city in Italy are you from?',
-          'Из какого города в Италии ты родом?',
-          'De quelle ville d’Italie viens-tu ?',
-          'Aus welcher Stadt in Italien kommst du?',
-          '¿De qué ciudad de Italia eres?',
-          'De que cidade de Itália és?',
-          'Di quale città italiana sei?'
-        ),
-        line(
-          'I’m from Rome. It’s very sunny and warm there.',
-          'Я из Рима. Там очень солнечно и тепло.',
-          'Je viens de Rome. Il y fait très chaud et ensoleillé.',
-          'Ich komme aus Rom. Dort ist es sehr sonnig und warm.',
-          'Soy de Roma. Allí hace mucho sol y calor.',
-          'Sou de Roma. Lá faz muito sol e calor.',
-          'Sono di Roma. Lì c’è tanto sole e fa caldo.'
-        ),
-        line(
-          'I love Rome! Especially Italian pizza and gelato.',
-          'Я обожаю Рим! Особенно итальянскую пиццу и мороженое.',
-          'J’adore Rome ! Surtout la pizza et les glaces italiennes.',
-          'Ich liebe Rom! Besonders italienische Pizza und Eis.',
-          '¡Me encanta Roma! Sobre todo la pizza y el helado italianos.',
-          'Adoro Roma! Sobretudo a pizza e os gelados italianos.',
-          'Adoro Roma! Soprattutto la pizza e il gelato italiani.'
-        ),
-      ],
-      alternatives: ['Italy', 'Spanish'],
+      example: 'She is from Italy. She is Italian.',
       picture: '🇮🇹',
+      turns: [
+        line(
+          'Hi, Sam! Is Ana from France?',
+          'Привет, Сэм! Ана из Франции?',
+          'Salut, Sam ! Ana vient-elle de France ?',
+          'Hi, Sam! Kommt Ana aus Frankreich?',
+          '¡Hola, Sam! ¿Ana es de Francia?',
+          'Olá, Sam! A Ana é de França?',
+          'Ciao, Sam! Ana viene dalla Francia?'
+        ),
+        line(
+          'No, she is not from France. She is from [Italy].',
+          'Нет, она не из Франции. Она из Италии.',
+          'Non, elle ne vient pas de France. Elle vient d’Italie.',
+          'Nein, sie kommt nicht aus Frankreich. Sie kommt aus Italien.',
+          'No, no es de Francia. Es de Italia.',
+          'Não, ela não é de França. É de Itália.',
+          'No, non viene dalla Francia. Viene dall’Italia.'
+        ),
+        line(
+          'She is Italian!',
+          'Она итальянка!',
+          'Elle est italienne !',
+          'Sie ist Italienerin!',
+          '¡Es italiana!',
+          'Ela é italiana!',
+          'È italiana!'
+        ),
+        line(
+          'Yes, she is in Italy.',
+          'Да, она в Италии.',
+          'Oui, elle est en Italie.',
+          'Ja, sie ist in Italien.',
+          'Sí, está en Italia.',
+          'Sim, está em Itália.',
+          'Sì, è in Italia.'
+        ),
+      ],
+      alternatives: ['Japan', 'India'],
     },
     {
-      title: 'Madrid',
+      title: 'Spain',
       term: line('Spain', 'Испания', 'Espagne', 'Spanien', 'España', 'Espanha', 'Spagna'),
-      example: 'I’m from Spain. I’m Spanish.',
-      turns: [
-        line(
-          'Excuse me, are you Italian?',
-          'Извини, ты итальянец?',
-          'Excuse-moi, tu es italien ?',
-          'Entschuldigung, bist du Italiener?',
-          'Perdona, ¿eres italiano?',
-          'Desculpa, és italiano?',
-          'Scusa, sei italiano?'
-        ),
-        line(
-          'No, I’m from [Spain].',
-          'Нет, я из Испании.',
-          'Non, je viens d’Espagne.',
-          'Nein, ich komme aus Spanien.',
-          'No, soy de España.',
-          'Não, sou de Espanha.',
-          'No, vengo dalla Spagna.'
-        ),
-        line(
-          'Oh, so you’re Spanish! Do you live in Madrid?',
-          'А, значит, ты испанец! Ты живёшь в Мадриде?',
-          'Ah, alors tu es espagnol ! Tu habites à Madrid ?',
-          'Ach, dann bist du also Spanier! Wohnst du in Madrid?',
-          '¡Ah, entonces eres español! ¿Vives en Madrid?',
-          'Ah, então és espanhol! Moras em Madrid?',
-          'Ah, allora sei spagnolo! Abiti a Madrid?'
-        ),
-        line(
-          'Yes, right in the centre of Madrid.',
-          'Да, прямо в центре Мадрида.',
-          'Oui, en plein centre de Madrid.',
-          'Ja, mitten im Zentrum von Madrid.',
-          'Sí, justo en el centro de Madrid.',
-          'Sim, mesmo no centro de Madrid.',
-          'Sì, proprio nel centro di Madrid.'
-        ),
-        line(
-          'I’m learning Spanish too! It’s a lovely language.',
-          'Я тоже учу испанский! Очень красивый язык.',
-          'Moi aussi, j’apprends l’espagnol ! C’est une belle langue.',
-          'Ich lerne auch Spanisch! Es ist eine schöne Sprache.',
-          '¡Yo también estoy aprendiendo español! Es un idioma precioso.',
-          'Eu também estou a aprender espanhol! É uma língua muito bonita.',
-          'Anch’io studio lo spagnolo! È una lingua bellissima.'
-        ),
-      ],
-      alternatives: ['Spanish', 'Portugal'],
+      example: 'He is from Spain. He is Spanish.',
       picture: '🇪🇸',
+      turns: [
+        line(
+          'Good morning! Where are you from?',
+          'Доброе утро! Откуда ты?',
+          'Bonjour ! D’où viens-tu ?',
+          'Guten Morgen! Woher kommst du?',
+          '¡Buenos días! ¿De dónde eres?',
+          'Bom dia! De onde és?',
+          'Buongiorno! Di dove sei?'
+        ),
+        line(
+          'I am from [Spain]. I am Spanish.',
+          'Я из Испании. Я испанец.',
+          'Je viens d’Espagne. Je suis espagnol.',
+          'Ich komme aus Spanien. Ich bin Spanier.',
+          'Soy de España. Soy español.',
+          'Sou de Espanha. Sou espanhol.',
+          'Vengo dalla Spagna. Sono spagnolo.'
+        ),
+        line(
+          'Nice! I am Ana.',
+          'Здорово! Я Ана.',
+          'Chouette ! Je suis Ana.',
+          'Schön! Ich bin Ana.',
+          '¡Qué bien! Soy Ana.',
+          'Que bom! Eu sou a Ana.',
+          'Bello! Sono Ana.'
+        ),
+        line(
+          'Nice to meet you, Ana!',
+          'Приятно познакомиться, Ана!',
+          'Ravi de te rencontrer, Ana !',
+          'Freut mich, Ana!',
+          '¡Mucho gusto, Ana!',
+          'Muito prazer, Ana!',
+          'Piacere, Ana!'
+        ),
+      ],
+      alternatives: ['Brazil', 'China'],
     },
     {
-      title: 'Rio',
+      title: 'Brazil',
       term: line('Brazil', 'Бразилия', 'Brésil', 'Brasilien', 'Brasil', 'Brasil', 'Brasile'),
-      example: 'She’s from Brazil. She’s Brazilian.',
-      turns: [
-        line(
-          'Who is the new student in our group? Where is Ana from?',
-          'Кто новая ученица в нашей группе? Откуда Ана?',
-          'Qui est la nouvelle élève dans notre groupe ? D’où vient Ana ?',
-          'Wer ist die neue Schülerin in unserer Gruppe? Woher kommt Ana?',
-          '¿Quién es la nueva alumna de nuestro grupo? ¿De dónde es Ana?',
-          'Quem é a nova aluna do nosso grupo? De onde é a Ana?',
-          'Chi è la nuova studentessa del nostro gruppo? Da dove viene Ana?'
-        ),
-        line(
-          'She’s from Brazil. She’s [Brazilian].',
-          'Она из Бразилии. Она бразильянка.',
-          'Elle vient du Brésil. Elle est brésilienne.',
-          'Sie kommt aus Brasilien. Sie ist Brasilianerin.',
-          'Es de Brasil. Es brasileña.',
-          'É do Brasil. É brasileira.',
-          'Viene dal Brasile. È brasiliana.'
-        ),
-        line(
-          'Does she speak Portuguese?',
-          'Она говорит по-португальски?',
-          'Elle parle portugais ?',
-          'Spricht sie Portugiesisch?',
-          '¿Habla portugués?',
-          'Ela fala português?',
-          'Parla portoghese?'
-        ),
-        line(
-          'Yes, Portuguese and English!',
-          'Да, по-португальски и по-английски!',
-          'Oui, portugais et anglais !',
-          'Ja, Portugiesisch und Englisch!',
-          '¡Sí, portugués e inglés!',
-          'Sim, português e inglês!',
-          'Sì, portoghese e inglese!'
-        ),
-        line(
-          'Is she from Rio? Let’s go and say hello to her.',
-          'Она из Рио? Давай подойдём и поздороваемся с ней.',
-          'Elle vient de Rio ? Allons lui dire bonjour.',
-          'Kommt sie aus Rio? Gehen wir hin und sagen ihr Hallo.',
-          '¿Es de Río? Vamos a saludarla.',
-          'É do Rio? Vamos cumprimentá-la.',
-          'Viene da Rio? Andiamo a salutarla.'
-        ),
-      ],
-      alternatives: ['Brazil', 'Mexican'],
+      example: 'We are from Brazil. We are Brazilian.',
       picture: '🇧🇷',
+      turns: [
+        line(
+          'Hi! Are you from Portugal?',
+          'Привет! Вы из Португалии?',
+          'Salut ! Venez-vous du Portugal ?',
+          'Hi! Kommt ihr aus Portugal?',
+          '¡Hola! ¿Sois de Portugal?',
+          'Olá! São de Portugal?',
+          'Ciao! Venite dal Portogallo?'
+        ),
+        line(
+          'No, we are from [Brazil]. We are Brazilian.',
+          'Нет, мы из Бразилии. Мы бразильцы.',
+          'Non, nous venons du Brésil. Nous sommes brésiliens.',
+          'Nein, wir kommen aus Brasilien. Wir sind Brasilianer.',
+          'No, somos de Brasil. Somos brasileños.',
+          'Não, somos do Brasil. Somos brasileiros.',
+          'No, veniamo dal Brasile. Siamo brasiliani.'
+        ),
+        line(
+          'Nice! I am in Brazil.',
+          'Здорово! Я в Бразилии.',
+          'Chouette ! Je suis au Brésil.',
+          'Schön! Ich bin in Brasilien.',
+          '¡Qué bien! Estoy en Brasil.',
+          'Que bom! Estou no Brasil.',
+          'Bello! Sono in Brasile.'
+        ),
+        line(
+          'Good! See you tomorrow!',
+          'Отлично! Увидимся завтра!',
+          'Bien ! À demain !',
+          'Gut! Bis morgen!',
+          '¡Bien! ¡Hasta mañana!',
+          'Ótimo! Até amanhã!',
+          'Bene! A domani!'
+        ),
+      ],
+      alternatives: ['Mexico', 'Canada'],
     },
     {
-      title: 'Tokyo',
+      title: 'Japan',
       term: line('Japan', 'Япония', 'Japon', 'Japan', 'Japón', 'Japão', 'Giappone'),
-      example: 'They’re from Japan. They’re Japanese.',
-      turns: [
-        line(
-          'Are your new friends Ken and Yuki Japanese?',
-          'Твои новые друзья Кен и Юки — японцы?',
-          'Tes nouveaux amis Ken et Yuki sont japonais ?',
-          'Sind deine neuen Freunde Ken und Yuki Japaner?',
-          '¿Tus nuevos amigos Ken y Yuki son japoneses?',
-          'Os teus novos amigos Ken e Yuki são japoneses?',
-          'I tuoi nuovi amici Ken e Yuki sono giapponesi?'
-        ),
-        line(
-          'Yes, they’re from [Japan].',
-          'Да, они из Японии.',
-          'Oui, ils viennent du Japon.',
-          'Ja, sie kommen aus Japan.',
-          'Sí, son de Japón.',
-          'Sim, são do Japão.',
-          'Sì, vengono dal Giappone.'
-        ),
-        line(
-          'Do they live in Tokyo?',
-          'Они живут в Токио?',
-          'Ils habitent à Tokyo ?',
-          'Wohnen sie in Tokio?',
-          '¿Viven en Tokio?',
-          'Moram em Tóquio?',
-          'Abitano a Tokyo?'
-        ),
-        line(
-          'Yes, they live in Tokyo, and they are visiting London this week.',
-          'Да, они живут в Токио, а на этой неделе приехали в Лондон.',
-          'Oui, ils habitent à Tokyo, et ils visitent Londres cette semaine.',
-          'Ja, sie wohnen in Tokio und besuchen diese Woche London.',
-          'Sí, viven en Tokio y están visitando Londres esta semana.',
-          'Sim, moram em Tóquio e estão a visitar Londres esta semana.',
-          'Sì, abitano a Tokyo e questa settimana sono in visita a Londra.'
-        ),
-        line(
-          'How exciting! Show them the museums and parks.',
-          'Как здорово! Покажи им музеи и парки.',
-          'Comme c’est chouette ! Montre-leur les musées et les parcs.',
-          'Wie spannend! Zeig ihnen die Museen und Parks.',
-          '¡Qué genial! Enséñales los museos y los parques.',
-          'Que giro! Mostra-lhes os museus e os parques.',
-          'Che bello! Fai vedere loro i musei e i parchi.'
-        ),
-      ],
-      alternatives: ['Japanese', 'China'],
+      example: 'He is from Japan. He is Japanese.',
       picture: '🇯🇵',
+      turns: [
+        line(
+          'Hello, Ana! Where is he from?',
+          'Привет, Ана! Откуда он?',
+          'Bonjour, Ana ! D’où vient-il ?',
+          'Hallo, Ana! Woher kommt er?',
+          '¡Hola, Ana! ¿De dónde es él?',
+          'Olá, Ana! De onde é ele?',
+          'Ciao, Ana! Di dove è lui?'
+        ),
+        line(
+          'He is from [Japan]. He is Japanese.',
+          'Он из Японии. Он японец.',
+          'Il vient du Japon. Il est japonais.',
+          'Er kommt aus Japan. Er ist Japaner.',
+          'Es de Japón. Es japonés.',
+          'Ele é do Japão. É japonês.',
+          'Viene dal Giappone. È giapponese.'
+        ),
+        line(
+          'Is he in Japan?',
+          'Он в Японии?',
+          'Est-il au Japon ?',
+          'Ist er in Japan?',
+          '¿Está en Japón?',
+          'Ele está no Japão?',
+          'È in Giappone?'
+        ),
+        line(
+          'Yes, he is in Japan.',
+          'Да, он в Японии.',
+          'Oui, il est au Japon.',
+          'Ja, er ist in Japan.',
+          'Sí, está en Japón.',
+          'Sim, está no Japão.',
+          'Sì, è in Giappone.'
+        ),
+      ],
+      alternatives: ['China', 'India'],
     },
     {
-      title: 'Beijing',
+      title: 'China',
       term: line('China', 'Китай', 'Chine', 'China', 'China', 'China', 'Cina'),
-      example: 'He’s from China. He’s Chinese.',
-      turns: [
-        line(
-          'Where is Li from? He plays ping-pong so well!',
-          'Откуда Ли? Он так здорово играет в настольный теннис!',
-          'D’où vient Li ? Il joue tellement bien au ping-pong !',
-          'Woher kommt Li? Er spielt so gut Tischtennis!',
-          '¿De dónde es Li? ¡Juega genial al ping-pong!',
-          'De onde é o Li? Ele joga ténis de mesa tão bem!',
-          'Da dove viene Li? Gioca benissimo a ping-pong!'
-        ),
-        line(
-          'He’s from China. He’s [Chinese].',
-          'Он из Китая. Он китаец.',
-          'Il vient de Chine. Il est chinois.',
-          'Er kommt aus China. Er ist Chinese.',
-          'Es de China. Es chino.',
-          'É da China. É chinês.',
-          'Viene dalla Cina. È cinese.'
-        ),
-        line(
-          'Is he from Beijing?',
-          'Он из Пекина?',
-          'Il vient de Pékin ?',
-          'Kommt er aus Peking?',
-          '¿Es de Pekín?',
-          'É de Pequim?',
-          'Viene da Pechino?'
-        ),
-        line(
-          'Yes, his family lives in Beijing.',
-          'Да, его семья живёт в Пекине.',
-          'Oui, sa famille habite à Pékin.',
-          'Ja, seine Familie wohnt in Peking.',
-          'Sí, su familia vive en Pekín.',
-          'Sim, a família dele mora em Pequim.',
-          'Sì, la sua famiglia abita a Pechino.'
-        ),
-        line(
-          'Ask him if he wants to play a match with us!',
-          'Спроси, не хочет ли он сыграть с нами партию!',
-          'Demande-lui s’il veut faire une partie avec nous !',
-          'Frag ihn, ob er ein Spiel mit uns spielen möchte!',
-          '¡Pregúntale si quiere echar una partida con nosotros!',
-          'Pergunta-lhe se quer jogar uma partida connosco!',
-          'Chiedigli se vuole fare una partita con noi!'
-        ),
-      ],
-      alternatives: ['China', 'Japanese'],
+      example: 'They are from China. They are Chinese.',
       picture: '🇨🇳',
+      turns: [
+        line(
+          'Hello! Where are they from?',
+          'Привет! Откуда они?',
+          'Bonjour ! D’où viennent-ils ?',
+          'Hallo! Woher kommen sie?',
+          '¡Hola! ¿De dónde son?',
+          'Olá! De onde são eles?',
+          'Ciao! Di dove sono?'
+        ),
+        line(
+          'They are from [China]. They are Chinese.',
+          'Они из Китая. Они китайцы.',
+          'Ils viennent de Chine. Ils sont chinois.',
+          'Sie kommen aus China. Sie sind Chinesen.',
+          'Son de China. Son chinos.',
+          'Eles são da China. São chineses.',
+          'Vengono dalla Cina. Sono cinesi.'
+        ),
+        line(
+          'Are they in China?',
+          'Они в Китае?',
+          'Sont-ils en Chine ?',
+          'Sind sie in China?',
+          '¿Están en China?',
+          'Estão na China?',
+          'Sono in Cina?'
+        ),
+        line(
+          'No, they are in Canada.',
+          'Нет, они в Канаде.',
+          'Non, ils sont au Canada.',
+          'Nein, sie sind in Kanada.',
+          'No, están en Canadá.',
+          'Não, estão no Canadá.',
+          'No, sono in Canada.'
+        ),
+      ],
+      alternatives: ['Japan', 'France'],
     },
     {
-      title: 'Toronto',
+      title: 'Canada',
       term: line('Canada', 'Канада', 'Canada', 'Kanada', 'Canadá', 'Canadá', 'Canada'),
-      example: 'I’m from Canada. I’m Canadian.',
-      turns: [
-        line(
-          'I see a red leaf on your backpack! Are you Canadian?',
-          'Я вижу красный лист на твоём рюкзаке! Ты канадец?',
-          'Je vois une feuille rouge sur ton sac à dos ! Tu es canadien ?',
-          'Ich sehe ein rotes Blatt auf deinem Rucksack! Bist du Kanadier?',
-          '¡Veo una hoja roja en tu mochila! ¿Eres canadiense?',
-          'Vejo uma folha vermelha na tua mochila! És canadiano?',
-          'Vedo una foglia rossa sul tuo zaino! Sei canadese?'
-        ),
-        line(
-          'Yes, I’m from [Canada].',
-          'Да, я из Канады.',
-          'Oui, je viens du Canada.',
-          'Ja, ich komme aus Kanada.',
-          'Sí, soy de Canadá.',
-          'Sim, sou do Canadá.',
-          'Sì, vengo dal Canada.'
-        ),
-        line(
-          'Where in Canada are you from?',
-          'А откуда именно в Канаде?',
-          'D’où viens-tu au Canada ?',
-          'Woher genau in Kanada kommst du?',
-          '¿De qué parte de Canadá eres?',
-          'De que parte do Canadá és?',
-          'Di che parte del Canada sei?'
-        ),
-        line(
-          'I’m from Toronto. It’s very cold in winter, with lots of snow!',
-          'Я из Торонто. Зимой там очень холодно и много снега!',
-          'Je viens de Toronto. Il fait très froid en hiver, avec beaucoup de neige !',
-          'Ich komme aus Toronto. Im Winter ist es dort sehr kalt, mit viel Schnee!',
-          'Soy de Toronto. En invierno hace mucho frío y nieva muchísimo.',
-          'Sou de Toronto. No inverno faz muito frio e há muita neve!',
-          'Sono di Toronto. D’inverno fa molto freddo e c’è tanta neve!'
-        ),
-        line(
-          'That sounds amazing! I love snowy winters.',
-          'Звучит здорово! Я люблю снежные зимы.',
-          'Ça a l’air génial ! J’adore les hivers enneigés.',
-          'Das klingt toll! Ich liebe schneereiche Winter.',
-          '¡Suena increíble! Me encantan los inviernos con nieve.',
-          'Parece incrível! Adoro invernos com neve.',
-          'Sembra fantastico! Adoro gli inverni con la neve.'
-        ),
-      ],
-      alternatives: ['Canadian', 'France'],
+      example: 'I am from Canada. I am Canadian.',
       picture: '🇨🇦',
-    },
-    {
-      title: 'Mexico City',
-      term: line('Mexico', 'Мексика', 'Mexique', 'Mexiko', 'México', 'México', 'Messico'),
-      example: 'He’s from Mexico. He’s Mexican.',
       turns: [
         line(
-          'Is Luis from Mexico?',
-          'Луис из Мексики?',
-          'Luis vient du Mexique ?',
-          'Kommt Luis aus Mexiko?',
-          '¿Luis es de México?',
-          'O Luis é do México?',
-          'Luis viene dal Messico?'
+          'Hi! I am Sam. I am from [Canada].',
+          'Привет! Я Сэм. Я из Канады.',
+          'Salut ! Je suis Sam. Je viens du Canada.',
+          'Hi! Ich bin Sam. Ich komme aus Kanada.',
+          '¡Hola! Soy Sam. Soy de Canadá.',
+          'Olá! Eu sou o Sam. Sou do Canadá.',
+          'Ciao! Sono Sam. Vengo dal Canada.'
         ),
         line(
-          'Yes, he’s [Mexican].',
-          'Да, он мексиканец.',
-          'Oui, il est mexicain.',
-          'Ja, er ist Mexikaner.',
-          'Sí, es mexicano.',
-          'Sim, é mexicano.',
-          'Sì, è messicano.'
+          'You are Canadian! Nice to meet you!',
+          'Ты канадец! Приятно познакомиться!',
+          'Tu es canadien ! Ravie de te rencontrer !',
+          'Du bist Kanadier! Freut mich!',
+          '¡Eres canadiense! ¡Mucho gusto!',
+          'És canadiano! Muito prazer!',
+          'Sei canadese! Piacere!'
         ),
         line(
-          'Does he live in Mexico City?',
-          'Он живёт в Мехико?',
-          'Il habite à Mexico ?',
-          'Wohnt er in Mexiko-Stadt?',
-          '¿Vive en Ciudad de México?',
-          'Mora na Cidade do México?',
-          'Abita a Città del Messico?'
+          'And Ana is in Canada.',
+          'А Ана в Канаде.',
+          'Et Ana est au Canada.',
+          'Und Ana ist in Kanada.',
+          'Y Ana está en Canadá.',
+          'E a Ana está no Canadá.',
+          'E Ana è in Canada.'
         ),
         line(
-          'Yes, he says it’s a huge, lively city with great food.',
-          'Да, он говорит, что это огромный, оживлённый город с вкусной едой.',
-          'Oui, il dit que c’est une ville immense et animée où l’on mange très bien.',
-          'Ja, er sagt, es ist eine riesige, lebendige Stadt mit tollem Essen.',
-          'Sí, dice que es una ciudad enorme y muy animada con comida buenísima.',
-          'Sim, ele diz que é uma cidade enorme e animada com comida ótima.',
-          'Sì, dice che è una città enorme e vivace dove si mangia benissimo.'
-        ),
-        line(
-          'I’d love to try Mexican tacos one day!',
-          'Очень хочу однажды попробовать настоящие мексиканские тако!',
-          'J’aimerais beaucoup goûter de vrais tacos mexicains un jour !',
-          'Ich würde gern einmal mexikanische Tacos probieren!',
-          '¡Me encantaría probar unos tacos mexicanos algún día!',
-          'Adorava experimentar tacos mexicanos um dia!',
-          'Mi piacerebbe molto assaggiare i tacos messicani un giorno!'
+          'Good! See you tomorrow, Sam!',
+          'Отлично! Увидимся завтра, Сэм!',
+          'Bien ! À demain, Sam !',
+          'Gut! Bis morgen, Sam!',
+          '¡Bien! ¡Hasta mañana, Sam!',
+          'Ótimo! Até amanhã, Sam!',
+          'Bene! A domani, Sam!'
         ),
       ],
-      alternatives: ['Mexico', 'Canadian'],
-      picture: '🇲🇽',
+      alternatives: ['Brazil', 'Mexico'],
     },
     {
-      title: 'Lisbon',
+      title: 'Mexico',
+      term: line('Mexico', 'Мексика', 'Mexique', 'Mexiko', 'México', 'México', 'Messico'),
+      example: 'She is from Mexico. She is Mexican.',
+      picture: '🇲🇽',
+      turns: [
+        line(
+          'Hello, Ana! Are you Spanish?',
+          'Привет, Ана! Ты испанка?',
+          'Bonjour, Ana ! Es-tu espagnole ?',
+          'Hallo, Ana! Bist du Spanierin?',
+          '¡Hola, Ana! ¿Eres española?',
+          'Olá, Ana! És espanhola?',
+          'Ciao, Ana! Sei spagnola?'
+        ),
+        line(
+          'No, I am not Spanish. I am from [Mexico].',
+          'Нет, я не испанка. Я из Мексики.',
+          'Non, je ne suis pas espagnole. Je viens du Mexique.',
+          'Nein, ich bin keine Spanierin. Ich komme aus Mexiko.',
+          'No, no soy española. Soy de México.',
+          'Não, não sou espanhola. Sou do México.',
+          'No, non sono spagnola. Vengo dal Messico.'
+        ),
+        line(
+          'You are Mexican!',
+          'Ты мексиканка!',
+          'Tu es mexicaine !',
+          'Du bist Mexikanerin!',
+          '¡Eres mexicana!',
+          'És mexicana!',
+          'Sei messicana!'
+        ),
+        line(
+          'Yes, and I am in Spain.',
+          'Да, и я в Испании.',
+          'Oui, et je suis en Espagne.',
+          'Ja, und ich bin in Spanien.',
+          'Sí, y estoy en España.',
+          'Sim, e estou em Espanha.',
+          'Sì, e sono in Spagna.'
+        ),
+      ],
+      alternatives: ['Spain', 'Portugal'],
+    },
+    {
+      title: 'Portugal',
       term: line(
         'Portugal',
         'Португалия',
@@ -455,110 +384,92 @@ export default buildLesson(
         'Portugal',
         'Portogallo'
       ),
-      example: 'We’re from Portugal. We’re Portuguese.',
+      example: 'We are from Portugal. We are Portuguese.',
+      picture: '🇵🇹',
       turns: [
         line(
-          'Hello! Are you two from Lisbon?',
-          'Здравствуйте! Вы двое из Лиссабона?',
-          'Bonjour ! Vous venez tous les deux de Lisbonne ?',
-          'Hallo! Kommt ihr beide aus Lissabon?',
-          '¡Hola! ¿Sois los dos de Lisboa?',
-          'Olá! Vocês os dois são de Lisboa?',
-          'Ciao! Siete entrambi di Lisbona?'
+          'Hello! Where are you from?',
+          'Привет! Откуда вы?',
+          'Bonjour ! D’où venez-vous ?',
+          'Hallo! Woher kommt ihr?',
+          '¡Hola! ¿De dónde sois?',
+          'Olá! De onde são?',
+          'Ciao! Di dove siete?'
         ),
         line(
-          'Yes, we’re [Portuguese].',
-          'Да, мы португальцы.',
-          'Oui, nous sommes portugais.',
-          'Ja, wir sind Portugiesen.',
-          'Sí, somos portugueses.',
-          'Sim, somos portugueses.',
-          'Sì, siamo portoghesi.'
+          'We are from [Portugal]. We are Portuguese.',
+          'Мы из Португалии. Мы португальцы.',
+          'Nous venons du Portugal. Nous sommes portugais.',
+          'Wir kommen aus Portugal. Wir sind Portugiesen.',
+          'Somos de Portugal. Somos portugueses.',
+          'Somos de Portugal. Somos portugueses.',
+          'Veniamo dal Portogallo. Siamo portoghesi.'
         ),
         line(
-          'I love Portugal! I visited Lisbon last summer.',
-          'Я обожаю Португалию! Прошлым летом я был в Лиссабоне.',
-          'J’adore le Portugal ! J’ai visité Lisbonne l’été dernier.',
-          'Ich liebe Portugal! Letzten Sommer war ich in Lissabon.',
-          '¡Me encanta Portugal! Visité Lisboa el verano pasado.',
-          'Adoro Portugal! Visitei Lisboa no verão passado.',
-          'Adoro il Portogallo! Ho visitato Lisbona l’estate scorsa.'
+          'Nice! I am in Portugal.',
+          'Здорово! Я в Португалии.',
+          'Chouette ! Je suis au Portugal.',
+          'Schön! Ich bin in Portugal.',
+          '¡Qué bien! Estoy en Portugal.',
+          'Que bom! Estou em Portugal.',
+          'Bello! Sono in Portogallo.'
         ),
         line(
-          'Did you ride the yellow trams?',
-          'Вы катались на жёлтых трамваях?',
-          'Vous avez pris les tramways jaunes ?',
-          'Bist du mit den gelben Straßenbahnen gefahren?',
-          '¿Subiste a los tranvías amarillos?',
-          'Andou nos elétricos amarelos?',
-          'Hai preso i tram gialli?'
-        ),
-        line(
-          'Yes, and I ate warm pastries every morning!',
-          'Да, и каждое утро ел тёплые пирожные!',
-          'Oui, et j’ai mangé des pâtisseries chaudes tous les matins !',
-          'Ja, und jeden Morgen habe ich warmes Gebäck gegessen!',
-          '¡Sí, y comí pastelitos calientes todas las mañanas!',
-          'Sim, e comi pastéis quentes todas as manhãs!',
-          'Sì, e ogni mattina mangiavo pasticcini caldi!'
+          'Goodbye!',
+          'До свидания!',
+          'Au revoir !',
+          'Auf Wiedersehen!',
+          '¡Adiós!',
+          'Adeus!',
+          'Arrivederci!'
         ),
       ],
-      alternatives: ['Portugal', 'Brazilian'],
-      picture: '🇵🇹',
+      alternatives: ['Brazil', 'Italy'],
     },
     {
-      title: 'Delhi',
+      title: 'India',
       term: line('India', 'Индия', 'Inde', 'Indien', 'India', 'Índia', 'India'),
-      example: 'She’s from India. She’s Indian.',
+      example: 'He is from India. He is Indian.',
+      picture: '🇮🇳',
       turns: [
         line(
-          'Is Priya Indian? I heard her speaking Hindi on the phone.',
-          'Прия индианка? Я слышал, как она говорила на хинди по телефону.',
-          'Priya est indienne ? Je l’ai entendue parler hindi au téléphone.',
-          'Ist Priya Inderin? Ich habe gehört, wie sie am Telefon Hindi sprach.',
-          '¿Priya es india? La oí hablar en hindi por teléfono.',
-          'A Priya é indiana? Ouvi-a falar hindi ao telefone.',
-          'Priya è indiana? L’ho sentita parlare hindi al telefono.'
+          'Hi, Ana! Where is Sam from?',
+          'Привет, Ана! Откуда Сэм?',
+          'Salut, Ana ! D’où vient Sam ?',
+          'Hi, Ana! Woher kommt Sam?',
+          '¡Hola, Ana! ¿De dónde es Sam?',
+          'Olá, Ana! De onde é o Sam?',
+          'Ciao, Ana! Di dove è Sam?'
         ),
         line(
-          'Yes, she’s from [India].',
-          'Да, она из Индии.',
-          'Oui, elle vient d’Inde.',
-          'Ja, sie kommt aus Indien.',
-          'Sí, es de la India.',
-          'Sim, é da Índia.',
-          'Sì, viene dall’India.'
+          'He is from [India]. He is Indian.',
+          'Он из Индии. Он индиец.',
+          'Il vient d’Inde. Il est indien.',
+          'Er kommt aus Indien. Er ist Inder.',
+          'Es de India. Es indio.',
+          'Ele é da Índia. É indiano.',
+          'Viene dall’India. È indiano.'
         ),
         line(
-          'Does she live in Delhi?',
-          'Она живёт в Дели?',
-          'Elle habite à Delhi ?',
-          'Wohnt sie in Delhi?',
-          '¿Vive en Delhi?',
-          'Mora em Deli?',
-          'Abita a Delhi?'
+          'Is he in India?',
+          'Он в Индии?',
+          'Est-il en Inde ?',
+          'Ist er in Indien?',
+          '¿Está en India?',
+          'Ele está na Índia?',
+          'È in India?'
         ),
         line(
-          'Her parents live in Delhi, and she studies here in England.',
-          'Её родители живут в Дели, а сама она учится здесь, в Англии.',
-          'Ses parents habitent à Delhi, et elle étudie ici, en Angleterre.',
-          'Ihre Eltern wohnen in Delhi, und sie studiert hier in England.',
-          'Sus padres viven en Delhi y ella estudia aquí, en Inglaterra.',
-          'Os pais dela moram em Deli e ela estuda aqui, em Inglaterra.',
-          'I suoi genitori abitano a Delhi e lei studia qui, in Inghilterra.'
-        ),
-        line(
-          'She’s very kind — she shared spiced tea with us yesterday!',
-          'Она очень добрая — вчера она угостила нас чаем со специями!',
-          'Elle est très gentille — elle a partagé du thé aux épices avec nous hier !',
-          'Sie ist sehr nett — gestern hat sie Gewürztee mit uns geteilt!',
-          'Es muy amable: ¡ayer compartió té con especias con nosotros!',
-          'Ela é muito simpática — ontem partilhou chá com especiarias connosco!',
-          'È gentilissima: ieri ha condiviso del tè speziato con noi!'
+          'No, he is in France.',
+          'Нет, он во Франции.',
+          'Non, il est en France.',
+          'Nein, er ist in Frankreich.',
+          'No, está en Francia.',
+          'Não, está em França.',
+          'No, è in Francia.'
         ),
       ],
-      alternatives: ['Indian', 'Japan'],
-      picture: '🇮🇳',
+      alternatives: ['Italy', 'China'],
     },
   ]
 );

@@ -117,7 +117,7 @@ const EverydayExerciseRunner: FC<EverydayExerciseRunnerProps> = ({
       <OrderDialogueExercise
         language={language}
         lessonTitle={lesson.title}
-        dialogues={lesson.dialogues}
+        dialogues={lesson.orderDialogues ?? lesson.dialogues}
         {...sharedProps}
         onComplete={(result) => onComplete?.('order', result)}
         onClose={onClose}

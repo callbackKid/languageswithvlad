@@ -13,9 +13,10 @@ export const line = (
 
 type Scene = {
   title: string;
+  group?: string;
   term: LessonText;
   example: string;
-  turns: readonly [LessonText, LessonText, LessonText, LessonText, LessonText, ...LessonText[]];
+  turns: readonly [LessonText, LessonText, LessonText, LessonText, ...LessonText[]];
   alternatives: [string, string];
   picture?: string;
 };
@@ -56,44 +57,44 @@ export const splitTurn = (translation: LessonText, index: number) => {
 const examples = {
   beHave: [
     [
-      'Be',
+      'Verb to be',
       'I am Sam.',
-      'You are my friend.',
-      'He is a teacher.',
+      'You are Ana.',
+      'He is at home.',
       'She is at home.',
-      'It is cold today.',
-      'We are in class.',
-      'They are ten years old.',
+      'It is a cat.',
+      'We are at home.',
+      'They are at home.',
     ],
     [
-      'Have',
+      'Verb to have',
       'I have a cat.',
-      'You have a nice bag.',
-      'He has a blue bike.',
-      'She has two brothers.',
-      'It has a long tail.',
-      'We have a big house.',
-      'They have red pencils.',
+      'You have a bag.',
+      'He has a ball.',
+      'She has a bag.',
+      'It has a ball.',
+      'We have a cat.',
+      'They have a ball.',
     ],
   ],
   questions: [
     [
       'Be',
       'Are you ready?',
-      'Is she at school?',
+      'Is she here?',
       'Are they from Spain?',
-      'Where is my bag?',
-      'Who is that boy?',
-      'How old is your sister?',
+      'Where is the bag?',
+      'Who is he?',
+      'How are you?',
     ],
     [
       'Have',
       'Do you have a pet?',
       'Does he have a car?',
-      'Do they have tickets?',
-      'What does she have in her bag?',
-      'When do we have English class?',
-      'Why do you have two coats?',
+      'Do they have a book?',
+      'What does she have?',
+      'When are you here?',
+      'Why is he at home?',
     ],
   ],
   possessives: [
@@ -105,7 +106,7 @@ const examples = {
       'she → her bag',
       'it → its tail',
     ],
-    ['More than one person', 'we → our house', 'you → your books', 'they → their bikes'],
+    ['More than one person', 'we → our house', 'you → your book', 'they → their bikes'],
   ],
   room: [
     [
@@ -121,12 +122,12 @@ const examples = {
   feelings: [
     [
       'How do you feel?',
-      'I’m happy today.',
-      'He isn’t sad.',
+      'I am happy today.',
+      'He is not sad.',
       'She is hungry.',
       'Are you tired?',
       'Yes, I am.',
-      'No, we aren’t cold.',
+      'No, we are not cold.',
     ],
   ],
   adjectives: [
@@ -151,15 +152,8 @@ const examples = {
     ],
   ],
   introductions: [
-    [
-      'Hello!',
-      'Good morning!',
-      'Good afternoon!',
-      'Good evening!',
-      'Hi! I’m Sam.',
-      'Nice to meet you.',
-    ],
-    ['Goodbye!', 'See you soon!', 'See you tomorrow!', 'Good night!', 'Bye!'],
+    ['Hello!', 'Hi!', 'Good morning!', 'I am Sam.', 'Nice to meet you.'],
+    ['Goodbye!', 'See you!', 'See you tomorrow!', 'Good night!', 'Bye!'],
   ],
   countries: [
     [
@@ -171,7 +165,7 @@ const examples = {
       'Japan — Japanese',
     ],
     [
-      'What nationality are you?',
+      'Where are they from?',
       'China — Chinese',
       'Canada — Canadian',
       'Mexico — Mexican',
@@ -186,14 +180,14 @@ const examples = {
       'Sit down, please.',
       'Open your book.',
       'Close your book.',
-      'Look at the board.',
+      'Listen, please.',
     ],
     [
       'The student',
-      'I don’t understand.',
-      'Can you help me?',
+      'Can you repeat that?',
       'Can you repeat that, please?',
       'How do you spell it?',
+      'Where is the board?',
     ],
   ],
 } as const satisfies Record<string, [string, ...string[]][]>;
@@ -227,11 +221,16 @@ export const buildLesson = (id: A0TopicId, intro: LessonText, scenes: Scene[]): 
     };
   });
 
+  // Split dialogues into two non-overlapping groups so ordering and gap-fill never repeat the same scenes.
+  const orderDialogues = dialogues.filter((_dialogue, index) => index % 2 === 0);
+  const gapDialogues = dialogues.filter((_dialogue, index) => index % 2 === 1);
+
   return {
     ...englishCards[id],
     intro,
     dialogues,
-    gapDialogues: dialogues,
+    orderDialogues,
+    gapDialogues,
     phrases: examples[id].map(([title, ...phrases]) => ({
       title,
       phrases,
@@ -240,11 +239,12 @@ export const buildLesson = (id: A0TopicId, intro: LessonText, scenes: Scene[]): 
           swatches: phrases.map((phrase) => COLOUR_SWATCHES[phrase] ?? ''),
         }),
     })),
-    words: scenes.map(({ term, example, picture }) => ({
+    words: scenes.map(({ term, example, picture, group }) => ({
       word: term.en,
       meaning: term,
       translations: term,
       example,
+      ...(group && { group }),
       ...(picture && { picture }),
     })),
   };
