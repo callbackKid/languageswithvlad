@@ -476,3 +476,39 @@
   padding-top: 10px;
   font-weight: 600;
 }
+
+.transcript {
+  margin: 0;
+  padding: 0 12px 8px;
+}
+
+.transcript-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 12px 8px;
+}
+
+.turn-translation {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+.french-library {
+  display: grid;
+  gap: 16px;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.french-library h2 {
+  margin-block: 0 8px;
+  font-size: 18px;
+}

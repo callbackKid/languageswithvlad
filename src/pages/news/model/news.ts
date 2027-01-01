@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'French Vocabulary is organised by situation. Ordering drinks and grocery shopping now include A1–A2 scenarios, audio-first comprehension, dictation, interactive conversations and independent role-play prompts.',
+          ru: 'Французская лексика сгруппирована по ситуациям. В темах заказа напитков и покупок продуктов появились сценарии A1–A2, аудирование, диктант, интерактивные диалоги и самостоятельные ролевые задания.',
+          fr: 'Le lexique français est organisé par situation. Commander une boisson et faire les courses proposent des situations A1–A2, de la compréhension orale, une dictée, des conversations interactives et des jeux de rôle autonomes.',
+          de: 'Der französische Wortschatz ist nach Situationen geordnet. Getränke bestellen und Lebensmittel einkaufen bieten nun A1–A2-Situationen, Hörverstehen, Diktate, interaktive Gespräche und selbstständige Rollenspiele.',
+          es: 'El vocabulario francés se organiza por situaciones. Pedir bebidas y hacer la compra incorporan situaciones A1–A2, comprensión auditiva, dictado, conversaciones interactivas y juegos de rol autónomos.',
+          pt: 'O vocabulário francês está organizado por situações. Pedir bebidas e fazer compras incluem situações A1–A2, compreensão oral, ditado, conversas interativas e atividades de representação de papéis autónomas.',
+          it: 'Il lessico francese è organizzato per situazioni. Ordinare da bere e fare la spesa includono situazioni A1–A2, comprensione orale, dettato, conversazioni interattive e giochi di ruolo autonomi.',
+        },
+      },
+      {
         kind: 'new',
         languages: ['fr'],
         text: {

@@ -226,3 +226,5 @@ Ideas to revisit once steps 1–5 are in place; none are required up front.
 
 - [ ] In `src/entities/word/model/review.ts`, check the 1, 3, 7, 14, 30, 30 day sequence. Try an early correct answer and a mistake at the longest interval. Check local midnight, a daylight saving transition and a legacy word with only a last answer time.
 - [ ] In `src/pages/home/model/dailyReview.ts`, fill a round with overdue, new and extra words. Check the oldest reviews take priority, missing translations are skipped and the same spelling in different languages has separate dates. Switch documents and confirm the current quiz and count change together.
+
+- [ ] French Lexique pilot: check all 16 links under six categories, search (including accents and no results), A1/A2 filtering for drinks and groceries, audio-first transcript and translations, listening/dictation completion and failed/canceled/missing audio, both valid conversation branches and retry feedback, role-play prompts and examples. Verify English and non-pilot French lessons remain unchanged. Practice never changes English mastery.

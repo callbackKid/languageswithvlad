@@ -1,11 +1,12 @@
 import { ORDER_A_DRINK_PATH } from '@/shared/config';
 
+import { withDrinksPractice } from './drinksPractice';
 import type { EverydayLesson } from './types';
 
-export const ORDER_A_DRINK_LESSON: EverydayLesson = {
+export const ORDER_A_DRINK_LESSON: EverydayLesson = withDrinksPractice({
   id: 'drinks',
   path: ORDER_A_DRINK_PATH,
-  eyebrow: 'Au café · B1–B2',
+  eyebrow: 'Au café · A1–A2',
   title: 'Commander une boisson',
   cardSummary: 'Des mots utiles et sept dialogues, de la commande à l’addition.',
   intro: {
@@ -641,19 +642,6 @@ export const ORDER_A_DRINK_LESSON: EverydayLesson = {
           who: 'Client',
           text: 'Génial ! Une, s’il vous plaît.',
         },
-        {
-          translation: {
-            fr: 'J’en prends une, s’il vous plaît.',
-            en: 'I’ll have one, please.',
-            ru: 'Мне одно, пожалуйста.',
-            de: 'Ich nehme eins, bitte.',
-            es: 'Me pone una, por favor.',
-            pt: 'Queria uma, por favor.',
-            it: 'Ne prendo una, grazie.',
-          },
-          who: 'Variante',
-          text: 'J’en prends une, s’il vous plaît.',
-        },
       ],
     },
     {
@@ -687,16 +675,16 @@ export const ORDER_A_DRINK_LESSON: EverydayLesson = {
         },
         {
           translation: {
-            fr: 'Bien, dans ce cas, je prends de la vodka !',
-            en: 'Right, in that case I’ll have vodka!',
-            ru: 'Ладно, тогда возьму водку!',
-            de: 'Gut, dann nehme ich Wodka!',
-            es: '¡Bueno, en ese caso me tomo un vodka!',
-            pt: 'Bem, nesse caso quero uma vodca!',
-            it: 'Bene, allora prendo una vodka!',
+            fr: 'Dans ce cas, je prends un jus de pomme, s’il vous plaît.',
+            en: 'In that case, I’ll have an apple juice, please.',
+            ru: 'В таком случае яблочный сок, пожалуйста.',
+            de: 'Dann nehme ich einen Apfelsaft, bitte.',
+            es: 'En ese caso, tomo un zumo de manzana, por favor.',
+            pt: 'Nesse caso, quero um sumo de maçã, por favor.',
+            it: 'In tal caso, prendo un succo di mela, per favore.',
           },
           who: 'Client',
-          text: 'Bien, dans ce cas, je prends de la vodka !',
+          text: 'Dans ce cas, je prends un jus de pomme, s’il vous plaît.',
         },
       ],
     },
@@ -931,4 +919,4 @@ export const ORDER_A_DRINK_LESSON: EverydayLesson = {
       ],
     },
   ],
-};
+});

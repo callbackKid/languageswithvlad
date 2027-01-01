@@ -27,6 +27,7 @@ export type EverydayDialogueTurn = {
 
 export type EverydayDialogue = {
   title: string;
+  level?: 'A1' | 'A2';
   context?: LessonText;
   task?: LessonText;
   turns: readonly EverydayDialogueTurn[];
@@ -90,6 +91,30 @@ export type SpotFixQuestion = {
   explanation: LessonText;
 };
 
+export type ListeningRound =
+  | {
+      kind: 'comprehension';
+      dialogue: EverydayDialogue;
+      question: string;
+      options: readonly [string, string, string];
+      answerIndex: 0 | 1 | 2;
+    }
+  | { kind: 'dictation'; turn: EverydayDialogueTurn };
+
+export type ConversationReply =
+  | { text: string; kind: 'continue'; next: ConversationNode }
+  | { text: string; kind: 'finish' | 'retry'; response: string };
+
+export type ConversationNode = {
+  prompt: string;
+  replies: readonly ConversationReply[];
+};
+
+export type ConversationScenario = {
+  goal: LessonText;
+  start: ConversationNode;
+};
+
 export type EverydayLesson = {
   language?: 'fr' | 'en';
   id: string;
@@ -109,6 +134,8 @@ export type EverydayLesson = {
   choiceExercise?: readonly EnglishChoiceQuestion[];
   sentenceExercise?: readonly SentenceBuilderQuestion[];
   spotFixExercise?: readonly SpotFixQuestion[];
+  listeningPractice?: readonly ListeningRound[];
+  conversationPractice?: ConversationScenario;
 };
 
 export const wordTranslation = (word: EverydayWord, translationLanguage: UiLanguage): string =>

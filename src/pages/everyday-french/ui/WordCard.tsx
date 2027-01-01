@@ -44,10 +44,17 @@ const WordCard: FC<WordCardProps> = ({ language, item, translationLanguage, show
           )}
           <p
             className={styles['word-meaning']}
-            lang={item.example ? language : translationLanguage}
+            lang={item.example && language === 'en' ? language : translationLanguage}
           >
-            {item.example ?? item.meaning[translationLanguage]}
+            {language === 'en'
+              ? (item.example ?? item.meaning[translationLanguage])
+              : item.meaning[translationLanguage]}
           </p>
+          {language === 'fr' && item.example && (
+            <p className={styles['word-meaning']} lang="fr">
+              {item.example}
+            </p>
+          )}
           <div className={styles['word-footer']}>
             <IconButton
               className={styles['word-flip']}
@@ -73,7 +80,7 @@ const WordCard: FC<WordCardProps> = ({ language, item, translationLanguage, show
           <div className={styles['word-footer']}>
             <IconButton
               className={styles['word-flip']}
-              label={t(item.example ? 'showExample' : 'hideTranslation')}
+              label={t(item.example && language === 'en' ? 'showExample' : 'hideTranslation')}
               aria-pressed={true}
               onClick={() => setIsFlipped(false)}
             >

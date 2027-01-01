@@ -480,6 +480,7 @@ const speakWithBrowser = (text: string, language: UiLanguage, speed: SpeechSpeed
     return;
   }
 
+  finishReading?.();
   checkVoice(language);
   playEvenWhenSilenced();
   window.speechSynthesis.cancel();
@@ -506,6 +507,7 @@ export const speak = (
   }
 
   const token = ++playbackToken;
+  finishReading?.();
   stopAudioElement();
 
   if (hasBrowserSpeech) {
@@ -589,50 +591,58 @@ export const useVoiceAvailability = () => {
 
 // the utterance being read, kept so the browser doesn't drop it (Chrome then never says it ended)
 let reading: SpeechSynthesisUtterance | null = null;
-// a read that never reports its end still finishes after this long per letter, and at least this
+let finishReading: (() => void) | null = null;
+// A read that never reports its end still resolves; graded listening requires an actual end event.
 const MS_PER_LETTER = 120;
 const MIN_READ_MS = 1500;
+const LISTENING_TIMEOUT_MARGIN_MS = 5000;
 
-const speakAndWaitWithBrowser = (text: string, language: UiLanguage): Promise<void> => {
+const speakAndWaitWithBrowser = (
+  text: string,
+  language: UiLanguage,
+  requireVoice: boolean
+): Promise<boolean> => {
   const utterance = utteranceFor(text, language);
 
-  if (!utterance) {
-    return Promise.resolve();
-  }
-
-  if (!hasBrowserSpeech) {
-    return Promise.resolve();
+  if (!utterance || !hasBrowserSpeech) {
+    return Promise.resolve(false);
   }
 
   const hasBrowserVoice =
-    !window.speechSynthesis.getVoices().length || voiceFor(language) !== undefined;
+    voiceFor(language) !== undefined ||
+    (!requireVoice && !window.speechSynthesis.getVoices().length);
 
   if (!hasBrowserVoice) {
     checkVoice(language);
 
-    return Promise.resolve();
+    return Promise.resolve(false);
   }
+
+  finishReading?.();
 
   return new Promise((resolve) => {
     let timer = 0;
 
-    const finish = () => {
+    const finish = (completed: boolean) => {
       window.clearTimeout(timer);
       utterance.onend = null;
       utterance.onerror = null;
 
       if (reading === utterance) {
         reading = null;
+        finishReading = null;
       }
 
-      resolve();
+      resolve(completed);
     };
 
-    utterance.onend = finish;
-    utterance.onerror = finish;
+    finishReading = () => finish(false);
+    utterance.onend = () => finish(true);
+    utterance.onerror = () => finish(false);
     timer = window.setTimeout(
-      finish,
-      Math.max(MIN_READ_MS, (utterance.text.length * MS_PER_LETTER) / utterance.rate)
+      () => finish(false),
+      Math.max(MIN_READ_MS, (utterance.text.length * MS_PER_LETTER) / utterance.rate) +
+        (requireVoice ? LISTENING_TIMEOUT_MARGIN_MS : 0)
     );
     reading = utterance;
     playEvenWhenSilenced();
@@ -642,21 +652,25 @@ const speakAndWaitWithBrowser = (text: string, language: UiLanguage): Promise<vo
   });
 };
 
-/** Reads text aloud and resolves when the voice has finished, or was stopped. Resolves at once
-    when there is nothing to read or no voice for the language (the text is then only shown). */
-export const speakAndWait = async (text: string, language: UiLanguage): Promise<void> => {
+/** True only when playback finished. Graded listening requires an installed fallback voice. */
+export const speakAndWait = async (
+  text: string,
+  language: UiLanguage,
+  requireVoice = false
+): Promise<boolean> => {
   const spoken = forSpeech(text);
 
   if (!spoken) {
-    return;
+    return false;
   }
 
   if (!serverSpeech || !hasAudioElement) {
-    return speakAndWaitWithBrowser(text, language);
+    return speakAndWaitWithBrowser(text, language, requireVoice);
   }
 
   const speed = getSettings().speechSpeed;
   const token = ++playbackToken;
+  finishReading?.();
   stopAudioElement();
 
   if (hasBrowserSpeech) {
@@ -670,7 +684,7 @@ export const speakAndWait = async (text: string, language: UiLanguage): Promise<
     const url = await fetchServerAudioUrl(spoken, language, speed);
 
     if (token !== playbackToken) {
-      return;
+      return false;
     }
 
     await playAudioUrl(url, token);
@@ -678,12 +692,14 @@ export const speakAndWait = async (text: string, language: UiLanguage): Promise<
     if (token === playbackToken && problem) {
       setProblem(null);
     }
+
+    return token === playbackToken;
   } catch {
     if (token !== playbackToken) {
-      return;
+      return false;
     }
 
-    await speakAndWaitWithBrowser(text, language);
+    return speakAndWaitWithBrowser(text, language, requireVoice);
   }
 };
 
@@ -711,6 +727,7 @@ export const unlockSpeech = () => {
     goes on playing over a page that has nothing to do with it. */
 export const stopSpeaking = () => {
   playbackToken += 1;
+  finishReading?.();
   stopAudioElement();
 
   if (hasBrowserSpeech) {

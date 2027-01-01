@@ -8,16 +8,12 @@ import { Button, Note, Spinner } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 
 import { everydayFrenchText } from '../i18n/everydayFrench';
-import {
-  EVERYDAY_LESSON_CARDS,
-  findEverydayCard,
-  getCachedEverydayLesson,
-  loadEverydayLesson,
-} from '../model/lessons';
+import { findEverydayCard, getCachedEverydayLesson, loadEverydayLesson } from '../model/lessons';
 import type { EverydayLesson } from '../model/types';
 import EnglishRoadmap from './EnglishRoadmap';
 import styles from './EverydayFrench.module.css';
 import EverydayLessonView from './EverydayLessonView';
+import FrenchLibrary from './FrenchLibrary';
 
 const VOCABULARY_LANGUAGES = [
   { path: EVERYDAY_FRENCH_PATH, language: 'fr' },
@@ -111,25 +107,7 @@ const EverydayFrench: FC = () => {
               ))}
             </nav>
           )}
-          {showEnglish ? (
-            <EnglishRoadmap />
-          ) : (
-            <div className={styles.lessons}>
-              {EVERYDAY_LESSON_CARDS.map((card) => (
-                <a
-                  key={card.id}
-                  className={styles.lesson}
-                  lang={card.language ?? 'fr'}
-                  href={hrefFor(card.path)}
-                  onClick={(event) => followLink(event, card.path)}
-                >
-                  <span className={styles.eyebrow}>{card.eyebrow}</span>
-                  <strong>{card.title}</strong>
-                  <span className={styles['lesson-summary']}>{card.cardSummary}</span>
-                </a>
-              ))}
-            </div>
-          )}
+          {showEnglish ? <EnglishRoadmap /> : <FrenchLibrary />}
         </>
       ) : (
         <>

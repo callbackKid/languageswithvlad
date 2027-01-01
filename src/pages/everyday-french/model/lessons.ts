@@ -142,7 +142,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   {
     id: 'drinks',
     path: ORDER_A_DRINK_PATH,
-    eyebrow: 'Au café · B1–B2',
+    eyebrow: 'Au café · A1–A2',
     title: 'Commander une boisson',
     cardSummary: 'Des mots utiles et sept dialogues, de la commande à l’addition.',
   },

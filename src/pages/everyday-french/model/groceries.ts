@@ -1,8 +1,9 @@
 import { GROCERIES_PATH } from '@/shared/config';
 
+import { withGroceriesPractice } from './groceriesPractice';
 import type { EverydayLesson } from './types';
 
-export const GROCERIES_LESSON: EverydayLesson = {
+export const GROCERIES_LESSON: EverydayLesson = withGroceriesPractice({
   id: 'groceries',
   path: GROCERIES_PATH,
   eyebrow: 'Alimentation · A1–A2',
@@ -1075,4 +1076,4 @@ export const GROCERIES_LESSON: EverydayLesson = {
       ],
     },
   ],
-};
+});

@@ -1,11 +1,14 @@
-import type { FC } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
-import { SoundText } from '@/features/sound-markup';
-import type { UiLanguage } from '@/shared/i18n';
-import Speak from '@/shared/ui/Speak';
+import { type UiLanguage, translator, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
+import { Button } from '@/shared/ui/controls';
 
+import { frenchLibraryText } from '../i18n/frenchLibrary';
 import type { EverydayDialogue } from '../model/types';
+import DialogueTranscript from './DialogueTranscript';
 import styles from './EverydayFrench.module.css';
+import FrenchModelDialogue from './FrenchModelDialogue';
 
 type LessonDialoguesProps = {
   dialogues: readonly EverydayDialogue[];
@@ -19,36 +22,83 @@ const LessonDialogues: FC<LessonDialoguesProps> = ({
   language,
   translationLanguage,
   showColours,
-}) => (
-  <div className={styles.dialogues} lang={language}>
-    {dialogues.map(({ title: dialogueTitle, turns, context, task }, index) => (
-      <details className={styles.dialogue} key={dialogueTitle} open={index === 0}>
-        <summary>{dialogueTitle}</summary>
-        {context && (
-          <p className={styles['dialogue-context']} lang={translationLanguage}>
-            {context[translationLanguage]}
-          </p>
-        )}
-        <dl>
-          {turns.map(({ who, text }, turnIndex) => (
-            <div className={styles.turn} key={`${turnIndex}-${text}`}>
-              <dt>{who}</dt>
-              <dd className={styles['turn-line']}>
-                <span>
-                  <SoundText text={text} enabled={showColours} />
-                </span>
-                <Speak text={text} language={language} />
-              </dd>
-            </div>
+}) => {
+  const { t } = translator(frenchLibraryText, translationLanguage);
+
+  const ui = useTranslation(frenchLibraryText);
+  const [level, setLevel] = useState<'all' | 'A1' | 'A2'>('all');
+
+  const levels = ['all', 'A1', 'A2'] as const;
+  const hasLevels = dialogues.some((dialogue) => dialogue.level);
+  const visibleDialogues =
+    level === 'all' ? dialogues : dialogues.filter((dialogue) => dialogue.level === level);
+
+  useEffect(() => () => stopSpeaking(), []);
+
+  return (
+    <div className={styles.dialogues}>
+      {hasLevels && (
+        <div role="group" aria-label={ui.t('levelFilter')} className={styles['category-filters']}>
+          {levels.map((option) => (
+            <Button
+              key={option}
+              aria-pressed={level === option}
+              variant={level === option ? 'primary' : 'ghost'}
+              onClick={() => {
+                stopSpeaking();
+                setLevel(option);
+              }}
+            >
+              {option === 'all' ? ui.t('allLevels') : option}
+            </Button>
           ))}
-        </dl>
-        {task && (
-          <p className={styles['dialogue-task']} lang={translationLanguage}>
-            {task[translationLanguage]}
-          </p>
-        )}
-      </details>
-    ))}
-  </div>
-);
+        </div>
+      )}
+      {visibleDialogues.map((dialogue, index) => (
+        <details
+          className={styles.dialogue}
+          key={dialogue.title}
+          open={index === 0}
+          onToggle={(event) => {
+            if (!event.currentTarget.open) {
+              stopSpeaking();
+            }
+          }}
+        >
+          <summary lang={language}>
+            {dialogue.level && `${dialogue.level} · `}
+            {dialogue.title}
+          </summary>
+          {dialogue.context && (
+            <p className={styles['dialogue-context']} lang={translationLanguage}>
+              {dialogue.level && <strong>{t('situation')} — </strong>}
+              {dialogue.context[translationLanguage]}
+            </p>
+          )}
+          {language === 'fr' && dialogue.level ? (
+            <FrenchModelDialogue
+              dialogue={dialogue}
+              translationLanguage={translationLanguage}
+              showColours={showColours}
+            />
+          ) : (
+            <DialogueTranscript
+              turns={dialogue.turns}
+              language={language}
+              translationLanguage={translationLanguage}
+              showColours={showColours}
+            />
+          )}
+          {dialogue.task && (
+            <p className={styles['dialogue-task']} lang={translationLanguage}>
+              {dialogue.level && <strong>{t('goal')} — </strong>}
+              {dialogue.task[translationLanguage]}
+            </p>
+          )}
+        </details>
+      ))}
+    </div>
+  );
+};
+
 export default LessonDialogues;

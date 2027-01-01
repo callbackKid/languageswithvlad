@@ -1,0 +1,91 @@
+.listening-round,
+.dictation,
+.revealed-transcript,
+.conversation {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.audio-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.question {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.dictation label {
+  font-weight: 600;
+}
+
+.dictation input {
+  width: 100%;
+  min-width: 0;
+}
+
+.revealed-transcript {
+  background: var(--surface);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.revealed-transcript > button {
+  justify-self: start;
+}
+
+.conversation {
+  padding-block: 8px;
+}
+
+.conversation-log {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conversation-message {
+  display: grid;
+  gap: 4px;
+  width: fit-content;
+  max-width: min(90%, 500px);
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.conversation-message[data-role='learner'] {
+  justify-self: end;
+  background: var(--soft);
+}
+
+.message-role {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.message-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink);
+  justify-content: space-between;
+}
+
+.reply-heading {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+}
