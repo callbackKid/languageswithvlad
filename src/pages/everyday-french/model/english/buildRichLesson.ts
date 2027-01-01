@@ -51,7 +51,7 @@ export const buildRichLesson = (input: RichEnglishLessonInput): EverydayLesson =
     },
   })),
   phrases: input.phrases,
-  ...buildDialogues(input.dialogues),
+  ...buildDialogues(input.id, input.dialogues),
   choiceExercise: input.choiceExercise,
   sentenceExercise: input.sentenceExercise,
   spotFixExercise: input.spotFixExercise,

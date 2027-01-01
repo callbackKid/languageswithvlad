@@ -1,10 +1,11 @@
-import type { FC } from 'react';
+import { type FC, useEffect } from 'react';
 
-import { SoundText } from '@/features/sound-markup';
 import type { UiLanguage } from '@/shared/i18n';
-import Speak from '@/shared/ui/Speak';
+import { stopSpeaking } from '@/shared/lib/speech';
 
 import type { EverydayDialogue } from '../model/types';
+import DialogueTranscript from './DialogueTranscript';
+import EnglishModelDialogue from './EnglishModelDialogue';
 import styles from './EverydayFrench.module.css';
 
 type LessonDialoguesProps = {
@@ -19,36 +20,47 @@ const LessonDialogues: FC<LessonDialoguesProps> = ({
   language,
   translationLanguage,
   showColours,
-}) => (
-  <div className={styles.dialogues} lang={language}>
-    {dialogues.map(({ title: dialogueTitle, turns, context, task }, index) => (
-      <details className={styles.dialogue} key={dialogueTitle} open={index === 0}>
-        <summary>{dialogueTitle}</summary>
-        {context && (
-          <p className={styles['dialogue-context']} lang={translationLanguage}>
-            {context[translationLanguage]}
-          </p>
-        )}
-        <dl>
-          {turns.map(({ who, text }, turnIndex) => (
-            <div className={styles.turn} key={`${turnIndex}-${text}`}>
-              <dt>{who}</dt>
-              <dd className={styles['turn-line']}>
-                <span>
-                  <SoundText text={text} enabled={showColours} />
-                </span>
-                <Speak text={text} language={language} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {task && (
-          <p className={styles['dialogue-task']} lang={translationLanguage}>
-            {task[translationLanguage]}
-          </p>
-        )}
-      </details>
-    ))}
-  </div>
-);
+}) => {
+  useEffect(() => () => stopSpeaking(), []);
+
+  return (
+    <div className={styles.dialogues}>
+      {dialogues.map((dialogue, index) => (
+        <details
+          className={styles.dialogue}
+          key={dialogue.title}
+          open={index === 0}
+          onToggle={(event) => {
+            if (!event.currentTarget.open) {
+              stopSpeaking();
+            }
+          }}
+        >
+          <summary lang={language}>{dialogue.title}</summary>
+          {dialogue.context && (
+            <p className={styles['dialogue-context']} lang={translationLanguage}>
+              {dialogue.context[translationLanguage]}
+            </p>
+          )}
+          {language === 'en' ? (
+            <EnglishModelDialogue dialogue={dialogue} translationLanguage={translationLanguage} />
+          ) : (
+            <DialogueTranscript
+              turns={dialogue.turns}
+              language={language}
+              translationLanguage={translationLanguage}
+              showColours={showColours}
+            />
+          )}
+          {dialogue.task && (
+            <p className={styles['dialogue-task']} lang={translationLanguage}>
+              {dialogue.task[translationLanguage]}
+            </p>
+          )}
+        </details>
+      ))}
+    </div>
+  );
+};
+
 export default LessonDialogues;

@@ -1,5 +1,7 @@
 import type { EnglishChoiceQuestion, EverydayLesson, LessonText } from '../types';
-import { englishCards } from './cards';
+import { type EnglishTopicId, englishCards } from './cards';
+import { CONVERSATION_PRACTICE } from './conversationPractice';
+import { buildListeningPractice } from './listeningPractice';
 
 export const line = (
   en: string,
@@ -209,7 +211,7 @@ const COLOUR_SWATCHES: Record<string, string> = {
   'white boots': '/english/colour-white.svg',
 };
 
-export const buildDialogues = (entries: readonly DialogueEntry[]) => {
+export const buildDialogues = (id: EnglishTopicId, entries: readonly DialogueEntry[]) => {
   const dialogues = entries.map(({ title, turns, distractors, context, task }) => {
     const lines = turns.map(splitTurn);
     const answers = lines.flatMap((turn) => turn.answers);
@@ -230,6 +232,8 @@ export const buildDialogues = (entries: readonly DialogueEntry[]) => {
   // Split the scenes so ordering and gap-fill never repeat the same dialogues.
   return {
     dialogues,
+    listeningPractice: buildListeningPractice(id, dialogues),
+    conversationPractice: CONVERSATION_PRACTICE[id],
     orderDialogues: dialogues.filter((_dialogue, index) => index % 2 === 0),
     gapDialogues: dialogues.filter((_dialogue, index) => index % 2 === 1),
   };
@@ -244,7 +248,7 @@ export const buildLesson = (
 ): EverydayLesson => ({
   ...englishCards[id],
   intro,
-  ...buildDialogues(dialogues),
+  ...buildDialogues(id, dialogues),
   choiceExercise,
   phrases: examples[id].map(([title, ...phrases]) => ({
     title,

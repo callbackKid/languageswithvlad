@@ -8,7 +8,9 @@ import { type MatchPair, Match } from '@/widgets/word-list';
 
 import { everydayFrenchText } from '../i18n/everydayFrench';
 import { type EverydayLesson, type EverydayWord, wordTranslation } from '../model/types';
+import ConversationExercise from './ConversationExercise';
 import DialogueGapExercise from './DialogueGapExercise';
+import DialogueListeningExercise from './DialogueListeningExercise';
 import grammarStyles from './EnglishGrammar.module.css';
 import EnglishQuizExercise, { type EnglishQuizItem } from './EnglishQuizExercise';
 import type { NextLessonLink } from './ExerciseOutcome';
@@ -16,7 +18,15 @@ import LessonPicture from './LessonPicture';
 import OrderDialogueExercise from './OrderDialogueExercise';
 import SentenceBuilderExercise from './SentenceBuilderExercise';
 
-export type EverydayExerciseMode = 'choice' | 'sentence' | 'spot-fix' | 'order' | 'gaps' | 'match';
+export type EverydayExerciseMode =
+  | 'choice'
+  | 'sentence'
+  | 'spot-fix'
+  | 'order'
+  | 'gaps'
+  | 'match'
+  | 'listening'
+  | 'conversation';
 
 type EverydayExerciseRunnerProps = {
   mode: EverydayExerciseMode;
@@ -55,6 +65,28 @@ const EverydayExerciseRunner: FC<EverydayExerciseRunnerProps> = ({
     ...(masteredBanner ? { masteredBanner } : {}),
     ...(nextLesson ? { nextLesson } : {}),
   };
+
+  if (mode === 'listening' && lesson.listeningPractice) {
+    return (
+      <DialogueListeningExercise
+        lessonTitle={lesson.title}
+        rounds={lesson.listeningPractice}
+        translationLanguage={translationLanguage}
+        onClose={onClose}
+      />
+    );
+  }
+
+  if (mode === 'conversation' && lesson.conversationPractice) {
+    return (
+      <ConversationExercise
+        lessonTitle={lesson.title}
+        scenario={lesson.conversationPractice}
+        translationLanguage={translationLanguage}
+        onClose={onClose}
+      />
+    );
+  }
 
   if (mode === 'choice' && lesson.choiceExercise) {
     const items: EnglishQuizItem[] = lesson.choiceExercise.map((item, position) => ({

@@ -52,6 +52,19 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'new',
+        languages: ['en'],
+        text: {
+          en: 'Every English lesson now has audio-first comprehension, dictation and interactive conversations with different possible replies. Reveal the transcript and translations after listening, or practise reading without audio.',
+          ru: 'В каждом уроке английского появились аудирование, диктант и интерактивные диалоги с разными вариантами развития. После прослушивания можно открыть текст и переводы или тренировать чтение без аудио.',
+          fr: 'Chaque leçon d’anglais propose maintenant une compréhension orale, une dictée et des conversations interactives à plusieurs parcours. Affichez la transcription et les traductions après l’écoute ou entraînez-vous à lire sans audio.',
+          de: 'Jede Englischlektion enthält jetzt Hörverstehen, Diktat und interaktive Gespräche mit verschiedenen Antwortpfaden. Zeige nach dem Hören Transkript und Übersetzungen an oder übe das Lesen ohne Audio.',
+          es: 'Cada lección de inglés incluye ahora comprensión auditiva, dictado y conversaciones interactivas con diferentes respuestas posibles. Muestra la transcripción y las traducciones después de escuchar o practica la lectura sin audio.',
+          pt: 'Cada lição de inglês inclui agora compreensão oral, ditado e conversas interativas com diferentes respostas possíveis. Mostra a transcrição e as traduções depois de ouvir ou pratica a leitura sem áudio.',
+          it: 'Ogni lezione d’inglese include ora comprensione orale, dettato e conversazioni interattive con diverse risposte possibili. Mostra la trascrizione e le traduzioni dopo l’ascolto oppure esercitati a leggere senza audio.',
+        },
+      },
+      {
+        kind: 'new',
         languages: ['fr'],
         text: {
           en: 'Added a dedicated Stage 6 in French Phonetics — Silent letters, elision & liaisons (33 lessons total) — bringing together silent final -e (mariée, célibataire), silent final consonants, elision (j’aime l’été, l’hiver), unstable [ə] (samedi), silent and aspirated H, and Les liaisons ([z], [n], [t]), each with spoken examples, minimal pairs, sentences and three built-in exercises.',
