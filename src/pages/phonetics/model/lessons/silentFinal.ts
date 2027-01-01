@@ -8,8 +8,8 @@ const SILENT_OPTIONS: readonly ClassifyOption[] = [
 export const SILENT_FINAL: PhoneticsLesson = {
   slug: 'silent-final-letters',
   symbol: '-s -t -d',
-  title: 'Lettres muettes à la fin',
-  eyebrow: 'Règle de lecture · A0–A1',
+  title: 'La consonne finale muette — petit, français',
+  eyebrow: 'Lettres non prononcées · A1',
   summary: {
     fr: 'Consonnes finales muettes (s, t, d, p, x, z), -e muet et la règle CaReFuL (c, r, f, l).',
     en: 'Silent final letters (s, t, d, p, x, z and e) and the CaReFuL rule (c, r, f, l).',

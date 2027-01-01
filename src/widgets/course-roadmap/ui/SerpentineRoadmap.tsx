@@ -80,6 +80,7 @@ const RING_CLASSES = [
   styles['stop-ring-3'],
   styles['stop-ring-4'],
   styles['stop-ring-5'],
+  styles['stop-ring-6'],
 ] as const;
 
 const chunkRows = (entries: readonly RoadEntry[], columns: number): RoadEntry[][] => {
@@ -217,7 +218,8 @@ const SerpentineRoadmap: FC<SerpentineRoadmapProps> = ({
                 }
 
                 const { item } = entry;
-                const ringClass = RING_CLASSES[item.stageNumber] ?? styles['stop-ring-0'];
+                const ringClass =
+                  RING_CLASSES[item.stageNumber % RING_CLASSES.length] ?? styles['stop-ring-0'];
                 let circleState = '';
 
                 if (item.mastered) {

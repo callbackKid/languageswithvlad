@@ -13,6 +13,8 @@ export type Pronunciation = { ipa: string } & (
   | { kind: 'liaison' | 'separate' | 'letter' }
   | { kind: 'liaisonSound'; letters: string; sound: string }
   | { kind: 'forbiddenLiaison'; letters: string }
+  | { kind: 'elision'; full: string; short: string }
+  | { kind: 'noElision'; form: string }
 );
 
 export type AlphabetLetter = {
@@ -92,5 +94,6 @@ export type PhoneticsLesson = {
     | 'classifySilentHint'
     | 'classifyCaducHint'
     | 'classifyLiaisonHint'
+    | 'classifyElisionHint'
     | 'silentHint';
 };

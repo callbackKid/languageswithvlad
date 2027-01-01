@@ -25,6 +25,8 @@ export const phoneticsText = defineMessages({
     noLiaisonRule: 'With aspirated H, keep the words separate. There is no [z] in {word}.',
     liaisonSoundRule: 'In {word}, link the final {letters} to the next vowel: you hear {sound}.',
     forbiddenLiaisonRule: 'In {word}, do not make a liaison: the {letters} stays silent.',
+    elisionRule: 'Before a vowel or silent h, {full} becomes {short}: say {word} as one block.',
+    noElisionRule: 'Keep {form} intact in {word} — there is no elision here.',
     silentHint: 'Listen for the start of the phrase. Does les link to the next word with [z]?',
     intro:
       'The French alphabet, core sounds and reading rules with audio, minimal pairs and exercises.',
@@ -55,6 +57,8 @@ export const phoneticsText = defineMessages({
       'Decide whether the highlighted e is pronounced [ə] or usually silent in everyday speech.',
     classifyLiaisonHint:
       'Decide which liaison sound links the words — or whether liaison is forbidden.',
+    classifyElisionHint:
+      'Choose the right form: with elision (’) before a vowel or silent h, or without elision.',
     soundChoice: 'Sound {number}',
     pronounced: 'Pronounced',
     silent: 'Silent',
@@ -122,6 +126,9 @@ export const phoneticsText = defineMessages({
     liaisonSoundRule:
       'В «{word}» свяжите конечную букву «{letters}» со следующей гласной: слышится {sound}.',
     forbiddenLiaisonRule: 'В «{word}» не делайте связывания: буква «{letters}» остаётся немой.',
+    elisionRule:
+      'Перед гласной или немым h «{full}» превращается в «{short}»: произносите «{word}» слитно, как одно целое.',
+    noElisionRule: 'Оставьте «{form}» без изменений в «{word}» — здесь нет элизии.',
     silentHint:
       'Прислушайтесь к началу фразы. Связывает ли звук [z] артикль les со следующим словом?',
     intro:
@@ -153,6 +160,8 @@ export const phoneticsText = defineMessages({
       'Определите, произносится ли выделенная буква e как [ə] или обычно не читается в повседневной речи.',
     classifyLiaisonHint:
       'Определите, какой связующий звук соединяет слова — или связывание запрещено.',
+    classifyElisionHint:
+      'Выберите правильную форму: с элизией (’) перед гласной или немым h или без элизии.',
     soundChoice: 'Звук {number}',
     pronounced: 'Произносится',
     silent: 'Немая',
@@ -232,6 +241,9 @@ export const phoneticsText = defineMessages({
       'Dans « {word} », liez le « {letters} » final à la voyelle suivante : on entend {sound}.',
     forbiddenLiaisonRule:
       'Dans « {word} », ne faites pas de liaison : le « {letters} » reste muet.',
+    elisionRule:
+      'Devant une voyelle ou un h muet, « {full} » devient « {short} » : prononcez « {word} » d’un seul bloc.',
+    noElisionRule: 'Gardez « {form} » intact dans « {word} » — il n’y a pas d’élision ici.',
     silentHint:
       'Écoutez le début de la phrase. Entendez-vous un [z] de liaison entre les et le mot suivant ?',
     intro:
@@ -263,6 +275,8 @@ export const phoneticsText = defineMessages({
       'Indiquez si le « e » mis en évidence se prononce [ə] ou reste généralement muet dans la langue courante.',
     classifyLiaisonHint:
       'Indiquez quel son de liaison relie les mots — ou si la liaison est interdite.',
+    classifyElisionHint:
+      'Choisissez la bonne forme : avec élision (’) devant une voyelle ou un h muet, ou sans élision.',
     soundChoice: 'Son {number}',
     pronounced: 'Prononcée',
     silent: 'Muette',
@@ -332,6 +346,9 @@ export const phoneticsText = defineMessages({
     liaisonSoundRule:
       'Verbinde in „{word}“ das „{letters}“ am Ende mit dem nächsten Vokal: Du hörst {sound}.',
     forbiddenLiaisonRule: 'Mach in „{word}“ keine Liaison: Das „{letters}“ bleibt stumm.',
+    elisionRule:
+      'Vor einem Vokal oder einem stummen h wird „{full}“ zu „{short}“: Sprich „{word}“ als eine Einheit aus.',
+    noElisionRule: 'Lass „{form}“ in „{word}“ unverändert — hier gibt es keine Elision.',
     silentHint: 'Hör auf den Anfang. Verbindet ein [z] den Artikel les mit dem nächsten Wort?',
     intro:
       'Das französische Alphabet, wichtige Laute und Leseregeln mit Audio, Minimalpaaren und Übungen.',
@@ -364,6 +381,8 @@ export const phoneticsText = defineMessages({
       'Entscheide, ob das markierte e als [ə] ausgesprochen wird oder in der Alltagssprache meist stumm bleibt.',
     classifyLiaisonHint:
       'Entscheide, welcher Liaison-Laut die Wörter verbindet — oder ob die Liaison verboten ist.',
+    classifyElisionHint:
+      'Wähle die richtige Form: mit Elision (’) vor einem Vokal oder stummen h oder ohne Elision.',
     soundChoice: 'Laut {number}',
     pronounced: 'Ausgesprochen',
     silent: 'Stumm',
@@ -431,6 +450,9 @@ export const phoneticsText = defineMessages({
     liaisonSoundRule:
       'En «{word}», enlaza la «{letters}» final con la vocal siguiente: se oye {sound}.',
     forbiddenLiaisonRule: 'En «{word}», no hagas enlace: la «{letters}» permanece muda.',
+    elisionRule:
+      'Ante una vocal o una h muda, «{full}» se convierte en «{short}»: pronuncia «{word}» como un solo bloque.',
+    noElisionRule: 'Mantén «{form}» sin cambios en «{word}» — aquí no hay elisión.',
     silentHint:
       'Escucha el principio de la frase. ¿Se enlaza les con la palabra siguiente mediante una [z]?',
     intro:
@@ -462,6 +484,8 @@ export const phoneticsText = defineMessages({
       'Decide si la e resaltada se pronuncia [ə] o suele ser muda en el habla cotidiana.',
     classifyLiaisonHint:
       'Decide qué sonido de enlace une las palabras — o si el enlace está prohibido.',
+    classifyElisionHint:
+      'Elige la forma correcta: con elisión (’) ante una vocal o una h muda, o sin elisión.',
     soundChoice: 'Sonido {number}',
     pronounced: 'Pronunciada',
     silent: 'Muda',
@@ -528,6 +552,9 @@ export const phoneticsText = defineMessages({
     noLiaisonRule: 'Antes de um h aspirado, separe as palavras. Em «{word}» não se ouve [z].',
     liaisonSoundRule: 'Em «{word}», ligue o «{letters}» final à vogal seguinte: ouve-se {sound}.',
     forbiddenLiaisonRule: 'Em «{word}», não faça ligação: o «{letters}» mantém-se mudo.',
+    elisionRule:
+      'Antes de uma vogal ou de um h mudo, «{full}» passa a «{short}»: pronuncie «{word}» como um só bloco.',
+    noElisionRule: 'Mantenha «{form}» intacto em «{word}» — aqui não há elisão.',
     silentHint: 'Ouça o início da frase. Ouve um [z] a ligar les à palavra seguinte?',
     intro:
       'O alfabeto francês, os sons essenciais e as regras de leitura com áudio, pares mínimos e exercícios.',
@@ -557,6 +584,8 @@ export const phoneticsText = defineMessages({
     classifyCaducHint:
       'Decida se o e destacado se pronuncia [ə] ou costuma ser mudo na fala do dia a dia.',
     classifyLiaisonHint: 'Decida que som de ligação une as palavras — ou se a ligação é proibida.',
+    classifyElisionHint:
+      'Escolha a forma certa: com elisão (’) antes de uma vogal ou de um h mudo, ou sem elisão.',
     soundChoice: 'Som {number}',
     pronounced: 'Pronunciada',
     silent: 'Muda',
@@ -625,6 +654,9 @@ export const phoneticsText = defineMessages({
     liaisonSoundRule:
       'In «{word}» lega la «{letters}» finale alla vocale seguente: si sente {sound}.',
     forbiddenLiaisonRule: 'In «{word}» non fare la liaison: la «{letters}» resta muta.',
+    elisionRule:
+      'Davanti a una vocale o a una h muta, «{full}» diventa «{short}»: pronuncia «{word}» come un unico blocco.',
+    noElisionRule: 'Mantieni «{form}» invariato in «{word}» — qui non c’è elisione.',
     silentHint: 'Ascolta l’inizio della frase. Senti una [z] che lega les alla parola successiva?',
     intro:
       'L’alfabeto francese, i suoni fondamentali e le regole di lettura con audio, coppie minime ed esercizi.',
@@ -654,6 +686,8 @@ export const phoneticsText = defineMessages({
       'Decidi se la e evidenziata si pronuncia [ə] o di solito è muta nel parlato di tutti i giorni.',
     classifyLiaisonHint:
       'Decidi quale suono di liaison lega le parole — o se la liaison è vietata.',
+    classifyElisionHint:
+      'Scegli la forma giusta: con elisione (’) davanti a una vocale o a una h muta, oppure senza elisione.',
     soundChoice: 'Suono {number}',
     pronounced: 'Pronunciata',
     silent: 'Muta',

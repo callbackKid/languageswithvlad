@@ -92,6 +92,10 @@ export const explainSound = (word: string, reading: Pronunciation, language: UiL
       return t('liaisonSoundRule', { word, letters: reading.letters, sound: reading.sound });
     case 'forbiddenLiaison':
       return t('forbiddenLiaisonRule', { word, letters: reading.letters });
+    case 'elision':
+      return t('elisionRule', { word, full: reading.full, short: reading.short });
+    case 'noElision':
+      return t('noElisionRule', { word, form: reading.form });
     case 'letter':
       return t('letterRule', { word, sound: reading.ipa });
   }

@@ -12,6 +12,8 @@ const LOADERS: Readonly<Record<string, () => Promise<PhoneticsLesson>>> = {
   oi: () => import('./lessons/oi').then((module) => module.SOUND_OI),
   'silent-final-letters': () =>
     import('./lessons/silentFinal').then((module) => module.SILENT_FINAL),
+  'e-final-muet': () => import('./lessons/silentFinalE').then((module) => module.SILENT_FINAL_E),
+  elision: () => import('./lessons/elision').then((module) => module.ELISION),
   'ei-ai': () => import('./lessons/eiAi').then((module) => module.EI_AI),
   'e-open-close': () => import('./lessons/midE').then((module) => module.MID_E),
   eu: () => import('./lessons/midEu').then((module) => module.MID_EU),
