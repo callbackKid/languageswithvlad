@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'A separate Préparation B1 section opens from French Vocabulary with reading, listening, guided and independent speaking, and writing practice.',
+          ru: 'Во французской лексике появился отдельный раздел Préparation B1: чтение, аудирование, диалоги и самостоятельная устная речь, а также письменные задания.',
+          fr: 'Le lexique français propose une section distincte « Préparation B1 », avec compréhension écrite et orale, conversation guidée, expression autonome et production écrite.',
+          de: 'Der französische Wortschatz bietet einen eigenen Bereich „Préparation B1“ mit Lesen, Hören, geführtem und freiem Sprechen sowie Schreibübungen.',
+          es: 'El vocabulario francés incluye una sección independiente « Préparation B1 » con lectura, escucha, conversación guiada, expresión oral autónoma y escritura.',
+          pt: 'O vocabulário francês inclui uma secção separada « Préparation B1 » com leitura, compreensão oral, conversa orientada, produção oral autónoma e escrita.',
+          it: 'Il lessico francese include una sezione separata « Préparation B1 » con lettura, ascolto, conversazione guidata, produzione orale autonoma e scrittura.',
+        },
+      },
+      {
         kind: 'better',
         languages: ['fr'],
         text: {

@@ -1,0 +1,50 @@
+.page,
+.exercise {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.source,
+.question {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--surface);
+  min-width: 0;
+  margin: 0;
+}
+
+.source p,
+.source h3,
+.page h3 {
+  margin: 0;
+}
+
+.source summary,
+.question legend,
+.exercise label {
+  font-weight: 600;
+}
+
+.source p,
+.source li {
+  line-height: 1.6;
+}
+
+.question legend {
+  padding-inline: 6px;
+}
+
+.exercise textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.question button[aria-pressed='true']:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--soft);
+  font-weight: 600;
+}

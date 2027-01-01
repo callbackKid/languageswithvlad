@@ -11,7 +11,7 @@ import styles from './EverydayFrench.module.css';
 const categories = [
   { id: 'daily', topics: ['introduce-yourself', 'weather'] },
   { id: 'social', topics: ['politeness', 'small-talk', 'dating'] },
-  { id: 'shopping', topics: ['drinks', 'groceries', 'clothes-shopping', 'flea-market'] },
+  { id: 'shopping', topics: ['drinks', 'groceries', 'clothes-shopping'] },
   { id: 'travel', topics: ['taxi', 'transport', 'airport', 'border-customs'] },
   { id: 'living', topics: ['pharmacy', 'delivery'] },
   { id: 'culture', topics: ['museum-cinema'] },

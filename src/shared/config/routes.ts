@@ -25,6 +25,7 @@ export type Section =
 export type SectionGroup = 'start' | 'lessons' | 'course' | 'practice' | 'games' | 'tools' | 'help';
 
 export const EVERYDAY_FRENCH_PATH = '/everyday-french';
+export const B1_PREPARATION_PATH = EVERYDAY_FRENCH_PATH + '/preparation-b1';
 export const ENGLISH_PATH = '/everyday-english';
 export const ENGLISH_TOPICS = {
   beHave: 'be-and-have',
@@ -63,6 +64,7 @@ export const VERBS_PATH = '/verbs';
 export const PHONETICS_PATH = '/phonetics';
 
 const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
+  B1_PREPARATION_PATH,
   ORDER_A_DRINK_PATH,
   FLEA_MARKET_PATH,
   POLITENESS_PATH,

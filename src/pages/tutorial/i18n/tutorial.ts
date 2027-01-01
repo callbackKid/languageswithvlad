@@ -11,7 +11,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Choose a topic. In English A0, listen to the examples and try ten tasks per exercise. Use the pictures to practise feelings, colours and positions.',
     'everyday-french.step2':
-      'Flip a card to see its translation. Check a dialogue to see translations for correct lines. French topics also let you highlight sounds and cross out silent letters.',
+      'Flip a card to see its translation. Check a dialogue to see translations for correct lines. French topics also let you highlight sounds and cross out silent letters. Open Préparation B1 separately to practise reading, listening, speaking and writing.',
     'verbs-section.title': 'Verbs',
     'verbs-section.summary': 'Core French verbs in the present tense',
     'verbs-section.intro': 'This section is available when you’re studying French.',
@@ -317,7 +317,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Выберите тему. В английском на уровне A0 послушайте примеры и выполните по десять заданий в каждом упражнении. По картинкам учитесь описывать чувства, цвета и расположение предметов.',
     'everyday-french.step2':
-      'Переверните карточку, чтобы увидеть перевод. После проверки диалога под правильными репликами появится перевод. Во французских темах можно также выделить звуки цветом и зачеркнуть немые буквы.',
+      'Переверните карточку, чтобы увидеть перевод. После проверки диалога под правильными репликами появится перевод. Во французских темах можно также выделить звуки цветом и зачеркнуть немые буквы. Откройте отдельный раздел «Préparation B1» для тренировки чтения, аудирования, устной и письменной речи.',
     'verbs-section.title': 'Глаголы',
     'verbs-section.summary': 'Основные французские глаголы в настоящем времени',
     'verbs-section.intro': 'Этот раздел доступен, если вы изучаете французский.',
@@ -628,7 +628,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Choisissez un thème. En anglais A0, écoutez les exemples et répondez aux dix questions de chaque exercice. Aidez-vous des images pour décrire les émotions, les couleurs et la position des objets.',
     'everyday-french.step2':
-      'Retournez une carte pour voir sa traduction. Vérifiez un dialogue pour voir la traduction des répliques correctes. En français, vous pouvez aussi mettre les sons en évidence et barrer les lettres muettes.',
+      'Retournez une carte pour voir sa traduction. Vérifiez un dialogue pour voir la traduction des répliques correctes. En français, vous pouvez aussi mettre les sons en évidence et barrer les lettres muettes. Ouvrez séparément « Préparation B1 » pour travailler la compréhension et la production, à l’oral comme à l’écrit.',
     'verbs-section.title': 'Verbes',
     'verbs-section.summary': 'Les verbes essentiels du français au présent',
     'verbs-section.intro': 'Cette rubrique est disponible si vous apprenez le français.',
@@ -944,7 +944,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Wähle ein Thema. Hör dir in Englisch A0 die Beispiele an und löse pro Übung zehn Aufgaben. Übe mit den Bildern, Gefühle, Farben und die Lage von Gegenständen zu beschreiben.',
     'everyday-french.step2':
-      'Dreh eine Karte um, um die Übersetzung zu sehen. Wenn du einen Dialog prüfst, siehst du die Übersetzung der richtigen Zeilen. Bei den französischen Themen kannst du auch Laute hervorheben und stumme Buchstaben durchstreichen.',
+      'Dreh eine Karte um, um die Übersetzung zu sehen. Wenn du einen Dialog prüfst, siehst du die Übersetzung der richtigen Zeilen. Bei den französischen Themen kannst du auch Laute hervorheben und stumme Buchstaben durchstreichen. Öffnen Sie „Préparation B1“ separat, um Lesen, Hören, Sprechen und Schreiben zu üben.',
     'verbs-section.title': 'Verben',
     'verbs-section.summary': 'Wichtige französische Verben im Präsens',
     'verbs-section.intro': 'Dieser Bereich ist verfügbar, wenn du Französisch lernst.',
@@ -1258,7 +1258,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Elige un tema. En inglés A0, escucha los ejemplos y haz las diez actividades de cada ejercicio. Usa las imágenes para practicar las emociones, los colores y la posición de los objetos.',
     'everyday-french.step2':
-      'Dale la vuelta a una tarjeta para ver la traducción. Comprueba un diálogo para ver la traducción de las frases que has acertado. En los temas de francés también puedes resaltar los sonidos y tachar las letras mudas.',
+      'Dale la vuelta a una tarjeta para ver la traducción. Comprueba un diálogo para ver la traducción de las frases que has acertado. En los temas de francés también puedes resaltar los sonidos y tachar las letras mudas. Abra « Préparation B1 » por separado para practicar lectura, comprensión oral, expresión oral y escrita.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos esenciales del francés en presente',
     'verbs-section.intro': 'Esta sección está disponible si estás aprendiendo francés.',
@@ -1572,7 +1572,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Escolha um tema. Em inglês A0, ouça os exemplos e faça as dez tarefas de cada exercício. Use as imagens para praticar as emoções, as cores e a posição dos objetos.',
     'everyday-french.step2':
-      'Vire um cartão para ver a tradução. Verifique as respostas num diálogo para ver a tradução das falas que acertou. Nos temas de francês, também pode destacar os sons e riscar as letras mudas.',
+      'Vire um cartão para ver a tradução. Verifique as respostas num diálogo para ver a tradução das falas que acertou. Nos temas de francês, também pode destacar os sons e riscar as letras mudas. Abra « Préparation B1 » em separado para praticar leitura, compreensão oral e produção oral e escrita.',
     'verbs-section.title': 'Verbos',
     'verbs-section.summary': 'Verbos essenciais do francês no presente',
     'verbs-section.intro': 'Esta secção está disponível se estiver a aprender francês.',
@@ -1885,7 +1885,7 @@ export const tutorial = defineMessages({
     'everyday-french.step1':
       'Scegli un tema. Per l’inglese A0, ascolta gli esempi e svolgi le dieci attività di ogni esercizio. Usa le immagini per esercitarti a descrivere emozioni, colori e posizione degli oggetti.',
     'everyday-french.step2':
-      'Gira una scheda per vedere la traduzione. Controlla un dialogo per vedere la traduzione delle battute corrette. Nei temi di francese puoi anche evidenziare i suoni e barrare le lettere mute.',
+      'Gira una scheda per vedere la traduzione. Controlla un dialogo per vedere la traduzione delle battute corrette. Nei temi di francese puoi anche evidenziare i suoni e barrare le lettere mute. Apra « Préparation B1 » separatamente per esercitare lettura, ascolto, produzione orale e scritta.',
     'verbs-section.title': 'Verbi',
     'verbs-section.summary': 'I verbi fondamentali del francese al presente',
     'verbs-section.intro': 'Questa sezione è disponibile se stai studiando francese.',
