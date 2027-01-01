@@ -1,4 +1,4 @@
-import { RefreshCw, Settings, Star, Volume2 } from 'lucide-react';
+import { CheckSquare, HardDrive, RefreshCw, Settings, Star, Volume2 } from 'lucide-react';
 import { type FC, type ReactNode, useEffect } from 'react';
 
 import {
@@ -145,7 +145,7 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
             <Button>{exercise('dictation')}</Button>
           </div>
           <div className={styles['mock-word']}>
-            <span className="tick">☑</span>
+            <CheckSquare size={13} className="tick" aria-hidden="true" />
             <span className="fr">bonjour</span>
             <span className="tr">[bɔ̃ʒuʁ]</span>
             <span className="ru">привет</span>
@@ -153,7 +153,7 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
             <Star size={13} aria-hidden="true" />
           </div>
           <div className={styles['mock-word']}>
-            <span className="tick">☑</span>
+            <CheckSquare size={13} className="tick" aria-hidden="true" />
             <span className="fr">la boulangerie</span>
             <span className="ru">
               пекарня <span className="added">✱</span>
@@ -335,7 +335,7 @@ const Tutorial: FC = () => {
       <section className={styles.guide} id="guide-storage">
         <h2>
           <span className="icon" aria-hidden="true">
-            💾
+            <HardDrive size={18} aria-hidden="true" />
           </span>{' '}
           {t('storageTitle')}
         </h2>

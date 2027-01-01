@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { X, Bug, Lightbulb, MessageSquare } from 'lucide-react';
 import {
   type ClipboardEvent,
   type DragEvent,
@@ -281,6 +281,9 @@ const Feedback: FC<FeedbackProps> = ({ docTitle }) => {
                   aria-pressed={draft.kind === entry}
                   onClick={() => update({ kind: entry })}
                 >
+                  {entry === 'bug' && <Bug size={14} aria-hidden="true" />}
+                  {entry === 'idea' && <Lightbulb size={14} aria-hidden="true" />}
+                  {entry === 'other' && <MessageSquare size={14} aria-hidden="true" />}
                   {t(`kind.${entry}`)}
                 </Button>
               ))}

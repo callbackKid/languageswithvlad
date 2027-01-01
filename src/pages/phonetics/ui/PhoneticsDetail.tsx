@@ -46,14 +46,14 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
   const progress = usePhoneticsProgress();
 
   const [exercise, setExercise] = useState<ExerciseMode | null>(null);
-  const [masteredNow, setMasteredNow] = useState(false);
+  const [isNewlyMastered, setNewlyMastered] = useState(false);
 
   useEffect(() => () => stopSpeaking(), [lesson.slug]);
 
   const closeExercise = () => {
     stopSpeaking();
     setExercise(null);
-    setMasteredNow(false);
+    setNewlyMastered(false);
   };
 
   const card = findPhoneticsCard(lesson.slug);
@@ -65,11 +65,11 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
     const outcome = recordExerciseResult(lesson.slug, mode, result.score, result.total);
 
     if (outcome.masteredNow) {
-      setMasteredNow(true);
+      setNewlyMastered(true);
     }
   };
 
-  const masteredBanner = masteredNow
+  const masteredBanner = isNewlyMastered
     ? t('lessonMasteredNote', { count: card?.wordCount ?? lesson.examples.length })
     : undefined;
   const nextLessonProp =

@@ -148,6 +148,30 @@ done | grep -vE '^\.(js|ts|tsx|css|svg|png|com|json|md)$'
 section 'Accessibility: title= on an HTML element other than <iframe> (tooltips use data-tooltip)'
 search '<[a-z][a-z0-9]*\b[^>]*\btitle=' --include='*.tsx' | grep -v '<iframe'
 
+section 'UI icons: raw emoji in i18n control labels (use lucide-react icons in JSX instead)'
+node -e '
+  const fs = require("fs"), path = require("path");
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : /\.ts$/.test(entry.name) ? [full] : [];
+  });
+  const allowedKeys = /^(?:report[A-Z][A-Za-z]*|streak|newRecord|one|few|many|other)$/;
+  const edgeEmoji = /^[\p{Extended_Pictographic}☀⚠]|[\p{Extended_Pictographic}☀⚠]$/u;
+  for (const file of walk("src").filter((f) => f.includes("/i18n/") && !f.endsWith("tutorial.ts"))) {
+    const lines = fs.readFileSync(file, "utf8").split("\n");
+    lines.forEach((line, index) => {
+      const match = line.match(/^\s*(?:\x27([^\\\x27]+)\x27|([a-zA-Z0-9_]+))\s*:\s*\x27([^\x27]*)\x27/);
+      if (match) {
+        const key = match[1] || match[2];
+        const value = match[3];
+        if (!allowedKeys.test(key) && edgeEmoji.test(value.trim())) {
+          console.log(`${file}:${index + 1}: ${key}: ${value}`);
+        }
+      }
+    });
+  }
+'
+
 section 'Dependencies: versions that are not exact'
 node -e '
   const pkg = require("./package.json");

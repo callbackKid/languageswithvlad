@@ -48,6 +48,26 @@ const unicodeRegexRestrictedSyntax = [
   },
 ];
 
+const UI_EMOJI_PATTERN = /[★☆✕▾▸▴⚙☀🌙🔊⏱📅📘📝❓📖🔥✅❌⭐⚠🐞💡💬📄💾🏆☑\u{1F300}-\u{1FAFF}]/u;
+
+const jsxEmojiRestrictedSyntax = [
+  {
+    selector: `JSXText[value=${UI_EMOJI_PATTERN.toString()}]`,
+    message:
+      'Use a lucide-react icon (with aria-hidden="true") instead of raw emoji or icon glyphs in JSX.',
+  },
+  {
+    selector: `JSXElement Literal[value=${UI_EMOJI_PATTERN.toString()}]`,
+    message:
+      'Use a lucide-react icon (with aria-hidden="true") instead of raw emoji or icon glyphs in JSX.',
+  },
+  {
+    selector: `JSXElement TemplateElement[value.raw=${UI_EMOJI_PATTERN.toString()}]`,
+    message:
+      'Use a lucide-react icon (with aria-hidden="true") instead of raw emoji or icon glyphs in JSX.',
+  },
+];
+
 // The rules below are the checkable part of CODE_STYLE.md; the pre-commit hook runs them.
 export default [
   {
@@ -246,6 +266,12 @@ export default [
     rules: {
       // keep UI components focused on a single responsibility (CODE_STYLE.md)
       'max-lines': ['error', { max: 330, skipBlankLines: true, skipComments: true }],
+      'no-restricted-syntax': [
+        'error',
+        ...baseRestrictedSyntax,
+        ...unicodeRegexRestrictedSyntax,
+        ...jsxEmojiRestrictedSyntax,
+      ],
     },
   },
   {

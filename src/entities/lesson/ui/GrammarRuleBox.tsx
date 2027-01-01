@@ -1,3 +1,4 @@
+import { AlertTriangle } from 'lucide-react';
 import type { FC, ReactNode } from 'react';
 
 import { Transcription } from '@/entities/word/@x/lesson';
@@ -101,7 +102,10 @@ const GrammarRuleBox: FC<GrammarRuleBoxProps> = ({
         )}
         {rule.pitfall && (
           <p className={styles['grammar-pitfall']}>
-            <b lang={uiLanguage}>⚠️ {t('rulePitfall')}:</b> {rule.pitfall}
+            <b lang={uiLanguage}>
+              <AlertTriangle size={14} aria-hidden="true" /> {t('rulePitfall')}:
+            </b>{' '}
+            {rule.pitfall}
           </p>
         )}
         {children}

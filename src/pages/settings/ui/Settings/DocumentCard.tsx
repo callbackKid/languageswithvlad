@@ -1,3 +1,4 @@
+import { FileText } from 'lucide-react';
 import type { FC } from 'react';
 
 import { app, useTranslation } from '@/shared/i18n';
@@ -34,7 +35,7 @@ const DocumentCard: FC<DocumentCardProps> = ({ lessonDocument }) => {
       <h2>{t('document')}</h2>
       <p className="hint">{t('documentHint')}</p>
       <p className={styles.document}>
-        <span aria-hidden="true">📄</span> <b>{lessonDocument.title}</b>
+        <FileText size={16} aria-hidden="true" /> <b>{lessonDocument.title}</b>
       </p>
       <div className="row-actions">
         <a className="btn" href={lessonDocument.url} target="_blank" rel="noopener noreferrer">

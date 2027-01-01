@@ -1,10 +1,9 @@
 import { asArray, asObject } from '@/shared/lib/json';
-import { asText, shuffle } from '@/shared/lib/util';
+import { asText, normalizeWordText, shuffle } from '@/shared/lib/util';
 
 import { type GapItem } from './types';
 
 export const normalizeGaps = (raw: unknown): GapItem[] => {
-  const normalize = (text: string) => text.toLowerCase().replace(/[’']/g, "'").trim();
   const items = asArray(raw)
     .map(asObject)
     .map((item) => {
@@ -14,13 +13,22 @@ export const normalizeGaps = (raw: unknown): GapItem[] => {
         return null;
       }
 
-      const wrongOptions = [
-        ...new Set(
-          asArray(item.options)
-            .map(asText)
-            .filter((option) => option && normalize(option) !== normalize(answer))
-        ),
-      ].slice(0, 3);
+      const normalizedAnswer = normalizeWordText(answer);
+      const seen = new Set<string>([normalizedAnswer]);
+      const wrongOptions: string[] = [];
+
+      for (const option of asArray(item.options).map(asText)) {
+        const key = normalizeWordText(option);
+
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          wrongOptions.push(option);
+        }
+
+        if (wrongOptions.length === 3) {
+          break;
+        }
+      }
 
       return {
         before: typeof item.before === 'string' ? item.before : '',

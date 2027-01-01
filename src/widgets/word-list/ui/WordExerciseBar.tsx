@@ -22,6 +22,7 @@ type WordExerciseBarProps = {
   translatableCount: number;
   shownCount: number;
   dictationCount: number;
+  listenCount: number;
   hasPairs: boolean;
   hidePairs?: boolean;
   hasClaude: boolean;
@@ -33,6 +34,7 @@ const WordExerciseBar: FC<WordExerciseBarProps> = ({
   translatableCount,
   shownCount,
   dictationCount,
+  listenCount,
   hasPairs,
   hidePairs,
   hasClaude,
@@ -76,7 +78,7 @@ const WordExerciseBar: FC<WordExerciseBarProps> = ({
       )}
       {canSpeak && (
         <Button
-          disabled={pickedCount < 1}
+          disabled={!listenCount}
           onClick={() => {
             // on the tap itself, so an iPhone lets the read-through speak
             unlockSpeech();

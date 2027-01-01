@@ -1,3 +1,4 @@
+import { Volume2 } from 'lucide-react';
 import { type FC, type ReactNode, type SubmitEvent, useEffect, useRef, useState } from 'react';
 
 import { type QuizItem, dictationForm } from '@/entities/lesson';
@@ -269,6 +270,7 @@ const WordQuiz: FC<WordQuizProps> = ({
               className="big"
               onClick={() => (autoSpeak ? speak(question.word.fr, language) : setAutoSpeak(true))}
             >
+              <Volume2 size={16} aria-hidden="true" />
               {autoSpeak ? tx('listenAgain') : tx('listenFirst')}
             </Button>
           </p>

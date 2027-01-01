@@ -3,7 +3,7 @@ import { type CSSProperties, type FC, useSyncExternalStore } from 'react';
 
 import { followLink, hrefFor } from '@/shared/lib/router';
 
-import RoadmapHero, { type RoadmapNextLesson } from './RoadmapHero';
+import RoadmapHero, { type RoadmapNextLesson, badgeClassName } from './RoadmapHero';
 import RoadmapStageOverview, { type RoadmapStageSummary } from './RoadmapStageOverview';
 import styles from './SerpentineRoadmap.module.css';
 
@@ -119,9 +119,6 @@ const trackStyle = (
 
   return { left: edge, right: edge };
 };
-
-const badgeClassName = (tone?: 'accent' | 'vocab') =>
-  tone === 'vocab' ? `${styles.symbol} ${styles['symbol-vocab']}` : styles.symbol;
 
 const SerpentineRoadmap: FC<SerpentineRoadmapProps> = ({
   heroHeadingId,

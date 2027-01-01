@@ -51,7 +51,7 @@ const MAX_PHONETICS_EXAMPLE_LENGTH = 120;
 const MAX_KEY_WORDS = 20;
 const MAX_KEY_WORD_LENGTH = 80;
 /** Sentences to translate in made homework: what the teacher picks, within the app's range
-    (src/features/make-homework/model/makeHomework.ts). */
+    (src/widgets/lesson-view/model/makeHomework.ts). */
 const MIN_TRANSLATE_SENTENCES = 2;
 const MAX_TRANSLATE_SENTENCES = 8;
 const DEFAULT_TRANSLATE_SENTENCES = 4;

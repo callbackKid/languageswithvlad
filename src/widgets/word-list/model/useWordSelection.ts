@@ -48,6 +48,7 @@ export const useWordSelection = ({
   const dictationWords = translatable.filter(
     (word) => word.fr.trim() && hasVoice(word.language ?? 'fr')
   );
+  const listenWords = picked.filter((word) => word.fr.trim() && hasVoice(word.language ?? 'fr'));
   const query = deferredFilter.toLowerCase();
   const matches = query
     ? shown.filter(
@@ -95,6 +96,7 @@ export const useWordSelection = ({
     picked,
     translatable,
     dictationWords,
+    listenWords,
     list,
     page,
     pageCount,

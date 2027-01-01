@@ -155,7 +155,7 @@ const WordsTab: FC<WordsTabProps> = ({
   }
 
   if (exercise === 'listen') {
-    return <Listen key={run} words={selection.picked} onClose={close} />;
+    return <Listen key={run} words={selection.listenWords} onClose={close} />;
   }
 
   const displayedGroups = selection.hasGroups
@@ -169,6 +169,7 @@ const WordsTab: FC<WordsTabProps> = ({
         translatableCount={selection.translatable.length}
         shownCount={selection.shown.length}
         dictationCount={selection.dictationWords.length}
+        listenCount={selection.listenWords.length}
         hasPairs={hasPairs}
         hidePairs={hidePairs}
         hasClaude={hasClaude}

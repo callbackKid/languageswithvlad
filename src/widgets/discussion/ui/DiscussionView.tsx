@@ -1,3 +1,4 @@
+import { BookOpen } from 'lucide-react';
 import { type FC, useEffect } from 'react';
 
 import { GrammarRuleBox } from '@/entities/lesson';
@@ -92,7 +93,12 @@ const DiscussionView: FC<DiscussionViewProps> = ({
           language={language}
           translationLanguage={discussion.translatedTo}
           level={embedded ? 3 : 2}
-          label={`📘 ${t('ruleSummary', { title: discussion.grammarRule.title })}`}
+          label={
+            <>
+              <BookOpen size={15} aria-hidden="true" />{' '}
+              {t('ruleSummary', { title: discussion.grammarRule.title })}
+            </>
+          }
         />
       )}
 

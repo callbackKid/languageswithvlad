@@ -34,7 +34,6 @@ const RATES: Record<SpeechSpeed, number> = { normal: 1.0, slow: 0.72 };
 
 const TTS_ENDPOINT = 'https://texttospeech.googleapis.com/v1/text:synthesize';
 const TTS_TIMEOUT_MS = 12_000;
-const LOGGED_DETAIL = 300;
 // Bounded in-memory LRU cache per warm instance so repeated words don't re-call Google.
 const MAX_CACHE_ENTRIES = 200;
 
@@ -134,11 +133,10 @@ export const synthesizeSpeech = async (
   }
 
   if (!response.ok) {
-    console.error(
-      'Google TTS error',
-      response.status,
-      (await response.text().catch(() => '')).slice(0, LOGGED_DETAIL)
-    );
+    const body = asFields(await response.json().catch(() => null));
+    const upstream = asFields(body.error);
+    const upstreamStatus = typeof upstream.status === 'string' ? upstream.status : 'unknown';
+    console.error('Google TTS error', response.status, upstreamStatus);
 
     if (response.status === 429) {
       throw new SpeechError(429, 'too_many');

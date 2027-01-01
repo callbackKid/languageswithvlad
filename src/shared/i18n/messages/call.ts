@@ -18,7 +18,7 @@ export const call = defineMessages({
       'Write, draw and paste pictures, like on a whiteboard. Share your screen in the call so the student sees it. Saved on this device for each day.',
     boardHintShared:
       'Write, draw and paste pictures. The teacher and the student see the same board and can both draw on it at once. It is also saved on this device for each day.',
-    boardLive: '🟢 Live with: {names}',
+    boardLive: 'Live with: {names}',
     boardWaiting: 'Shared board: waiting for the other person to open it…',
     someone: 'someone',
     openBoard: 'Open the board',
@@ -63,7 +63,7 @@ export const call = defineMessages({
     homeworkHint: 'One task per line, as you’d note it for the next lesson. Saved on this device.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
-    insertTime: '⏱ Time',
+    insertTime: 'Time',
     clearNotes: 'Clear',
     clearConfirm: 'Clear the notes of this lesson?',
     // words
@@ -103,7 +103,7 @@ export const call = defineMessages({
       'Пишите, рисуйте и вставляйте картинки, как на доске. Покажите экран в звонке, чтобы ученик её видел. Сохраняется на этом устройстве отдельно на каждый день.',
     boardHintShared:
       'Пишите, рисуйте и вставляйте картинки. Преподаватель и ученик видят одну и ту же доску и могут рисовать на ней одновременно. Она также сохраняется на этом устройстве отдельно на каждый день.',
-    boardLive: '🟢 Вместе с вами: {names}',
+    boardLive: 'Вместе с вами: {names}',
     boardWaiting: 'Общая доска: ждём, пока её откроет второй участник…',
     someone: 'участник',
     openBoard: 'Открыть доску',
@@ -147,7 +147,7 @@ export const call = defineMessages({
       'По одному заданию на строку — как заметка к следующему уроку. Сохраняется на этом устройстве.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
-    insertTime: '⏱ Время',
+    insertTime: 'Время',
     clearNotes: 'Очистить',
     clearConfirm: 'Очистить заметки этого урока?',
     wordsTitle: 'Слова последнего урока',
@@ -186,7 +186,7 @@ export const call = defineMessages({
       'Écrivez, dessinez et collez des images, comme sur un tableau blanc. Partagez votre écran dans l’appel pour que l’élève le voie. Enregistré sur cet appareil pour chaque jour.',
     boardHintShared:
       'Écrivez, dessinez et collez des images. Le professeur et l’élève voient le même tableau et peuvent y dessiner en même temps. Il est aussi enregistré sur cet appareil pour chaque jour.',
-    boardLive: '🟢 En direct avec : {names}',
+    boardLive: 'En direct avec : {names}',
     boardWaiting: 'Tableau partagé : en attente que l’autre personne l’ouvre…',
     someone: 'quelqu’un',
     openBoard: 'Ouvrir le tableau',
@@ -231,7 +231,7 @@ export const call = defineMessages({
       'Une tâche par ligne, comme vous la noteriez pour le prochain cours. Enregistré sur cet appareil.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
-    insertTime: '⏱ Heure',
+    insertTime: 'Heure',
     clearNotes: 'Effacer',
     clearConfirm: 'Effacer les notes de ce cours ?',
     wordsTitle: 'Mots de la dernière leçon',
@@ -271,7 +271,7 @@ export const call = defineMessages({
       'Schreib, zeichne und füge Bilder ein, wie an einem Whiteboard. Teile deinen Bildschirm im Anruf, damit die Schülerin oder der Schüler die Tafel sieht. Wird auf diesem Gerät für jeden Tag gespeichert.',
     boardHintShared:
       'Schreib, zeichne und füge Bilder ein. Die Lehrkraft und die Schülerin oder der Schüler sehen dieselbe Tafel und können gleichzeitig darauf zeichnen. Sie wird außerdem auf diesem Gerät für jeden Tag gespeichert.',
-    boardLive: '🟢 Live mit: {names}',
+    boardLive: 'Live mit: {names}',
     boardWaiting: 'Geteilte Tafel: Warte darauf, dass die andere Person sie öffnet…',
     someone: 'jemand',
     openBoard: 'Tafel öffnen',
@@ -316,7 +316,7 @@ export const call = defineMessages({
       'Eine Aufgabe pro Zeile, wie du sie dir für die nächste Stunde notierst. Wird auf diesem Gerät gespeichert.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
-    insertTime: '⏱ Uhrzeit',
+    insertTime: 'Uhrzeit',
     clearNotes: 'Leeren',
     clearConfirm: 'Die Notizen dieser Stunde leeren?',
     wordsTitle: 'Wörter der letzten Lektion',
@@ -356,7 +356,7 @@ export const call = defineMessages({
       'Escribe, dibuja y pega imágenes, como en una pizarra. Comparte la pantalla en la llamada para que el alumno la vea. Se guarda en este dispositivo para cada día.',
     boardHintShared:
       'Escribe, dibuja y pega imágenes. El profesor y el alumno ven la misma pizarra y pueden dibujar a la vez. También se guarda en este dispositivo para cada día.',
-    boardLive: '🟢 En directo con: {names}',
+    boardLive: 'En directo con: {names}',
     boardWaiting: 'Pizarra compartida: esperando a que la otra persona la abra…',
     someone: 'alguien',
     openBoard: 'Abrir la pizarra',
@@ -402,7 +402,7 @@ export const call = defineMessages({
       'Una tarea por línea, tal como la anotarías para la próxima clase. Se guarda en este dispositivo.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
-    insertTime: '⏱ Hora',
+    insertTime: 'Hora',
     clearNotes: 'Borrar',
     clearConfirm: '¿Borrar las notas de esta clase?',
     wordsTitle: 'Palabras de la última lección',
@@ -442,7 +442,7 @@ export const call = defineMessages({
       'Escreva, desenhe e cole imagens, como num quadro branco. Partilhe o ecrã na chamada para o aluno o ver. Fica guardado neste dispositivo para cada dia.',
     boardHintShared:
       'Escreva, desenhe e cole imagens. O professor e o aluno veem o mesmo quadro e podem desenhar ao mesmo tempo. Também fica guardado neste dispositivo para cada dia.',
-    boardLive: '🟢 Em direto com: {names}',
+    boardLive: 'Em direto com: {names}',
     boardWaiting: 'Quadro partilhado: à espera que a outra pessoa o abra…',
     someone: 'alguém',
     openBoard: 'Abrir o quadro',
@@ -489,7 +489,7 @@ export const call = defineMessages({
       'Uma tarefa por linha, como a apontaria para a próxima aula. Fica guardado neste dispositivo.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
-    insertTime: '⏱ Hora',
+    insertTime: 'Hora',
     clearNotes: 'Limpar',
     clearConfirm: 'Limpar as notas desta aula?',
     wordsTitle: 'Palavras da última lição',
@@ -529,7 +529,7 @@ export const call = defineMessages({
       'Scrivi, disegna e incolla immagini, come su una lavagna. Condividi lo schermo nella chiamata perché lo studente la veda. Si salva su questo dispositivo per ogni giorno.',
     boardHintShared:
       'Scrivi, disegna e incolla immagini. Insegnante e studente vedono la stessa lavagna e possono disegnarci insieme. Si salva anche su questo dispositivo per ogni giorno.',
-    boardLive: '🟢 In diretta con: {names}',
+    boardLive: 'In diretta con: {names}',
     boardWaiting: 'Lavagna condivisa: in attesa che l’altra persona la apra…',
     someone: 'qualcuno',
     openBoard: 'Apri la lavagna',
@@ -575,7 +575,7 @@ export const call = defineMessages({
       'Un compito per riga, come lo annoteresti per la prossima lezione. Si salva su questo dispositivo.',
     homeworkPlaceholder:
       'mots de la leçon 5\nverbes être, avoir — présent\n5 phrases au passé composé',
-    insertTime: '⏱ Ora',
+    insertTime: 'Ora',
     clearNotes: 'Cancella',
     clearConfirm: 'Cancellare gli appunti di questa lezione?',
     wordsTitle: 'Parole dell’ultima lezione',

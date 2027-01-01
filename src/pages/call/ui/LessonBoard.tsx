@@ -1,3 +1,4 @@
+import { Circle } from 'lucide-react';
 import { type FC, lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 import { type BoardPeer, type BoardServer, loadBoardSharing } from '@/shared/api';
@@ -113,11 +114,16 @@ const LessonBoard: FC<LessonBoardProps> = ({ storageKey, room, server }) => {
       <p className="hint">{shared ? t('boardHintShared') : t('boardHint')}</p>
       {isOpen && shared && (
         <p className={styles['board-status'] + (others ? ` ${styles.live}` : '')} role="status">
-          {others
-            ? t('boardLive', {
+          {others ? (
+            <>
+              <Circle size={10} fill="currentColor" aria-hidden="true" />{' '}
+              {t('boardLive', {
                 names: peers.map((peer) => peer.name || t('someone')).join(', '),
-              })
-            : t('boardWaiting')}
+              })}
+            </>
+          ) : (
+            t('boardWaiting')
+          )}
         </p>
       )}
       {isOpen ? (

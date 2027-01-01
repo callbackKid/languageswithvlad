@@ -1,5 +1,6 @@
 import './NextLessonBadge.css';
 
+import { Calendar, CheckCircle2 } from 'lucide-react';
 import { type FC, type ReactNode, useEffect, useState } from 'react';
 
 import { parseNextLesson } from '@/entities/lesson';
@@ -46,7 +47,7 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
     return widget(
       'muted',
       <>
-        <span aria-hidden="true">📅</span>
+        <Calendar size={17} aria-hidden="true" />
         <span className="next-lesson">{t('nextUnconfirmed')}</span>
       </>,
       { title: t('nextUnconfirmedHint') }
@@ -61,7 +62,7 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
     return widget(
       'muted',
       <>
-        <span aria-hidden="true">✅</span>
+        <CheckCircle2 size={17} aria-hidden="true" />
         <span className="next-lesson">{t('lessonFinished', { time: localTime })}</span>
       </>,
       { role: 'status' }
@@ -104,7 +105,7 @@ const NextLessonBadge: FC<NextLessonBadgeProps> = ({ text, action }) => {
   return widget(
     '',
     <>
-      <span aria-hidden="true">📅</span>
+      <Calendar size={17} aria-hidden="true" />
       <span className="next-lesson">
         {rich(
           'nextLesson',

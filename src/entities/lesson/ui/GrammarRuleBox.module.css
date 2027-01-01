@@ -23,6 +23,10 @@
   letter-spacing: normal;
   color: inherit;
 }
+.grammar-rule .grammar-rule-title svg,
+.grammar-pitfall b svg {
+  vertical-align: -2px;
+}
 
 .grammar-rule-body {
   padding: 4px 16px 14px;

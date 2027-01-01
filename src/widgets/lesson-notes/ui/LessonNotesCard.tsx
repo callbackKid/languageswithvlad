@@ -1,3 +1,4 @@
+import { Clock } from 'lucide-react';
 import { type FC, useRef, useState } from 'react';
 
 import { call, useTranslation } from '@/shared/i18n';
@@ -59,6 +60,7 @@ const LessonNotesCard: FC<LessonNotesCardProps> = ({
       actions={
         <div className={styles.actions}>
           <Button variant="ghost" onClick={insertTime}>
+            <Clock size={14} aria-hidden="true" />
             {t('insertTime')}
           </Button>
           <Button

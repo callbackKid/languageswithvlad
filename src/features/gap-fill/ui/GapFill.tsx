@@ -89,7 +89,7 @@ export const GapRound: FC<GapRoundProps> = ({
   onRestart,
   onRoundEnd,
 }) => {
-  const { t } = useTranslation(exercises);
+  const { t, rich } = useTranslation(exercises);
   const commonText = useTranslation(common);
   const translationOf = useTranslationLanguage();
   const [items, setItems] = useState<GapItem[] | null>(null);
@@ -250,10 +250,20 @@ export const GapRound: FC<GapRoundProps> = ({
       {picked != null && (
         <>
           <p className={'feedback ' + (right ? 'ok' : 'bad')} role="status">
-            {right ? commonText.t('right') : t('gapAnswer', { answer: item.answer })}
+            {right
+              ? commonText.t('right')
+              : rich(
+                  'gapAnswer',
+                  { b: (chunk) => <b lang={language}>{chunk}</b> },
+                  { answer: item.answer }
+                )}
             {explain?.(item)}
           </p>
-          {item.why && <p className={`hint ${styles['gap-why']}`}>{item.why}</p>}
+          {item.why && (
+            <p className={`hint ${styles['gap-why']}`} lang={translationOf(language)}>
+              {item.why}
+            </p>
+          )}
           <div className="row-actions">
             <Button
               variant="primary"

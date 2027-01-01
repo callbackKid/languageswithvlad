@@ -1,3 +1,4 @@
+import { Moon, Sun } from 'lucide-react';
 import { type FC, useState } from 'react';
 
 import { THEMES, updateSettings, useSettings } from '@/shared/config';
@@ -68,6 +69,8 @@ const InterfaceCard: FC = () => {
               aria-pressed={settings.theme === theme}
               onClick={() => updateSettings({ theme })}
             >
+              {theme === 'light' && <Sun size={14} aria-hidden="true" />}
+              {theme === 'dark' && <Moon size={14} aria-hidden="true" />}
               {t(`theme.${theme}`)}
             </Button>
           ))}

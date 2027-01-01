@@ -29,7 +29,7 @@ type RoadmapHeroProps = {
   totalCount: number;
 };
 
-const badgeClassName = (tone?: 'accent' | 'vocab') =>
+export const badgeClassName = (tone?: 'accent' | 'vocab') =>
   tone === 'vocab' ? `${styles.symbol} ${styles['symbol-vocab']}` : styles.symbol;
 
 const RoadmapHero: FC<RoadmapHeroProps> = ({

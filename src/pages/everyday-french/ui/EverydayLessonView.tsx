@@ -48,7 +48,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
 
   const [exercise, setExercise] = useState<EverydayExerciseMode | null>(null);
   const [matchRound, setMatchRound] = useState(0);
-  const [masteredNow, setMasteredNow] = useState(false);
+  const [isNewlyMastered, setNewlyMastered] = useState(false);
   const [selection, setSelection] = useState(() => practiceRound(lesson.words, language));
 
   useEffect(() => () => stopSpeaking(), [lesson.id]);
@@ -61,7 +61,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
   const closeExercise = () => {
     stopSpeaking();
     setExercise(null);
-    setMasteredNow(false);
+    setNewlyMastered(false);
   };
 
   const startMatch = () => {
@@ -78,11 +78,11 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
     const outcome = recordEnglishExerciseResult(lesson.id, mode, result.score, result.total);
 
     if (outcome.masteredNow) {
-      setMasteredNow(true);
+      setNewlyMastered(true);
     }
   };
 
-  const masteredBanner = masteredNow
+  const masteredBanner = isNewlyMastered
     ? t('lessonMasteredNote', { count: stageLesson?.wordCount ?? lesson.words.length })
     : undefined;
 

@@ -6,6 +6,7 @@ import { loadChecked, save, watchStorage } from '@/shared/lib/storage';
 
 // Minimum percentage score required to count an exercise as passed.
 const PASSING_SCORE_PERCENT = 80;
+const MAX_SCORE_PERCENT = 100;
 
 // Passing two distinct exercises masters a lesson (also achievable without browser voices).
 export const MASTERY_EXERCISES = 2;
@@ -53,7 +54,7 @@ const asLessonProgress = (raw: unknown): LessonProgress | null => {
     typeof raw.bestScore === 'number' &&
     Number.isFinite(raw.bestScore) &&
     raw.bestScore >= 0 &&
-    raw.bestScore <= 100
+    raw.bestScore <= MAX_SCORE_PERCENT
       ? Math.round(raw.bestScore)
       : undefined;
 
@@ -136,7 +137,10 @@ export const createCourseProgressStore = (storageKey: string) => {
     score: number,
     total: number
   ): ExerciseOutcome => {
-    const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+    const percent =
+      total > 0
+        ? Math.min(MAX_SCORE_PERCENT, Math.max(0, Math.round((score / total) * MAX_SCORE_PERCENT)))
+        : 0;
     const passed = percent >= PASSING_SCORE_PERCENT;
     const previous = current.lessons[slug];
     const previousCompleted = previous?.completedExercises ?? [];
