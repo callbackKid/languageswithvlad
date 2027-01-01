@@ -268,19 +268,20 @@ echo "ANTHROPIC_API_KEY=your-key" > .env.local
 yarn start   # the UI and the api/ functions together (vercel dev)
 ```
 
-| Command                             | What it does                                                                                         |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `yarn start`                        | Runs the app with its API functions (needs `.env.local`).                                            |
-| `yarn dev`                          | UI only (Vite); documents won’t load without the API.                                                |
-| `yarn build`                        | Type-checks and builds into `dist/`.                                                                 |
-| `yarn typecheck`                    | Checks the app, API, Vite config, build tools and TypeScript skill scripts.                          |
-| `yarn lint` / `yarn lint:fix`       | ESLint includes Prettier and fails on warnings. `:fix` repairs what it can.                          |
-| `yarn format` / `yarn format:check` | Prettier on every file, or only a check.                                                             |
-| `yarn check:api-security`           | Checks API handler guards and error handling against the conventions in [TESTING.md](TESTING.md).    |
-| `yarn check:duplicates`             | Reports both locations of repeated blocks of at least 150 tokens in `src/` and `api/`.               |
-| `yarn verify`                       | Runs lint, CSS lint, format, types, FSD, Knip, API guard checks, duplicate detection and unit tests. |
-| `yarn test`                         | Runs the Vitest suite.                                                                               |
-| `yarn perf:budget`                  | Checks startup JavaScript, catalogs, CSS, Zoom and other lazy chunk gzip budgets.                    |
+| Command                             | What it does                                                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `yarn start`                        | Runs the app with its API functions (needs `.env.local`).                                                     |
+| `yarn dev`                          | UI only (Vite); documents won’t load without the API.                                                         |
+| `yarn build`                        | Type-checks and builds into `dist/`.                                                                          |
+| `yarn typecheck`                    | Checks the app, API, Vite config, build tools and TypeScript skill scripts.                                   |
+| `yarn lint` / `yarn lint:fix`       | ESLint includes Prettier and fails on warnings. `:fix` repairs what it can.                                   |
+| `yarn format` / `yarn format:check` | Prettier on every file, or only a check.                                                                      |
+| `yarn check:texts`                  | Checks all 7 interface languages and News for missing/unused keys, placeholders, quotes and typos.            |
+| `yarn check:api-security`           | Checks API handler guards and error handling against the conventions in [TESTING.md](TESTING.md).             |
+| `yarn check:duplicates`             | Reports both locations of repeated blocks of at least 150 tokens in `src/` and `api/`.                        |
+| `yarn verify`                       | Runs lint, CSS lint, format, types, FSD, Knip, `check:texts`, API guards, duplicate detection and unit tests. |
+| `yarn test`                         | Runs the Vitest suite.                                                                                        |
+| `yarn perf:budget`                  | Checks startup JavaScript, catalogs, CSS, Zoom and other lazy chunk gzip budgets.                             |
 
 `resolutions` in `package.json` forces patched versions of `nanoid`, `lodash-es` and `katex`, which Excalidraw 0.18.1 (the newest) pulls in with known vulnerabilities; `yarn audit --groups dependencies` then finds none. Remove them when an Excalidraw release brings those versions itself, and check the board’s Mermaid tool (More tools → Mermaid to Excalidraw) after changing them.
 
@@ -288,7 +289,7 @@ In VS Code, the workspace settings in `.vscode/` format and fix files on save (n
 
 ### Code style
 
-The rules for the code are in [CODE_STYLE.md](CODE_STYLE.md). A pre-commit hook (`.husky/pre-commit`, installed by `yarn install`) enforces the checkable ones: it fixes and lints the staged files, then runs the typecheck, FSD rules, Knip, API guard checks, duplicate detection and unit tests. A commit that fails is refused; fix what it reports, or run `yarn lint:fix`, and commit again.
+The rules for the code are in [CODE_STYLE.md](CODE_STYLE.md). A pre-commit hook (`.husky/pre-commit`, installed by `yarn install`) enforces the checkable ones: it fixes and lints the staged files, then runs the typecheck, FSD rules, Knip, `check:texts`, API guard checks, duplicate detection and unit tests. A commit that fails is refused; fix what it reports, or run `yarn lint:fix`, and commit again.
 
 ### Testing
 
@@ -298,7 +299,7 @@ What checks the code now and the plan for tests (Vitest, component tests, Playwr
 
 Agent instructions and session hygiene live in [AGENTS.md](AGENTS.md).
 
-Antigravity and Codex share scripts in `.agents/hooks/` through symlinks in `.codex/hooks/`. Each keeps its own `hooks.json` and message format. The project includes hooks (format after each edit, guard, typecheck and News reminder at the end of a turn, session briefing), the skills `run-languageswithvlad`, `check-a11y`, `audit-app` (a whole-app pass for bugs, exercise and text mistakes, and UI/UX problems), `commit-message` and `commit-and-push`, and the `translator` subagent (`.agents/agents/translator.md`), which fills in and reviews the seven interface languages.
+Antigravity and Codex share scripts in `.agents/hooks/` through symlinks in `.codex/hooks/`. Each keeps its own `hooks.json` and message format. The project includes hooks (format after each edit, guard, typecheck, `check-texts` and News reminder at the end of a turn, session briefing), the skills `run-languageswithvlad`, `check-a11y`, `audit-app` (a whole-app pass for bugs, exercise and text mistakes, and UI/UX problems), `commit-message` and `commit-and-push`, and the `translator` subagent (`.agents/agents/translator.md`), which fills in and reviews the seven interface languages.
 
 Set up personally, in `~/.claude/` (not in the repo): the status line in the terminal (folder, branch, model, how full the context is, session age, the 5-hour usage limit; context and age turn yellow, then red), the session-age reminder and notifications.
 

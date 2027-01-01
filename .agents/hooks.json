@@ -21,6 +21,9 @@
   "typecheck": {
     "Stop": [{ "type": "command", "command": "./hooks/typecheck.sh", "timeout": 120 }]
   },
+  "check-texts": {
+    "Stop": [{ "type": "command", "command": "./hooks/check-texts.sh", "timeout": 30 }]
+  },
   "news-reminder": {
     "Stop": [{ "type": "command", "command": "./hooks/news-reminder.sh", "timeout": 10 }]
   }

@@ -17,7 +17,7 @@
     "format:check": "prettier --check .",
     "check:api-security": "node build-tools/check-api-security.mjs",
     "check:duplicates": "node build-tools/check-duplicates.mjs",
-    "verify": "yarn lint && yarn lint:css && yarn format:check && yarn typecheck && yarn fsd && yarn knip && yarn check:api-security && yarn check:duplicates && yarn test",
+    "verify": "yarn lint && yarn lint:css && yarn format:check && yarn typecheck && yarn fsd && yarn knip && yarn check:texts && yarn check:api-security && yarn check:duplicates && yarn test",
     "fsd": "steiger ./src",
     "knip": "knip",
     "prepare": "husky || true",

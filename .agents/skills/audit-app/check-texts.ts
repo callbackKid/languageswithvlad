@@ -1,13 +1,16 @@
 // Checks every interface text (src/shared/i18n/messages/*.ts and a slice's i18n/*.ts) and every News entry in all seven languages
 // for what the type checker can't see: placeholders and tags that differ from English, plural forms
 // a language needs, quotes and apostrophes of the wrong kind, "..." instead of "…", texts left in
-// English, stray spaces. Prints one line per finding; the exit code is 1 when there are any.
+// English, stray spaces, and unused translation keys. Prints one line per finding; the exit code is
+// 1 when there are any.
 //
 // npx tsx .agents/skills/audit-app/check-texts.ts [--only <file>]
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import ts from 'typescript';
 
 import { isObject } from '@/shared/lib/json';
 
@@ -27,6 +30,10 @@ registerHooks({
 
 type Message = string | Record<string, string>;
 type Dictionary = Record<string, Record<string, Message>>;
+type KeyReferences = {
+  literals: Set<string>;
+  patterns: RegExp[];
+};
 
 const isMessage = (value: unknown): value is Message =>
   typeof value === 'string' ||
@@ -163,10 +170,154 @@ function checkText(where: string, language: string, text: string) {
   }
 }
 
-function checkDictionary(file: string, name: string, dictionary: Dictionary) {
+const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+
+const walkCodeFiles = (directory: string): string[] =>
+  readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = join(directory, entry.name);
+
+    if (entry.isDirectory()) {
+      return walkCodeFiles(fullPath);
+    }
+
+    if (/\.(ts|tsx|mjs)$/u.test(entry.name) && !/\.test\.(ts|tsx)$/u.test(entry.name)) {
+      return [fullPath];
+    }
+
+    return [];
+  });
+
+const extractReferences = (sourceFiles: readonly string[]): KeyReferences => {
+  const literals = new Set<string>();
+  const patternSources = new Set<string>();
+
+  for (const sourceFile of sourceFiles) {
+    const content = readFileSync(sourceFile, 'utf8');
+    const ast = ts.createSourceFile(sourceFile, content, ts.ScriptTarget.Latest, true);
+
+    const visit = (node: ts.Node) => {
+      if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+        literals.add(node.text);
+      } else if (ts.isTemplateExpression(node)) {
+        const parts = [node.head.text, ...node.templateSpans.map((span) => span.literal.text)];
+
+        if (
+          parts.some((part) => /[a-zA-Z]/u.test(part)) &&
+          parts.every((part) => /^[a-zA-Z0-9_.-]*$/u.test(part))
+        ) {
+          patternSources.add(`^${parts.map(escapeRegex).join('.+')}$`);
+        }
+      } else if (
+        ts.isBinaryExpression(node) &&
+        node.operatorToken.kind === ts.SyntaxKind.PlusToken
+      ) {
+        if (
+          ts.isStringLiteral(node.left) &&
+          /^[a-zA-Z][a-zA-Z0-9_.-]*[._-]$/u.test(node.left.text)
+        ) {
+          patternSources.add(`^${escapeRegex(node.left.text)}.+$`);
+        }
+
+        if (
+          ts.isStringLiteral(node.right) &&
+          /^[._-][a-zA-Z0-9_.-]*[a-zA-Z]$/u.test(node.right.text)
+        ) {
+          patternSources.add(`^.+${escapeRegex(node.right.text)}$`);
+        }
+      }
+
+      ts.forEachChild(node, visit);
+    };
+
+    visit(ast);
+  }
+
+  return {
+    literals,
+    patterns: [...patternSources].map((source) => new RegExp(source, 'u')),
+  };
+};
+
+const isExportedBySlice = (sliceDirectory: string, exportName: string): boolean => {
+  const indexPath = join(sliceDirectory, 'index.ts');
+
+  if (!existsSync(indexPath)) {
+    return false;
+  }
+
+  const ast = ts.createSourceFile(
+    indexPath,
+    readFileSync(indexPath, 'utf8'),
+    ts.ScriptTarget.Latest,
+    true
+  );
+
+  for (const statement of ast.statements) {
+    if (
+      ts.isExportDeclaration(statement) &&
+      statement.exportClause &&
+      ts.isNamedExports(statement.exportClause) &&
+      statement.exportClause.elements.some((element) => element.name.text === exportName)
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+};
+
+const srcRoot = join(ROOT, 'src');
+const allSourceFiles = [
+  ...walkCodeFiles(srcRoot),
+  ...walkCodeFiles(join(ROOT, 'build-tools')),
+].filter(
+  (sourceFile) =>
+    !sourceFile.startsWith(`${srcRoot}/`) || !TEXT_FILE.test(sourceFile.slice(srcRoot.length + 1))
+);
+const globalReferences = extractReferences(allSourceFiles);
+const sliceReferenceCache = new Map<string, KeyReferences>();
+
+const referencesForDictionary = (file: string, exportName: string): KeyReferences => {
+  if (file.startsWith('shared/i18n/messages/')) {
+    return globalReferences;
+  }
+
+  const sliceDirectory = join(srcRoot, dirname(dirname(file)));
+
+  if (isExportedBySlice(sliceDirectory, exportName)) {
+    return globalReferences;
+  }
+
+  const cached = sliceReferenceCache.get(sliceDirectory);
+
+  if (cached) {
+    return cached;
+  }
+
+  const references = extractReferences(
+    allSourceFiles.filter((sourceFile) => sourceFile.startsWith(`${sliceDirectory}/`))
+  );
+  sliceReferenceCache.set(sliceDirectory, references);
+
+  return references;
+};
+
+function checkDictionary(
+  file: string,
+  name: string,
+  dictionary: Dictionary,
+  references: KeyReferences
+) {
   const english = dictionary.en ?? {};
 
   for (const [key, englishMessage] of Object.entries(english)) {
+    const isUsed =
+      references.literals.has(key) || references.patterns.some((pattern) => pattern.test(key));
+
+    if (!isUsed) {
+      report(`${file} ${name}.${key}`, 'unused key');
+    }
+
     const englishForms = forms(englishMessage);
     const englishPlaceholders = new Set(englishForms.map(placeholders));
     const englishTags = new Set(englishForms.map(tags));
@@ -245,7 +396,7 @@ for (const file of files) {
       continue;
     }
 
-    checkDictionary(file, name, value);
+    checkDictionary(file, name, value, referencesForDictionary(file, name));
   }
 }
 

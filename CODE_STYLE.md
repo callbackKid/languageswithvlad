@@ -4,11 +4,11 @@ The rules for all code in this repository. Rules marked 🤖 are checked by tool
 
 ## How the rules are enforced
 
-| When               | What runs                                                                                                                                                                          |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                                                                     |
-| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck, Steiger, Knip, API guards, duplicate detection and `yarn test`. |
-| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck, Steiger, Knip, API guards, duplicate detection and `yarn test` for the whole project.                       |
+| When               | What runs                                                                                                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| On save in VS Code | Prettier formats the file, ESLint fixes what it can (`.vscode/settings.json`).                                                                                                                         |
+| Before each commit | The hook in `.husky/pre-commit`: ESLint and Stylelint with fixes and Prettier on the staged files, then typecheck, Steiger, Knip, `yarn check:texts`, API guards, duplicate detection and `yarn test`. |
+| Any time           | `yarn verify` runs ESLint, Stylelint, the format check, the typecheck, Steiger, Knip, `yarn check:texts`, API guards, duplicate detection and `yarn test` for the whole project.                       |
 
 ESLint warnings fail the staged check and `yarn lint` (`--max-warnings=0`). A commit that breaks a 🤖 rule is refused; fix the problem and commit again. `yarn lint:fix` and `yarn format` fix everything fixable at once. Don't skip the hook with `--no-verify`.
 
@@ -97,7 +97,7 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 
 ## Texts
 
-- No user-visible text in components. Every text is a key in a message file (`src/shared/i18n/messages/<area>.ts`, or a slice's `i18n/<area>.ts`) with all seven interface languages; a missing translation is a type error 🤖.
+- No user-visible text in components. Every text is a key in a message file (`src/shared/i18n/messages/<area>.ts`, or a slice's `i18n/<area>.ts`) with all seven interface languages; a missing translation is a type error 🤖. `yarn check:texts` also checks placeholders, tags, plural forms, quotes, untranslated text, News ordering, and unused translation keys 🤖.
 - Variables are `{placeholders}`; counts use plural forms (`one`, `few`, `many`, `other`), never `count === 1 ? … : …` in code.
 - Markup inside a sentence uses tags (`<b>…</b>`, `<link>…</link>`) and `rich()`, so each language keeps its own word order. Don't glue a sentence together from pieces.
 - Quotes follow the language: `“ ”` in English, `« »` in Russian and French, `„ “` in German. Apostrophes are `’`.

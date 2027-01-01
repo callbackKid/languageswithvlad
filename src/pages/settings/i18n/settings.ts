@@ -9,7 +9,6 @@ export const settingsText = defineMessages({
     name: 'Your name',
     namePlaceholder: 'e.g. Anna',
     nameHint: 'Used in Zoom calls and in messages to the teacher.',
-    picture: 'Your picture',
     editPicture: 'Edit picture',
     uploadPicture: 'Upload a photo…',
     removePicture: 'Remove photo',
@@ -33,7 +32,6 @@ export const settingsText = defineMessages({
     studying: 'Languages I learn, and my level',
     studyingHint:
       'Home, Downloaded lessons, Words to learn, Mistakes, Stats and the discussion questions show only these languages. Lessons in other languages stay in Lesson history.',
-    atLeastOne: 'Keep at least one language.',
     // the Learning card: a language is added with its level and tenses, and taken off with ✕
     addLanguage: 'Add a language',
     newLanguage: 'Language',
@@ -58,7 +56,6 @@ export const settingsText = defineMessages({
     menuHint: 'Untick the sections you don’t use. They leave the menu; their links still work.',
     lessonTabs: 'Lesson tabs',
     lessonTabsHint: 'Untick the tabs you don’t need on a lesson page. One always stays.',
-    openSettings: 'Settings',
     teacher: 'Teacher',
     teacherHint:
       'Teacher tools (“Make homework from this lesson”) are only for the teacher. Enter the teacher code once on your own device.',
@@ -75,7 +72,6 @@ export const settingsText = defineMessages({
     name: 'Ваше имя',
     namePlaceholder: 'например, Анна',
     nameHint: 'Используется в звонках Zoom и в сообщениях преподавателю.',
-    picture: 'Ваша картинка',
     editPicture: 'Изменить картинку',
     uploadPicture: 'Загрузить фото…',
     removePicture: 'Удалить фото',
@@ -99,7 +95,6 @@ export const settingsText = defineMessages({
     studying: 'Языки, которые я учу, и мой уровень',
     studyingHint:
       'Главная, «Загруженные уроки», «Слова на изучении», «Ошибки», «Статистика» и «Вопрос для обсуждения» показывают только эти языки. Уроки на других языках остаются в «Истории уроков».',
-    atLeastOne: 'Оставьте хотя бы один язык.',
     addLanguage: 'Добавить язык',
     newLanguage: 'Язык',
     addThisLanguage: 'Добавить: {language}',
@@ -130,7 +125,6 @@ export const settingsText = defineMessages({
     lessonTabs: 'Вкладки урока',
     lessonTabsHint:
       'Снимите галочки с вкладок, которые не нужны на странице урока. Одна всегда остаётся.',
-    openSettings: 'Настройки',
     teacher: 'Преподаватель',
     teacherHint:
       'Инструменты преподавателя («Домашнее задание по этому уроку») видит только преподаватель. Введите код преподавателя один раз на своём устройстве.',
@@ -147,7 +141,6 @@ export const settingsText = defineMessages({
     name: 'Votre nom',
     namePlaceholder: 'par ex. Anna',
     nameHint: 'Utilisé dans les appels Zoom et les messages au professeur.',
-    picture: 'Votre image',
     editPicture: 'Modifier l’image',
     uploadPicture: 'Importer une photo…',
     removePicture: 'Retirer la photo',
@@ -171,7 +164,6 @@ export const settingsText = defineMessages({
     studying: 'Les langues que j’apprends, et mon niveau',
     studyingHint:
       'Accueil, Leçons téléchargées, Mots à apprendre, Erreurs, Statistiques et les questions à discuter n’affichent que ces langues. Les leçons dans d’autres langues restent dans Historique des leçons.',
-    atLeastOne: 'Gardez au moins une langue.',
     addLanguage: 'Ajouter une langue',
     newLanguage: 'Langue',
     addThisLanguage: 'Ajouter : {language}',
@@ -197,7 +189,6 @@ export const settingsText = defineMessages({
     lessonTabs: 'Onglets de la leçon',
     lessonTabsHint:
       'Décochez les onglets dont vous n’avez pas besoin sur la page d’une leçon. Il en reste toujours un.',
-    openSettings: 'Réglages',
     teacher: 'Professeur',
     teacherHint:
       'Les outils du professeur (« Des devoirs à partir de cette leçon ») sont réservés au professeur. Saisissez le code du professeur une seule fois sur votre appareil.',
@@ -214,7 +205,6 @@ export const settingsText = defineMessages({
     name: 'Dein Name',
     namePlaceholder: 'z. B. Anna',
     nameHint: 'Wird in Zoom-Anrufen und in Nachrichten an die Lehrkraft verwendet.',
-    picture: 'Dein Bild',
     editPicture: 'Bild ändern',
     uploadPicture: 'Foto hochladen…',
     removePicture: 'Foto entfernen',
@@ -239,7 +229,6 @@ export const settingsText = defineMessages({
     studying: 'Sprachen, die ich lerne, und mein Niveau',
     studyingHint:
       'Startseite, Geladene Lektionen, Lernwörter, Fehler, Statistik und die Diskussionsfragen zeigen nur diese Sprachen. Lektionen in anderen Sprachen bleiben im Lektionsverlauf.',
-    atLeastOne: 'Behalte mindestens eine Sprache.',
     addLanguage: 'Sprache hinzufügen',
     newLanguage: 'Sprache',
     addThisLanguage: '{language} hinzufügen',
@@ -265,7 +254,6 @@ export const settingsText = defineMessages({
     lessonTabs: 'Tabs der Lektion',
     lessonTabsHint:
       'Entferne die Haken bei Tabs, die du auf der Lektionsseite nicht brauchst. Einer bleibt immer.',
-    openSettings: 'Einstellungen',
     teacher: 'Lehrkraft',
     teacherHint:
       'Die Werkzeuge der Lehrkraft („Hausaufgaben aus dieser Lektion“) sind nur für die Lehrkraft. Gib den Code der Lehrkraft einmal auf deinem eigenen Gerät ein.',
@@ -282,7 +270,6 @@ export const settingsText = defineMessages({
     name: 'Tu nombre',
     namePlaceholder: 'p. ej., Ana',
     nameHint: 'Se usa en las llamadas de Zoom y en los mensajes al profesor.',
-    picture: 'Tu imagen',
     editPicture: 'Cambiar la imagen',
     uploadPicture: 'Subir una foto…',
     removePicture: 'Quitar la foto',
@@ -306,7 +293,6 @@ export const settingsText = defineMessages({
     studying: 'Idiomas que aprendo y mi nivel',
     studyingHint:
       'Inicio, Lecciones descargadas, Palabras por aprender, Errores, Estadísticas y las preguntas para debatir muestran solo estos idiomas. Las lecciones en otros idiomas siguen en Historial de lecciones.',
-    atLeastOne: 'Deja al menos un idioma.',
     addLanguage: 'Añadir un idioma',
     newLanguage: 'Idioma',
     addThisLanguage: 'Añadir: {language}',
@@ -332,7 +318,6 @@ export const settingsText = defineMessages({
     lessonTabs: 'Pestañas de la lección',
     lessonTabsHint:
       'Desmarca las pestañas que no necesitas en la página de una lección. Siempre queda una.',
-    openSettings: 'Ajustes',
     teacher: 'Profesor',
     teacherHint:
       'Las herramientas del profesor («Deberes a partir de esta lección») son solo para el profesor. Introduce el código del profesor una vez en tu propio dispositivo.',
@@ -349,7 +334,6 @@ export const settingsText = defineMessages({
     name: 'O seu nome',
     namePlaceholder: 'p. ex., Ana',
     nameHint: 'Usado nas chamadas do Zoom e nas mensagens para o professor.',
-    picture: 'A sua imagem',
     editPicture: 'Alterar a imagem',
     uploadPicture: 'Carregar uma foto…',
     removePicture: 'Remover a foto',
@@ -373,7 +357,6 @@ export const settingsText = defineMessages({
     studying: 'Línguas que aprendo e o meu nível',
     studyingHint:
       'Início, Lições descarregadas, Palavras por aprender, Erros, Estatísticas e as perguntas para debate mostram só estas línguas. As lições noutras línguas ficam no Histórico de lições.',
-    atLeastOne: 'Mantenha pelo menos uma língua.',
     addLanguage: 'Adicionar uma língua',
     newLanguage: 'Língua',
     addThisLanguage: 'Adicionar: {language}',
@@ -399,7 +382,6 @@ export const settingsText = defineMessages({
     lessonTabs: 'Separadores da lição',
     lessonTabsHint:
       'Desmarque os separadores de que não precisa na página de uma lição. Fica sempre um.',
-    openSettings: 'Definições',
     teacher: 'Professor',
     teacherHint:
       'As ferramentas do professor («Trabalhos de casa a partir desta lição») são só para o professor. Introduza o código do professor uma vez no seu próprio dispositivo.',
@@ -416,7 +398,6 @@ export const settingsText = defineMessages({
     name: 'Il tuo nome',
     namePlaceholder: 'es. Anna',
     nameHint: 'Usato nelle chiamate Zoom e nei messaggi all’insegnante.',
-    picture: 'La tua immagine',
     editPicture: 'Modifica l’immagine',
     uploadPicture: 'Carica una foto…',
     removePicture: 'Rimuovi la foto',
@@ -440,7 +421,6 @@ export const settingsText = defineMessages({
     studying: 'Lingue che studio e il mio livello',
     studyingHint:
       'Home, Lezioni scaricate, Parole da imparare, Errori, Statistiche e le domande di discussione mostrano solo queste lingue. Le lezioni in altre lingue restano in Cronologia lezioni.',
-    atLeastOne: 'Tieni almeno una lingua.',
     addLanguage: 'Aggiungi una lingua',
     newLanguage: 'Lingua',
     addThisLanguage: 'Aggiungi: {language}',
@@ -466,7 +446,6 @@ export const settingsText = defineMessages({
     lessonTabs: 'Schede della lezione',
     lessonTabsHint:
       'Togli la spunta alle schede che non ti servono nella pagina di una lezione. Ne resta sempre una.',
-    openSettings: 'Impostazioni',
     teacher: 'Insegnante',
     teacherHint:
       'Gli strumenti dell’insegnante («Compiti da questa lezione») sono solo per l’insegnante. Inserisci il codice dell’insegnante una volta sul tuo dispositivo.',

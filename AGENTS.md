@@ -10,7 +10,7 @@ The code rules are in CODE_STYLE.md and are binding; follow them from the first 
 
 ## Commands
 
-- `yarn verify` — lint, CSS lint, format check, typecheck, FSD layer rules (`yarn fsd`), dead code (`yarn knip`), API guards (`yarn check:api-security`), duplicate code (`yarn check:duplicates`), and unit tests (`yarn test`) for everything. Run it before saying a change is done.
+- `yarn verify` — lint, CSS lint, format check, typecheck, FSD layer rules (`yarn fsd`), dead code (`yarn knip`), interface texts and unused translation keys (`yarn check:texts`), API guards (`yarn check:api-security`), duplicate code (`yarn check:duplicates`), and unit tests (`yarn test`) for everything. Run it before saying a change is done.
 - `yarn typecheck` — app, API and TypeScript tools together. `tsc -p .` alone misses `api/` and `tsconfig.tools.json`.
 - `yarn lint:fix`, `yarn format` — fix what can be fixed automatically.
 - `yarn start` — UI with the API functions (needs `.env.local`); `yarn dev` — UI only.

@@ -47,6 +47,12 @@
           },
           {
             "type": "command",
+            "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/.codex/hooks/check-texts.sh\"'",
+            "timeout": 30,
+            "statusMessage": "yarn check:texts"
+          },
+          {
+            "type": "command",
             "command": "bash -c 'exec \"$(git rev-parse --show-toplevel)/.codex/hooks/news-reminder.sh\"'",
             "timeout": 10
           }

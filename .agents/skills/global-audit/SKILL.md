@@ -10,9 +10,8 @@ Run the phases in order — fast mechanical checks first, then logic probes, sec
 ## Phase 1. Baseline, build & bundle health
 
 ```bash
-yarn -s verify                                    # lint, CSS lint, prettier, tsc (src + api), steiger (FSD), knip, vitest
-yarn -s build && yarn -s perf:budget              # production bundle build and startup budget check
-npx tsx .agents/skills/audit-app/check-texts.ts   # all 7 interface languages + News entries
+yarn -s verify                                    # lint, CSS lint, prettier, tsc (src + api + tools), steiger (FSD), knip, check:texts (including unused keys), api-security, duplicates, vitest
+yarn -s perf:budget --write                       # production bundle build and startup budget check
 ```
 
 Check dependency hygiene (`CODE_STYLE.md`: every dependency needs a reason, exact pinned versions with no `^`/`~`) and bundle/CI/test parity:

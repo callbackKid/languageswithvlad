@@ -10,11 +10,11 @@ Work in this order: the cheap mechanical checks first, then the logic students m
 ## 1. Baseline (2 minutes)
 
 ```bash
-yarn -s verify                                   # lint, format, types: must pass
-npx tsx .agents/skills/audit-app/check-texts.ts  # every interface text and News entry, 7 languages
+yarn -s verify                                   # lint, format, types, FSD, knip, check:texts, security, duplicates, tests
+npx tsx .agents/skills/audit-app/check-texts.ts  # every interface text and News entry, 7 languages (also run by yarn verify)
 ```
 
-`check-texts.ts` reports placeholders and tags that differ from English, missing plural forms (Russian needs one/few/many), straight quotes and apostrophes, `...`, quotes of another language, double or stray spaces, texts left in English, News out of date order. Options: `--only <file>` (`--only news`). Known false positives are listed below; anything else is a finding.
+`check-texts.ts` reports unused translation keys (slice-scoped for private `i18n/` files and project-wide for shared/re-exported dictionaries), placeholders and tags that differ from English, missing plural forms (Russian needs one/few/many), straight quotes and apostrophes, `...`, quotes of another language, double or stray spaces, texts left in English, News out of date order. Options: `--only <file>` (`--only news`). Known false positives are listed below; anything else is a finding.
 
 Unused dependencies (CODE_STYLE: a dependency needs a reason):
 

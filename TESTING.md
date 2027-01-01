@@ -27,6 +27,7 @@ Run `yarn test` for the Vitest suite and `yarn -s test:watch` while working on i
 | Prettier (`.prettierrc.js`)                         | Formatting                                                                                                                                                                                                                                                          | `yarn format:check`, fixes: `yarn format`   |
 | Steiger (`steiger.config.js`)                       | The Feature-Sliced Design layer rules: which layer and slice may import which                                                                                                                                                                                       | `yarn fsd`                                  |
 | Knip (`knip.json`)                                  | Unused files, exports, types, and dependencies across `src/`, `api/`, and `build-tools/`                                                                                                                                                                            | `yarn knip`                                 |
+| Interface texts (`check-texts.ts`)                  | Missing or unused translation keys (slice-scoped and shared), placeholder/tag mismatches, missing plural forms, bad quotes/spaces, untranslated copy, and News ordering across all 7 languages                                                                      | `yarn check:texts`                          |
 | API guards (`build-tools/check-api-security.mjs`)   | Missing method, access, rate limit, teacher and error guards in the project’s API handler patterns                                                                                                                                                                  | `yarn check:api-security`                   |
 | Duplicate code (`build-tools/check-duplicates.mjs`) | Repeated blocks of at least 150 consecutive tokens within or across files under `src/` and `api/`                                                                                                                                                                   | `yarn check:duplicates`                     |
 | Unit tests (Vitest)                                 | Pure-logic unit tests (`*.test.ts` beside the code they test)                                                                                                                                                                                                       | `yarn test`, watch: `yarn test:watch`       |
@@ -40,9 +41,9 @@ The duplicate check compares parsed tokens in application and server code. It ig
 
 ### When they run without being asked
 
-- **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint, Stylelint with fixes, and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck`, `yarn fsd`, `yarn knip`, `yarn check:api-security`, `yarn check:duplicates` and `yarn test` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
+- **Before every commit**, the hook in `.husky/pre-commit` (installed by `yarn install`): ESLint, Stylelint with fixes, and Prettier on the staged files (`lint-staged` in `package.json`), then `yarn typecheck`, `yarn fsd`, `yarn knip`, `yarn check:texts`, `yarn check:api-security`, `yarn check:duplicates` and `yarn test` for the whole project. A commit that fails is refused. Never skip it with `--no-verify`.
 - **On save in VS Code** (`.vscode/settings.json`): Prettier formats the file and ESLint fixes what it can.
-- **In Antigravity and Codex sessions** (shared scripts in `.agents/hooks/`): ESLint, Stylelint and Prettier after every edit the agent makes (`format.sh`), `yarn typecheck` at the end of every turn (`typecheck.sh`).
+- **In Antigravity and Codex sessions** (shared scripts in `.agents/hooks/`): ESLint, Stylelint and Prettier after every edit the agent makes (`format.sh`), `yarn typecheck` (`typecheck.sh`) and `yarn check:texts` (`check-texts.sh`) at the end of every turn.
 
 ### Checks in a real browser
 
@@ -135,9 +136,9 @@ Logic without UI, as `CODE_STYLE.md` asks for it, in the `lib/` and `model/` seg
 - [ ] `requestOnce` (`src/shared/lib/once.ts`): two calls with the same key before the answer → one request; after an answer or an error → a new request.
 - [ ] `extractPages` (`src/shared/lib/pdf.ts`): a page range, more than 20 pages, a file that is too large.
 
-**Interface texts** (can run in Vitest alongside unit tests, similar to `.agents/skills/audit-app/check-texts.ts`):
+**Interface texts** (enforced automatically by `yarn check:texts` in `yarn verify`, `.husky/pre-commit`, CI, and agent Stop hooks):
 
-- [ ] Placeholder parity (`{n}`, `{word}`…), non-empty values, and no unused keys across all seven interface languages.
+- [x] Placeholder parity (`{n}`, `{word}`…), non-empty values, and no unused keys across all seven interface languages.
 
 ### 3. Component and hook tests
 
@@ -153,7 +154,7 @@ Vitest with React Testing Library (`@testing-library/react`, `@testing-library/u
 
 ### 4. End-to-end tests with Playwright
 
-- In Phonetics (`/phonetics`), verify the six-stage roadmap (30 lessons) displays the **Next step** card, stage progress bars, cross-links to Vocabulary and Verbs, and lazy-loads each `/phonetics/<slug>` lesson cleanly; passing two exercises (≥80%) marks a lesson mastered, increments **Lessons mastered** and **Words you can read**, advances **Next step**, and persists across reloads (while corrupted `phonetics-progress` values fall back safely).
+- In Phonetics (`/phonetics`), verify the six-stage roadmap (31 lessons, including `/phonetics/liaisons`) displays the **Next step** card, stage progress bars, cross-links to Vocabulary and Verbs, and lazy-loads each `/phonetics/<slug>` lesson cleanly; passing two exercises (≥80%) marks a lesson mastered, increments **Lessons mastered** and **Words you can read**, advances **Next step**, and persists across reloads (while corrupted `phonetics-progress` values fall back safely).
 - In Phonetics “L’alphabet français” (`/phonetics/alphabet`), verify all 26 letters A–Z play their French letter names individually and via “Listen to the whole alphabet” (normal and slow), the 6 vowels (`A, E, I, O, U, Y`) are highlighted, tricky pairs (`G/J`, `E/I`, `U/V`, `V/W`) play cleanly, and all three exercises (Listen and choose, Find the odd one out, Identify the pronunciation) grade and explain each letter accurately.
 - In Phonetics “A — [a]” (`/phonetics/a`), verify all 40 simple words highlight every `a` (both plain and with Colour-code sounds on), play audio cleanly, compare minimal pairs, and grade all three exercises with meanings revealed on correct answers.
 - In Phonetics Stage 5 nasal vowel lessons (`/phonetics/on`, `/phonetics/an-en`, `/phonetics/on-an`, `/phonetics/in-un`, `/phonetics/nasal-compare`, `/phonetics/oral-vs-nasal`, `/phonetics/nasal-vs-oral`) and the vowel / comparative lessons (`/phonetics/i`, `/phonetics/ou-u`, `/phonetics/i-y-u`, `/phonetics/e-open-close`, `/phonetics/eu`, `/phonetics/o-open-close`, `/phonetics/e-eu-o`, `/phonetics/e-instable`), verify every example and minimal pair colours cleanly with **Colour-code sounds** on, audio plays cleanly, and all three exercises reveal translated meanings on correct answers.
@@ -188,7 +189,7 @@ The whole app in a real browser. `driver.mjs` and `fixtures.mjs` already do most
 
 `.github/workflows/ci.yml` runs on every push to `main` and every pull request and runs the same `yarn verify` checks, including zero ESLint warnings, API guards and duplicate detection. CI also checks interface texts and startup and secondary bundle budgets.
 
-- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify`, `yarn check:texts`, and `yarn perf:budget`.
+- [x] `.github/workflows/ci.yml`: on `push` to `main` and pull requests, Node and `yarn install --frozen-lockfile`, then `yarn verify` (including `yarn check:texts`), and `yarn perf:budget --write`.
 - [x] Node 22 comes from `.nvmrc`. CI requires a clean production `yarn audit`, reports development advisories separately and fails on an incomplete audit. Knip ignores the Yarn built-in `audit` as a standalone binary. Dependabot checks npm and GitHub Actions weekly.
 - [x] Pull requests list manual review candidates with `check-rules.sh`. CI builds the app and runs the fixture-based Chrome and axe-core sweep at 390 px in both themes.
 - [ ] Later in the same workflow: the Playwright tests (install Chrome with `npx playwright install --with-deps chromium`).
