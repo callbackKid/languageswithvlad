@@ -1,10 +1,10 @@
-import { buildLesson, line } from './buildLesson';
+import { line } from './buildLesson';
+import { buildRichLesson } from './buildRichLesson';
 
-// Lesson 1 strict vocabulary (17 simple English words + 4 short names Sam, Ana, Tom, Mia):
-// hello, hi, good, morning, night, goodbye, bye, see, you, tomorrow, nice, to, meet, too, i, am, and.
-export default buildLesson(
-  'introductions',
-  line(
+// Pilot: four situated exchanges, with the original vocabulary bank retained.
+export default buildRichLesson({
+  id: 'introductions',
+  intro: line(
     'Start with simple English words: say hello, introduce yourself, say nice to meet you, and say goodbye.',
     'Начните с простых английских слов: поздоровайтесь, представьтесь, скажите «Приятно познакомиться» и попрощайтесь.',
     'Commencez avec des mots simples en anglais : saluez, présentez-vous, dites « Enchanté » et « Au revoir ».',
@@ -13,56 +13,20 @@ export default buildLesson(
     'Comece com palavras simples em inglês: cumprimente, apresente-se, diga «Muito prazer» e despeça-se.',
     'Inizia con parole semplici in inglese: saluta, presentati, di’ «Piacere» e «Arrivederci».'
   ),
-  [
+  grammarRules: [],
+  contrasts: [],
+  words: [
     {
-      title: 'Hello!',
+      word: 'Hello!',
       group: 'Hello',
-      term: line('Hello!', 'Здравствуйте!', 'Bonjour !', 'Hallo!', '¡Hola!', 'Olá!', 'Ciao!'),
       example: 'Hello! I am Sam.',
-      turns: [
-        line(
-          '[Hello]! I am Sam.',
-          'Привет! Я Сэм.',
-          'Bonjour ! Je suis Sam.',
-          'Hallo! Ich bin Sam.',
-          '¡Hola! Soy Sam.',
-          'Olá! Eu sou o Sam.',
-          'Ciao! Sono Sam.'
-        ),
-        line(
-          'Hello, Sam! I am Ana.',
-          'Привет, Сэм! Я Ана.',
-          'Bonjour, Sam ! Je suis Ana.',
-          'Hallo, Sam! Ich bin Ana.',
-          '¡Hola, Sam! Soy Ana.',
-          'Olá, Sam! Eu sou a Ana.',
-          'Ciao, Sam! Sono Ana.'
-        ),
-        line(
-          'Nice to meet you, Ana!',
-          'Приятно познакомиться, Ана!',
-          'Ravi de te rencontrer, Ana !',
-          'Freut mich, Ana!',
-          '¡Mucho gusto, Ana!',
-          'Muito prazer, Ana!',
-          'Piacere, Ana!'
-        ),
-        line(
-          'Nice to meet you, too, Sam!',
-          'Мне тоже приятно познакомиться, Сэм!',
-          'Ravie moi aussi, Sam !',
-          'Freut mich auch, Sam!',
-          '¡Igualmente, Sam!',
-          'Igualmente, Sam!',
-          'Piacere mio, Sam!'
-        ),
-      ],
-      alternatives: ['Goodbye', 'Night'],
+      meaning: line('Hello!', 'Здравствуйте!', 'Bonjour !', 'Hallo!', '¡Hola!', 'Olá!', 'Ciao!'),
     },
     {
-      title: 'Hi!',
+      word: 'Hi!',
       group: 'Hello',
-      term: line(
+      example: 'Hi! I am Tom.',
+      meaning: line(
         'Hi!',
         'Привет!',
         'Salut !',
@@ -71,51 +35,12 @@ export default buildLesson(
         'Olá! (informal)',
         'Ciao! (informale)'
       ),
-      example: 'Hi! I am Tom.',
-      turns: [
-        line(
-          '[Hi]! I am Tom.',
-          'Привет! Я Том.',
-          'Salut ! Je suis Tom.',
-          'Hi! Ich bin Tom.',
-          '¡Hola! Soy Tom.',
-          'Olá! Eu sou o Tom.',
-          'Ciao! Sono Tom.'
-        ),
-        line(
-          'Hi, Tom! I am Mia.',
-          'Привет, Том! Я Мия.',
-          'Salut, Tom ! Je suis Mia.',
-          'Hi, Tom! Ich bin Mia.',
-          '¡Hola, Tom! Soy Mia.',
-          'Olá, Tom! Eu sou a Mia.',
-          'Ciao, Tom! Sono Mia.'
-        ),
-        line(
-          'Nice to meet you, Mia!',
-          'Приятно познакомиться, Мия!',
-          'Ravi de te rencontrer, Mia !',
-          'Freut mich, Mia!',
-          '¡Mucho gusto, Mia!',
-          'Muito prazer, Mia!',
-          'Piacere, Mia!'
-        ),
-        line(
-          'Nice to meet you, too, Tom!',
-          'Мне тоже приятно познакомиться, Том!',
-          'Ravie moi aussi, Tom !',
-          'Freut mich auch, Tom!',
-          '¡Igualmente, Tom!',
-          'Igualmente, Tom!',
-          'Piacere mio, Tom!'
-        ),
-      ],
-      alternatives: ['Bye', 'Good'],
     },
     {
-      title: 'Good morning!',
+      word: 'Good morning!',
       group: 'Hello',
-      term: line(
+      example: 'Good morning! I am Ana.',
+      meaning: line(
         'Good morning!',
         'Доброе утро!',
         'Bonjour ! (matin)',
@@ -124,96 +49,18 @@ export default buildLesson(
         'Bom dia!',
         'Buongiorno!'
       ),
-      example: 'Good morning! I am Ana.',
-      turns: [
-        line(
-          'Good [morning]! I am Ana.',
-          'Доброе утро! Я Ана.',
-          'Bonjour ! Je suis Ana.',
-          'Guten Morgen! Ich bin Ana.',
-          '¡Buenos días! Soy Ana.',
-          'Bom dia! Eu sou a Ana.',
-          'Buongiorno! Sono Ana.'
-        ),
-        line(
-          'Good morning, Ana! I am Tom.',
-          'Доброе утро, Ана! Я Том.',
-          'Bonjour, Ana ! Je suis Tom.',
-          'Guten Morgen, Ana! Ich bin Tom.',
-          '¡Buenos días, Ana! Soy Tom.',
-          'Bom dia, Ana! Eu sou o Tom.',
-          'Buongiorno, Ana! Sono Tom.'
-        ),
-        line(
-          'Nice to meet you, Tom!',
-          'Приятно познакомиться, Том!',
-          'Ravie de te rencontrer, Tom !',
-          'Freut mich, Tom!',
-          '¡Mucho gusto, Tom!',
-          'Muito prazer, Tom!',
-          'Piacere, Tom!'
-        ),
-        line(
-          'Nice to meet you, too, Ana!',
-          'Мне тоже приятно познакомиться, Ана!',
-          'Ravi moi aussi, Ana !',
-          'Freut mich auch, Ana!',
-          '¡Igualmente, Ana!',
-          'Igualmente, Ana!',
-          'Piacere mio, Ana!'
-        ),
-      ],
-      alternatives: ['night', 'bye'],
     },
     {
-      title: 'I am…',
+      word: 'I am…',
       group: 'Hello',
-      term: line('I am…', 'Я…', 'Je suis…', 'Ich bin…', 'Soy…', 'Eu sou…', 'Sono…'),
       example: 'I am Sam.',
-      turns: [
-        line(
-          'Good morning! I [am] Sam, and you?',
-          'Доброе утро! Я Сэм, а ты?',
-          'Bonjour ! Je suis Sam, et toi ?',
-          'Guten Morgen! Ich bin Sam, und du?',
-          '¡Buenos días! Soy Sam, ¿y tú?',
-          'Bom dia! Eu sou o Sam, e tu?',
-          'Buongiorno! Sono Sam, e tu?'
-        ),
-        line(
-          'Good morning, Sam! I am Mia.',
-          'Доброе утро, Сэм! Я Мия.',
-          'Bonjour, Sam ! Je suis Mia.',
-          'Guten Morgen, Sam! Ich bin Mia.',
-          '¡Buenos días, Sam! Soy Mia.',
-          'Bom dia, Sam! Eu sou a Mia.',
-          'Buongiorno, Sam! Sono Mia.'
-        ),
-        line(
-          'Nice to meet you, Mia!',
-          'Приятно познакомиться, Мия!',
-          'Ravi de te rencontrer, Mia !',
-          'Freut mich, Mia!',
-          '¡Mucho gusto, Mia!',
-          'Muito prazer, Mia!',
-          'Piacere, Mia!'
-        ),
-        line(
-          'Nice to meet you, too!',
-          'Мне тоже приятно познакомиться!',
-          'Ravie moi aussi !',
-          'Freut mich auch!',
-          '¡Igualmente!',
-          'Igualmente!',
-          'Piacere mio!'
-        ),
-      ],
-      alternatives: ['see', 'meet'],
+      meaning: line('I am…', 'Я…', 'Je suis…', 'Ich bin…', 'Soy…', 'Eu sou…', 'Sono…'),
     },
     {
-      title: 'Nice to meet you.',
+      word: 'Nice to meet you.',
       group: 'Hello',
-      term: line(
+      example: 'Nice to meet you, Sam!',
+      meaning: line(
         'Nice to meet you.',
         'Приятно познакомиться.',
         'Enchanté.',
@@ -222,51 +69,12 @@ export default buildLesson(
         'Muito prazer.',
         'Piacere.'
       ),
-      example: 'Nice to meet you, Sam!',
-      turns: [
-        line(
-          'Hi! I am Mia, and you?',
-          'Привет! Я Мия, а ты?',
-          'Salut ! Je suis Mia, et toi ?',
-          'Hi! Ich bin Mia, und du?',
-          '¡Hola! Soy Mia, ¿y tú?',
-          'Olá! Eu sou a Mia, e tu?',
-          'Ciao! Sono Mia, e tu?'
-        ),
-        line(
-          'Hi, Mia! I am Sam.',
-          'Привет, Мия! Я Сэм.',
-          'Salut, Mia ! Je suis Sam.',
-          'Hi, Mia! Ich bin Sam.',
-          '¡Hola, Mia! Soy Sam.',
-          'Olá, Mia! Eu sou o Sam.',
-          'Ciao, Mia! Sono Sam.'
-        ),
-        line(
-          '[Nice] to meet you, Sam!',
-          'Приятно познакомиться, Сэм!',
-          'Ravie de te rencontrer, Sam !',
-          'Freut mich, Sam!',
-          '¡Mucho gusto, Sam!',
-          'Muito prazer, Sam!',
-          'Piacere, Sam!'
-        ),
-        line(
-          'Nice to meet you, too! See you tomorrow!',
-          'Мне тоже приятно познакомиться! Увидимся завтра!',
-          'Ravi moi aussi ! À demain !',
-          'Freut mich auch! Bis morgen!',
-          '¡Igualmente! ¡Hasta mañana!',
-          'Igualmente! Até amanhã!',
-          'Piacere mio! A domani!'
-        ),
-      ],
-      alternatives: ['Good', 'Bye'],
     },
     {
-      title: 'See you!',
+      word: 'See you!',
       group: 'Goodbye',
-      term: line(
+      example: 'See you, Ana!',
+      meaning: line(
         'See you!',
         'Увидимся!',
         'À plus !',
@@ -275,51 +83,12 @@ export default buildLesson(
         'Até logo!',
         'Ci vediamo!'
       ),
-      example: 'See you, Ana!',
-      turns: [
-        line(
-          'Hi, Ana! Nice to see you!',
-          'Привет, Ана! Рад тебя видеть!',
-          'Salut, Ana ! Content de te voir !',
-          'Hi, Ana! Schön, dich zu sehen!',
-          '¡Hola, Ana! ¡Qué alegría verte!',
-          'Olá, Ana! Que bom ver-te!',
-          'Ciao, Ana! Che piacere vederti!'
-        ),
-        line(
-          'Hello, Sam! Nice to see you, too!',
-          'Привет, Сэм! Я тоже рада тебя видеть!',
-          'Bonjour, Sam ! Moi aussi, contente de te voir !',
-          'Hallo, Sam! Freut mich auch, dich zu sehen!',
-          '¡Hola, Sam! ¡Igualmente!',
-          'Olá, Sam! Igualmente!',
-          'Ciao, Sam! Anche per me!'
-        ),
-        line(
-          'Goodbye, Ana! [See] you!',
-          'До свидания, Ана! Увидимся!',
-          'Au revoir, Ana ! À plus !',
-          'Auf Wiedersehen, Ana! Bis dann!',
-          '¡Adiós, Ana! ¡Nos vemos!',
-          'Adeus, Ana! Até logo!',
-          'Arrivederci, Ana! Ci vediamo!'
-        ),
-        line(
-          'See you, Sam! Bye!',
-          'Увидимся, Сэм! Пока!',
-          'À plus, Sam ! Salut !',
-          'Bis dann, Sam! Tschüss!',
-          '¡Nos vemos, Sam! ¡Chao!',
-          'Até logo, Sam! Tchau!',
-          'Ci vediamo, Sam! Ciao!'
-        ),
-      ],
-      alternatives: ['Meet', 'Good'],
     },
     {
-      title: 'See you tomorrow!',
+      word: 'See you tomorrow!',
       group: 'Goodbye',
-      term: line(
+      example: 'See you tomorrow, Tom!',
+      meaning: line(
         'See you tomorrow!',
         'Увидимся завтра!',
         'À demain !',
@@ -328,51 +97,12 @@ export default buildLesson(
         'Até amanhã!',
         'A domani!'
       ),
-      example: 'See you tomorrow, Tom!',
-      turns: [
-        line(
-          'Hello, Tom! Nice to see you!',
-          'Привет, Том! Рада тебя видеть!',
-          'Bonjour, Tom ! Contente de te voir !',
-          'Hallo, Tom! Schön, dich zu sehen!',
-          '¡Hola, Tom! ¡Qué alegría verte!',
-          'Olá, Tom! Que bom ver-te!',
-          'Ciao, Tom! Che piacere vederti!'
-        ),
-        line(
-          'Hi, Ana! Nice to see you, too!',
-          'Привет, Ана! Я тоже рад тебя видеть!',
-          'Salut, Ana ! Moi aussi, content de te voir !',
-          'Hi, Ana! Freut mich auch, dich zu sehen!',
-          '¡Hola, Ana! ¡Igualmente!',
-          'Olá, Ana! Igualmente!',
-          'Ciao, Ana! Anche per me!'
-        ),
-        line(
-          'Goodbye, Tom! See you [tomorrow]!',
-          'До свидания, Том! Увидимся завтра!',
-          'Au revoir, Tom ! À demain !',
-          'Auf Wiedersehen, Tom! Bis morgen!',
-          '¡Adiós, Tom! ¡Hasta mañana!',
-          'Adeus, Tom! Até amanhã!',
-          'Arrivederci, Tom! A domani!'
-        ),
-        line(
-          'See you tomorrow, Ana! Bye!',
-          'Увидимся завтра, Ана! Пока!',
-          'À demain, Ana ! Salut !',
-          'Bis morgen, Ana! Tschüss!',
-          '¡Hasta mañana, Ana! ¡Chao!',
-          'Até amanhã, Ana! Tchau!',
-          'A domani, Ana! Ciao!'
-        ),
-      ],
-      alternatives: ['morning', 'night'],
     },
     {
-      title: 'Good night!',
+      word: 'Good night!',
       group: 'Goodbye',
-      term: line(
+      example: 'Good night, Tom!',
+      meaning: line(
         'Good night!',
         'Спокойной ночи!',
         'Bonne nuit !',
@@ -381,51 +111,12 @@ export default buildLesson(
         'Boa noite!',
         'Buonanotte!'
       ),
-      example: 'Good night, Tom!',
-      turns: [
-        line(
-          'Good [night], Tom!',
-          'Спокойной ночи, Том!',
-          'Bonne nuit, Tom !',
-          'Gute Nacht, Tom!',
-          '¡Buenas noches, Tom!',
-          'Boa noite, Tom!',
-          'Buonanotte, Tom!'
-        ),
-        line(
-          'Good night, Mia!',
-          'Спокойной ночи, Мия!',
-          'Bonne nuit, Mia !',
-          'Gute Nacht, Mia!',
-          '¡Buenas noches, Mia!',
-          'Boa noite, Mia!',
-          'Buonanotte, Mia!'
-        ),
-        line(
-          'See you tomorrow!',
-          'Увидимся завтра!',
-          'À demain !',
-          'Bis morgen!',
-          '¡Hasta mañana!',
-          'Até amanhã!',
-          'A domani!'
-        ),
-        line(
-          'See you tomorrow, Mia! Bye!',
-          'Увидимся завтра, Мия! Пока!',
-          'À demain, Mia ! Salut !',
-          'Bis morgen, Mia! Tschüss!',
-          '¡Hasta mañana, Mia! ¡Chao!',
-          'Até amanhã, Mia! Tchau!',
-          'A domani, Mia! Ciao!'
-        ),
-      ],
-      alternatives: ['morning', 'hello'],
     },
     {
-      title: 'Goodbye!',
+      word: 'Goodbye!',
       group: 'Goodbye',
-      term: line(
+      example: 'Goodbye, Ana!',
+      meaning: line(
         'Goodbye!',
         'До свидания!',
         'Au revoir !',
@@ -434,51 +125,12 @@ export default buildLesson(
         'Adeus!',
         'Arrivederci!'
       ),
-      example: 'Goodbye, Ana!',
-      turns: [
-        line(
-          '[Goodbye], Ana! Good night!',
-          'До свидания, Ана! Спокойной ночи!',
-          'Au revoir, Ana ! Bonne nuit !',
-          'Auf Wiedersehen, Ana! Gute Nacht!',
-          '¡Adiós, Ana! ¡Buenas noches!',
-          'Adeus, Ana! Boa noite!',
-          'Arrivederci, Ana! Buonanotte!'
-        ),
-        line(
-          'Good night, Sam! See you tomorrow!',
-          'Спокойной ночи, Сэм! Увидимся завтра!',
-          'Bonne nuit, Sam ! À demain !',
-          'Gute Nacht, Sam! Bis morgen!',
-          '¡Buenas noches, Sam! ¡Hasta mañana!',
-          'Boa noite, Sam! Até amanhã!',
-          'Buonanotte, Sam! A domani!'
-        ),
-        line(
-          'See you tomorrow, Ana!',
-          'Увидимся завтра, Ана!',
-          'À demain, Ana !',
-          'Bis morgen, Ana!',
-          '¡Hasta mañana, Ana!',
-          'Até amanhã, Ana!',
-          'A domani, Ana!'
-        ),
-        line(
-          'Bye, Sam!',
-          'Пока, Сэм!',
-          'Salut, Sam !',
-          'Tschüss, Sam!',
-          '¡Chao, Sam!',
-          'Tchau, Sam!',
-          'Ciao, Sam!'
-        ),
-      ],
-      alternatives: ['Hello', 'Good'],
     },
     {
-      title: 'Bye!',
+      word: 'Bye!',
       group: 'Goodbye',
-      term: line(
+      example: 'Bye! See you tomorrow!',
+      meaning: line(
         'Bye!',
         'Пока!',
         'Salut ! (au revoir)',
@@ -487,46 +139,322 @@ export default buildLesson(
         'Tchau!',
         'Ciao! (arrivederci)'
       ),
-      example: 'Bye! See you tomorrow!',
+    },
+  ],
+  phrases: [
+    { title: 'Hello!', phrases: ['Hi!', 'Good morning!', 'I am Sam.', 'Nice to meet you.'] },
+    {
+      title: 'At reception',
+      phrases: ['What’s your name?', 'I’m Sam.', 'Yes, Sam.', 'Nice to meet you, too.'],
+    },
+    { title: 'Goodbye!', phrases: ['See you!', 'See you tomorrow!', 'Good night!', 'Bye!'] },
+  ],
+  dialogues: [
+    {
+      title: 'First English class',
+      context: line(
+        'Two students meet before their first lesson.',
+        'Два ученика знакомятся перед первым уроком.',
+        'Deux élèves se rencontrent avant leur premier cours.',
+        'Zwei Lernende treffen sich vor ihrer ersten Stunde.',
+        'Dos estudiantes se conocen antes de la primera clase.',
+        'Dois alunos conhecem-se antes da primeira aula.',
+        'Due studenti si incontrano prima della prima lezione.'
+      ),
+      task: line(
+        'Introduce yourself to a new classmate.',
+        'Представьтесь новому однокурснику.',
+        'Présentez-vous à un nouveau camarade de classe.',
+        'Stell dich einem neuen Mitschüler vor.',
+        'Preséntate a un nuevo compañero de clase.',
+        'Apresenta-te a um novo colega de turma.',
+        'Presentati a un nuovo compagno di corso.'
+      ),
+      distractors: ['Good night', 'Goodbye'],
       turns: [
         line(
-          'Good morning, Sam! Nice to see you!',
-          'Доброе утро, Сэм! Рад тебя видеть!',
-          'Bonjour, Sam ! Content de te voir !',
-          'Guten Morgen, Sam! Schön, dich zu sehen!',
-          '¡Buenos días, Sam! ¡Qué alegría verte!',
-          'Bom dia, Sam! Que bom ver-te!',
-          'Buongiorno, Sam! Che piacere vederti!'
+          '[Good morning]! I’m Ana.',
+          'Доброе утро! Я Ана.',
+          'Bonjour ! Je suis Ana.',
+          'Guten Morgen! Ich bin Ana.',
+          '¡Buenos días! Soy Ana.',
+          'Bom dia! Sou a Ana.',
+          'Buongiorno! Sono Ana.'
         ),
         line(
-          'Good morning, Tom! Nice to see you, too!',
-          'Доброе утро, Том! Я тоже рад тебя видеть!',
-          'Bonjour, Tom ! Moi aussi, content de te voir !',
-          'Guten Morgen, Tom! Freut mich auch, dich zu sehen!',
-          '¡Buenos días, Tom! ¡Igualmente!',
-          'Bom dia, Tom! Igualmente!',
-          'Buongiorno, Tom! Anche per me!'
+          'Hello, Ana! I’m Tom.',
+          'Привет, Ана! Я Том.',
+          'Bonjour, Ana ! Je suis Tom.',
+          'Hallo, Ana! Ich bin Tom.',
+          '¡Hola, Ana! Soy Tom.',
+          'Olá, Ana! Sou o Tom.',
+          'Ciao, Ana! Sono Tom.'
         ),
         line(
-          '[Bye], Sam! See you tomorrow!',
-          'Пока, Сэм! Увидимся завтра!',
-          'Salut, Sam ! À demain !',
-          'Tschüss, Sam! Bis morgen!',
-          '¡Chao, Sam! ¡Hasta mañana!',
-          'Tchau, Sam! Até amanhã!',
-          'Ciao, Sam! A domani!'
+          'Nice to meet you, Tom.',
+          'Приятно познакомиться, Том.',
+          'Enchantée, Tom.',
+          'Freut mich, Tom.',
+          'Mucho gusto, Tom.',
+          'Muito prazer, Tom.',
+          'Piacere, Tom.'
         ),
         line(
-          'Bye, Tom! See you!',
-          'Пока, Том! Увидимся!',
-          'Salut, Tom ! À plus !',
-          'Tschüss, Tom! Bis dann!',
-          '¡Chao, Tom! ¡Nos vemos!',
-          'Tchau, Tom! Até logo!',
-          'Ciao, Tom! Ci vediamo!'
+          'Nice to meet you, too!',
+          'Мне тоже приятно познакомиться!',
+          'Enchanté, moi aussi !',
+          'Freut mich auch!',
+          '¡Igualmente!',
+          'Igualmente!',
+          'Piacere mio!'
         ),
       ],
-      alternatives: ['Hello', 'Morning'],
     },
-  ]
-);
+    {
+      title: 'At reception',
+      context: line(
+        'A receptionist asks a visitor for their name.',
+        'Администратор спрашивает имя посетителя.',
+        'La réceptionniste demande le nom d’un visiteur.',
+        'Die Rezeptionistin fragt einen Besucher nach seinem Namen.',
+        'La recepcionista pregunta el nombre a un visitante.',
+        'A rececionista pergunta o nome a um visitante.',
+        'La receptionist chiede a un visitatore il suo nome.'
+      ),
+      task: line(
+        'Give your own name and confirm it when asked.',
+        'Назовите своё имя и подтвердите его, когда вас переспросили.',
+        'Donnez votre nom et confirmez-le si on vous le redemande.',
+        'Sag deinen Namen und bestätige ihn bei einer Rückfrage.',
+        'Di tu nombre y confírmalo si te lo vuelven a preguntar.',
+        'Diz o teu nome e confirma-o se te perguntarem novamente.',
+        'Di’ il tuo nome e confermalo se te lo richiedono.'
+      ),
+      distractors: ['tomorrow', 'night'],
+      turns: [
+        line(
+          'Hello! What’s your [name]?',
+          'Здравствуйте! Как вас зовут?',
+          'Bonjour ! Comment vous appelez-vous ?',
+          'Hallo! Wie heißen Sie?',
+          '¡Hola! ¿Cómo se llama?',
+          'Olá! Como se chama?',
+          'Buongiorno! Come si chiama?'
+        ),
+        line(
+          'I’m Sam.',
+          'Я Сэм.',
+          'Je suis Sam.',
+          'Ich bin Sam.',
+          'Soy Sam.',
+          'Sou o Sam.',
+          'Sono Sam.'
+        ),
+        line('Sam?', 'Сэм?', 'Sam ?', 'Sam?', '¿Sam?', 'Sam?', 'Sam?'),
+        line('Yes, Sam.', 'Да, Сэм.', 'Oui, Sam.', 'Ja, Sam.', 'Sí, Sam.', 'Sim, Sam.', 'Sì, Sam.'),
+        line(
+          'Nice to meet you, Sam.',
+          'Приятно познакомиться, Сэм.',
+          'Enchantée, Sam.',
+          'Freut mich, Sam.',
+          'Mucho gusto, Sam.',
+          'Muito prazer, Sam.',
+          'Piacere, Sam.'
+        ),
+        line(
+          'Nice to meet you, too.',
+          'Мне тоже приятно познакомиться.',
+          'Enchanté, moi aussi.',
+          'Freut mich auch.',
+          'Igualmente.',
+          'Igualmente.',
+          'Piacere mio.'
+        ),
+      ],
+    },
+    {
+      title: 'Leaving class',
+      context: line(
+        'Two classmates say goodbye after their lesson.',
+        'Два однокурсника прощаются после урока.',
+        'Deux camarades se disent au revoir après le cours.',
+        'Zwei Mitschüler verabschieden sich nach der Stunde.',
+        'Dos compañeros se despiden después de clase.',
+        'Dois colegas despedem-se depois da aula.',
+        'Due compagni si salutano dopo la lezione.'
+      ),
+      task: line(
+        'Say goodbye and agree to see your partner tomorrow.',
+        'Попрощайтесь и договоритесь увидеться завтра.',
+        'Dites au revoir et convenez de vous revoir demain.',
+        'Verabschiede dich und verabrede dich für morgen.',
+        'Despídete y queda con tu compañero para mañana.',
+        'Despede-te e combina ver o teu colega amanhã.',
+        'Saluta il tuo compagno e accordati per rivederlo domani.'
+      ),
+      distractors: ['morning', 'meet'],
+      turns: [
+        line(
+          'Goodbye, Mia!',
+          'До свидания, Мия!',
+          'Au revoir, Mia !',
+          'Auf Wiedersehen, Mia!',
+          '¡Adiós, Mia!',
+          'Adeus, Mia!',
+          'Arrivederci, Mia!'
+        ),
+        line(
+          'Bye, Ana! See you [tomorrow]?',
+          'Пока, Ана! До завтра?',
+          'Salut, Ana ! À demain ?',
+          'Tschüss, Ana! Bis morgen?',
+          '¡Chao, Ana! ¿Hasta mañana?',
+          'Tchau, Ana! Até amanhã?',
+          'Ciao, Ana! A domani?'
+        ),
+        line(
+          'Yes, see you tomorrow!',
+          'Да, до завтра!',
+          'Oui, à demain !',
+          'Ja, bis morgen!',
+          '¡Sí, hasta mañana!',
+          'Sim, até amanhã!',
+          'Sì, a domani!'
+        ),
+        line(
+          'See you!',
+          'Увидимся!',
+          'À bientôt !',
+          'Bis dann!',
+          '¡Nos vemos!',
+          'Até logo!',
+          'Ci vediamo!'
+        ),
+      ],
+    },
+    {
+      title: 'Before bed',
+      context: line(
+        'Two friends are ending a conversation late in the evening.',
+        'Двое друзей заканчивают разговор поздно вечером.',
+        'Deux amis terminent une conversation tard le soir.',
+        'Zwei Freunde beenden spätabends ein Gespräch.',
+        'Dos amigos terminan una conversación a última hora de la noche.',
+        'Dois amigos terminam uma conversa ao fim da noite.',
+        'Due amici concludono una conversazione a tarda sera.'
+      ),
+      task: line(
+        'Say good night and tell your partner when you will see them.',
+        'Пожелайте спокойной ночи и скажите, когда увидитесь.',
+        'Souhaitez bonne nuit et dites quand vous vous reverrez.',
+        'Wünsche gute Nacht und sage, wann ihr euch wiederseht.',
+        'Da las buenas noches y di cuándo volveréis a veros.',
+        'Deseja boa noite e diz quando se voltam a ver.',
+        'Augura la buonanotte e di’ quando vi rivedrete.'
+      ),
+      distractors: ['morning', 'meet'],
+      turns: [
+        line(
+          'See you tomorrow, Tom.',
+          'До завтра, Том.',
+          'À demain, Tom.',
+          'Bis morgen, Tom.',
+          'Hasta mañana, Tom.',
+          'Até amanhã, Tom.',
+          'A domani, Tom.'
+        ),
+        line(
+          'Yes, see you [tomorrow], Mia.',
+          'Да, до завтра, Мия.',
+          'Oui, à demain, Mia.',
+          'Ja, bis morgen, Mia.',
+          'Sí, hasta mañana, Mia.',
+          'Sim, até amanhã, Mia.',
+          'Sì, a domani, Mia.'
+        ),
+        line(
+          'Good [night]!',
+          'Спокойной ночи!',
+          'Bonne nuit !',
+          'Gute Nacht!',
+          '¡Buenas noches!',
+          'Boa noite!',
+          'Buonanotte!'
+        ),
+        line(
+          'Good night!',
+          'Спокойной ночи!',
+          'Bonne nuit !',
+          'Gute Nacht!',
+          '¡Buenas noches!',
+          'Boa noite!',
+          'Buonanotte!'
+        ),
+      ],
+    },
+  ],
+  choiceExercise: [
+    {
+      prompt: '“Nice to meet you.”',
+      options: ['Good night.', 'Nice to meet you, too.', 'See you tomorrow.'],
+      answerIndex: 1,
+      completed: 'Nice to meet you, too.',
+      explanation: line(
+        'Reply to a first introduction with “Nice to meet you, too.”',
+        'При знакомстве ответьте: «Nice to meet you, too.»',
+        'Lors d’une première rencontre, répondez : « Nice to meet you, too. »',
+        'Antworte beim Kennenlernen: „Nice to meet you, too.“',
+        'Al conocer a alguien, responde: «Nice to meet you, too.»',
+        'Ao conhecer alguém, responde: «Nice to meet you, too.»',
+        'Quando conosci qualcuno, rispondi: «Nice to meet you, too.»'
+      ),
+    },
+    {
+      prompt: '“What’s your name?”',
+      options: ['I’m Mia.', 'Good night.', 'See you.'],
+      answerIndex: 0,
+      completed: 'I’m Mia.',
+      explanation: line(
+        'Use “I’m” followed by your name.',
+        'Назовите своё имя после «I’m».',
+        'Utilisez « I’m » suivi de votre prénom.',
+        'Nenne nach „I’m“ deinen Namen.',
+        'Usa «I’m» seguido de tu nombre.',
+        'Usa «I’m» seguido do teu nome.',
+        'Usa «I’m» seguito dal tuo nome.'
+      ),
+    },
+    {
+      prompt: '“Good night!”',
+      options: ['Good morning!', 'Nice to meet you!', 'Good night!'],
+      answerIndex: 2,
+      completed: 'Good night!',
+      explanation: line(
+        'Say “Good night” when someone is going to bed.',
+        'Когда кто-то идёт спать, скажите «Good night».',
+        'Dites « Good night » quand quelqu’un va se coucher.',
+        'Sage „Good night“, wenn jemand schlafen geht.',
+        'Di «Good night» cuando alguien se va a dormir.',
+        'Diz «Good night» quando alguém vai dormir.',
+        'Di’ «Good night» quando qualcuno va a dormire.'
+      ),
+    },
+    {
+      prompt: '“See you tomorrow!”',
+      options: ['I’m Ana.', 'See you tomorrow!', 'Good morning, Sam.'],
+      answerIndex: 1,
+      completed: 'See you tomorrow!',
+      explanation: line(
+        'You can return the same farewell.',
+        'Можно ответить тем же прощанием.',
+        'Vous pouvez répondre par la même formule d’au revoir.',
+        'Du kannst dich mit derselben Grußformel verabschieden.',
+        'Puedes responder con la misma despedida.',
+        'Podes responder com a mesma despedida.',
+        'Puoi rispondere con lo stesso saluto.'
+      ),
+    },
+  ],
+  sentenceExercise: [],
+  spotFixExercise: [],
+});

@@ -25,6 +25,7 @@ import grammarStyles from './EnglishGrammar.module.css';
 import EnglishGrammarSections from './EnglishGrammarSections';
 import EverydayExerciseRunner, { type EverydayExerciseMode } from './EverydayExerciseRunner';
 import styles from './EverydayFrench.module.css';
+import LessonDialogues from './LessonDialogues';
 import WordCard from './WordCard';
 
 type EverydayLessonViewProps = {
@@ -317,26 +318,12 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
             <h3 id={dialoguesId} lang={lesson.dialoguesTitle ? language : undefined}>
               {lesson.dialoguesTitle ?? t('dialoguesHeading')}
             </h3>
-            <div className={styles.dialogues} lang={language}>
-              {lesson.dialogues.map(({ title: dialogueTitle, turns }, index) => (
-                <details className={styles.dialogue} key={dialogueTitle} open={index === 0}>
-                  <summary>{dialogueTitle}</summary>
-                  <dl>
-                    {turns.map(({ who, text }, turnIndex) => (
-                      <div className={styles.turn} key={`${turnIndex}-${text}`}>
-                        <dt>{who}</dt>
-                        <dd className={styles['turn-line']}>
-                          <span>
-                            <SoundText text={text} enabled={showColours} />
-                          </span>
-                          <Speak text={text} language={language} />
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </details>
-              ))}
-            </div>
+            <LessonDialogues
+              dialogues={lesson.dialogues}
+              language={language}
+              translationLanguage={translationLanguage}
+              showColours={showColours}
+            />
           </section>
         </article>
       )}
