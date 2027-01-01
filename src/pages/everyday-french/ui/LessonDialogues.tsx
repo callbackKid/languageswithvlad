@@ -8,7 +8,7 @@ import { frenchLibraryText } from '../i18n/frenchLibrary';
 import type { EverydayDialogue } from '../model/types';
 import DialogueTranscript from './DialogueTranscript';
 import styles from './EverydayFrench.module.css';
-import FrenchModelDialogue from './FrenchModelDialogue';
+import ModelDialogue from './ModelDialogue';
 
 type LessonDialoguesProps = {
   dialogues: readonly EverydayDialogue[];
@@ -75,9 +75,10 @@ const LessonDialogues: FC<LessonDialoguesProps> = ({
               {dialogue.context[translationLanguage]}
             </p>
           )}
-          {language === 'fr' && dialogue.level ? (
-            <FrenchModelDialogue
+          {language === 'en' || dialogue.level ? (
+            <ModelDialogue
               dialogue={dialogue}
+              language={language}
               translationLanguage={translationLanguage}
               showColours={showColours}
             />

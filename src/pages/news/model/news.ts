@@ -52,6 +52,19 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'new',
+        languages: ['en'],
+        text: {
+          en: 'Every English lesson now has audio-first comprehension, dictation and interactive conversations with different possible replies. Reveal the transcript and translations after listening, or practise reading without audio.',
+          ru: 'В каждом уроке английского появились аудирование, диктант и интерактивные диалоги с разными вариантами развития. После прослушивания можно открыть текст и переводы или тренировать чтение без аудио.',
+          fr: 'Chaque leçon d’anglais propose maintenant une compréhension orale, une dictée et des conversations interactives à plusieurs parcours. Affichez la transcription et les traductions après l’écoute ou entraînez-vous à lire sans audio.',
+          de: 'Jede Englischlektion enthält jetzt Hörverstehen, Diktat und interaktive Gespräche mit verschiedenen Antwortpfaden. Zeige nach dem Hören Transkript und Übersetzungen an oder übe das Lesen ohne Audio.',
+          es: 'Cada lección de inglés incluye ahora comprensión auditiva, dictado y conversaciones interactivas con diferentes respuestas posibles. Muestra la transcripción y las traducciones después de escuchar o practica la lectura sin audio.',
+          pt: 'Cada lição de inglês inclui agora compreensão oral, ditado e conversas interativas com diferentes respostas possíveis. Mostra a transcrição e as traduções depois de ouvir ou pratica a leitura sem áudio.',
+          it: 'Ogni lezione d’inglese include ora comprensione orale, dettato e conversazioni interattive con diverse risposte possibili. Mostra la trascrizione e le traduzioni dopo l’ascolto oppure esercitati a leggere senza audio.',
+        },
+      },
+      {
+        kind: 'new',
         languages: ['fr'],
         text: {
           en: 'A separate Préparation B1 section opens from French Vocabulary with reading, listening, guided and independent speaking, and writing practice.',
@@ -94,6 +107,19 @@ export const NEWS: NewsDay[] = [
   {
     date: '2027-01-01',
     items: [
+      {
+        kind: 'better',
+        languages: ['en'],
+        text: {
+          en: 'All 14 English lessons now contain shorter, realistic conversations, everyday role-play tasks and natural-reply exercises, with the original vocabulary preserved.',
+          ru: 'Во всех 14 уроках английского теперь есть короткие реалистичные диалоги, бытовые ролевые задания и упражнения на естественные ответы. Исходная лексика сохранена.',
+          fr: 'Les 14 leçons d’anglais proposent maintenant des dialogues courts et réalistes, des jeux de rôle du quotidien et des exercices de réponses naturelles, tout en conservant le vocabulaire initial.',
+          de: 'Alle 14 Englischlektionen enthalten jetzt kurze, realistische Gespräche, alltägliche Rollenspiele und Übungen zu natürlichen Antworten. Der ursprüngliche Wortschatz bleibt erhalten.',
+          es: 'Las 14 lecciones de inglés incluyen ahora diálogos breves y realistas, juegos de rol cotidianos y ejercicios de respuestas naturales, conservando el vocabulario original.',
+          pt: 'As 14 lições de inglês incluem agora diálogos curtos e realistas, atividades de representação de papéis do quotidiano e exercícios de respostas naturais, mantendo o vocabulário original.',
+          it: 'Tutte le 14 lezioni d’inglese includono ora dialoghi brevi e realistici, attività di ruolo quotidiane ed esercizi sulle risposte naturali, mantenendo il lessico originale.',
+        },
+      },
       {
         kind: 'better',
         languages: ['en'],

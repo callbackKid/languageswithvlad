@@ -38,6 +38,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
 
   const language = lesson.language ?? 'fr';
   const isEnglish = language === 'en';
+  const isFrenchPilot = !isEnglish && Boolean(lesson.conversationPractice);
 
   const showColours = useSoundColours() && language === 'fr';
 
@@ -152,7 +153,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
             )}
           </header>
 
-          {!lesson.conversationPractice && exerciseCards}
+          {!isFrenchPilot && exerciseCards}
 
           {isEnglish && (
             <EnglishGrammarSections
@@ -256,7 +257,7 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
               showColours={showColours}
             />
           </section>
-          {lesson.conversationPractice && exerciseCards}
+          {isFrenchPilot && exerciseCards}
         </article>
       )}
       <div className={styles['notes-aside']}>

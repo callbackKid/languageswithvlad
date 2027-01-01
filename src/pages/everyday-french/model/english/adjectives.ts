@@ -16,7 +16,6 @@ export default buildLesson(
   ),
   [
     {
-      title: 'A big bag',
       term: line(
         'a big bag',
         'большая сумка',
@@ -28,48 +27,8 @@ export default buildLesson(
       ),
       example: 'I have a big bag.',
       picture: 'big',
-      turns: [
-        line(
-          'Is your bag small, Sam?',
-          'Твоя сумка маленькая, Сэм?',
-          'Ton sac est-il petit, Sam ?',
-          'Ist deine Tasche klein, Sam?',
-          '¿Tu bolsa es pequeña, Sam?',
-          'O teu saco é pequeno, Sam?',
-          'La tua borsa è piccola, Sam?'
-        ),
-        line(
-          'No, I have a [big] bag.',
-          'Нет, у меня большая сумка.',
-          'Non, j’ai un grand sac.',
-          'Nein, ich habe eine große Tasche.',
-          'No, tengo una bolsa grande.',
-          'Não, tenho um saco grande.',
-          'No, ho una borsa grande.'
-        ),
-        line(
-          'What is in your big bag?',
-          'Что в твоей большой сумке?',
-          'Qu’y a-t-il dans ton grand sac ?',
-          'Was ist in deiner großen Tasche?',
-          '¿Qué hay en tu bolsa grande?',
-          'O que está no teu saco grande?',
-          'Cosa c’è nella tua borsa grande?'
-        ),
-        line(
-          'My green book and my yellow pencil.',
-          'Моя зелёная книга и мой жёлтый карандаш.',
-          'Mon livre vert et mon crayon jaune.',
-          'Mein grünes Buch und mein gelber Bleistift.',
-          'Mi libro verde y mi lápiz amarillo.',
-          'O meu livro verde e o meu lápis amarelo.',
-          'Il mio libro verde e la mia matita gialla.'
-        ),
-      ],
-      alternatives: ['small', 'short'],
     },
     {
-      title: 'A black book',
       term: line(
         'a black book',
         'чёрная книга',
@@ -81,48 +40,8 @@ export default buildLesson(
       ),
       example: 'She has a black book.',
       picture: 'black',
-      turns: [
-        line(
-          'Do you have a [black] book, Ana?',
-          'У тебя есть чёрная книга, Ана?',
-          'As-tu un livre noir, Ana ?',
-          'Hast du ein schwarzes Buch, Ana?',
-          '¿Tienes un libro negro, Ana?',
-          'Tens um livro preto, Ana?',
-          'Hai un libro nero, Ana?'
-        ),
-        line(
-          'Yes, my black book is here.',
-          'Да, моя чёрная книга здесь.',
-          'Oui, mon livre noir est ici.',
-          'Ja, mein schwarzes Buch ist hier.',
-          'Sí, mi libro negro está aquí.',
-          'Sim, o meu livro preto está aqui.',
-          'Sì, il mio libro nero è qui.'
-        ),
-        line(
-          'Is it a new book?',
-          'Это новая книга?',
-          'Est-ce un nouveau livre ?',
-          'Ist es ein neues Buch?',
-          '¿Es un libro nuevo?',
-          'É um livro novo?',
-          'È un libro nuovo?'
-        ),
-        line(
-          'Yes, it is new and good!',
-          'Да, она новая и хорошая!',
-          'Oui, il est neuf et bien !',
-          'Ja, es ist neu und gut!',
-          '¡Sí, es nuevo y bueno!',
-          'Sim, é novo e bom!',
-          'Sì, è nuovo e bello!'
-        ),
-      ],
-      alternatives: ['white', 'yellow'],
     },
     {
-      title: 'Cheap boots',
       term: line(
         'cheap boots',
         'недорогие ботинки',
@@ -134,48 +53,8 @@ export default buildLesson(
       ),
       example: 'My white boots are cheap.',
       picture: 'cheap',
-      turns: [
-        line(
-          'Are your white boots expensive?',
-          'Твои белые ботинки дорогие?',
-          'Tes bottes blanches sont-elles chères ?',
-          'Sind deine weißen Stiefel teuer?',
-          '¿Tus botas blancas son caras?',
-          'As tuas botas brancas são caras?',
-          'I tuoi stivali bianchi sono cari?'
-        ),
-        line(
-          'No, they are [cheap] boots!',
-          'Нет, это недорогие ботинки!',
-          'Non, ce sont des bottes pas chères !',
-          'Nein, das sind günstige Stiefel!',
-          '¡No, son botas baratas!',
-          'Não, são botas baratas!',
-          'No, sono stivali economici!'
-        ),
-        line(
-          'They are nice and light.',
-          'Они красивые и лёгкие.',
-          'Elles sont jolies et légères.',
-          'Sie sind schön und leicht.',
-          'Son bonitas y ligeras.',
-          'São bonitas e leves.',
-          'Sono belli e leggeri.'
-        ),
-        line(
-          'Thanks, Ana!',
-          'Спасибо, Ана!',
-          'Merci, Ana !',
-          'Danke, Ana!',
-          '¡Gracias, Ana!',
-          'Obrigado, Ana!',
-          'Grazie, Ana!'
-        ),
-      ],
-      alternatives: ['expensive', 'dark'],
     },
     {
-      title: 'A dark city',
       term: line(
         'a dark city',
         'тёмный город',
@@ -187,48 +66,8 @@ export default buildLesson(
       ),
       example: 'At night, it is a dark city.',
       picture: 'dark',
-      turns: [
-        line(
-          'Where is your house?',
-          'Где твой дом?',
-          'Où est ta maison ?',
-          'Wo ist dein Haus?',
-          '¿Dónde está tu casa?',
-          'Onde fica a tua casa?',
-          'Dov’è casa tua?'
-        ),
-        line(
-          'In a big, [dark] city.',
-          'В большом тёмном городе.',
-          'Dans une grande ville sombre.',
-          'In einer großen, dunklen Stadt.',
-          'En una ciudad grande y oscura.',
-          'Numa cidade grande e escura.',
-          'In una grande città buia.'
-        ),
-        line(
-          'Is it dark in the morning?',
-          'Утром там темно?',
-          'Fait-il sombre le matin ?',
-          'Ist es morgens dunkel?',
-          '¿Está oscuro por la mañana?',
-          'Está escuro de manhã?',
-          'È buio al mattino?'
-        ),
-        line(
-          'No, it is light in the morning!',
-          'Нет, утром там светло!',
-          'Non, il fait clair le matin !',
-          'Nein, morgens ist es hell!',
-          '¡No, por la mañana hay luz!',
-          'Não, de manhã está claro!',
-          'No, la mattina c’è luce!'
-        ),
-      ],
-      alternatives: ['light', 'cheap'],
     },
     {
-      title: 'A good day',
       term: line(
         'a good day',
         'хороший день',
@@ -240,48 +79,8 @@ export default buildLesson(
       ),
       example: 'It is a good day!',
       picture: 'good',
-      turns: [
-        line(
-          'Good morning, Sam! Is it a bad day?',
-          'Доброе утро, Сэм! Плохой день?',
-          'Bonjour, Sam ! C’est une mauvaise journée ?',
-          'Guten Morgen, Sam! Ist es ein schlechter Tag?',
-          '¡Buenos días, Sam! ¿Es un mal día?',
-          'Bom dia, Sam! É um mau dia?',
-          'Buongiorno, Sam! È una brutta giornata?'
-        ),
-        line(
-          'No, it is a [good] day!',
-          'Нет, это хороший день!',
-          'Non, c’est une bonne journée !',
-          'Nein, es ist ein guter Tag!',
-          '¡No, es un buen día!',
-          'Não, é um bom dia!',
-          'No, è una bella giornata!'
-        ),
-        line(
-          'Is your bag ready?',
-          'Твоя сумка собрана?',
-          'Ton sac est-il prêt ?',
-          'Ist deine Tasche fertig?',
-          '¿Tu bolsa está lista?',
-          'O teu saco está pronto?',
-          'La tua borsa è pronta?'
-        ),
-        line(
-          'Yes, I am ready!',
-          'Да, я готов!',
-          'Oui, je suis prêt !',
-          'Ja, ich bin bereit!',
-          '¡Sí, estoy listo!',
-          'Sim, estou pronto!',
-          'Sì, sono pronto!'
-        ),
-      ],
-      alternatives: ['bad', 'old'],
     },
     {
-      title: 'Grey glasses',
       term: line(
         'grey glasses',
         'серые очки',
@@ -293,48 +92,8 @@ export default buildLesson(
       ),
       example: 'He has grey glasses.',
       picture: 'grey',
-      turns: [
-        line(
-          'Where are my [grey] glasses?',
-          'Где мои серые очки?',
-          'Où sont mes lunettes grises ?',
-          'Wo ist meine graue Brille?',
-          '¿Dónde están mis gafas grises?',
-          'Onde estão os meus óculos cinzentos?',
-          'Dove sono i miei occhiali grigi?'
-        ),
-        line(
-          'Your grey glasses are here! Are they new?',
-          'Твои серые очки здесь! Они новые?',
-          'Tes lunettes grises sont ici ! Sont-elles neuves ?',
-          'Deine graue Brille ist hier! Ist sie neu?',
-          '¡Tus gafas grises están aquí! ¿Son nuevas?',
-          'Os teus óculos cinzentos estão aqui! São novos?',
-          'I tuoi occhiali grigi sono qui! Sono nuovi?'
-        ),
-        line(
-          'Yes, they are new glasses!',
-          'Да, это новые очки!',
-          'Oui, ce sont de nouvelles lunettes !',
-          'Ja, es ist eine neue Brille!',
-          '¡Sí, son gafas nuevas!',
-          'Sim, são óculos novos!',
-          'Sì, sono occhiali nuovi!'
-        ),
-        line(
-          'Nice! They are good glasses.',
-          'Здорово! Хорошие очки.',
-          'Chouette ! Ce sont de bonnes lunettes.',
-          'Schön! Das ist eine gute Brille.',
-          '¡Qué bien! Son unas buenas gafas.',
-          'Que bom! São uns bons óculos.',
-          'Bello! Sono dei buoni occhiali.'
-        ),
-      ],
-      alternatives: ['green', 'red'],
     },
     {
-      title: 'New jeans',
       term: line(
         'new jeans',
         'новые джинсы',
@@ -346,48 +105,8 @@ export default buildLesson(
       ),
       example: 'She has new blue jeans.',
       picture: 'new',
-      turns: [
-        line(
-          'Are your blue jeans old, Ana?',
-          'Твои синие джинсы старые, Ана?',
-          'Ton jean bleu est-il vieux, Ana ?',
-          'Ist deine blaue Jeans alt, Ana?',
-          '¿Tus vaqueros azules son viejos, Ana?',
-          'As tuas calças de ganga azuis são velhas, Ana?',
-          'I tuoi jeans blu sono vecchi, Ana?'
-        ),
-        line(
-          'No, they are [new] jeans!',
-          'Нет, это новые джинсы!',
-          'Non, c’est un jean neuf !',
-          'Nein, das ist eine neue Jeans!',
-          '¡No, son vaqueros nuevos!',
-          'Não, são calças de ganga novas!',
-          'No, sono jeans nuovi!'
-        ),
-        line(
-          'Are they short?',
-          'Они короткие?',
-          'Il est court ?',
-          'Ist sie kurz?',
-          '¿Son cortos?',
-          'São curtas?',
-          'Sono corti?'
-        ),
-        line(
-          'No, they are long, and cheap!',
-          'Нет, они длинные и недорогие!',
-          'Non, il est long et pas cher !',
-          'Nein, sie ist lang und günstig!',
-          '¡No, son largos y baratos!',
-          'Não, são compridas e baratas!',
-          'No, sono lunghi ed economici!'
-        ),
-      ],
-      alternatives: ['old', 'bad'],
     },
     {
-      title: 'Old photo',
       term: line(
         'old photo',
         'старое фото',
@@ -399,48 +118,8 @@ export default buildLesson(
       ),
       example: 'My old photo is here.',
       picture: 'old',
-      turns: [
-        line(
-          'What is that, Sam?',
-          'Что это, Сэм?',
-          'Qu’est-ce que c’est, Sam ?',
-          'Was ist das, Sam?',
-          '¿Qué es eso, Sam?',
-          'O que é isso, Sam?',
-          'Che cos’è quello, Sam?'
-        ),
-        line(
-          'It is my [old] photo.',
-          'Это моё старое фото.',
-          'C’est ma vieille photo.',
-          'Das ist mein altes Foto.',
-          'Es mi foto vieja.',
-          'É a minha foto antiga.',
-          'È la mia vecchia foto.'
-        ),
-        line(
-          'Who is in the photo?',
-          'Кто на фото?',
-          'Qui est sur la photo ?',
-          'Wer ist auf dem Foto?',
-          '¿Quién está en la foto?',
-          'Quem está na foto?',
-          'Chi c’è nella foto?'
-        ),
-        line(
-          'My sister and our cat!',
-          'Моя сестра и наш кот!',
-          'Ma sœur et notre chat !',
-          'Meine Schwester und unsere Katze!',
-          '¡Mi hermana y nuestro gato!',
-          'A minha irmã e o nosso gato!',
-          'Mia sorella e il nostro gatto!'
-        ),
-      ],
-      alternatives: ['new', 'big'],
     },
     {
-      title: 'A short story',
       term: line(
         'a short story',
         'короткий рассказ',
@@ -452,48 +131,8 @@ export default buildLesson(
       ),
       example: 'It is a short story.',
       picture: 'short',
-      turns: [
-        line(
-          'Is your book long, Ana?',
-          'Твоя книга длинная, Ана?',
-          'Ton livre est-il long, Ana ?',
-          'Ist dein Buch lang, Ana?',
-          '¿Tu libro es largo, Ana?',
-          'O teu livro é longo, Ana?',
-          'Il tuo libro è lungo, Ana?'
-        ),
-        line(
-          'No, it is a [short] story.',
-          'Нет, это короткий рассказ.',
-          'Non, c’est une histoire courte.',
-          'Nein, es ist eine kurze Geschichte.',
-          'No, es una historia corta.',
-          'Não, é uma história curta.',
-          'No, è una storia breve.'
-        ),
-        line(
-          'Is it a good story?',
-          'Это хороший рассказ?',
-          'C’est une bonne histoire ?',
-          'Ist es eine gute Geschichte?',
-          '¿Es una buena historia?',
-          'É uma boa história?',
-          'È una bella storia?'
-        ),
-        line(
-          'Yes, it is a nice, short story!',
-          'Да, это хороший короткий рассказ!',
-          'Oui, c’est une jolie histoire courte !',
-          'Ja, eine schöne kurze Geschichte!',
-          '¡Sí, es una bonita historia corta!',
-          'Sim, é uma história curta e bonita!',
-          'Sì, è una bella storia breve!'
-        ),
-      ],
-      alternatives: ['long', 'dark'],
     },
     {
-      title: 'A red bag',
       term: line(
         'a red bag',
         'красная сумка',
@@ -505,45 +144,280 @@ export default buildLesson(
       ),
       example: 'I have a red bag and a blue pen.',
       picture: 'red',
+    },
+  ],
+  [
+    {
+      title: 'Which bag?',
+      context: line(
+        'A customer compares two bags.',
+        'Покупатель сравнивает две сумки.',
+        'Un client compare deux sacs.',
+        'Ein Kunde vergleicht zwei Taschen.',
+        'Un cliente compara dos bolsos.',
+        'Um cliente compara duas malas.',
+        'Un cliente confronta due borse.'
+      ),
+      task: line(
+        'Describe which bag you want by size and colour.',
+        'Опишите нужную сумку по размеру и цвету.',
+        'Décrivez le sac voulu par sa taille et sa couleur.',
+        'Beschreibe die gewünschte Tasche nach Größe und Farbe.',
+        'Describe el bolso que quieres por tamaño y color.',
+        'Descreve a mala que queres pelo tamanho e pela cor.',
+        'Descrivi la borsa che vuoi per misura e colore.'
+      ),
+      distractors: ['bag', 'pen'],
       turns: [
         line(
-          'Is your bag [red]?',
-          'Твоя сумка красная?',
-          'Ton sac est-il rouge ?',
-          'Ist deine Tasche rot?',
-          '¿Tu bolsa es roja?',
-          'O teu saco é vermelho?',
-          'La tua borsa è rossa?'
+          'The red bag or the black bag?',
+          'Красная или чёрная сумка?',
+          'Le sac rouge ou le sac noir ?',
+          'Die rote oder die schwarze Tasche?',
+          '¿El bolso rojo o el negro?',
+          'A mala vermelha ou a preta?',
+          'La borsa rossa o quella nera?'
         ),
         line(
-          'Yes, it is a red bag!',
-          'Да, это красная сумка!',
-          'Oui, c’est un sac rouge !',
-          'Ja, es ist eine rote Tasche!',
-          '¡Sí, es una bolsa roja!',
-          'Sim, é um saco vermelho!',
-          'Sì, è una borsa rossa!'
+          'The red bag, please.',
+          'Красную, пожалуйста.',
+          'Le rouge, s’il vous plaît.',
+          'Die rote, bitte.',
+          'El rojo, por favor.',
+          'A vermelha, por favor.',
+          'Quella rossa, per favore.'
         ),
         line(
-          'Is it a big bag?',
-          'Это большая сумка?',
-          'C’est un grand sac ?',
-          'Ist es eine große Tasche?',
-          '¿Es una bolsa grande?',
-          'É um saco grande?',
-          'È una borsa grande?'
+          'It is a [small] bag.',
+          'Это маленькая сумка.',
+          'C’est un petit sac.',
+          'Das ist eine kleine Tasche.',
+          'Es un bolso pequeño.',
+          'É uma mala pequena.',
+          'È una borsa piccola.'
         ),
         line(
-          'Yes, it is big and light!',
-          'Да, она большая и лёгкая!',
-          'Oui, il est grand et léger !',
-          'Ja, sie ist groß und leicht!',
-          '¡Sí, es grande y ligera!',
-          'Sim, é grande e leve!',
-          'Sì, è grande e leggera!'
+          'Yes, that’s good.',
+          'Да, отлично.',
+          'Oui, c’est bien.',
+          'Ja, das ist gut.',
+          'Sí, está bien.',
+          'Sim, está bem.',
+          'Sì, va bene.'
         ),
       ],
-      alternatives: ['grey', 'green'],
+    },
+    {
+      title: 'At the clothes shop',
+      context: line(
+        'A shopper compares prices.',
+        'Покупатель сравнивает цены.',
+        'Un client compare les prix.',
+        'Ein Kunde vergleicht Preise.',
+        'Un cliente compara precios.',
+        'Um cliente compara preços.',
+        'Un cliente confronta i prezzi.'
+      ),
+      task: line(
+        'Compare two pairs of shoes or jeans.',
+        'Сравните две пары обуви или джинсов.',
+        'Comparez deux paires de chaussures ou de jeans.',
+        'Vergleiche zwei Paar Schuhe oder Jeans.',
+        'Compara dos pares de zapatos o vaqueros.',
+        'Compara dois pares de sapatos ou calças de ganga.',
+        'Confronta due paia di scarpe o jeans.'
+      ),
+      distractors: ['book', 'bag'],
+      turns: [
+        line(
+          'Are the black boots expensive?',
+          'Чёрные ботинки дорогие?',
+          'Les bottes noires sont chères ?',
+          'Sind die schwarzen Stiefel teuer?',
+          '¿Son caras las botas negras?',
+          'As botas pretas são caras?',
+          'Gli stivali neri sono cari?'
+        ),
+        line(
+          'Yes, very expensive.',
+          'Да, очень дорогие.',
+          'Oui, très chères.',
+          'Ja, sehr teuer.',
+          'Sí, muy caras.',
+          'Sim, muito caras.',
+          'Sì, molto cari.'
+        ),
+        line(
+          'And the white [boots]?',
+          'А белые ботинки?',
+          'Et les bottes blanches ?',
+          'Und die weißen Stiefel?',
+          '¿Y las botas blancas?',
+          'E as botas brancas?',
+          'E gli stivali bianchi?'
+        ),
+        line(
+          'They are cheap.',
+          'Они дешёвые.',
+          'Elles sont bon marché.',
+          'Sie sind günstig.',
+          'Son baratas.',
+          'São baratas.',
+          'Sono economici.'
+        ),
+      ],
+    },
+    {
+      title: 'A photo of the city',
+      context: line(
+        'Two friends look at a city photo.',
+        'Друзья смотрят фото города.',
+        'Deux amis regardent une photo de ville.',
+        'Zwei Freunde betrachten ein Stadtfoto.',
+        'Dos amigos miran una foto de una ciudad.',
+        'Dois amigos veem uma fotografia de uma cidade.',
+        'Due amici guardano una foto della città.'
+      ),
+      task: line(
+        'Describe a photo using two adjectives.',
+        'Опишите фото двумя прилагательными.',
+        'Décrivez une photo avec deux adjectifs.',
+        'Beschreibe ein Foto mit zwei Adjektiven.',
+        'Describe una foto con dos adjetivos.',
+        'Descreve uma fotografia com dois adjetivos.',
+        'Descrivi una foto con due aggettivi.'
+      ),
+      distractors: ['a', 'are'],
+      turns: [
+        line(
+          'Is that your city?',
+          'Это твой город?',
+          'C’est ta ville ?',
+          'Ist das deine Stadt?',
+          '¿Es tu ciudad?',
+          'É a tua cidade?',
+          'È la tua città?'
+        ),
+        line(
+          'Yes, it is a big city.',
+          'Да, это большой город.',
+          'Oui, c’est une grande ville.',
+          'Ja, es ist eine große Stadt.',
+          'Sí, es una ciudad grande.',
+          'Sim, é uma cidade grande.',
+          'Sì, è una città grande.'
+        ),
+        line(
+          'Is it a new photo?',
+          'Это новое фото?',
+          'C’est une photo récente ?',
+          'Ist das ein neues Foto?',
+          '¿Es una foto nueva?',
+          'É uma fotografia recente?',
+          'È una foto nuova?'
+        ),
+        line(
+          'No, it is [an] old photo.',
+          'Нет, это старое фото.',
+          'Non, c’est une vieille photo.',
+          'Nein, das ist ein altes Foto.',
+          'No, es una foto antigua.',
+          'Não, é uma fotografia antiga.',
+          'No, è una vecchia foto.'
+        ),
+      ],
+    },
+    {
+      title: 'The book for class',
+      context: line(
+        'A teacher chooses an easy reading text.',
+        'Учитель выбирает простой текст для чтения.',
+        'Un professeur choisit un texte facile à lire.',
+        'Eine Lehrkraft wählt einen einfachen Lesetext.',
+        'Un profesor elige un texto fácil de leer.',
+        'Um professor escolhe um texto fácil de ler.',
+        'Un insegnante sceglie un testo facile da leggere.'
+      ),
+      task: line(
+        'Ask about a book and describe its length.',
+        'Спросите о книге и опишите её длину.',
+        'Posez une question sur un livre et décrivez sa longueur.',
+        'Frage nach einem Buch und beschreibe seine Länge.',
+        'Pregunta por un libro y describe su extensión.',
+        'Pergunta por um livro e descreve a sua extensão.',
+        'Chiedi informazioni su un libro e descrivi la sua lunghezza.'
+      ),
+      distractors: ['are', 'am'],
+      turns: [
+        line(
+          'Is this a long story?',
+          'Это длинная история?',
+          'C’est une longue histoire ?',
+          'Ist das eine lange Geschichte?',
+          '¿Es una historia larga?',
+          'É uma história longa?',
+          'È una storia lunga?'
+        ),
+        line(
+          'No, it [is] short.',
+          'Нет, короткая.',
+          'Non, elle est courte.',
+          'Nein, sie ist kurz.',
+          'No, es corta.',
+          'Não, é curta.',
+          'No, è breve.'
+        ),
+        line(
+          'Is it in the green book?',
+          'Она в зелёной книге?',
+          'Elle est dans le livre vert ?',
+          'Steht sie im grünen Buch?',
+          '¿Está en el libro verde?',
+          'Está no livro verde?',
+          'È nel libro verde?'
+        ),
+        line(
+          'Yes, open your book.',
+          'Да, открой книгу.',
+          'Oui, ouvre ton livre.',
+          'Ja, öffne dein Buch.',
+          'Sí, abre tu libro.',
+          'Sim, abre o teu livro.',
+          'Sì, apri il libro.'
+        ),
+      ],
+    },
+  ],
+  [
+    {
+      prompt: 'The black boots cost too much. You want a lower price.',
+      options: ['They are old.', 'Are the white boots cheap?', 'It is a short story.'],
+      answerIndex: 1,
+      completed: 'Are the white boots cheap?',
+      explanation: line(
+        'Ask whether another pair costs less.',
+        'Узнайте, дешевле ли другая пара.',
+        'Demandez si une autre paire coûte moins cher.',
+        'Frage, ob ein anderes Paar günstiger ist.',
+        'Pregunta si otro par cuesta menos.',
+        'Pergunta se outro par é mais barato.',
+        'Chiedi se un altro paio costa meno.'
+      ),
+    },
+    {
+      prompt: 'Is it a new photo? (It was taken years ago.)',
+      options: ['It is a big bag.', 'Yes, it is new.', 'No, it is an old photo.'],
+      answerIndex: 2,
+      completed: 'No, it is an old photo.',
+      explanation: line(
+        'Use old to describe something from the past.',
+        'Используйте old для чего-то давнего.',
+        'Utilisez old pour quelque chose d’ancien.',
+        'Benutze old für etwas aus der Vergangenheit.',
+        'Usa old para algo de hace tiempo.',
+        'Usa old para algo antigo.',
+        'Usa old per qualcosa del passato.'
+      ),
     },
   ]
 );

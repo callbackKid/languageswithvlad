@@ -16,7 +16,6 @@ export default buildLesson(
   ),
   [
     {
-      title: 'Happy',
       term: line(
         'happy',
         'счастливый / радостный',
@@ -28,93 +27,13 @@ export default buildLesson(
       ),
       example: 'I am happy today!',
       picture: 'happy',
-      turns: [
-        line(
-          'Hi, Ana! How do you feel today?',
-          'Привет, Ана! Как ты себя чувствуешь сегодня?',
-          'Salut, Ana ! Comment te sens-tu aujourd’hui ?',
-          'Hi, Ana! Wie fühlst du dich heute?',
-          '¡Hola, Ana! ¿Cómo te sientes hoy?',
-          'Olá, Ana! Como te sentes hoje?',
-          'Ciao, Ana! Come ti senti oggi?'
-        ),
-        line(
-          'I am [happy] today!',
-          'Сегодня я счастлива!',
-          'Je suis heureuse aujourd’hui !',
-          'Ich bin heute glücklich!',
-          '¡Estoy feliz hoy!',
-          'Estou feliz hoje!',
-          'Oggi sono felice!'
-        ),
-        line(
-          'Why are you happy?',
-          'Почему ты счастлива?',
-          'Pourquoi es-tu heureuse ?',
-          'Warum bist du glücklich?',
-          '¿Por qué estás feliz?',
-          'Porque estás feliz?',
-          'Perché sei felice?'
-        ),
-        line(
-          'It is a good day, and my sister is here!',
-          'Хороший день, и моя сестра здесь!',
-          'C’est une bonne journée, et ma sœur est ici !',
-          'Es ist ein guter Tag und meine Schwester ist hier!',
-          '¡Es un buen día y mi hermana está aquí!',
-          'É um bom dia e a minha irmã está aqui!',
-          'È una bella giornata e mia sorella è qui!'
-        ),
-      ],
-      alternatives: ['sad', 'angry'],
     },
     {
-      title: 'Sad',
       term: line('sad', 'грустный', 'triste', 'traurig', 'triste', 'triste', 'triste'),
       example: 'He is sad today.',
       picture: 'sad',
-      turns: [
-        line(
-          'Is Sam happy today?',
-          'Сэм сегодня весёлый?',
-          'Sam est-il heureux aujourd’hui ?',
-          'Ist Sam heute glücklich?',
-          '¿Sam está feliz hoy?',
-          'O Sam está feliz hoje?',
-          'Sam è felice oggi?'
-        ),
-        line(
-          'No, he is [sad].',
-          'Нет, он грустный.',
-          'Non, il est triste.',
-          'Nein, er ist traurig.',
-          'No, está triste.',
-          'Não, ele está triste.',
-          'No, è triste.'
-        ),
-        line(
-          'Why is he sad?',
-          'Почему он грустный?',
-          'Pourquoi est-il triste ?',
-          'Warum ist er traurig?',
-          '¿Por qué está triste?',
-          'Porque está triste?',
-          'Perché è triste?'
-        ),
-        line(
-          'His sister is in Spain, not here.',
-          'Его сестра в Испании, а не здесь.',
-          'Sa sœur est en Espagne, pas ici.',
-          'Seine Schwester ist in Spanien, nicht hier.',
-          'Su hermana está en España, no aquí.',
-          'A irmã dele está em Espanha, não aqui.',
-          'Sua sorella è in Spagna, non qui.'
-        ),
-      ],
-      alternatives: ['happy', 'hot'],
     },
     {
-      title: 'Angry',
       term: line(
         'angry',
         'злой / сердитый',
@@ -126,48 +45,8 @@ export default buildLesson(
       ),
       example: 'He is angry.',
       picture: 'angry',
-      turns: [
-        line(
-          'Why is Sam [angry]?',
-          'Почему Сэм злится?',
-          'Pourquoi Sam est-il en colère ?',
-          'Warum ist Sam wütend?',
-          '¿Por qué está enfadado Sam?',
-          'Porque está o Sam zangado?',
-          'Perché Sam è arrabbiato?'
-        ),
-        line(
-          'Our cat is on his new book!',
-          'Наш кот на его новой книге!',
-          'Notre chat est sur son nouveau livre !',
-          'Unsere Katze liegt auf seinem neuen Buch!',
-          '¡Nuestro gato está sobre su libro nuevo!',
-          'O nosso gato está em cima do livro novo dele!',
-          'Il nostro gatto è sul suo libro nuovo!'
-        ),
-        line(
-          'Is the book bad?',
-          'Книга испорчена?',
-          'Le livre est-il abîmé ?',
-          'Ist das Buch kaputt?',
-          '¿Está estropeado el libro?',
-          'O livro está estragado?',
-          'Il libro è rovinato?'
-        ),
-        line(
-          'No, the book is fine!',
-          'Нет, с книгой всё хорошо!',
-          'Non, le livre n’a rien !',
-          'Nein, das Buch ist in Ordnung!',
-          '¡No, el libro está bien!',
-          'Não, o livro não tem nada!',
-          'No, il libro è a posto!'
-        ),
-      ],
-      alternatives: ['happy', 'bored'],
     },
     {
-      title: 'Thirsty',
       term: line(
         'thirsty',
         'хочется пить',
@@ -179,93 +58,13 @@ export default buildLesson(
       ),
       example: 'I am thirsty. Do you have water?',
       picture: 'thirsty',
-      turns: [
-        line(
-          'I am [thirsty], Ana.',
-          'Я хочу пить, Ана.',
-          'J’ai soif, Ana.',
-          'Ich bin durstig, Ana.',
-          'Tengo sed, Ana.',
-          'Estou com sede, Ana.',
-          'Ho sete, Ana.'
-        ),
-        line(
-          'Do you have a cup?',
-          'У тебя есть чашка?',
-          'As-tu une tasse ?',
-          'Hast du eine Tasse?',
-          '¿Tienes una taza?',
-          'Tens uma chávena?',
-          'Hai una tazza?'
-        ),
-        line(
-          'Yes, my white cup is on the table.',
-          'Да, моя белая чашка на столе.',
-          'Oui, ma tasse blanche est sur la table.',
-          'Ja, meine weiße Tasse steht auf dem Tisch.',
-          'Sí, mi taza blanca está sobre la mesa.',
-          'Sim, a minha chávena branca está na mesa.',
-          'Sì, la mia tazza bianca è sul tavolo.'
-        ),
-        line(
-          'Here is cold water, Sam!',
-          'Вот холодная вода, Сэм!',
-          'Voici de l’eau fraîche, Sam !',
-          'Hier ist kaltes Wasser, Sam!',
-          '¡Aquí tienes agua fría, Sam!',
-          'Aqui tens água fria, Sam!',
-          'Ecco dell’acqua fredda, Sam!'
-        ),
-      ],
-      alternatives: ['hungry', 'cold'],
     },
     {
-      title: 'Hot',
       term: line('hot', 'жарко', 'avoir chaud', 'heiß', 'con calor', 'com calor', 'accaldato'),
       example: 'Are you hot today?',
       picture: 'hot',
-      turns: [
-        line(
-          'Are you [hot] today, Sam?',
-          'Тебе сегодня жарко, Сэм?',
-          'As-tu chaud aujourd’hui, Sam ?',
-          'Ist dir heute heiß, Sam?',
-          '¿Tienes calor hoy, Sam?',
-          'Estás com calor hoje, Sam?',
-          'Hai caldo oggi, Sam?'
-        ),
-        line(
-          'Yes, I am hot and thirsty!',
-          'Да, мне жарко и хочется пить!',
-          'Oui, j’ai chaud et soif !',
-          'Ja, mir ist heiß und ich bin durstig!',
-          '¡Sí, tengo calor y sed!',
-          'Sim, estou com calor e com sede!',
-          'Sì, ho caldo e sete!'
-        ),
-        line(
-          'Here is cold water!',
-          'Вот холодная вода!',
-          'Voici de l’eau fraîche !',
-          'Hier ist kaltes Wasser!',
-          '¡Aquí tienes agua fría!',
-          'Aqui tens água fria!',
-          'Ecco dell’acqua fredda!'
-        ),
-        line(
-          'Thanks, Ana! It is good!',
-          'Спасибо, Ана! Отлично!',
-          'Merci, Ana ! C’est bon !',
-          'Danke, Ana! Das tut gut!',
-          '¡Gracias, Ana! ¡Está buena!',
-          'Obrigado, Ana! Está boa!',
-          'Grazie, Ana! È buona!'
-        ),
-      ],
-      alternatives: ['cold', 'sad'],
     },
     {
-      title: 'Hungry',
       term: line(
         'hungry',
         'голодный',
@@ -277,93 +76,13 @@ export default buildLesson(
       ),
       example: 'We are hungry!',
       picture: 'hungry',
-      turns: [
-        line(
-          'Are you [hungry], Ana?',
-          'Ты голодна, Ана?',
-          'As-tu faim, Ana ?',
-          'Bist du hungrig, Ana?',
-          '¿Tienes hambre, Ana?',
-          'Estás com fome, Ana?',
-          'Hai fame, Ana?'
-        ),
-        line(
-          'Yes, I am hungry!',
-          'Да, я голодна!',
-          'Oui, j’ai faim !',
-          'Ja, ich bin hungrig!',
-          '¡Sí, tengo hambre!',
-          'Sim, estou com fome!',
-          'Sì, ho fame!'
-        ),
-        line(
-          'Is your cat hungry, too?',
-          'А твой кот тоже голодный?',
-          'Ton chat a-t-il faim aussi ?',
-          'Ist deine Katze auch hungrig?',
-          '¿Tu gato también tiene hambre?',
-          'O teu gato também tem fome?',
-          'Anche il tuo gatto ha fame?'
-        ),
-        line(
-          'Yes, we are hungry!',
-          'Да, мы голодны!',
-          'Oui, nous avons faim !',
-          'Ja, wir sind hungrig!',
-          '¡Sí, tenemos hambre!',
-          'Sim, estamos com fome!',
-          'Sì, abbiamo fame!'
-        ),
-      ],
-      alternatives: ['thirsty', 'tired'],
     },
     {
-      title: 'Tired',
       term: line('tired', 'уставший', 'fatigué', 'müde', 'cansado', 'cansado', 'stanco'),
       example: 'She is tired at night.',
       picture: 'tired',
-      turns: [
-        line(
-          'How do you feel, Sam?',
-          'Как ты себя чувствуешь, Сэм?',
-          'Comment te sens-tu, Sam ?',
-          'Wie fühlst du dich, Sam?',
-          '¿Cómo te sientes, Sam?',
-          'Como te sentes, Sam?',
-          'Come ti senti, Sam?'
-        ),
-        line(
-          'I am [tired]. It is a long day.',
-          'Я устал. Длинный день.',
-          'Je suis fatigué. C’est une longue journée.',
-          'Ich bin müde. Es ist ein langer Tag.',
-          'Estoy cansado. Es un día largo.',
-          'Estou cansado. É um dia longo.',
-          'Sono stanco. È una giornata lunga.'
-        ),
-        line(
-          'Is your bed ready?',
-          'Твоя кровать готова?',
-          'Ton lit est-il prêt ?',
-          'Ist dein Bett fertig?',
-          '¿Tu cama está lista?',
-          'A tua cama está pronta?',
-          'Il tuo letto è pronto?'
-        ),
-        line(
-          'Yes! Good night, Ana!',
-          'Да! Спокойной ночи, Ана!',
-          'Oui ! Bonne nuit, Ana !',
-          'Ja! Gute Nacht, Ana!',
-          '¡Sí! ¡Buenas noches, Ana!',
-          'Sim! Boa noite, Ana!',
-          'Sì! Buonanotte, Ana!'
-        ),
-      ],
-      alternatives: ['happy', 'hot'],
     },
     {
-      title: 'Stressed',
       term: line(
         'stressed',
         'в стрессе',
@@ -375,48 +94,8 @@ export default buildLesson(
       ),
       example: 'He is stressed today.',
       picture: 'stressed',
-      turns: [
-        line(
-          'Are you fine, Sam?',
-          'С тобой всё в порядке, Сэм?',
-          'Tu vas bien, Sam ?',
-          'Geht es dir gut, Sam?',
-          '¿Estás bien, Sam?',
-          'Estás bem, Sam?',
-          'Stai bene, Sam?'
-        ),
-        line(
-          'No, I am [stressed] today.',
-          'Нет, у меня сегодня стресс.',
-          'Non, je suis stressé aujourd’hui.',
-          'Nein, ich bin heute gestresst.',
-          'No, estoy estresado hoy.',
-          'Não, estou stressado hoje.',
-          'No, oggi sono stressato.'
-        ),
-        line(
-          'Sit down here! Here is water.',
-          'Садись сюда! Вот вода.',
-          'Assieds-toi ici ! Voici de l’eau.',
-          'Setz dich hierhin! Hier ist Wasser.',
-          '¡Siéntate aquí! Aquí tienes agua.',
-          'Senta-te aqui! Aqui tens água.',
-          'Siediti qui! Ecco dell’acqua.'
-        ),
-        line(
-          'Thanks, Ana. You are nice.',
-          'Спасибо, Ана. Ты очень добрая.',
-          'Merci, Ana. Tu es gentille.',
-          'Danke, Ana. Du bist lieb.',
-          'Gracias, Ana. Eres muy amable.',
-          'Obrigado, Ana. És muito simpática.',
-          'Grazie, Ana. Sei molto gentile.'
-        ),
-      ],
-      alternatives: ['bored', 'cold'],
     },
     {
-      title: 'Cold',
       term: line(
         'cold',
         'холодно / замёрзший',
@@ -428,48 +107,8 @@ export default buildLesson(
       ),
       example: 'We are not cold in our house.',
       picture: 'cold',
-      turns: [
-        line(
-          'Are you [cold], Ana?',
-          'Тебе холодно, Ана?',
-          'As-tu froid, Ana ?',
-          'Ist dir kalt, Ana?',
-          '¿Tienes frío, Ana?',
-          'Estás com frio, Ana?',
-          'Hai freddo, Ana?'
-        ),
-        line(
-          'Yes, I am cold! Where is my coat?',
-          'Да, мне холодно! Где моё пальто?',
-          'Oui, j’ai froid ! Où est mon manteau ?',
-          'Ja, mir ist kalt! Wo ist mein Mantel?',
-          '¡Sí, tengo frío! ¿Dónde está mi abrigo?',
-          'Sim, estou com frio! Onde está o meu casaco?',
-          'Sì, ho freddo! Dov’è il mio cappotto?'
-        ),
-        line(
-          'Your coat is on the chair.',
-          'Твоё пальто на стуле.',
-          'Ton manteau est sur la chaise.',
-          'Dein Mantel liegt auf dem Stuhl.',
-          'Tu abrigo está en la silla.',
-          'O teu casaco está na cadeira.',
-          'Il tuo cappotto è sulla sedia.'
-        ),
-        line(
-          'Thanks! And I have my boots!',
-          'Спасибо! И у меня есть ботинки!',
-          'Merci ! Et j’ai mes bottes !',
-          'Danke! Und ich habe meine Stiefel!',
-          '¡Gracias! ¡Y tengo mis botas!',
-          'Obrigada! E tenho as minhas botas!',
-          'Grazie! E ho i miei stivali!'
-        ),
-      ],
-      alternatives: ['hot', 'angry'],
     },
     {
-      title: 'Bored',
       term: line(
         'bored',
         'скучно / скучающий',
@@ -481,48 +120,8 @@ export default buildLesson(
       ),
       example: 'They are bored at home.',
       picture: 'bored',
-      turns: [
-        line(
-          'Are you [bored], Sam?',
-          'Тебе скучно, Сэм?',
-          'Tu t’ennuies, Sam ?',
-          'Ist dir langweilig, Sam?',
-          '¿Estás aburrido, Sam?',
-          'Estás aborrecido, Sam?',
-          'Sei annoiato, Sam?'
-        ),
-        line(
-          'Yes, I am at home and I am bored.',
-          'Да, я дома, и мне скучно.',
-          'Oui, je suis à la maison et je m’ennuie.',
-          'Ja, ich bin zu Hause und mir ist langweilig.',
-          'Sí, estoy en casa y estoy aburrido.',
-          'Sim, estou em casa e estou aborrecido.',
-          'Sì, sono a casa e sono annoiato.'
-        ),
-        line(
-          'Do you have a good book?',
-          'У тебя есть хорошая книга?',
-          'As-tu un bon livre ?',
-          'Hast du ein gutes Buch?',
-          '¿Tienes un buen libro?',
-          'Tens um bom livro?',
-          'Hai un bel libro?'
-        ),
-        line(
-          'Yes, I have a short story!',
-          'Да, у меня есть короткий рассказ!',
-          'Oui, j’ai une histoire courte !',
-          'Ja, ich habe eine kurze Geschichte!',
-          '¡Sí, tengo una historia corta!',
-          'Sim, tenho uma história curta!',
-          'Sì, ho una storia breve!'
-        ),
-      ],
-      alternatives: ['hungry', 'stressed'],
     },
     {
-      title: 'Worried',
       term: line(
         'worried',
         'обеспокоенный',
@@ -534,48 +133,8 @@ export default buildLesson(
       ),
       example: 'She is worried today.',
       picture: 'worried',
-      turns: [
-        line(
-          'Why are you [worried], Ana?',
-          'Почему ты волнуешься, Ана?',
-          'Pourquoi es-tu inquiète, Ana ?',
-          'Warum bist du besorgt, Ana?',
-          '¿Por qué estás preocupada, Ana?',
-          'Porque estás preocupada, Ana?',
-          'Perché sei preoccupata, Ana?'
-        ),
-        line(
-          'Where is my cat? It is not on the bed!',
-          'Где мой кот? Его нет на кровати!',
-          'Où est mon chat ? Il n’est pas sur le lit !',
-          'Wo ist meine Katze? Sie ist nicht auf dem Bett!',
-          '¿Dónde está mi gato? ¡No está en la cama!',
-          'Onde está o meu gato? Não está na cama!',
-          'Dov’è il mio gatto? Non è sul letto!'
-        ),
-        line(
-          'Look! It is under the table!',
-          'Посмотри! Он под столом!',
-          'Regarde ! Il est sous la table !',
-          'Schau! Sie ist unter dem Tisch!',
-          '¡Mira! ¡Está debajo de la mesa!',
-          'Olha! Está debaixo da mesa!',
-          'Guarda! È sotto il tavolo!'
-        ),
-        line(
-          'Good! I am happy!',
-          'Отлично! Я рада!',
-          'Bien ! Je suis heureuse !',
-          'Gut! Ich bin froh!',
-          '¡Bien! ¡Estoy feliz!',
-          'Que bom! Estou feliz!',
-          'Bene! Sono felice!'
-        ),
-      ],
-      alternatives: ['happy', 'bored'],
     },
     {
-      title: 'Frightened',
       term: line(
         'frightened',
         'испуганный',
@@ -587,45 +146,264 @@ export default buildLesson(
       ),
       example: 'The cat is frightened in the dark room.',
       picture: 'frightened',
+    },
+  ],
+  [
+    {
+      title: 'A hot day',
+      context: line(
+        'Two friends are outside on a hot day.',
+        'Друзья на улице в жаркий день.',
+        'Deux amis sont dehors par une journée chaude.',
+        'Zwei Freunde sind an einem heißen Tag draußen.',
+        'Dos amigos están fuera en un día caluroso.',
+        'Dois amigos estão na rua num dia quente.',
+        'Due amici sono fuori in una giornata calda.'
+      ),
+      task: line(
+        'Say you are thirsty and ask for water.',
+        'Скажите, что хотите пить, и попросите воды.',
+        'Dites que vous avez soif et demandez de l’eau.',
+        'Sage, dass du Durst hast, und bitte um Wasser.',
+        'Di que tienes sed y pide agua.',
+        'Diz que tens sede e pede água.',
+        'Di’ che hai sete e chiedi acqua.'
+      ),
+      distractors: ['hungry', 'bored'],
       turns: [
         line(
-          'Is your cat [frightened]?',
-          'Твой кот испугался?',
-          'Ton chat est-il effrayé ?',
-          'Hat deine Katze Angst?',
-          '¿Tu gato está asustado?',
-          'O teu gato está assustado?',
-          'Il tuo gatto è spaventato?'
+          'Are you hot?',
+          'Тебе жарко?',
+          'Tu as chaud ?',
+          'Ist dir heiß?',
+          '¿Tienes calor?',
+          'Tens calor?',
+          'Hai caldo?'
         ),
         line(
-          'Yes, the room is dark at night.',
-          'Да, ночью в комнате темно.',
-          'Oui, la pièce est sombre la nuit.',
-          'Ja, das Zimmer ist nachts dunkel.',
-          'Sí, la habitación está oscura por la noche.',
-          'Sim, o quarto fica escuro à noite.',
-          'Sì, la stanza è buia di notte.'
+          'Yes, and I am [thirsty]. Do you have water?',
+          'Да, и я хочу пить. У тебя есть вода?',
+          'Oui, et j’ai soif. Tu as de l’eau ?',
+          'Ja, und ich habe Durst. Hast du Wasser?',
+          'Sí, y tengo sed. ¿Tienes agua?',
+          'Sim, e tenho sede. Tens água?',
+          'Sì, e ho sete. Hai dell’acqua?'
         ),
         line(
-          'Is it under the bed?',
-          'Он под кроватью?',
-          'Est-il sous le lit ?',
-          'Ist sie unter dem Bett?',
-          '¿Está debajo de la cama?',
-          'Está debaixo da cama?',
-          'È sotto il letto?'
+          'Yes, here you are.',
+          'Да, держи.',
+          'Oui, tiens.',
+          'Ja, bitte schön.',
+          'Sí, aquí tienes.',
+          'Sim, aqui tens.',
+          'Sì, tieni.'
+        ),
+        line('Thank you!', 'Спасибо!', 'Merci !', 'Danke!', '¡Gracias!', 'Obrigado!', 'Grazie!'),
+      ],
+    },
+    {
+      title: 'Before the lesson',
+      context: line(
+        'A friend notices Ana looks worried.',
+        'Друг замечает, что Ана волнуется.',
+        'Un ami remarque qu’Ana est inquiète.',
+        'Ein Freund merkt, dass Ana besorgt ist.',
+        'Un amigo nota que Ana está preocupada.',
+        'Um amigo nota que a Ana está preocupada.',
+        'Un amico nota che Ana è preoccupata.'
+      ),
+      task: line(
+        'Ask a friend how they feel and offer reassurance.',
+        'Спросите друга о самочувствии и поддержите его.',
+        'Demandez à un ami comment il se sent et rassurez-le.',
+        'Frage einen Freund, wie es ihm geht, und beruhige ihn.',
+        'Pregunta a un amigo cómo se siente y tranquilízalo.',
+        'Pergunta a um amigo como se sente e tranquiliza-o.',
+        'Chiedi a un amico come si sente e rassicuralo.'
+      ),
+      distractors: ['am', 'are'],
+      turns: [
+        line(
+          'How are you, Ana?',
+          'Как ты, Ана?',
+          'Comment vas-tu, Ana ?',
+          'Wie geht es dir, Ana?',
+          '¿Cómo estás, Ana?',
+          'Como estás, Ana?',
+          'Come stai, Ana?'
         ),
         line(
-          'Yes, it is fine there!',
-          'Да, там ему спокойно!',
-          'Oui, il est bien là !',
-          'Ja, dort geht es ihr gut!',
-          '¡Sí, allí está bien!',
-          'Sim, lá está bem!',
-          'Sì, lì sta bene!'
+          'I am stressed.',
+          'Я напряжена.',
+          'Je suis stressée.',
+          'Ich bin gestresst.',
+          'Estoy estresada.',
+          'Estou nervosa.',
+          'Sono stressata.'
+        ),
+        line(
+          'Sam [is] worried, too.',
+          'Сэм тоже волнуется.',
+          'Sam est inquiet aussi.',
+          'Sam ist auch besorgt.',
+          'Sam también está preocupado.',
+          'O Sam também está preocupado.',
+          'Anche Sam è preoccupato.'
+        ),
+        line(
+          'Oh, OK. Thanks.',
+          'А, понятно. Спасибо.',
+          'Ah, d’accord. Merci.',
+          'Ach so. Danke.',
+          'Ah, vale. Gracias.',
+          'Ah, está bem. Obrigada.',
+          'Ah, capisco. Grazie.'
         ),
       ],
-      alternatives: ['tired', 'hot'],
+    },
+    {
+      title: 'After a long day',
+      context: line(
+        'Two friends meet at home after a busy day.',
+        'Друзья встречаются дома после тяжёлого дня.',
+        'Deux amis se retrouvent après une journée chargée.',
+        'Zwei Freunde treffen sich nach einem anstrengenden Tag zu Hause.',
+        'Dos amigos se encuentran en casa tras un día ajetreado.',
+        'Dois amigos encontram-se em casa depois de um dia atarefado.',
+        'Due amici si ritrovano a casa dopo una giornata intensa.'
+      ),
+      task: line(
+        'Say how you feel and whether you want food.',
+        'Скажите, как себя чувствуете и хотите ли есть.',
+        'Dites comment vous vous sentez et si vous avez faim.',
+        'Sage, wie du dich fühlst und ob du Hunger hast.',
+        'Di cómo te sientes y si tienes hambre.',
+        'Diz como te sentes e se tens fome.',
+        'Di’ come ti senti e se hai fame.'
+      ),
+      distractors: ['Is', 'Do'],
+      turns: [
+        line(
+          'Are you tired?',
+          'Ты устал?',
+          'Tu es fatigué ?',
+          'Bist du müde?',
+          '¿Estás cansado?',
+          'Estás cansado?',
+          'Sei stanco?'
+        ),
+        line(
+          'Yes, very tired.',
+          'Да, очень устал.',
+          'Oui, très fatigué.',
+          'Ja, sehr müde.',
+          'Sí, muy cansado.',
+          'Sim, muito cansado.',
+          'Sì, molto stanco.'
+        ),
+        line(
+          '[Are] you hungry, too?',
+          'Ты ещё и голоден?',
+          'Tu as faim aussi ?',
+          'Hast du auch Hunger?',
+          '¿Tienes hambre también?',
+          'Também tens fome?',
+          'Hai anche fame?'
+        ),
+        line('Yes, I am!', 'Да!', 'Oui !', 'Ja!', '¡Sí!', 'Sim!', 'Sì!'),
+      ],
+    },
+    {
+      title: 'A frightened cat',
+      context: line(
+        'A cat hides in a dark room.',
+        'Кот прячется в тёмной комнате.',
+        'Un chat se cache dans une pièce sombre.',
+        'Eine Katze versteckt sich in einem dunklen Zimmer.',
+        'Un gato se esconde en una habitación oscura.',
+        'Um gato esconde-se num quarto escuro.',
+        'Un gatto si nasconde in una stanza buia.'
+      ),
+      task: line(
+        'Describe how a pet feels.',
+        'Опишите, что чувствует питомец.',
+        'Décrivez ce que ressent un animal.',
+        'Beschreibe, wie sich ein Haustier fühlt.',
+        'Describe cómo se siente una mascota.',
+        'Descreve como se sente um animal.',
+        'Descrivi come si sente un animale.'
+      ),
+      distractors: ['am', 'are'],
+      turns: [
+        line(
+          'Where is your cat?',
+          'Где твой кот?',
+          'Où est ton chat ?',
+          'Wo ist deine Katze?',
+          '¿Dónde está tu gato?',
+          'Onde está o teu gato?',
+          'Dov’è il tuo gatto?'
+        ),
+        line(
+          'It is under the bed.',
+          'Он под кроватью.',
+          'Il est sous le lit.',
+          'Sie ist unter dem Bett.',
+          'Está debajo de la cama.',
+          'Está debaixo da cama.',
+          'È sotto il letto.'
+        ),
+        line(
+          '[Is] it frightened?',
+          'Он испуган?',
+          'Il a peur ?',
+          'Hat sie Angst?',
+          '¿Tiene miedo?',
+          'Tem medo?',
+          'Ha paura?'
+        ),
+        line(
+          'Yes. It is very dark in the room.',
+          'Да. В комнате очень темно.',
+          'Oui. Il fait très sombre dans la pièce.',
+          'Ja. Es ist sehr dunkel im Zimmer.',
+          'Sí. Está muy oscuro en la habitación.',
+          'Sim. Está muito escuro no quarto.',
+          'Sì. È molto buio nella stanza.'
+        ),
+      ],
+    },
+  ],
+  [
+    {
+      prompt: 'You are thirsty.',
+      options: ['I am bored.', 'I have a red bag.', 'Do you have water?'],
+      answerIndex: 2,
+      completed: 'Do you have water?',
+      explanation: line(
+        'Ask for water when you are thirsty.',
+        'Попросите воды, если хотите пить.',
+        'Demandez de l’eau si vous avez soif.',
+        'Bitte um Wasser, wenn du Durst hast.',
+        'Pide agua si tienes sed.',
+        'Pede água se tens sede.',
+        'Chiedi acqua se hai sete.'
+      ),
+    },
+    {
+      prompt: 'Your friend says: “I am tired.”',
+      options: ['Are you OK?', 'Where is the ball?', 'Good morning, teacher.'],
+      answerIndex: 0,
+      completed: 'Are you OK?',
+      explanation: line(
+        'Show concern for your friend.',
+        'Проявите заботу о друге.',
+        'Montrez que vous vous souciez de votre ami.',
+        'Zeige deinem Freund, dass du dich um ihn sorgst.',
+        'Muestra interés por tu amigo.',
+        'Mostra preocupação pelo teu amigo.',
+        'Mostra interesse per il tuo amico.'
+      ),
     },
   ]
 );

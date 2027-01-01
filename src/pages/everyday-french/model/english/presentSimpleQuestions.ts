@@ -356,403 +356,326 @@ export default buildRichLesson({
   ],
   dialogues: [
     {
-      title: 'Near the station',
-      distractors: ['Does', 'don’t'],
+      title: 'At the station',
+      context: line(
+        'A traveller asks about the next train.',
+        'Пассажир спрашивает о следующем поезде.',
+        'Un voyageur demande des informations sur le prochain train.',
+        'Ein Reisender fragt nach dem nächsten Zug.',
+        'Un viajero pregunta por el próximo tren.',
+        'Um viajante pergunta pelo próximo comboio.',
+        'Un viaggiatore chiede informazioni sul prossimo treno.'
+      ),
+      task: line(
+        'Ask when a train leaves and where it stops.',
+        'Узнайте, когда отправляется поезд и где он останавливается.',
+        'Demandez quand part un train et où il s’arrête.',
+        'Frage, wann ein Zug abfährt und wo er hält.',
+        'Pregunta cuándo sale un tren y dónde para.',
+        'Pergunta quando parte o comboio e onde para.',
+        'Chiedi quando parte un treno e dove si ferma.'
+      ),
+      distractors: ['do', 'is'],
       turns: [
         line(
-          '[Do] you live near the station, Sam?',
-          'Ты живёшь рядом со станцией, Сэм?',
-          'Habites-tu près de la gare, Sam ?',
-          'Wohnst du in der Nähe des Bahnhofs, Sam?',
-          '¿Vives cerca de la estación, Sam?',
-          'Vives perto da estação, Sam?',
-          'Abiti vicino alla stazione, Sam?'
+          'Excuse me. What time [does] the train leave?',
+          'Извините. Во сколько отправляется поезд?',
+          'Excusez-moi. À quelle heure part le train ?',
+          'Entschuldigung. Wann fährt der Zug ab?',
+          'Perdone. ¿A qué hora sale el tren?',
+          'Desculpe. A que horas parte o comboio?',
+          'Mi scusi. A che ora parte il treno?'
         ),
         line(
-          'Yes, I [do]. My house is near the park.',
-          'Да. Мой дом рядом с парком.',
-          'Oui. Ma maison est près du parc.',
-          'Ja. Mein Haus liegt in der Nähe des Parks.',
-          'Sí. Mi casa está cerca del parque.',
-          'Sim. A minha casa fica perto do parque.',
-          'Sì. La mia casa è vicino al parco.'
+          'At half past ten.',
+          'В половине одиннадцатого.',
+          'À dix heures et demie.',
+          'Um halb elf.',
+          'A las diez y media.',
+          'Às dez e meia.',
+          'Alle dieci e mezza.'
         ),
         line(
-          'Do you drive to work?',
-          'Ты ездишь на работу на машине?',
-          'Vas-tu au travail en voiture ?',
-          'Fährst du mit dem Auto zur Arbeit?',
-          '¿Vas en coche al trabajo?',
-          'Vais de carro para o trabalho?',
-          'Vai al lavoro in macchina?'
+          'Does it stop in the city centre?',
+          'Он останавливается в центре города?',
+          'Il s’arrête au centre-ville ?',
+          'Hält er im Stadtzentrum?',
+          '¿Para en el centro de la ciudad?',
+          'Para no centro da cidade?',
+          'Si ferma in centro?'
+        ),
+        line('Yes, it does.', 'Да.', 'Oui.', 'Ja.', 'Sí.', 'Sim.', 'Sì.'),
+        line(
+          'Great, thank you.',
+          'Отлично, спасибо.',
+          'Super, merci.',
+          'Prima, danke.',
+          'Genial, gracias.',
+          'Ótimo, obrigado.',
+          'Ottimo, grazie.'
         ),
         line(
-          'No, I don’t. I go on my bike!',
-          'Нет. Я езжу на велосипеде!',
-          'Non. J’y vais à vélo !',
-          'Nein. Ich fahre mit dem Fahrrad!',
-          'No. ¡Voy en mi bici!',
-          'Não. Vou de bicicleta!',
-          'No. Vado in bici!'
+          'You’re welcome.',
+          'Пожалуйста.',
+          'Je vous en prie.',
+          'Gern geschehen.',
+          'De nada.',
+          'De nada.',
+          'Prego.'
         ),
       ],
     },
     {
-      title: 'Speaking languages',
-      distractors: ['Do', 'speaks'],
+      title: 'Practising languages',
+      context: line(
+        'Two learners look for a language partner.',
+        'Два ученика ищут партнёра для языковой практики.',
+        'Deux apprenants cherchent un partenaire de langue.',
+        'Zwei Lernende suchen einen Sprachpartner.',
+        'Dos estudiantes buscan un compañero de intercambio.',
+        'Dois alunos procuram um parceiro para praticar línguas.',
+        'Due studenti cercano un partner linguistico.'
+      ),
+      task: line(
+        'Find a partner by asking what languages they speak.',
+        'Найдите партнёра, спросив, на каких языках он говорит.',
+        'Trouvez un partenaire en lui demandant quelles langues il parle.',
+        'Finde einen Partner, indem du nach seinen Sprachen fragst.',
+        'Encuentra un compañero preguntando qué idiomas habla.',
+        'Encontra um parceiro perguntando que línguas fala.',
+        'Trova un partner chiedendo quali lingue parla.'
+      ),
+      distractors: ['speaks', 'speaking'],
       turns: [
         line(
-          '[Does] Ana speak French?',
-          'Ана говорит по-французски?',
-          'Ana parle-t-elle français ?',
-          'Spricht Ana Französisch?',
-          '¿Ana habla francés?',
-          'A Ana fala francês?',
-          'Ana parla francese?'
+          'Do you [speak] English?',
+          'Ты говоришь по-английски?',
+          'Tu parles anglais ?',
+          'Sprichst du Englisch?',
+          '¿Hablas inglés?',
+          'Falas inglês?',
+          'Parli inglese?'
         ),
         line(
-          'Yes, she [does]. She studies every day.',
-          'Да. Она занимается каждый день.',
-          'Oui. Elle étudie tous les jours.',
-          'Ja. Sie lernt jeden Tag.',
-          'Sí. Estudia todos los días.',
-          'Sim. Ela estuda todos os dias.',
-          'Sì. Studia ogni giorno.'
+          'Yes, I do. I study French, too.',
+          'Да. Я ещё учу французский.',
+          'Oui. J’étudie aussi le français.',
+          'Ja. Ich lerne auch Französisch.',
+          'Sí. También estudio francés.',
+          'Sim. Também estudo francês.',
+          'Sì. Studio anche francese.'
         ),
         line(
-          'Does she speak Japanese?',
-          'Она говорит по-японски?',
-          'Parle-t-elle japonais ?',
-          'Spricht sie Japanisch?',
-          '¿Habla japonés?',
-          'Fala japonês?',
-          'Parla giapponese?'
+          'Why do you study French?',
+          'Почему ты учишь французский?',
+          'Pourquoi tu étudies le français ?',
+          'Warum lernst du Französisch?',
+          '¿Por qué estudias francés?',
+          'Porque estudas francês?',
+          'Perché studi il francese?'
         ),
         line(
-          'No, she doesn’t. That language is hard!',
-          'Нет. Этот язык сложный!',
-          'Non. C’est une langue difficile !',
-          'Nein. Diese Sprache ist schwer!',
-          'No. ¡Ese idioma es difícil!',
-          'Não. Essa língua é difícil!',
-          'No. Quella lingua è difficile!'
+          'Because I like French music.',
+          'Потому что мне нравится французская музыка.',
+          'Parce que j’aime la musique française.',
+          'Weil ich französische Musik mag.',
+          'Porque me gusta la música francesa.',
+          'Porque gosto de música francesa.',
+          'Perché mi piace la musica francese.'
+        ),
+        line(
+          'Can we study together?',
+          'Можем учиться вместе?',
+          'On peut étudier ensemble ?',
+          'Können wir zusammen lernen?',
+          '¿Podemos estudiar juntos?',
+          'Podemos estudar juntos?',
+          'Possiamo studiare insieme?'
+        ),
+        line(
+          'Yes, on Friday?',
+          'Да, в пятницу?',
+          'Oui, vendredi ?',
+          'Ja, am Freitag?',
+          'Sí, ¿el viernes?',
+          'Sim, na sexta-feira?',
+          'Sì, venerdì?'
         ),
       ],
     },
     {
-      title: 'The next train',
-      distractors: ['do', 'stops'],
+      title: 'Before the shop closes',
+      context: line(
+        'A customer checks a shop’s hours.',
+        'Покупатель уточняет часы работы магазина.',
+        'Un client vérifie les horaires d’un magasin.',
+        'Ein Kunde erkundigt sich nach den Öffnungszeiten.',
+        'Un cliente comprueba el horario de una tienda.',
+        'Um cliente verifica o horário de uma loja.',
+        'Un cliente verifica gli orari di un negozio.'
+      ),
+      task: line(
+        'Find out if a shop is open on your free day.',
+        'Узнайте, открыт ли магазин в ваш выходной.',
+        'Vérifiez si un magasin est ouvert le jour où vous êtes libre.',
+        'Finde heraus, ob ein Laden an deinem freien Tag geöffnet ist.',
+        'Averigua si una tienda abre en tu día libre.',
+        'Descobre se uma loja está aberta no teu dia livre.',
+        'Scopri se un negozio è aperto nel tuo giorno libero.'
+      ),
+      distractors: ['Who', 'Where'],
       turns: [
         line(
-          'What time [does] the train leave?',
-          'Во сколько отправляется поезд?',
-          'À quelle heure part le train ?',
-          'Wann fährt der Zug ab?',
-          '¿A qué hora sale el tren?',
-          'A que horas parte o comboio?',
-          'A che ora parte il treno?'
+          'Does the shop open on Sunday?',
+          'Магазин открывается в воскресенье?',
+          'Le magasin ouvre le dimanche ?',
+          'Öffnet das Geschäft sonntags?',
+          '¿Abre la tienda los domingos?',
+          'A loja abre ao domingo?',
+          'Il negozio apre la domenica?'
+        ),
+        line('No, it doesn’t.', 'Нет.', 'Non.', 'Nein.', 'No.', 'Não.', 'No.'),
+        line(
+          '[What time] does it open on Monday?',
+          'Во сколько он открывается в понедельник?',
+          'À quelle heure ouvre-t-il le lundi ?',
+          'Um wie viel Uhr öffnet es montags?',
+          '¿A qué hora abre el lunes?',
+          'A que horas abre à segunda-feira?',
+          'A che ora apre il lunedì?'
         ),
         line(
-          'At quarter past eight.',
-          'В четверть девятого.',
-          'À huit heures et quart.',
-          'Um Viertel nach acht.',
-          'A las ocho y cuarto.',
-          'Às oito e um quarto.',
-          'Alle otto e un quarto.'
+          'At nine in the morning.',
+          'В девять утра.',
+          'À neuf heures du matin.',
+          'Um neun Uhr morgens.',
+          'A las nueve de la mañana.',
+          'Às nove da manhã.',
+          'Alle nove del mattino.'
         ),
         line(
-          'Does it [stop] near the school?',
-          'Он останавливается рядом со школой?',
-          'S’arrête-t-il près de l’école ?',
-          'Hält er in der Nähe der Schule?',
-          '¿Para cerca del colegio?',
-          'Para perto da escola?',
-          'Si ferma vicino alla scuola?'
-        ),
-        line('Yes, it does!', 'Да!', 'Oui !', 'Ja!', '¡Sí!', 'Sim!', 'Sì!'),
-      ],
-    },
-    {
-      title: 'Morning study',
-      distractors: ['does', 'Where'],
-      turns: [
-        line(
-          '[How] often do you study French?',
-          'Как часто ты учишь французский?',
-          'À quelle fréquence étudies-tu le français ?',
-          'Wie oft lernst du Französisch?',
-          '¿Con qué frecuencia estudias francés?',
-          'Com que frequência estudas francês?',
-          'Quanto spesso studi francese?'
+          'OK, I can come on Monday.',
+          'Хорошо, я могу прийти в понедельник.',
+          'D’accord, je peux venir lundi.',
+          'Okay, ich kann am Montag kommen.',
+          'Vale, puedo ir el lunes.',
+          'Está bem, posso ir na segunda.',
+          'Va bene, posso venire lunedì.'
         ),
         line(
-          'Every morning at seven.',
-          'Каждое утро в семь.',
-          'Chaque matin à sept heures.',
-          'Jeden Morgen um sieben.',
-          'Todas las mañanas a las siete.',
-          'Todas as manhãs às sete.',
-          'Ogni mattina alle sette.'
-        ),
-        line(
-          'Why [do] you study early?',
-          'Почему ты рано занимаешься?',
-          'Pourquoi étudies-tu tôt ?',
-          'Warum lernst du früh?',
-          '¿Por qué estudias temprano?',
-          'Porque é que estudas cedo?',
-          'Perché studi presto?'
-        ),
-        line(
-          'Because the house is quiet in the morning.',
-          'Потому что утром дома тихо.',
-          'Parce que la maison est calme le matin.',
-          'Weil es morgens zu Hause ruhig ist.',
-          'Porque la casa está tranquila por la mañana.',
-          'Porque a casa está calma de manhã.',
-          'Perché la casa è silenziosa al mattino.'
+          'See you then!',
+          'До встречи!',
+          'À lundi !',
+          'Bis dann!',
+          '¡Hasta entonces!',
+          'Até lá!',
+          'A lunedì!'
         ),
       ],
     },
     {
-      title: 'The local shop',
-      distractors: ['do', 'opens'],
+      title: 'The way to work',
+      context: line(
+        'Two colleagues compare their journeys to work.',
+        'Коллеги сравнивают, как добираются до работы.',
+        'Deux collègues comparent leurs trajets au travail.',
+        'Zwei Kollegen vergleichen ihre Arbeitswege.',
+        'Dos compañeros comparan sus trayectos al trabajo.',
+        'Dois colegas comparam as viagens para o trabalho.',
+        'Due colleghi confrontano il tragitto per il lavoro.'
+      ),
+      task: line(
+        'Ask how someone travels to work and why.',
+        'Спросите, как и почему человек добирается до работы.',
+        'Demandez comment et pourquoi une personne va au travail.',
+        'Frage, wie und warum jemand zur Arbeit fährt.',
+        'Pregunta cómo va alguien al trabajo y por qué.',
+        'Pergunta como vai alguém para o trabalho e porquê.',
+        'Chiedi come e perché qualcuno va al lavoro.'
+      ),
+      distractors: ['drive', 'driving'],
       turns: [
         line(
-          'When [does] the shop open?',
-          'Когда открывается магазин?',
-          'Quand ouvre le magasin ?',
-          'Wann öffnet der Laden?',
-          '¿Cuándo abre la tienda?',
-          'Quando abre a loja?',
-          'Quando apre il negozio?'
+          'Do you live near work?',
+          'Ты живёшь рядом с работой?',
+          'Tu habites près de ton travail ?',
+          'Wohnst du in der Nähe deiner Arbeit?',
+          '¿Vives cerca del trabajo?',
+          'Vives perto do trabalho?',
+          'Abiti vicino al lavoro?'
         ),
         line(
-          'It opens at eight o’clock.',
-          'Он открывается в восемь часов.',
-          'Il ouvre à huit heures.',
-          'Er öffnet um acht Uhr.',
-          'Abre a las ocho en punto.',
-          'Abre às oito em ponto.',
-          'Apre alle otto in punto.'
+          'No. I go to work by bus.',
+          'Нет. Я езжу на работу на автобусе.',
+          'Non. Je vais au travail en bus.',
+          'Nein. Ich fahre mit dem Bus zur Arbeit.',
+          'No. Voy al trabajo en autobús.',
+          'Não. Vou para o trabalho de autocarro.',
+          'No. Vado al lavoro in autobus.'
         ),
         line(
-          'Does it [open] on Sunday?',
-          'Он открывается по воскресеньям?',
-          'Ouvre-t-il le dimanche ?',
-          'Öffnet er am Sonntag?',
-          '¿Abre el domingo?',
-          'Abre ao domingo?',
-          'Apre la domenica?'
+          'Does Ana drive?',
+          'Ана ездит на машине?',
+          'Ana conduit ?',
+          'Fährt Ana mit dem Auto?',
+          '¿Conduce Ana?',
+          'A Ana conduz?',
+          'Ana guida?'
         ),
         line(
-          'No, it doesn’t open on Sunday.',
-          'Нет, по воскресеньям он не открывается.',
-          'Non, il n’ouvre pas le dimanche.',
-          'Nein, am Sonntag öffnet er nicht.',
-          'No, no abre el domingo.',
-          'Não, não abre ao domingo.',
-          'No, la domenica non apre.'
+          'No, she [doesn’t]. She goes by train.',
+          'Нет. Она ездит на поезде.',
+          'Non. Elle prend le train.',
+          'Nein. Sie fährt mit dem Zug.',
+          'No. Va en tren.',
+          'Não. Vai de comboio.',
+          'No. Va in treno.'
         ),
-      ],
-    },
-    {
-      title: 'School time',
-      distractors: ['do', 'starts'],
-      turns: [
+        line('Why?', 'Почему?', 'Pourquoi ?', 'Warum?', '¿Por qué?', 'Porquê?', 'Perché?'),
         line(
-          'What time does school [start]?',
-          'Во сколько начинаются занятия в школе?',
-          'À quelle heure commence l’école ?',
-          'Wann beginnt die Schule?',
-          '¿A qué hora empieza el colegio?',
-          'A que horas começa a escola?',
-          'A che ora inizia la scuola?'
+          'Because she lives near the station.',
+          'Потому что она живёт рядом со станцией.',
+          'Parce qu’elle habite près de la gare.',
+          'Weil sie in der Nähe des Bahnhofs wohnt.',
+          'Porque vive cerca de la estación.',
+          'Porque vive perto da estação.',
+          'Perché abita vicino alla stazione.'
         ),
-        line(
-          'School starts at half past eight.',
-          'Занятия начинаются в полдевятого.',
-          'L’école commence à huit heures et demie.',
-          'Die Schule beginnt um halb neun.',
-          'El colegio empieza a las ocho y media.',
-          'A escola começa às oito e meia.',
-          'La scuola inizia alle otto e mezza.'
-        ),
-        line(
-          '[Do] you go by bus?',
-          'Ты ездишь на автобусе?',
-          'Y vas-tu en bus ?',
-          'Fährst du mit dem Bus?',
-          '¿Vas en autobús?',
-          'Vais de autocarro?',
-          'Vai in autobus?'
-        ),
-        line(
-          'Yes, the bus stops near my house.',
-          'Да, автобус останавливается рядом с моим домом.',
-          'Oui, le bus s’arrête près de ma maison.',
-          'Ja, der Bus hält in der Nähe meines Hauses.',
-          'Sí, el autobús para cerca de mi casa.',
-          'Sim, o autocarro para perto da minha casa.',
-          'Sì, l’autobus si ferma vicino a casa mia.'
-        ),
-      ],
-    },
-    {
-      title: 'Visiting Italy',
-      distractors: ['does', 'visits'],
-      turns: [
-        line(
-          'How often [do] you visit Italy?',
-          'Как часто ты бываешь в Италии?',
-          'À quelle fréquence visites-tu l’Italie ?',
-          'Wie oft besuchst du Italien?',
-          '¿Con qué frecuencia visitas Italia?',
-          'Com que frequência visitas Itália?',
-          'Quanto spesso visiti l’Italia?'
-        ),
-        line(
-          'Twice a year, with my sister.',
-          'Два раза в год, с сестрой.',
-          'Deux fois par an, avec ma sœur.',
-          'Zweimal im Jahr, mit meiner Schwester.',
-          'Dos veces al año, con mi hermana.',
-          'Duas vezes por ano, com a minha irmã.',
-          'Due volte all’anno, con mia sorella.'
-        ),
-        line(
-          'Does she [visit] France, too?',
-          'Она во Францию тоже ездит?',
-          'Visite-t-elle aussi la France ?',
-          'Besucht sie auch Frankreich?',
-          '¿También visita Francia?',
-          'Ela também visita França?',
-          'Visita anche la Francia?'
-        ),
-        line(
-          'Yes, once a year!',
-          'Да, раз в год!',
-          'Oui, une fois par an !',
-          'Ja, einmal im Jahr!',
-          '¡Sí, una vez al año!',
-          'Sim, uma vez por ano!',
-          'Sì, una volta all’anno!'
-        ),
-      ],
-    },
-    {
-      title: 'Driving to work',
-      distractors: ['Do', 'drives'],
-      turns: [
-        line(
-          '[Does] your brother drive to work?',
-          'Твой брат ездит на работу на машине?',
-          'Ton frère va-t-il au travail en voiture ?',
-          'Fährt dein Bruder mit dem Auto zur Arbeit?',
-          '¿Tu hermano va en coche al trabajo?',
-          'O teu irmão vai de carro para o trabalho?',
-          'Tuo fratello va al lavoro in macchina?'
-        ),
-        line(
-          'No, he [doesn’t]. He doesn’t have a car.',
-          'Нет. У него нет машины.',
-          'Non. Il n’a pas de voiture.',
-          'Nein. Er hat kein Auto.',
-          'No. No tiene coche.',
-          'Não. Ele não tem carro.',
-          'No. Non ha la macchina.'
-        ),
-        line(
-          'How does he go to work?',
-          'Как он добирается на работу?',
-          'Comment va-t-il au travail ?',
-          'Wie kommt er zur Arbeit?',
-          '¿Cómo va al trabajo?',
-          'Como vai para o trabalho?',
-          'Come va al lavoro?'
-        ),
-        line(
-          'He goes on the bus!',
-          'Он ездит на автобусе!',
-          'Il prend le bus !',
-          'Er fährt mit dem Bus!',
-          '¡Va en autobús!',
-          'Vai de autocarro!',
-          'Va in autobus!'
-        ),
-      ],
-    },
-    {
-      title: 'Quiet house',
-      distractors: ['do', 'Where'],
-      turns: [
-        line(
-          '[Why] does Sam work at home on Friday?',
-          'Почему Сэм работает дома по пятницам?',
-          'Pourquoi Sam travaille-t-il à la maison le vendredi ?',
-          'Warum arbeitet Sam am Freitag zu Hause?',
-          '¿Por qué trabaja Sam en casa el viernes?',
-          'Porque é que o Sam trabalha em casa à sexta?',
-          'Perché Sam lavora da casa il venerdì?'
-        ),
-        line(
-          '[Because] his house is quiet!',
-          'Потому что у него дома тихо!',
-          'Parce que sa maison est calme !',
-          'Weil es bei ihm zu Hause ruhig ist!',
-          '¡Porque su casa es tranquila!',
-          'Porque a casa dele é calma!',
-          'Perché casa sua è silenziosa!'
-        ),
-        line(
-          'Does he finish work early?',
-          'Он рано заканчивает работу?',
-          'Finit-il le travail tôt ?',
-          'Macht er früh Feierabend?',
-          '¿Termina de trabajar temprano?',
-          'Acaba o trabalho cedo?',
-          'Finisce di lavorare presto?'
-        ),
-        line('Yes, he does!', 'Да!', 'Oui !', 'Ja!', '¡Sí!', 'Sim!', 'Sì!'),
-      ],
-    },
-    {
-      title: 'Free time questions',
-      distractors: ['Does', 'plays'],
-      turns: [
-        line(
-          'What [do] your friends do at the weekend?',
-          'Чем твои друзья занимаются на выходных?',
-          'Que font tes amis le week-end ?',
-          'Was machen deine Freunde am Wochenende?',
-          '¿Qué hacen tus amigos el fin de semana?',
-          'O que fazem os teus amigos ao fim de semana?',
-          'Cosa fanno i tuoi amici nel fine settimana?'
-        ),
-        line(
-          'They [play] tennis or go for a walk.',
-          'Они играют в теннис или ходят гулять.',
-          'Ils jouent au tennis ou vont se promener.',
-          'Sie spielen Tennis oder gehen spazieren.',
-          'Juegan al tenis o salen a pasear.',
-          'Jogam ténis ou vão dar um passeio.',
-          'Giocano a tennis o fanno una passeggiata.'
-        ),
-        line(
-          'Do they live near you?',
-          'Они живут рядом с тобой?',
-          'Habitent-ils près de chez toi ?',
-          'Wohnen sie in deiner Nähe?',
-          '¿Viven cerca de ti?',
-          'Vivem perto de ti?',
-          'Abitano vicino a te?'
-        ),
-        line('Yes, they do!', 'Да!', 'Oui !', 'Ja!', '¡Sí!', 'Sim!', 'Sì!'),
       ],
     },
   ],
   choiceExercise: [
+    {
+      prompt: 'Does the train stop in the city centre?',
+      options: ['Yes, I am.', 'Yes, it does.', 'Yes, they do.'],
+      answerIndex: 1,
+      completed: 'Yes, it does.',
+      explanation: line(
+        'Use it does to answer about the train.',
+        'Отвечайте о поезде с it does.',
+        'Utilisez it does pour répondre sur le train.',
+        'Benutze it does für die Antwort über den Zug.',
+        'Usa it does para responder sobre el tren.',
+        'Usa it does para responder sobre o comboio.',
+        'Usa it does per rispondere sul treno.'
+      ),
+    },
+    {
+      prompt: 'Why do you study English?',
+      options: ['At nine o’clock.', 'Near the station.', 'Because I like languages.'],
+      answerIndex: 2,
+      completed: 'Because I like languages.',
+      explanation: line(
+        'Use because to give the reason.',
+        'Используйте because, чтобы назвать причину.',
+        'Utilisez because pour donner la raison.',
+        'Benutze because, um den Grund zu nennen.',
+        'Usa because para dar el motivo.',
+        'Usa because para dar o motivo.',
+        'Usa because per indicare il motivo.'
+      ),
+    },
+
     {
       prompt: '___ your sister live in Spain?',
       options: ['Do', 'Does', 'Is'],

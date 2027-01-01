@@ -125,9 +125,14 @@
   cursor: pointer;
 }
 
-.exercise-card:hover {
+.exercise-card:hover:not(:disabled) {
   background: var(--soft);
   border-color: var(--accent);
+}
+
+.exercise-card:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
 }
 
 .exercise-card strong {
