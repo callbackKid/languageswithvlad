@@ -15,7 +15,6 @@ export default buildLesson(
   ),
   [
     {
-      title: 'My name',
       term: line(
         'my name',
         'моё имя',
@@ -26,48 +25,8 @@ export default buildLesson(
         'il mio nome'
       ),
       example: 'My name is Sam.',
-      turns: [
-        line(
-          'Hello! [My] name is Sam.',
-          'Привет! Меня зовут Сэм.',
-          'Bonjour ! Je m’appelle Sam.',
-          'Hallo! Mein Name ist Sam.',
-          '¡Hola! Mi nombre es Sam.',
-          'Olá! O meu nome é Sam.',
-          'Ciao! Il mio nome è Sam.'
-        ),
-        line(
-          'Hi, Sam! My name is Ana.',
-          'Привет, Сэм! Меня зовут Ана.',
-          'Salut, Sam ! Je m’appelle Ana.',
-          'Hi, Sam! Mein Name ist Ana.',
-          '¡Hola, Sam! Mi nombre es Ana.',
-          'Olá, Sam! O meu nome é Ana.',
-          'Ciao, Sam! Il mio nome è Ana.'
-        ),
-        line(
-          'Where are you from, Ana?',
-          'Откуда ты, Ана?',
-          'D’où viens-tu, Ana ?',
-          'Woher kommst du, Ana?',
-          '¿De dónde eres, Ana?',
-          'De onde és, Ana?',
-          'Di dove sei, Ana?'
-        ),
-        line(
-          'I am from Brazil. Nice to meet you!',
-          'Я из Бразилии. Приятно познакомиться!',
-          'Je viens du Brésil. Ravie de te rencontrer !',
-          'Ich komme aus Brasilien. Freut mich!',
-          'Soy de Brasil. ¡Mucho gusto!',
-          'Sou do Brasil. Muito prazer!',
-          'Vengo dal Brasile. Piacere!'
-        ),
-      ],
-      alternatives: ['Your', 'His'],
     },
     {
-      title: 'Your seat',
       term: line(
         'your seat',
         'твоё место',
@@ -78,48 +37,8 @@ export default buildLesson(
         'il tuo posto'
       ),
       example: 'Here is your seat.',
-      turns: [
-        line(
-          'Hello, Sam! Is this [your] seat?',
-          'Привет, Сэм! Это твоё место?',
-          'Bonjour, Sam ! Est-ce ta place ?',
-          'Hallo, Sam! Ist das dein Platz?',
-          '¡Hola, Sam! ¿Es este tu asiento?',
-          'Olá, Sam! Este é o teu lugar?',
-          'Ciao, Sam! È questo il tuo posto?'
-        ),
-        line(
-          'Yes, it is my seat. Thanks!',
-          'Да, это моё место. Спасибо!',
-          'Oui, c’est ma place. Merci !',
-          'Ja, das ist mein Platz. Danke!',
-          'Sí, es mi asiento. ¡Gracias!',
-          'Sim, é o meu lugar. Obrigado!',
-          'Sì, è il mio posto. Grazie!'
-        ),
-        line(
-          'And where is your bag?',
-          'А где твоя сумка?',
-          'Et où est ton sac ?',
-          'Und wo ist deine Tasche?',
-          '¿Y dónde está tu bolsa?',
-          'E onde está o teu saco?',
-          'E dov’è la tua borsa?'
-        ),
-        line(
-          'My bag is here.',
-          'Моя сумка здесь.',
-          'Mon sac est ici.',
-          'Meine Tasche ist hier.',
-          'Mi bolsa está aquí.',
-          'O meu saco está aqui.',
-          'La mia borsa è qui.'
-        ),
-      ],
-      alternatives: ['my', 'his'],
     },
     {
-      title: 'His coat',
       term: line(
         'his coat',
         'его пальто',
@@ -130,48 +49,8 @@ export default buildLesson(
         'il suo cappotto (di lui)'
       ),
       example: 'His coat is here.',
-      turns: [
-        line(
-          'Where is Sam?',
-          'Где Сэм?',
-          'Où est Sam ?',
-          'Wo ist Sam?',
-          '¿Dónde está Sam?',
-          'Onde está o Sam?',
-          'Dov’è Sam?'
-        ),
-        line(
-          'He is at home, and [his] coat is here.',
-          'Он дома, а его пальто здесь.',
-          'Il est à la maison, et son manteau est ici.',
-          'Er ist zu Hause, und sein Mantel ist hier.',
-          'Está en casa y su abrigo está aquí.',
-          'Ele está em casa e o casaco dele está aqui.',
-          'È a casa e il suo cappotto è qui.'
-        ),
-        line(
-          'Is his pen in his coat?',
-          'Его ручка в пальто?',
-          'Son stylo est-il dans son manteau ?',
-          'Ist sein Stift in seinem Mantel?',
-          '¿Está su bolígrafo en su abrigo?',
-          'A caneta dele está no casaco?',
-          'La sua penna è nel suo cappotto?'
-        ),
-        line(
-          'Yes, his pen is in his coat.',
-          'Да, его ручка в пальто.',
-          'Oui, son stylo est dans son manteau.',
-          'Ja, sein Stift ist in seinem Mantel.',
-          'Sí, su bolígrafo está en su abrigo.',
-          'Sim, a caneta dele está no casaco.',
-          'Sì, la sua penna è nel suo cappotto.'
-        ),
-      ],
-      alternatives: ['her', 'my'],
     },
     {
-      title: 'Her bag',
       term: line(
         'her bag',
         'её сумка',
@@ -182,48 +61,8 @@ export default buildLesson(
         'la sua borsa (di lei)'
       ),
       example: 'Her bag is in the car.',
-      turns: [
-        line(
-          'Is Ana ready?',
-          'Ана готова?',
-          'Ana est-elle prête ?',
-          'Ist Ana bereit?',
-          '¿Ana está lista?',
-          'A Ana está pronta?',
-          'Ana è pronta?'
-        ),
-        line(
-          'Yes, [her] bag is in the car.',
-          'Да, её сумка в машине.',
-          'Oui, son sac est dans la voiture.',
-          'Ja, ihre Tasche ist im Auto.',
-          'Sí, su bolsa está en el coche.',
-          'Sim, o saco dela está no carro.',
-          'Sì, la sua borsa è in macchina.'
-        ),
-        line(
-          'Does she have her book?',
-          'У неё с собой своя книга?',
-          'A-t-elle son livre ?',
-          'Hat sie ihr Buch?',
-          '¿Tiene su libro?',
-          'Ela tem o livro dela?',
-          'Ha il suo libro?'
-        ),
-        line(
-          'Yes, her book is in her bag.',
-          'Да, её книга в сумке.',
-          'Oui, son livre est dans son sac.',
-          'Ja, ihr Buch ist in ihrer Tasche.',
-          'Sí, su libro está en su bolsa.',
-          'Sim, o livro dela está no saco.',
-          'Sì, il suo libro è nella sua borsa.'
-        ),
-      ],
-      alternatives: ['his', 'our'],
     },
     {
-      title: 'Its tail',
       term: line(
         'its tail',
         'его / её хвост (животного)',
@@ -234,48 +73,8 @@ export default buildLesson(
         'la sua coda'
       ),
       example: 'My cat has a nice tail. Its tail is here.',
-      turns: [
-        line(
-          'Do you have a pet, Ana?',
-          'У тебя есть питомец, Ана?',
-          'As-tu un animal de compagnie, Ana ?',
-          'Hast du ein Haustier, Ana?',
-          '¿Tienes mascota, Ana?',
-          'Tens um animal de estimação, Ana?',
-          'Hai un animale domestico, Ana?'
-        ),
-        line(
-          'Yes, I have a cat. [Its] name is Sam!',
-          'Да, у меня есть кот. Его зовут Сэм!',
-          'Oui, j’ai un chat. Il s’appelle Sam !',
-          'Ja, ich habe eine Katze. Sie heißt Sam!',
-          'Sí, tengo un gato. ¡Se llama Sam!',
-          'Sim, tenho um gato. O nome dele é Sam!',
-          'Sì, ho un gatto. Si chiama Sam!'
-        ),
-        line(
-          'Nice! Where is its ball?',
-          'Здорово! Где его мяч?',
-          'Chouette ! Où est son ballon ?',
-          'Schön! Wo ist ihr Ball?',
-          '¡Qué bien! ¿Dónde está su pelota?',
-          'Que bom! Onde está a bola dele?',
-          'Bello! Dov’è la sua palla?'
-        ),
-        line(
-          'Its ball is at home.',
-          'Его мяч дома.',
-          'Son ballon est à la maison.',
-          'Ihr Ball ist zu Hause.',
-          'Su pelota está en casa.',
-          'A bola dele está em casa.',
-          'La sua palla è a casa.'
-        ),
-      ],
-      alternatives: ['His', 'Their'],
     },
     {
-      title: 'Our house',
       term: line(
         'our house',
         'наш дом',
@@ -286,48 +85,8 @@ export default buildLesson(
         'la nostra casa'
       ),
       example: 'Our house is in Spain.',
-      turns: [
-        line(
-          'Hi, Sam! [Our] house is in Portugal.',
-          'Привет, Сэм! Наш дом в Португалии.',
-          'Salut, Sam ! Notre maison est au Portugal.',
-          'Hi, Sam! Unser Haus ist in Portugal.',
-          '¡Hola, Sam! Nuestra casa está en Portugal.',
-          'Olá, Sam! A nossa casa fica em Portugal.',
-          'Ciao, Sam! La nostra casa è in Portogallo.'
-        ),
-        line(
-          'Nice! Is your cat in your house?',
-          'Здорово! А ваш кот у вас дома?',
-          'Chouette ! Votre chat est-il dans votre maison ?',
-          'Schön! Ist eure Katze in eurem Haus?',
-          '¡Qué bien! ¿Vuestro gato está en vuestra casa?',
-          'Que bom! O vosso gato está em vossa casa?',
-          'Bello! Il vostro gatto è a casa vostra?'
-        ),
-        line(
-          'Yes, our cat is at home!',
-          'Да, наш кот дома!',
-          'Oui, notre chat est à la maison !',
-          'Ja, unsere Katze ist zu Hause!',
-          '¡Sí, nuestro gato está en casa!',
-          'Sim, o nosso gato está em casa!',
-          'Sì, il nostro gatto è a casa!'
-        ),
-        line(
-          'Good! Nice to see you, Ana!',
-          'Отлично! Рад тебя видеть, Ана!',
-          'Bien ! Content de te voir, Ana !',
-          'Gut! Schön, dich zu sehen, Ana!',
-          '¡Bien! ¡Qué alegría verte, Ana!',
-          'Ótimo! Que bom ver-te, Ana!',
-          'Bene! Che piacere vederti, Ana!'
-        ),
-      ],
-      alternatives: ['My', 'Their'],
     },
     {
-      title: 'Their bikes',
       term: line(
         'their bikes',
         'их велосипеды',
@@ -338,48 +97,8 @@ export default buildLesson(
         'le loro bici'
       ),
       example: 'Their bikes are at home.',
-      turns: [
-        line(
-          'Do they have a car?',
-          'У них есть машина?',
-          'Ont-ils une voiture ?',
-          'Haben sie ein Auto?',
-          '¿Tienen coche?',
-          'Eles têm carro?',
-          'Hanno la macchina?'
-        ),
-        line(
-          'No, they have [their] bikes.',
-          'Нет, у них есть свои велосипеды.',
-          'Non, ils ont leurs vélos.',
-          'Nein, sie haben ihre Fahrräder.',
-          'No, tienen sus bicis.',
-          'Não, eles têm as bicicletas deles.',
-          'No, hanno le loro bici.'
-        ),
-        line(
-          'Where are their bikes?',
-          'Где их велосипеды?',
-          'Où sont leurs vélos ?',
-          'Wo sind ihre Fahrräder?',
-          '¿Dónde están sus bicis?',
-          'Onde estão as bicicletas deles?',
-          'Dove sono le loro bici?'
-        ),
-        line(
-          'Their bikes are at our house.',
-          'Их велосипеды у нас дома.',
-          'Leurs vélos sont chez nous.',
-          'Ihre Fahrräder sind bei uns zu Hause.',
-          'Sus bicis están en nuestra casa.',
-          'As bicicletas deles estão na nossa casa.',
-          'Le loro bici sono a casa nostra.'
-        ),
-      ],
-      alternatives: ['our', 'his'],
     },
     {
-      title: 'My sister',
       term: line(
         'my sister',
         'моя сестра',
@@ -390,48 +109,8 @@ export default buildLesson(
         'mia sorella'
       ),
       example: 'My sister is from Italy.',
-      turns: [
-        line(
-          'Who is she, Sam?',
-          'Кто она, Сэм?',
-          'Qui est-elle, Sam ?',
-          'Wer ist sie, Sam?',
-          '¿Quién es ella, Sam?',
-          'Quem é ela, Sam?',
-          'Chi è lei, Sam?'
-        ),
-        line(
-          'She is [my] sister, Ana.',
-          'Это моя сестра, Ана.',
-          'C’est ma sœur, Ana.',
-          'Das ist meine Schwester, Ana.',
-          'Es mi hermana, Ana.',
-          'É a minha irmã, Ana.',
-          'È mia sorella, Ana.'
-        ),
-        line(
-          'Does your sister have a pet?',
-          'У твоей сестры есть питомец?',
-          'Ta sœur a-t-elle un animal de compagnie ?',
-          'Hat deine Schwester ein Haustier?',
-          '¿Tu hermana tiene mascota?',
-          'A tua irmã tem um animal de estimação?',
-          'Tua sorella ha un animale domestico?'
-        ),
-        line(
-          'Yes, she has a cat. Its tail is nice!',
-          'Да, у неё есть кот. У него красивый хвост!',
-          'Oui, elle a un chat. Sa queue est jolie !',
-          'Ja, sie hat eine Katze. Ihr Schwanz ist hübsch!',
-          'Sí, tiene un gato. ¡Su cola es bonita!',
-          'Sim, tem um gato. A cauda dele é bonita!',
-          'Sì, ha un gatto. La sua coda è bella!'
-        ),
-      ],
-      alternatives: ['your', 'her'],
     },
     {
-      title: 'Your book',
       term: line(
         'your book',
         'твоя книга',
@@ -442,48 +121,8 @@ export default buildLesson(
         'il tuo libro'
       ),
       example: 'Here is your book.',
-      turns: [
-        line(
-          'Hello, Ana! Do you have [your] book?',
-          'Привет, Ана! У тебя с собой твоя книга?',
-          'Bonjour, Ana ! As-tu ton livre ?',
-          'Hallo, Ana! Hast du dein Buch?',
-          '¡Hola, Ana! ¿Tienes tu libro?',
-          'Olá, Ana! Tens o teu livro?',
-          'Ciao, Ana! Hai il tuo libro?'
-        ),
-        line(
-          'Yes, my book is in my bag.',
-          'Да, моя книга у меня в сумке.',
-          'Oui, mon livre est dans mon sac.',
-          'Ja, mein Buch ist in meiner Tasche.',
-          'Sí, mi libro está en mi bolsa.',
-          'Sim, o meu livro está no meu saco.',
-          'Sì, il mio libro è nella mia borsa.'
-        ),
-        line(
-          'Do you have your pen, too?',
-          'А твоя ручка у тебя тоже с собой?',
-          'As-tu ton stylo aussi ?',
-          'Hast du auch deinen Stift?',
-          '¿Tienes también tu bolígrafo?',
-          'Também tens a tua caneta?',
-          'Hai anche la tua penna?'
-        ),
-        line(
-          'Yes, I am ready!',
-          'Да, я готова!',
-          'Oui, je suis prête !',
-          'Ja, ich bin bereit!',
-          '¡Sí, estoy lista!',
-          'Sim, estou pronta!',
-          'Sì, sono pronta!'
-        ),
-      ],
-      alternatives: ['my', 'his'],
     },
     {
-      title: 'Our teacher',
       term: line(
         'our teacher',
         'наш учитель',
@@ -494,45 +133,280 @@ export default buildLesson(
         'il nostro insegnante'
       ),
       example: 'Our teacher is from Canada.',
+    },
+  ],
+  [
+    {
+      title: 'At a desk',
+      context: line(
+        'A student helps a classmate find a seat.',
+        'Ученик помогает найти место.',
+        'Un élève aide un camarade à trouver sa place.',
+        'Ein Schüler hilft einem Mitschüler, seinen Platz zu finden.',
+        'Un alumno ayuda a un compañero a encontrar su sitio.',
+        'Um aluno ajuda um colega a encontrar o seu lugar.',
+        'Uno studente aiuta un compagno a trovare il suo posto.'
+      ),
+      task: line(
+        'Show a classmate their seat and book.',
+        'Покажите однокурснику его место и книгу.',
+        'Montrez à un camarade sa place et son livre.',
+        'Zeige einem Mitschüler seinen Platz und sein Buch.',
+        'Muestra a un compañero su sitio y su libro.',
+        'Mostra a um colega o seu lugar e o seu livro.',
+        'Mostra a un compagno il suo posto e il suo libro.'
+      ),
+      distractors: ['His', 'Her'],
       turns: [
         line(
-          'Who is [our] teacher?',
-          'Кто наш учитель?',
-          'Qui est notre professeur ?',
-          'Wer ist unser Lehrer?',
-          '¿Quién es nuestro profesor?',
-          'Quem é o nosso professor?',
-          'Chi è il nostro insegnante?'
+          'Is this my seat?',
+          'Это моё место?',
+          'C’est ma place ?',
+          'Ist das mein Platz?',
+          '¿Es mi sitio?',
+          'É o meu lugar?',
+          'È il mio posto?'
         ),
         line(
-          'Our teacher is Sam. He is Canadian.',
-          'Наш учитель — Сэм. Он канадец.',
-          'Notre professeur, c’est Sam. Il est canadien.',
-          'Unser Lehrer ist Sam. Er ist Kanadier.',
-          'Nuestro profesor es Sam. Es canadiense.',
-          'O nosso professor é o Sam. Ele é canadiano.',
-          'Il nostro insegnante è Sam. È canadese.'
+          'Yes. [Your] book is here, too.',
+          'Да. Твоя книга тоже здесь.',
+          'Oui. Ton livre est là aussi.',
+          'Ja. Dein Buch ist auch hier.',
+          'Sí. Tu libro también está aquí.',
+          'Sim. O teu livro também está aqui.',
+          'Sì. Anche il tuo libro è qui.'
         ),
         line(
-          'Is our teacher here?',
-          'Наш учитель здесь?',
-          'Notre professeur est-il ici ?',
-          'Ist unser Lehrer hier?',
-          '¿Está aquí nuestro profesor?',
-          'O nosso professor está aqui?',
-          'Il nostro insegnante è qui?'
+          'And this pen?',
+          'А эта ручка?',
+          'Et ce stylo ?',
+          'Und dieser Stift?',
+          '¿Y este bolígrafo?',
+          'E esta caneta?',
+          'E questa penna?'
         ),
         line(
-          'Yes, he is here. Good morning!',
-          'Да, он здесь. Доброе утро!',
-          'Oui, il est ici. Bonjour !',
-          'Ja, er ist hier. Guten Morgen!',
-          'Sí, está aquí. ¡Buenos días!',
-          'Sim, está aqui. Bom dia!',
-          'Sì, è qui. Buongiorno!'
+          'Sorry, that is my pen.',
+          'Извини, это моя ручка.',
+          'Désolé, c’est mon stylo.',
+          'Entschuldigung, das ist mein Stift.',
+          'Perdón, es mi bolígrafo.',
+          'Desculpa, essa é a minha caneta.',
+          'Scusa, è la mia penna.'
         ),
       ],
-      alternatives: ['my', 'its'],
+    },
+    {
+      title: 'Bags and coats',
+      context: line(
+        'Friends sort their things before leaving.',
+        'Друзья собирают вещи перед уходом.',
+        'Des amis rassemblent leurs affaires avant de partir.',
+        'Freunde sammeln vor dem Gehen ihre Sachen.',
+        'Unos amigos recogen sus cosas antes de salir.',
+        'Uns amigos juntam as suas coisas antes de sair.',
+        'Gli amici raccolgono le loro cose prima di uscire.'
+      ),
+      task: line(
+        'Identify two things belonging to friends.',
+        'Уточните, кому принадлежат две вещи.',
+        'Identifiez deux objets appartenant à des amis.',
+        'Ordne zwei Dinge deinen Freunden zu.',
+        'Identifica dos cosas que pertenecen a amigos.',
+        'Identifica dois objetos de amigos.',
+        'Individua a chi appartengono due oggetti.'
+      ),
+      distractors: ['her', 'their'],
+      turns: [
+        line(
+          'Is this Ana’s bag?',
+          'Это сумка Аны?',
+          'C’est le sac d’Ana ?',
+          'Ist das Anas Tasche?',
+          '¿Es el bolso de Ana?',
+          'É a mala da Ana?',
+          'È la borsa di Ana?'
+        ),
+        line(
+          'Yes, it is her bag.',
+          'Да, это её сумка.',
+          'Oui, c’est son sac.',
+          'Ja, das ist ihre Tasche.',
+          'Sí, es su bolso.',
+          'Sim, é a mala dela.',
+          'Sì, è la sua borsa.'
+        ),
+        line(
+          'And Sam’s coat?',
+          'А пальто Сэма?',
+          'Et le manteau de Sam ?',
+          'Und Sams Mantel?',
+          '¿Y el abrigo de Sam?',
+          'E o casaco do Sam?',
+          'E il cappotto di Sam?'
+        ),
+        line(
+          '[His] coat is in the car.',
+          'Его пальто в машине.',
+          'Son manteau est dans la voiture.',
+          'Sein Mantel ist im Auto.',
+          'Su abrigo está en el coche.',
+          'O casaco dele está no carro.',
+          'Il suo cappotto è in macchina.'
+        ),
+      ],
+    },
+    {
+      title: 'A family photo',
+      context: line(
+        'Ana shows a photo of her family.',
+        'Ана показывает семейное фото.',
+        'Ana montre une photo de sa famille.',
+        'Ana zeigt ein Familienfoto.',
+        'Ana muestra una foto de su familia.',
+        'A Ana mostra uma fotografia da família.',
+        'Ana mostra una foto di famiglia.'
+      ),
+      task: line(
+        'Introduce someone in a family photo.',
+        'Представьте человека на семейном фото.',
+        'Présentez quelqu’un sur une photo de famille.',
+        'Stelle jemanden auf einem Familienfoto vor.',
+        'Presenta a alguien de una foto familiar.',
+        'Apresenta alguém numa fotografia de família.',
+        'Presenta qualcuno in una foto di famiglia.'
+      ),
+      distractors: ['our', 'your'],
+      turns: [
+        line(
+          'Who is she?',
+          'Кто она?',
+          'Qui est-ce ?',
+          'Wer ist sie?',
+          '¿Quién es ella?',
+          'Quem é ela?',
+          'Chi è lei?'
+        ),
+        line(
+          'She is my sister.',
+          'Это моя сестра.',
+          'C’est ma sœur.',
+          'Das ist meine Schwester.',
+          'Es mi hermana.',
+          'É a minha irmã.',
+          'È mia sorella.'
+        ),
+        line(
+          'And this is [her] house?',
+          'А это её дом?',
+          'Et c’est sa maison ?',
+          'Und das ist ihr Haus?',
+          '¿Y esta es su casa?',
+          'E esta é a casa dela?',
+          'E questa è casa sua?'
+        ),
+        line(
+          'Yes, in Italy.',
+          'Да, в Италии.',
+          'Oui, en Italie.',
+          'Ja, in Italien.',
+          'Sí, en Italia.',
+          'Sim, em Itália.',
+          'Sì, in Italia.'
+        ),
+      ],
+    },
+    {
+      title: 'The bikes',
+      context: line(
+        'Two friends talk about bikes at home.',
+        'Друзья говорят о велосипедах дома.',
+        'Deux amis parlent de vélos chez eux.',
+        'Zwei Freunde sprechen über Fahrräder zu Hause.',
+        'Dos amigos hablan de bicicletas en casa.',
+        'Dois amigos falam de bicicletas em casa.',
+        'Due amici parlano di biciclette a casa.'
+      ),
+      task: line(
+        'Say where your things and other people’s things are.',
+        'Скажите, где ваши и чужие вещи.',
+        'Dites où sont vos affaires et celles des autres.',
+        'Sage, wo deine und fremde Sachen sind.',
+        'Di dónde están tus cosas y las de otros.',
+        'Diz onde estão as tuas coisas e as dos outros.',
+        'Di’ dove sono le tue cose e quelle degli altri.'
+      ),
+      distractors: ['my', 'his'],
+      turns: [
+        line(
+          'Where are our bikes?',
+          'Где наши велосипеды?',
+          'Où sont nos vélos ?',
+          'Wo sind unsere Fahrräder?',
+          '¿Dónde están nuestras bicicletas?',
+          'Onde estão as nossas bicicletas?',
+          'Dove sono le nostre bici?'
+        ),
+        line(
+          'They are at home.',
+          'Они дома.',
+          'Ils sont à la maison.',
+          'Sie sind zu Hause.',
+          'Están en casa.',
+          'Estão em casa.',
+          'Sono a casa.'
+        ),
+        line(
+          'And Ana and Sam’s bikes?',
+          'А велосипеды Аны и Сэма?',
+          'Et les vélos d’Ana et de Sam ?',
+          'Und Anas und Sams Fahrräder?',
+          '¿Y las bicicletas de Ana y Sam?',
+          'E as bicicletas da Ana e do Sam?',
+          'E le bici di Ana e Sam?'
+        ),
+        line(
+          '[Their] bikes are here.',
+          'Их велосипеды здесь.',
+          'Leurs vélos sont ici.',
+          'Ihre Fahrräder sind hier.',
+          'Sus bicicletas están aquí.',
+          'As bicicletas deles estão aqui.',
+          'Le loro bici sono qui.'
+        ),
+      ],
+    },
+  ],
+  [
+    {
+      prompt: 'Is this my book? (You own the book.)',
+      options: ['Yes, that is their book.', 'No, this is his book.', 'No, this is my book.'],
+      answerIndex: 2,
+      completed: 'No, this is my book.',
+      explanation: line(
+        'Use my for something belonging to the speaker.',
+        'Используйте my для своей вещи.',
+        'Utilisez my pour ce qui vous appartient.',
+        'Benutze my für etwas, das dir gehört.',
+        'Usa my para algo que te pertenece.',
+        'Usa my para algo que te pertence.',
+        'Usa my per qualcosa che ti appartiene.'
+      ),
+    },
+    {
+      prompt: 'Where is Ana’s coat?',
+      options: ['Her coat is here.', 'His coat is here.', 'Our teacher is here.'],
+      answerIndex: 0,
+      completed: 'Her coat is here.',
+      explanation: line(
+        'Use her for something that belongs to Ana.',
+        'Используйте her для вещи Аны.',
+        'Utilisez her pour une chose qui appartient à Ana.',
+        'Benutze her für etwas, das Ana gehört.',
+        'Usa her para una cosa de Ana.',
+        'Usa her para algo da Ana.',
+        'Usa her per qualcosa di Ana.'
+      ),
     },
   ]
 );

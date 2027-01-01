@@ -72,6 +72,19 @@ export const NEWS: NewsDay[] = [
         kind: 'better',
         languages: ['en'],
         text: {
+          en: 'All 14 English lessons now contain shorter, realistic conversations, everyday role-play tasks and natural-reply exercises, with the original vocabulary preserved.',
+          ru: 'Во всех 14 уроках английского теперь есть короткие реалистичные диалоги, бытовые ролевые задания и упражнения на естественные ответы. Исходная лексика сохранена.',
+          fr: 'Les 14 leçons d’anglais proposent maintenant des dialogues courts et réalistes, des jeux de rôle du quotidien et des exercices de réponses naturelles, tout en conservant le vocabulaire initial.',
+          de: 'Alle 14 Englischlektionen enthalten jetzt kurze, realistische Gespräche, alltägliche Rollenspiele und Übungen zu natürlichen Antworten. Der ursprüngliche Wortschatz bleibt erhalten.',
+          es: 'Las 14 lecciones de inglés incluyen ahora diálogos breves y realistas, juegos de rol cotidianos y ejercicios de respuestas naturales, conservando el vocabulario original.',
+          pt: 'As 14 lições de inglês incluem agora diálogos curtos e realistas, atividades de representação de papéis do quotidiano e exercícios de respostas naturais, mantendo o vocabulário original.',
+          it: 'Tutte le 14 lezioni d’inglese includono ora dialoghi brevi e realistici, attività di ruolo quotidiane ed esercizi sulle risposte naturali, mantenendo il lessico originale.',
+        },
+      },
+      {
+        kind: 'better',
+        languages: ['en'],
+        text: {
           en: 'The Introductions and Free time lessons now have realistic conversations, role-play prompts and exercises for choosing natural replies.',
           ru: 'В уроках по знакомству и досугу появились реалистичные диалоги, задания для ролевых игр и упражнения на выбор естественных ответов.',
           fr: 'Les leçons sur les présentations et les loisirs proposent désormais des dialogues réalistes, des jeux de rôle et des exercices pour choisir des réponses naturelles.',

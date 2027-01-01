@@ -344,419 +344,326 @@ export default buildRichLesson({
   ],
   dialogues: [
     {
-      title: 'Home and work',
-      distractors: ['work', 'doesn’t'],
+      title: 'New neighbours',
+      context: line(
+        'Two neighbours find out about each other’s jobs.',
+        'Новые соседи узнают о работе друг друга.',
+        'Deux voisins parlent de leur travail.',
+        'Zwei Nachbarn sprechen über ihre Arbeit.',
+        'Dos vecinos hablan de su trabajo.',
+        'Dois vizinhos falam do seu trabalho.',
+        'Due vicini parlano del loro lavoro.'
+      ),
+      task: line(
+        'Explain where you and someone in your family work.',
+        'Расскажите, где работаете вы и кто-то из семьи.',
+        'Expliquez où vous travaillez et où travaille un membre de votre famille.',
+        'Erkläre, wo du und ein Familienmitglied arbeiten.',
+        'Explica dónde trabajáis tú y un familiar.',
+        'Explica onde trabalham tu e um familiar.',
+        'Spiega dove lavorate tu e un familiare.'
+      ),
+      distractors: ['work', 'working'],
       turns: [
         line(
-          'Hi, Ana! Where is Sam?',
-          'Привет, Ана! Где Сэм?',
-          'Salut, Ana ! Où est Sam ?',
-          'Hi, Ana! Wo ist Sam?',
-          '¡Hola, Ana! ¿Dónde está Sam?',
-          'Olá, Ana! Onde está o Sam?',
-          'Ciao, Ana! Dov’è Sam?'
+          'I live here. And you?',
+          'Я живу здесь. А ты?',
+          'J’habite ici. Et toi ?',
+          'Ich wohne hier. Und du?',
+          'Vivo aquí. ¿Y tú?',
+          'Vivo aqui. E tu?',
+          'Abito qui. E tu?'
         ),
         line(
-          'He [works] at home today.',
-          'Сегодня он работает дома.',
-          'Il travaille à la maison aujourd’hui.',
-          'Er arbeitet heute zu Hause.',
-          'Hoy trabaja en casa.',
-          'Hoje ele trabalha em casa.',
-          'Oggi lavora da casa.'
+          'I live here, too. I work at home.',
+          'Я тоже здесь живу. Работаю дома.',
+          'J’habite ici aussi. Je travaille à la maison.',
+          'Ich wohne auch hier. Ich arbeite zu Hause.',
+          'Yo también vivo aquí. Trabajo en casa.',
+          'Também vivo aqui. Trabalho em casa.',
+          'Abito qui anch’io. Lavoro da casa.'
         ),
         line(
-          'Do you work at home, too?',
-          'Ты тоже работаешь дома?',
-          'Travailles-tu à la maison aussi ?',
-          'Arbeitest du auch zu Hause?',
-          '¿Tú también trabajas en casa?',
-          'Também trabalhas em casa?',
-          'Lavori da casa anche tu?'
+          'My sister [works] at home, too.',
+          'Моя сестра тоже работает дома.',
+          'Ma sœur travaille à la maison aussi.',
+          'Meine Schwester arbeitet auch zu Hause.',
+          'Mi hermana también trabaja en casa.',
+          'A minha irmã também trabalha em casa.',
+          'Anche mia sorella lavora da casa.'
         ),
         line(
-          'No, I [don’t] work at home.',
-          'Нет, я не работаю дома.',
-          'Non, je ne travaille pas à la maison.',
-          'Nein, ich arbeite nicht zu Hause.',
-          'No, no trabajo en casa.',
-          'Não, não trabalho em casa.',
-          'No, non lavoro da casa.'
+          'Oh! I study in the morning.',
+          'О! Я учусь по утрам.',
+          'Ah ! J’étudie le matin.',
+          'Oh! Ich lerne morgens.',
+          '¡Ah! Estudio por la mañana.',
+          'Ah! Estudo de manhã.',
+          'Ah! Studio la mattina.'
+        ),
+        line(
+          'I study at night.',
+          'Я учусь по вечерам.',
+          'J’étudie le soir.',
+          'Ich lerne abends.',
+          'Estudio por la noche.',
+          'Estudo à noite.',
+          'Studio la sera.'
+        ),
+        line(
+          'Nice to meet you!',
+          'Приятно познакомиться!',
+          'Enchanté !',
+          'Freut mich!',
+          '¡Mucho gusto!',
+          'Muito prazer!',
+          'Piacere!'
         ),
       ],
     },
     {
-      title: 'Coffee or tea?',
-      distractors: ['likes', 'don’t'],
+      title: 'Something to drink',
+      context: line(
+        'A host offers a guest a drink.',
+        'Хозяин предлагает гостю напиток.',
+        'Un hôte propose une boisson à son invité.',
+        'Ein Gastgeber bietet einem Gast ein Getränk an.',
+        'Un anfitrión ofrece una bebida a su invitado.',
+        'Um anfitrião oferece uma bebida a um convidado.',
+        'Un padrone di casa offre da bere a un ospite.'
+      ),
+      task: line(
+        'Offer drinks and explain your preferences.',
+        'Предложите напитки и объясните свои предпочтения.',
+        'Proposez des boissons et expliquez vos préférences.',
+        'Biete Getränke an und erkläre deine Vorlieben.',
+        'Ofrece bebidas y explica tus preferencias.',
+        'Oferece bebidas e explica as tuas preferências.',
+        'Offri da bere e spiega le tue preferenze.'
+      ),
+      distractors: ['doesn’t', 'not'],
       turns: [
         line(
-          'Do you like coffee, Sam?',
-          'Ты любишь кофе, Сэм?',
-          'Aimes-tu le café, Sam ?',
-          'Magst du Kaffee, Sam?',
-          '¿Te gusta el café, Sam?',
-          'Gostas de café, Sam?',
-          'Ti piace il caffè, Sam?'
+          'Coffee or tea?',
+          'Кофе или чай?',
+          'Café ou thé ?',
+          'Kaffee oder Tee?',
+          '¿Café o té?',
+          'Café ou chá?',
+          'Caffè o tè?'
         ),
         line(
-          'No, I [don’t] drink coffee at night.',
-          'Нет, я не пью кофе на ночь.',
-          'Non, je ne bois pas de café le soir.',
-          'Nein, ich trinke abends keinen Kaffee.',
-          'No, no tomo café por la noche.',
-          'Não, não bebo café à noite.',
-          'No, non bevo caffè la sera.'
+          'Tea, please. I [don’t] drink coffee.',
+          'Чай, пожалуйста. Я не пью кофе.',
+          'Du thé, s’il vous plaît. Je ne bois pas de café.',
+          'Tee, bitte. Ich trinke keinen Kaffee.',
+          'Té, por favor. No tomo café.',
+          'Chá, por favor. Não bebo café.',
+          'Tè, per favore. Non bevo caffè.'
+        ),
+        line('And Ana?', 'А Ана?', 'Et Ana ?', 'Und Ana?', '¿Y Ana?', 'E a Ana?', 'E Ana?'),
+        line(
+          'She drinks coffee.',
+          'Она пьёт кофе.',
+          'Elle boit du café.',
+          'Sie trinkt Kaffee.',
+          'Ella toma café.',
+          'Ela bebe café.',
+          'Lei beve caffè.'
         ),
         line(
-          'And Ana? She [doesn’t] like tea.',
-          'А Ана? Она не любит чай.',
-          'Et Ana ? Elle n’aime pas le thé.',
-          'Und Ana? Sie mag keinen Tee.',
-          '¿Y Ana? A ella no le gusta el té.',
-          'E a Ana? Ela não gosta de chá.',
-          'E Ana? A lei non piace il tè.'
+          'OK, one tea and one coffee.',
+          'Хорошо, один чай и один кофе.',
+          'D’accord, un thé et un café.',
+          'Okay, einen Tee und einen Kaffee.',
+          'Vale, un té y un café.',
+          'Está bem, um chá e um café.',
+          'Va bene, un tè e un caffè.'
+        ),
+        line('Thank you!', 'Спасибо!', 'Merci !', 'Danke!', '¡Gracias!', 'Obrigado!', 'Grazie!'),
+      ],
+    },
+    {
+      title: 'A language partner',
+      context: line(
+        'Two students compare their language habits.',
+        'Два ученика сравнивают свои языковые привычки.',
+        'Deux élèves parlent de leurs habitudes d’apprentissage.',
+        'Zwei Schüler vergleichen ihre Lerngewohnheiten.',
+        'Dos alumnos comparan sus hábitos de estudio.',
+        'Dois alunos comparam os seus hábitos de estudo.',
+        'Due studenti confrontano le abitudini di studio.'
+      ),
+      task: line(
+        'Describe what you study and what a friend studies.',
+        'Расскажите, что изучаете вы и ваш друг.',
+        'Dites ce que vous étudiez et ce qu’un ami étudie.',
+        'Sage, was du und ein Freund lernen.',
+        'Di qué estudias tú y qué estudia un amigo.',
+        'Diz o que estudam tu e um amigo.',
+        'Di’ cosa studi tu e cosa studia un amico.'
+      ),
+      distractors: ['study', 'studying'],
+      turns: [
+        line(
+          'I study English every day.',
+          'Я учу английский каждый день.',
+          'J’étudie l’anglais tous les jours.',
+          'Ich lerne jeden Tag Englisch.',
+          'Estudio inglés todos los días.',
+          'Estudo inglês todos os dias.',
+          'Studio inglese ogni giorno.'
         ),
         line(
-          'She drinks hot coffee every morning.',
-          'Она пьёт горячий кофе каждое утро.',
-          'Elle boit du café chaud chaque matin.',
-          'Sie trinkt jeden Morgen heißen Kaffee.',
-          'Ella toma café caliente todas las mañanas.',
-          'Ela bebe café quente todas as manhãs.',
-          'Beve caffè caldo ogni mattina.'
+          'Ana [studies] French.',
+          'Ана учит французский.',
+          'Ana étudie le français.',
+          'Ana lernt Französisch.',
+          'Ana estudia francés.',
+          'A Ana estuda francês.',
+          'Ana studia francese.'
+        ),
+        line(
+          'I read short English stories.',
+          'Я читаю короткие рассказы на английском.',
+          'Je lis de courtes histoires en anglais.',
+          'Ich lese kurze englische Geschichten.',
+          'Leo cuentos cortos en inglés.',
+          'Leio histórias curtas em inglês.',
+          'Leggo racconti brevi in inglese.'
+        ),
+        line(
+          'She reads in French, too.',
+          'Она тоже читает на французском.',
+          'Elle lit aussi en français.',
+          'Sie liest auch auf Französisch.',
+          'También lee en francés.',
+          'Também lê em francês.',
+          'Legge anche in francese.'
+        ),
+        line(
+          'That’s good. I like English.',
+          'Здорово. Мне нравится английский.',
+          'C’est bien. J’aime l’anglais.',
+          'Das ist gut. Ich mag Englisch.',
+          'Qué bien. Me gusta el inglés.',
+          'Que bom. Gosto de inglês.',
+          'Bene. Mi piace l’inglese.'
+        ),
+        line(
+          'I like it, too.',
+          'Мне тоже.',
+          'Moi aussi.',
+          'Ich auch.',
+          'A mí también.',
+          'Eu também.',
+          'Anche a me.'
         ),
       ],
     },
     {
-      title: 'Living in Spain',
-      distractors: ['live', 'doesn’t'],
+      title: 'Dinner at home',
+      context: line(
+        'Two friends decide who cooks tonight.',
+        'Друзья решают, кто готовит сегодня вечером.',
+        'Deux amis décident qui cuisine ce soir.',
+        'Zwei Freunde entscheiden, wer heute Abend kocht.',
+        'Dos amigos deciden quién cocina esta noche.',
+        'Dois amigos decidem quem cozinha hoje à noite.',
+        'Due amici decidono chi cucina stasera.'
+      ),
+      task: line(
+        'Tell a friend who cooks at home and what you like to eat.',
+        'Расскажите другу, кто готовит дома и что вы любите есть.',
+        'Dites qui cuisine chez vous et ce que vous aimez manger.',
+        'Sage, wer zu Hause kocht und was du gern isst.',
+        'Di quién cocina en casa y qué te gusta comer.',
+        'Diz quem cozinha em casa e o que gostas de comer.',
+        'Di’ chi cucina a casa e cosa ti piace mangiare.'
+      ),
+      distractors: ['cook', 'cooking'],
       turns: [
         line(
-          'Where does your sister live?',
-          'Где живёт твоя сестра?',
-          'Où habite ta sœur ?',
-          'Wo wohnt deine Schwester?',
-          '¿Dónde vive tu hermana?',
-          'Onde vive a tua irmã?',
-          'Dove abita tua sorella?'
+          'I am hungry. Do we have food?',
+          'Я голоден. У нас есть еда?',
+          'J’ai faim. On a de quoi manger ?',
+          'Ich habe Hunger. Haben wir etwas zu essen?',
+          'Tengo hambre. ¿Tenemos comida?',
+          'Tenho fome. Temos comida?',
+          'Ho fame. Abbiamo da mangiare?'
         ),
         line(
-          'She [lives] in Spain, in a big city.',
-          'Она живёт в Испании, в большом городе.',
-          'Elle habite en Espagne, dans une grande ville.',
-          'Sie wohnt in Spanien, in einer großen Stadt.',
-          'Vive en España, en una ciudad grande.',
-          'Vive em Espanha, numa cidade grande.',
-          'Abita in Spagna, in una grande città.'
+          'Yes, Sam [cooks] every evening.',
+          'Да, Сэм готовит каждый вечер.',
+          'Oui, Sam cuisine tous les soirs.',
+          'Ja, Sam kocht jeden Abend.',
+          'Sí, Sam cocina todas las noches.',
+          'Sim, o Sam cozinha todas as noites.',
+          'Sì, Sam cucina tutte le sere.'
         ),
         line(
-          'Does she like it there?',
-          'Ей там нравится?',
-          'Ça lui plaît là-bas ?',
-          'Gefällt es ihr dort?',
-          '¿Le gusta vivir allí?',
-          'Ela gosta de viver lá?',
-          'Le piace lì?'
+          'Does he cook today?',
+          'Он сегодня готовит?',
+          'Il cuisine aujourd’hui ?',
+          'Kocht er heute?',
+          '¿Cocina hoy?',
+          'Ele cozinha hoje?',
+          'Cucina oggi?'
         ),
         line(
-          'Yes, she [likes] the food and the city!',
-          'Да, ей нравятся еда и город!',
-          'Oui, elle aime la nourriture et la ville !',
-          'Ja, sie mag das Essen und die Stadt!',
-          '¡Sí, le gustan la comida y la ciudad!',
-          'Sim, ela gosta da comida e da cidade!',
-          'Sì, le piacciono il cibo e la città!'
-        ),
-      ],
-    },
-    {
-      title: 'Reading every day',
-      distractors: ['read', 'watches'],
-      turns: [
-        line(
-          'What is in your bag, Sam?',
-          'Что в твоей сумке, Сэм?',
-          'Qu’y a-t-il dans ton sac, Sam ?',
-          'Was ist in deiner Tasche, Sam?',
-          '¿Qué hay en tu bolsa, Sam?',
-          'O que está no teu saco, Sam?',
-          'Cosa c’è nella tua borsa, Sam?'
+          'No, I cook today.',
+          'Нет, сегодня готовлю я.',
+          'Non, aujourd’hui je cuisine.',
+          'Nein, heute koche ich.',
+          'No, hoy cocino yo.',
+          'Não, hoje cozinho eu.',
+          'No, oggi cucino io.'
         ),
         line(
-          'A new book! I [read] every night.',
-          'Новая книга! Я читаю каждый вечер.',
-          'Un nouveau livre ! Je lis tous les soirs.',
-          'Ein neues Buch! Ich lese jeden Abend.',
-          '¡Un libro nuevo! Leo todas las noches.',
-          'Um livro novo! Leio todas as noites.',
-          'Un libro nuovo! Leggo ogni sera.'
+          'Great! I like your food.',
+          'Здорово! Мне нравится твоя еда.',
+          'Super ! J’aime ta cuisine.',
+          'Prima! Ich mag dein Essen.',
+          '¡Genial! Me gusta tu comida.',
+          'Ótimo! Gosto da tua comida.',
+          'Ottimo! Mi piace come cucini.'
         ),
-        line(
-          'Does Ana read at night?',
-          'Ана читает по вечерам?',
-          'Ana lit-elle le soir ?',
-          'Liest Ana abends?',
-          '¿Ana lee por la noche?',
-          'A Ana lê à noite?',
-          'Ana legge la sera?'
-        ),
-        line(
-          'Yes, she [reads] a short story every night.',
-          'Да, она читает короткий рассказ каждый вечер.',
-          'Oui, elle lit une histoire courte tous les soirs.',
-          'Ja, sie liest jeden Abend eine kurze Geschichte.',
-          'Sí, lee una historia corta cada noche.',
-          'Sim, lê uma história curta todas as noites.',
-          'Sì, legge una storia breve ogni sera.'
-        ),
-      ],
-    },
-    {
-      title: 'Studying languages',
-      distractors: ['study', 'don’t'],
-      turns: [
-        line(
-          'Do you study French, Ana?',
-          'Ты учишь французский, Ана?',
-          'Étudies-tu le français, Ana ?',
-          'Lernst du Französisch, Ana?',
-          '¿Estudias francés, Ana?',
-          'Estudas francês, Ana?',
-          'Studi francese, Ana?'
-        ),
-        line(
-          'Yes, I [study] French every day.',
-          'Да, я учу французский каждый день.',
-          'Oui, j’étudie le français tous les jours.',
-          'Ja, ich lerne jeden Tag Französisch.',
-          'Sí, estudio francés todos los días.',
-          'Sim, estudo francês todos os dias.',
-          'Sì, studio francese ogni giorno.'
-        ),
-        line('And Sam?', 'А Сэм?', 'Et Sam ?', 'Und Sam?', '¿Y Sam?', 'E o Sam?', 'E Sam?'),
-        line(
-          'He [studies] Spanish and Italian.',
-          'Он учит испанский и итальянский.',
-          'Il étudie l’espagnol et l’italien.',
-          'Er lernt Spanisch und Italienisch.',
-          'Él estudia español e italiano.',
-          'Ele estuda espanhol e italiano.',
-          'Lui studia spagnolo e italiano.'
-        ),
-      ],
-    },
-    {
-      title: 'Cooking at home',
-      distractors: ['cook', 'don’t'],
-      turns: [
-        line(
-          'I am hungry, Sam!',
-          'Я голодна, Сэм!',
-          'J’ai faim, Sam !',
-          'Ich habe Hunger, Sam!',
-          '¡Tengo hambre, Sam!',
-          'Estou com fome, Sam!',
-          'Ho fame, Sam!'
-        ),
-        line(
-          'My sister [cooks] good food at home.',
-          'Моя сестра вкусно готовит дома.',
-          'Ma sœur cuisine de bons plats à la maison.',
-          'Meine Schwester kocht zu Hause gut.',
-          'Mi hermana cocina muy bien en casa.',
-          'A minha irmã cozinha muito bem em casa.',
-          'Mia sorella cucina molto bene a casa.'
-        ),
-        line(
-          'Does she cook every day?',
-          'Она готовит каждый день?',
-          'Cuisine-t-elle tous les jours ?',
-          'Kocht sie jeden Tag?',
-          '¿Cocina todos los días?',
-          'Ela cozinha todos os dias?',
-          'Cucina ogni giorno?'
-        ),
-        line(
-          'No, she [doesn’t] cook every day.',
-          'Нет, она не готовит каждый день.',
-          'Non, elle ne cuisine pas tous les jours.',
-          'Nein, sie kocht nicht jeden Tag.',
-          'No, no cocina todos los días.',
-          'Não, ela não cozinha todos os dias.',
-          'No, non cucina ogni giorno.'
-        ),
-      ],
-    },
-    {
-      title: 'Good music',
-      distractors: ['like', 'doesn’t'],
-      turns: [
-        line(
-          'Listen! Do you [like] this music?',
-          'Послушай! Тебе нравится эта музыка?',
-          'Écoute ! Aimes-tu cette musique ?',
-          'Hör zu! Magst du diese Musik?',
-          '¡Escucha! ¿Te gusta esta música?',
-          'Ouve! Gostas desta música?',
-          'Ascolta! Ti piace questa musica?'
-        ),
-        line(
-          'Yes, I like Brazilian music!',
-          'Да, мне нравится бразильская музыка!',
-          'Oui, j’aime la musique brésilienne !',
-          'Ja, ich mag brasilianische Musik!',
-          '¡Sí, me gusta la música brasileña!',
-          'Sim, gosto de música brasileira!',
-          'Sì, mi piace la musica brasiliana!'
-        ),
-        line(
-          'Does your sister like it?',
-          'Твоей сестре она нравится?',
-          'Ta sœur aime cette musique ?',
-          'Gefällt sie deiner Schwester?',
-          '¿A tu hermana le gusta?',
-          'A tua irmã gosta?',
-          'A tua sorella piace?'
-        ),
-        line(
-          'Yes, she [likes] it, too!',
-          'Да, ей тоже нравится!',
-          'Oui, elle l’aime aussi !',
-          'Ja, sie mag sie auch!',
-          '¡Sí, a ella también le gusta!',
-          'Sim, ela também gosta!',
-          'Sì, piace anche a lei!'
-        ),
-      ],
-    },
-    {
-      title: 'Our cat',
-      distractors: ['watch', 'eat'],
-      turns: [
-        line(
-          'Look at our cat!',
-          'Посмотри на нашего кота!',
-          'Regarde notre chat !',
-          'Schau dir unsere Katze an!',
-          '¡Mira a nuestro gato!',
-          'Olha para o nosso gato!',
-          'Guarda il nostro gatto!'
-        ),
-        line(
-          'It [watches] the red ball every morning.',
-          'Он смотрит на красный мяч каждое утро.',
-          'Il regarde le ballon rouge chaque matin.',
-          'Sie beobachtet jeden Morgen den roten Ball.',
-          'Mira la pelota roja todas las mañanas.',
-          'Ele observa a bola vermelha todas as manhãs.',
-          'Guarda la palla rossa ogni mattina.'
-        ),
-        line(
-          'Is it hungry today?',
-          'Он сегодня голодный?',
-          'A-t-il faim aujourd’hui ?',
-          'Hat sie heute Hunger?',
-          '¿Tiene hambre hoy?',
-          'Tem fome hoje?',
-          'Ha fame oggi?'
-        ),
-        line(
-          'Yes, it [eats] in the morning and at night.',
-          'Да, он ест утром и вечером.',
-          'Oui, il mange le matin et le soir.',
-          'Ja, sie frisst morgens und abends.',
-          'Sí, come por la mañana y por la noche.',
-          'Sim, come de manhã e à noite.',
-          'Sì, mangia la mattina e la sera.'
-        ),
-      ],
-    },
-    {
-      title: 'Cold water',
-      distractors: ['drinks', 'eats'],
-      turns: [
-        line(
-          'I am hot and thirsty!',
-          'Мне жарко и хочется пить!',
-          'J’ai chaud et soif !',
-          'Mir ist heiß und ich bin durstig!',
-          '¡Tengo calor y sed!',
-          'Estou com calor e com sede!',
-          'Ho caldo e sete!'
-        ),
-        line(
-          'I [drink] cold water every day.',
-          'Я пью холодную воду каждый день.',
-          'Je bois de l’eau fraîche tous les jours.',
-          'Ich trinke jeden Tag kaltes Wasser.',
-          'Bebo agua fría todos los días.',
-          'Bebo água fria todos os dias.',
-          'Bevo acqua fredda ogni giorno.'
-        ),
-        line(
-          'Does Sam drink tea when it is hot?',
-          'Сэм пьёт чай, когда жарко?',
-          'Sam boit-il du thé quand il fait chaud ?',
-          'Trinkt Sam Tee, wenn es heiß ist?',
-          '¿Sam bebe té cuando hace calor?',
-          'O Sam bebe chá quando está calor?',
-          'Sam beve il tè quando fa caldo?'
-        ),
-        line(
-          'No, he [drinks] cold water, too!',
-          'Нет, он тоже пьёт холодную воду!',
-          'Non, il boit de l’eau fraîche aussi !',
-          'Nein, er trinkt auch kaltes Wasser!',
-          '¡No, él también bebe agua fría!',
-          'Não, ele também bebe água fria!',
-          'No, beve acqua fredda anche lui!'
-        ),
-      ],
-    },
-    {
-      title: 'Eating together',
-      distractors: ['cook', 'doesn’t'],
-      turns: [
-        line(
-          'Do you [eat] at home every day?',
-          'Вы едите дома каждый день?',
-          'Mangez-vous à la maison tous les jours ?',
-          'Esst ihr jeden Tag zu Hause?',
-          '¿Coméis en casa todos los días?',
-          'Comem em casa todos os dias?',
-          'Mangiate a casa ogni giorno?'
-        ),
-        line(
-          'Yes, we cook and eat in our house.',
-          'Да, мы готовим и едим у себя дома.',
-          'Oui, nous cuisinons et mangeons chez nous.',
-          'Ja, wir kochen und essen in unserem Haus.',
-          'Sí, cocinamos y comemos en nuestra casa.',
-          'Sim, cozinhamos e comemos em nossa casa.',
-          'Sì, cuciniamo e mangiamo a casa nostra.'
-        ),
-        line(
-          'Do Tom and Mia live in our city?',
-          'Том и Мия живут в нашем городе?',
-          'Tom et Mia habitent-ils dans notre ville ?',
-          'Wohnen Tom und Mia in unserer Stadt?',
-          '¿Tom y Mia viven en nuestra ciudad?',
-          'O Tom e a Mia vivem na nossa cidade?',
-          'Tom e Mia abitano nella nostra città?'
-        ),
-        line(
-          'No, they [don’t] live here. They live in Italy.',
-          'Нет, они здесь не живут. Они живут в Италии.',
-          'Non, ils n’habitent pas ici. Ils habitent en Italie.',
-          'Nein, sie wohnen nicht hier. Sie wohnen in Italien.',
-          'No, no viven aquí. Viven en Italia.',
-          'Não, não vivem aqui. Vivem em Itália.',
-          'No, non abitano qui. Abitano in Italia.'
-        ),
+        line('Thanks!', 'Спасибо!', 'Merci !', 'Danke!', '¡Gracias!', 'Obrigado!', 'Grazie!'),
       ],
     },
   ],
   choiceExercise: [
+    {
+      prompt: 'Tea or coffee? (You don’t drink coffee.)',
+      options: ['Coffee, please.', 'Tea, please. I don’t drink coffee.', 'She works at home.'],
+      answerIndex: 1,
+      completed: 'Tea, please. I don’t drink coffee.',
+      explanation: line(
+        'Decline coffee and say your preference.',
+        'Откажитесь от кофе и назовите предпочтение.',
+        'Refusez le café et indiquez votre préférence.',
+        'Lehne Kaffee ab und nenne deine Vorliebe.',
+        'Rechaza el café e indica tu preferencia.',
+        'Recusa o café e indica a tua preferência.',
+        'Rifiuta il caffè e indica la tua preferenza.'
+      ),
+    },
+    {
+      prompt: 'Where do you work?',
+      options: ['I drink tea.', 'My sister reads.', 'I work at home.'],
+      answerIndex: 2,
+      completed: 'I work at home.',
+      explanation: line(
+        'Say where your workplace is.',
+        'Скажите, где работаете.',
+        'Dites où vous travaillez.',
+        'Sage, wo du arbeitest.',
+        'Di dónde trabajas.',
+        'Diz onde trabalhas.',
+        'Di’ dove lavori.'
+      ),
+    },
+
     {
       prompt: 'My sister ___ in Canada.',
       options: ['work', 'works', 'don’t work'],

@@ -30,3 +30,9 @@ No AI calls required for the pilot; no new dependencies.
 - Manual headless checks of both lessons and their neighbouring English and French lesson at 390 px and 1280 px, light and dark: contexts and role-play prompts render, answer choices respond, no page overflow or uncaught browser errors.
 - The seven-language text audit reports no findings. Axe reports the existing shared header sync-status contrast issue on both pilots and the unchanged Be and have lesson; no dialogue-specific findings.
 - No new automated test files: the existing suite runs through the repository verification command.
+
+## Phase 2: all live lessons
+
+The remaining 12 topics now use four situated model exchanges each (four turns for A0, six for A1), with a context, a transfer task and transcript translations in all seven languages. Each gets two additional contextual reply questions. The two pilot lessons stay unchanged. Vocabulary cards, examples, images, grammar rules, contrasts, phrases and prior independent exercises are retained. The builders share scene conversion and continue to split gap and ordering scenes. No route, student progress key or mastery rule changes. Audio-first listening, branching and assessment changes remain later phases.
+
+Phase 2 verification: compared the original and revised lesson records to confirm all 124 vocabulary cards in the remaining 12 lessons and all original independent grammar, phrase and exercise data are intact. Reviewed all 48 new dialogues (224 turns) and 24 new reply questions. Full verification, production build and localization audit pass. Headless browser checks cover all 14 English lessons and the French café lesson at 390 and 1280 px, light and dark, with both gap and ordering rounds completed for each rewritten lesson and choice feedback exercised. No new automated test files were added.

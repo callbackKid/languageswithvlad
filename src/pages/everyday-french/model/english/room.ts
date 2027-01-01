@@ -15,7 +15,6 @@ export default buildLesson(
   ),
   [
     {
-      title: 'In the box',
       term: line(
         'in the box',
         'в коробке',
@@ -27,48 +26,8 @@ export default buildLesson(
       ),
       example: 'The red ball is in the box.',
       picture: 'box-in',
-      turns: [
-        line(
-          'Where is the red ball?',
-          'Где красный мяч?',
-          'Où est le ballon rouge ?',
-          'Wo ist der rote Ball?',
-          '¿Dónde está la pelota roja?',
-          'Onde está a bola vermelha?',
-          'Dov’è la palla rossa?'
-        ),
-        line(
-          'Look! It is [in] the box.',
-          'Посмотри! Он в коробке.',
-          'Regarde ! Il est dans la boîte.',
-          'Schau! Er ist in der Kiste.',
-          '¡Mira! Está en la caja.',
-          'Olha! Está dentro da caixa.',
-          'Guarda! È nella scatola.'
-        ),
-        line(
-          'Is the box big or small?',
-          'Коробка большая или маленькая?',
-          'La boîte est-elle grande ou petite ?',
-          'Ist die Kiste groß oder klein?',
-          '¿La caja es grande o pequeña?',
-          'A caixa é grande ou pequena?',
-          'La scatola è grande o piccola?'
-        ),
-        line(
-          'It is a big box in my room.',
-          'Это большая коробка в моей комнате.',
-          'C’est une grande boîte dans ma chambre.',
-          'Es ist eine große Kiste in meinem Zimmer.',
-          'Es una caja grande en mi habitación.',
-          'É uma caixa grande no meu quarto.',
-          'È una grande scatola nella mia stanza.'
-        ),
-      ],
-      alternatives: ['on', 'under'],
     },
     {
-      title: 'On the table',
       term: line(
         'on the table',
         'на столе',
@@ -80,48 +39,8 @@ export default buildLesson(
       ),
       example: 'The red ball is on the table.',
       picture: 'table-on',
-      turns: [
-        line(
-          'Where is my green book?',
-          'Где моя зелёная книга?',
-          'Où est mon livre vert ?',
-          'Wo ist mein grünes Buch?',
-          '¿Dónde está mi libro verde?',
-          'Onde está o meu livro verde?',
-          'Dov’è il mio libro verde?'
-        ),
-        line(
-          'It is [on] the table, there!',
-          'Она на столе, вот там!',
-          'Il est sur la table, là !',
-          'Es liegt dort auf dem Tisch!',
-          '¡Está sobre la mesa, allí!',
-          'Está em cima da mesa, ali!',
-          'È sul tavolo, lì!'
-        ),
-        line(
-          'Thanks, Ana! Is my cup on the table, too?',
-          'Спасибо, Ана! А моя чашка тоже на столе?',
-          'Merci, Ana ! Ma tasse est-elle aussi sur la table ?',
-          'Danke, Ana! Steht meine Tasse auch auf dem Tisch?',
-          '¡Gracias, Ana! ¿Mi taza también está sobre la mesa?',
-          'Obrigado, Ana! A minha chávena também está em cima da mesa?',
-          'Grazie, Ana! Anche la mia tazza è sul tavolo?'
-        ),
-        line(
-          'Yes, your cup is there, too!',
-          'Да, твоя чашка тоже там!',
-          'Oui, ta tasse est là aussi !',
-          'Ja, deine Tasse steht auch dort!',
-          '¡Sí, tu taza también está allí!',
-          'Sim, a tua chávena também está ali!',
-          'Sì, anche la tua tazza è lì!'
-        ),
-      ],
-      alternatives: ['in', 'under'],
     },
     {
-      title: 'Under the chair',
       term: line(
         'under the chair',
         'под стулом',
@@ -133,48 +52,8 @@ export default buildLesson(
       ),
       example: 'The red ball is under the chair.',
       picture: 'chair-under',
-      turns: [
-        line(
-          'Where is our cat?',
-          'Где наш кот?',
-          'Où est notre chat ?',
-          'Wo ist unsere Katze?',
-          '¿Dónde está nuestro gato?',
-          'Onde está o nosso gato?',
-          'Dov’è il nostro gatto?'
-        ),
-        line(
-          'Look! It is [under] the chair.',
-          'Посмотри! Он под стулом.',
-          'Regarde ! Il est sous la chaise.',
-          'Schau! Sie ist unter dem Stuhl.',
-          '¡Mira! Está debajo de la silla.',
-          'Olha! Está debaixo da cadeira.',
-          'Guarda! È sotto la sedia.'
-        ),
-        line(
-          'Does it have the red ball?',
-          'У него красный мяч?',
-          'A-t-il le ballon rouge ?',
-          'Hat sie den roten Ball?',
-          '¿Tiene la pelota roja?',
-          'Tem a bola vermelha?',
-          'Ha la palla rossa?'
-        ),
-        line(
-          'Yes, the ball is under the chair!',
-          'Да, мяч под стулом!',
-          'Oui, le ballon est sous la chaise !',
-          'Ja, der Ball ist unter dem Stuhl!',
-          '¡Sí, la pelota está debajo de la silla!',
-          'Sim, a bola está debaixo da cadeira!',
-          'Sì, la palla è sotto la sedia!'
-        ),
-      ],
-      alternatives: ['on', 'in'],
     },
     {
-      title: 'On the bed',
       term: line(
         'on the bed',
         'на кровати',
@@ -186,48 +65,8 @@ export default buildLesson(
       ),
       example: 'The red ball is on the bed.',
       picture: 'bed-on',
-      turns: [
-        line(
-          'Where is my coat, Ana?',
-          'Где моё пальто, Ана?',
-          'Où est mon manteau, Ana ?',
-          'Wo ist mein Mantel, Ana?',
-          '¿Dónde está mi abrigo, Ana?',
-          'Onde está o meu casaco, Ana?',
-          'Dov’è il mio cappotto, Ana?'
-        ),
-        line(
-          'Your coat is [on] the bed.',
-          'Твоё пальто на кровати.',
-          'Ton manteau est sur le lit.',
-          'Dein Mantel liegt auf dem Bett.',
-          'Tu abrigo está sobre la cama.',
-          'O teu casaco está em cima da cama.',
-          'Il tuo cappotto è sul letto.'
-        ),
-        line(
-          'And where is my bag?',
-          'А где моя сумка?',
-          'Et où est mon sac ?',
-          'Und wo ist meine Tasche?',
-          '¿Y dónde está mi bolsa?',
-          'E onde está o meu saco?',
-          'E dov’è la mia borsa?'
-        ),
-        line(
-          'Your bag is on the bed, there!',
-          'Твоя сумка на кровати, вон там!',
-          'Ton sac est sur le lit, là !',
-          'Deine Tasche liegt dort auf dem Bett!',
-          '¡Tu bolsa está sobre la cama, allí!',
-          'O teu saco está em cima da cama, ali!',
-          'La tua borsa è sul letto, lì!'
-        ),
-      ],
-      alternatives: ['under', 'in'],
     },
     {
-      title: 'In the bag',
       term: line(
         'in the bag',
         'в сумке',
@@ -239,48 +78,8 @@ export default buildLesson(
       ),
       example: 'The red ball is in the bag.',
       picture: 'bag-in',
-      turns: [
-        line(
-          'Where are my grey glasses?',
-          'Где мои серые очки?',
-          'Où sont mes lunettes grises ?',
-          'Wo ist meine graue Brille?',
-          '¿Dónde están mis gafas grises?',
-          'Onde estão os meus óculos cinzentos?',
-          'Dove sono i miei occhiali grigi?'
-        ),
-        line(
-          'They are [in] the bag.',
-          'Они в сумке.',
-          'Elles sont dans le sac.',
-          'Sie ist in der Tasche.',
-          'Están en la bolsa.',
-          'Estão dentro do saco.',
-          'Sono nella borsa.'
-        ),
-        line(
-          'Is my blue pen in the bag?',
-          'Моя синяя ручка в сумке?',
-          'Mon stylo bleu est-il dans le sac ?',
-          'Ist mein blauer Stift in der Tasche?',
-          '¿Mi bolígrafo azul está en la bolsa?',
-          'A minha caneta azul está no saco?',
-          'La mia penna blu è nella borsa?'
-        ),
-        line(
-          'Yes, open the bag and look!',
-          'Да, открой сумку и посмотри!',
-          'Oui, ouvre le sac et regarde !',
-          'Ja, öffne die Tasche und schau!',
-          '¡Sí, abre la bolsa y mira!',
-          'Sim, abre o saco e olha!',
-          'Sì, apri la borsa e guarda!'
-        ),
-      ],
-      alternatives: ['on', 'under'],
     },
     {
-      title: 'Under the table',
       term: line(
         'under the table',
         'под столом',
@@ -292,48 +91,8 @@ export default buildLesson(
       ),
       example: 'The red ball is under the table.',
       picture: 'table-under',
-      turns: [
-        line(
-          'Where is the red ball?',
-          'Где красный мяч?',
-          'Où est le ballon rouge ?',
-          'Wo ist der rote Ball?',
-          '¿Dónde está la pelota roja?',
-          'Onde está a bola vermelha?',
-          'Dov’è la palla rossa?'
-        ),
-        line(
-          'Look! It is [under] the table.',
-          'Посмотри! Он под столом.',
-          'Regarde ! Il est sous la table.',
-          'Schau! Er ist unter dem Tisch.',
-          '¡Mira! Está debajo de la mesa.',
-          'Olha! Está debaixo da mesa.',
-          'Guarda! È sotto il tavolo.'
-        ),
-        line(
-          'Is my cat under the table?',
-          'Мой кот под столом?',
-          'Mon chat est-il sous la table ?',
-          'Ist meine Katze unter dem Tisch?',
-          '¿Mi gato está debajo de la mesa?',
-          'O meu gato está debaixo da mesa?',
-          'Il mio gatto è sotto il tavolo?'
-        ),
-        line(
-          'Yes, look at its tail!',
-          'Да, посмотри на его хвост!',
-          'Oui, regarde sa queue !',
-          'Ja, schau dir ihren Schwanz an!',
-          '¡Sí, mira su cola!',
-          'Sim, olha para a cauda dele!',
-          'Sì, guarda la sua coda!'
-        ),
-      ],
-      alternatives: ['on', 'in'],
     },
     {
-      title: 'On the chair',
       term: line(
         'on the chair',
         'на стуле',
@@ -345,48 +104,8 @@ export default buildLesson(
       ),
       example: 'The red ball is on the chair.',
       picture: 'chair-on',
-      turns: [
-        line(
-          'Where are my new jeans?',
-          'Где мои новые джинсы?',
-          'Où est mon jean neuf ?',
-          'Wo ist meine neue Jeans?',
-          '¿Dónde están mis vaqueros nuevos?',
-          'Onde estão as minhas calças de ganga novas?',
-          'Dove sono i miei jeans nuovi?'
-        ),
-        line(
-          'They are [on] the chair in your room.',
-          'Они на стуле в твоей комнате.',
-          'Il est sur la chaise dans ta chambre.',
-          'Sie liegt auf dem Stuhl in deinem Zimmer.',
-          'Están sobre la silla, en tu habitación.',
-          'Estão em cima da cadeira no teu quarto.',
-          'Sono sulla sedia nella tua stanza.'
-        ),
-        line(
-          'Is my coat on the chair?',
-          'Моё пальто на стуле?',
-          'Mon manteau est-il sur la chaise ?',
-          'Liegt mein Mantel auf dem Stuhl?',
-          '¿Mi abrigo está sobre la silla?',
-          'O meu casaco está na cadeira?',
-          'Il mio cappotto è sulla sedia?'
-        ),
-        line(
-          'Yes, look there!',
-          'Да, посмотри туда!',
-          'Oui, regarde là !',
-          'Ja, schau mal dort!',
-          '¡Sí, mira allí!',
-          'Sim, olha ali!',
-          'Sì, guarda lì!'
-        ),
-      ],
-      alternatives: ['in', 'under'],
     },
     {
-      title: 'In the cupboard',
       term: line(
         'in the cupboard',
         'в шкафу',
@@ -398,48 +117,8 @@ export default buildLesson(
       ),
       example: 'The cup is in the cupboard.',
       picture: 'cupboard-in',
-      turns: [
-        line(
-          'Where is my white cup?',
-          'Где моя белая чашка?',
-          'Où est ma tasse blanche ?',
-          'Wo ist meine weiße Tasse?',
-          '¿Dónde está mi taza blanca?',
-          'Onde está a minha chávena branca?',
-          'Dov’è la mia tazza bianca?'
-        ),
-        line(
-          'Open the cupboard! It is [in] the cupboard.',
-          'Открой шкаф! Она в шкафу.',
-          'Ouvre le placard ! Elle est dans le placard.',
-          'Öffne den Schrank! Sie ist im Schrank.',
-          '¡Abre el armario! Está en el armario.',
-          'Abre o armário! Está no armário.',
-          'Apri l’armadio! È nell’armadio.'
-        ),
-        line(
-          'Thanks! Is the red ball in the cupboard?',
-          'Спасибо! А красный мяч в шкафу?',
-          'Merci ! Le ballon rouge est-il dans le placard ?',
-          'Danke! Ist der rote Ball im Schrank?',
-          '¡Gracias! ¿La pelota roja está en el armario?',
-          'Obrigado! A bola vermelha está no armário?',
-          'Grazie! La palla rossa è nell’armadio?'
-        ),
-        line(
-          'Yes, it is there!',
-          'Да, он там!',
-          'Oui, il est là !',
-          'Ja, er ist dort!',
-          '¡Sí, está allí!',
-          'Sim, está ali!',
-          'Sì, è lì!'
-        ),
-      ],
-      alternatives: ['on', 'under'],
     },
     {
-      title: 'Under the bed',
       term: line(
         'under the bed',
         'под кроватью',
@@ -451,48 +130,8 @@ export default buildLesson(
       ),
       example: 'Your shoes are under the bed.',
       picture: 'bed-under',
-      turns: [
-        line(
-          'Where are my shoes, Sam?',
-          'Где мои туфли, Сэм?',
-          'Où sont mes chaussures, Sam ?',
-          'Wo sind meine Schuhe, Sam?',
-          '¿Dónde están mis zapatos, Sam?',
-          'Onde estão os meus sapatos, Sam?',
-          'Dove sono le mie scarpe, Sam?'
-        ),
-        line(
-          'Look! Your shoes are [under] the bed.',
-          'Посмотри! Твои туфли под кроватью.',
-          'Regarde ! Tes chaussures sont sous le lit.',
-          'Schau! Deine Schuhe sind unter dem Bett.',
-          '¡Mira! Tus zapatos están debajo de la cama.',
-          'Olha! Os teus sapatos estão debaixo da cama.',
-          'Guarda! Le tue scarpe sono sotto il letto.'
-        ),
-        line(
-          'And my boots?',
-          'А мои ботинки?',
-          'Et mes bottes ?',
-          'Und meine Stiefel?',
-          '¿Y mis botas?',
-          'E as minhas botas?',
-          'E i miei stivali?'
-        ),
-        line(
-          'Your boots are under the bed!',
-          'Твои ботинки под кроватью!',
-          'Tes bottes sont sous le lit !',
-          'Deine Stiefel sind unter dem Bett!',
-          '¡Tus botas están debajo de la cama!',
-          'As tuas botas estão debaixo da cama!',
-          'I tuoi stivali sono sotto il letto!'
-        ),
-      ],
-      alternatives: ['on', 'in'],
     },
     {
-      title: 'On the box',
       term: line(
         'on the box',
         'на коробке',
@@ -504,45 +143,256 @@ export default buildLesson(
       ),
       example: 'The red ball is on the box.',
       picture: 'box-on',
+    },
+  ],
+  [
+    {
+      title: 'The missing shoes',
+      context: line(
+        'Someone is looking for their shoes.',
+        'Кто-то ищет свою обувь.',
+        'Quelqu’un cherche ses chaussures.',
+        'Jemand sucht seine Schuhe.',
+        'Alguien busca sus zapatos.',
+        'Alguém procura os seus sapatos.',
+        'Qualcuno cerca le proprie scarpe.'
+      ),
+      task: line(
+        'Help a friend find an object in the room.',
+        'Помогите другу найти предмет в комнате.',
+        'Aidez un ami à trouver un objet dans la pièce.',
+        'Hilf einem Freund, einen Gegenstand im Zimmer zu finden.',
+        'Ayuda a un amigo a encontrar un objeto en la habitación.',
+        'Ajuda um amigo a encontrar um objeto no quarto.',
+        'Aiuta un amico a trovare un oggetto nella stanza.'
+      ),
+      distractors: ['In', 'On'],
       turns: [
         line(
-          'Where is my old photo?',
-          'Где моё старое фото?',
-          'Où est ma vieille photo ?',
-          'Wo ist mein altes Foto?',
-          '¿Dónde está mi foto vieja?',
-          'Onde está a minha foto antiga?',
-          'Dov’è la mia vecchia foto?'
+          'Where are my shoes?',
+          'Где моя обувь?',
+          'Où sont mes chaussures ?',
+          'Wo sind meine Schuhe?',
+          '¿Dónde están mis zapatos?',
+          'Onde estão os meus sapatos?',
+          'Dove sono le mie scarpe?'
         ),
         line(
-          'It is [on] the box in your room.',
-          'Оно на коробке в твоей комнате.',
-          'Elle est sur la boîte dans ta chambre.',
-          'Es liegt auf der Kiste in deinem Zimmer.',
-          'Está sobre la caja en tu habitación.',
-          'Está em cima da caixa no teu quarto.',
-          'È sulla scatola nella tua stanza.'
+          '[Under] the bed, not on it.',
+          'Под кроватью, не на ней.',
+          'Sous le lit, pas dessus.',
+          'Unter dem Bett, nicht darauf.',
+          'Debajo de la cama, no encima.',
+          'Debaixo da cama, não em cima.',
+          'Sotto il letto, non sopra.'
         ),
         line(
-          'And is the red ball on the box?',
-          'А красный мяч на коробке?',
-          'Et le ballon rouge est-il sur la boîte ?',
-          'Und ist der rote Ball auf der Kiste?',
-          '¿Y la pelota roja está sobre la caja?',
-          'E a bola vermelha está em cima da caixa?',
-          'E la palla rossa è sulla scatola?'
+          'Oh, yes! Here they are.',
+          'О, да! Вот они.',
+          'Ah oui ! Les voilà.',
+          'Ach ja! Da sind sie.',
+          '¡Ah, sí! Aquí están.',
+          'Ah, sim! Aqui estão.',
+          'Ah, sì! Eccole.'
+        ),
+        line('Good!', 'Отлично!', 'Bien !', 'Gut!', '¡Bien!', 'Ótimo!', 'Bene!'),
+      ],
+    },
+    {
+      title: 'A cup for a guest',
+      context: line(
+        'A guest needs a cup.',
+        'Гостю нужна чашка.',
+        'Un invité a besoin d’une tasse.',
+        'Ein Gast braucht eine Tasse.',
+        'Un invitado necesita una taza.',
+        'Um convidado precisa de uma chávena.',
+        'Un ospite ha bisogno di una tazza.'
+      ),
+      task: line(
+        'Tell a guest where a cup is.',
+        'Скажите гостю, где чашка.',
+        'Dites à un invité où est une tasse.',
+        'Sage einem Gast, wo eine Tasse ist.',
+        'Di a un invitado dónde hay una taza.',
+        'Diz a um convidado onde está uma chávena.',
+        'Di’ a un ospite dov’è una tazza.'
+      ),
+      distractors: ['under', 'on'],
+      turns: [
+        line(
+          'Where is the cup?',
+          'Где чашка?',
+          'Où est la tasse ?',
+          'Wo ist die Tasse?',
+          '¿Dónde está la taza?',
+          'Onde está a chávena?',
+          'Dov’è la tazza?'
         ),
         line(
-          'Yes, look there! It is on the box.',
-          'Да, посмотри туда! Он на коробке.',
-          'Oui, regarde là ! Il est sur la boîte.',
-          'Ja, schau mal dort! Er ist auf der Kiste.',
-          '¡Sí, mira allí! Está sobre la caja.',
-          'Sim, olha ali! Está em cima da caixa.',
-          'Sì, guarda lì! È sulla scatola.'
+          'It is [in] the cupboard. Open it.',
+          'Она в шкафу. Открой его.',
+          'Elle est dans le placard. Ouvre-le.',
+          'Sie ist im Schrank. Mach ihn auf.',
+          'Está en el armario. Ábrelo.',
+          'Está no armário. Abre-o.',
+          'È nell’armadio. Aprilo.'
+        ),
+        line(
+          'The blue cup?',
+          'Синяя чашка?',
+          'La tasse bleue ?',
+          'Die blaue Tasse?',
+          '¿La taza azul?',
+          'A chávena azul?',
+          'La tazza blu?'
+        ),
+        line(
+          'Yes, that one.',
+          'Да, эта.',
+          'Oui, celle-là.',
+          'Ja, die da.',
+          'Sí, esa.',
+          'Sim, essa.',
+          'Sì, quella.'
         ),
       ],
-      alternatives: ['in', 'under'],
+    },
+    {
+      title: 'A place for the bag',
+      context: line(
+        'A visitor wants to put a bag down.',
+        'Гость хочет поставить сумку.',
+        'Un visiteur veut poser son sac.',
+        'Ein Besucher möchte seine Tasche abstellen.',
+        'Un visitante quiere dejar su bolso.',
+        'Um visitante quer pousar a mala.',
+        'Un visitatore vuole appoggiare la borsa.'
+      ),
+      task: line(
+        'Tell someone where to put a bag.',
+        'Скажите, куда поставить сумку.',
+        'Dites où poser un sac.',
+        'Sage jemandem, wohin die Tasche soll.',
+        'Di dónde dejar un bolso.',
+        'Diz onde pousar uma mala.',
+        'Di’ dove mettere una borsa.'
+      ),
+      distractors: ['under', 'in'],
+      turns: [
+        line(
+          'Is this your chair?',
+          'Это твой стул?',
+          'C’est ta chaise ?',
+          'Ist das dein Stuhl?',
+          '¿Es tu silla?',
+          'É a tua cadeira?',
+          'È la tua sedia?'
+        ),
+        line(
+          'Yes. Your bag can be [on] the table, next to my book.',
+          'Да. Поставь сумку на стол рядом с моей книгой.',
+          'Oui. Tu peux poser ton sac sur la table, à côté de mon livre.',
+          'Ja. Deine Tasche kann auf den Tisch neben mein Buch.',
+          'Sí. Puedes dejar el bolso encima de la mesa, junto a mi libro.',
+          'Sim. Podes pôr a mala em cima da mesa, junto ao meu livro.',
+          'Sì. Puoi mettere la borsa sul tavolo, accanto al mio libro.'
+        ),
+        line('Here?', 'Сюда?', 'Ici ?', 'Hier?', '¿Aquí?', 'Aqui?', 'Qui?'),
+        line(
+          'Yes, thanks.',
+          'Да, спасибо.',
+          'Oui, merci.',
+          'Ja, danke.',
+          'Sí, gracias.',
+          'Sim, obrigado.',
+          'Sì, grazie.'
+        ),
+      ],
+    },
+    {
+      title: 'Find the red ball',
+      context: line(
+        'Two children hunt for a ball.',
+        'Дети ищут мяч.',
+        'Deux enfants cherchent un ballon.',
+        'Zwei Kinder suchen einen Ball.',
+        'Dos niños buscan una pelota.',
+        'Duas crianças procuram uma bola.',
+        'Due bambini cercano una palla.'
+      ),
+      task: line(
+        'Ask about two possible places for a ball.',
+        'Спросите о двух возможных местах, где лежит мяч.',
+        'Posez deux questions sur les endroits possibles du ballon.',
+        'Frage nach zwei möglichen Orten für den Ball.',
+        'Pregunta por dos lugares posibles para la pelota.',
+        'Pergunta por dois lugares onde pode estar a bola.',
+        'Chiedi due possibili posti in cui può essere la palla.'
+      ),
+      distractors: ['Are', 'Am'],
+      turns: [
+        line(
+          '[Is] the ball in the box?',
+          'Мяч в коробке?',
+          'Le ballon est dans la boîte ?',
+          'Ist der Ball in der Kiste?',
+          '¿Está la pelota en la caja?',
+          'A bola está na caixa?',
+          'La palla è nella scatola?'
+        ),
+        line(
+          'No, look under the table.',
+          'Нет, посмотри под столом.',
+          'Non, regarde sous la table.',
+          'Nein, schau unter den Tisch.',
+          'No, mira debajo de la mesa.',
+          'Não, olha debaixo da mesa.',
+          'No, guarda sotto il tavolo.'
+        ),
+        line(
+          'Oh! It is under the chair.',
+          'О! Он под стулом.',
+          'Ah ! Il est sous la chaise.',
+          'Oh! Er ist unter dem Stuhl.',
+          '¡Ah! Está debajo de la silla.',
+          'Ah! Está debaixo da cadeira.',
+          'Ah! È sotto la sedia.'
+        ),
+        line('Great!', 'Отлично!', 'Super !', 'Prima!', '¡Genial!', 'Ótimo!', 'Ottimo!'),
+      ],
+    },
+  ],
+  [
+    {
+      prompt: 'Where are my shoes? (They are beneath the bed.)',
+      options: ['Under the bed.', 'In the cupboard.', 'On the table.'],
+      answerIndex: 0,
+      completed: 'Under the bed.',
+      explanation: line(
+        'Under describes a lower position.',
+        'Under обозначает положение снизу.',
+        'Under indique une position en dessous.',
+        'Under bezeichnet eine Position darunter.',
+        'Under indica una posición debajo.',
+        'Under indica uma posição por baixo.',
+        'Under indica una posizione sotto.'
+      ),
+    },
+    {
+      prompt: 'The cup is inside the cupboard. Where is it?',
+      options: ['On the cupboard.', 'In the cupboard.', 'Under the cupboard.'],
+      answerIndex: 1,
+      completed: 'In the cupboard.',
+      explanation: line(
+        'In means inside a place or container.',
+        'In означает «внутри».',
+        'In signifie à l’intérieur.',
+        'In bedeutet innerhalb.',
+        'In significa dentro.',
+        'In significa dentro de algo.',
+        'In significa all’interno.'
+      ),
     },
   ]
 );

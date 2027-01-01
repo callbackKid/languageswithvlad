@@ -344,427 +344,350 @@ export default buildRichLesson({
   ],
   dialogues: [
     {
-      title: 'Early morning',
+      title: 'Before work',
+      context: line(
+        'A couple coordinates the morning routine.',
+        'Пара согласовывает утренний распорядок.',
+        'Un couple organise sa routine du matin.',
+        'Ein Paar plant den Morgen.',
+        'Una pareja organiza la rutina matinal.',
+        'Um casal organiza a rotina da manhã.',
+        'Una coppia organizza la routine del mattino.'
+      ),
+      task: line(
+        'Say when you wake up and leave home.',
+        'Скажите, во сколько просыпаетесь и выходите из дома.',
+        'Dites à quelle heure vous vous réveillez et quittez la maison.',
+        'Sage, wann du aufwachst und das Haus verlässt.',
+        'Di a qué hora te despiertas y sales de casa.',
+        'Diz a que horas acordas e sais de casa.',
+        'Di’ a che ora ti svegli ed esci di casa.'
+      ),
       distractors: ['in', 'on'],
       turns: [
         line(
-          'What time do you wake up, Sam?',
-          'Во сколько ты просыпаешься, Сэм?',
-          'À quelle heure te réveilles-tu, Sam ?',
-          'Wann wachst du auf, Sam?',
-          '¿A qué hora te despiertas, Sam?',
-          'A que horas acordas, Sam?',
-          'A che ora ti svegli, Sam?'
+          'What time do you wake up?',
+          'Во сколько ты просыпаешься?',
+          'À quelle heure tu te réveilles ?',
+          'Wann wachst du auf?',
+          '¿A qué hora te despiertas?',
+          'A que horas acordas?',
+          'A che ora ti svegli?'
         ),
         line(
-          'I wake up [at] half past six.',
-          'Я просыпаюсь в полседьмого.',
-          'Je me réveille à six heures et demie.',
-          'Ich wache um halb sieben auf.',
-          'Me despierto a las seis y media.',
-          'Acordo às seis e meia.',
-          'Mi sveglio alle sei e mezza.'
+          '[At] half past six.',
+          'В половине седьмого.',
+          'À six heures et demie.',
+          'Um halb sieben.',
+          'A las seis y media.',
+          'Às seis e meia.',
+          'Alle sei e mezza.'
         ),
         line(
-          'When do you get up?',
-          'Когда ты встаёшь?',
-          'Quand te lèves-tu ?',
-          'Wann stehst du auf?',
-          '¿Cuándo te levantas?',
-          'Quando te levantas?',
-          'Quando ti alzi?'
+          'I get up at seven.',
+          'Я встаю в семь.',
+          'Je me lève à sept heures.',
+          'Ich stehe um sieben auf.',
+          'Me levanto a las siete.',
+          'Levanto-me às sete.',
+          'Mi alzo alle sette.'
         ),
         line(
-          'I get up at quarter [to] seven.',
-          'Я встаю без пятнадцати семь.',
-          'Je me lève à sept heures moins le quart.',
-          'Ich stehe um Viertel vor sieben auf.',
-          'Me levanto a las siete menos cuarto.',
-          'Levanto-me às sete menos um quarto.',
-          'Mi alzo alle sette meno un quarto.'
-        ),
-      ],
-    },
-    {
-      title: 'What time is it?',
-      distractors: ['at', 'to'],
-      turns: [
-        line(
-          'What time is it, Ana?',
-          'Который час, Ана?',
-          'Quelle heure est-il, Ana ?',
-          'Wie spät ist es, Ana?',
-          '¿Qué hora es, Ana?',
-          'Que horas são, Ana?',
-          'Che ore sono, Ana?'
+          'What time do you have breakfast?',
+          'Во сколько ты завтракаешь?',
+          'À quelle heure tu prends ton petit déjeuner ?',
+          'Wann frühstückst du?',
+          '¿A qué hora desayunas?',
+          'A que horas tomas o pequeno-almoço?',
+          'A che ora fai colazione?'
         ),
         line(
-          'It is quarter [past] eight.',
-          'Четверть девятого.',
-          'Il est huit heures et quart.',
-          'Es ist Viertel nach acht.',
-          'Son las ocho y cuarto.',
-          'São oito e um quarto.',
-          'Sono le otto e un quarto.'
+          'At half past seven. I leave at eight.',
+          'В половине восьмого. Ухожу в восемь.',
+          'À sept heures et demie. Je pars à huit heures.',
+          'Um halb acht. Ich gehe um acht.',
+          'A las siete y media. Salgo a las ocho.',
+          'Às sete e meia. Saio às oito.',
+          'Alle sette e mezza. Esco alle otto.'
         ),
         line(
-          'Are you ready?',
-          'Ты готова?',
-          'Es-tu prête ?',
-          'Bist du bereit?',
-          '¿Estás lista?',
-          'Estás pronta?',
-          'Sei pronta?'
-        ),
-        line(
-          'Yes! I [leave] home at half past eight.',
-          'Да! Я выхожу из дома в полдевятого.',
-          'Oui ! Je quitte la maison à huit heures et demie.',
-          'Ja! Ich verlasse das Haus um halb neun.',
-          '¡Sí! Salgo de casa a las ocho y media.',
-          'Sim! Saio de casa às oito e meia.',
-          'Sì! Esco di casa alle otto e mezza.'
-        ),
-      ],
-    },
-    {
-      title: 'Breakfast time',
-      distractors: ['do', 'in'],
-      turns: [
-        line(
-          'Are you hungry, Sam?',
-          'Ты голоден, Сэм?',
-          'As-tu faim, Sam ?',
-          'Hast du Hunger, Sam?',
-          '¿Tienes hambre, Sam?',
-          'Estás com fome, Sam?',
-          'Hai fame, Sam?'
-        ),
-        line(
-          'Yes! I [have] breakfast at seven o’clock.',
-          'Да! Я завтракаю в семь часов.',
-          'Oui ! Je prends mon petit-déjeuner à sept heures.',
-          'Ja! Ich frühstücke um sieben Uhr.',
-          '¡Sí! Desayuno a las siete en punto.',
-          'Sim! Tomo o pequeno-almoço às sete em ponto.',
-          'Sì! Faccio colazione alle sette in punto.'
-        ),
-        line(
-          'What do you drink in the morning?',
-          'Что ты пьёшь утром?',
-          'Que bois-tu le matin ?',
-          'Was trinkst du morgens?',
-          '¿Qué bebes por la mañana?',
-          'O que bebes de manhã?',
-          'Cosa bevi la mattina?'
-        ),
-        line(
-          'I drink hot coffee [at] breakfast.',
-          'Я пью горячий кофе за завтраком.',
-          'Je bois du café chaud au petit-déjeuner.',
-          'Ich trinke heißen Kaffee zum Frühstück.',
-          'Tomo café caliente en el desayuno.',
-          'Bebo café quente ao pequeno-almoço.',
-          'Bevo caffè caldo a colazione.'
-        ),
-      ],
-    },
-    {
-      title: 'A morning shower',
-      distractors: ['gets', 'has'],
-      turns: [
-        line(
-          'Where is your sister?',
-          'Где твоя сестра?',
-          'Où est ta sœur ?',
-          'Wo ist deine Schwester?',
-          '¿Dónde está tu hermana?',
-          'Onde está a tua irmã?',
-          'Dov’è tua sorella?'
-        ),
-        line(
-          'She is in the house. She [has] a shower at seven.',
-          'Она дома. Она принимает душ в семь.',
-          'Elle est à la maison. Elle prend une douche à sept heures.',
-          'Sie ist im Haus. Sie duscht um sieben.',
-          'Está en casa. Se ducha a las siete.',
-          'Está em casa. Toma duche às sete.',
-          'È in casa. Fa la doccia alle sette.'
-        ),
-        line(
-          'When does she get [dressed]?',
-          'Когда она одевается?',
-          'Quand s’habille-t-elle ?',
-          'Wann zieht sie sich an?',
-          '¿Cuándo se viste?',
-          'Quando se veste?',
-          'Quando si veste?'
-        ),
-        line(
-          'At quarter past seven!',
-          'В четверть восьмого!',
-          'À sept heures et quart !',
-          'Um Viertel nach sieben!',
-          '¡A las siete y cuarto!',
-          'Às sete e um quarto!',
-          'Alle sette e un quarto!'
-        ),
-      ],
-    },
-    {
-      title: 'Leaving home',
-      distractors: ['leave', 'go'],
-      turns: [
-        line(
-          'What time does Ana leave home?',
-          'Во сколько Ана выходит из дома?',
-          'À quelle heure Ana quitte-t-elle la maison ?',
-          'Wann verlässt Ana das Haus?',
-          '¿A qué hora sale Ana de casa?',
-          'A que horas sai a Ana de casa?',
-          'A che ora esce di casa Ana?'
-        ),
-        line(
-          'She [leaves] home at eight o’clock.',
-          'Она выходит из дома в восемь часов.',
-          'Elle quitte la maison à huit heures.',
-          'Sie verlässt das Haus um acht Uhr.',
-          'Sale de casa a las ocho en punto.',
-          'Sai de casa às oito em ponto.',
-          'Esce di casa alle otto in punto.'
-        ),
-        line(
-          'Does she go in her car?',
-          'Она едет на своей машине?',
-          'Part-elle en voiture ?',
-          'Fährt sie mit dem Auto?',
-          '¿Va en su coche?',
-          'Vai no carro dela?',
-          'Va in macchina?'
-        ),
-        line(
-          'No, she [goes] on her bike!',
-          'Нет, она едет на велосипеде!',
-          'Non, elle y va à vélo !',
-          'Nein, sie fährt mit dem Fahrrad!',
-          '¡No, va en su bici!',
-          'Não, vai de bicicleta!',
-          'No, va in bici!'
+          'OK, breakfast together?',
+          'Хорошо, позавтракаем вместе?',
+          'D’accord, on prend le petit déjeuner ensemble ?',
+          'Okay, frühstücken wir zusammen?',
+          'Vale, ¿desayunamos juntos?',
+          'Está bem, tomamos o pequeno-almoço juntos?',
+          'Va bene, facciamo colazione insieme?'
         ),
       ],
     },
     {
       title: 'Lunch together',
-      distractors: ['dinner', 'bed'],
+      context: line(
+        'Two colleagues arrange lunch.',
+        'Два коллеги договариваются об обеде.',
+        'Deux collègues organisent leur déjeuner.',
+        'Zwei Kollegen verabreden sich zum Mittagessen.',
+        'Dos compañeros quedan para comer.',
+        'Dois colegas combinam almoçar.',
+        'Due colleghi si accordano per pranzare.'
+      ),
+      task: line(
+        'Arrange a time to eat with a colleague.',
+        'Договоритесь о времени обеда с коллегой.',
+        'Convenez d’une heure pour déjeuner avec un collègue.',
+        'Vereinbare eine Essenszeit mit einem Kollegen.',
+        'Acuerda una hora para comer con un compañero.',
+        'Combina uma hora para almoçar com um colega.',
+        'Concorda un orario per mangiare con un collega.'
+      ),
+      distractors: ['finishes', 'finishing'],
       turns: [
         line(
-          'I am hungry! What time is it?',
-          'Я голодна! Который час?',
-          'J’ai faim ! Quelle heure est-il ?',
-          'Ich habe Hunger! Wie spät ist es?',
-          '¡Tengo hambre! ¿Qué hora es?',
-          'Estou com fome! Que horas são?',
-          'Ho fame! Che ore sono?'
+          'What time do you have lunch?',
+          'Во сколько ты обедаешь?',
+          'À quelle heure tu déjeunes ?',
+          'Wann isst du zu Mittag?',
+          '¿A qué hora comes?',
+          'A que horas almoças?',
+          'A che ora pranzi?'
         ),
         line(
-          'It is half [past] ten.',
-          'Половина одиннадцатого.',
-          'Il est dix heures et demie.',
-          'Es ist halb elf.',
-          'Son las diez y media.',
-          'São dez e meia.',
-          'Sono le dieci e mezza.'
+          'At one o’clock. And you?',
+          'В час. А ты?',
+          'À une heure. Et toi ?',
+          'Um ein Uhr. Und du?',
+          'A la una. ¿Y tú?',
+          'À uma. E tu?',
+          'All’una. E tu?'
         ),
         line(
-          'Do you have [lunch] at home?',
-          'Ты обедаешь дома?',
-          'Déjeunes-tu à la maison ?',
-          'Isst du zu Hause zu Mittag?',
-          '¿Almuerzas en casa?',
-          'Almoças em casa?',
-          'Pranzi a casa?'
+          'I [finish] work at half past one today.',
+          'Сегодня я заканчиваю работу в половине второго.',
+          'Je termine le travail à une heure et demie aujourd’hui.',
+          'Heute bin ich um halb zwei mit der Arbeit fertig.',
+          'Hoy termino de trabajar a la una y media.',
+          'Hoje acabo de trabalhar à uma e meia.',
+          'Oggi finisco di lavorare all’una e mezza.'
         ),
         line(
-          'Yes, we cook lunch at home.',
-          'Да, мы готовим обед дома.',
-          'Oui, nous préparons le déjeuner à la maison.',
-          'Ja, wir kochen zu Hause Mittagessen.',
-          'Sí, preparamos el almuerzo en casa.',
-          'Sim, fazemos o almoço em casa.',
-          'Sì, prepariamo il pranzo a casa.'
+          'Lunch at two?',
+          'Обед в два?',
+          'On déjeune à deux heures ?',
+          'Mittagessen um zwei?',
+          '¿Comemos a las dos?',
+          'Almoçamos às duas?',
+          'Pranziamo alle due?'
+        ),
+        line(
+          'Yes, that’s good.',
+          'Да, отлично.',
+          'Oui, c’est bien.',
+          'Ja, das passt.',
+          'Sí, genial.',
+          'Sim, está bem.',
+          'Sì, va bene.'
+        ),
+        line(
+          'See you at two!',
+          'Увидимся в два!',
+          'À deux heures !',
+          'Bis um zwei!',
+          '¡Hasta las dos!',
+          'Até às duas!',
+          'Ci vediamo alle due!'
         ),
       ],
     },
     {
-      title: 'Finishing work',
-      distractors: ['finish', 'goes'],
+      title: 'Getting home',
+      context: line(
+        'Someone calls a partner to coordinate dinner.',
+        'Кто-то звонит партнёру, чтобы согласовать ужин.',
+        'Quelqu’un appelle son partenaire pour organiser le dîner.',
+        'Jemand ruft den Partner an, um das Abendessen zu planen.',
+        'Alguien llama a su pareja para organizar la cena.',
+        'Alguém liga ao parceiro para combinar o jantar.',
+        'Qualcuno chiama il partner per organizzare la cena.'
+      ),
+      task: line(
+        'Ask when someone gets home and agree on dinner time.',
+        'Узнайте, когда человек будет дома, и согласуйте время ужина.',
+        'Demandez quand la personne rentre et fixez l’heure du dîner.',
+        'Frage, wann jemand nach Hause kommt, und vereinbart das Abendessen.',
+        'Pregunta cuándo llega alguien a casa y acordad la hora de cenar.',
+        'Pergunta quando alguém chega a casa e combina a hora do jantar.',
+        'Chiedi quando qualcuno torna a casa e concordate l’orario della cena.'
+      ),
+      distractors: ['go', 'going'],
       turns: [
         line(
-          'When does Sam finish work?',
-          'Когда Сэм заканчивает работу?',
-          'Quand Sam finit-il le travail ?',
-          'Wann beendet Sam die Arbeit?',
-          '¿Cuándo termina de trabajar Sam?',
-          'Quando é que o Sam acaba o trabalho?',
-          'Quando finisce di lavorare Sam?'
+          'What time does Sam finish work?',
+          'Во сколько Сэм заканчивает работу?',
+          'À quelle heure Sam finit-il le travail ?',
+          'Wann hat Sam Feierabend?',
+          '¿A qué hora termina Sam de trabajar?',
+          'A que horas acaba o Sam de trabalhar?',
+          'A che ora finisce di lavorare Sam?'
         ),
         line(
-          'He [finishes] work at six o’clock.',
-          'Он заканчивает работу в шесть часов.',
-          'Il finit le travail à six heures.',
-          'Er beendet die Arbeit um sechs Uhr.',
-          'Termina de trabajar a las seis en punto.',
-          'Acaba o trabalho às seis em ponto.',
-          'Finisce di lavorare alle sei in punto.'
+          'At six. He [goes] home at seven.',
+          'В шесть. Он идёт домой в семь.',
+          'À six heures. Il rentre à sept heures.',
+          'Um sechs. Er geht um sieben nach Hause.',
+          'A las seis. Se va a casa a las siete.',
+          'Às seis. Vai para casa às sete.',
+          'Alle sei. Va a casa alle sette.'
         ),
         line(
-          'Does he go home at six?',
-          'Он идёт домой в шесть?',
-          'Rentre-t-il chez lui à six heures ?',
-          'Geht er um sechs nach Hause?',
-          '¿Vuelve a casa a las seis?',
-          'Vai para casa às seis?',
-          'Torna a casa alle sei?'
+          'Can we have dinner at eight?',
+          'Можем поужинать в восемь?',
+          'On peut dîner à huit heures ?',
+          'Können wir um acht essen?',
+          '¿Podemos cenar a las ocho?',
+          'Podemos jantar às oito?',
+          'Possiamo cenare alle otto?'
         ),
         line(
-          'Yes, he [goes] home and cooks dinner.',
-          'Да, он идёт домой и готовит ужин.',
-          'Oui, il rentre chez lui et prépare le dîner.',
-          'Ja, er geht nach Hause und kocht Abendessen.',
-          'Sí, vuelve a casa y prepara la cena.',
-          'Sim, vai para casa e faz o jantar.',
-          'Sì, torna a casa e prepara la cena.'
+          'Yes, good idea.',
+          'Да, хорошая идея.',
+          'Oui, bonne idée.',
+          'Ja, gute Idee.',
+          'Sí, buena idea.',
+          'Sim, boa ideia.',
+          'Sì, buona idea.'
+        ),
+        line(
+          'Tea after dinner?',
+          'Чай после ужина?',
+          'Du thé après le dîner ?',
+          'Tee nach dem Essen?',
+          '¿Té después de cenar?',
+          'Chá depois do jantar?',
+          'Tè dopo cena?'
+        ),
+        line(
+          'Yes, please.',
+          'Да, пожалуйста.',
+          'Oui, s’il te plaît.',
+          'Ja, bitte.',
+          'Sí, por favor.',
+          'Sim, por favor.',
+          'Sì, per favore.'
         ),
       ],
     },
     {
-      title: 'Dinner at seven',
-      distractors: ['breakfast', 'in'],
+      title: 'A tired student',
+      context: line(
+        'A student talks about their sleep routine.',
+        'Ученик рассказывает о режиме сна.',
+        'Un élève parle de son rythme de sommeil.',
+        'Ein Schüler spricht über seinen Schlafrhythmus.',
+        'Un alumno habla de su horario de sueño.',
+        'Um aluno fala dos seus horários de sono.',
+        'Uno studente parla delle sue abitudini di sonno.'
+      ),
+      task: line(
+        'Compare bedtime and wake-up time.',
+        'Сравните время отхода ко сну и подъёма.',
+        'Comparez l’heure du coucher et du réveil.',
+        'Vergleiche Schlafens- und Aufstehzeit.',
+        'Compara la hora de acostarte y de despertarte.',
+        'Compara as horas de deitar e acordar.',
+        'Confronta l’orario in cui vai a letto e ti svegli.'
+      ),
+      distractors: ['quarter', 'o’clock'],
       turns: [
         line(
-          'What time do you have [dinner]?',
-          'Во сколько вы ужинаете?',
-          'À quelle heure dînez-vous ?',
-          'Wann esst ihr zu Abend?',
-          '¿A qué hora cenáis?',
-          'A que horas jantam?',
-          'A che ora cenate?'
+          'You look tired.',
+          'Ты выглядишь уставшим.',
+          'Tu as l’air fatigué.',
+          'Du siehst müde aus.',
+          'Pareces cansado.',
+          'Pareces cansado.',
+          'Sembri stanco.'
         ),
         line(
-          'We have dinner [at] seven o’clock.',
-          'Мы ужинаем в семь часов.',
-          'Nous dînons à sept heures.',
-          'Wir essen um sieben Uhr zu Abend.',
-          'Cenamos a las siete en punto.',
-          'Jantamos às sete em ponto.',
-          'Ceniamo alle sette in punto.'
+          'Yes, I go to bed at ten.',
+          'Да, я ложусь спать в десять.',
+          'Oui, je me couche à dix heures.',
+          'Ja, ich gehe um zehn ins Bett.',
+          'Sí, me acuesto a las diez.',
+          'Sim, deito-me às dez.',
+          'Sì, vado a letto alle dieci.'
         ),
         line(
-          'Do you cook dinner every day?',
-          'Вы готовите ужин каждый день?',
-          'Préparez-vous le dîner tous les jours ?',
-          'Kocht ihr jeden Tag Abendessen?',
-          '¿Preparáis la cena todos los días?',
-          'Fazem o jantar todos os dias?',
-          'Preparate la cena ogni giorno?'
+          'And when do you get up?',
+          'А во сколько встаёшь?',
+          'Et à quelle heure tu te lèves ?',
+          'Und wann stehst du auf?',
+          '¿Y a qué hora te levantas?',
+          'E a que horas te levantas?',
+          'E a che ora ti alzi?'
         ),
         line(
-          'Yes, we like hot food at night.',
-          'Да, вечером мы любим горячую еду.',
-          'Oui, nous aimons les plats chauds le soir.',
-          'Ja, abends mögen wir warmes Essen.',
-          'Sí, nos gusta la comida caliente por la noche.',
-          'Sim, gostamos de comida quente à noite.',
-          'Sì, la sera ci piace il cibo caldo.'
-        ),
-      ],
-    },
-    {
-      title: 'Going home',
-      distractors: ['to', 'the'],
-      turns: [
-        line(
-          'Are you tired, Ana?',
-          'Ты устала, Ана?',
-          'Es-tu fatiguée, Ana ?',
-          'Bist du müde, Ana?',
-          '¿Estás cansada, Ana?',
-          'Estás cansada, Ana?',
-          'Sei stanca, Ana?'
+          'At half [past] six.',
+          'В половине седьмого.',
+          'À six heures et demie.',
+          'Um halb sieben.',
+          'A las seis y media.',
+          'Às seis e meia.',
+          'Alle sei e mezza.'
         ),
         line(
-          'Yes! I finish work at half past six and go [home].',
-          'Да! Я заканчиваю работу в полседьмого и иду домой.',
-          'Oui ! Je finis le travail à six heures et demie et je rentre chez moi.',
-          'Ja! Ich mache um halb sieben Feierabend und gehe nach Hause.',
-          '¡Sí! Termino de trabajar a las seis y media y vuelvo a casa.',
-          'Sim! Acabo o trabalho às seis e meia e vou para casa.',
-          'Sì! Finisco di lavorare alle sei e mezza e torno a casa.'
+          'I get up at eight.',
+          'Я встаю в восемь.',
+          'Je me lève à huit heures.',
+          'Ich stehe um acht auf.',
+          'Me levanto a las ocho.',
+          'Levanto-me às oito.',
+          'Mi alzo alle otto.'
         ),
         line(
-          'Do you read [at] night?',
-          'Ты читаешь по вечерам?',
-          'Lis-tu le soir ?',
-          'Liest du abends?',
-          '¿Lees por la noche?',
-          'Lês à noite?',
-          'Leggi la sera?'
-        ),
-        line(
-          'Yes, I read in bed at nine.',
-          'Да, в девять я читаю в постели.',
-          'Oui, je lis au lit à neuf heures.',
-          'Ja, um neun lese ich im Bett.',
-          'Sí, leo en la cama a las nueve.',
-          'Sim, leio na cama às nove.',
-          'Sì, leggo a letto alle nove.'
-        ),
-      ],
-    },
-    {
-      title: 'Bedtime',
-      distractors: ['the', 'in'],
-      turns: [
-        line(
-          'It is quarter [to] ten, Sam!',
-          'Без пятнадцати десять, Сэм!',
-          'Il est dix heures moins le quart, Sam !',
-          'Es ist Viertel vor zehn, Sam!',
-          '¡Son las diez menos cuarto, Sam!',
-          'São dez menos um quarto, Sam!',
-          'Sono le dieci meno un quarto, Sam!'
-        ),
-        line(
-          'I am tired today.',
-          'Я сегодня устал.',
-          'Je suis fatigué aujourd’hui.',
-          'Ich bin heute müde.',
-          'Hoy estoy cansado.',
-          'Hoje estou cansado.',
-          'Oggi sono stanco.'
-        ),
-        line(
-          'Go to [bed] at ten o’clock!',
-          'Ложись спать в десять часов!',
-          'Va au lit à dix heures !',
-          'Geh um zehn Uhr ins Bett!',
-          '¡Acuéstate a las diez en punto!',
-          'Vai para a cama às dez em ponto!',
-          'Vai a letto alle dieci in punto!'
-        ),
-        line(
-          'Good night, Ana! See you tomorrow!',
-          'Спокойной ночи, Ана! Увидимся завтра!',
-          'Bonne nuit, Ana ! À demain !',
-          'Gute Nacht, Ana! Bis morgen!',
-          '¡Buenas noches, Ana! ¡Hasta mañana!',
-          'Boa noite, Ana! Até amanhã!',
-          'Buonanotte, Ana! A domani!'
+          'Oh, that’s nice!',
+          'О, здорово!',
+          'Ah, c’est bien !',
+          'Oh, schön!',
+          '¡Ah, qué bien!',
+          'Ah, que bom!',
+          'Ah, che bello!'
         ),
       ],
     },
   ],
   choiceExercise: [
+    {
+      prompt: 'What time do you have breakfast? (7:30)',
+      options: ['At half past seven.', 'In the evening.', 'At seven o’clock.'],
+      answerIndex: 0,
+      completed: 'At half past seven.',
+      explanation: line(
+        'Half past seven is 7:30.',
+        'Half past seven — 7:30.',
+        'Half past seven correspond à 7 h 30.',
+        'Half past seven bedeutet 7:30 Uhr.',
+        'Half past seven son las siete y media.',
+        'Half past seven são sete e meia.',
+        'Half past seven indica le sette e mezza.'
+      ),
+    },
+    {
+      prompt: 'Lunch at two? (You agree.)',
+      options: ['I wake up at six.', 'Yes, see you at two!', 'I am from Spain.'],
+      answerIndex: 1,
+      completed: 'Yes, see you at two!',
+      explanation: line(
+        'Confirm the suggested time.',
+        'Подтвердите предложенное время.',
+        'Confirmez l’heure proposée.',
+        'Bestätige die vorgeschlagene Uhrzeit.',
+        'Confirma la hora propuesta.',
+        'Confirma a hora proposta.',
+        'Conferma l’orario proposto.'
+      ),
+    },
+
     {
       prompt: 'I wake up ___ half past six.',
       options: ['in', 'at', 'on'],

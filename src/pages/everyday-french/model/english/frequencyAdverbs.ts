@@ -340,419 +340,342 @@ export default buildRichLesson({
   ],
   dialogues: [
     {
-      title: 'Morning tea',
-      distractors: ['never', 'rarely'],
+      title: 'Coffee in the evening',
+      context: line(
+        'A friend offers coffee late at night.',
+        'Друг предлагает кофе поздно вечером.',
+        'Un ami propose du café tard le soir.',
+        'Ein Freund bietet spät abends Kaffee an.',
+        'Un amigo ofrece café tarde por la noche.',
+        'Um amigo oferece café tarde à noite.',
+        'Un amico offre caffè a tarda sera.'
+      ),
+      task: line(
+        'Explain how often you drink coffee or tea.',
+        'Расскажите, как часто пьёте кофе или чай.',
+        'Expliquez à quelle fréquence vous buvez du café ou du thé.',
+        'Erkläre, wie oft du Kaffee oder Tee trinkst.',
+        'Explica con qué frecuencia tomas café o té.',
+        'Explica com que frequência bebes café ou chá.',
+        'Spiega quanto spesso bevi caffè o tè.'
+      ),
+      distractors: ['every', 'twice'],
       turns: [
         line(
-          'Do you drink tea every morning, Ana?',
-          'Ты пьёшь чай каждое утро, Ана?',
-          'Bois-tu du thé tous les matins, Ana ?',
-          'Trinkst du jeden Morgen Tee, Ana?',
-          '¿Tomas té todas las mañanas, Ana?',
-          'Bebes chá todas as manhãs, Ana?',
-          'Bevi il tè ogni mattina, Ana?'
+          'Coffee? Or tea?',
+          'Кофе? Или чай?',
+          'Du café ? Ou du thé ?',
+          'Kaffee? Oder Tee?',
+          '¿Café? ¿O té?',
+          'Café? Ou chá?',
+          'Caffè? O tè?'
         ),
         line(
-          'Yes, I [always] drink tea at breakfast.',
-          'Да, я всегда пью чай за завтраком.',
-          'Oui, je bois toujours du thé au petit-déjeuner.',
-          'Ja, ich trinke zum Frühstück immer Tee.',
-          'Sí, siempre tomo té en el desayuno.',
-          'Sim, bebo sempre chá ao pequeno-almoço.',
-          'Sì, bevo sempre il tè a colazione.'
+          'Tea, please. I [never] drink coffee at night.',
+          'Чай, пожалуйста. Я никогда не пью кофе вечером.',
+          'Du thé, merci. Je ne bois jamais de café le soir.',
+          'Tee, bitte. Ich trinke abends nie Kaffee.',
+          'Té, por favor. Nunca tomo café por la noche.',
+          'Chá, por favor. Nunca bebo café à noite.',
+          'Tè, per favore. Non bevo mai caffè di sera.'
         ),
         line(
-          'And coffee?',
-          'А кофе?',
-          'Et du café ?',
-          'Und Kaffee?',
-          '¿Y café?',
-          'E café?',
-          'E il caffè?'
+          'I often drink coffee at night.',
+          'Я часто пью кофе вечером.',
+          'Je bois souvent du café le soir.',
+          'Ich trinke abends oft Kaffee.',
+          'A menudo tomo café por la noche.',
+          'Bebo café à noite muitas vezes.',
+          'Bevo spesso caffè di sera.'
         ),
         line(
-          'I [sometimes] drink coffee, not every day.',
-          'Иногда я пью кофе, не каждый день.',
-          'Je bois parfois du café, pas tous les jours.',
-          'Ich trinke manchmal Kaffee, nicht jeden Tag.',
-          'A veces tomo café, no todos los días.',
-          'Às vezes bebo café, não todos os dias.',
-          'A volte bevo il caffè, non ogni giorno.'
+          'Really? I usually drink it in the morning.',
+          'Правда? Я обычно пью его утром.',
+          'Vraiment ? J’en bois généralement le matin.',
+          'Wirklich? Ich trinke ihn normalerweise morgens.',
+          '¿En serio? Suelo tomarlo por la mañana.',
+          'A sério? Normalmente bebo-o de manhã.',
+          'Davvero? Di solito lo bevo la mattina.'
+        ),
+        line(
+          'OK, tea for you.',
+          'Хорошо, тебе чай.',
+          'D’accord, du thé pour toi.',
+          'Okay, Tee für dich.',
+          'Vale, té para ti.',
+          'Está bem, chá para ti.',
+          'Va bene, tè per te.'
+        ),
+        line('Thanks!', 'Спасибо!', 'Merci !', 'Danke!', '¡Gracias!', 'Obrigado!', 'Grazie!'),
+      ],
+    },
+    {
+      title: 'Meeting a friend',
+      context: line(
+        'Two friends find time to meet regularly.',
+        'Друзья ищут время для регулярных встреч.',
+        'Deux amis trouvent le temps de se voir régulièrement.',
+        'Zwei Freunde finden Zeit für regelmäßige Treffen.',
+        'Dos amigos buscan tiempo para verse regularmente.',
+        'Dois amigos arranjam tempo para se ver regularmente.',
+        'Due amici trovano il tempo per vedersi regolarmente.'
+      ),
+      task: line(
+        'Suggest a regular meeting and say when you are busy.',
+        'Предложите регулярную встречу и скажите, когда заняты.',
+        'Proposez un rendez-vous régulier et dites quand vous êtes occupé.',
+        'Schlage ein regelmäßiges Treffen vor und sage, wann du beschäftigt bist.',
+        'Propón quedar regularmente y di cuándo tienes ocupaciones.',
+        'Propõe um encontro regular e diz quando estás ocupado.',
+        'Proponi un incontro regolare e di’ quando sei impegnato.'
+      ),
+      distractors: ['at', 'on'],
+      turns: [
+        line(
+          'We rarely see each other!',
+          'Мы редко видимся!',
+          'On se voit rarement !',
+          'Wir sehen uns selten!',
+          '¡Nos vemos muy poco!',
+          'Vemo-nos poucas vezes!',
+          'Ci vediamo raramente!'
+        ),
+        line(
+          'I am always busy on Monday.',
+          'Я всегда занят в понедельник.',
+          'Je suis toujours occupé le lundi.',
+          'Montags bin ich immer beschäftigt.',
+          'Los lunes siempre estoy ocupado.',
+          'À segunda-feira estou sempre ocupado.',
+          'Il lunedì sono sempre occupato.'
+        ),
+        line(
+          'And Friday?',
+          'А пятница?',
+          'Et le vendredi ?',
+          'Und Freitag?',
+          '¿Y el viernes?',
+          'E à sexta-feira?',
+          'E il venerdì?'
+        ),
+        line(
+          'Friday is good. We can meet once [a] week.',
+          'Пятница подходит. Можем встречаться раз в неделю.',
+          'Le vendredi, c’est bien. On peut se voir une fois par semaine.',
+          'Freitag passt. Wir können uns einmal pro Woche treffen.',
+          'El viernes me va bien. Podemos vernos una vez a la semana.',
+          'À sexta-feira está bem. Podemos encontrar-nos uma vez por semana.',
+          'Il venerdì va bene. Possiamo vederci una volta alla settimana.'
+        ),
+        line(
+          'At seven?',
+          'В семь?',
+          'À sept heures ?',
+          'Um sieben?',
+          '¿A las siete?',
+          'Às sete?',
+          'Alle sette?'
+        ),
+        line(
+          'Yes, see you Friday!',
+          'Да, увидимся в пятницу!',
+          'Oui, à vendredi !',
+          'Ja, bis Freitag!',
+          '¡Sí, hasta el viernes!',
+          'Sim, até sexta!',
+          'Sì, a venerdì!'
         ),
       ],
     },
     {
-      title: 'Always on time',
-      distractors: ['never', 'late'],
+      title: 'Waiting for the teacher',
+      context: line(
+        'Classmates wait for their teacher.',
+        'Ученики ждут учителя.',
+        'Des élèves attendent leur professeur.',
+        'Schüler warten auf ihre Lehrkraft.',
+        'Unos alumnos esperan a su profesor.',
+        'Uns alunos esperam pelo professor.',
+        'Gli studenti aspettano l’insegnante.'
+      ),
+      task: line(
+        'Describe whether you and other people are usually on time.',
+        'Расскажите, обычно ли вы и другие приходите вовремя.',
+        'Dites si vous et les autres êtes généralement à l’heure.',
+        'Sage, ob du und andere normalerweise pünktlich seid.',
+        'Di si tú y otras personas soléis llegar a tiempo.',
+        'Diz se tu e outras pessoas costumam chegar a horas.',
+        'Di’ se tu e altre persone di solito siete puntuali.'
+      ),
+      distractors: ['am', 'are'],
       turns: [
         line(
-          'Is our teacher [usually] on time?',
-          'Наша учительница обычно приходит вовремя?',
-          'Notre professeure est-elle d’habitude à l’heure ?',
-          'Ist unsere Lehrerin normalerweise pünktlich?',
-          '¿Nuestra profesora suele llegar puntual?',
-          'A nossa professora chega normalmente a horas?',
-          'La nostra insegnante è di solito in orario?'
+          'Where is our teacher?',
+          'Где наш учитель?',
+          'Où est notre professeur ?',
+          'Wo ist unsere Lehrkraft?',
+          '¿Dónde está nuestro profesor?',
+          'Onde está o nosso professor?',
+          'Dov’è il nostro insegnante?'
         ),
         line(
-          'Yes, she is [always] on time!',
-          'Да, она всегда приходит вовремя!',
-          'Oui, elle est toujours à l’heure !',
-          'Ja, sie ist immer pünktlich!',
-          '¡Sí, siempre llega puntual!',
-          'Sim, chega sempre a horas!',
-          'Sì, è sempre in orario!'
+          'He [is] usually on time.',
+          'Обычно он приходит вовремя.',
+          'Il est généralement à l’heure.',
+          'Er ist normalerweise pünktlich.',
+          'Suele llegar a tiempo.',
+          'Normalmente chega a horas.',
+          'Di solito è puntuale.'
         ),
-        line('What about Sam?', 'А Сэм?', 'Et Sam ?', 'Und Sam?', '¿Y Sam?', 'E o Sam?', 'E Sam?'),
         line(
-          'He is sometimes late on Monday.',
-          'По понедельникам он иногда опаздывает.',
-          'Il est parfois en retard le lundi.',
-          'Montags kommt er manchmal zu spät.',
-          'A veces llega tarde el lunes.',
-          'Às vezes chega atrasado à segunda.',
-          'Il lunedì a volte è in ritardo.'
+          'It is ten past nine.',
+          'Сейчас десять минут десятого.',
+          'Il est neuf heures dix.',
+          'Es ist zehn nach neun.',
+          'Son las nueve y diez.',
+          'São nove e dez.',
+          'Sono le nove e dieci.'
+        ),
+        line(
+          'Yes. He is rarely late.',
+          'Да. Он редко опаздывает.',
+          'Oui. Il est rarement en retard.',
+          'Ja. Er kommt selten zu spät.',
+          'Sí. Rara vez llega tarde.',
+          'Sim. Raramente chega atrasado.',
+          'Sì. Raramente è in ritardo.'
+        ),
+        line(
+          'Oh, there he is!',
+          'О, вот он!',
+          'Ah, le voilà !',
+          'Oh, da ist er ja!',
+          '¡Ahí está!',
+          'Olha, ali está ele!',
+          'Eccolo!'
+        ),
+        line(
+          'Good morning!',
+          'Доброе утро!',
+          'Bonjour !',
+          'Guten Morgen!',
+          '¡Buenos días!',
+          'Bom dia!',
+          'Buongiorno!'
         ),
       ],
     },
     {
-      title: 'Cooking on Friday',
-      distractors: ['always', 'twice'],
+      title: 'Sunday at home',
+      context: line(
+        'Two people talk about their usual Sundays.',
+        'Двое обсуждают, как обычно проводят воскресенье.',
+        'Deux personnes parlent de leurs dimanches habituels.',
+        'Zwei Leute sprechen über ihre üblichen Sonntage.',
+        'Dos personas hablan de lo que suelen hacer los domingos.',
+        'Duas pessoas falam dos seus domingos habituais.',
+        'Due persone parlano delle proprie domeniche.'
+      ),
+      task: line(
+        'Describe two things you usually or rarely do on Sunday.',
+        'Расскажите о двух делах, которые обычно или редко делаете по воскресеньям.',
+        'Décrivez deux choses que vous faites généralement ou rarement le dimanche.',
+        'Beschreibe zwei Dinge, die du sonntags gewöhnlich oder selten tust.',
+        'Describe dos cosas que sueles o rara vez haces los domingos.',
+        'Descreve duas coisas que costumas ou raramente fazes ao domingo.',
+        'Descrivi due cose che fai solitamente o raramente la domenica.'
+      ),
+      distractors: ['once', 'twice'],
       turns: [
         line(
-          'Do you cook dinner every day?',
-          'Ты готовишь ужин каждый день?',
-          'Prépares-tu le dîner tous les jours ?',
-          'Kochst du jeden Tag Abendessen?',
-          '¿Preparas la cena todos los días?',
-          'Fazes o jantar todos os dias?',
-          'Prepari la cena ogni giorno?'
-        ),
-        line(
-          'I [usually] cook at home from Monday to Friday.',
-          'Я обычно готовлю дома с понедельника по пятницу.',
-          'Je cuisine d’habitude à la maison du lundi au vendredi.',
-          'Ich koche normalerweise von Montag bis Freitag zu Hause.',
-          'Normalmente cocino en casa de lunes a viernes.',
-          'Normalmente cozinho em casa de segunda a sexta.',
-          'Di solito cucino a casa dal lunedì al venerdì.'
-        ),
-        line(
-          'What about on Sunday?',
-          'А в воскресенье?',
-          'Et le dimanche ?',
-          'Und am Sonntag?',
-          '¿Y el domingo?',
-          'E ao domingo?',
-          'E la domenica?'
-        ),
-        line(
-          'My brother cooks [once] a week, on Sunday!',
-          'Мой брат готовит раз в неделю, в воскресенье!',
-          'Mon frère cuisine une fois par semaine, le dimanche !',
-          'Mein Bruder kocht einmal pro Woche, am Sonntag!',
-          '¡Mi hermano cocina una vez por semana, el domingo!',
-          'O meu irmão cozinha uma vez por semana, ao domingo!',
-          'Mio fratello cucina una volta a settimana, la domenica!'
-        ),
-      ],
-    },
-    {
-      title: 'Watching TV',
-      distractors: ['always', 'often'],
-      turns: [
-        line(
-          'Do you watch TV at night, Sam?',
-          'Ты смотришь телевизор вечером, Сэм?',
-          'Regardes-tu la télé le soir, Sam ?',
-          'Schaust du abends fern, Sam?',
-          '¿Ves la tele por la noche, Sam?',
-          'Vês televisão à noite, Sam?',
-          'Guardi la TV la sera, Sam?'
-        ),
-        line(
-          'No, I [rarely] watch TV.',
-          'Нет, я редко смотрю телевизор.',
-          'Non, je regarde rarement la télé.',
-          'Nein, ich schaue selten fern.',
-          'No, rara vez veo la tele.',
-          'Não, raramente vejo televisão.',
-          'No, guardo raramente la TV.'
-        ),
-        line(
-          'What do you do at night?',
-          'Что ты делаешь вечером?',
-          'Que fais-tu le soir ?',
-          'Was machst du abends?',
-          '¿Qué haces por la noche?',
-          'O que fazes à noite?',
-          'Cosa fai la sera?'
-        ),
-        line(
-          'I read a book and go to bed [early].',
-          'Я читаю книгу и рано ложусь спать.',
-          'Je lis un livre et je me couche tôt.',
-          'Ich lese ein Buch und gehe früh ins Bett.',
-          'Leo un libro y me acuesto temprano.',
-          'Leio um livro e vou para a cama cedo.',
-          'Leggo un libro e vado a letto presto.'
-        ),
-      ],
-    },
-    {
-      title: 'Seeing a friend',
-      distractors: ['once', 'never'],
-      turns: [
-        line(
-          'Do you see your friend from Italy?',
-          'Ты видишься со своим другом из Италии?',
-          'Vois-tu ton ami d’Italie ?',
-          'Siehst du deinen Freund aus Italien?',
-          '¿Ves a tu amigo de Italia?',
-          'Vês o teu amigo de Itália?',
-          'Vedi il tuo amico italiano?'
-        ),
-        line(
-          'He lives in a big city. We meet [twice] a month.',
-          'Он живёт в большом городе. Мы встречаемся два раза в месяц.',
-          'Il habite dans une grande ville. Nous nous voyons deux fois par mois.',
-          'Er wohnt in einer großen Stadt. Wir treffen uns zweimal im Monat.',
-          'Vive en una ciudad grande. Quedamos dos veces al mes.',
-          'Vive numa cidade grande. Encontramo-nos duas vezes por mês.',
-          'Abita in una grande città. Ci vediamo due volte al mese.'
-        ),
-        line(
-          'Is he here on Sunday?',
-          'Он здесь в воскресенье?',
-          'Est-il ici le dimanche ?',
-          'Ist er am Sonntag hier?',
-          '¿Está aquí el domingo?',
-          'Ele está cá ao domingo?',
-          'È qui la domenica?'
-        ),
-        line(
-          'Yes, we [often] have lunch at home.',
-          'Да, мы часто обедаем дома.',
-          'Oui, nous déjeunons souvent à la maison.',
-          'Ja, wir essen oft zu Hause zu Mittag.',
-          'Sí, a menudo almorzamos en casa.',
-          'Sim, almoçamos muitas vezes em casa.',
-          'Sì, pranziamo spesso a casa.'
-        ),
-      ],
-    },
-    {
-      title: 'Busy Monday',
-      distractors: ['early', 'never'],
-      turns: [
-        line(
-          'Are you [busy] today, Ana?',
-          'Ты сегодня занята, Ана?',
-          'Es-tu occupée aujourd’hui, Ana ?',
-          'Bist du heute beschäftigt, Ana?',
-          '¿Estás ocupada hoy, Ana?',
-          'Estás ocupada hoje, Ana?',
-          'Sei occupata oggi, Ana?'
-        ),
-        line(
-          'Yes! I am always busy on [Monday].',
-          'Да! По понедельникам я всегда занята.',
-          'Oui ! Je suis toujours occupée le lundi.',
-          'Ja! Montags bin ich immer beschäftigt.',
-          '¡Sí! Siempre estoy ocupada el lunes.',
-          'Sim! Estou sempre ocupada à segunda.',
-          'Sì! Il lunedì sono sempre occupata.'
-        ),
-        line(
-          'When do you finish work?',
-          'Когда ты заканчиваешь работу?',
-          'Quand finis-tu le travail ?',
-          'Wann machst du Feierabend?',
-          '¿Cuándo terminas de trabajar?',
-          'Quando acabas o trabalho?',
-          'Quando finisci di lavorare?'
-        ),
-        line(
-          'Late — at seven o’clock.',
-          'Поздно — в семь часов.',
-          'Tard, à sept heures.',
-          'Spät — um sieben Uhr.',
-          'Tarde, a las siete en punto.',
-          'Tarde — às sete em ponto.',
-          'Tardi, alle sette in punto.'
-        ),
-      ],
-    },
-    {
-      title: 'Early riser',
-      distractors: ['late', 'never'],
-      turns: [
-        line(
-          'Are you tired in the morning?',
-          'Ты бываешь уставшим по утрам?',
-          'Es-tu fatigué le matin ?',
-          'Bist du morgens müde?',
-          '¿Estás cansado por la mañana?',
-          'Estás cansado de manhã?',
-          'Sei stanco la mattina?'
-        ),
-        line(
-          'No, I am [never] tired in the morning!',
-          'Нет, по утрам я никогда не бываю уставшим!',
-          'Non, je ne suis jamais fatigué le matin !',
-          'Nein, morgens bin ich nie müde!',
-          '¡No, nunca estoy cansado por la mañana!',
-          'Não, nunca estou cansado de manhã!',
-          'No, la mattina non sono mai stanco!'
-        ),
-        line(
-          'What time do you wake up?',
-          'Во сколько ты просыпаешься?',
-          'À quelle heure te réveilles-tu ?',
-          'Wann wachst du auf?',
-          '¿A qué hora te despiertas?',
-          'A que horas acordas?',
-          'A che ora ti svegli?'
-        ),
-        line(
-          'I wake up [early], at six o’clock.',
-          'Я просыпаюсь рано, в шесть часов.',
-          'Je me réveille tôt, à six heures.',
-          'Ich wache früh auf, um sechs Uhr.',
-          'Me despierto temprano, a las seis en punto.',
-          'Acordo cedo, às seis em ponto.',
-          'Mi sveglio presto, alle sei in punto.'
-        ),
-      ],
-    },
-    {
-      title: 'Brother’s habits',
-      distractors: ['always', 'every'],
-      turns: [
-        line(
-          'Does your [brother] study French?',
-          'Твой брат учит французский?',
-          'Ton frère étudie-t-il le français ?',
-          'Lernt dein Bruder Französisch?',
-          '¿Tu hermano estudia francés?',
-          'O teu irmão estuda francês?',
-          'Tuo fratello studia francese?'
-        ),
-        line(
-          'Yes, he [often] studies at home.',
-          'Да, он часто занимается дома.',
-          'Oui, il étudie souvent à la maison.',
-          'Ja, er lernt oft zu Hause.',
-          'Sí, estudia a menudo en casa.',
-          'Sim, estuda muitas vezes em casa.',
-          'Sì, studia spesso a casa.'
-        ),
-        line(
-          'Is he ready on Monday?',
-          'Он готов в понедельник?',
-          'Est-il prêt le lundi ?',
-          'Ist er am Montag bereit?',
-          '¿Está listo el lunes?',
-          'Está pronto à segunda?',
-          'È pronto il lunedì?'
-        ),
-        line(
-          'Yes, he is never late!',
-          'Да, он никогда не опаздывает!',
-          'Oui, il n’est jamais en retard !',
-          'Ja, er kommt nie zu spät!',
-          '¡Sí, nunca llega tarde!',
-          'Sim, nunca chega atrasado!',
-          'Sì, non è mai in ritardo!'
-        ),
-      ],
-    },
-    {
-      title: 'Friday night',
-      distractors: ['Monday', 'early'],
-      turns: [
-        line(
-          'What do you do on [Friday] night?',
-          'Что ты делаешь в пятницу вечером?',
-          'Que fais-tu le vendredi soir ?',
-          'Was machst du am Freitagabend?',
-          '¿Qué haces el viernes por la noche?',
-          'O que fazes na sexta à noite?',
-          'Cosa fai il venerdì sera?'
-        ),
-        line(
-          'We [often] watch TV and eat good food.',
-          'Мы часто смотрим телевизор и едим вкусную еду.',
-          'Nous regardons souvent la télé et mangeons bien.',
-          'Wir schauen oft fern und essen gut.',
-          'A menudo vemos la tele y comemos bien.',
-          'Vemos muitas vezes televisão e comemos bem.',
-          'Guardiamo spesso la TV e mangiamo bene.'
-        ),
-        line(
-          'Do you go to bed early on Friday?',
-          'Вы рано ложитесь по пятницам?',
-          'Vous couchez-vous tôt le vendredi ?',
-          'Geht ihr freitags früh ins Bett?',
-          '¿Os acostáis temprano el viernes?',
-          'Vão para a cama cedo à sexta?',
-          'Andate a letto presto il venerdì?'
-        ),
-        line(
-          'No, we go to bed [late]!',
-          'Нет, мы ложимся поздно!',
-          'Non, nous nous couchons tard !',
-          'Nein, wir gehen spät ins Bett!',
-          '¡No, nos acostamos tarde!',
-          'Não, vamos para a cama tarde!',
-          'No, andiamo a letto tardi!'
-        ),
-      ],
-    },
-    {
-      title: 'Sunday rest',
-      distractors: ['always', 'busy'],
-      turns: [
-        line(
-          'Do you work on [Sunday]?',
+          'Do you work on Sunday?',
           'Ты работаешь по воскресеньям?',
-          'Travailles-tu le dimanche ?',
-          'Arbeitest du am Sonntag?',
-          '¿Trabajas el domingo?',
+          'Tu travailles le dimanche ?',
+          'Arbeitest du sonntags?',
+          '¿Trabajas los domingos?',
           'Trabalhas ao domingo?',
           'Lavori la domenica?'
         ),
         line(
-          'No, I [never] work on Sunday.',
-          'Нет, я никогда не работаю по воскресеньям.',
-          'Non, je ne travaille jamais le dimanche.',
-          'Nein, ich arbeite nie am Sonntag.',
-          'No, nunca trabajo el domingo.',
-          'Não, nunca trabalho ao domingo.',
-          'No, non lavoro mai la domenica.'
+          'No, I [usually] cook at home.',
+          'Нет, обычно я готовлю дома.',
+          'Non, généralement je cuisine chez moi.',
+          'Nein, ich koche normalerweise zu Hause.',
+          'No, suelo cocinar en casa.',
+          'Não, normalmente cozinho em casa.',
+          'No, di solito cucino a casa.'
         ),
         line(
-          'Are you bored at home?',
-          'Тебе скучно дома?',
-          'T’ennuies-tu à la maison ?',
-          'Ist dir zu Hause langweilig?',
-          '¿Te aburres en casa?',
-          'Estás aborrecido em casa?',
-          'Ti annoi a casa?'
+          'I often watch TV.',
+          'Я часто смотрю телевизор.',
+          'Je regarde souvent la télé.',
+          'Ich sehe oft fern.',
+          'Veo la tele a menudo.',
+          'Vejo muitas vezes televisão.',
+          'Guardo spesso la TV.'
         ),
         line(
-          'No, I am rarely bored. I read and listen to music.',
-          'Нет, мне редко бывает скучно. Я читаю и слушаю музыку.',
-          'Non, je m’ennuie rarement. Je lis et j’écoute de la musique.',
-          'Nein, mir ist selten langweilig. Ich lese und höre Musik.',
-          'No, rara vez me aburro. Leo y escucho música.',
-          'Não, raramente estou aborrecido. Leio e ouço música.',
-          'No, mi annoio raramente. Leggo e ascolto musica.'
+          'I rarely watch TV.',
+          'Я редко смотрю телевизор.',
+          'Je regarde rarement la télé.',
+          'Ich sehe selten fern.',
+          'Rara vez veo la tele.',
+          'Raramente vejo televisão.',
+          'Guardo raramente la TV.'
+        ),
+        line(
+          'What about Sunday dinner together?',
+          'Может, поужинаем вместе в воскресенье?',
+          'Et si on dînait ensemble dimanche ?',
+          'Wie wäre es mit einem gemeinsamen Abendessen am Sonntag?',
+          '¿Y si cenamos juntos el domingo?',
+          'E se jantássemos juntos no domingo?',
+          'Che ne dici di cenare insieme domenica?'
+        ),
+        line(
+          'Good idea!',
+          'Хорошая идея!',
+          'Bonne idée !',
+          'Gute Idee!',
+          '¡Buena idea!',
+          'Boa ideia!',
+          'Ottima idea!'
         ),
       ],
     },
   ],
   choiceExercise: [
+    {
+      prompt: 'How often do you watch TV? (Not at all.)',
+      options: ['I watch TV every day.', 'I am usually on time.', 'I never watch TV.'],
+      answerIndex: 2,
+      completed: 'I never watch TV.',
+      explanation: line(
+        'Never means zero times.',
+        'Never означает «никогда».',
+        'Never signifie jamais.',
+        'Never bedeutet nie.',
+        'Never significa nunca.',
+        'Never significa nunca.',
+        'Never significa mai.'
+      ),
+    },
+    {
+      prompt: 'We can meet every Friday.',
+      options: ['So, once a week?', 'So, twice a month?', 'So, every day?'],
+      answerIndex: 0,
+      completed: 'So, once a week?',
+      explanation: line(
+        'One Friday each week means once a week.',
+        'Каждую пятницу — раз в неделю.',
+        'Chaque vendredi correspond à une fois par semaine.',
+        'Jeden Freitag bedeutet einmal pro Woche.',
+        'Cada viernes equivale a una vez a la semana.',
+        'Todas as sextas-feiras significa uma vez por semana.',
+        'Ogni venerdì significa una volta alla settimana.'
+      ),
+    },
+
     {
       prompt: 'She ___ coffee in the morning.',
       options: ['drinks always', 'always drinks', 'is always drink'],

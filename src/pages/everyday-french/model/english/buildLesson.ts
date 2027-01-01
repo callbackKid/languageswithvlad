@@ -1,4 +1,4 @@
-import type { EverydayLesson, LessonText } from '../types';
+import type { EnglishChoiceQuestion, EverydayLesson, LessonText } from '../types';
 import { englishCards } from './cards';
 
 export const line = (
@@ -11,14 +11,19 @@ export const line = (
   it: string
 ): LessonText => ({ en, ru, fr, de, es, pt, it });
 
-type Scene = {
-  title: string;
+type WordEntry = {
   group?: string;
   term: LessonText;
   example: string;
-  turns: readonly [LessonText, LessonText, LessonText, LessonText, ...LessonText[]];
-  alternatives: [string, string];
   picture?: string;
+};
+
+export type DialogueEntry = {
+  title: string;
+  context?: LessonText;
+  task?: LessonText;
+  turns: readonly [LessonText, LessonText, LessonText, LessonText, ...LessonText[]];
+  distractors: readonly string[];
 };
 
 // A single bracketed answer keeps the spoken, ordered and gap versions of a scene in sync.
@@ -204,48 +209,57 @@ const COLOUR_SWATCHES: Record<string, string> = {
   'white boots': '/english/colour-white.svg',
 };
 
-export const buildLesson = (id: A0TopicId, intro: LessonText, scenes: Scene[]): EverydayLesson => {
-  const dialogues = scenes.map(({ title, turns, alternatives, picture, term }) => {
+export const buildDialogues = (entries: readonly DialogueEntry[]) => {
+  const dialogues = entries.map(({ title, turns, distractors, context, task }) => {
     const lines = turns.map(splitTurn);
     const answers = lines.flatMap((turn) => turn.answers);
 
-    if (answers.length !== 1) {
-      throw new Error('Expected one gap in ' + title);
+    if (answers.length === 0) {
+      throw new Error('Expected at least one gap in ' + title);
     }
 
     return {
       title,
+      ...(context ? { context } : {}),
+      ...(task ? { task } : {}),
       turns: lines,
-      wordBank: [...answers, ...alternatives],
-      ...(picture && { picture, pictureLabel: term }),
+      wordBank: [...answers, ...distractors],
     };
   });
 
-  // Split dialogues into two non-overlapping groups so ordering and gap-fill never repeat the same scenes.
-  const orderDialogues = dialogues.filter((_dialogue, index) => index % 2 === 0);
-  const gapDialogues = dialogues.filter((_dialogue, index) => index % 2 === 1);
-
+  // Split the scenes so ordering and gap-fill never repeat the same dialogues.
   return {
-    ...englishCards[id],
-    intro,
     dialogues,
-    orderDialogues,
-    gapDialogues,
-    phrases: examples[id].map(([title, ...phrases]) => ({
-      title,
-      phrases,
-      ...(id === 'adjectives' &&
-        title === 'Colours' && {
-          swatches: phrases.map((phrase) => COLOUR_SWATCHES[phrase] ?? ''),
-        }),
-    })),
-    words: scenes.map(({ term, example, picture, group }) => ({
-      word: term.en,
-      meaning: term,
-      translations: term,
-      example,
-      ...(group && { group }),
-      ...(picture && { picture }),
-    })),
+    orderDialogues: dialogues.filter((_dialogue, index) => index % 2 === 0),
+    gapDialogues: dialogues.filter((_dialogue, index) => index % 2 === 1),
   };
 };
+
+export const buildLesson = (
+  id: A0TopicId,
+  intro: LessonText,
+  words: readonly WordEntry[],
+  dialogues: readonly DialogueEntry[],
+  choiceExercise: readonly EnglishChoiceQuestion[]
+): EverydayLesson => ({
+  ...englishCards[id],
+  intro,
+  ...buildDialogues(dialogues),
+  choiceExercise,
+  phrases: examples[id].map(([title, ...phrases]) => ({
+    title,
+    phrases,
+    ...(id === 'adjectives' &&
+      title === 'Colours' && {
+        swatches: phrases.map((phrase) => COLOUR_SWATCHES[phrase] ?? ''),
+      }),
+  })),
+  words: words.map(({ term, example, picture, group }) => ({
+    word: term.en,
+    meaning: term,
+    translations: term,
+    example,
+    ...(group && { group }),
+    ...(picture && { picture }),
+  })),
+});
