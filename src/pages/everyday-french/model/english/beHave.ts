@@ -445,7 +445,7 @@ export default buildLesson(
           'Schön! Ist das ein guter Ball?',
           '¡Qué bien! ¿Es una buena pelota?',
           'Que bom! É uma boa bola?',
-          'Bello! È una buona palla?'
+          'Bello! È una bella palla?'
         ),
         line(
           'Yes, it is a good ball! See you tomorrow!',
@@ -454,7 +454,7 @@ export default buildLesson(
           'Ja, das ist ein guter Ball! Bis morgen!',
           '¡Sí, es una buena pelota! ¡Hasta mañana!',
           'Sim, é uma boa bola! Até amanhã!',
-          'Sì, è una buona palla! A domani!'
+          'Sì, è una bella palla! A domani!'
         ),
       ],
       alternatives: ['have', 'is'],
@@ -485,7 +485,7 @@ export default buildLesson(
         ),
         line(
           'And she has a cat at home, too.',
-          'А ещё у неё дома есть кот.',
+          'И дома у неё тоже есть кот.',
           'Et elle a aussi un chat à la maison.',
           'Und sie hat auch eine Katze zu Hause.',
           'Y también tiene un gato en casa.',
