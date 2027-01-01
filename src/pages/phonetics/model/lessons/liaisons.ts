@@ -1,0 +1,248 @@
+import { example, listen, odd, pair } from '../soundExercises';
+import type { ClassifyOption, ClassifyQuestion, PhoneticsLesson, Pronunciation } from '../types';
+
+const LIAISON_OPTIONS: readonly ClassifyOption[] = [
+  { kind: 'sound', label: '[z]' },
+  { kind: 'sound', label: '[n]' },
+  { kind: 'sound', label: '[t]' },
+  { kind: 'key', key: 'noLiaison' },
+];
+
+const link = (letters: string, sound: string, ipa: string): Pronunciation => ({
+  kind: 'liaisonSound',
+  letters,
+  sound,
+  ipa,
+});
+
+const forbidden = (letters: string, ipa: string): Pronunciation => ({
+  kind: 'forbiddenLiaison',
+  letters,
+  ipa,
+});
+
+const classifyLiaison = (
+  before: string,
+  focus: string,
+  after: string,
+  answerIndex: 0 | 1 | 2 | 3,
+  explanation: Pronunciation
+): ClassifyQuestion => ({
+  word: before + focus + after,
+  highlight: { before, focus, after },
+  options: LIAISON_OPTIONS,
+  answerIndex,
+  explanation,
+});
+
+export const LIAISONS: PhoneticsLesson = {
+  slug: 'liaisons',
+  symbol: '[z] [n] [t]',
+  title: 'Les liaisons — [z], [n], [t]',
+  eyebrow: 'Liaison · A1',
+  summary: {
+    sample: 'les amis, nous avons, deux ans, un ami, petit enfant, grand homme.',
+    en: 'Link a usually silent final consonant to the next vowel with [z], [n] or [t], and know when liaison is mandatory or forbidden.',
+    ru: 'Связывайте обычно немую конечную согласную со следующей гласной с помощью [z], [n] или [t] и узнайте, когда связывание обязательно, а когда запрещено.',
+    fr: 'Liez une consonne finale habituellement muette à la voyelle suivante avec [z], [n] ou [t], et sachez quand la liaison est obligatoire ou interdite : les amis, nous avons, deux ans, un ami, petit enfant, grand homme.',
+    de: 'Verbinde einen sonst stummen Endkonsonanten mit dem nächsten Vokal durch [z], [n] oder [t] und lerne, wann die Liaison obligatorisch oder verboten ist.',
+    es: 'Enlaza una consonante final normalmente muda con la vocal siguiente mediante [z], [n] o [t], y aprende cuándo el enlace es obligatorio o está prohibido.',
+    pt: 'Ligue uma consoante final habitualmente muda à vogal seguinte com [z], [n] ou [t], e saiba quando a ligação é obrigatória ou proibida.',
+    it: 'Lega una consonante finale di solito muta alla vocale seguente con [z], [n] o [t], e impara quando la liaison è obbligatoria o vietata.',
+  },
+  modelWord: 'les amis',
+  spellings: ['-s / -x → [z]', '-n → [n]', '-t / -d → [t]', 'et / h aspiré → ∅'],
+  rules: [
+    {
+      sample: 'les ‿ amis [le.za.mi], nous ‿ avons [nu.za.vɔ̃], un ‿ ami [ɛ̃.na.mi].',
+      en: 'When a word ends in a usually silent consonant and the next word starts with a vowel or silent h, French often links them into one smooth syllable.',
+      ru: 'Когда слово оканчивается на обычно немую согласную, а следующее слово начинается с гласной или немого h, во французском они часто связываются в один плавный слог.',
+      fr: 'Lorsqu’un mot se termine par une consonne habituellement muette et que le mot suivant commence par une voyelle ou un h muet, le français les relie souvent en une seule syllabe fluide : les ‿ amis [le.za.mi], nous ‿ avons [nu.za.vɔ̃], un ‿ ami [ɛ̃.na.mi].',
+      de: 'Endet ein Wort auf einem sonst stummen Konsonanten und beginnt das nächste Wort mit einem Vokal oder einem stummen h, verbindet das Französische beide oft zu einer fließenden Silbe.',
+      es: 'Cuando una palabra termina en una consonante normalmente muda y la siguiente empieza por vocal o h muda, el francés suele enlazarlas en una sola sílaba fluida.',
+      pt: 'Quando uma palavra termina numa consoante habitualmente muda e a palavra seguinte começa por vogal ou h mudo, o francês liga-as muitas vezes numa única sílaba fluida.',
+      it: 'Quando una parola finisce con una consonante di solito muta e la parola successiva inizia con una vocale o una h muta, il francese spesso le lega in un’unica sillaba fluida.',
+    },
+    {
+      en: 'Most liaisons produce [z], [n] or [t] — watch out for d → [t] and f → [v]:',
+      ru: 'Чаще всего при связывании слышится [z], [n] или [t] — обратите внимание на d → [t] и f → [v]:',
+      fr: 'La plupart des liaisons produisent [z], [n] ou [t] — attention à d → [t] et f → [v] :',
+      de: 'Die meisten Liaisons ergeben [z], [n] oder [t] — achte auf d → [t] und f → [v]:',
+      es: 'La mayoría de los enlaces producen [z], [n] o [t] — atención a d → [t] y f → [v]:',
+      pt: 'A maioria das ligações produz [z], [n] ou [t] — atenção a d → [t] e f → [v]:',
+      it: 'La maggior parte delle liaison produce [z], [n] o [t] — attenzione a d → [t] e f → [v]:',
+      points: [
+        '-s, -x, -z → [z] : les amis [le.za.mi], deux ans [dø.zɑ̃], chez eux [ʃe.zø]',
+        '-n → [n] : un ami [ɛ̃.na.mi], mon école [mɔ̃.ne.kɔl], en été [ɑ̃.ne.te]',
+        '-t, -d → [t] : petit enfant [pə.ti.tɑ̃.fɑ̃], c’est ici [sɛ.ti.si], grand homme [ɡʁɑ̃.tɔm]',
+        '-f → [v] (ans / heures) : neuf ans [nœ.vɑ̃], neuf heures [nœ.vœʁ]',
+      ],
+    },
+    {
+      en: 'Mandatory liaisons — always link these tight word groups:',
+      ru: 'Обязательное связывание — всегда связывайте эти тесные сочетания слов:',
+      fr: 'Liaisons obligatoires — faites toujours la liaison dans ces groupes de mots soudés :',
+      de: 'Obligatorische Liaisons — verbinde diese eng zusammengehörenden Wortgruppen immer:',
+      es: 'Enlaces obligatorios — haz siempre el enlace en estos grupos de palabras estrechamente unidos:',
+      pt: 'Ligações obrigatórias — faça sempre a ligação nestes grupos de palavras estreitamente unidos:',
+      it: 'Liaison obbligatorie — fai sempre la liaison in questi gruppi di parole strettamente uniti:',
+      points: [
+        {
+          en: 'Determiner or number + noun: les amis, un ami, mon école, deux ans, trois euros.',
+          ru: 'Детерминатив или числительное + существительное: les amis, un ami, mon école, deux ans, trois euros.',
+          fr: 'Déterminant ou nombre + nom : les amis, un ami, mon école, deux ans, trois euros.',
+          de: 'Begleiter oder Zahl + Nomen: les amis, un ami, mon école, deux ans, trois euros.',
+          es: 'Determinante o número + sustantivo: les amis, un ami, mon école, deux ans, trois euros.',
+          pt: 'Determinante ou número + nome: les amis, un ami, mon école, deux ans, trois euros.',
+          it: 'Determinante o numero + nome: les amis, un ami, mon école, deux ans, trois euros.',
+        },
+        {
+          en: 'Subject pronoun + verb: nous avons, vous êtes, ils ont, ils arrivent.',
+          ru: 'Местоимение-подлежащее + глагол: nous avons, vous êtes, ils ont, ils arrivent.',
+          fr: 'Pronom sujet + verbe : nous avons, vous êtes, ils ont, ils arrivent.',
+          de: 'Subjektpronomen + Verb: nous avons, vous êtes, ils ont, ils arrivent.',
+          es: 'Pronombre sujeto + verbo: nous avons, vous êtes, ils ont, ils arrivent.',
+          pt: 'Pronome sujeito + verbo: nous avons, vous êtes, ils ont, ils arrivent.',
+          it: 'Pronome soggetto + verbo: nous avons, vous êtes, ils ont, ils arrivent.',
+        },
+        {
+          en: 'Short adjective before a noun: petit enfant, grand homme, petits amis.',
+          ru: 'Короткое прилагательное перед существительным: petit enfant, grand homme, petits amis.',
+          fr: 'Adjectif court devant un nom : petit enfant, grand homme, petits amis.',
+          de: 'Kurzes Adjektiv vor einem Nomen: petit enfant, grand homme, petits amis.',
+          es: 'Adjetivo corto delante de un sustantivo: petit enfant, grand homme, petits amis.',
+          pt: 'Adjetivo curto antes de um nome: petit enfant, grand homme, petits amis.',
+          it: 'Aggettivo breve davanti a un nome: petit enfant, grand homme, petits amis.',
+        },
+        {
+          en: 'Short words (très, dans, en, chez, c’est) + vowel: en été, chez eux, c’est ici.',
+          ru: 'Короткие слова (très, dans, en, chez, c’est) + гласная: en été, chez eux, c’est ici.',
+          fr: 'Petits mots (très, dans, en, chez, c’est) + voyelle : en été, chez eux, c’est ici.',
+          de: 'Kurze Wörter (très, dans, en, chez, c’est) + Vokal: en été, chez eux, c’est ici.',
+          es: 'Palabras cortas (très, dans, en, chez, c’est) + vocal: en été, chez eux, c’est ici.',
+          pt: 'Palavras curtas (très, dans, en, chez, c’est) + vogal: en été, chez eux, c’est ici.',
+          it: 'Parole brevi (très, dans, en, chez, c’est) + vocale: en été, chez eux, c’est ici.',
+        },
+      ],
+    },
+    {
+      en: 'Forbidden liaisons — never link in these cases:',
+      ru: 'Запрещённое связывание — никогда не связывайте слова в этих случаях:',
+      fr: 'Liaisons interdites — ne faites jamais la liaison dans ces cas :',
+      de: 'Verbotene Liaisons — verbinde die Wörter in diesen Fällen nie:',
+      es: 'Enlaces prohibidos — no hagas nunca el enlace en estos casos:',
+      pt: 'Ligações proibidas — nunca faça a ligação nestes casos:',
+      it: 'Liaison vietate — non fare mai la liaison in questi casi:',
+      points: [
+        {
+          en: 'Never after et: pain et | eau, et | un ami (the t in et is always silent).',
+          ru: 'Никогда после et: pain et | eau, et | un ami (буква t в слове et всегда немая).',
+          fr: 'Jamais après et : pain et | eau, et | un ami (le « t » de et est toujours muet).',
+          de: 'Nie nach et: pain et | eau, et | un ami (das t in et bleibt immer stumm).',
+          es: 'Nunca después de et: pain et | eau, et | un ami (la t de et es siempre muda).',
+          pt: 'Nunca depois de et: pain et | eau, et | un ami (o t de et é sempre mudo).',
+          it: 'Mai dopo et: pain et | eau, et | un ami (la t di et è sempre muta).',
+        },
+        {
+          en: 'Never after a singular noun before an adjective or verb: un chat | orange, un train | arrive.',
+          ru: 'Никогда после существительного в единственном числе перед прилагательным или глаголом: un chat | orange, un train | arrive.',
+          fr: 'Jamais après un nom au singulier devant un adjectif ou un verbe : un chat | orange, un train | arrive.',
+          de: 'Nie nach einem Nomen im Singular vor einem Adjektiv oder Verb: un chat | orange, un train | arrive.',
+          es: 'Nunca después de un sustantivo en singular delante de un adjetivo o un verbo: un chat | orange, un train | arrive.',
+          pt: 'Nunca depois de um nome no singular antes de um adjetivo ou de um verbo: un chat | orange, un train | arrive.',
+          it: 'Mai dopo un nome al singolare davanti a un aggettivo o a un verbo: un chat | orange, un train | arrive.',
+        },
+        {
+          en: 'Never before aspirated h, oui or onze: en | haut, les | héros, les | onze.',
+          ru: 'Никогда перед придыхательным h, oui или onze: en | haut, les | héros, les | onze.',
+          fr: 'Jamais devant un h aspiré, oui ou onze : en | haut, les | héros, les | onze.',
+          de: 'Nie vor einem angehauchten h, vor oui oder onze: en | haut, les | héros, les | onze.',
+          es: 'Nunca delante de una h aspirada, oui u onze: en | haut, les | héros, les | onze.',
+          pt: 'Nunca antes de um h aspirado, de oui ou de onze: en | haut, les | héros, les | onze.',
+          it: 'Mai davanti a una h aspirata, a oui o a onze: en | haut, les | héros, les | onze.',
+        },
+      ],
+    },
+  ],
+  examples: [
+    example('le', 's', ' amis', '[le.za.mi]'),
+    example('nou', 's', ' avons', '[nu.za.vɔ̃]'),
+    example('vou', 's', ' êtes', '[vu.zɛt]'),
+    example('deu', 'x', ' ans', '[dø.zɑ̃]'),
+    example('troi', 's', ' euros', '[tʁwa.zø.ʁo]'),
+    example('u', 'n', ' ami', '[ɛ̃.na.mi]'),
+    example('mo', 'n', ' école', '[mɔ̃.ne.kɔl]'),
+    example('e', 'n', ' été', '[ɑ̃.ne.te]'),
+    example('peti', 't', ' enfant', '[pə.ti.tɑ̃.fɑ̃]'),
+    example('gran', 'd', ' homme', '[ɡʁɑ̃.tɔm]'),
+    example('c’es', 't', ' ici', '[sɛ.ti.si]'),
+    example('neu', 'f', ' heures', '[nœ.vœʁ]'),
+    {
+      word: 'pain et eau',
+      highlight: { before: 'pain e', focus: 't', after: ' eau', silent: true },
+      ipa: '[pɛ̃.e.o]',
+    },
+    {
+      word: 'un chat orange',
+      highlight: { before: 'un cha', focus: 't', after: ' orange', silent: true },
+      ipa: '[ɛ̃.ʃa.ɔ.ʁɑ̃ʒ]',
+    },
+  ],
+  minimalPairs: [
+    pair('ils ont', '[il.zɔ̃]', 'ils sont', '[il.sɔ̃]'),
+    pair('il arrive', '[i.la.ʁiv]', 'ils arrivent', '[il.za.ʁiv]'),
+    pair('en été', '[ɑ̃.ne.te]', 'en haut', '[ɑ̃.o]'),
+    pair('petit enfant', '[pə.ti.tɑ̃.fɑ̃]', 'petit garçon', '[pə.ti.ɡaʁ.sɔ̃]'),
+  ],
+  sentences: [
+    'Vous êtes chez eux à neuf heures.',
+    'Nous avons trois euros et un chat orange.',
+    'En été, mon ami habite dans un grand hôtel.',
+    'C’est ici : un petit enfant parle avec les amis.',
+  ],
+  listenExercise: [
+    listen(['ils ont', 'ils sont', 'ils vont'], 0, link('s', '[z]', '[il.zɔ̃]')),
+    listen(['il arrive', 'ils arrivent', 'il habite'], 1, link('s', '[z]', '[il.za.ʁiv]')),
+    listen(['deux bancs', 'deux dents', 'deux ans'], 2, link('x', '[z]', '[dø.zɑ̃]')),
+    listen(['un mari', 'un ami', 'un tapis'], 1, link('n', '[n]', '[ɛ̃.na.mi]')),
+    listen(['c’est fini', 'c’est joli', 'c’est ici'], 2, link('t', '[t]', '[sɛ.ti.si]')),
+    listen(['grand homme', 'grande pomme', 'grand nom'], 0, link('d', '[t]', '[ɡʁɑ̃.tɔm]')),
+  ],
+  oddOneOutExercise: [
+    odd(['les amis', 'deux ans', 'nous avons', 'un ami'], 3, {
+      kind: 'odd',
+      sound: '[n]',
+      other: '[z]',
+      ipa: '[ɛ̃.na.mi]',
+    }),
+    odd(['un ami', 'petit enfant', 'mon école', 'en été'], 1, {
+      kind: 'odd',
+      sound: '[t]',
+      other: '[n]',
+      ipa: '[pə.ti.tɑ̃.fɑ̃]',
+    }),
+    odd(['petit enfant', 'grand homme', 'vous êtes', 'c’est ici'], 2, {
+      kind: 'odd',
+      sound: '[z]',
+      other: '[t]',
+      ipa: '[vu.zɛt]',
+    }),
+    odd(['pain et eau', 'les amis', 'trois euros', 'vous êtes'], 0, forbidden('t', '[pɛ̃.e.o]')),
+    odd(
+      ['petit enfant', 'grand homme', 'c’est ici', 'un chat orange'],
+      3,
+      forbidden('t', '[ɛ̃.ʃa.ɔ.ʁɑ̃ʒ]')
+    ),
+  ],
+  classifyExercise: [
+    classifyLiaison('le', 's', ' amis', 0, link('s', '[z]', '[le.za.mi]')),
+    classifyLiaison('u', 'n', ' ami', 1, link('n', '[n]', '[ɛ̃.na.mi]')),
+    classifyLiaison('gran', 'd', ' homme', 2, link('d', '[t]', '[ɡʁɑ̃.tɔm]')),
+    classifyLiaison('pain e', 't', ' eau', 3, forbidden('t', '[pɛ̃.e.o]')),
+    classifyLiaison('deu', 'x', ' ans', 0, link('x', '[z]', '[dø.zɑ̃]')),
+    classifyLiaison('e', 'n', ' été', 1, link('n', '[n]', '[ɑ̃.ne.te]')),
+    classifyLiaison('c’es', 't', ' ici', 2, link('t', '[t]', '[sɛ.ti.si]')),
+    classifyLiaison('un cha', 't', ' orange', 3, forbidden('t', '[ɛ̃.ʃa.ɔ.ʁɑ̃ʒ]')),
+  ],
+  classifyHintKey: 'classifyLiaisonHint',
+};

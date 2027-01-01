@@ -51,6 +51,24 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'Added a new French Phonetics lesson, Les liaisons ([z], [n], [t]), in Stage 4 right before silent and aspirated H — with mandatory and forbidden liaison rules, 14 spoken examples, minimal pairs, practice sentences and three built-in exercises.',
+          ru: 'В разделе «Фонетика» на этапе 4, прямо перед немым и придыхательным h, появился новый урок Les liaisons ([z], [n], [t]): правила обязательного и запрещённого связывания, 14 озвученных примеров, минимальные пары, предложения для тренировки и три встроенных упражнения.',
+          fr: 'Une nouvelle leçon, Les liaisons ([z], [n], [t]), a été ajoutée dans « Phonétique » à l’étape 4, juste avant le h muet et le h aspiré : règles des liaisons obligatoires et interdites, 14 exemples audio, paires minimales, phrases d’entraînement et trois exercices intégrés.',
+          de: 'Im Bereich „Aussprache“ gibt es in Stufe 4 direkt vor dem stummen und angehauchten h eine neue Französischlektion, Les liaisons ([z], [n], [t]) — mit Regeln zu obligatorischen und verbotenen Liaisons, 14 Hörbeispielen, Minimalpaaren, Übungssätzen und drei integrierten Übungen.',
+          es: 'Se ha añadido una nueva lección de francés en «Fonética», Les liaisons ([z], [n], [t]), en la etapa 4, justo antes de la h muda y la h aspirada: reglas sobre enlaces obligatorios y prohibidos, 14 ejemplos con audio, pares mínimos, frases de práctica y tres ejercicios integrados.',
+          pt: 'Foi adicionada uma nova lição de francês em «Fonética», Les liaisons ([z], [n], [t]), na etapa 4, logo antes do h mudo e do h aspirado — com regras de ligações obrigatórias e proibidas, 14 exemplos com áudio, pares mínimos, frases para praticar e três exercícios integrados.',
+          it: 'Aggiunta una nuova lezione di francese in «Fonetica», Les liaisons ([z], [n], [t]), nella tappa 4, subito prima della h muta e della h aspirata — con le regole sulle liaison obbligatorie e vietate, 14 esempi con audio, coppie minime, frasi per esercitarsi e tre esercizi integrati.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2027-01-01',
+    items: [
+      {
         kind: 'better',
         languages: ['en'],
         text: {

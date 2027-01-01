@@ -23,6 +23,8 @@ export const phoneticsText = defineMessages({
     finalRule: 'In {word}, pronounce the final {letters}.',
     liaisonRule: 'With silent H, link the words. You hear [z] in {word}.',
     noLiaisonRule: 'With aspirated H, keep the words separate. There is no [z] in {word}.',
+    liaisonSoundRule: 'In {word}, link the final {letters} to the next vowel: you hear {sound}.',
+    forbiddenLiaisonRule: 'In {word}, do not make a liaison: the {letters} stays silent.',
     silentHint: 'Listen for the start of the phrase. Does les link to the next word with [z]?',
     intro:
       'The French alphabet, core sounds and reading rules with audio, minimal pairs and exercises.',
@@ -51,9 +53,12 @@ export const phoneticsText = defineMessages({
     classifySilentHint: 'Decide whether the highlighted final letter is pronounced or silent.',
     classifyCaducHint:
       'Decide whether the highlighted e is pronounced [ə] or usually silent in everyday speech.',
+    classifyLiaisonHint:
+      'Decide which liaison sound links the words — or whether liaison is forbidden.',
     soundChoice: 'Sound {number}',
     pronounced: 'Pronounced',
     silent: 'Silent',
+    noLiaison: 'No liaison (∅)',
     progress: '{current} of {total}',
     again: 'Practise again',
     roadmapEyebrow: 'Your French reading path',
@@ -114,6 +119,9 @@ export const phoneticsText = defineMessages({
     finalRule: 'В конце слова «{word}» произнесите «{letters}».',
     liaisonRule: 'Перед немым h свяжите слова. В «{word}» слышится [z].',
     noLiaisonRule: 'Перед придыхательным h слова произносятся раздельно. В «{word}» нет звука [z].',
+    liaisonSoundRule:
+      'В «{word}» свяжите конечную букву «{letters}» со следующей гласной: слышится {sound}.',
+    forbiddenLiaisonRule: 'В «{word}» не делайте связывания: буква «{letters}» остаётся немой.',
     silentHint:
       'Прислушайтесь к началу фразы. Связывает ли звук [z] артикль les со следующим словом?',
     intro:
@@ -143,9 +151,12 @@ export const phoneticsText = defineMessages({
     classifySilentHint: 'Определите, произносится ли выделенная конечная буква или она немая.',
     classifyCaducHint:
       'Определите, произносится ли выделенная буква e как [ə] или обычно не читается в повседневной речи.',
+    classifyLiaisonHint:
+      'Определите, какой связующий звук соединяет слова — или связывание запрещено.',
     soundChoice: 'Звук {number}',
     pronounced: 'Произносится',
     silent: 'Немая',
+    noLiaison: 'Без связывания (∅)',
     progress: '{current} из {total}',
     again: 'Пройти ещё раз',
     roadmapEyebrow: 'Ваш путь к чтению по-французски',
@@ -217,6 +228,10 @@ export const phoneticsText = defineMessages({
     liaisonRule: 'Devant un h muet, faites la liaison. On entend [z] dans « {word} ».',
     noLiaisonRule:
       'Devant un h aspiré, ne faites pas de liaison. On n’entend pas de [z] dans « {word} ».',
+    liaisonSoundRule:
+      'Dans « {word} », liez le « {letters} » final à la voyelle suivante : on entend {sound}.',
+    forbiddenLiaisonRule:
+      'Dans « {word} », ne faites pas de liaison : le « {letters} » reste muet.',
     silentHint:
       'Écoutez le début de la phrase. Entendez-vous un [z] de liaison entre les et le mot suivant ?',
     intro:
@@ -246,9 +261,12 @@ export const phoneticsText = defineMessages({
     classifySilentHint: 'Indiquez si la lettre finale mise en évidence est prononcée ou muette.',
     classifyCaducHint:
       'Indiquez si le « e » mis en évidence se prononce [ə] ou reste généralement muet dans la langue courante.',
+    classifyLiaisonHint:
+      'Indiquez quel son de liaison relie les mots — ou si la liaison est interdite.',
     soundChoice: 'Son {number}',
     pronounced: 'Prononcée',
     silent: 'Muette',
+    noLiaison: 'Pas de liaison (∅)',
     progress: '{current} sur {total}',
     again: 'Recommencer',
     roadmapEyebrow: 'Votre parcours de lecture en français',
@@ -311,6 +329,9 @@ export const phoneticsText = defineMessages({
     liaisonRule: 'Verbinde die Wörter vor einem stummen h. In „{word}“ hörst du [z].',
     noLiaisonRule:
       'Sprich die Wörter vor einem angehauchten h getrennt. In „{word}“ hörst du kein [z].',
+    liaisonSoundRule:
+      'Verbinde in „{word}“ das „{letters}“ am Ende mit dem nächsten Vokal: Du hörst {sound}.',
+    forbiddenLiaisonRule: 'Mach in „{word}“ keine Liaison: Das „{letters}“ bleibt stumm.',
     silentHint: 'Hör auf den Anfang. Verbindet ein [z] den Artikel les mit dem nächsten Wort?',
     intro:
       'Das französische Alphabet, wichtige Laute und Leseregeln mit Audio, Minimalpaaren und Übungen.',
@@ -341,9 +362,12 @@ export const phoneticsText = defineMessages({
       'Entscheide, ob der markierte Endbuchstabe ausgesprochen wird oder stumm ist.',
     classifyCaducHint:
       'Entscheide, ob das markierte e als [ə] ausgesprochen wird oder in der Alltagssprache meist stumm bleibt.',
+    classifyLiaisonHint:
+      'Entscheide, welcher Liaison-Laut die Wörter verbindet — oder ob die Liaison verboten ist.',
     soundChoice: 'Laut {number}',
     pronounced: 'Ausgesprochen',
     silent: 'Stumm',
+    noLiaison: 'Keine Liaison (∅)',
     progress: '{current} von {total}',
     again: 'Noch einmal üben',
     roadmapEyebrow: 'Dein Lesepfad für Französisch',
@@ -404,6 +428,9 @@ export const phoneticsText = defineMessages({
     finalRule: 'En «{word}», pronuncia la «{letters}» final.',
     liaisonRule: 'Ante una h muda, enlaza las palabras. En «{word}» se oye [z].',
     noLiaisonRule: 'Ante una h aspirada, separa las palabras. En «{word}» no se oye [z].',
+    liaisonSoundRule:
+      'En «{word}», enlaza la «{letters}» final con la vocal siguiente: se oye {sound}.',
+    forbiddenLiaisonRule: 'En «{word}», no hagas enlace: la «{letters}» permanece muda.',
     silentHint:
       'Escucha el principio de la frase. ¿Se enlaza les con la palabra siguiente mediante una [z]?',
     intro:
@@ -433,9 +460,12 @@ export const phoneticsText = defineMessages({
     classifySilentHint: 'Decide si la letra final resaltada se pronuncia o es muda.',
     classifyCaducHint:
       'Decide si la e resaltada se pronuncia [ə] o suele ser muda en el habla cotidiana.',
+    classifyLiaisonHint:
+      'Decide qué sonido de enlace une las palabras — o si el enlace está prohibido.',
     soundChoice: 'Sonido {number}',
     pronounced: 'Pronunciada',
     silent: 'Muda',
+    noLiaison: 'Sin enlace (∅)',
     progress: '{current} de {total}',
     again: 'Practicar otra vez',
     roadmapEyebrow: 'Tu ruta de lectura en francés',
@@ -496,6 +526,8 @@ export const phoneticsText = defineMessages({
     finalRule: 'Em «{word}», pronuncie o «{letters}» final.',
     liaisonRule: 'Antes de um h mudo, ligue as palavras. Em «{word}» ouve-se [z].',
     noLiaisonRule: 'Antes de um h aspirado, separe as palavras. Em «{word}» não se ouve [z].',
+    liaisonSoundRule: 'Em «{word}», ligue o «{letters}» final à vogal seguinte: ouve-se {sound}.',
+    forbiddenLiaisonRule: 'Em «{word}», não faça ligação: o «{letters}» mantém-se mudo.',
     silentHint: 'Ouça o início da frase. Ouve um [z] a ligar les à palavra seguinte?',
     intro:
       'O alfabeto francês, os sons essenciais e as regras de leitura com áudio, pares mínimos e exercícios.',
@@ -524,9 +556,11 @@ export const phoneticsText = defineMessages({
     classifySilentHint: 'Decida se a letra final destacada é pronunciada ou muda.',
     classifyCaducHint:
       'Decida se o e destacado se pronuncia [ə] ou costuma ser mudo na fala do dia a dia.',
+    classifyLiaisonHint: 'Decida que som de ligação une as palavras — ou se a ligação é proibida.',
     soundChoice: 'Som {number}',
     pronounced: 'Pronunciada',
     silent: 'Muda',
+    noLiaison: 'Sem ligação (∅)',
     progress: '{current} de {total}',
     again: 'Praticar outra vez',
     roadmapEyebrow: 'O seu percurso de leitura em francês',
@@ -588,6 +622,9 @@ export const phoneticsText = defineMessages({
     liaisonRule: 'Davanti a una h muta fai la liaison. In «{word}» si sente [z].',
     noLiaisonRule:
       'Davanti a una h aspirata tieni separate le parole. In «{word}» non si sente [z].',
+    liaisonSoundRule:
+      'In «{word}» lega la «{letters}» finale alla vocale seguente: si sente {sound}.',
+    forbiddenLiaisonRule: 'In «{word}» non fare la liaison: la «{letters}» resta muta.',
     silentHint: 'Ascolta l’inizio della frase. Senti una [z] che lega les alla parola successiva?',
     intro:
       'L’alfabeto francese, i suoni fondamentali e le regole di lettura con audio, coppie minime ed esercizi.',
@@ -615,9 +652,12 @@ export const phoneticsText = defineMessages({
     classifySilentHint: 'Decidi se la lettera finale evidenziata è pronunciata o muta.',
     classifyCaducHint:
       'Decidi se la e evidenziata si pronuncia [ə] o di solito è muta nel parlato di tutti i giorni.',
+    classifyLiaisonHint:
+      'Decidi quale suono di liaison lega le parole — o se la liaison è vietata.',
     soundChoice: 'Suono {number}',
     pronounced: 'Pronunciata',
     silent: 'Muta',
+    noLiaison: 'Nessuna liaison (∅)',
     progress: '{current} di {total}',
     again: 'Ripeti l’esercizio',
     roadmapEyebrow: 'Il tuo percorso di lettura in francese',

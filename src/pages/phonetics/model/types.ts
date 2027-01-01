@@ -11,6 +11,8 @@ export type Pronunciation = { ipa: string } & (
   | { kind: 'odd' | 'oddLetter'; sound: string; other: string }
   | { kind: 'silent' | 'final'; letters: string }
   | { kind: 'liaison' | 'separate' | 'letter' }
+  | { kind: 'liaisonSound'; letters: string; sound: string }
+  | { kind: 'forbiddenLiaison'; letters: string }
 );
 
 export type AlphabetLetter = {
@@ -58,7 +60,7 @@ export type OddOneOutQuestion = {
 
 export type ClassifyOption =
   | { kind: 'sound'; label: string }
-  | { kind: 'key'; key: 'pronounced' | 'silent' };
+  | { kind: 'key'; key: 'pronounced' | 'silent' | 'noLiaison' };
 
 export type ClassifyQuestion = {
   word: string;
@@ -85,5 +87,10 @@ export type PhoneticsLesson = {
   listenExercise: readonly ListenQuestion[];
   oddOneOutExercise: readonly OddOneOutQuestion[];
   classifyExercise: readonly ClassifyQuestion[];
-  classifyHintKey: 'classifySoundHint' | 'classifySilentHint' | 'classifyCaducHint' | 'silentHint';
+  classifyHintKey:
+    | 'classifySoundHint'
+    | 'classifySilentHint'
+    | 'classifyCaducHint'
+    | 'classifyLiaisonHint'
+    | 'silentHint';
 };

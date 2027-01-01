@@ -88,6 +88,10 @@ export const explainSound = (word: string, reading: Pronunciation, language: UiL
     case 'liaison':
     case 'separate':
       return t(reading.kind === 'liaison' ? 'liaisonRule' : 'noLiaisonRule', { word });
+    case 'liaisonSound':
+      return t('liaisonSoundRule', { word, letters: reading.letters, sound: reading.sound });
+    case 'forbiddenLiaison':
+      return t('forbiddenLiaisonRule', { word, letters: reading.letters });
     case 'letter':
       return t('letterRule', { word, sound: reading.ipa });
   }

@@ -119,6 +119,7 @@ const PHONETICS_SLUGS: readonly string[] = [
   'eu-eau',
   'e-eu-o',
   'oi',
+  'liaisons',
   'h-muet',
   'on',
   'an-en',

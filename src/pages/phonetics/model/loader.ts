@@ -31,6 +31,7 @@ const LOADERS: Readonly<Record<string, () => Promise<PhoneticsLesson>>> = {
   's-z': () => import('./lessons/sZ').then((module) => module.S_Z),
   g: () => import('./lessons/letterG').then((module) => module.LETTER_G),
   c: () => import('./lessons/letterC').then((module) => module.LETTER_C),
+  liaisons: () => import('./lessons/liaisons').then((module) => module.LIAISONS),
   'h-muet': () => import('./lessons/silentH').then((module) => module.SILENT_H),
 };
 
