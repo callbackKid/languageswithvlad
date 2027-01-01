@@ -2,7 +2,7 @@
 // Steps come on stdin, one per line (see SKILL.md). After the run: console errors and pages that
 // scroll sideways are reported, and the exit code is 1 if there were any.
 //
-// node .agents/skills/run-languageswithvlad/driver.mjs [--width 390] [--themes light,dark] [--out dir] < steps
+// node .agents/skills/run-languageswithvlad/driver.mjs [--url http://localhost:5173] [--steps file] [--width 390] [--themes light,dark] [--out dir] [< steps]
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir, tmpdir } from 'node:os';
@@ -13,11 +13,12 @@ import { DOCUMENT_ID, SCENARIOS, answerFor } from './fixtures.mjs';
 // playwright-core is installed outside the repo (SKILL.md, Setup), so the project keeps no browser dependency
 const PLAYWRIGHT_DIR =
   process.env.PLAYWRIGHT_DIR || join(homedir(), '.cache', 'languageswithvlad-playwright');
-const BASE_URL = process.env.BASE_URL || 'http://localhost:5173';
 // how long a click or wait may take before the step fails; Vite compiles pages on first visit
 const STEP_TIMEOUT = 15_000;
 
 const options = {
+  url: process.env.BASE_URL || 'http://localhost:5173',
+  steps: '',
   width: '390',
   // pixels per CSS pixel: 3 shows icons sharp enough to judge their alignment
   scale: '1',
@@ -30,9 +31,11 @@ for (let index = 0; index < argumentList.length; index += 2) {
   options[argumentList[index].replace(/^--/, '')] = argumentList[index + 1];
 }
 
+const BASE_URL = options.url;
+
 mkdirSync(options.out, { recursive: true });
 
-const steps = readFileSync(0, 'utf8')
+const steps = readFileSync(options.steps || 0, 'utf8')
   .split('\n')
   .map((line) => line.trim())
   .filter((line) => line && !line.startsWith('#'));

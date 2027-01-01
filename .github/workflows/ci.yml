@@ -44,11 +44,11 @@ jobs:
       - name: Verify the project, including API security and duplicate code
         run: yarn verify
       - run: yarn check:texts
-      - run: yarn perf:budget
+      - name: Check startup budgets and build production bundle
+        run: yarn perf:budget --write
       - name: List code review candidates
         if: github.event_name == 'pull_request'
         run: bash .agents/skills/audit-app/check-rules.sh
-      - run: yarn build
       - name: Check the production build in Chrome with fixture lessons
         env:
           BASE_URL: http://127.0.0.1:4173

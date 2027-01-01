@@ -2,7 +2,8 @@ import { gzipSync } from 'node:zlib';
 
 import { build } from 'vite';
 
-const result = await build({ logLevel: 'silent', build: { write: false } });
+const shouldWrite = process.argv.includes('--write');
+const result = await build({ logLevel: 'silent', build: { write: shouldWrite } });
 const output = (Array.isArray(result) ? result : [result]).flatMap((bundle) => bundle.output);
 const chunks = new Map(
   output.filter((item) => item.type === 'chunk').map((item) => [item.fileName, item])
