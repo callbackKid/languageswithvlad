@@ -1,16 +1,68 @@
 .page,
-.exercise {
+.exercise,
+.group {
   display: grid;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
 }
 
-.source,
-.question {
+.skill-grid {
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+}
+
+.skill-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px;
+  text-align: start;
+  background: var(--surface);
   border: 1px solid var(--line);
+  color: inherit;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.skill-card:hover,
+.skill-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.skill-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  color: var(--accent);
+  background: var(--soft);
   border-radius: 10px;
+}
+
+.skill-info {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-info > span {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.source,
+.question,
+.criterion-row,
+.document {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   padding: 14px;
   background: var(--surface);
   min-width: 0;
@@ -19,12 +71,22 @@
 
 .source p,
 .source h3,
-.page h3 {
+.source h4,
+.source blockquote,
+.page h3,
+.exercise > p,
+.explanation {
   margin: 0;
+}
+
+.source blockquote {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 12px;
 }
 
 .source summary,
 .question legend,
+.criterion-row legend,
 .exercise label {
   font-weight: 600;
 }
@@ -34,17 +96,139 @@
   line-height: 1.6;
 }
 
-.question legend {
+.question legend,
+.criterion-row legend {
   padding-inline: 6px;
+  max-width: 100%;
+}
+
+.choices,
+.criterion-options {
+  display: grid;
+  gap: 8px;
+}
+
+.criterion-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.criterion-row .option {
+  text-align: center;
+}
+
+.option {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 12px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.option[aria-pressed='true']:not(:disabled),
+.option:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.option[aria-pressed='true']:not(:disabled) {
+  font-weight: 600;
+}
+
+.option.correct {
+  border-color: var(--ok);
+}
+
+.option.incorrect {
+  border-color: var(--bad);
+}
+
+.correct {
+  color: var(--ok);
+}
+
+.incorrect {
+  color: var(--bad);
+}
+
+.explanation {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.points,
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.points {
+  white-space: nowrap;
+}
+
+.exercise-tabs,
+.audio-panel,
+.timer,
+.section-result,
+.section-heading {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.timer,
+.section-result {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+}
+
+.timer strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.timer-value,
+.score-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.section-heading,
+.section-result {
+  justify-content: space-between;
+}
+
+.section-result small {
+  flex: 1;
+  color: var(--muted);
+}
+
+.audio-panel {
+  align-items: stretch;
+}
+
+.audio-panel audio {
+  min-width: 0;
+  flex: 1 1 240px;
+  width: 100%;
+}
+
+.audio-panel details {
+  flex: 1 1 100%;
 }
 
 .exercise textarea {
   width: 100%;
   min-width: 0;
-}
-
-.question button[aria-pressed='true']:not(:disabled) {
-  border-color: var(--accent);
-  background: var(--soft);
-  font-weight: 600;
 }

@@ -51,6 +51,19 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
+          en: 'French Vocabulary now uses the same winding roadmap as English. The DELF B1 tab includes original exam-format activities for all four skills, seekable listening recordings with questions visible from the start, scoring for comprehension and preparation for written and oral production.',
+          ru: 'Французская лексика теперь оформлена той же дорожной картой, что и английская. Во вкладке DELF B1 есть оригинальные задания по формату экзамена для всех четырёх навыков, аудиозаписи с перемоткой и сразу видимыми вопросами, подсчёт баллов за понимание и подготовка к письменной и устной речи.',
+          fr: 'Le vocabulaire français adopte le même parcours visuel que l’anglais. L’onglet DELF B1 propose des activités originales au format de l’examen pour les quatre compétences, des enregistrements avec navigation et questions visibles dès le départ, la notation de la compréhension et la préparation aux productions écrite et orale.',
+          de: 'Der französische Wortschatz verwendet denselben Lernpfad wie Englisch. Der Bereich DELF B1 bietet originale prüfungsnahe Aufgaben für alle vier Fertigkeiten, Hörtexte mit Wiedergabesteuerung und sofort sichtbaren Fragen, die Bewertung des Verstehens sowie Übungen zum Schreiben und Sprechen.',
+          es: 'El vocabulario francés utiliza el mismo recorrido visual que el inglés. La pestaña DELF B1 incluye actividades originales con formato de examen para las cuatro destrezas, audios con controles de reproducción y preguntas visibles desde el principio, puntuación de comprensión y preparación de la expresión escrita y oral.',
+          pt: 'O vocabulário francês utiliza o mesmo percurso visual que o inglês. O separador DELF B1 inclui atividades originais com formato de exame para as quatro competências, áudios com controlos de reprodução e perguntas visíveis desde o início, pontuação da compreensão e preparação da produção escrita e oral.',
+          it: 'Il lessico francese usa lo stesso percorso visivo dell’inglese. La scheda DELF B1 offre attività originali in formato d’esame per le quattro competenze, tracce audio con controlli di riproduzione e domande visibili dall’inizio, punteggi per la comprensione e preparazione alla produzione scritta e orale.',
+        },
+      },
+      {
         kind: 'new',
         languages: ['en'],
         text: {

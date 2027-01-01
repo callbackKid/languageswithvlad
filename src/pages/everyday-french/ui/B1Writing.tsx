@@ -5,9 +5,11 @@ import { loadText, trySave } from '@/shared/lib/storage';
 import { Note, Textarea } from '@/shared/ui/controls';
 
 import { b1PreparationText } from '../i18n/b1Preparation';
+import { B1_EXAM, writingTask } from '../model/b1Preparation';
 import styles from './B1Preparation.module.css';
+import B1Timer from './B1Timer';
 
-const DRAFT_KEY = 'french-b1:atelier-draft';
+const DRAFT_KEY = 'french-b1:mock-writing-1';
 
 const B1Writing: FC = () => {
   const { t } = useTranslation(b1PreparationText);
@@ -21,20 +23,17 @@ const B1Writing: FC = () => {
 
   return (
     <div className={styles.exercise}>
+      <B1Timer minutes={B1_EXAM.writingMinutes} />
       <article className={styles.source} lang="fr">
-        <h3>Demander une autre date</h3>
-        <p>
-          Vous vous êtes inscrit à un cours de cuisine, mais une réunion professionnelle vous
-          empêche d’y participer. Écrivez un message à l’organisateur (100 à 150 mots).
-          Présentez-vous, expliquez la situation, proposez deux solutions et remerciez votre
-          interlocuteur.
-        </p>
+        <h3>{writingTask.title}</h3>
+        <blockquote>{writingTask.source}</blockquote>
+        <p>{writingTask.instruction}</p>
       </article>
       <label htmlFor="b1-draft">{t('draft')}</label>
       <Textarea
         id="b1-draft"
         lang="fr"
-        rows={8}
+        rows={12}
         value={draft}
         maxLength={10000}
         onChange={(event) => {
@@ -42,31 +41,44 @@ const B1Writing: FC = () => {
           setSaved(trySave(DRAFT_KEY, event.target.value));
         }}
       />
-      <p role="status" className="hint">
-        {t('words', { count })}
-      </p>
+      <div
+        role="status"
+        className={count >= B1_EXAM.minimumWritingWords ? styles.correct : styles.muted}
+      >
+        <strong>{t('words', { count })}</strong> ·{' '}
+        {t('minimumWords', { count: B1_EXAM.minimumWritingWords })}
+      </div>
       {!saved && (
         <Note tone="warn" role="status">
           {t('saveFailed')}
         </Note>
       )}
       <details className={styles.source}>
-        <summary>{t('plan')}</summary>
+        <summary>{t('outline')}</summary>
         <ol lang="fr">
-          <li>Bonjour, je me permets de vous écrire au sujet de…</li>
-          <li>Malheureusement, je ne pourrai pas assister au cours parce que…</li>
-          <li>Serait-il possible de… ? Sinon, je pourrais…</li>
-          <li>Je vous remercie de votre compréhension. Bien cordialement.</li>
+          {writingTask.outline.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ol>
       </details>
+      <details className={styles.source}>
+        <summary>{t('example')}</summary>
+        <div lang="fr">
+          {writingTask.example.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </details>
       <section className={styles.source}>
-        <h3>{t('selfCheck')}</h3>
+        <h3>
+          {t('rubric')} — /{B1_EXAM.maximumSectionScore}
+        </h3>
         <ul lang="fr">
-          <li>J’ai expliqué mon empêchement avec une raison précise.</li>
-          <li>J’ai proposé deux solutions réalistes.</li>
-          <li>J’ai organisé mon message et utilisé un registre poli.</li>
-          <li>J’ai relu les accords, les temps et la ponctuation.</li>
+          {writingTask.rubric.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
+        <p>{t('manualAssessment')}</p>
       </section>
     </div>
   );

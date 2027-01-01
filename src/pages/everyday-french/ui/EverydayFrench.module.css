@@ -37,13 +37,6 @@
   font: 15px/1.55 var(--serif);
 }
 
-.lessons {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-  gap: 12px;
-}
-
-.lesson,
 .intro {
   display: grid;
   gap: 6px;
@@ -53,31 +46,7 @@
   background: var(--surface);
   color: var(--ink);
   min-width: 0;
-}
-
-.intro {
   padding: clamp(14px, 3vw, 22px);
-}
-
-.lesson {
-  padding: 14px 16px;
-  text-decoration: none;
-  align-content: start;
-}
-
-.lesson:hover {
-  background: var(--soft);
-}
-
-.lesson-summary {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.lesson strong {
-  margin: 0;
-  font: 600 clamp(18px, 2.2vw, 21px) / 1.24 var(--serif);
 }
 
 .intro h2 {
@@ -513,7 +482,16 @@
   gap: 6px;
 }
 
-.french-library h2 {
-  margin-block: 0 8px;
-  font-size: 18px;
+.library-search {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 12px;
+  min-width: 0;
+}
+
+.library-controls {
+  display: grid;
+  gap: 8px;
 }

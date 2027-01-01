@@ -52,6 +52,7 @@ export type RoadmapStopItem = {
 
 type SerpentineRoadmapProps = {
   heroHeadingId: string;
+  browse?: boolean;
   stagesHeadingId: string;
   eyebrow: string;
   nextStepLabel: string;
@@ -123,6 +124,7 @@ const trackStyle = (
 
 const SerpentineRoadmap: FC<SerpentineRoadmapProps> = ({
   heroHeadingId,
+  browse = false,
   stagesHeadingId,
   eyebrow,
   nextStepLabel,
@@ -146,15 +148,16 @@ const SerpentineRoadmap: FC<SerpentineRoadmapProps> = ({
   const columns = isNarrow ? PHONE_COLUMNS : DESKTOP_COLUMNS;
   const entries: RoadEntry[] = [
     ...stops.map((item): RoadEntry => ({ kind: 'lesson', item })),
-    { kind: 'finish' },
+    ...(browse ? [] : [{ kind: 'finish' } as const]),
   ];
   const rows = chunkRows(entries, columns);
-  const allMastered = nextLesson === null;
+  const allMastered = !browse && nextLesson === null;
 
   return (
     <>
       <RoadmapHero
         headingId={heroHeadingId}
+        browse={browse}
         eyebrow={eyebrow}
         nextStepLabel={nextStepLabel}
         completeTitle={completeTitle}

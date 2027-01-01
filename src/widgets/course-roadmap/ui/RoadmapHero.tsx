@@ -19,6 +19,7 @@ export type RoadmapNextLesson = {
 
 type RoadmapHeroProps = {
   headingId: string;
+  browse: boolean;
   eyebrow: string;
   nextStepLabel: string;
   completeTitle: string;
@@ -34,6 +35,7 @@ export const badgeClassName = (tone?: 'accent' | 'vocab') =>
 
 const RoadmapHero: FC<RoadmapHeroProps> = ({
   headingId,
+  browse,
   eyebrow,
   nextStepLabel,
   completeTitle,
@@ -96,16 +98,18 @@ const RoadmapHero: FC<RoadmapHeroProps> = ({
             {masteredCount} / {totalCount}
           </strong>
         </div>
-        <div
-          className={styles.meter}
-          role="progressbar"
-          aria-label={masteredLabel}
-          aria-valuemin={0}
-          aria-valuemax={totalCount}
-          aria-valuenow={masteredCount}
-        >
-          <div className={styles['meter-fill']} style={{ width: `${overallPercent}%` }} />
-        </div>
+        {!browse && (
+          <div
+            className={styles.meter}
+            role="progressbar"
+            aria-label={masteredLabel}
+            aria-valuemin={0}
+            aria-valuemax={totalCount}
+            aria-valuenow={masteredCount}
+          >
+            <div className={styles['meter-fill']} style={{ width: `${overallPercent}%` }} />
+          </div>
+        )}
       </div>
     </section>
   );

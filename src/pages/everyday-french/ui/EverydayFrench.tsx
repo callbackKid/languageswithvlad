@@ -14,7 +14,6 @@ import { followLink, hrefFor, usePath } from '@/shared/lib/router';
 import { Button, Note, Spinner } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 
-import { b1PreparationText } from '../i18n/b1Preparation';
 import { everydayFrenchText } from '../i18n/everydayFrench';
 import { findEverydayCard, getCachedEverydayLesson, loadEverydayLesson } from '../model/lessons';
 import type { EverydayLesson } from '../model/types';
@@ -39,7 +38,6 @@ const EverydayFrench: FC = () => {
   const title = t('section.everyday-french');
 
   const vocabulary = useTranslation(everydayFrenchText);
-  const b1Text = useTranslation(b1PreparationText);
 
   const french = isStudied('fr', settings);
   const english = isStudied('en', settings);
@@ -106,37 +104,28 @@ const EverydayFrench: FC = () => {
 
       {!activeCard ? (
         <>
-          {english && french && (
+          {french && (
             <nav className={styles.languages} aria-label={vocabulary.t('languageNav')}>
-              {VOCABULARY_LANGUAGES.map(({ path: target, language }) => (
-                <a
-                  key={target}
-                  href={hrefFor(target)}
-                  onClick={(event) => followLink(event, target)}
-                  lang={language}
-                  aria-current={target === indexPath ? 'page' : undefined}
-                >
-                  {UI_LANGUAGES.find((item) => item.id === language)?.name}
-                </a>
-              ))}
-            </nav>
-          )}
-          {!showEnglish && french && (
-            <nav className={styles.languages} aria-label={b1Text.t('daily')}>
-              <a
-                href={hrefFor(EVERYDAY_FRENCH_PATH)}
-                onClick={(event) => followLink(event, EVERYDAY_FRENCH_PATH)}
-                aria-current={!isPreparation ? 'page' : undefined}
-              >
-                {b1Text.t('daily')}
-              </a>
+              {VOCABULARY_LANGUAGES.filter(({ language }) => language === 'fr' || english).map(
+                ({ path: target, language }) => (
+                  <a
+                    key={target}
+                    href={hrefFor(target)}
+                    onClick={(event) => followLink(event, target)}
+                    lang={language}
+                    aria-current={!isPreparation && target === indexPath ? 'page' : undefined}
+                  >
+                    {UI_LANGUAGES.find((item) => item.id === language)?.name}
+                  </a>
+                )
+              )}
               <a
                 lang="fr"
                 href={hrefFor(B1_PREPARATION_PATH)}
                 onClick={(event) => followLink(event, B1_PREPARATION_PATH)}
                 aria-current={isPreparation ? 'page' : undefined}
               >
-                Préparation B1
+                DELF B1
               </a>
             </nav>
           )}

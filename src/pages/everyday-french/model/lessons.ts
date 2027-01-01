@@ -26,9 +26,10 @@ export type EverydayLessonCard = Pick<
 >;
 
 // Lightweight card metadata so the Vocabulary index stays small; full lessons load on demand.
-export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
+export const EVERYDAY_LESSON_CARDS: readonly (EverydayLessonCard & { wordCount: number })[] = [
   {
     id: 'introduce-yourself',
+    wordCount: 18,
     path: INTRODUCE_YOURSELF_PATH,
     eyebrow: 'Grand débutant · A0',
     title: 'Se présenter et parler de soi',
@@ -37,6 +38,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'taxi',
+    wordCount: 18,
     path: TAXI_PATH,
     eyebrow: 'Taxi · A1',
     title: 'Prendre un taxi',
@@ -45,6 +47,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'transport',
+    wordCount: 18,
     path: TRANSPORT_PATH,
     eyebrow: 'Transports · A1',
     title: 'Prendre les transports en commun',
@@ -53,6 +56,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'weather',
+    wordCount: 18,
     path: WEATHER_PATH,
     eyebrow: 'Météo · A1',
     title: 'Parler de la météo',
@@ -61,6 +65,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'airport',
+    wordCount: 18,
     path: AIRPORT_PATH,
     eyebrow: 'Aéroport · A1',
     title: 'À l’aéroport',
@@ -69,6 +74,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'border-customs',
+    wordCount: 18,
     path: BORDER_CUSTOMS_PATH,
     eyebrow: 'Frontière · A1',
     title: 'À la frontière et à la douane',
@@ -77,6 +83,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'politeness',
+    wordCount: 18,
     path: POLITENESS_PATH,
     eyebrow: 'Politesse · A1–B1',
     title: 'Saluer, prendre congé et être poli',
@@ -85,6 +92,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'small-talk',
+    wordCount: 16,
     path: SMALL_TALK_PATH,
     eyebrow: 'Conversation · A1–B1',
     title: 'Faire la conversation',
@@ -93,6 +101,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'dating',
+    wordCount: 15,
     path: DATING_PATH,
     eyebrow: 'Rencontres · A1–B1',
     title: 'Les rencontres amoureuses',
@@ -101,6 +110,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'groceries',
+    wordCount: 18,
     path: GROCERIES_PATH,
     eyebrow: 'Alimentation · A1–A2',
     title: 'Faire les courses',
@@ -109,6 +119,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'clothes-shopping',
+    wordCount: 18,
     path: CLOTHES_SHOPPING_PATH,
     eyebrow: 'Magasin · A1–B1',
     title: 'Acheter des vêtements',
@@ -117,6 +128,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'museum-cinema',
+    wordCount: 18,
     path: MUSEUM_CINEMA_PATH,
     eyebrow: 'Culture · A2–B1',
     title: 'Aller au musée et au cinéma',
@@ -125,6 +137,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'delivery',
+    wordCount: 18,
     path: DELIVERY_PATH,
     eyebrow: 'Livraison · A2–B1',
     title: 'Commander et recevoir une livraison',
@@ -133,6 +146,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'pharmacy',
+    wordCount: 18,
     path: PHARMACY_PATH,
     eyebrow: 'Santé · A2–B1',
     title: 'Aller à la pharmacie',
@@ -141,6 +155,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'drinks',
+    wordCount: 12,
     path: ORDER_A_DRINK_PATH,
     eyebrow: 'Au café · A1–A2',
     title: 'Commander une boisson',
@@ -148,6 +163,7 @@ export const EVERYDAY_LESSON_CARDS: readonly EverydayLessonCard[] = [
   },
   {
     id: 'flea-market',
+    wordCount: 21,
     path: FLEA_MARKET_PATH,
     eyebrow: 'Aux puces · B1–B2',
     title: 'Aller au marché aux puces',

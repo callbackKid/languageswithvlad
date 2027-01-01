@@ -1,97 +1,195 @@
 import { type FC, useState } from 'react';
 
 import { useTranslation } from '@/shared/i18n';
-import { followLink, hrefFor } from '@/shared/lib/router';
 import { Button, Input } from '@/shared/ui/controls';
+import {
+  type RoadmapNextLesson,
+  type RoadmapStageSummary,
+  type RoadmapStopItem,
+  SerpentineRoadmap,
+} from '@/widgets/course-roadmap';
 
+import { everydayFrenchText } from '../i18n/everydayFrench';
 import { frenchLibraryText } from '../i18n/frenchLibrary';
 import { EVERYDAY_LESSON_CARDS } from '../model/lessons';
 import styles from './EverydayFrench.module.css';
 
+// The order is for browsing, not a prerequisite chain: every topic remains accessible.
 const categories = [
-  { id: 'daily', topics: ['introduce-yourself', 'weather'] },
-  { id: 'social', topics: ['politeness', 'small-talk', 'dating'] },
-  { id: 'shopping', topics: ['drinks', 'groceries', 'clothes-shopping'] },
-  { id: 'travel', topics: ['taxi', 'transport', 'airport', 'border-customs'] },
-  { id: 'living', topics: ['pharmacy', 'delivery'] },
-  { id: 'culture', topics: ['museum-cinema'] },
+  {
+    id: 'daily',
+    topics: ['introduce-yourself', 'weather'],
+    cefr: 'A0–A1',
+    goal: 'Parler de soi et de son quotidien.',
+  },
+  {
+    id: 'social',
+    topics: ['politeness', 'small-talk', 'dating'],
+    cefr: 'A1–B1',
+    goal: 'Créer des liens et échanger avec naturel.',
+  },
+  {
+    id: 'shopping',
+    topics: ['drinks', 'groceries', 'clothes-shopping'],
+    cefr: 'A1–B1',
+    goal: 'Commander, choisir, acheter et payer.',
+  },
+  {
+    id: 'travel',
+    topics: ['taxi', 'transport', 'airport', 'border-customs'],
+    cefr: 'A1',
+    goal: 'Se déplacer et demander des renseignements.',
+  },
+  {
+    id: 'living',
+    topics: ['pharmacy', 'delivery'],
+    cefr: 'A2–B1',
+    goal: 'Résoudre des situations de la vie courante.',
+  },
+  {
+    id: 'culture',
+    topics: ['museum-cinema'],
+    cefr: 'A2–B1',
+    goal: 'Organiser une sortie et découvrir des activités culturelles.',
+  },
 ] as const;
 
 type Category = 'all' | (typeof categories)[number]['id'];
-
+const totalTopics = categories.reduce((total, category) => total + category.topics.length, 0);
 const searchable = (value: string) =>
   value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr');
 
 const FrenchLibrary: FC = () => {
   const { t } = useTranslation(frenchLibraryText);
+  const everydayText = useTranslation(everydayFrenchText);
   const [selected, setSelected] = useState<Category>('all');
   const [query, setQuery] = useState('');
 
   const groups = categories
-    .filter((category) => selected === 'all' || selected === category.id)
-    .map((category) => ({
+    .map((category, index) => ({
       ...category,
-      cards: category.topics.flatMap((id) =>
-        EVERYDAY_LESSON_CARDS.filter(
-          (card) =>
-            card.id === id &&
+      number: index + 1,
+      cards: category.topics
+        .flatMap((id, topicIndex) => {
+          const step =
+            categories.slice(0, index).reduce((total, item) => total + item.topics.length, 0) +
+            topicIndex +
+            1;
+          const card = EVERYDAY_LESSON_CARDS.find((item) => item.id === id);
+
+          return card ? [{ card, step }] : [];
+        })
+        .filter(
+          ({ card }) =>
+            (selected === 'all' || selected === category.id) &&
             searchable(
               `${card.title} ${card.cardSummary} ${card.eyebrow} ${t(category.id)}`
             ).includes(searchable(query.trim()))
-        )
-      ),
+        ),
     }))
     .filter((category) => category.cards.length > 0);
+  const firstGroup = groups[0];
+  const firstCard = firstGroup?.cards[0]?.card;
+  const featured: RoadmapNextLesson | null =
+    firstGroup && firstCard
+      ? {
+          path: firstCard.path,
+          title: firstCard.title,
+          titleLang: 'fr',
+          badge: everydayText.t('badgeVocabulary'),
+          badgeTone: 'vocab',
+          stageCefrLabel: `${t(firstGroup.id)} · ${firstGroup.cefr}`,
+          summary: <span lang="fr">{firstCard.cardSummary}</span>,
+          ctaLabel: everydayText.t('startLesson'),
+        }
+      : null;
+
+  const stops: RoadmapStopItem[] = groups.flatMap((group) =>
+    group.cards.map(({ card, step: position }, index) => ({
+      id: card.id,
+      step: position,
+      path: card.path,
+      title: card.title,
+      titleLang: 'fr',
+      badge: everydayText.t('badgeVocabulary'),
+      badgeTone: 'vocab',
+      countText: `${card.eyebrow.split(' · ').at(-1) ?? card.eyebrow} · ${everydayText.t('wordCount', { count: card.wordCount })}`,
+      stageNumber: group.number - 1,
+      stageLabel: t('categoryNumber', { number: group.number }),
+      isStageStart: index === 0,
+      mastered: false,
+      isNext: card.id === firstCard?.id,
+    }))
+  );
+  const stages: RoadmapStageSummary[] = groups.map((group) => ({
+    id: group.id,
+    stageLabel: t('categoryNumber', { number: group.number }),
+    cefr: group.cefr,
+    title: t(group.id),
+    progressText: t('topicCount', { count: group.cards.length }),
+    goal: group.goal,
+    goalLang: 'fr',
+    focusText: group.cards.map(({ card }) => card.title).join(' · '),
+    focusLang: 'fr',
+  }));
 
   return (
     <div className={styles['french-library']}>
-      <Input
-        type="search"
-        aria-label={t('search')}
-        placeholder={t('search')}
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-      />
-      <div className={styles['category-filters']} role="group" aria-label={t('all')}>
-        <Button
-          aria-pressed={selected === 'all'}
-          variant={selected === 'all' ? 'primary' : 'ghost'}
-          onClick={() => setSelected('all')}
-        >
-          {t('all')}
-        </Button>
-        {categories.map(({ id }) => (
+      <div className={styles['library-controls']}>
+        <Input
+          type="search"
+          className={styles['library-search']}
+          aria-label={t('search')}
+          placeholder={t('search')}
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <div className={styles['category-filters']} role="group" aria-label={t('all')}>
           <Button
-            key={id}
-            aria-pressed={selected === id}
-            variant={selected === id ? 'primary' : 'ghost'}
-            onClick={() => setSelected(id)}
+            aria-pressed={selected === 'all'}
+            variant={selected === 'all' ? 'primary' : 'ghost'}
+            onClick={() => setSelected('all')}
           >
-            {t(id)}
+            {t('all')}
           </Button>
-        ))}
+          {categories.map(({ id }) => (
+            <Button
+              key={id}
+              aria-pressed={selected === id}
+              variant={selected === id ? 'primary' : 'ghost'}
+              onClick={() => setSelected(id)}
+            >
+              {t(id)}
+            </Button>
+          ))}
+        </div>
       </div>
-      {groups.length === 0 && <p role="status">{t('empty')}</p>}
-      {groups.map(({ id, cards }) => (
-        <section key={id} aria-labelledby={`lexique-${id}`}>
-          <h2 id={`lexique-${id}`}>{t(id)}</h2>
-          <div className={styles.lessons}>
-            {cards.map((card) => (
-              <a
-                key={card.id}
-                className={styles.lesson}
-                lang="fr"
-                href={hrefFor(card.path)}
-                onClick={(event) => followLink(event, card.path)}
-              >
-                <span className={styles.eyebrow}>{card.eyebrow}</span>
-                <strong>{card.title}</strong>
-                <span className={styles['lesson-summary']}>{card.cardSummary}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      ))}
+      {featured ? (
+        <div>
+          <SerpentineRoadmap
+            browse
+            heroHeadingId="french-roadmap-heading"
+            stagesHeadingId="french-categories-heading"
+            eyebrow={t('roadmapEyebrow')}
+            nextStepLabel={t('featured')}
+            completeTitle={t('empty')}
+            completeHint={t('empty')}
+            nextLesson={featured}
+            masteredLabel={t('topicsShown')}
+            masteredCount={stops.length}
+            totalCount={totalTopics}
+            nextBadgeLabel={t('featured')}
+            finishLabel={t('all')}
+            finishRangeLabel="A0–B1"
+            stops={stops}
+            stagesHeading={t('categoriesHeading')}
+            focusLabel={t('browseFocus')}
+            stages={stages}
+          />
+        </div>
+      ) : (
+        <p role="status">{t('empty')}</p>
+      )}
     </div>
   );
 };
