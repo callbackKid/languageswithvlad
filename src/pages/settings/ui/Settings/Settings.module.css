@@ -24,24 +24,6 @@
   margin: 0 0 12px;
 }
 
-.profile {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-}
-
-.profile-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-  min-width: 0;
-}
-/* the daily goal and speech speed under the picture and name */
-.profile + .row {
-  margin-top: 14px;
-}
-
 .sections {
   list-style: none;
   margin: 0;
@@ -150,17 +132,11 @@
   margin-top: 0;
 }
 
-.profile :global(.avatar):global(.letter) {
-  font-size: 40px;
-}
-
-/* Profile (with the daily goal and speech speed) and Interface in one row, Profile the wider;
-   each card keeps its own height */
 .top {
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
   margin-bottom: 18px;
 }
 .top > .card {
@@ -225,10 +201,5 @@
 @media (max-width: 760px) {
   .top {
     grid-template-columns: 1fr;
-  }
-  /* four goals don't fit in one row: two by two, rather than three and one */
-  .row :global(.seg).goal-choice {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
   }
 }

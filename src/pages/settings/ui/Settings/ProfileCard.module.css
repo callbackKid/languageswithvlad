@@ -1,0 +1,73 @@
+.profile {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--line);
+}
+
+.profile :global(.avatar):global(.letter) {
+  font-size: 40px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section:last-child {
+  padding-bottom: 0;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.goal-choice {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+
+.goal-choice :global(button) {
+  justify-content: center;
+  text-align: center;
+}
+
+.speech-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.try-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .profile {
+    gap: 14px;
+  }
+
+  .goal-choice {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -10,7 +10,8 @@ import { Button, FormField, Input, Segmented } from '@/shared/ui/controls';
 
 import { settingsText } from '../../i18n/settings';
 import PictureMenu from './PictureMenu';
-import styles from './Settings.module.css';
+import styles from './ProfileCard.module.css';
+import settingsStyles from './Settings.module.css';
 
 const MAX_NAME_LENGTH = 60;
 const AVATAR_SIDE = 256;
@@ -41,7 +42,7 @@ const ProfileCard: FC = () => {
   };
 
   return (
-    <section className={styles.card}>
+    <section className={settingsStyles.card}>
       <h2>{t('profile')}</h2>
       <div className={styles.profile}>
         <PictureMenu
@@ -51,7 +52,7 @@ const ProfileCard: FC = () => {
         >
           <Avatar size={96} />
         </PictureMenu>
-        <div className={styles['profile-fields']}>
+        <div className={styles.fields}>
           {hasPictureError && (
             <p className="field-error" role="alert">
               {t('pictureFailed')}
@@ -69,7 +70,7 @@ const ProfileCard: FC = () => {
           <small className="hint">{t('nameHint')}</small>
         </div>
       </div>
-      <div className={styles.row}>
+      <div className={styles.section}>
         <span className={styles.label}>{t('dailyGoal')}</span>
         <Segmented label={t('dailyGoal')} className={styles['goal-choice']}>
           {DAILY_GOALS.map((goal) => (
@@ -85,29 +86,33 @@ const ProfileCard: FC = () => {
         </Segmented>
       </div>
       {canSpeak && (
-        <div className={styles.row}>
+        <div className={styles.section}>
           <span className={styles.label}>{t('speechSpeed')}</span>
-          <Segmented label={t('speechSpeed')}>
-            {SPEECH_SPEEDS.map((speed) => (
-              <Button
-                variant="unstyled"
-                key={speed}
-                aria-pressed={settings.speechSpeed === speed}
-                onClick={() => updateSettings({ speechSpeed: speed })}
-              >
-                {t(`speed.${speed}`)}
-              </Button>
-            ))}
-          </Segmented>
-          <Button
-            variant="ghost"
-            onClick={() => {
-              const language = settings.studying[0] ?? 'fr';
-              speak(VOICE_SAMPLES[language], language);
-            }}
-          >
-            <Volume2 size={15} aria-hidden="true" /> {t('tryIt')}
-          </Button>
+          <div className={styles['speech-controls']}>
+            <Segmented label={t('speechSpeed')}>
+              {SPEECH_SPEEDS.map((speed) => (
+                <Button
+                  variant="unstyled"
+                  key={speed}
+                  aria-pressed={settings.speechSpeed === speed}
+                  onClick={() => updateSettings({ speechSpeed: speed })}
+                >
+                  {t(`speed.${speed}`)}
+                </Button>
+              ))}
+            </Segmented>
+            <Button
+              variant="ghost"
+              className={styles['try-button']}
+              onClick={() => {
+                const language = settings.studying[0] ?? 'fr';
+                speak(VOICE_SAMPLES[language], language);
+              }}
+            >
+              <Volume2 size={15} aria-hidden="true" />
+              {t('tryIt')}
+            </Button>
+          </div>
         </div>
       )}
     </section>
