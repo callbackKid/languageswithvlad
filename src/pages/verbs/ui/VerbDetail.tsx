@@ -1,7 +1,8 @@
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { ConjugationTable, negate } from '@/entities/verb';
 import { common, exercises, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button, Segmented } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
@@ -27,23 +28,22 @@ const VerbDetail: FC<VerbDetailProps> = ({ verb }) => {
   const [isNegative, setIsNegative] = useState(false);
   const [exercise, setExercise] = useState<ExerciseMode | null>(null);
 
+  useEffect(() => () => stopSpeaking(), [verb.slug]);
+
+  const closeExercise = () => {
+    stopSpeaking();
+    setExercise(null);
+  };
+
   if (exercise === 'match') {
     return (
-      <MatchFormsExercise
-        verbTitle={verb.title}
-        pairs={verb.matchPairs}
-        onClose={() => setExercise(null)}
-      />
+      <MatchFormsExercise verbTitle={verb.title} pairs={verb.matchPairs} onClose={closeExercise} />
     );
   }
 
   if (exercise === 'spot-error') {
     return (
-      <SpotErrorExercise
-        verbTitle={verb.title}
-        rounds={verb.spotError}
-        onClose={() => setExercise(null)}
-      />
+      <SpotErrorExercise verbTitle={verb.title} rounds={verb.spotError} onClose={closeExercise} />
     );
   }
 
@@ -52,29 +52,19 @@ const VerbDetail: FC<VerbDetailProps> = ({ verb }) => {
       <ChoosePhraseExercise
         verbTitle={verb.title}
         items={verb.chooseInPhrase}
-        onClose={() => setExercise(null)}
+        onClose={closeExercise}
       />
     );
   }
 
   if (exercise === 'fill-gaps') {
     return (
-      <FillGapsExercise
-        verbTitle={verb.title}
-        items={verb.fillGaps}
-        onClose={() => setExercise(null)}
-      />
+      <FillGapsExercise verbTitle={verb.title} items={verb.fillGaps} onClose={closeExercise} />
     );
   }
 
   if (exercise === 'fill-text') {
-    return (
-      <FillTextExercise
-        verbTitle={verb.title}
-        data={verb.fillText}
-        onClose={() => setExercise(null)}
-      />
-    );
+    return <FillTextExercise verbTitle={verb.title} data={verb.fillText} onClose={closeExercise} />;
   }
 
   const rows = isNegative ? verb.present.map((row) => negate(row, 'présent')) : verb.present;

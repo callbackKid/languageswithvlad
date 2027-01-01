@@ -5,6 +5,7 @@ import { type Word, recordWord } from '@/entities/word';
 import { api, ApiError } from '@/shared/api';
 import { getSettings, useTranslationLanguage } from '@/shared/config';
 import { common, exercises, translator, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { shuffle } from '@/shared/lib/util';
 import { Button, Note } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
@@ -64,6 +65,8 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
   const isLocked = isRevealed || check?.ok === true;
 
   const latestRoundEnd = useRef(onRoundEnd);
+
+  useEffect(() => () => stopSpeaking(), []);
 
   useEffect(() => {
     latestRoundEnd.current = onRoundEnd;
@@ -212,6 +215,7 @@ const BuildPhrase: FC<BuildPhraseProps> = ({ words, onClose, onRestart, onRoundE
       return;
     }
 
+    stopSpeaking();
     const nextIndex = index + 1;
     setIndex(nextIndex);
     setCheck(null);

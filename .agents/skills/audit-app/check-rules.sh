@@ -45,6 +45,40 @@ search '^\s+(api\.[a-zA-Z]+|run[A-Z][a-zA-Z]*|sync[A-Z]?[a-zA-Z]*|load[A-Z][a-zA
 section 'React: external links without rel="noopener noreferrer"'
 search 'target="_blank"' | grep -v 'noopener noreferrer'
 
+section 'React: inline exercises with <Speak> missing stopSpeaking() cleanup'
+for file in $(grep -rlE '<Speak\b' src/features src/pages src/widgets | grep -E '(Exercise|Round|Flashcards|BuildPhrase|TranslateSentence|Quiz|VerbDetail|WordActions|DiscussionView)\.tsx$'); do
+  grep -q 'stopSpeaking' "$file" || echo "$file"
+done
+
+section 'React: async or resource useEffect without a cleanup return'
+node -e '
+  const fs = require("fs"), path = require("path"), ts = require("typescript");
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : /\.(ts|tsx)$/.test(entry.name) ? [full] : [];
+  });
+  for (const file of walk("src")) {
+    const sf = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+    const visit = (node) => {
+      if (ts.isCallExpression(node) && node.expression.getText(sf) === "useEffect" && node.arguments[0]) {
+        const cb = node.arguments[0], body = cb.getText(sf);
+        if (/api\s*\.|fetch\s*\(|\.then\s*\(|async\b|setTimeout|setInterval|addEventListener|createObjectURL|speak\s*\(|Observer|import\s*\(|requestAnimationFrame/.test(body)) {
+          let hasCleanup = !ts.isBlock(cb.body);
+          const scan = (child) => {
+            if (child !== cb.body && ts.isFunctionLike(child)) return;
+            if (ts.isReturnStatement(child) && child.expression) hasCleanup = true;
+            ts.forEachChild(child, scan);
+          };
+          if (ts.isBlock(cb.body)) scan(cb.body);
+          if (!hasCleanup) console.log(`${file}:${sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1}`);
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+  }
+'
+
 section 'React: components that call Claude (api.*) without WaitingFact'
 for file in $(grep -rlE 'api\.(analyze|lessonExtras|grammarPractice|bookExercises|conjugate|photo|discussion|textbook|transcribe|explain|translate|study|makeHomework|checkWriting|gaps)\(' $(git ls-files 'src/*.tsx')); do
   grep -qE 'WaitingFact|waiting=' "$file" || echo "$file"

@@ -1,5 +1,5 @@
 import { Check, CheckCircle2 } from 'lucide-react';
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { SoundMarkupBar, SoundText, useSoundColours } from '@/features/sound-markup';
 import { useTranslationLanguage } from '@/shared/config';
@@ -50,6 +50,8 @@ const EverydayLessonView: FC<EverydayLessonViewProps> = ({ lesson }) => {
   const [matchRound, setMatchRound] = useState(0);
   const [masteredNow, setMasteredNow] = useState(false);
   const [selection, setSelection] = useState(() => practiceRound(lesson.words, language));
+
+  useEffect(() => () => stopSpeaking(), [lesson.id]);
 
   const stageLesson = isEnglish ? findEnglishStageLesson(lesson.id) : undefined;
   const mastered = isEnglish && isLessonMastered(progress, lesson.id);

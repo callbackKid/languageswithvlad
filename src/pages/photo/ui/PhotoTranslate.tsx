@@ -12,6 +12,7 @@ import {
   useTranslation,
 } from '@/shared/i18n';
 import { shrinkImage } from '@/shared/lib/image';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { loadChecked, save } from '@/shared/lib/storage';
 import { useCopyFeedback } from '@/shared/lib/useCopyFeedback';
 import { Button, FileButton, Note, Select } from '@/shared/ui/controls';
@@ -49,6 +50,7 @@ const PhotoTranslate: FC<PhotoTranslateProps> = ({ hasClaude }) => {
   useEffect(
     () => () => {
       reading.current += 1;
+      stopSpeaking();
 
       if (previewUrl.current) {
         URL.revokeObjectURL(previewUrl.current);

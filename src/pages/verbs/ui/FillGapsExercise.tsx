@@ -1,7 +1,8 @@
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { type Grade, grade } from '@/shared/lib/grade';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button, Input } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
@@ -23,11 +24,14 @@ const FillGapsExercise: FC<FillGapsExerciseProps> = ({ verbTitle, items, onClose
   const [values, setValues] = useState<string[]>(() => items.map(() => ''));
   const [grades, setGrades] = useState<Grade[] | null>(null);
 
+  useEffect(() => () => stopSpeaking(), []);
+
   const check = () => {
     setGrades(items.map((item, index) => grade(values[index] ?? '', item.answer)));
   };
 
   const reset = () => {
+    stopSpeaking();
     setValues(items.map(() => ''));
     setGrades(null);
   };

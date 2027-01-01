@@ -1,8 +1,9 @@
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { type Analysis } from '@/entities/lesson';
 import { type Language, useTranslationLanguage } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button, Segmented } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -83,6 +84,8 @@ type ReaderStudyProps = {
 const ReaderStudy: FC<ReaderStudyProps> = ({ current, language, hasClaude, studying, onStudy }) => {
   const { t } = useTranslation(reader);
   const translationOf = useTranslationLanguage();
+
+  useEffect(() => () => stopSpeaking(), [current.id]);
 
   const studyAnalysis: Analysis | null = current.study
     ? { language, topic: '', words: current.study.words, pairs: [], verbs: [], local: false }

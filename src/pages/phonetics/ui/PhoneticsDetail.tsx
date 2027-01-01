@@ -1,5 +1,5 @@
 import { Check, CheckCircle2 } from 'lucide-react';
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { SoundMarkupBar, SoundText, useSoundColours } from '@/features/sound-markup';
 import { useTranslationLanguage } from '@/shared/config';
@@ -47,6 +47,8 @@ const PhoneticsDetail: FC<PhoneticsDetailProps> = ({ lesson }) => {
 
   const [exercise, setExercise] = useState<ExerciseMode | null>(null);
   const [masteredNow, setMasteredNow] = useState(false);
+
+  useEffect(() => () => stopSpeaking(), [lesson.slug]);
 
   const closeExercise = () => {
     stopSpeaking();

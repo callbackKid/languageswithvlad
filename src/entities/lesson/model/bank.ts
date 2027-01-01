@@ -257,9 +257,18 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
   // Bumped when the document or translation settings change, so answers for the old inputs are dropped.
   const generation = useRef(0);
   const currentLessons = useRef(lessons);
+  const isMounted = useRef(false);
   useLayoutEffect(() => {
     currentLessons.current = lessons;
   }, [lessons]);
+
+  useEffect(() => {
+    isMounted.current = true;
+
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     generation.current++;
@@ -299,20 +308,23 @@ export const useBank = (lessons: Lesson[], hasClaude: boolean): Bank => {
           save(analysisKey(next.hash, target), analysis);
         }
 
-        if (requestGeneration === generation.current) {
+        if (isMounted.current && requestGeneration === generation.current) {
           setAnalyses((previous) =>
             previous[next.key] ? previous : { ...previous, [next.key]: cached ?? analysis }
           );
         }
       })
       .catch(() => {
-        if (requestGeneration === generation.current) {
+        if (isMounted.current && requestGeneration === generation.current) {
           setFailed((previous) => new Set(previous).add(next.key));
         }
       })
       .finally(() => {
         busy.current = false;
-        setTick((previous) => previous + 1);
+
+        if (isMounted.current) {
+          setTick((previous) => previous + 1);
+        }
       });
   }, [lessons, hasClaude, analyses, failed, tick, translateTo, uiLanguage]);
 

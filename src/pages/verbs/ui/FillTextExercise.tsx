@@ -1,7 +1,8 @@
-import { type FC, Fragment, useState } from 'react';
+import { type FC, Fragment, useEffect, useState } from 'react';
 
 import { common, exercises, useTranslation } from '@/shared/i18n';
 import { type Grade, grade } from '@/shared/lib/grade';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button, Input } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
@@ -32,6 +33,8 @@ const FillTextExercise: FC<FillTextExerciseProps> = ({ verbTitle, data, onClose 
   const [values, setValues] = useState<string[]>(() => collectAnswers(data).map(() => ''));
   const [grades, setGrades] = useState<Grade[] | null>(null);
 
+  useEffect(() => () => stopSpeaking(), []);
+
   const allAnswers = collectAnswers(data);
   const turnOffsets = data.turns.map((_turn, turnIndex) =>
     data.turns
@@ -44,6 +47,7 @@ const FillTextExercise: FC<FillTextExerciseProps> = ({ verbTitle, data, onClose 
   };
 
   const reset = () => {
+    stopSpeaking();
     setValues(allAnswers.map(() => ''));
     setGrades(null);
   };

@@ -2,6 +2,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
 import { type Grade, grade } from '@/shared/lib/grade';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { shuffle } from '@/shared/lib/util';
 import { Button, Input } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
@@ -66,6 +67,8 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
   const retrying = isTranslate && (result === 'bad' || result === 'accent') && !revealed;
   const finished = result !== null && !retrying;
 
+  useEffect(() => () => stopSpeaking(), []);
+
   useEffect(() => {
     inputRef.current?.focus();
   }, [index, questions]);
@@ -114,6 +117,7 @@ const ExerciseRound: FC<ExerciseRoundProps> = ({ exercise, onClose, onAnother, c
   };
 
   const goTo = (position: number) => {
+    stopSpeaking();
     setIndex(position);
     setTyped('');
     setCheckedText(null);

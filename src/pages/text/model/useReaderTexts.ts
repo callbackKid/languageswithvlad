@@ -46,7 +46,16 @@ export const useReaderTexts = () => {
   const language: Language = current?.language ?? getSettings().studying[0] ?? 'fr';
 
   // saved whenever the list changes, so answers that arrive together never overwrite each other
-  useEffect(() => save(STORAGE_KEY, texts), [texts]);
+  useEffect(() => {
+    save(STORAGE_KEY, texts);
+  }, [texts]);
+
+  useEffect(
+    () => () => {
+      viewVersion.current++;
+    },
+    []
+  );
 
   // every word the menu explains from this text joins its list; asked again, it moves to the top
   useEffect(() => {

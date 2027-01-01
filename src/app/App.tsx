@@ -63,7 +63,11 @@ const App: FC<AppProps> = ({ initialDocId }) => {
     useAppHealth(section, docId);
 
   // a word still being read aloud stops with the page it belongs to, and when the tab is hidden
-  useEffect(() => stopSpeaking(), [path]);
+  useEffect(() => {
+    stopSpeaking();
+
+    return () => stopSpeaking();
+  }, [path]);
   useEffect(() => {
     const appTitle = 'Cahier de français';
     document.title = section === 'home' ? appTitle : `${t(`section.${section}`)} — ${appTitle}`;

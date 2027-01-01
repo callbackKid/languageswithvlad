@@ -1,9 +1,10 @@
-import type { FC } from 'react';
+import { type FC, useEffect } from 'react';
 
 import { GrammarRuleBox } from '@/entities/lesson';
 import { Star } from '@/features/star-word';
 import { type Language } from '@/shared/config';
 import { common, talk, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 
@@ -27,6 +28,8 @@ const DiscussionView: FC<DiscussionViewProps> = ({
 }) => {
   const { t, language: uiLanguage } = useTranslation(talk);
   const commonText = useTranslation(common);
+
+  useEffect(() => () => stopSpeaking(), [discussion.question]);
 
   // on its page the sections sit under the page's h1; in lesson mode, under its card's h2
   const SectionTitle = embedded ? 'h3' : 'h2';

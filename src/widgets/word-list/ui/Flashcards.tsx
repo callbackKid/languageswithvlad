@@ -3,6 +3,7 @@ import { type FC, useCallback, useEffect, useState } from 'react';
 import { type Word, recordWord, Transcription } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { shuffle } from '@/shared/lib/util';
 import { Button, Segmented } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
@@ -32,7 +33,11 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
   const code = cardLanguage.toUpperCase();
   const translationCode = cardTranslation.toUpperCase();
 
+  useEffect(() => () => stopSpeaking(), []);
+
   const know = useCallback(() => {
+    stopSpeaking();
+
     if (currentCard) {
       recordWord(currentCard, true);
     }
@@ -42,6 +47,8 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
     setFlipped(false);
   }, [currentCard]);
   const again = useCallback(() => {
+    stopSpeaking();
+
     if (currentCard) {
       recordWord(currentCard, false);
     }
@@ -95,6 +102,7 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
         variant="unstyled"
         aria-pressed={direction === 'fr'}
         onClick={() => {
+          stopSpeaking();
           setDirection('fr');
           setFlipped(false);
         }}
@@ -105,6 +113,7 @@ const Flashcards: FC<FlashcardsProps> = ({ words, onClose, onRestart }) => {
         variant="unstyled"
         aria-pressed={direction === 'ru'}
         onClick={() => {
+          stopSpeaking();
           setDirection('ru');
           setFlipped(false);
         }}

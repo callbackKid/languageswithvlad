@@ -1,6 +1,7 @@
-import { type FC, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
 import { common, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { shuffle } from '@/shared/lib/util';
 import { Button } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
@@ -23,9 +24,12 @@ const ChoosePhraseExercise: FC<ChoosePhraseExerciseProps> = ({ verbTitle, items,
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
 
+  useEffect(() => () => stopSpeaking(), []);
+
   const current = deck[index];
 
   const again = () => {
+    stopSpeaking();
     setDeck(shuffle(items));
     setIndex(0);
     setPicked(null);
@@ -127,6 +131,7 @@ const ChoosePhraseExercise: FC<ChoosePhraseExerciseProps> = ({ verbTitle, items,
           <Button
             variant="primary"
             onClick={() => {
+              stopSpeaking();
               setIndex((previous) => previous + 1);
               setPicked(null);
             }}

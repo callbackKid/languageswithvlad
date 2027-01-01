@@ -3,6 +3,7 @@ import { type FC, type KeyboardEvent, useEffect, useRef } from 'react';
 import { type Word } from '@/entities/word';
 import { useTranslationLanguage } from '@/shared/config';
 import { common, exercises, useTranslation } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button, Note } from '@/shared/ui/controls';
 import ExerciseHead from '@/shared/ui/ExerciseHead';
 import Speak from '@/shared/ui/Speak';
@@ -35,6 +36,8 @@ const TranslateSentence: FC<TranslateSentenceProps> = ({
 
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const nextButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => () => stopSpeaking(), [round.index]);
 
   useEffect(() => {
     if (round.isLocked) {

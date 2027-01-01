@@ -1,5 +1,13 @@
 import { X } from 'lucide-react';
-import { type FC, type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react';
+import {
+  type FC,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { type WordCard, normalizeWordCard } from '@/entities/word';
 import {
@@ -14,6 +22,7 @@ import { Star } from '@/features/star-word';
 import { api, ApiError } from '@/shared/api';
 import { TENSES_BY_LANGUAGE, translationLanguage } from '@/shared/config';
 import { common, translator, useTranslation, wordActions } from '@/shared/i18n';
+import { stopSpeaking } from '@/shared/lib/speech';
 import { Button, IconButton, Note, Segmented } from '@/shared/ui/controls';
 import Speak from '@/shared/ui/Speak';
 import WaitingFact from '@/shared/ui/WaitingFact';
@@ -39,7 +48,10 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude }) => {
   // counts selections so an answer that arrives after a newer one is dropped
   const pickCount = useRef(0);
 
+  useEffect(() => () => stopSpeaking(), []);
+
   const handleSelect = useCallback((next: LookUp) => {
+    stopSpeaking();
     pickCount.current += 1;
     setPicked(next);
     setCard(
@@ -51,6 +63,8 @@ const WordActions: FC<WordActionsProps> = ({ hasClaude }) => {
   }, []);
 
   const handleDismiss = useCallback(() => {
+    stopSpeaking();
+
     if (menu.current?.contains(document.activeElement)) {
       keyboardTrigger.current?.focus({ preventScroll: true });
     }

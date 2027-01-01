@@ -81,9 +81,9 @@ const WordQuiz: FC<WordQuizProps> = ({
     if (current?.kind === 'listen' && autoSpeak) {
       speak(current.word.fr, current.word.language ?? 'fr');
     }
-  }, [current, autoSpeak]);
 
-  useEffect(() => () => stopSpeaking(), []);
+    return () => stopSpeaking();
+  }, [current, autoSpeak]);
 
   const restart = () => {
     setAutoSpeak(true);
