@@ -20,6 +20,8 @@ export type RichWordEntry = {
 
 export type RichDialogueEntry = {
   title: string;
+  context?: LessonText;
+  task?: LessonText;
   turns: readonly [LessonText, LessonText, LessonText, LessonText, ...LessonText[]];
   distractors: readonly string[];
 };
@@ -38,7 +40,7 @@ type RichEnglishLessonInput = {
 };
 
 export const buildRichLesson = (input: RichEnglishLessonInput): EverydayLesson => {
-  const dialogues = input.dialogues.map(({ title, turns, distractors }) => {
+  const dialogues = input.dialogues.map(({ title, turns, distractors, context, task }) => {
     const lines = turns.map(splitTurn);
     const answers = lines.flatMap((turn) => turn.answers);
 
@@ -48,6 +50,8 @@ export const buildRichLesson = (input: RichEnglishLessonInput): EverydayLesson =
 
     return {
       title,
+      ...(context ? { context } : {}),
+      ...(task ? { task } : {}),
       turns: lines,
       wordBank: [...answers, ...distractors],
     };

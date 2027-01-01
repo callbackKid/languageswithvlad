@@ -464,3 +464,15 @@
     transition: none;
   }
 }
+
+.dialogue-context,
+.dialogue-task {
+  line-height: 1.5;
+  margin: 0 12px 12px;
+}
+
+.dialogue-task {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-weight: 600;
+}

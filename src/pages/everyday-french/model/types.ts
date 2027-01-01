@@ -27,6 +27,8 @@ export type EverydayDialogueTurn = {
 
 export type EverydayDialogue = {
   title: string;
+  context?: LessonText;
+  task?: LessonText;
   turns: readonly EverydayDialogueTurn[];
 };
 

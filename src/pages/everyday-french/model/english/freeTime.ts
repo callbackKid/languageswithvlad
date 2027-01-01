@@ -1,7 +1,7 @@
 import { line } from './buildLesson';
 import { buildRichLesson } from './buildRichLesson';
 
-// Lesson 13 new vocabulary (24 exact new tokens on top of Lessons 1–12):
+// Lesson 13 core vocabulary; the pilot also introduces a few useful conversational chunks:
 // play, plays, swimming, running, cycling, tennis, guitar, yoga, walk, take, takes, photos,
 // love, hates, cooking, listening, park, pool, weekend, free, for, after, friends, Saturday.
 export default buildRichLesson({
@@ -344,427 +344,378 @@ export default buildRichLesson({
   ],
   dialogues: [
     {
-      title: 'At the pool',
-      distractors: ['play', 'do'],
+      title: 'Find a shared hobby',
+      context: line(
+        'Two colleagues discover a hobby they can do together.',
+        'Двое коллег ищут занятие, которым можно заниматься вместе.',
+        'Deux collègues cherchent un loisir à pratiquer ensemble.',
+        'Zwei Kollegen suchen ein gemeinsames Hobby.',
+        'Dos compañeros de trabajo buscan una afición que puedan compartir.',
+        'Dois colegas procuram uma atividade que possam fazer juntos.',
+        'Due colleghi cercano un hobby da fare insieme.'
+      ),
+      task: line(
+        'Find one activity you both like and agree on a time.',
+        'Найдите одно общее занятие и договоритесь о времени.',
+        'Trouvez une activité que vous aimez tous les deux et convenez d’une heure.',
+        'Findet eine Aktivität, die ihr beide mögt, und vereinbart eine Uhrzeit.',
+        'Encontrad una actividad que os guste a los dos y acordad una hora.',
+        'Encontrem uma atividade de que ambos gostem e combinem uma hora.',
+        'Trovate un’attività che piace a entrambi e accordatevi sull’orario.'
+      ),
+      distractors: ['do', 'plays'],
       turns: [
         line(
-          'What do you do at the weekend, Sam?',
-          'Чем ты занимаешься на выходных, Сэм?',
-          'Que fais-tu le week-end, Sam ?',
-          'Was machst du am Wochenende, Sam?',
-          '¿Qué haces el fin de semana, Sam?',
-          'O que fazes ao fim de semana, Sam?',
-          'Cosa fai nel fine settimana, Sam?'
+          'What do you do at the weekend?',
+          'Чем ты занимаешься на выходных?',
+          'Que fais-tu le week-end ?',
+          'Was machst du am Wochenende?',
+          '¿Qué haces los fines de semana?',
+          'O que fazes ao fim de semana?',
+          'Cosa fai nel fine settimana?'
         ),
         line(
-          'I [go] swimming at the pool on Saturday.',
-          'По субботам я хожу плавать в бассейн.',
-          'Je vais nager à la piscine le samedi.',
-          'Am Samstag gehe ich im Schwimmbad schwimmen.',
-          'El sábado voy a nadar a la piscina.',
-          'Ao sábado vou nadar na piscina.',
-          'Il sabato vado a nuotare in piscina.'
+          'I usually [go] swimming. What about you?',
+          'Обычно я хожу плавать. А ты?',
+          'Je vais généralement nager. Et toi ?',
+          'Ich gehe normalerweise schwimmen. Und du?',
+          'Normalmente voy a nadar. ¿Y tú?',
+          'Normalmente vou nadar. E tu?',
+          'Di solito vado a nuotare. E tu?'
         ),
         line(
-          'Do you go early?',
-          'Ты ходишь рано?',
-          'Y vas-tu tôt ?',
-          'Gehst du früh?',
-          '¿Vas temprano?',
-          'Vais cedo?',
-          'Ci vai presto?'
+          'I [play] tennis on Saturday mornings.',
+          'По субботам утром я играю в теннис.',
+          'Je joue au tennis le samedi matin.',
+          'Ich spiele samstags morgens Tennis.',
+          'Juego al tenis los sábados por la mañana.',
+          'Jogo ténis aos sábados de manhã.',
+          'Gioco a tennis il sabato mattina.'
         ),
         line(
-          'Yes, at eight o’clock!',
-          'Да, в восемь часов!',
-          'Oui, à huit heures !',
-          'Ja, um acht Uhr!',
-          '¡Sí, a las ocho en punto!',
-          'Sim, às oito em ponto!',
-          'Sì, alle otto in punto!'
-        ),
-      ],
-    },
-    {
-      title: 'Running in the park',
-      distractors: ['plays', 'does'],
-      turns: [
-        line(
-          'Where is Ana?',
-          'Где Ана?',
-          'Où est Ana ?',
-          'Wo ist Ana?',
-          '¿Dónde está Ana?',
-          'Onde está a Ana?',
-          'Dov’è Ana?'
+          'Oh, I like tennis, too!',
+          'О, я тоже люблю теннис!',
+          'Oh, j’aime aussi le tennis !',
+          'Oh, ich mag auch Tennis!',
+          '¡Ah, a mí también me gusta el tenis!',
+          'Ah, também gosto de ténis!',
+          'Ah, piace anche a me il tennis!'
         ),
         line(
-          'She [goes] running in the park every morning.',
-          'Она бегает в парке каждое утро.',
-          'Elle va courir au parc chaque matin.',
-          'Sie geht jeden Morgen im Park laufen.',
-          'Sale a correr por el parque todas las mañanas.',
-          'Ela vai correr no parque todas as manhãs.',
-          'Va a correre al parco ogni mattina.'
-        ),
-        line(
-          'Does she go running at night?',
-          'Она бегает по вечерам?',
-          'Va-t-elle courir le soir ?',
-          'Geht sie abends laufen?',
-          '¿Sale a correr por la noche?',
-          'Vai correr à noite?',
-          'Va a correre la sera?'
-        ),
-        line(
-          'No, she [hates] running in the dark!',
-          'Нет, она терпеть не может бегать в темноте!',
-          'Non, elle déteste courir dans le noir !',
-          'Nein, sie hasst es, im Dunkeln zu laufen!',
-          '¡No, odia correr a oscuras!',
-          'Não, ela detesta correr no escuro!',
-          'No, odia correre al buio!'
-        ),
-      ],
-    },
-    {
-      title: 'Playing tennis',
-      distractors: ['go', 'do'],
-      turns: [
-        line(
-          'Are you [free] on Saturday?',
+          'Are you free on Saturday?',
           'Ты свободен в субботу?',
-          'Es-tu libre samedi ?',
+          'Tu es libre samedi ?',
           'Hast du am Samstag Zeit?',
           '¿Estás libre el sábado?',
           'Estás livre no sábado?',
           'Sei libero sabato?'
         ),
         line(
-          'Yes! I [play] tennis in the morning.',
-          'Да! Утром я играю в теннис.',
-          'Oui ! Je joue au tennis le matin.',
-          'Ja! Morgens spiele ich Tennis.',
-          '¡Sí! Juego al tenis por la mañana.',
-          'Sim! Jogo ténis de manhã.',
-          'Sì! Gioco a tennis la mattina.'
+          'Yes, in the morning.',
+          'Да, утром.',
+          'Oui, le matin.',
+          'Ja, am Morgen.',
+          'Sí, por la mañana.',
+          'Sim, de manhã.',
+          'Sì, di mattina.'
         ),
         line(
-          'Does your brother play tennis, too?',
-          'Твой брат тоже играет в теннис?',
-          'Ton frère joue-t-il au tennis aussi ?',
-          'Spielt dein Bruder auch Tennis?',
-          '¿Tu hermano también juega al tenis?',
-          'O teu irmão também joga ténis?',
-          'Anche tuo fratello gioca a tennis?'
-        ),
-        line(
-          'Yes, he plays tennis on Sunday.',
-          'Да, он играет в теннис по воскресеньям.',
-          'Oui, il joue au tennis le dimanche.',
-          'Ja, er spielt am Sonntag Tennis.',
-          'Sí, juega al tenis el domingo.',
-          'Sim, ele joga ténis ao domingo.',
-          'Sì, gioca a tennis la domenica.'
+          'Great! See you at ten.',
+          'Отлично! Увидимся в десять.',
+          'Super ! À dix heures.',
+          'Super! Bis zehn Uhr.',
+          '¡Genial! Nos vemos a las diez.',
+          'Ótimo! Até às dez.',
+          'Ottimo! Ci vediamo alle dieci.'
         ),
       ],
     },
     {
-      title: 'Yoga at home',
-      distractors: ['plays', 'goes'],
+      title: 'An evening at home',
+      context: line(
+        'Two friends choose what to do after work.',
+        'Двое друзей решают, чем заняться после работы.',
+        'Deux amis choisissent quoi faire après le travail.',
+        'Zwei Freunde entscheiden, was sie nach der Arbeit machen.',
+        'Dos amigos deciden qué hacer después del trabajo.',
+        'Dois amigos decidem o que fazer depois do trabalho.',
+        'Due amici decidono cosa fare dopo il lavoro.'
+      ),
+      task: line(
+        'Suggest an activity; if your partner dislikes it, find another one.',
+        'Предложите занятие; если собеседнику оно не нравится, найдите другое.',
+        'Proposez une activité ; si votre partenaire ne l’aime pas, trouvez-en une autre.',
+        'Schlag etwas vor; wenn dein Partner es nicht mag, findet etwas anderes.',
+        'Propón una actividad; si no le gusta a tu compañero, buscad otra.',
+        'Sugere uma atividade; se o teu colega não gostar, encontrem outra.',
+        'Proponi un’attività; se al tuo compagno non piace, trovatene un’altra.'
+      ),
+      distractors: ['plays', 'does'],
       turns: [
         line(
-          'Do you [do] yoga, Ana?',
-          'Ты занимаешься йогой, Ана?',
-          'Fais-tu du yoga, Ana ?',
-          'Machst du Yoga, Ana?',
-          '¿Haces yoga, Ana?',
-          'Fazes ioga, Ana?',
-          'Fai yoga, Ana?'
+          'Are you free after work?',
+          'Ты свободен после работы?',
+          'Tu es libre après le travail ?',
+          'Hast du nach der Arbeit Zeit?',
+          '¿Estás libre después del trabajo?',
+          'Estás livre depois do trabalho?',
+          'Sei libero dopo il lavoro?'
         ),
         line(
-          'Yes, I do yoga twice a week.',
-          'Да, я занимаюсь йогой два раза в неделю.',
-          'Oui, je fais du yoga deux fois par semaine.',
-          'Ja, ich mache zweimal pro Woche Yoga.',
-          'Sí, hago yoga dos veces por semana.',
-          'Sim, faço ioga duas vezes por semana.',
-          'Sì, faccio yoga due volte a settimana.'
+          'Yes, but I’m tired.',
+          'Да, но я устал.',
+          'Oui, mais je suis fatigué.',
+          'Ja, aber ich bin müde.',
+          'Sí, pero estoy cansado.',
+          'Sim, mas estou cansado.',
+          'Sì, ma sono stanco.'
         ),
         line(
-          'Does your sister do yoga?',
-          'Твоя сестра занимается йогой?',
-          'Ta sœur fait-elle du yoga ?',
-          'Macht deine Schwester Yoga?',
-          '¿Tu hermana hace yoga?',
-          'A tua irmã faz ioga?',
-          'Tua sorella fa yoga?'
+          'Do you want to [go] for a walk?',
+          'Хочешь пойти прогуляться?',
+          'Tu veux aller te promener ?',
+          'Willst du spazieren gehen?',
+          '¿Quieres dar un paseo?',
+          'Queres dar um passeio?',
+          'Vuoi fare una passeggiata?'
         ),
         line(
-          'Yes, she [does] yoga at home on Sunday.',
-          'Да, по воскресеньям она занимается йогой дома.',
-          'Oui, elle fait du yoga à la maison le dimanche.',
-          'Ja, sie macht am Sonntag zu Hause Yoga.',
-          'Sí, hace yoga en casa el domingo.',
-          'Sim, ela faz ioga em casa ao domingo.',
-          'Sì, fa yoga a casa la domenica.'
+          'No, thanks. I want to stay at home.',
+          'Нет, спасибо. Я хочу остаться дома.',
+          'Non, merci. Je veux rester à la maison.',
+          'Nein, danke. Ich möchte zu Hause bleiben.',
+          'No, gracias. Quiero quedarme en casa.',
+          'Não, obrigado. Quero ficar em casa.',
+          'No, grazie. Voglio restare a casa.'
+        ),
+        line(
+          'We can [cook] dinner and listen to music.',
+          'Мы можем приготовить ужин и послушать музыку.',
+          'On peut préparer le dîner et écouter de la musique.',
+          'Wir können Abendessen kochen und Musik hören.',
+          'Podemos preparar la cena y escuchar música.',
+          'Podemos fazer o jantar e ouvir música.',
+          'Possiamo preparare la cena e ascoltare musica.'
+        ),
+        line(
+          'Good idea!',
+          'Хорошая идея!',
+          'Bonne idée !',
+          'Gute Idee!',
+          '¡Buena idea!',
+          'Boa ideia!',
+          'Buona idea!'
         ),
       ],
     },
     {
-      title: 'Walk and music',
-      distractors: ['in', 'at'],
+      title: 'A photo from the park',
+      context: line(
+        'A friend shows a photo and talks about a weekend hobby.',
+        'Друг показывает фотографию и рассказывает о своём увлечении.',
+        'Un ami montre une photo et parle de son loisir du week-end.',
+        'Ein Freund zeigt ein Foto und erzählt von seinem Wochenendhobby.',
+        'Un amigo enseña una foto y habla de su afición de fin de semana.',
+        'Um amigo mostra uma fotografia e fala do seu passatempo de fim de semana.',
+        'Un amico mostra una foto e parla del suo passatempo del fine settimana.'
+      ),
+      task: line(
+        'Show a picture of your own hobby and ask your partner how often they do it.',
+        'Покажите фото своего увлечения и спросите, как часто собеседник этим занимается.',
+        'Montrez une photo de votre loisir et demandez à votre partenaire à quelle fréquence il le pratique.',
+        'Zeige ein Bild von deinem Hobby und frage, wie oft dein Partner es macht.',
+        'Muestra una foto de tu afición y pregunta a tu compañero con qué frecuencia la practica.',
+        'Mostra uma fotografia do teu passatempo e pergunta ao teu colega com que frequência o pratica.',
+        'Mostra una foto del tuo hobby e chiedi al tuo compagno quanto spesso lo pratica.'
+      ),
+      distractors: ['go', 'does'],
       turns: [
         line(
-          'What do you do [after] dinner?',
-          'Что ты делаешь после ужина?',
-          'Que fais-tu après le dîner ?',
-          'Was machst du nach dem Abendessen?',
-          '¿Qué haces después de cenar?',
-          'O que fazes depois do jantar?',
-          'Cosa fai dopo cena?'
+          'Look at this photo of the park.',
+          'Посмотри на это фото парка.',
+          'Regarde cette photo du parc.',
+          'Schau dir dieses Foto vom Park an.',
+          'Mira esta foto del parque.',
+          'Olha para esta fotografia do parque.',
+          'Guarda questa foto del parco.'
         ),
         line(
-          'I usually go [for] a walk in the park.',
-          'Я обычно хожу гулять в парк.',
-          'D’habitude, je vais me promener au parc.',
-          'Normalerweise gehe ich im Park spazieren.',
-          'Normalmente salgo a pasear por el parque.',
-          'Normalmente vou dar um passeio no parque.',
-          'Di solito vado a fare una passeggiata al parco.'
+          'Nice photo! Do you [take] photos often?',
+          'Красивое фото! Ты часто фотографируешь?',
+          'Belle photo ! Tu prends souvent des photos ?',
+          'Schönes Foto! Machst du oft Fotos?',
+          '¡Qué foto tan bonita! ¿Haces fotos a menudo?',
+          'Bela fotografia! Tiras fotografias muitas vezes?',
+          'Bella foto! Fai spesso foto?'
         ),
         line(
-          'Do you listen to music?',
-          'Ты слушаешь музыку?',
-          'Écoutes-tu de la musique ?',
-          'Hörst du Musik?',
-          '¿Escuchas música?',
-          'Ouves música?',
-          'Ascolti musica?'
+          'Yes, I go to the park every Sunday.',
+          'Да, я хожу в парк каждое воскресенье.',
+          'Oui, je vais au parc tous les dimanches.',
+          'Ja, ich gehe jeden Sonntag in den Park.',
+          'Sí, voy al parque todos los domingos.',
+          'Sim, vou ao parque todos os domingos.',
+          'Sì, vado al parco ogni domenica.'
         ),
         line(
-          'Yes, I love listening to music!',
-          'Да, я обожаю слушать музыку!',
-          'Oui, j’adore écouter de la musique !',
-          'Ja, ich höre sehr gern Musik!',
-          '¡Sí, me encanta escuchar música!',
-          'Sim, adoro ouvir música!',
-          'Sì, adoro ascoltare musica!'
+          'Do you go there with your sister?',
+          'Ты ходишь туда с сестрой?',
+          'Tu y vas avec ta sœur ?',
+          'Gehst du mit deiner Schwester dorthin?',
+          '¿Vas allí con tu hermana?',
+          'Vais lá com a tua irmã?',
+          'Ci vai con tua sorella?'
+        ),
+        line(
+          'Yes, she [loves] cycling there.',
+          'Да, она обожает там кататься на велосипеде.',
+          'Oui, elle adore y faire du vélo.',
+          'Ja, sie fährt dort sehr gerne Rad.',
+          'Sí, le encanta montar en bici allí.',
+          'Sim, ela adora andar lá de bicicleta.',
+          'Sì, adora andarci in bicicletta.'
+        ),
+        line(
+          'I love cycling, too!',
+          'Я тоже люблю кататься на велосипеде!',
+          'Moi aussi, j’adore faire du vélo !',
+          'Ich fahre auch sehr gern Rad!',
+          '¡A mí también me encanta montar en bici!',
+          'Também adoro andar de bicicleta!',
+          'Anch’io adoro andare in bicicletta!'
         ),
       ],
     },
     {
-      title: 'Playing the guitar',
-      distractors: ['does', 'goes'],
+      title: 'Making time for hobbies',
+      context: line(
+        'Two friends compare how they fit hobbies into a busy week.',
+        'Двое друзей сравнивают, как находят время на увлечения в занятую неделю.',
+        'Deux amis comparent la façon dont ils trouvent du temps pour leurs loisirs dans une semaine chargée.',
+        'Zwei Freunde vergleichen, wie sie in einer vollen Woche Zeit für ihre Hobbys finden.',
+        'Dos amigos comparan cómo encuentran tiempo para sus aficiones en una semana ajetreada.',
+        'Dois amigos comparam como arranjam tempo para os passatempos numa semana ocupada.',
+        'Due amici confrontano come trovano tempo per gli hobby in una settimana impegnata.'
+      ),
+      task: line(
+        'Ask about your partner’s hobbies and frequency, then describe your own week.',
+        'Спросите о занятиях собеседника и их частоте, затем расскажите о своей неделе.',
+        'Interrogez votre partenaire sur ses loisirs et leur fréquence, puis décrivez votre semaine.',
+        'Frage nach den Hobbys deines Partners und ihrer Häufigkeit und beschreibe dann deine Woche.',
+        'Pregunta por las aficiones de tu compañero y su frecuencia y describe tu propia semana.',
+        'Pergunta pelos passatempos do teu colega e pela frequência e descreve a tua semana.',
+        'Chiedi quali sono gli hobby del tuo compagno e con quale frequenza li pratica, poi descrivi la tua settimana.'
+      ),
+      distractors: ['goes', 'takes'],
       turns: [
         line(
-          'Listen! Who [plays] the guitar?',
-          'Послушай! Кто играет на гитаре?',
-          'Écoute ! Qui joue de la guitare ?',
-          'Hör zu! Wer spielt Gitarre?',
-          '¡Escucha! ¿Quién toca la guitarra?',
-          'Ouve! Quem toca guitarra?',
-          'Ascolta! Chi suona la chitarra?'
+          'Do you [do] yoga every day?',
+          'Ты занимаешься йогой каждый день?',
+          'Tu fais du yoga tous les jours ?',
+          'Machst du jeden Tag Yoga?',
+          '¿Haces yoga todos los días?',
+          'Fazes ioga todos os dias?',
+          'Fai yoga tutti i giorni?'
         ),
         line(
-          'My brother! He plays the [guitar] at home.',
-          'Мой брат! Он играет на гитаре дома.',
-          'Mon frère ! Il joue de la guitare à la maison.',
-          'Mein Bruder! Er spielt zu Hause Gitarre.',
-          '¡Mi hermano! Toca la guitarra en casa.',
-          'O meu irmão! Ele toca guitarra em casa.',
-          'Mio fratello! Suona la chitarra a casa.'
+          'No, twice a week, on Monday and Friday.',
+          'Нет, два раза в неделю, по понедельникам и пятницам.',
+          'Non, deux fois par semaine, le lundi et le vendredi.',
+          'Nein, zweimal pro Woche, montags und freitags.',
+          'No, dos veces por semana, los lunes y los viernes.',
+          'Não, duas vezes por semana, à segunda e à sexta.',
+          'No, due volte alla settimana, il lunedì e il venerdì.'
         ),
         line(
-          'Does he play every day?',
-          'Он играет каждый день?',
-          'Joue-t-il tous les jours ?',
-          'Spielt er jeden Tag?',
-          '¿Toca todos los días?',
-          'Toca todos os dias?',
-          'Suona ogni giorno?'
+          'What about the weekend?',
+          'А на выходных?',
+          'Et le week-end ?',
+          'Und am Wochenende?',
+          '¿Y el fin de semana?',
+          'E ao fim de semana?',
+          'E nel fine settimana?'
         ),
         line(
-          'Yes, after work!',
-          'Да, после работы!',
-          'Oui, après le travail !',
-          'Ja, nach der Arbeit!',
-          '¡Sí, después del trabajo!',
-          'Sim, depois do trabalho!',
-          'Sì, dopo il lavoro!'
-        ),
-      ],
-    },
-    {
-      title: 'Cycling together',
-      distractors: ['play', 'do'],
-      turns: [
-        line(
-          'Where are Tom and Mia?',
-          'Где Том и Мия?',
-          'Où sont Tom et Mia ?',
-          'Wo sind Tom und Mia?',
-          '¿Dónde están Tom y Mia?',
-          'Onde estão o Tom e a Mia?',
-          'Dove sono Tom e Mia?'
+          'I meet friends on Saturday and go running on Sunday. And you?',
+          'Я встречаюсь с друзьями в субботу и бегаю в воскресенье. А ты?',
+          'Je vois des amis le samedi et je vais courir le dimanche. Et toi ?',
+          'Samstags treffe ich Freunde und sonntags gehe ich laufen. Und du?',
+          'Quedo con amigos el sábado y salgo a correr el domingo. ¿Y tú?',
+          'Encontro-me com amigos ao sábado e vou correr ao domingo. E tu?',
+          'Incontro gli amici il sabato e vado a correre la domenica. E tu?'
         ),
         line(
-          'They are in the park! They [go] cycling on Sunday.',
-          'Они в парке! По воскресеньям они катаются на велосипедах.',
-          'Ils sont au parc ! Ils font du vélo le dimanche.',
-          'Sie sind im Park! Sonntags fahren sie Rad.',
-          '¡Están en el parque! Montan en bicicleta el domingo.',
-          'Estão no parque! Andam de bicicleta ao domingo.',
-          'Sono al parco! La domenica vanno in bicicletta.'
+          'I [play] the guitar every evening.',
+          'Я играю на гитаре каждый вечер.',
+          'Je joue de la guitare tous les soirs.',
+          'Ich spiele jeden Abend Gitarre.',
+          'Toco la guitarra todas las tardes.',
+          'Toco guitarra todas as noites.',
+          'Suono la chitarra ogni sera.'
         ),
         line(
-          'Do you like [cycling], Sam?',
-          'Тебе нравится кататься на велосипеде, Сэм?',
-          'Aimes-tu faire du vélo, Sam ?',
-          'Fährst du gern Rad, Sam?',
-          '¿Te gusta montar en bicicleta, Sam?',
-          'Gostas de andar de bicicleta, Sam?',
-          'Ti piace andare in bicicletta, Sam?'
-        ),
-        line(
-          'Yes, I love cycling in the city!',
-          'Да, я обожаю кататься по городу!',
-          'Oui, j’adore faire du vélo en ville !',
-          'Ja, ich fahre gern in der Stadt Rad!',
-          '¡Sí, me encanta ir en bici por la ciudad!',
-          'Sim, adoro andar de bicicleta na cidade!',
-          'Sì, adoro andare in bicicletta in città!'
-        ),
-      ],
-    },
-    {
-      title: 'Taking photos',
-      distractors: ['do', 'play'],
-      turns: [
-        line(
-          'Look at this old photo, Ana!',
-          'Посмотри на это старое фото, Ана!',
-          'Regarde cette vieille photo, Ana !',
-          'Schau dir dieses alte Foto an, Ana!',
-          '¡Mira esta foto antigua, Ana!',
-          'Olha para esta foto antiga, Ana!',
-          'Guarda questa vecchia foto, Ana!'
-        ),
-        line(
-          'Nice! Do you [take] photos often?',
-          'Здорово! Ты часто фотографируешь?',
-          'Chouette ! Prends-tu souvent des photos ?',
-          'Schön! Machst du oft Fotos?',
-          '¡Qué bien! ¿Haces fotos a menudo?',
-          'Que giro! Tiras fotografias muitas vezes?',
-          'Bello! Fai spesso foto?'
-        ),
-        line(
-          'Yes, I take [photos] in the park and the city.',
-          'Да, я фотографирую в парке и в городе.',
-          'Oui, je prends des photos au parc et en ville.',
-          'Ja, ich mache Fotos im Park und in der Stadt.',
-          'Sí, hago fotos en el parque y en la ciudad.',
-          'Sim, tiro fotografias no parque e na cidade.',
-          'Sì, faccio foto al parco e in città.'
-        ),
-        line(
-          'My sister takes good photos, too!',
-          'Моя сестра тоже делает хорошие фото!',
-          'Ma sœur prend de belles photos aussi !',
-          'Meine Schwester macht auch gute Fotos!',
-          '¡Mi hermana también hace buenas fotos!',
-          'A minha irmã também tira boas fotografias!',
-          'Anche mia sorella fa belle foto!'
-        ),
-      ],
-    },
-    {
-      title: 'Meeting friends',
-      distractors: ['takes', 'plays'],
-      turns: [
-        line(
-          'What do you do on Friday night?',
-          'Что ты делаешь в пятницу вечером?',
-          'Que fais-tu le vendredi soir ?',
-          'Was machst du am Freitagabend?',
-          '¿Qué haces el viernes por la noche?',
-          'O que fazes na sexta à noite?',
-          'Cosa fai il venerdì sera?'
-        ),
-        line(
-          'I [meet] friends after work.',
-          'После работы я встречаюсь с друзьями.',
-          'Je retrouve des amis après le travail.',
-          'Nach der Arbeit treffe ich Freunde.',
-          'Quedo con amigos después del trabajo.',
-          'Encontro-me com amigos depois do trabalho.',
-          'Incontro gli amici dopo il lavoro.'
-        ),
-        line(
-          'Do you have dinner at home?',
-          'Вы ужинаете дома?',
-          'Dînez-vous à la maison ?',
-          'Esst ihr zu Hause zu Abend?',
-          '¿Cenáis en casa?',
-          'Jantam em casa?',
-          'Cenate a casa?'
-        ),
-        line(
-          'Yes, we [love] cooking dinner at home!',
-          'Да, мы обожаем готовить ужин дома!',
-          'Oui, nous adorons préparer le dîner à la maison !',
-          'Ja, wir kochen sehr gern zu Hause Abendessen!',
-          '¡Sí, nos encanta preparar la cena en casa!',
-          'Sim, adoramos fazer o jantar em casa!',
-          'Sì, adoriamo preparare la cena a casa!'
-        ),
-      ],
-    },
-    {
-      title: 'Love cooking',
-      distractors: ['cook', 'swimming'],
-      turns: [
-        line(
-          'Do you like [cooking], Sam?',
-          'Тебе нравится готовить, Сэм?',
-          'Aimes-tu cuisiner, Sam ?',
-          'Kochst du gern, Sam?',
-          '¿Te gusta cocinar, Sam?',
-          'Gostas de cozinhar, Sam?',
-          'Ti piace cucinare, Sam?'
-        ),
-        line(
-          'Yes, I [love] cooking Italian food at the weekend!',
-          'Да, я обожаю готовить итальянские блюда на выходных!',
-          'Oui, j’adore cuisiner italien le week-end !',
-          'Ja, ich koche am Wochenende sehr gern italienisch!',
-          '¡Sí, me encanta preparar comida italiana el fin de semana!',
-          'Sim, adoro fazer comida italiana ao fim de semana!',
-          'Sì, adoro cucinare piatti italiani nel fine settimana!'
-        ),
-        line(
-          'And your brother?',
-          'А твой брат?',
-          'Et ton frère ?',
-          'Und dein Bruder?',
-          '¿Y tu hermano?',
-          'E o teu irmão?',
-          'E tuo fratello?'
-        ),
-        line(
-          'He hates cooking! He goes cycling on Sunday.',
-          'Он терпеть не может готовить! По воскресеньям он катается на велосипеде.',
-          'Il déteste cuisiner ! Le dimanche, il va faire du vélo.',
-          'Er hasst Kochen! Am Sonntag fährt er Rad.',
-          '¡Odia cocinar! El domingo sale en bici.',
-          'Ele detesta cozinhar! Ao domingo vai andar de bicicleta.',
-          'Odia cucinare! La domenica va in bicicletta.'
+          'Nice! I love listening to music.',
+          'Здорово! Я обожаю слушать музыку.',
+          'Super ! J’adore écouter de la musique.',
+          'Schön! Ich höre sehr gern Musik.',
+          '¡Genial! Me encanta escuchar música.',
+          'Que bom! Adoro ouvir música.',
+          'Bello! Adoro ascoltare la musica.'
         ),
       ],
     },
   ],
   choiceExercise: [
+    {
+      prompt: '“Do you want to go for a walk?” You’re tired and want to stay home.',
+      options: [
+        'Yes, at the park.',
+        'No, thanks. I want to stay at home.',
+        'I play tennis on Saturday.',
+      ],
+      answerIndex: 1,
+      completed: 'No, thanks. I want to stay at home.',
+      explanation: line(
+        'Decline the suggestion politely and explain your preference.',
+        'Вежливо откажитесь от предложения и объясните, чего вы хотите.',
+        'Refusez poliment la proposition et expliquez votre préférence.',
+        'Lehne den Vorschlag höflich ab und erkläre deinen Wunsch.',
+        'Rechaza la propuesta con educación y explica tu preferencia.',
+        'Recusa a proposta com educação e explica a tua preferência.',
+        'Rifiuta gentilmente la proposta e spiega la tua preferenza.'
+      ),
+    },
+    {
+      prompt: '“How often do you do yoga?”',
+      options: ['At home.', 'I like cycling.', 'Twice a week.'],
+      answerIndex: 2,
+      completed: 'Twice a week.',
+      explanation: line(
+        '“How often” asks about frequency, not place or preference.',
+        '«How often» спрашивает о частоте, а не о месте или предпочтении.',
+        '« How often » demande la fréquence, pas le lieu ni la préférence.',
+        '„How often“ fragt nach der Häufigkeit, nicht nach dem Ort oder einer Vorliebe.',
+        '«How often» pregunta por la frecuencia, no por el lugar ni la preferencia.',
+        '«How often» pergunta pela frequência, não pelo lugar ou preferência.',
+        '«How often» chiede la frequenza, non il luogo o la preferenza.'
+      ),
+    },
+    {
+      prompt: '“I like tennis.” You like the same sport. What do you say?',
+      options: ['I like tennis, too.', 'I hate tennis.', 'I don’t play tennis.'],
+      answerIndex: 0,
+      completed: 'I like tennis, too.',
+      explanation: line(
+        'Use “too” to show that you share someone’s preference.',
+        'Используйте «too», чтобы показать, что вам нравится то же самое.',
+        'Utilisez « too » pour montrer que vous partagez la préférence.',
+        'Nutze „too“, um zu zeigen, dass du dieselbe Vorliebe hast.',
+        'Usa «too» para indicar que compartes esa preferencia.',
+        'Usa «too» para indicar que partilhas a preferência.',
+        'Usa «too» per indicare che condividi la preferenza.'
+      ),
+    },
+
     {
       prompt: 'We ___ swimming on Saturday morning.',
       options: ['play', 'do', 'go'],

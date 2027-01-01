@@ -51,6 +51,24 @@ export const NEWS: NewsDay[] = [
     date: LATEST_NEWS_DATE,
     items: [
       {
+        kind: 'better',
+        languages: ['en'],
+        text: {
+          en: 'The Introductions and Free time lessons now have realistic conversations, role-play prompts and exercises for choosing natural replies.',
+          ru: 'В уроках по знакомству и досугу появились реалистичные диалоги, задания для ролевых игр и упражнения на выбор естественных ответов.',
+          fr: 'Les leçons sur les présentations et les loisirs proposent désormais des dialogues réalistes, des jeux de rôle et des exercices pour choisir des réponses naturelles.',
+          de: 'Die Lektionen zum Kennenlernen und zur Freizeit enthalten jetzt realistische Dialoge, Rollenspielaufgaben und Übungen zur Wahl natürlicher Antworten.',
+          es: 'Las lecciones de presentaciones y tiempo libre incluyen ahora conversaciones realistas, juegos de rol y ejercicios para elegir respuestas naturales.',
+          pt: 'As lições de apresentações e tempos livres incluem agora diálogos realistas, atividades de representação de papéis e exercícios para escolher respostas naturais.',
+          it: 'Le lezioni sulle presentazioni e sul tempo libero includono ora dialoghi realistici, attività di ruolo ed esercizi per scegliere risposte naturali.',
+        },
+      },
+    ],
+  },
+  {
+    date: '2026-12-31',
+    items: [
+      {
         kind: 'new',
         languages: ['en', 'fr'],
         text: {
