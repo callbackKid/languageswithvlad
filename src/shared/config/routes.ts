@@ -22,7 +22,7 @@ export type Section =
   | 'call';
 
 // The menu's groups, drawn with a line between them.
-export type SectionGroup = 'start' | 'lessons' | 'words' | 'tools' | 'help';
+export type SectionGroup = 'start' | 'lessons' | 'course' | 'practice' | 'games' | 'tools' | 'help';
 
 export const EVERYDAY_FRENCH_PATH = '/everyday-french';
 export const ENGLISH_PATH = '/everyday-english';
@@ -146,22 +146,22 @@ export const SECTIONS: {
   { id: 'lessons', path: '/lessons', group: 'lessons' },
   // the second tab of Lesson history
   { id: 'practice', path: '/all-lessons', group: 'lessons', inMenu: false, tabOf: 'lessons' },
+  // hidden from everyone until it is redone; /document still opens it
+  { id: 'document', path: '/document', group: 'lessons', inMenu: false },
+  { id: 'mine', path: '/my-words', group: 'lessons' },
+  { id: 'mistakes', path: '/mistakes', group: 'lessons' },
+  { id: 'stats', path: '/stats', group: 'lessons' },
   {
     id: 'everyday-french',
     path: EVERYDAY_FRENCH_PATH,
-    group: 'lessons',
+    group: 'course',
     studyLanguages: ['fr', 'en'],
   },
-  { id: 'verbs', path: VERBS_PATH, group: 'lessons', studyLanguages: ['fr'] },
-  { id: 'phonetics', path: PHONETICS_PATH, group: 'lessons', studyLanguages: ['fr'] },
-  // hidden from everyone until it is redone; /document still opens it
-  { id: 'document', path: '/document', group: 'lessons', inMenu: false },
-  { id: 'mine', path: '/my-words', group: 'words' },
-  { id: 'mistakes', path: '/mistakes', group: 'words' },
-  { id: 'games', path: '/games', group: 'words' },
-  { id: 'discuss', path: '/discuss', group: 'words' },
-  { id: 'level-test', path: '/level-test', group: 'words' },
-  { id: 'stats', path: '/stats', group: 'words' },
+  { id: 'verbs', path: VERBS_PATH, group: 'course', studyLanguages: ['fr'] },
+  { id: 'phonetics', path: PHONETICS_PATH, group: 'course', studyLanguages: ['fr'] },
+  { id: 'level-test', path: '/level-test', group: 'practice' },
+  { id: 'discuss', path: '/discuss', group: 'practice' },
+  { id: 'games', path: '/games', group: 'games' },
   { id: 'text', path: '/text', group: 'tools' },
   { id: 'photo', path: '/photo', group: 'tools' },
   { id: 'tutorial', path: '/tutorial', group: 'help' },
