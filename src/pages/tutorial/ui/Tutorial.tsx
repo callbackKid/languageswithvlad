@@ -109,7 +109,7 @@ const MockBody: FC<MockBodyProps> = ({ id }) => {
             <RefreshCw size={12} aria-hidden="true" />
           </Button>
           <Button>
-            <Settings size={12} aria-hidden="true" /> {appText('section.settings')}
+            <Settings size={12} aria-hidden="true" />
           </Button>
         </div>
       );

@@ -67,6 +67,7 @@ a.btn {
   background: var(--paper);
   color: var(--text);
   line-height: 1;
+  text-decoration: none;
   cursor: pointer;
 }
 .icon-button:hover {

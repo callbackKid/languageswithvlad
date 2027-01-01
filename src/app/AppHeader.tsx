@@ -108,12 +108,14 @@ const AppHeader: FC<AppHeaderProps> = ({
           </Suspense>
         )}
         <a
-          className="btn ghost"
+          className="icon-button"
           href={hrefFor('/settings')}
+          aria-label={t('section.settings')}
+          data-tooltip={t('section.settings')}
           aria-current={section === 'settings' ? 'page' : undefined}
           onClick={(event) => followLink(event, '/settings')}
         >
-          <Settings size={15} aria-hidden="true" /> {t('section.settings')}
+          <Settings size={17} aria-hidden="true" />
         </a>
       </div>
     </header>

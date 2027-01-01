@@ -425,9 +425,9 @@ main.page.wide {
   .top-lesson .next-lesson-widget .btn {
     text-align: center;
   }
-  /* the name keeps its room: the buttons move to the next line instead of squeezing it */
+  /* keep the document title readable beside the icon-only settings link on narrow phones */
   .doc {
-    flex: 1 1 220px;
+    flex: 1 1 180px;
     min-width: 0;
     max-width: none;
   }
