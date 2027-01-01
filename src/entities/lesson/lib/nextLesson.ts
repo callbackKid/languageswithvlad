@@ -6,7 +6,7 @@
 const LINE =
   /^\s*(?:(?:l[ae]\s+)?(?:cours|leçon)\s+prochain(?:e)?|(?:l[ae]\s+)?prochain(?:e)?\s+(?:cours|leçon)|next\s+lesson|n(?:ä|ae)chste\s+(?:stunde|lektion|unterricht)|n(?:ä|ae)chster\s+unterricht|pr[óo]xim[ao]\s+(?:clase|lecci[óo]n|aula|li[çc][ãa]o)|prossim[ao]\s+lezione|следующий\s+урок|следующее\s+занятие)(?=\s|[:–—-]|$)\s*/iu;
 const DATE_TIME =
-  /^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)(?:(?:[\s,]+(?:(?:a\s+las|a\s+la|at|à|a|um|às|alle|в)\s+)?|[\s,]*@\s*)(\d{1,2})(?:\s*[:hH.]\s*(\d{2})?|\s+uhr\b))?(.*)$/iu;
+  /^(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)(?:(?:[\s,]+(?:(?:a\s+las|a\s+la|at|à|a|um|às|alle|в)\s+)?|[\s,]*@\s*)(\d{1,2})(?:\s*[:hH.]\s*(\d{2})?|\s+uhr(?!\p{L})))?(.*)$/iu;
 const SCHEDULE_SEPARATOR = /^[:–—-]\s*/;
 // Explicit unconfirmed markers (or blank / "?" / "—") that intentionally cancel an earlier date.
 const UNCONFIRMED =
@@ -25,7 +25,10 @@ const ZONES: [RegExp, string][] = [
   ],
   [/madrid|barcelona|espa[ñn]a|spain|espagne|spanien/i, 'Europe/Madrid'],
   [/lisboa|lisbon|lisbonne|lissabon|portugal/i, 'Europe/Lisbon'],
-  [/\b(?:roma|rome|rom|milano|milan|mailand)\b|itali[ae]|italy|italien/i, 'Europe/Rome'],
+  [
+    /(?<!\p{L})(?:roma|rome|rom|milano|milan|mailand)(?!\p{L})|itali[ae]|italy|italien/iu,
+    'Europe/Rome',
+  ],
   [/s[ãa]o\s*paulo|rio\s+de\s+janeiro|bra[sz]il|br[ée]sil|brasilien/i, 'America/Sao_Paulo'],
   [/buenos\s*aires|argentin/i, 'America/Argentina/Buenos_Aires'],
   [/m[ée]xico|mexiko|cdmx/i, 'America/Mexico_City'],

@@ -14,6 +14,40 @@ const projectFiles = ['src/**/*.{ts,tsx}', 'api/**/*.ts'];
 const toolFiles = ['vite.config.ts', 'build-tools/**/*.ts', '.agents/skills/**/*.ts'];
 const typedFiles = [...projectFiles, ...toolFiles];
 
+const baseRestrictedSyntax = [
+  {
+    selector: 'TSEnumDeclaration',
+    message: 'Use a union of string literals (or an as const array) instead of enum.',
+  },
+  {
+    selector: 'TSAsExpression[typeAnnotation.type="TSNeverKeyword"]',
+    message: 'Narrow the value or fix the receiving type instead of casting as never.',
+  },
+  {
+    selector:
+      "JSXOpeningElement[name.name=/^[a-z]/][name.name!='iframe'] > JSXAttribute[name.name='title']",
+    message: 'Use data-tooltip instead of title on HTML elements.',
+  },
+];
+
+const unicodeRegexRestrictedSyntax = [
+  {
+    selector: 'Literal[regex.pattern=/\\\\[bB]/]',
+    message:
+      'Use Unicode letter boundaries ((?<!\\p{L}) / (?!\\p{L}) with the u flag) instead of ASCII \\b/\\B.',
+  },
+  {
+    selector: 'Literal[regex.pattern=/\\\\u0300|036[fF]/]',
+    message:
+      'Use Unicode combining marks (\\p{M} with the u flag) instead of a hardcoded diacritic range.',
+  },
+  {
+    selector: 'Literal[regex.pattern=/[А-Яа-я]-[А-Яа-я]|[à-ÿÀ-ÿ]-[à-ÿÀ-ÿ]/]',
+    message:
+      'Use Unicode property escapes (\\p{L}, \\p{Script=…} with the u flag) instead of hardcoded letter ranges.',
+  },
+];
+
 // The rules below are the checkable part of CODE_STYLE.md; the pre-commit hook runs them.
 export default [
   {
@@ -138,22 +172,7 @@ export default [
       'react/no-unstable-nested-components': ['error', { allowAsProps: true }],
       'react/self-closing-comp': 'error',
       'react/jsx-no-useless-fragment': ['error', { allowExpressions: true }],
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: 'TSEnumDeclaration',
-          message: 'Use a union of string literals (or an as const array) instead of enum.',
-        },
-        {
-          selector: 'TSAsExpression[typeAnnotation.type="TSNeverKeyword"]',
-          message: 'Narrow the value or fix the receiving type instead of casting as never.',
-        },
-        {
-          selector:
-            "JSXOpeningElement[name.name=/^[a-z]/][name.name!='iframe'] > JSXAttribute[name.name='title']",
-          message: 'Use data-tooltip instead of title on HTML elements.',
-        },
-      ],
+      'no-restricted-syntax': ['error', ...baseRestrictedSyntax],
       'no-eval': 'error',
       'no-new-func': 'error',
       'no-promise-executor-return': 'error',
@@ -171,6 +190,9 @@ export default [
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
+    },
+    rules: {
+      'no-restricted-syntax': ['error', ...baseRestrictedSyntax, ...unicodeRegexRestrictedSyntax],
     },
   },
   {

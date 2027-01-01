@@ -34,31 +34,25 @@ const BOARD_SIZE = MAX_LENGTH * 2 + 1;
 const LEADING_PARTICLE =
   /^(?:l['’]|s['’]|se\s+|le\s+|la\s+|les\s+|un\s+|une\s+|der\s+|die\s+|das\s+|ein\s+|eine\s+|el\s+|los\s+|las\s+|il\s+|lo\s+|gli\s+|os\s+|as\s+)/i;
 
-// Turns the last typed character into uppercase ASCII letters (2 for œ/æ/ß), or '' when not a letter.
-export const toCrosswordLetters = (text: string): string => {
-  const letters = text
-    .slice(-1)
+const toAsciiLetters = (text: string): string =>
+  text
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\p{M}/gu, '')
     .replace(/œ/gi, 'oe')
     .replace(/æ/gi, 'ae')
     .replace(/ß/g, 'ss')
     .toUpperCase();
+
+// Turns the last typed character into uppercase ASCII letters (2 for œ/æ/ß), or '' when not a letter.
+export const toCrosswordLetters = (text: string): string => {
+  const letters = toAsciiLetters(text.normalize('NFC').slice(-1));
 
   return /^[A-Z]+$/.test(letters) ? letters : '';
 };
 
 // The letters to type for a word, or null when it doesn't fit a crossword (a phrase, a short word).
 export const toAnswer = (text: string): string | null => {
-  const answer = text
-    .trim()
-    .replace(LEADING_PARTICLE, '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/œ/gi, 'oe')
-    .replace(/æ/gi, 'ae')
-    .replace(/ß/g, 'ss')
-    .toUpperCase();
+  const answer = toAsciiLetters(text.trim().replace(LEADING_PARTICLE, ''));
 
   return /^[A-Z]+$/.test(answer) && answer.length >= MIN_LENGTH && answer.length <= MAX_LENGTH
     ? answer

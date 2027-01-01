@@ -70,12 +70,12 @@ export type Homework = {
 };
 
 // what an item asks for, in the app's languages; checked in this order
-const GAPS = /trous|\bgaps?\b|lücken|huecos|lacunas|spazi vuoti|пропуск/iu;
+const GAPS = /trous|(?<!\p{L})gaps?(?!\p{L})|lücken|huecos|lacunas|spazi vuoti|пропуск/iu;
 const VERBS =
-  /\b(?:verbes?|verbs?|verben|verbos?|verbi)\b|conjug|konjug|coniug|глагол|спр(?:яж|яг)/iu;
+  /(?<!\p{L})(?:verbes?|verbs?|verben|verbos?|verbi)(?!\p{L})|conjug|konjug|coniug|глагол|спр(?:яж|яг)/iu;
 // the same words whole, to take them out of the list of verbs
 const VERB_WORDS =
-  /\b(?:verbes?|verbs?|verben|verbos?|verbi)\b|\S*(?:conjug|konjug|coniug|спр(?:яж|яг))\S*|глагол\S*/giu;
+  /(?<!\p{L})(?:verbes?|verbs?|verben|verbos?|verbi)(?!\p{L})|\S*(?:conjug|konjug|coniug|спр(?:яж|яг))\S*|глагол\S*/giu;
 // "aller et venir au passé composé": what is left after the tense's name
 const TRAILING_PREPOSITION = /\s+(?:au|aux|à|en|in|im|the|no|na|al|nel|в)\s*$/iu;
 // between two verbs: "être et avoir", "ser y estar", "глаголы être и avoir"; \b knows only Latin
@@ -198,13 +198,13 @@ const findTenses = (text: string): { tenses: Tense[]; rest: string } => {
 };
 
 const WRITING =
-  /phrases?|sentences?|\bsätze\b|\bsatz\b|frases?|frasi|écri|rédig|\bwrite\b|schreib|escrib|escrev|scriv|напис|сочин|предложени|décri|describe|beschreib|descriv|descrev|опиши|tradu|translat|übersetz|перев(?:ест|ед|од)/iu;
+  /phrases?|sentences?|(?<!\p{L})(?:sätze|satz|write)(?!\p{L})|frases?|frasi|écri|rédig|schreib|escrib|escrev|scriv|напис|сочин|предложени|décri|describe|beschreib|descriv|descrev|опиши|tradu|translat|übersetz|перев(?:ест|ед|од)/iu;
 const WORDS =
-  /\b(?:mots|words|wörter|vokabeln|palabras|palavras|parole|vocaboli)\b|vocabula|vokabular|лексик|слова/iu;
+  /(?<!\p{L})(?:mots|words|wörter|vokabeln|palabras|palavras|parole|vocaboli)(?!\p{L})|vocabula|vokabular|лексик|слова/iu;
 const WORDS_FIRST = new RegExp(`^\\s*(?:${WORDS.source})`, 'iu');
 // An explicit writing or translation instruction can name verbs without asking for conjugation.
 const WRITING_FIRST =
-  /^\s*(?:(?:\d+\s+)?(?:phrases?|sentences?|\bsätze\b|\bsatz\b|frases?|frasi|предложени\S*)|écri\S*|rédig\S*|write|schreib\S*|escrib\S*|escrev\S*|scriv\S*|напис\S*|сочин\S*|décri\S*|describe\S*|beschreib\S*|descriv\S*|descrev\S*|опиши\S*)(?!\p{L})/iu;
+  /^\s*(?:(?:\d+\s+)?(?:phrases?|sentences?|sätze|satz|frases?|frasi|предложени\S*)|écri\S*|rédig\S*|write|schreib\S*|escrib\S*|escrev\S*|scriv\S*|напис\S*|сочин\S*|décri\S*|describe\S*|beschreib\S*|descriv\S*|descrev\S*|опиши\S*)(?!\p{L})/iu;
 const TRANSLATION_FIRST =
   /^\s*(?:tradu(?:ire|is|isez|ction|cir|ce|zca|cci[oó]n|zir|za|[çc][ãa]o|rre|ci|cete|zione)|translate|translation|(?:ü|ue)bersetz(?:en|e|t|ung)|перев(?:ести|еди(?:те)?|од))(?!\p{L})/iu;
 const VOCABULARY_TO_TRANSLATE = new RegExp(

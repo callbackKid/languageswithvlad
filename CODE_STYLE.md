@@ -51,6 +51,7 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 - Reuse existing helpers. `yarn check:duplicates` rejects identical blocks of at least 150 consecutive tokens in `src/` and `api/`, ignoring formatting and comments 🤖.
 - No unused variables, parameters, imports, files, exports or dependencies 🤖 (ESLint + Knip). Delete dead code instead of commenting it out.
 - Numbers with a meaning are named constants with a comment: `const MAX_LESSON_LENGTH = 20_000`.
+- **Unicode-aware regexes for human text** 🤖: never use ASCII `\b`/`\B`, hardcoded non-ASCII letter ranges (`[А-Яа-яЁё]`, `[a-zà-ÿ]`), or diacritic ranges (`[\u0300-\u036f]`) in `src/` or `api/`. Use Unicode letter boundaries (`(?<!\p{L})…(?!\p{L})`) and property escapes (`\p{L}`, `\p{M}`, `\p{Script=…}`) with the `u` flag, and cover all supported study languages (`fr`, `en`, `de`, `es`, `pt`, `it`). Keep ASCII classes (`[a-z0-9_-]`, `\w`) only for technical formats (URLs, IDs, slugs, base64, markup tags).
 
 ## Imports 🤖
 
@@ -162,7 +163,7 @@ ESLint (`build-tools/statementPadding.mjs`) also enforces blank lines between Re
 ## Lesson correctness and release safeguards
 
 - Resolve teaching explanations and practice prompts with the effective translation language. Use the same language for requests, cached explanations and their HTML `lang`. Keep navigation and action labels in the interface language.
-- Separate whole-phrase speech alternatives from inline grammatical variants. Preserve the subject and predicate of the selected reading.
+- Separate whole-phrase speech alternatives from inline grammatical variants. Preserve the subject and predicate of the selected reading across all supported study languages using Unicode letter boundaries.
 - Wait for a positive capability check for the current document before starting automatic paid work. Keep local reading available while waiting and on failure.
 - Estimate proficiency only for assessed levels. Recommend a lower test when its prerequisites are unknown. Parse homework labels and tense aliases consistently when detecting and extracting tasks.
 - Match choices exactly first, then normalize case, whitespace and apostrophes with `normalizeWordText`. Grade against the actual displayed option.

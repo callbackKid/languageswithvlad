@@ -719,16 +719,18 @@ export const stopSpeaking = () => {
   }
 };
 
+// Subject pronouns that share a verb form across the supported study languages.
+const SUBJECT_PRONOUN =
+  '(?:il|elle|ils|elles|on|er|sie|es|lui|lei|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes|ele|ela|você|eles|elas|vocês|he|she|it)';
+const SUBJECT_LIST = new RegExp(
+  `(?<!\\p{L})(${SUBJECT_PRONOUN})(?:\\s*\\/\\s*${SUBJECT_PRONOUN}(?!\\p{L}))+`,
+  'giu'
+);
+
 // "il/elle/on se lève" → "il se lève", "allé(e)s" → "allés": read one natural form, not the notation.
 export const forSpeech = (text: string): string => {
   // Spaced slashes separate phrases. Keep shared predicates on subject lists.
-  const alternatives =
-    text
-      .replace(
-        /\b(il|elle|ils|elles|er|sie|es|lui|lei|ele|ela|on)(?:\s*\/\s*(?:il|elle|ils|elles|er|sie|es|lui|lei|ele|ela|on)\b)+/giu,
-        '$1'
-      )
-      .split(/\s+\/\s+/u)[0] ?? '';
+  const alternatives = text.replace(SUBJECT_LIST, '$1').split(/\s+\/\s+/u)[0] ?? '';
 
   return alternatives
     .replace(/(\p{L}+)(?:\/\p{L}+)+/gu, '$1')

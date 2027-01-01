@@ -1,11 +1,8 @@
 import { type Tense } from '@/shared/config';
+import { triggersFrenchElision } from '@/shared/lib/french';
 
 import { type Form } from '../model/types';
 
-const VOWEL = /^[aeiouyàâäéèêëîïôöûùüœæh]/i;
-// verbs whose h is aspirated keep a full "ne": je ne hais pas, je ne hoche pas
-const ASPIRATED_H =
-  /^(ha[iï]|hurl|hach|hauss|heurt|hiss|hant|harc[eè]l|hât|hu[eé]|hoch|hasard|hériss|hal[eè]t|happ|harang|harass|harnach|h[eéè]l|henni|hoqu[eè]t|handicap|hum(?!il|an|id))/i;
 // object and reflexive pronouns stand between ne and the verb: ne me lève pas, n'y vais pas
 const PRONOUNS = /^(?:(?:me|te|se|nous|vous|le|la|les|lui|leur|y|en)\s+|[lmts]['’]\s*)*/i;
 // lève-toi → ne te lève pas, va-t'en → ne t'en va pas
@@ -59,9 +56,9 @@ export const negate = (form: Form, tense: Tense): Form => {
       text = [...pronouns, verb]
         .join(' ')
         .replace(
-          /\b(me|te|le|la) (?=[aeiouyàâäéèêëîïôöûùüœæh])/gi,
+          /(?<!\p{L})(me|te|le|la) (?=\p{L})/giu,
           (part, _pronoun: string, index: number, phrase: string) =>
-            ASPIRATED_H.test(phrase.slice(index + part.length)) ? part : part[0] + "'"
+            triggersFrenchElision(phrase.slice(index + part.length)) ? part[0] + "'" : part
         );
     }
   }
@@ -70,7 +67,7 @@ export const negate = (form: Form, tense: Tense): Form => {
   // pas follows the conjugated word: the verb itself or the auxiliary
   const [verb, ...rest] = text.slice(pronouns.length).trim().split(/\s+/);
   const following = pronouns || verb || '';
-  const ne = VOWEL.test(following) && !ASPIRATED_H.test(following) ? "n'" : 'ne ';
+  const ne = triggersFrenchElision(following) ? "n'" : 'ne ';
 
   return {
     p: form.p.replace(/^j['’]$/i, 'je'),

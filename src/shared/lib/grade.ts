@@ -5,7 +5,7 @@ export type Grade = 'ok' | 'accent' | 'bad' | 'empty';
 const strip = (text: string) =>
   text
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\p{M}/gu, '')
     .replace(/œ/g, 'oe')
     .replace(/æ/g, 'ae')
     .replace(/ß/g, 'ss');

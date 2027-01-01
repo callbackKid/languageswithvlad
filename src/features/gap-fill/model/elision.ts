@@ -7,7 +7,7 @@ import { type GapItem } from './types';
 const ELIDABLE_BEFORE =
   /(^|[\s(«"'])(je|me|te|se|ne|le|la|de|que|jusque|lorsque|puisque|quoique)$/i;
 const SI_BEFORE = /(^|[\s(«"'])(si)$/i;
-const IL_ONSET = /^ils?\b/i;
+const IL_ONSET = /^ils?(?!\p{L})/iu;
 
 const TRAILING_APOSTROPHE = /['’]$/;
 const ATTACHED_AFTER = /^[.,)\]…]/;

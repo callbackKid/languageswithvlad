@@ -32,6 +32,9 @@ search '([^A-Za-z0-9_.#-]|^)[0-9]{3,}([^0-9a-zA-Z%_]|$)' | grep -vE "$TEXT_FILES
   grep -vE 'const [A-Z][A-Z0-9_]* =|[0-9]{4}-[0-9]{2}|\b(19|20)[0-9]{2}\b|status\(|Error\(|status ===|=== [1-5][0-9]{2}\b|>= 500|\* 100\b|60000|86400000|\* 1000\b|/ 1000\b|charCodeAt|\\u|0x|5381' |
   grep -E 'setTimeout|setInterval|slice\(|maxLength|text\(|maxTokens|shrinkImage|width|height|[<>]=? [0-9]{3}'
 
+section 'Multi-language regexes: ASCII \b/\B or hardcoded non-ASCII letter/diacritic ranges'
+search '\\[bB]|\\u0300|036[fF]|\[А-Я|\[а-я|\[a-zà|\[A-ZÀ' | grep -vE "$TEXT_FILES" | not_comment
+
 section 'Imports: heavy libraries at the top of a file (fine only when that file is itself lazy-loaded)'
 search "^import [^t].* from '(pdf-lib|@zoom/meetingsdk|@excalidraw/excalidraw|@supabase/supabase-js)'"
 

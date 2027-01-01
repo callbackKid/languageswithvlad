@@ -105,10 +105,10 @@ export const splitLessons = (text: string): Lesson[] => {
   });
 };
 
-const CYRILLIC = /[А-Яа-яЁё]/;
+const CYRILLIC = /\p{Script=Cyrillic}/u;
 // Non-vocabulary lines that can contain a dash (homework, verb tasks, schedule lines, book blocks).
 const NON_VOCABULARY_LINE =
-  /^(?:📖|(?:devoirs?|homework|hausaufgaben?|deberes|tareas?|trabalhos? de casa|tpc|compiti|verbes?|verbs?|verben|verbos?|verbi|le cours prochain|next lesson|n(?:ä|ae)chste stunde|pr[óo]xim[ao]\s+(?:clase|aula)|prossim[ao]\s+lezione)\b)/iu;
+  /^(?:📖|(?:devoirs?|homework|hausaufgaben?|deberes|tareas?|trabalhos? de casa|tpc|compiti|verbes?|verbs?|verben|verbos?|verbi|le cours prochain|next lesson|n(?:ä|ae)chste stunde|pr[óo]xim[ao]\s+(?:clase|aula)|prossim[ao]\s+lezione)(?!\p{L}))/iu;
 
 // Fallback when Claude is unavailable: "mot - перевод" lines.
 // a line that starts with an emoji, or with spaces: still part of a report (src/features/send-to-teacher/model/report.ts)
@@ -237,7 +237,8 @@ export const localParse = (body: string, language: Language = 'fr'): Analysis =>
       fr = left;
       ru = right;
     } else {
-      const [, french = '', russian = ''] = line.match(/^([^А-Яа-яЁё]+?)\s+([А-Яа-яЁё].*)$/) ?? [];
+      const [, french = '', russian = ''] =
+        line.match(/^([^\p{Script=Cyrillic}]+?)\s+(\p{Script=Cyrillic}.*)$/u) ?? [];
       fr = french;
       ru = russian;
     }
