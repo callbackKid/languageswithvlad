@@ -1,9 +1,7 @@
 import { ArrowLeft, BookOpen, Headphones, Mic, PenLine } from 'lucide-react';
 import { type FC, useState } from 'react';
 
-import { FLEA_MARKET_PATH } from '@/shared/config';
 import { useTranslation } from '@/shared/i18n';
-import { followLink, hrefFor } from '@/shared/lib/router';
 import { Button, Note } from '@/shared/ui/controls';
 
 import { b1PreparationText } from '../i18n/b1Preparation';
@@ -93,14 +91,6 @@ const B1Preparation: FC = () => {
               rel="noopener noreferrer"
             >
               {t('sample')}
-            </a>
-            <h3>{t('supplement')}</h3>
-            <a
-              lang="fr"
-              href={hrefFor(FLEA_MARKET_PATH)}
-              onClick={(event) => followLink(event, FLEA_MARKET_PATH)}
-            >
-              Aller au marché aux puces (B1–B2)
             </a>
           </section>
         </>

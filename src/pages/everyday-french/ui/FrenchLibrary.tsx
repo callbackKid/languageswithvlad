@@ -30,7 +30,7 @@ const categories = [
   },
   {
     id: 'living',
-    topics: ['pharmacy', 'delivery', 'groceries', 'clothes-shopping'],
+    topics: ['pharmacy', 'delivery', 'groceries', 'clothes-shopping', 'flea-market'],
     cefr: 'A1–B1',
     goal: 'Faire des achats et résoudre des situations de la vie courante.',
   },
@@ -42,9 +42,9 @@ const categories = [
   },
   {
     id: 'culture',
-    topics: ['museum-cinema', 'dating'],
+    topics: ['museum-cinema', 'dating', 'compliments'],
     cefr: 'A1–B1',
-    goal: 'Organiser une sortie, découvrir des activités culturelles et faire des rencontres.',
+    goal: 'Organiser une sortie, découvrir des activités culturelles, faire des rencontres et échanger des compliments.',
   },
 ] as const;
 

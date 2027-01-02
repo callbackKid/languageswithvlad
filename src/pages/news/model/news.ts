@@ -30,6 +30,19 @@ export const NEWS: NewsDay[] = [
         kind: 'better',
         languages: ['fr'],
         text: {
+          en: 'The flea-market lesson is now A1–A2 in Services and shopping, with simpler dialogues and exercises. A new lesson on giving and receiving compliments is available in Leisure and meeting people.',
+          ru: 'Урок про блошиный рынок теперь доступен на уровне A1–A2 в разделе услуг и покупок, с упрощёнными диалогами и заданиями. В разделе досуга и знакомств появился урок о комплиментах и ответах на них.',
+          fr: 'Le thème du marché aux puces passe au niveau A1–A2 dans Services et achats, avec des dialogues et des exercices simplifiés. Un nouveau thème pour faire et recevoir des compliments est disponible dans Loisirs et rencontres.',
+          de: 'Das Flohmarkt-Thema ist jetzt auf A1–A2 unter Dienstleistungen und Einkaufen verfügbar, mit einfacheren Dialogen und Übungen. Unter Freizeit und Begegnungen gibt es eine neue Lektion über Komplimente.',
+          es: 'El tema del mercadillo pasa al nivel A1–A2 en Servicios y compras, con diálogos y ejercicios más sencillos. En Ocio y encuentros hay una nueva lección sobre dar y recibir cumplidos.',
+          pt: 'O tema da feira de velharias passa para o nível A1–A2 em Serviços e compras, com diálogos e exercícios mais simples. Em Lazer e encontros há uma nova lição sobre fazer e receber elogios.',
+          it: 'Il tema del mercatino delle pulci passa al livello A1–A2 in Servizi e acquisti, con dialoghi ed esercizi più semplici. In Tempo libero e incontri è disponibile una nuova lezione sui complimenti.',
+        },
+      },
+      {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
           en: 'The DELF B1 reading comparison exercise now shows four yes/no criteria side by side on wide screens, adapting to two columns on phones.',
           ru: 'В задании DELF B1 на сравнение объявлений четыре критерия Oui/Non теперь размещены в один ряд на широких экранах и в два столбца на телефонах.',
           fr: 'Dans l’exercice de comparaison du DELF B1, les quatre critères Oui/Non s’affichent désormais côte à côte sur grand écran et en deux colonnes sur téléphone.',

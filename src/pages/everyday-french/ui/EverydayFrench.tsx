@@ -5,7 +5,6 @@ import {
   B1_PREPARATION_PATH,
   ENGLISH_PATH,
   EVERYDAY_FRENCH_PATH,
-  FLEA_MARKET_PATH,
   isStudied,
   useSettings,
 } from '@/shared/config';
@@ -46,9 +45,7 @@ const EverydayFrench: FC = () => {
     requested && isStudied(requested.language ?? 'fr', settings) ? requested : undefined;
   const showEnglish = english && (!french || path.startsWith(ENGLISH_PATH));
   const isPreparation = french && path.replace(/\/$/u, '') === B1_PREPARATION_PATH;
-  const frenchIndex =
-    activeCard?.path === FLEA_MARKET_PATH ? B1_PREPARATION_PATH : EVERYDAY_FRENCH_PATH;
-  const indexPath = showEnglish ? ENGLISH_PATH : frenchIndex;
+  const indexPath = showEnglish ? ENGLISH_PATH : EVERYDAY_FRENCH_PATH;
   const cachedLesson = activeCard ? getCachedEverydayLesson(activeCard.path) : undefined;
 
   const [loaded, setLoaded] = useState<{ path: string; lesson: EverydayLesson } | null>(null);

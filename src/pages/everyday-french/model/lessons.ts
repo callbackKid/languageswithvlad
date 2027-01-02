@@ -2,6 +2,7 @@ import {
   AIRPORT_PATH,
   BORDER_CUSTOMS_PATH,
   CLOTHES_SHOPPING_PATH,
+  COMPLIMENTS_PATH,
   CUISINE_PATH,
   DATING_PATH,
   DELIVERY_PATH,
@@ -192,12 +193,21 @@ export const EVERYDAY_LESSON_CARDS: readonly (EverydayLessonCard & { wordCount: 
       'Choisir un repas, préparer des ingrédients, expliquer une recette et cuisiner ensemble.',
   },
   {
+    id: 'compliments',
+    wordCount: 18,
+    path: COMPLIMENTS_PATH,
+    eyebrow: 'Communication · A1–A2',
+    title: 'Faire et recevoir des compliments',
+    cardSummary:
+      'Complimenter une tenue, un travail, un repas ou un talent, et répondre naturellement.',
+  },
+  {
     id: 'flea-market',
     wordCount: 21,
     path: FLEA_MARKET_PATH,
-    eyebrow: 'Aux puces · B1–B2',
+    eyebrow: 'Aux puces · A1–A2',
     title: 'Aller au marché aux puces',
-    cardSummary: 'Des mots utiles et six dialogues, pour chiner, poser des questions et négocier.',
+    cardSummary: 'Chercher un objet, demander son prix et son état, négocier et payer.',
   },
 ];
 
@@ -248,6 +258,7 @@ const LOADERS: Record<string, () => Promise<EverydayLesson>> = {
   [RESTAURANT_PATH]: () => import('./restaurant').then((module) => module.RESTAURANT_LESSON),
   [PRIMEUR_PATH]: () => import('./primeur').then((module) => module.PRIMEUR_LESSON),
   [CUISINE_PATH]: () => import('./cuisine').then((module) => module.CUISINE_LESSON),
+  [COMPLIMENTS_PATH]: () => import('./compliments').then((module) => module.COMPLIMENTS_LESSON),
   [FLEA_MARKET_PATH]: () => import('./fleaMarket').then((module) => module.FLEA_MARKET_LESSON),
 };
 

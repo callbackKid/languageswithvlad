@@ -48,6 +48,7 @@ export const ORDER_A_DRINK_PATH = EVERYDAY_FRENCH_PATH + '/commander-une-boisson
 export const RESTAURANT_PATH = EVERYDAY_FRENCH_PATH + '/au-restaurant';
 export const PRIMEUR_PATH = EVERYDAY_FRENCH_PATH + '/chez-le-primeur';
 export const CUISINE_PATH = EVERYDAY_FRENCH_PATH + '/alimentation-et-cuisine';
+export const COMPLIMENTS_PATH = EVERYDAY_FRENCH_PATH + '/faire-et-recevoir-des-compliments';
 export const FLEA_MARKET_PATH = EVERYDAY_FRENCH_PATH + '/aller-au-marche-aux-puces';
 export const POLITENESS_PATH = EVERYDAY_FRENCH_PATH + '/saluer-et-etre-poli';
 export const MUSEUM_CINEMA_PATH = EVERYDAY_FRENCH_PATH + '/aller-au-musee-et-au-cinema';
@@ -73,6 +74,7 @@ const EVERYDAY_FRENCH_SUBSECTION_PATHS: readonly string[] = [
   PRIMEUR_PATH,
   CUISINE_PATH,
   FLEA_MARKET_PATH,
+  COMPLIMENTS_PATH,
   POLITENESS_PATH,
   MUSEUM_CINEMA_PATH,
   INTRODUCE_YOURSELF_PATH,
