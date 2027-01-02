@@ -6,6 +6,7 @@ export const exercises = defineMessages({
     // word list
     quiz: 'Quiz',
     dictation: 'Dictation',
+    noVoice: 'No voice available for the picked words',
     // Listen: the ticked words read aloud, each followed by its translation
     listen: 'Listen',
     listenPause: 'Pause after each word',
@@ -135,6 +136,7 @@ export const exercises = defineMessages({
   ru: {
     quiz: 'Тест',
     dictation: 'Диктант',
+    noVoice: 'Нет доступного голоса для выбранных слов',
     // Listen: the ticked words read aloud, each followed by its translation
     listen: 'Прослушивание',
     listenPause: 'Пауза после каждого слова',
@@ -265,6 +267,7 @@ export const exercises = defineMessages({
   fr: {
     quiz: 'Quiz',
     dictation: 'Dictée',
+    noVoice: 'Aucune voix disponible pour les mots choisis',
     // Listen: the ticked words read aloud, each followed by its translation
     listen: 'Écoute',
     listenPause: 'Pause après chaque mot',
@@ -384,6 +387,7 @@ export const exercises = defineMessages({
   de: {
     quiz: 'Quiz',
     dictation: 'Diktat',
+    noVoice: 'Keine Stimme für die ausgewählten Wörter verfügbar',
     // Listen: the ticked words read aloud, each followed by its translation
     listen: 'Anhören',
     listenPause: 'Pause nach jedem Wort',
@@ -503,6 +507,7 @@ export const exercises = defineMessages({
   es: {
     quiz: 'Test',
     dictation: 'Dictado',
+    noVoice: 'No hay ninguna voz disponible para las palabras elegidas',
     // Listen: the ticked words read aloud, each followed by its translation
     listen: 'Escuchar',
     listenPause: 'Pausa tras cada palabra',
@@ -622,6 +627,7 @@ export const exercises = defineMessages({
   pt: {
     quiz: 'Teste',
     dictation: 'Ditado',
+    noVoice: 'Não há nenhuma voz disponível para as palavras escolhidas',
     // Listen: the ticked words read aloud, each followed by its translation
     listen: 'Ouvir',
     listenPause: 'Pausa depois de cada palavra',
@@ -741,6 +747,7 @@ export const exercises = defineMessages({
   it: {
     quiz: 'Quiz',
     dictation: 'Dettato',
+    noVoice: 'Nessuna voce disponibile per le parole scelte',
     // Listen: the ticked words read aloud, each followed by its translation
     listen: 'Ascolto',
     listenPause: 'Pausa dopo ogni parola',

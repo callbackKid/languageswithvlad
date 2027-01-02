@@ -50,7 +50,7 @@ const Button: FC<ButtonProps> = ({
   'aria-selected': ariaSelected,
   'data-tooltip': tooltip,
 }) => {
-  return (
+  const button = (
     <button
       ref={ref}
       type={type === 'submit' ? 'submit' : 'button'}
@@ -72,11 +72,22 @@ const Button: FC<ButtonProps> = ({
       aria-label={ariaLabel}
       aria-pressed={ariaPressed}
       aria-selected={ariaSelected}
-      data-tooltip={tooltip}
+      data-tooltip={disabled ? undefined : tooltip}
     >
       {children}
     </button>
   );
+
+  // Disabled buttons suppress pointer events in browsers, so attach the tooltip to a hoverable wrapper.
+  if (disabled && tooltip) {
+    return (
+      <span className="btn-tooltip-wrap" data-tooltip={tooltip}>
+        {button}
+      </span>
+    );
+  }
+
+  return button;
 };
 
 export default Button;

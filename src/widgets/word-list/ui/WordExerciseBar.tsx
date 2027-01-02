@@ -72,13 +72,18 @@ const WordExerciseBar: FC<WordExerciseBarProps> = ({
         {t('translateSentence')}
       </Button>
       {canSpeak && (
-        <Button disabled={!dictationCount} onClick={() => onStart('dictation')}>
+        <Button
+          disabled={!dictationCount}
+          data-tooltip={!dictationCount && translatableCount > 0 ? t('noVoice') : undefined}
+          onClick={() => onStart('dictation')}
+        >
           {t('dictation')}
         </Button>
       )}
       {canSpeak && (
         <Button
           disabled={!listenCount}
+          data-tooltip={!listenCount && pickedCount > 0 ? t('noVoice') : undefined}
           onClick={() => {
             // on the tap itself, so an iPhone lets the read-through speak
             unlockSpeech();

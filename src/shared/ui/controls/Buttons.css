@@ -38,6 +38,13 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+.btn-tooltip-wrap {
+  display: inline-flex;
+  cursor: not-allowed;
+}
+.btn-tooltip-wrap > button[disabled] {
+  pointer-events: none;
+}
 .btn.big {
   padding: 11px 20px;
   font-size: 15px;
