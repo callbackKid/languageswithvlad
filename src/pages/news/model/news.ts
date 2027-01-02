@@ -54,6 +54,32 @@ export const NEWS: NewsDay[] = [
         kind: 'better',
         languages: ['fr'],
         text: {
+          en: 'The DELF B1 reading comparison exercise now shows four yes/no criteria side by side on wide screens, adapting to two columns on phones.',
+          ru: 'В задании DELF B1 на сравнение объявлений четыре критерия Oui/Non теперь размещены в один ряд на широких экранах и в два столбца на телефонах.',
+          fr: 'Dans l’exercice de comparaison du DELF B1, les quatre critères Oui/Non s’affichent désormais côte à côte sur grand écran et en deux colonnes sur téléphone.',
+          de: 'In der Vergleichsaufgabe des DELF B1 stehen vier Ja/Nein-Kriterien auf breiten Bildschirmen nebeneinander und auf dem Handy in zwei Spalten.',
+          es: 'En el ejercicio de comparación del DELF B1, los cuatro criterios Sí/No aparecen juntos en pantallas anchas y en dos columnas en móviles.',
+          pt: 'No exercício de comparação do DELF B1, os quatro critérios Sim/Não aparecem lado a lado em ecrãs largos e em duas colunas nos telemóveis.',
+          it: 'Nell’esercizio di confronto del DELF B1, i quattro criteri Sì/No sono disposti nella stessa riga sugli schermi grandi e in due colonne sui telefoni.',
+        },
+      },
+      {
+        kind: 'new',
+        languages: ['fr'],
+        text: {
+          en: 'The French roadmap has a dedicated food and dining category, including three new A1–A2 topics: Au restaurant, Chez le primeur and L’alimentation et la cuisine, with vocabulary, natural dialogues and communicative exercises.',
+          ru: 'На французской дорожной карте появился отдельный раздел еды и ресторанов с тремя новыми темами A1–A2: Au restaurant, Chez le primeur и L’alimentation et la cuisine. В них есть лексика, естественные диалоги и коммуникативные упражнения.',
+          fr: 'Le parcours de français comporte une catégorie alimentation et restauration avec trois nouveaux thèmes A1–A2 : Au restaurant, Chez le primeur et L’alimentation et la cuisine, avec du lexique, des dialogues naturels et des exercices communicatifs.',
+          de: 'Der Französischpfad hat eine eigene Kategorie Essen und Gastronomie mit drei neuen A1–A2-Themen: Au restaurant, Chez le primeur und L’alimentation et la cuisine, mit Wortschatz, natürlichen Dialogen und kommunikativen Übungen.',
+          es: 'El recorrido de francés incluye una categoría de alimentación y restauración con tres nuevos temas A1–A2: Au restaurant, Chez le primeur y L’alimentation et la cuisine, con vocabulario, diálogos naturales y ejercicios comunicativos.',
+          pt: 'O percurso de francês inclui uma categoria de alimentação e restauração com três novos temas A1–A2: Au restaurant, Chez le primeur e L’alimentation et la cuisine, com vocabulário, diálogos naturais e exercícios comunicativos.',
+          it: 'Il percorso di francese include una categoria cibo e ristorazione con tre nuovi temi A1–A2: Au restaurant, Chez le primeur e L’alimentation et la cuisine, con lessico, dialoghi naturali ed esercizi comunicativi.',
+        },
+      },
+      {
+        kind: 'better',
+        languages: ['fr'],
+        text: {
           en: 'French Vocabulary now uses the same winding roadmap as English. The DELF B1 tab includes original exam-format activities for all four skills, seekable listening recordings with questions visible from the start, scoring for comprehension and preparation for written and oral production.',
           ru: 'Французская лексика теперь оформлена той же дорожной картой, что и английская. Во вкладке DELF B1 есть оригинальные задания по формату экзамена для всех четырёх навыков, аудиозаписи с перемоткой и сразу видимыми вопросами, подсчёт баллов за понимание и подготовка к письменной и устной речи.',
           fr: 'Le vocabulaire français adopte le même parcours visuel que l’anglais. L’onglet DELF B1 propose des activités originales au format de l’examen pour les quatre compétences, des enregistrements avec navigation et questions visibles dès le départ, la notation de la compréhension et la préparation aux productions écrite et orale.',

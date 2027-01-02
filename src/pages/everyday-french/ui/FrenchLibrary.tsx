@@ -17,40 +17,34 @@ import styles from './EverydayFrench.module.css';
 // The order is for browsing, not a prerequisite chain: every topic remains accessible.
 const categories = [
   {
-    id: 'daily',
-    topics: ['introduce-yourself', 'weather'],
-    cefr: 'A0–A1',
-    goal: 'Parler de soi et de son quotidien.',
-  },
-  {
     id: 'social',
-    topics: ['politeness', 'small-talk', 'dating'],
-    cefr: 'A1–B1',
-    goal: 'Créer des liens et échanger avec naturel.',
-  },
-  {
-    id: 'shopping',
-    topics: ['drinks', 'groceries', 'clothes-shopping'],
-    cefr: 'A1–B1',
-    goal: 'Commander, choisir, acheter et payer.',
+    topics: ['introduce-yourself', 'politeness', 'small-talk'],
+    cefr: 'A0–B1',
+    goal: 'Se présenter, saluer et discuter avec naturel.',
   },
   {
     id: 'travel',
-    topics: ['taxi', 'transport', 'airport', 'border-customs'],
+    topics: ['weather', 'taxi', 'transport', 'airport', 'border-customs'],
     cefr: 'A1',
-    goal: 'Se déplacer et demander des renseignements.',
+    goal: 'Parler du temps, se déplacer et demander des renseignements.',
   },
   {
     id: 'living',
-    topics: ['pharmacy', 'delivery'],
-    cefr: 'A2–B1',
-    goal: 'Résoudre des situations de la vie courante.',
+    topics: ['pharmacy', 'delivery', 'groceries', 'clothes-shopping'],
+    cefr: 'A1–B1',
+    goal: 'Faire des achats et résoudre des situations de la vie courante.',
+  },
+  {
+    id: 'food',
+    topics: ['drinks', 'restaurant', 'primeur', 'cuisine'],
+    cefr: 'A1–A2',
+    goal: 'Commander à boire et à manger, choisir des fruits et légumes et préparer un repas.',
   },
   {
     id: 'culture',
-    topics: ['museum-cinema'],
-    cefr: 'A2–B1',
-    goal: 'Organiser une sortie et découvrir des activités culturelles.',
+    topics: ['museum-cinema', 'dating'],
+    cefr: 'A1–B1',
+    goal: 'Organiser une sortie, découvrir des activités culturelles et faire des rencontres.',
   },
 ] as const;
 
