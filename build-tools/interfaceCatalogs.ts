@@ -4,7 +4,8 @@ import { join, relative, resolve, sep } from 'node:path';
 import ts from 'typescript';
 import { type Plugin } from 'vite';
 
-const LANGUAGES = ['en', 'ru', 'fr', 'de', 'es', 'pt', 'it'] as const;
+import { type MessageDictionary, UI_LANGUAGES, entriesOf, readDictionary } from './messageAst';
+
 const VIRTUAL_MODULE = 'virtual:interface-catalogs';
 const RESOLVED_MODULE = '\0' + VIRTUAL_MODULE;
 // These routes already have their own bundles. Their catalogs should stay with them.
@@ -16,8 +17,7 @@ const DEFERRED_CATALOGS = new Set([
   'pages/everyday-french/i18n/everydayFrench.ts',
 ]);
 
-type Dictionary = Record<string, string | Record<string, string>>;
-type Catalog = Record<string, Dictionary>;
+type Catalog = Record<string, MessageDictionary>;
 
 const sourceFiles = (folder: string): string[] =>
   readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
@@ -30,48 +30,6 @@ const sourceFiles = (folder: string): string[] =>
     return entry.isFile() && entry.name.endsWith('.ts') ? [path] : [];
   });
 
-const propertyName = (property: ts.PropertyAssignment) => {
-  const { name } = property;
-
-  if (ts.isIdentifier(name) || ts.isStringLiteral(name)) {
-    return name.text;
-  }
-
-  throw new Error('Interface catalog keys must be literal names.');
-};
-
-const entriesOf = (object: ts.ObjectLiteralExpression) =>
-  object.properties.map((property) => {
-    if (!ts.isPropertyAssignment(property)) {
-      throw new Error('Interface catalogs must use explicit properties.');
-    }
-
-    return [propertyName(property), property.initializer] as const;
-  });
-
-const textOf = (node: ts.Expression) => {
-  if (ts.isStringLiteralLike(node)) {
-    return node.text;
-  }
-
-  throw new Error('Interface catalog text must be a string literal.');
-};
-
-const readDictionary = (node: ts.Expression): Dictionary => {
-  if (!ts.isObjectLiteralExpression(node)) {
-    throw new Error('Expected an interface dictionary.');
-  }
-
-  return Object.fromEntries(
-    entriesOf(node).map(([key, value]) => [
-      key,
-      ts.isObjectLiteralExpression(value)
-        ? Object.fromEntries(entriesOf(value).map(([form, text]) => [form, textOf(text)]))
-        : textOf(value),
-    ])
-  );
-};
-
 export const interfaceCatalogs = (): Plugin => {
   let catalogs: Map<string, Catalog>;
   let transforms: Map<string, string>;
@@ -81,7 +39,7 @@ export const interfaceCatalogs = (): Plugin => {
     name: 'interface-catalogs',
     enforce: 'pre',
     configResolved(config) {
-      catalogs = new Map(LANGUAGES.map((language) => [language, {}]));
+      catalogs = new Map(UI_LANGUAGES.map((language) => [language, {}]));
       transforms = new Map();
       assetReferences = new Map();
       const sourceRoot = resolve(config.root, 'src');

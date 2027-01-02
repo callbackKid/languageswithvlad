@@ -2,11 +2,12 @@ import { LATEST_NEWS_DATE } from '@/entities/news';
 import { type Language } from '@/shared/config';
 import { type UiLanguage } from '@/shared/i18n';
 
+import { type NewsKind } from './filter';
+
 /* What changed in the app, for the News page. Add an entry here with every change students
    will notice: the newest day goes first, and every text needs all seven interface languages. */
 
-export type NewsKind = 'new' | 'better' | 'fixed';
-export type NewsItem = {
+type NewsItem = {
   kind: NewsKind;
   text: Record<UiLanguage, string>;
   // "teacher": about the teacher's tools, so only the teacher sees it
@@ -15,32 +16,7 @@ export type NewsItem = {
   languages?: Language[];
 };
 
-export const NEWS_TABS = ['new', 'fixed'] as const;
-export type NewsTab = (typeof NEWS_TABS)[number];
-// Whose news the teacher reads; a student always gets the students' news.
-export const NEWS_AUDIENCES = ['all', 'student', 'teacher'] as const;
-export type NewsAudience = (typeof NEWS_AUDIENCES)[number];
-
-/** The days with the items one tab shows, newest first, without the days left empty: for one
-    language, the items about it and those about every language; for one audience, its items. */
-export const newsFor = (
-  days: NewsDay[],
-  { tab, language, audience }: { tab: NewsTab; language: Language | 'all'; audience: NewsAudience }
-): NewsDay[] => {
-  return days
-    .map((day) => ({
-      ...day,
-      items: day.items.filter(
-        (item) =>
-          (item.kind === 'fixed') === (tab === 'fixed') &&
-          (language === 'all' || !item.languages || item.languages.includes(language)) &&
-          (audience === 'all' || (item.audience === 'teacher') === (audience === 'teacher'))
-      ),
-    }))
-    .filter((day) => day.items.length);
-};
-
-export type NewsDay = {
+type NewsDay = {
   // YYYY-MM-DD
   date: string;
   items: NewsItem[];

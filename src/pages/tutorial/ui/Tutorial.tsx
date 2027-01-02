@@ -1,4 +1,4 @@
-import { CheckSquare, HardDrive, RefreshCw, Settings, Star, Volume2 } from 'lucide-react';
+import { HardDrive } from 'lucide-react';
 import { type FC, type ReactNode, useEffect } from 'react';
 
 import {
@@ -10,28 +10,19 @@ import {
   useSettings,
   useTeacher,
 } from '@/shared/config';
-import { app, exercises, pages, paper, useTranslation } from '@/shared/i18n';
+import { app, common, translatorFor, useTranslation } from '@/shared/i18n';
 import { followLink, hrefFor } from '@/shared/lib/router';
+import { Button, Note, Spinner } from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 
-import { tutorial } from '../i18n/tutorial';
+import { type TutorialKey } from '../i18n/tutorial';
+import { useTutorialMessages } from '../model/useTutorialMessages';
 import styles from './Tutorial.module.css';
+import TutorialMock, { MockButton } from './TutorialMock';
 
 /* A guide for someone opening the app for the first time: a quick start, a map of the sections,
    then one card per section with what it is for, how to use it, a small picture of the screen
    and a link that opens it. The drawings reuse the app's labels for the controls. */
-
-type TutorialKey = keyof (typeof tutorial)['en'];
-const isTutorialKey = (key: string): key is TutorialKey => Object.hasOwn(tutorial.en, key);
-
-type ButtonProps = {
-  children: ReactNode;
-  primary?: boolean;
-};
-
-const Button: FC<ButtonProps> = ({ children, primary }) => (
-  <span className={styles['mock-btn'] + (primary ? ' primary' : '')}>{children}</span>
-);
 
 type KeyProps = {
   children: ReactNode;
@@ -41,11 +32,11 @@ const Key: FC<KeyProps> = ({ children }) => <kbd className={styles.key}>{childre
 
 type OpenLinkProps = {
   section: Section;
+  label?: (sectionName: string) => string;
   children?: ReactNode;
 };
 
-const OpenLink: FC<OpenLinkProps> = ({ section, children }) => {
-  const { t } = useTranslation(tutorial);
+const OpenLink: FC<OpenLinkProps> = ({ section, label, children }) => {
   const sectionName = useTranslation(app).t(`section.${section}`);
   const settings = useSettings();
 
@@ -63,7 +54,7 @@ const OpenLink: FC<OpenLinkProps> = ({ section, children }) => {
       href={hrefFor(targetPath)}
       onClick={(event) => followLink(event, targetPath)}
     >
-      {children ?? t('open', { section: sectionName })} →
+      {children ?? label?.(sectionName) ?? sectionName} →
     </a>
   );
 };
@@ -71,8 +62,8 @@ const OpenLink: FC<OpenLinkProps> = ({ section, children }) => {
 const TAGS: Record<string, (chunk: ReactNode) => ReactNode> = {
   b: (chunk) => <b>{chunk}</b>,
   ex: (chunk) => <span className="example">{chunk}</span>,
-  btn: (chunk) => <Button>{chunk}</Button>,
-  pbtn: (chunk) => <Button primary>{chunk}</Button>,
+  btn: (chunk) => <MockButton>{chunk}</MockButton>,
+  pbtn: (chunk) => <MockButton primary>{chunk}</MockButton>,
   key: (chunk) => <Key>{chunk}</Key>,
   added: (chunk) => <span className="added">{chunk}</span>,
   lessons: (chunk) => <OpenLink section="lessons">{chunk}</OpenLink>,
@@ -83,151 +74,48 @@ const TAGS: Record<string, (chunk: ReactNode) => ReactNode> = {
 const QUICK_START = [1, 2, 3, 4] as const;
 const range = (count: number) => Array.from({ length: count }, (_value, index) => index + 1);
 
-type MockBodyProps = {
-  id: string;
-};
-
-const MockBody: FC<MockBodyProps> = ({ id }) => {
-  const { t: appText, rich: appRich } = useTranslation(app);
-  const exercise = useTranslation(exercises).t;
-  const page = useTranslation(pages).t;
-  const lessonText = useTranslation(paper).t;
-
-  switch (id) {
-    case 'header':
-      return (
-        <div className={styles['mock-row']}>
-          <span className={styles['mock-text']}>
-            {appRich(
-              'nextLesson',
-              { b: (chunk) => <b>{chunk}</b> },
-              { when: `${appText('tomorrow')}, 18:00` }
-            )}
-          </span>
-          <Button primary>{appText('enterLesson')}</Button>
-          <Button>
-            <RefreshCw size={12} aria-hidden="true" />
-          </Button>
-          <Button>
-            <Settings size={12} aria-hidden="true" />
-          </Button>
-        </div>
-      );
-    case 'home':
-      return (
-        <div className={styles['mock-row']}>
-          <b>{page('streak', { count: 4 })}</b>
-          <span className={styles['mock-bar']}>
-            <span style={{ width: '60%' }} />
-          </span>
-          <span className={styles['mock-text']}>
-            {page('goalProgress', { count: 12, goal: 20 })}
-          </span>
-        </div>
-      );
-    case 'lessons':
-      return (
-        <>
-          <div className={styles['mock-tabs']}>
-            <span className="on">
-              {lessonText('words')} <i>24</i>
-            </span>
-            <span>
-              {lessonText('verbs')} <i>5</i>
-            </span>
-            <span>{lessonText('myNotes')}</span>
-            <span>{lessonText('original')}</span>
-          </div>
-          <div className={styles['mock-row']}>
-            <Button primary>{exercise('quiz')}</Button>
-            <Button>{exercise('flashcards')}</Button>
-            <Button>{exercise('matchTranslations')}</Button>
-            <Button>{exercise('dictation')}</Button>
-          </div>
-          <div className={styles['mock-word']}>
-            <CheckSquare size={13} className="tick" aria-hidden="true" />
-            <span className="fr">bonjour</span>
-            <span className="tr">[bɔ̃ʒuʁ]</span>
-            <span className="ru">привет</span>
-            <Volume2 size={13} aria-hidden="true" />
-            <Star size={13} aria-hidden="true" />
-          </div>
-          <div className={styles['mock-word']}>
-            <CheckSquare size={13} className="tick" aria-hidden="true" />
-            <span className="fr">la boulangerie</span>
-            <span className="ru">
-              пекарня <span className="added">✱</span>
-            </span>
-            <Volume2 size={13} aria-hidden="true" />
-            <Star size={13} fill="currentColor" aria-hidden="true" />
-          </div>
-        </>
-      );
-    case 'verbs':
-      return (
-        <>
-          <div className={styles['mock-row']}>
-            <span className={`${styles['mock-pill']} on`}>présent</span>
-            <span className={styles['mock-pill']}>passé composé</span>
-            <span className={styles['mock-pill']}>imparfait</span>
-            <span className={styles['mock-pill']}>futur simple</span>
-          </div>
-          <div className={styles['mock-table']}>
-            <span>je</span>
-            <span className="fr">
-              me réveille <Volume2 size={13} aria-hidden="true" />
-            </span>
-            <span>tu</span>
-            <span className="fr">
-              te réveilles <Volume2 size={13} aria-hidden="true" />
-            </span>
-            <span>nous</span>
-            <span className="fr">
-              nous réveillons <Volume2 size={13} aria-hidden="true" />
-            </span>
-          </div>
-        </>
-      );
-    case 'all-lessons':
-      return (
-        <div className={styles['mock-row']}>
-          <span className={`${styles['mock-pill']} on`}>{page('all')}</span>
-          <span className={styles['mock-pill']}>Leçon 5</span>
-          <span className={styles['mock-pill']}>Leçon 6</span>
-          <span className={styles['mock-pill']}>Leçon 7</span>
-        </div>
-      );
-    case 'photo':
-      return (
-        <div className={styles['mock-photo']}>
-          <span className="head">{lessonText('colUnderlined')}</span>
-          <span className="head">{lessonText('colTranslation')}</span>
-          <span className="head">{lessonText('colForm')}</span>
-          <span className="fr">avait raison</span>
-          <span>был прав</span>
-          <span>
-            <i>avoir raison</i> · imparfait
-          </span>
-          <span className="fr">assommé</span>
-          <span>оглушённый</span>
-          <span>
-            <i>assommer</i> · participe passé
-          </span>
-        </div>
-      );
-    default:
-      return null;
-  }
-};
-
 const Tutorial: FC = () => {
-  const { t, rich } = useTranslation(tutorial);
-
-  const text = (key: string) => (isTutorialKey(key) ? rich(key, TAGS) : null);
-  const mockLabel = (key: string) => (isTutorialKey(key) ? t(key) : '');
-
+  const { t: sectionNames, language: uiLanguage } = useTranslation(app);
+  const commonText = useTranslation(common);
+  const { data: messages, failed, retry } = useTutorialMessages(uiLanguage);
   const { isTeacher } = useTeacher();
   const settings = useSettings();
+
+  // opened from a page's "?" (/tutorial#guide-verbs): go straight to that card once loaded
+  useEffect(() => {
+    if (!messages) {
+      return;
+    }
+
+    const part = window.location.hash.slice(1);
+
+    if (part) {
+      document.getElementById(part)?.scrollIntoView();
+    }
+  }, [messages]);
+
+  if (!messages) {
+    return (
+      <>
+        <PageHead title={sectionNames('section.tutorial')} />
+        {failed ? (
+          <Note tone="err" role="alert">
+            <p>{commonText.t('somethingWrong')}</p>
+            <Button onClick={retry}>{commonText.t('tryAgain')}</Button>
+          </Note>
+        ) : (
+          <p className="hint" role="status">
+            <Spinner /> {sectionNames('section.tutorial')}…
+          </p>
+        )}
+      </>
+    );
+  }
+
+  const { t, rich } = translatorFor(messages, uiLanguage);
+  const isTutorialKey = (key: string): key is TutorialKey => Object.hasOwn(messages, key);
+  const text = (key: string) => (isTutorialKey(key) ? rich(key, TAGS) : null);
+  const mockLabel = (key: string) => (isTutorialKey(key) ? t(key) : '');
 
   const isStudyingFrench = isStudied('fr', settings);
 
@@ -239,15 +127,6 @@ const Tutorial: FC = () => {
       isStudyingFrench ||
       (guide.id === 'everyday-french' && isStudied('en', settings))
   );
-
-  // opened from a page's "?" (/tutorial#guide-verbs): go straight to that card
-  useEffect(() => {
-    const part = window.location.hash.slice(1);
-
-    if (part) {
-      document.getElementById(part)?.scrollIntoView();
-    }
-  }, []);
 
   return (
     <>
@@ -290,7 +169,12 @@ const Tutorial: FC = () => {
               </span>{' '}
               {t(`${guide.id}.title`)}
             </h2>
-            {guide.section && <OpenLink section={guide.section} />}
+            {guide.section && (
+              <OpenLink
+                section={guide.section}
+                label={(sectionName) => t('open', { section: sectionName })}
+              />
+            )}
           </header>
           <p>{rich(`${guide.id}.intro`, TAGS)}</p>
           <div className={styles['guide-body'] + (guide.mock ? ` ${styles['with-mock']}` : '')}>
@@ -320,7 +204,7 @@ const Tutorial: FC = () => {
                 aria-label={t('pictureOf', { label: mockLabel(`${guide.id}.mock`) })}
               >
                 <div className={styles['mock-body']} aria-hidden="true">
-                  <MockBody id={guide.id} />
+                  <TutorialMock id={guide.id} />
                 </div>
                 <figcaption>{mockLabel(`${guide.id}.mock`)}</figcaption>
               </figure>

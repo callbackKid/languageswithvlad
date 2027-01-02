@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+import { deferredLocaleChunks } from './build-tools/deferredLocaleChunks';
 import { excalidrawLifecycle } from './build-tools/excalidrawLifecycle';
 import { interfaceCatalogs } from './build-tools/interfaceCatalogs';
 import { publicPages } from './build-tools/publicPages';
@@ -11,7 +12,14 @@ import { zoomRuntime } from './build-tools/zoomRuntime';
 const EXCALIDRAW_PRODUCTION_PATH = '/node_modules/@excalidraw/excalidraw/dist/prod/';
 
 export default defineConfig({
-  plugins: [interfaceCatalogs(), zoomRuntime(), excalidrawLifecycle(), react(), publicPages()],
+  plugins: [
+    interfaceCatalogs(),
+    deferredLocaleChunks(),
+    zoomRuntime(),
+    excalidrawLifecycle(),
+    react(),
+    publicPages(),
+  ],
   build: {
     rollupOptions: {
       output: {

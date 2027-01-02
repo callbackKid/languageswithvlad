@@ -205,6 +205,25 @@ export type Translator<Keys extends string> = {
 // One translator per dictionary and language, so t and rich keep their identity between
 // renders and are safe in dependency lists.
 const translators = new WeakMap<object, Partial<Record<UiLanguage, Translator<string>>>>();
+const singleTranslators = new WeakMap<object, Partial<Record<UiLanguage, Translator<string>>>>();
+
+const createTranslator = <Keys extends string>(
+  lookup: (key: string) => Message | undefined,
+  language: UiLanguage
+): Translator<Keys> => {
+  const text = (key: string, params?: Params) => pickForm(lookup(key), language, params);
+
+  return {
+    t: (key, params) => fill(text(key, params), params),
+    rich: (key, tags = {}, values = {}) => {
+      const count = values.count;
+
+      return richText(text(key, typeof count === 'number' ? { count } : undefined), tags, values);
+    },
+    language,
+    locale: LOCALES[language],
+  };
+};
 
 // One area's texts in a language, for code outside React; components use useTranslation.
 export const translator = <Keys extends string>(
@@ -225,18 +244,35 @@ export const translator = <Keys extends string>(
   }
 
   const dictionaries: Messages<string> = messages;
-  const text = (key: string, params?: Params) =>
-    pickForm(dictionaries[language]?.[key] ?? dictionaries.en?.[key], language, params);
-  const created: Translator<string> = {
-    t: (key, params) => fill(text(key, params), params),
-    rich: (key, tags = {}, values = {}) => {
-      const count = values.count;
+  const created = createTranslator(
+    (key) => dictionaries[language]?.[key] ?? dictionaries.en?.[key],
+    language
+  );
+  byLanguage[language] = created;
 
-      return richText(text(key, typeof count === 'number' ? { count } : undefined), tags, values);
-    },
-    language,
-    locale: LOCALES[language],
-  };
+  return created;
+};
+
+// A translator for a single-language dictionary loaded lazily for one route.
+export const translatorFor = <Keys extends string>(
+  dictionary: Record<Keys, Message>,
+  language: UiLanguage
+): Translator<Keys> => {
+  let byLanguage = singleTranslators.get(dictionary);
+
+  if (!byLanguage) {
+    byLanguage = {};
+    singleTranslators.set(dictionary, byLanguage);
+  }
+
+  const cached = byLanguage[language];
+
+  if (cached) {
+    return cached;
+  }
+
+  const messages: Record<string, Message> = dictionary;
+  const created = createTranslator((key) => messages[key], language);
   byLanguage[language] = created;
 
   return created;

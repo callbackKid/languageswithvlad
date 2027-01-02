@@ -2193,3 +2193,5 @@ export const tutorial = defineMessages({
       'Le funzioni nuove e migliorate sono in <b>Cosa c’è di nuovo</b>, le correzioni in <b>Correzioni di bug</b>. Se studi più lingue, scegline una in <b>Lingua</b>: vedi le sue novità e quelle per tutte le lingue.',
   },
 });
+
+export type TutorialKey = keyof (typeof tutorial)['en'];

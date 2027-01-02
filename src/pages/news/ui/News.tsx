@@ -2,20 +2,30 @@ import { type FC, useEffect, useState } from 'react';
 
 import { markNewsSeen } from '@/entities/news';
 import { type Language, useSettings, useTeacher } from '@/shared/config';
-import { app, learning, useTranslation } from '@/shared/i18n';
+import { app, common, learning, useTranslation } from '@/shared/i18n';
 import { isOneOf } from '@/shared/lib/util';
-import { Button, Segmented, Select, Tab, TabList, TabPanel, Tabs } from '@/shared/ui/controls';
+import {
+  Button,
+  Note,
+  Segmented,
+  Select,
+  Spinner,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+} from '@/shared/ui/controls';
 import PageHead from '@/shared/ui/PageHead';
 
 import { newsText } from '../i18n/news';
 import {
   type NewsAudience,
   type NewsTab,
-  NEWS,
   NEWS_AUDIENCES,
   NEWS_TABS,
   newsFor,
-} from '../model/news';
+} from '../model/filter';
+import { useNewsDays } from '../model/useNewsDays';
 import styles from './News.module.css';
 
 type NewsProps = {
@@ -25,7 +35,9 @@ type NewsProps = {
 const News: FC<NewsProps> = ({ onSeen }) => {
   const { t, language: uiLanguage, locale } = useTranslation(newsText);
   const sectionNames = useTranslation(app);
+  const commonText = useTranslation(common);
   const names = useTranslation(learning);
+  const { data: newsDays, failed, retry } = useNewsDays(uiLanguage);
   const { isTeacher } = useTeacher();
   const { studying } = useSettings();
   const [tab, setTab] = useState<NewsTab>('new');
@@ -34,10 +46,31 @@ const News: FC<NewsProps> = ({ onSeen }) => {
     studying.length === 1 ? (studying[0] ?? 'all') : 'all'
   );
   const [chosenAudience, setAudience] = useState<NewsAudience>('all');
+
   useEffect(() => {
     markNewsSeen();
     onSeen();
   }, [onSeen]);
+
+  if (!newsDays) {
+    return (
+      <>
+        <PageHead guide="news" title={sectionNames.t('section.news')}>
+          {t('intro')}
+        </PageHead>
+        {failed ? (
+          <Note tone="err" role="alert">
+            <p>{commonText.t('somethingWrong')}</p>
+            <Button onClick={retry}>{commonText.t('tryAgain')}</Button>
+          </Note>
+        ) : (
+          <p className="hint" role="status">
+            <Spinner /> {sectionNames.t('section.news')}…
+          </p>
+        )}
+      </>
+    );
+  }
 
   // a language dropped in Settings is no longer offered
   const shownLanguage: Language | 'all' =
@@ -45,9 +78,9 @@ const News: FC<NewsProps> = ({ onSeen }) => {
   // the teacher's tools are news only for the teacher
   const audience: NewsAudience = isTeacher ? chosenAudience : 'student';
   const choice = { language: shownLanguage, audience };
-  const days = newsFor(NEWS, { ...choice, tab });
+  const days = newsFor(newsDays, { ...choice, tab });
   const countOf = (shown: NewsTab) =>
-    newsFor(NEWS, { ...choice, tab: shown }).reduce((sum, day) => sum + day.items.length, 0);
+    newsFor(newsDays, { ...choice, tab: shown }).reduce((sum, day) => sum + day.items.length, 0);
 
   const dateFormat = new Intl.DateTimeFormat(locale, {
     day: 'numeric',
@@ -128,7 +161,7 @@ const News: FC<NewsProps> = ({ onSeen }) => {
                       </h2>
                       <ul>
                         {day.items.map((item) => (
-                          <li key={item.text.en} className={styles['news-item']}>
+                          <li key={`${day.date}:${item.id}`} className={styles['news-item']}>
                             {/* on the fixes tab every item is a fix: the label would say nothing */}
                             {tab === 'new' && (
                               <span className={`${styles['news-kind']} ${styles[item.kind]}`}>
@@ -136,7 +169,7 @@ const News: FC<NewsProps> = ({ onSeen }) => {
                               </span>
                             )}
                             <span>
-                              {item.text[uiLanguage]}
+                              {item.text}
                               {item.languages && shownLanguage === 'all' && (
                                 <span className={styles['news-languages']}>
                                   {item.languages

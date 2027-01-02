@@ -9,3 +9,4 @@ export * from './messages/pages';
 export * from './messages/paper';
 export * from './messages/talk';
 export * from './messages/wordActions';
+export * from './useLocalizedResource';
