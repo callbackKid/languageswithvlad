@@ -43,14 +43,14 @@ const handler = async (request: VercelRequest, response: VercelResponse) => {
       needsCode: !!process.env.APP_ACCESS_CODE,
       // whether a teacher code is set up, and whether this request carries the right one; this is
       // how the app checks a teacher code (the free plan's 12 functions leave no room for another)
-      teacherCode: !!process.env.APP_TEACHER_CODE,
+      teacherCode: authorized && !!process.env.APP_TEACHER_CODE,
       teacher,
-      ai: !!process.env.ANTHROPIC_API_KEY,
-      feedback: telegramConfigured(),
-      zoom: zoomConfigured(),
+      ai: authorized && !!process.env.ANTHROPIC_API_KEY,
+      feedback: authorized && telegramConfigured(),
+      zoom: authorized && zoomConfigured(),
       // the JaaS AppID when video calls on Jitsi can run inside the app (it is part of every call's address)
       jitsi: authorized ? jitsiAppId() : null,
-      speech: ttsConfigured(),
+      speech: authorized && ttsConfigured(),
       // where the lesson board is shared live (Supabase Realtime); the key is the project's
       // public one, made to be used in browsers
       board:
