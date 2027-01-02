@@ -2,6 +2,7 @@ import {
   AIRPORT_PATH,
   BORDER_CUSTOMS_PATH,
   CLOTHES_SHOPPING_PATH,
+  CUISINE_PATH,
   DATING_PATH,
   DELIVERY_PATH,
   FLEA_MARKET_PATH,
@@ -11,6 +12,8 @@ import {
   ORDER_A_DRINK_PATH,
   PHARMACY_PATH,
   POLITENESS_PATH,
+  PRIMEUR_PATH,
+  RESTAURANT_PATH,
   SMALL_TALK_PATH,
   TAXI_PATH,
   TRANSPORT_PATH,
@@ -162,6 +165,33 @@ export const EVERYDAY_LESSON_CARDS: readonly (EverydayLessonCard & { wordCount: 
     cardSummary: 'Des mots utiles et sept dialogues, de la commande à l’addition.',
   },
   {
+    id: 'restaurant',
+    wordCount: 18,
+    path: RESTAURANT_PATH,
+    eyebrow: 'Restaurant · A1–A2',
+    title: 'Au restaurant',
+    cardSummary:
+      'Réserver une table, choisir un plat, préciser ses préférences et demander l’addition.',
+  },
+  {
+    id: 'primeur',
+    wordCount: 18,
+    path: PRIMEUR_PATH,
+    eyebrow: 'Fruits et légumes · A1–A2',
+    title: 'Chez le primeur',
+    cardSummary:
+      'Choisir des fruits et légumes de saison, demander le prix au kilo et trouver les produits mûrs au bon moment.',
+  },
+  {
+    id: 'cuisine',
+    wordCount: 18,
+    path: CUISINE_PATH,
+    eyebrow: 'Cuisine · A1–A2',
+    title: 'L’alimentation et la cuisine',
+    cardSummary:
+      'Choisir un repas, préparer des ingrédients, expliquer une recette et cuisiner ensemble.',
+  },
+  {
     id: 'flea-market',
     wordCount: 21,
     path: FLEA_MARKET_PATH,
@@ -215,6 +245,9 @@ const LOADERS: Record<string, () => Promise<EverydayLesson>> = {
   [DELIVERY_PATH]: () => import('./delivery').then((module) => module.DELIVERY_LESSON),
   [PHARMACY_PATH]: () => import('./pharmacy').then((module) => module.PHARMACY_LESSON),
   [ORDER_A_DRINK_PATH]: () => import('./orderADrink').then((module) => module.ORDER_A_DRINK_LESSON),
+  [RESTAURANT_PATH]: () => import('./restaurant').then((module) => module.RESTAURANT_LESSON),
+  [PRIMEUR_PATH]: () => import('./primeur').then((module) => module.PRIMEUR_LESSON),
+  [CUISINE_PATH]: () => import('./cuisine').then((module) => module.CUISINE_LESSON),
   [FLEA_MARKET_PATH]: () => import('./fleaMarket').then((module) => module.FLEA_MARKET_LESSON),
 };
 

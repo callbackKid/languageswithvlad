@@ -122,21 +122,25 @@ const B1Comprehension: FC<B1ComprehensionProps> = ({ kind, onScore }) => {
                 {document.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </article>
             )}
-            {document.questions.map((question, questionIndex) => {
-              const key = answerKey(active, documentIndex, questionIndex);
+            <div className={!isListening && active === 0 ? styles['criteria-grid'] : styles.group}>
+              {document.questions.map((question, questionIndex) => {
+                const key = answerKey(active, documentIndex, questionIndex);
 
-              return (
-                <B1ObjectiveQuestion
-                  key={key}
-                  question={question}
-                  index={offset + questionIndex + 1}
-                  selected={answers[key]}
-                  checked={checked}
-                  compact={!isListening && active === 0}
-                  onSelect={(answer) => setAnswers((previous) => ({ ...previous, [key]: answer }))}
-                />
-              );
-            })}
+                return (
+                  <B1ObjectiveQuestion
+                    key={key}
+                    question={question}
+                    index={offset + questionIndex + 1}
+                    selected={answers[key]}
+                    checked={checked}
+                    compact={!isListening && active === 0}
+                    onSelect={(answer) =>
+                      setAnswers((previous) => ({ ...previous, [key]: answer }))
+                    }
+                  />
+                );
+              })}
+            </div>
           </section>
         );
       })}

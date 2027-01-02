@@ -24,10 +24,18 @@ const B1ObjectiveQuestion: FC<B1ObjectiveQuestionProps> = ({
 }) => {
   return (
     <fieldset className={compact ? styles['criterion-row'] : styles.question} lang="fr">
-      <legend>
+      <legend className={compact ? styles['criterion-legend'] : undefined}>
         {index}. {question.prompt}{' '}
         <span className={styles.points}>{question.points.toLocaleString('fr-FR')} pt(s)</span>
       </legend>
+      {compact && (
+        <div className={styles['criterion-title']} aria-hidden="true">
+          <strong>
+            {index}. {question.prompt}
+          </strong>
+          <span className={styles.points}>{question.points.toLocaleString('fr-FR')} pt(s)</span>
+        </div>
+      )}
       <div className={compact ? styles['criterion-options'] : styles.choices}>
         {question.options.map((option, position) => (
           <Button
