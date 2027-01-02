@@ -342,13 +342,13 @@ export default buildLesson(
           'La palla è nella scatola?'
         ),
         line(
-          'No, look under the table.',
-          'Нет, посмотри под столом.',
-          'Non, regarde sous la table.',
-          'Nein, schau unter den Tisch.',
-          'No, mira debajo de la mesa.',
-          'Não, olha debaixo da mesa.',
-          'No, guarda sotto il tavolo.'
+          'No, look under the chair.',
+          'Нет, посмотри под стулом.',
+          'Non, regarde sous la chaise.',
+          'Nein, schau unter den Stuhl.',
+          'No, mira debajo de la silla.',
+          'Não, olha debaixo da cadeira.',
+          'No, guarda sotto la sedia.'
         ),
         line(
           'Oh! It is under the chair.',

@@ -130,7 +130,7 @@ export default buildLesson(
           'Sei pronto?'
         ),
         line(
-          'No, I have no pen.',
+          'No, I don’t have a pen.',
           'Нет, у меня нет ручки.',
           'Non, je n’ai pas de stylo.',
           'Nein, ich habe keinen Stift.',
@@ -340,10 +340,10 @@ export default buildLesson(
       ),
     },
     {
-      prompt: 'Are you ready? (You have no pen.)',
-      options: ['Yes, he is.', 'No, I have no pen.', 'I am from Japan.'],
+      prompt: 'Are you ready to write? (You need a pen but don’t have one.)',
+      options: ['Yes, he is.', 'No, I don’t have a pen.', 'I am from Japan.'],
       answerIndex: 1,
-      completed: 'No, I have no pen.',
+      completed: 'No, I don’t have a pen.',
       explanation: line(
         'Give the reason you are not ready.',
         'Назовите причину, почему не готовы.',

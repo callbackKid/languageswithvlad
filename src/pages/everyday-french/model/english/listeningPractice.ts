@@ -10,7 +10,7 @@ type Question = readonly [
 
 type ListeningPlan = {
   questions: readonly Question[];
-  dictation: readonly [scene: string, turn: number];
+  dictation: readonly [scene: string, turn: number, acceptedTranscriptions?: readonly string[]];
 };
 
 const PLANS: Record<EnglishTopicId, ListeningPlan> = {
@@ -36,7 +36,7 @@ const PLANS: Record<EnglishTopicId, ListeningPlan> = {
         ['Brazil and Spain', 'Brazil and Japan', 'Japan and Canada'],
         1,
       ],
-      ['Meet my friend', 'Where is Sam from?', ['Canada', 'France', 'India'], 0],
+      ['A friend’s photo', 'Where is Sam from?', ['Canada', 'France', 'India'], 0],
     ],
     dictation: ['A guess', 1],
   },
@@ -55,7 +55,7 @@ const PLANS: Record<EnglishTopicId, ListeningPlan> = {
   possessives: {
     questions: [
       ['Bags and coats', 'Where is Sam’s coat?', ['At a desk', 'In the car', 'At home'], 1],
-      ['The bikes', 'Where are the first speaker’s bikes?', ['At home', 'In the car', 'Here'], 0],
+      ['The bikes', 'Where are the speakers’ bikes?', ['At home', 'In the car', 'Here'], 0],
     ],
     dictation: ['A family photo', 1],
   },
@@ -114,10 +114,10 @@ const PLANS: Record<EnglishTopicId, ListeningPlan> = {
   },
   presentSimple: {
     questions: [
-      ['Something to drink', 'What does Ana drink?', ['Coffee', 'Tea', 'Water'], 0],
+      ['Something to drink', 'Which drink will Ana get?', ['Coffee', 'Tea', 'Water'], 0],
       [
         'Dinner at home',
-        'Does Sam cook today?',
+        'Does Sam cook on Saturdays?',
         ['Yes, he does', 'They do not say', 'No, he doesn’t'],
         2,
       ],
@@ -126,10 +126,15 @@ const PLANS: Record<EnglishTopicId, ListeningPlan> = {
   },
   dailyRoutine: {
     questions: [
-      ['Before work', 'What time does the second speaker leave home?', ['7:00', '8:00', '6:30'], 1],
+      [
+        'Before work',
+        'What time does the speaker who has breakfast at half past seven leave home?',
+        ['7:00', '8:00', '6:30'],
+        1,
+      ],
       ['Lunch together', 'When do they agree to have lunch?', ['2:00', '1:00', '1:30'], 0],
     ],
-    dictation: ['Getting home', 2],
+    dictation: ['Getting home', 2, ['Can we have dinner at 8?']],
   },
   frequencyAdverbs: {
     questions: [
@@ -189,11 +194,15 @@ export const buildListeningPractice = (
     }
   }
 
-  const [scene, index] = plan.dictation;
+  const [scene, index, acceptedTranscriptions] = plan.dictation;
   const turn = dialogues.find((item) => item.title === scene)?.turns[index];
 
   if (turn) {
-    rounds.push({ kind: 'dictation', turn });
+    rounds.push({
+      kind: 'dictation',
+      turn,
+      ...(acceptedTranscriptions ? { acceptedTranscriptions } : {}),
+    });
   }
 
   return rounds;

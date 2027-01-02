@@ -271,7 +271,7 @@ export default buildRichLesson({
     },
     {
       word: 'have lunch',
-      example: 'We have lunch at half past ten.',
+      example: 'We have lunch at half past twelve.',
       meaning: line(
         'eat the midday meal',
         'обедать',
@@ -609,13 +609,13 @@ export default buildRichLesson({
           'Sembri stanco.'
         ),
         line(
-          'Yes, I go to bed at ten.',
-          'Да, я ложусь спать в десять.',
-          'Oui, je me couche à dix heures.',
-          'Ja, ich gehe um zehn ins Bett.',
-          'Sí, me acuesto a las diez.',
-          'Sim, deito-me às dez.',
-          'Sì, vado a letto alle dieci.'
+          'Yes, I go to bed at midnight.',
+          'Да, я ложусь спать в полночь.',
+          'Oui, je me couche à minuit.',
+          'Ja, ich gehe um Mitternacht ins Bett.',
+          'Sí, me acuesto a medianoche.',
+          'Sim, deito-me à meia-noite.',
+          'Sì, vado a letto a mezzanotte.'
         ),
         line(
           'And when do you get up?',
@@ -645,13 +645,13 @@ export default buildRichLesson({
           'Mi alzo alle otto.'
         ),
         line(
-          'Oh, that’s nice!',
-          'О, здорово!',
-          'Ah, c’est bien !',
-          'Oh, schön!',
-          '¡Ah, qué bien!',
-          'Ah, que bom!',
-          'Ah, che bello!'
+          'You’re lucky!',
+          'Везёт тебе!',
+          'Tu as de la chance !',
+          'Du hast Glück!',
+          '¡Qué suerte tienes!',
+          'Que sorte tens!',
+          'Che fortuna!'
         ),
       ],
     },
@@ -881,13 +881,13 @@ export default buildRichLesson({
       tokens: ['They', 'go', 'to', 'bed', 'at', 'ten.'],
       sentence: 'They go to bed at ten.',
       explanation: line(
-        'Go to bed never uses “the”.',
-        'В выражении go to bed артикль «the» не нужен.',
-        'L’expression go to bed ne prend pas d’article « the ».',
-        'Bei go to bed steht kein Artikel „the“.',
-        'La expresión go to bed no lleva «the».',
-        'A expressão go to bed não leva «the».',
-        'L’espressione go to bed non vuole «the».'
+        'Use go to bed without the when talking about going to sleep.',
+        'Когда речь о том, чтобы лечь спать, используйте go to bed без the.',
+        'Pour parler d’aller dormir, utilisez go to bed sans the.',
+        'Wenn es ums Schlafengehen geht, sagt man go to bed ohne the.',
+        'Para hablar de ir a dormir, usa go to bed sin the.',
+        'Para falar de ir dormir, use go to bed sem the.',
+        'Per parlare di andare a dormire, usa go to bed senza the.'
       ),
     },
     {

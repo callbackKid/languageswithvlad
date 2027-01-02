@@ -1,11 +1,12 @@
 import { shuffle } from '@/shared/lib/util';
 
-import type { EverydayDialogue, EverydayDialogueTurn } from './types';
+import type { EverydayDialogue, EverydayDialogueTurn, LessonText } from './types';
 
 export type OrderDialogueLine = EverydayDialogueTurn & { id: number };
 
 export type OrderDialogueRound = {
   title: string;
+  context?: LessonText;
   expected: readonly OrderDialogueLine[];
   shuffled: readonly OrderDialogueLine[];
 };
@@ -42,6 +43,7 @@ export const buildOrderDialogueRounds = (
 
       return {
         title: dialogue.title,
+        ...(dialogue.context ? { context: dialogue.context } : {}),
         expected,
         shuffled: shuffleDifferent(expected),
       };

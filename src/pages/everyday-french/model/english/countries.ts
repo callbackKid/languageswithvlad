@@ -194,15 +194,15 @@ export default buildLesson(
       ],
     },
     {
-      title: 'Meet my friend',
+      title: 'A friend’s photo',
       context: line(
-        'Ana introduces a friend.',
-        'Ана представляет друга.',
-        'Ana présente un ami.',
-        'Ana stellt einen Freund vor.',
-        'Ana presenta a un amigo.',
-        'A Ana apresenta um amigo.',
-        'Ana presenta un amico.'
+        'Ana shows a photo of a friend.',
+        'Ана показывает фото друга.',
+        'Ana montre une photo d’un ami.',
+        'Ana zeigt ein Foto von einem Freund.',
+        'Ana enseña una foto de un amigo.',
+        'A Ana mostra uma fotografia de um amigo.',
+        'Ana mostra la foto di un amico.'
       ),
       task: line(
         'Introduce a friend and say their country.',
@@ -216,22 +216,22 @@ export default buildLesson(
       distractors: ['am', 'are'],
       turns: [
         line(
-          'This is Sam.',
-          'Это Сэм.',
-          'Voici Sam.',
-          'Das ist Sam.',
-          'Este es Sam.',
-          'Este é o Sam.',
-          'Questo è Sam.'
+          'This is my friend Sam.',
+          'Это мой друг Сэм.',
+          'C’est mon ami Sam.',
+          'Das ist mein Freund Sam.',
+          'Es mi amigo Sam.',
+          'Este é o meu amigo Sam.',
+          'Questo è il mio amico Sam.'
         ),
         line(
-          'Hello, Sam! Where are you from?',
-          'Привет, Сэм! Откуда ты?',
-          'Salut, Sam ! Tu viens d’où ?',
-          'Hallo, Sam! Woher kommst du?',
-          '¡Hola, Sam! ¿De dónde eres?',
-          'Olá, Sam! De onde és?',
-          'Ciao, Sam! Di dove sei?'
+          'Oh, where is Sam from?',
+          'О, откуда Сэм?',
+          'Ah, d’où vient Sam ?',
+          'Oh, woher kommt Sam?',
+          'Ah, ¿de dónde es Sam?',
+          'Ah, de onde é o Sam?',
+          'Oh, di dov’è Sam?'
         ),
         line(
           'He [is] from Canada.',
@@ -243,13 +243,13 @@ export default buildLesson(
           'Viene dal Canada.'
         ),
         line(
-          'Nice to meet you, Sam!',
-          'Приятно познакомиться, Сэм!',
-          'Enchanté, Sam !',
-          'Freut mich, Sam!',
-          '¡Mucho gusto, Sam!',
-          'Muito prazer, Sam!',
-          'Piacere, Sam!'
+          'I’m from Canada, too!',
+          'Я тоже из Канады!',
+          'Moi aussi, je viens du Canada !',
+          'Ich komme auch aus Kanada!',
+          '¡Yo también soy de Canadá!',
+          'Também sou do Canadá!',
+          'Anch’io vengo dal Canada!'
         ),
       ],
     },
@@ -331,7 +331,7 @@ export default buildLesson(
       ),
     },
     {
-      prompt: 'Are you Canadian? (You are from India.)',
+      prompt: 'Are you Canadian? (You are Indian, not Canadian.)',
       options: ['Yes, I am.', 'I am Canadian.', 'No, I am Indian.'],
       answerIndex: 2,
       completed: 'No, I am Indian.',

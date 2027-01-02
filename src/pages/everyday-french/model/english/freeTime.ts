@@ -20,13 +20,13 @@ export default buildRichLesson({
       title: 'Play, go or do?',
       pattern: 'play tennis · go swimming · do yoga',
       explanation: line(
-        'Use play for ball games and instruments; go + -ing for moving outdoor activities; and do for exercise without a ball.',
-        'Используйте play для игр с мячом и музыкальных инструментов; go + -ing для подвижных занятий; do для упражнений без мяча.',
-        'Utilisez play pour les jeux de balle et les instruments ; go + -ing pour les activités en mouvement ; do pour les exercices sans ballon.',
-        'Verwende play für Ballspiele und Instrumente, go + -ing für Bewegungsaktivitäten und do für Übungen ohne Ball.',
-        'Usa play para deportes de pelota e instrumentos; go + -ing para actividades de movimiento; do para ejercicios sin pelota.',
-        'Use play para jogos com bola e instrumentos; go + -ing para atividades de movimento; do para exercícios sem bola.',
-        'Usa play per sport con la palla e strumenti; go + -ing per attività di movimento; do per esercizi senza palla.'
+        'Learn common combinations: play tennis, play the guitar, go swimming, go running, do yoga. These are useful combinations, not rules for every activity.',
+        'Запомните сочетания: play tennis, play the guitar, go swimming, go running, do yoga. Это полезные сочетания, а не правила для всех занятий.',
+        'Apprenez des associations courantes : play tennis, play the guitar, go swimming, go running, do yoga. Ce sont des expressions utiles, pas des règles valables pour toutes les activités.',
+        'Lerne häufige Verbindungen: play tennis, play the guitar, go swimming, go running, do yoga. Das sind nützliche Wendungen und keine Regeln für jede Aktivität.',
+        'Aprende combinaciones frecuentes: play tennis, play the guitar, go swimming, go running, do yoga. Son expresiones útiles, no reglas para todas las actividades.',
+        'Aprenda combinações frequentes: play tennis, play the guitar, go swimming, go running, do yoga. São expressões úteis, não regras para todas as atividades.',
+        'Impara le combinazioni più comuni: play tennis, play the guitar, go swimming, go running, do yoga. Sono espressioni utili, non regole valide per ogni attività.'
       ),
       examples: [
         {
@@ -71,13 +71,13 @@ export default buildRichLesson({
       title: 'Like, love and hate + -ing',
       pattern: 'I love cooking · He hates running',
       explanation: line(
-        'To talk about hobbies you enjoy or dislike in general, put verb + -ing after like, love and hate.',
-        'Чтобы рассказать, что вам нравится или не нравится делать вообще, ставьте глагол с -ing после like, love и hate.',
-        'Pour parler de ce que vous aimez ou n’aimez pas faire en général, utilisez verbe + -ing après like, love et hate.',
-        'Um über Vorlieben und Abneigungen im Allgemeinen zu sprechen, folgt nach like, love und hate das Verb mit -ing.',
-        'Para hablar de lo que te gusta o no te gusta hacer en general, pon verbo + -ing después de like, love y hate.',
-        'Para falar do que gosta ou não gosta de fazer em geral, use verbo + -ing depois de like, love e hate.',
-        'Per parlare di ciò che ti piace o non ti piace fare in generale, usa verbo + -ing dopo like, love e hate.'
+        'The -ing form is common for hobbies after like, love and hate. These verbs can also be followed by to + verb.',
+        'После like, love и hate для описания увлечений часто используется форма с -ing. Возможна и конструкция to + глагол.',
+        'La forme en -ing est courante après like, love et hate pour parler des loisirs. Ces verbes peuvent aussi être suivis de to + verbe.',
+        'Bei Hobbys steht nach like, love und hate häufig die -ing-Form. Nach diesen Verben ist auch to + Verb möglich.',
+        'La forma en -ing es habitual después de like, love y hate al hablar de aficiones. Estos verbos también admiten to + verbo.',
+        'A forma em -ing é habitual após like, love e hate ao falar de passatempos. Estes verbos também admitem to + verbo.',
+        'La forma in -ing è comune dopo like, love e hate quando si parla di hobby. Questi verbi possono essere seguiti anche da to + verbo.'
       ),
       examples: [
         {
@@ -110,13 +110,13 @@ export default buildRichLesson({
       title: 'Listen to, go for a walk and meet friends',
       pattern: 'listen to music · go for a walk',
       explanation: line(
-        'Remember the prepositions: listen TO music, go FOR a walk, and meet friends (no “with”).',
-        'Запомните предлоги: listen TO music, go FOR a walk, но meet friends (без «with»).',
-        'Retenez les prépositions : listen TO music, go FOR a walk, mais meet friends (sans « with »).',
-        'Merke dir die Präpositionen: listen TO music, go FOR a walk, aber meet friends (ohne „with“).',
-        'Recuerda las preposiciones: listen TO music, go FOR a walk, pero meet friends (sin «with»).',
-        'Lembre-se das preposições: listen TO music, go FOR a walk, mas meet friends (sem «with»).',
-        'Ricorda le preposizioni: listen TO music, go FOR a walk, ma meet friends (senza «with»).'
+        'Learn these everyday expressions: listen TO music, go FOR a walk and meet friends. The phrase meet friends needs no preposition.',
+        'Запомните сочетания: listen TO music, go FOR a walk и meet friends. В сочетании meet friends предлог не нужен.',
+        'Mémorisez ces expressions : listen TO music, go FOR a walk et meet friends. L’expression meet friends n’a pas besoin de préposition.',
+        'Merke dir diese Alltagsausdrücke: listen TO music, go FOR a walk und meet friends. Bei meet friends ist keine Präposition nötig.',
+        'Memoriza estas expresiones: listen TO music, go FOR a walk y meet friends. La expresión meet friends no necesita preposición.',
+        'Memorize estas expressões: listen TO music, go FOR a walk e meet friends. A expressão meet friends não requer preposição.',
+        'Memorizza queste espressioni: listen TO music, go FOR a walk e meet friends. L’espressione meet friends non richiede una preposizione.'
       ),
       examples: [
         {
@@ -152,13 +152,13 @@ export default buildRichLesson({
       second: 'I play swimming on Sunday.',
       wrong: 'second',
       note: line(
-        'Activities ending in -ing (swimming, running, cycling) take go, never play.',
-        'Занятия на -ing (swimming, running, cycling) используются с go, а не с play.',
-        'Les activités en -ing (swimming, running, cycling) s’emploient avec go, jamais avec play.',
-        'Aktivitäten auf -ing (swimming, running, cycling) stehen mit go, nie mit play.',
-        'Las actividades en -ing (swimming, running, cycling) llevan go, nunca play.',
-        'Atividades terminadas em -ing (swimming, running, cycling) usam go, nunca play.',
-        'Le attività in -ing (swimming, running, cycling) vogliono go, mai play.'
+        'Use go with these activities: go swimming, go running, go cycling.',
+        'С этими занятиями используется go: go swimming, go running, go cycling.',
+        'Utilisez go avec ces activités : go swimming, go running, go cycling.',
+        'Bei diesen Aktivitäten verwendet man go: go swimming, go running, go cycling.',
+        'Usa go con estas actividades: go swimming, go running, go cycling.',
+        'Use go com estas atividades: go swimming, go running, go cycling.',
+        'Usa go con queste attività: go swimming, go running, go cycling.'
       ),
     },
     {
@@ -909,13 +909,13 @@ export default buildRichLesson({
       tokens: ['They', 'meet', 'friends', 'on', 'Friday.'],
       sentence: 'They meet friends on Friday.',
       explanation: line(
-        'Meet takes the person directly without “with”: “They meet friends.”',
-        'После meet предлог «with» не нужен: «They meet friends.»',
-        'Meet se construit directement sans « with » : « They meet friends. »',
-        'Nach meet steht kein „with“: „They meet friends.“',
-        'Meet se usa sin «with»: «They meet friends.»',
-        'Meet usa-se sem «with»: «They meet friends.»',
-        'Meet si usa senza «with»: «They meet friends.»'
+        'Meet can take a person directly, without a preposition: They meet friends.',
+        'После meet можно указать человека без предлога: They meet friends.',
+        'Meet peut être suivi directement d’une personne, sans préposition : They meet friends.',
+        'Meet kann direkt mit einer Person stehen, ohne Präposition: They meet friends.',
+        'Meet puede llevar una persona directamente, sin preposición: They meet friends.',
+        'Meet pode levar uma pessoa diretamente, sem preposição: They meet friends.',
+        'Meet può essere seguito direttamente da una persona, senza preposizione: They meet friends.'
       ),
     },
     {
@@ -931,13 +931,13 @@ export default buildRichLesson({
       tokens: ['He', 'hates', 'running', 'in', 'the', 'morning.'],
       sentence: 'He hates running in the morning.',
       explanation: line(
-        'After hates, use the -ing form: running.',
-        'После hates используется форма на -ing: running.',
-        'Après hates, on emploie la forme en -ing : running.',
-        'Nach hates steht die -ing-Form: running.',
-        'Después de hates se usa la forma en -ing: running.',
-        'Depois de hates usa-se a forma em -ing: running.',
-        'Dopo hates si usa la forma in -ing: running.'
+        'The -ing form running is natural here after hates.',
+        'Здесь после hates естественна форма с -ing: running.',
+        'Ici, la forme en -ing running est naturelle après hates.',
+        'Hier ist nach hates die -ing-Form running natürlich.',
+        'Aquí es natural usar la forma en -ing running después de hates.',
+        'Aqui é natural usar a forma em -ing running após hates.',
+        'Qui dopo hates è naturale la forma in -ing running.'
       ),
     },
   ],

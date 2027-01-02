@@ -72,7 +72,7 @@ export default buildLesson(
         'a cauda dele / dela',
         'la sua coda'
       ),
-      example: 'My cat has a nice tail. Its tail is here.',
+      example: 'My cat has a long tail. Its tail is black.',
     },
     {
       term: line(
@@ -237,13 +237,13 @@ export default buildLesson(
           'Sì, è la sua borsa.'
         ),
         line(
-          'And Sam’s coat?',
-          'А пальто Сэма?',
-          'Et le manteau de Sam ?',
-          'Und Sams Mantel?',
-          '¿Y el abrigo de Sam?',
-          'E o casaco do Sam?',
-          'E il cappotto di Sam?'
+          'And your brother Sam’s coat?',
+          'А пальто твоего брата Сэма?',
+          'Et le manteau de ton frère Sam ?',
+          'Und der Mantel deines Bruders Sam?',
+          '¿Y el abrigo de tu hermano Sam?',
+          'E o casaco do teu irmão Sam?',
+          'E il cappotto di tuo fratello Sam?'
         ),
         line(
           '[His] coat is in the car.',

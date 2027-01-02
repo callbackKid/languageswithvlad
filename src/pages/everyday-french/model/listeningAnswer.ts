@@ -7,5 +7,12 @@ const normalizeDictation = (value: string): string =>
     .replace(/\s+/gu, ' ')
     .trim();
 
-export const isDictationCorrect = (answer: string, expected: string): boolean =>
-  normalizeDictation(answer) === normalizeDictation(expected);
+export const isDictationCorrect = (
+  answer: string,
+  expected: string,
+  alternatives: readonly string[] = []
+): boolean => {
+  const normalized = normalizeDictation(answer);
+
+  return [expected, ...alternatives].some((text) => normalizeDictation(text) === normalized);
+};

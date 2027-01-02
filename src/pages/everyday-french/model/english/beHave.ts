@@ -224,13 +224,13 @@ export default buildLesson(
           'È il tuo gatto?'
         ),
         line(
-          'Yes! I [have] a cat.',
-          'Да! У меня есть кот.',
-          'Oui ! J’ai un chat.',
-          'Ja! Ich habe eine Katze.',
-          '¡Sí! Tengo un gato.',
-          'Sim! Tenho um gato.',
-          'Sì! Ho un gatto.'
+          'Yes, it is. I [have] two cats.',
+          'Да, мой. У меня два кота.',
+          'Oui, c’est mon chat. J’ai deux chats.',
+          'Ja, das ist meine Katze. Ich habe zwei Katzen.',
+          'Sí, es mi gato. Tengo dos gatos.',
+          'Sim, é o meu gato. Tenho dois gatos.',
+          'Sì, è il mio gatto. Ho due gatti.'
         ),
         line(
           'Is that your bag?',

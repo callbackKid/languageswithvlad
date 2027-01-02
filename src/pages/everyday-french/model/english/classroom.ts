@@ -68,7 +68,7 @@ export default buildLesson(
         'uma cadeira',
         'una sedia'
       ),
-      example: 'Stand up and sit down.',
+      example: 'Sit on your chair, please.',
       picture: '🪑',
     },
     {
@@ -211,22 +211,22 @@ export default buildLesson(
           'Apri il libro, per favore.'
         ),
         line(
-          'Sorry, where?',
-          'Извините, где?',
-          'Pardon, où ?',
-          'Entschuldigung, wo?',
-          'Perdón, ¿dónde?',
-          'Desculpe, onde?',
-          'Scusi, dove?'
+          'What page, please?',
+          'На какой странице, пожалуйста?',
+          'À quelle page, s’il vous plaît ?',
+          'Welche Seite, bitte?',
+          '¿Qué página, por favor?',
+          'Que página, por favor?',
+          'A che pagina, per favore?'
         ),
         line(
-          'Here. Look at the board.',
-          'Здесь. Посмотри на доску.',
-          'Ici. Regarde le tableau.',
-          'Hier. Schau an die Tafel.',
-          'Aquí. Mira la pizarra.',
-          'Aqui. Olha para o quadro.',
-          'Qui. Guarda la lavagna.'
+          'Page ten. Look at the board.',
+          'Десятая страница. Посмотри на доску.',
+          'Page dix. Regarde le tableau.',
+          'Seite zehn. Schau an die Tafel.',
+          'Página diez. Mira la pizarra.',
+          'Página dez. Olha para o quadro.',
+          'Pagina dieci. Guarda la lavagna.'
         ),
         line(
           'OK, thank you.',

@@ -121,7 +121,7 @@ const ListeningRoundView: FC<ListeningRoundViewProps> = ({
               event.preventDefault();
 
               if (written.trim()) {
-                grade(isDictationCorrect(written, round.turn.text));
+                grade(isDictationCorrect(written, round.turn.text, round.acceptedTranscriptions));
               }
             }}
           >

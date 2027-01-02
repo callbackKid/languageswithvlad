@@ -28,6 +28,19 @@ export const NEWS: NewsDay[] = [
     items: [
       {
         kind: 'better',
+        languages: ['en'],
+        text: {
+          en: 'All 14 English lessons have been reviewed: grammar notes, vocabulary examples and exercise questions are clearer, dialogue tasks show the situation, and sentence building accepts more than one valid word order where appropriate.',
+          ru: 'Все 14 уроков английского проверены: правила, примеры лексики и вопросы уточнены, в заданиях с диалогами показана ситуация, а составление предложений принимает несколько правильных вариантов порядка слов там, где это уместно.',
+          fr: 'Les 14 leçons d’anglais ont été revues : règles, exemples de vocabulaire et questions sont plus clairs, les exercices de dialogue affichent la situation et la construction de phrases accepte plusieurs ordres de mots corrects lorsque c’est pertinent.',
+          de: 'Alle 14 Englischlektionen wurden überprüft: Regeln, Wortschatzbeispiele und Aufgaben sind klarer, Dialogübungen zeigen die Situation und beim Satzbau werden gegebenenfalls mehrere richtige Wortstellungen akzeptiert.',
+          es: 'Se han revisado las 14 lecciones de inglés: las reglas, los ejemplos de vocabulario y las preguntas son más claros, los ejercicios de diálogo muestran la situación y la construcción de frases admite varios órdenes correctos cuando procede.',
+          pt: 'As 14 lições de inglês foram revistas: as regras, os exemplos de vocabulário e as perguntas estão mais claros, os exercícios de diálogo mostram a situação e a construção de frases aceita várias ordens corretas quando adequado.',
+          it: 'Le 14 lezioni di inglese sono state riviste: regole, esempi di lessico e domande sono più chiari, gli esercizi sui dialoghi mostrano la situazione e la costruzione di frasi accetta più ordini corretti quando opportuno.',
+        },
+      },
+      {
+        kind: 'better',
         languages: ['fr'],
         text: {
           en: 'The flea-market lesson is now A1–A2 in Services and shopping, with simpler dialogues and exercises. A new lesson on giving and receiving compliments is available in Leisure and meeting people.',

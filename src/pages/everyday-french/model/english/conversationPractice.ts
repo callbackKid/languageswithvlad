@@ -134,7 +134,7 @@ export const CONVERSATION_PRACTICE: Record<EnglishTopicId, ConversationScenario>
         'No. Do you have a pen?',
         node(
           'Yes, here is a pen.',
-          retry('Where is Ana?', 'Here is your pen.'),
+          retry('I am from France.', 'Here is your pen.'),
           finish('Thanks! I am ready.', 'Great!')
         )
       ),
@@ -204,7 +204,7 @@ export const CONVERSATION_PRACTICE: Record<EnglishTopicId, ConversationScenario>
         'How do you spell your name?',
         node(
           'My name is Sam. S-A-M.',
-          retry('Where is the board?', 'My name is Sam: S-A-M.'),
+          retry('Good night.', 'My name is Sam: S-A-M.'),
           finish('Thank you, Sam.', 'You’re welcome.')
         )
       ),
@@ -259,7 +259,7 @@ export const CONVERSATION_PRACTICE: Record<EnglishTopicId, ConversationScenario>
         node(
           'They are under the bed.',
           finish('Here they are. Thanks!', 'You’re welcome.'),
-          retry('On the bed?', 'No, under the bed.')
+          retry('They are on the bed.', 'No, under the bed.')
         )
       ),
       retry('Goodbye.', 'Do you need anything?'),
@@ -267,7 +267,7 @@ export const CONVERSATION_PRACTICE: Record<EnglishTopicId, ConversationScenario>
         'Where is the cup?',
         node(
           'In the cupboard. The blue cup.',
-          retry('On the table?', 'No, open the cupboard.'),
+          retry('It is on the table.', 'No, open the cupboard.'),
           finish('The blue cup? Thank you.', 'Yes, that one.')
         )
       )
@@ -348,7 +348,7 @@ export const CONVERSATION_PRACTICE: Record<EnglishTopicId, ConversationScenario>
     start: node(
       'Are you free for breakfast or lunch?',
       go(
-        'Breakfast, please. At seven?',
+        'How about breakfast at seven?',
         node(
           'I get up at seven. Half past seven?',
           finish('Yes, half past seven.', 'See you at half past seven!'),

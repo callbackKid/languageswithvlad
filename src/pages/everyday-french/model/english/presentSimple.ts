@@ -20,13 +20,13 @@ export default buildRichLesson({
       title: 'I / you / we / they + base verb',
       pattern: 'I work · We live',
       explanation: line(
-        'With I, you, we and they, use the base form of the verb without any ending.',
-        'С I, you, we и they используйте начальную форму глагола без окончаний.',
-        'Avec I, you, we et they, on emploie la base verbale sans terminaison.',
-        'Bei I, you, we und they steht die Grundform des Verbs ohne Endung.',
-        'Con I, you, we y they se usa la forma base del verbo sin terminación.',
-        'Com I, you, we e they usa-se a forma base do verbo sem terminação.',
-        'Con I, you, we e they si usa la forma base del verbo senza desinenze.'
+        'With I, you, we and they, use the base form of ordinary verbs. The forms of be (am, are) are different.',
+        'С I, you, we и they смысловые глаголы употребляются в начальной форме. У be другие формы: am, are.',
+        'Avec I, you, we et they, utilisez la base des verbes ordinaires. Les formes de be (am, are) sont différentes.',
+        'Bei I, you, we und they steht die Grundform gewöhnlicher Verben. Be hat andere Formen (am, are).',
+        'Con I, you, we y they, usa la forma base de los verbos ordinarios. Las formas de be (am, are) son distintas.',
+        'Com I, you, we e they, use a forma base dos verbos comuns. As formas de be (am, are) são diferentes.',
+        'Con I, you, we e they usa la forma base dei verbi comuni. Be ha forme diverse (am, are).'
       ),
       examples: [
         {
@@ -71,13 +71,13 @@ export default buildRichLesson({
       title: 'he / she / it + -s, -es or -ies',
       pattern: 'works · watches · studies',
       explanation: line(
-        'Add -s to most verbs. Add -es after -ch, -sh, -s, -x, -o (watches). Change consonant + y to -ies (studies). Have becomes has.',
-        'К большинству глаголов добавляйте -s. После -ch, -sh, -s, -x, -o добавляйте -es (watches). После согласной y меняется на -ies (studies). У have особая форма — has.',
-        'Ajoutez -s à la plupart des verbes, -es après -ch, -sh, -s, -x, -o (watches), et remplacez y par -ies après une consonne (studies). Have devient has.',
-        'Hänge meistens -s an, nach -ch, -sh, -s, -x, -o kommt -es (watches), und nach Konsonant wird y zu -ies (studies). Have wird zu has.',
-        'Añade -s a la mayoría de los verbos, -es tras -ch, -sh, -s, -x, -o (watches) y cambia y por -ies tras consonante (studies). Have pasa a has.',
-        'Acrescente -s à maioria dos verbos, -es após -ch, -sh, -s, -x, -o (watches) e mude y para -ies após consoante (studies). Have passa a has.',
-        'Aggiungi -s alla maggior parte dei verbi, -es dopo -ch, -sh, -s, -x, -o (watches) e cambia y in -ies dopo consonante (studies). Have diventa has.'
+        'Add -s to most verbs. Add -es after -ch, -sh, -ss, -x and -z (watches); do → does, go → goes. Change consonant + y to -ies (studies). Have becomes has; be becomes is.',
+        'К большинству глаголов добавляйте -s. После -ch, -sh, -ss, -x и -z добавляйте -es (watches); do → does, go → goes. После согласной y меняется на -ies (studies). Have → has, be → is.',
+        'Ajoutez -s à la plupart des verbes, -es après -ch, -sh, -ss, -x et -z (watches) ; do → does, go → goes. Après une consonne, y devient -ies (studies). Have → has, be → is.',
+        'Hänge meist -s an, nach -ch, -sh, -ss, -x und -z kommt -es (watches); do → does, go → goes. Nach Konsonant wird y zu -ies (studies). Have → has, be → is.',
+        'Añade -s a la mayoría de los verbos, -es tras -ch, -sh, -ss, -x y -z (watches); do → does, go → goes. Cambia y por -ies tras consonante (studies). Have → has, be → is.',
+        'Acrescente -s à maioria dos verbos, -es após -ch, -sh, -ss, -x e -z (watches); do → does, go → goes. Mude y para -ies após consoante (studies). Have → has, be → is.',
+        'Aggiungi -s alla maggior parte dei verbi, -es dopo -ch, -sh, -ss, -x e -z (watches); do → does, go → goes. Dopo consonante, y diventa -ies (studies). Have → has, be → is.'
       ),
       examples: [
         {
@@ -122,13 +122,13 @@ export default buildRichLesson({
       title: 'Negatives: don’t and doesn’t',
       pattern: 'don’t / doesn’t + base verb',
       explanation: line(
-        'Use don’t with I, you, we, they and doesn’t with he, she, it. After doesn’t, the main verb goes back to its base form (no -s).',
-        'Используйте don’t с I, you, we, they и doesn’t с he, she, it. После doesn’t основной глагол возвращается в начальную форму (без -s).',
-        'Utilisez don’t avec I, you, we, they et doesn’t avec he, she, it. Après doesn’t, le verbe principal revient à la base verbale (sans -s).',
-        'Nutze don’t bei I, you, we, they und doesn’t bei he, she, it. Nach doesn’t steht das Hauptverb in der Grundform (ohne -s).',
-        'Usa don’t con I, you, we, they y doesn’t con he, she, it. Después de doesn’t, el verbo principal vuelve a su forma base (sin -s).',
-        'Use don’t com I, you, we, they e doesn’t com he, she, it. Depois de doesn’t, o verbo principal volta à forma base (sem -s).',
-        'Usa don’t con I, you, we, they e doesn’t con he, she, it. Dopo doesn’t il verbo principale torna alla forma base (senza -s).'
+        'With ordinary verbs, use don’t with I, you, we, they and doesn’t with he, she, it. Put the main verb in its base form. Be makes its own negative (I’m not, she isn’t, they aren’t).',
+        'Со смысловыми глаголами используйте don’t с I, you, we, they и doesn’t с he, she, it. Смысловой глагол стоит в начальной форме. У be свои отрицательные формы (I’m not, she isn’t, they aren’t).',
+        'Avec un verbe ordinaire, utilisez don’t avec I, you, we, they et doesn’t avec he, she, it. Employez la base verbale. Be possède ses propres formes négatives (I’m not, she isn’t, they aren’t).',
+        'Bei gewöhnlichen Verben steht don’t mit I, you, we, they und doesn’t mit he, she, it. Das Hauptverb steht in der Grundform. Be hat eigene negative Formen (I’m not, she isn’t, they aren’t).',
+        'Con verbos ordinarios, usa don’t con I, you, we, they y doesn’t con he, she, it. Usa el verbo principal en forma base. Be tiene sus propias formas negativas (I’m not, she isn’t, they aren’t).',
+        'Com verbos comuns, use don’t com I, you, we, they e doesn’t com he, she, it. O verbo principal fica na forma base. Be tem as suas próprias formas negativas (I’m not, she isn’t, they aren’t).',
+        'Con i verbi comuni usa don’t con I, you, we, they e doesn’t con he, she, it. Usa la forma base del verbo principale. Be ha forme negative proprie (I’m not, she isn’t, they aren’t).'
       ),
       examples: [
         {
@@ -176,13 +176,13 @@ export default buildRichLesson({
       second: 'She work in France.',
       wrong: 'second',
       note: line(
-        'Always add -s to the verb with he, she or it in positive statements.',
-        'В утвердительных предложениях с he, she и it всегда добавляйте -s к глаголу.',
-        'Ajoutez toujours -s au verbe avec he, she ou it à la forme affirmative.',
-        'Hänge bei he, she oder it im positiven Satz immer ein -s an das Verb.',
-        'Añade siempre -s al verbo con he, she o it en frases afirmativas.',
-        'Acrescente sempre -s ao verbo com he, she ou it em frases afirmativas.',
-        'Aggiungi sempre -s al verbo con he, she o it nelle frasi affermative.'
+        'In affirmative Present Simple sentences, most ordinary verbs take -s with he, she or it. Remember exceptions such as has and is.',
+        'В утвердительных предложениях Present Simple большинство смысловых глаголов с he, she или it получают -s. Запомните особые формы has и is.',
+        'À l’affirmatif au Present Simple, la plupart des verbes ordinaires prennent -s avec he, she ou it. Retenez les formes particulières has et is.',
+        'Im bejahten Present Simple bekommen die meisten gewöhnlichen Verben bei he, she oder it ein -s. Merke dir die Sonderformen has und is.',
+        'En afirmativa en Present Simple, la mayoría de los verbos ordinarios llevan -s con he, she o it. Recuerda las formas especiales has e is.',
+        'Na afirmativa do Present Simple, a maioria dos verbos comuns leva -s com he, she ou it. Lembre-se das formas especiais has e is.',
+        'Nelle frasi affermative al Present Simple, la maggior parte dei verbi comuni prende -s con he, she o it. Ricorda le forme speciali has e is.'
       ),
     },
     {
@@ -204,13 +204,13 @@ export default buildRichLesson({
       second: 'Sam don’t live here.',
       wrong: 'second',
       note: line(
-        'Sam = he, so use doesn’t (never don’t) for one person or thing.',
-        'Sam = he, поэтому с одним человеком или предметом используйте doesn’t, а не don’t.',
-        'Sam = he : utilisez donc doesn’t (et non don’t) pour une seule personne ou chose.',
-        'Sam = he, deshalb brauchst du doesn’t statt don’t bei einer einzelnen Person oder Sache.',
-        'Sam = he, así que usa doesn’t (nunca don’t) para una sola persona o cosa.',
-        'Sam = he, por isso use doesn’t (nunca don’t) para uma só pessoa ou coisa.',
-        'Sam = he, quindi usa doesn’t (non don’t) per una sola persona o cosa.'
+        'Sam is a third-person singular subject, like he, she or it. Use doesn’t with an ordinary main verb.',
+        'Sam — подлежащее в третьем лице единственного числа, как he, she или it. Со смысловым глаголом используйте doesn’t.',
+        'Sam est un sujet à la troisième personne du singulier, comme he, she ou it. Utilisez doesn’t avec un verbe ordinaire.',
+        'Sam ist ein Subjekt in der dritten Person Singular, wie he, she oder it. Verwende doesn’t mit gewöhnlichen Verben.',
+        'Sam es un sujeto de tercera persona del singular, como he, she o it. Usa doesn’t con verbos ordinarios.',
+        'Sam é um sujeito da terceira pessoa do singular, como he, she ou it. Use doesn’t com verbos comuns.',
+        'Sam è un soggetto della terza persona singolare, come he, she o it. Usa doesn’t con i verbi comuni.'
       ),
     },
   ],
@@ -273,7 +273,7 @@ export default buildRichLesson({
       word: 'cook',
       example: 'Sam cooks at home.',
       meaning: line(
-        'prepare hot food',
+        'prepare food for a meal',
         'готовить еду',
         'cuisiner',
         'kochen',
@@ -286,7 +286,7 @@ export default buildRichLesson({
       word: 'watch',
       example: 'She watches the cat.',
       meaning: line(
-        'look at closely',
+        'look at something for a period of time',
         'смотреть / наблюдать',
         'regarder',
         'anschauen',
@@ -384,25 +384,25 @@ export default buildRichLesson({
           'Abito qui anch’io. Lavoro da casa.'
         ),
         line(
-          'My sister [works] at home, too.',
-          'Моя сестра тоже работает дома.',
-          'Ma sœur travaille à la maison aussi.',
-          'Meine Schwester arbeitet auch zu Hause.',
-          'Mi hermana también trabaja en casa.',
-          'A minha irmã também trabalha em casa.',
-          'Anche mia sorella lavora da casa.'
+          'My sister [works] at home, too. Do you study English?',
+          'Моя сестра тоже работает дома. Ты учишь английский?',
+          'Ma sœur travaille aussi à la maison. Tu étudies l’anglais ?',
+          'Meine Schwester arbeitet auch zu Hause. Lernst du Englisch?',
+          'Mi hermana también trabaja en casa. ¿Estudias inglés?',
+          'A minha irmã também trabalha em casa. Estudas inglês?',
+          'Anche mia sorella lavora da casa. Studi l’inglese?'
         ),
         line(
-          'Oh! I study in the morning.',
-          'О! Я учусь по утрам.',
-          'Ah ! J’étudie le matin.',
-          'Oh! Ich lerne morgens.',
-          '¡Ah! Estudio por la mañana.',
-          'Ah! Estudo de manhã.',
-          'Ah! Studio la mattina.'
+          'Yes, I study in the morning. And you?',
+          'Да, я учусь по утрам. А ты?',
+          'Oui, j’étudie le matin. Et toi ?',
+          'Ja, ich lerne morgens. Und du?',
+          'Sí, estudio por la mañana. ¿Y tú?',
+          'Sim, estudo de manhã. E tu?',
+          'Sì, studio la mattina. E tu?'
         ),
         line(
-          'I study at night.',
+          'I study in the evening.',
           'Я учусь по вечерам.',
           'J’étudie le soir.',
           'Ich lerne abends.',
@@ -564,13 +564,13 @@ export default buildRichLesson({
     {
       title: 'Dinner at home',
       context: line(
-        'Two friends decide who cooks tonight.',
-        'Друзья решают, кто готовит сегодня вечером.',
-        'Deux amis décident qui cuisine ce soir.',
-        'Zwei Freunde entscheiden, wer heute Abend kocht.',
-        'Dos amigos deciden quién cocina esta noche.',
-        'Dois amigos decidem quem cozinha hoje à noite.',
-        'Due amici decidono chi cucina stasera.'
+        'Two friends talk about who cooks at the weekend.',
+        'Друзья обсуждают, кто готовит на выходных.',
+        'Deux amis parlent de la personne qui cuisine le week-end.',
+        'Zwei Freunde sprechen darüber, wer am Wochenende kocht.',
+        'Dos amigos hablan de quién cocina el fin de semana.',
+        'Dois amigos falam sobre quem cozinha ao fim de semana.',
+        'Due amici parlano di chi cucina nel fine settimana.'
       ),
       task: line(
         'Tell a friend who cooks at home and what you like to eat.',
@@ -584,49 +584,49 @@ export default buildRichLesson({
       distractors: ['cook', 'cooking'],
       turns: [
         line(
-          'I am hungry. Do we have food?',
-          'Я голоден. У нас есть еда?',
-          'J’ai faim. On a de quoi manger ?',
-          'Ich habe Hunger. Haben wir etwas zu essen?',
-          'Tengo hambre. ¿Tenemos comida?',
-          'Tenho fome. Temos comida?',
-          'Ho fame. Abbiamo da mangiare?'
+          'Who cooks dinner at your house?',
+          'Кто готовит ужин у вас дома?',
+          'Qui prépare le dîner chez toi ?',
+          'Wer kocht bei euch Abendessen?',
+          '¿Quién prepara la cena en tu casa?',
+          'Quem prepara o jantar em tua casa?',
+          'Chi prepara la cena a casa tua?'
         ),
         line(
-          'Yes, Sam [cooks] every evening.',
-          'Да, Сэм готовит каждый вечер.',
-          'Oui, Sam cuisine tous les soirs.',
-          'Ja, Sam kocht jeden Abend.',
-          'Sí, Sam cocina todas las noches.',
-          'Sim, o Sam cozinha todas as noites.',
-          'Sì, Sam cucina tutte le sere.'
+          'Sam [cooks] on weekdays.',
+          'Сэм готовит по будням.',
+          'Sam cuisine en semaine.',
+          'Sam kocht unter der Woche.',
+          'Sam cocina entre semana.',
+          'O Sam cozinha durante a semana.',
+          'Sam cucina nei giorni feriali.'
         ),
         line(
-          'Does he cook today?',
-          'Он сегодня готовит?',
-          'Il cuisine aujourd’hui ?',
-          'Kocht er heute?',
-          '¿Cocina hoy?',
-          'Ele cozinha hoje?',
-          'Cucina oggi?'
+          'Does he cook on Saturdays?',
+          'Он готовит по субботам?',
+          'Il cuisine le samedi ?',
+          'Kocht er samstags?',
+          '¿Cocina los sábados?',
+          'Ele cozinha aos sábados?',
+          'Cucina il sabato?'
         ),
         line(
-          'No, I cook today.',
-          'Нет, сегодня готовлю я.',
-          'Non, aujourd’hui je cuisine.',
-          'Nein, heute koche ich.',
-          'No, hoy cocino yo.',
-          'Não, hoje cozinho eu.',
-          'No, oggi cucino io.'
+          'No, I cook on Saturdays.',
+          'Нет, по субботам готовлю я.',
+          'Non, le samedi, c’est moi qui cuisine.',
+          'Nein, samstags koche ich.',
+          'No, los sábados cocino yo.',
+          'Não, aos sábados cozinho eu.',
+          'No, il sabato cucino io.'
         ),
         line(
-          'Great! I like your food.',
-          'Здорово! Мне нравится твоя еда.',
+          'Great! I like your cooking.',
+          'Здорово! Мне нравится, как ты готовишь.',
           'Super ! J’aime ta cuisine.',
-          'Prima! Ich mag dein Essen.',
-          '¡Genial! Me gusta tu comida.',
-          'Ótimo! Gosto da tua comida.',
-          'Ottimo! Mi piace come cucini.'
+          'Prima! Ich mag, wie du kochst.',
+          '¡Genial! Me gusta cómo cocinas.',
+          'Ótimo! Gosto de como cozinhas.',
+          'Bene! Mi piace come cucini.'
         ),
         line('Thanks!', 'Спасибо!', 'Merci !', 'Danke!', '¡Gracias!', 'Obrigado!', 'Grazie!'),
       ],
@@ -835,7 +835,7 @@ export default buildRichLesson({
       tokens: ['They', 'live', 'in', 'a', 'big', 'city.'],
       sentence: 'They live in a big city.',
       explanation: line(
-        'They takes the base verb live without -s.',
+        'After they, use the base form live without -s.',
         'После they глагол live стоит без -s.',
         'Avec they, le verbe live reste sans -s.',
         'Nach they steht live ohne -s.',

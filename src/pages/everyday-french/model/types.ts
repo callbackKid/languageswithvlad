@@ -43,6 +43,7 @@ export type EverydayGapTurn = {
 
 export type EverydayGapDialogue = {
   title: string;
+  context?: LessonText;
   picture?: string;
   pictureLabel?: LessonText;
   wordBank: readonly string[];
@@ -81,6 +82,7 @@ export type SentenceBuilderQuestion = {
   translation: LessonText;
   tokens: readonly string[];
   sentence: string;
+  acceptedSentences?: readonly string[];
   explanation: LessonText;
 };
 
@@ -99,7 +101,7 @@ export type ListeningRound =
       options: readonly [string, string, string];
       answerIndex: 0 | 1 | 2;
     }
-  | { kind: 'dictation'; turn: EverydayDialogueTurn };
+  | { kind: 'dictation'; turn: EverydayDialogueTurn; acceptedTranscriptions?: readonly string[] };
 
 export type ConversationReply =
   | { text: string; kind: 'continue'; next: ConversationNode }

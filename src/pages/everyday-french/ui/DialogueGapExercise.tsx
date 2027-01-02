@@ -226,6 +226,11 @@ const DialogueGapExercise: FC<DialogueGapExerciseProps> = ({
       <h3 className={styles['dialogue-title']} lang={language}>
         {current.title}
       </h3>
+      {current.context && (
+        <p className="hint" lang={translationLanguage}>
+          {current.context[translationLanguage]}
+        </p>
+      )}
 
       {current.picture && (
         <LessonPicture

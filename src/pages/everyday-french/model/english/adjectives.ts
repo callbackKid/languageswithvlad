@@ -227,7 +227,7 @@ export default buildLesson(
         'Compara dois pares de sapatos ou calças de ganga.',
         'Confronta due paia di scarpe o jeans.'
       ),
-      distractors: ['book', 'bag'],
+      distractors: ['boot', 'cheap'],
       turns: [
         line(
           'Are the black boots expensive?',
@@ -390,7 +390,7 @@ export default buildLesson(
   ],
   [
     {
-      prompt: 'The black boots cost too much. You want a lower price.',
+      prompt: 'The black boots cost too much. Ask about the price of the white pair.',
       options: ['They are old.', 'Are the white boots cheap?', 'It is a short story.'],
       answerIndex: 1,
       completed: 'Are the white boots cheap?',

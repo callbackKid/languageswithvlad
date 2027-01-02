@@ -93,6 +93,8 @@ const examples = {
       'Where is the bag?',
       'Who is he?',
       'How are you?',
+      'When is your class?',
+      'Why is he at home?',
     ],
     [
       'Have',
@@ -100,8 +102,6 @@ const examples = {
       'Does he have a car?',
       'Do they have a book?',
       'What does she have?',
-      'When are you here?',
-      'Why is he at home?',
     ],
   ],
   possessives: [

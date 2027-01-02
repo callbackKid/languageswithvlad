@@ -64,6 +64,7 @@ const SentenceBuilderExercise: FC<SentenceBuilderExerciseProps> = ({
   const [tiles, setTiles] = useState<WordTile[]>(() => makeTiles(deck[0]));
   const [placedIds, setPlacedIds] = useState<number[]>([]);
   const [verdict, setVerdict] = useState<'ok' | 'bad' | null>(null);
+  const [acceptedSentence, setAcceptedSentence] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
@@ -78,6 +79,7 @@ const SentenceBuilderExercise: FC<SentenceBuilderExerciseProps> = ({
     setTiles(makeTiles(list[nextIndex]));
     setPlacedIds([]);
     setVerdict(null);
+    setAcceptedSentence(null);
   };
 
   const restart = () => {
@@ -136,9 +138,12 @@ const SentenceBuilderExercise: FC<SentenceBuilderExerciseProps> = ({
     }
 
     const builtWords = placedIds.map((id) => tileById.get(id) ?? '');
-    const expected = normalizeSentence(current.tokens);
     const actual = normalizeSentence(builtWords);
-    const isRight = actual === expected || actual === normalizeSentence([current.sentence]);
+    const matched = [current.sentence, ...(current.acceptedSentences ?? [])].find(
+      (sentence) => normalizeSentence([sentence]) === actual
+    );
+    const isRight = matched !== undefined;
+    setAcceptedSentence(matched ?? null);
 
     setVerdict(isRight ? 'ok' : 'bad');
 
@@ -239,7 +244,7 @@ const SentenceBuilderExercise: FC<SentenceBuilderExerciseProps> = ({
               <>
                 <strong>{commonText.t('right')}</strong>
                 <span className={styles['feedback-sentence']} lang="en">
-                  {current.sentence}
+                  {acceptedSentence ?? current.sentence}
                 </span>
               </>
             ) : (
@@ -251,7 +256,7 @@ const SentenceBuilderExercise: FC<SentenceBuilderExerciseProps> = ({
                 )}
               </span>
             )}
-            <Speak text={current.sentence} language="en" />
+            <Speak text={acceptedSentence ?? current.sentence} language="en" />
           </div>
           <p className={styles['feedback-note']} lang={translationLanguage}>
             {current.explanation[translationLanguage]}

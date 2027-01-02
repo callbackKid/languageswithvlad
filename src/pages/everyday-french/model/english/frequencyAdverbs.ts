@@ -20,13 +20,13 @@ export default buildRichLesson({
       title: 'Before a main verb',
       pattern: 'Subject + adverb + verb',
       explanation: line(
-        'Put always, usually, often, sometimes, rarely and never BEFORE the main verb (I always drink tea, She never watches TV).',
-        'Ставьте always, usually, often, sometimes, rarely и never ПЕРЕД основным глаголом (I always drink tea, She never watches TV).',
-        'Placez always, usually, often, sometimes, rarely et never AVANT le verbe principal (I always drink tea, She never watches TV).',
-        'Setze always, usually, often, sometimes, rarely und never VOR das Hauptverb (I always drink tea, She never watches TV).',
-        'Coloca always, usually, often, sometimes, rarely y never ANTES del verbo principal (I always drink tea, She never watches TV).',
-        'Coloque always, usually, often, sometimes, rarely e never ANTES do verbo principal (I always drink tea, She never watches TV).',
-        'Metti always, usually, often, sometimes, rarely e never PRIMA del verbo principale (I always drink tea, She never watches TV).'
+        'In neutral sentences, put frequency adverbs before the main verb: I always drink tea. Sometimes and often can also appear at the beginning or end.',
+        'В нейтральных предложениях наречия частотности ставятся перед смысловым глаголом: I always drink tea. Sometimes и often могут также стоять в начале или конце предложения.',
+        'Dans une phrase neutre, placez les adverbes de fréquence avant le verbe principal : I always drink tea. Sometimes et often peuvent aussi se placer au début ou à la fin.',
+        'Im neutralen Satz stehen Häufigkeitsadverbien vor dem Hauptverb: I always drink tea. Sometimes und often können auch am Anfang oder Ende stehen.',
+        'En las frases neutras, los adverbios de frecuencia van antes del verbo principal: I always drink tea. Sometimes y often también pueden ir al principio o al final.',
+        'Em frases neutras, os advérbios de frequência ficam antes do verbo principal: I always drink tea. Sometimes e often também podem ficar no início ou no fim.',
+        'Nelle frasi neutre, gli avverbi di frequenza precedono il verbo principale: I always drink tea. Sometimes e often possono anche stare all’inizio o alla fine.'
       ),
       examples: [
         {
@@ -54,7 +54,7 @@ export default buildRichLesson({
           ),
         },
         {
-          sentence: 'We often cook dinner on Sunday.',
+          sentence: 'We often cook dinner on Sundays.',
           translation: line(
             'Many Sundays we cook together.',
             'По воскресеньям мы часто готовим ужин.',
@@ -71,13 +71,13 @@ export default buildRichLesson({
       title: 'After the verb be (am / is / are)',
       pattern: 'Subject + be + adverb',
       explanation: line(
-        'With am, is and are, the frequency adverb comes AFTER be (She is always on time, I am never late).',
-        'С глаголом be (am, is, are) наречие частотности ставится ПОСЛЕ него (She is always on time, I am never late).',
-        'Avec am, is et are, l’adverbe de fréquence se place APRÈS be (She is always on time, I am never late).',
-        'Bei am, is und are steht das Häufigkeitsadverb NACH be (She is always on time, I am never late).',
-        'Con am, is y are, el adverbio de frecuencia va DESPUÉS de be (She is always on time, I am never late).',
-        'Com am, is e are, o advérbio de frequência fica DEPOIS de be (She is always on time, I am never late).',
-        'Con am, is e are, l’avverbio di frequenza va DOPO be (She is always on time, I am never late).'
+        'With am, is and are, frequency adverbs normally follow be: She is always on time. Other positions can be used for emphasis.',
+        'С am, is и are наречия частотности обычно ставятся после be: She is always on time. Для смыслового акцента возможен другой порядок.',
+        'Avec am, is et are, les adverbes de fréquence suivent généralement be : She is always on time. D’autres positions peuvent servir à insister.',
+        'Bei am, is und are stehen Häufigkeitsadverbien normalerweise nach be: She is always on time. Zur Betonung sind andere Positionen möglich.',
+        'Con am, is y are, los adverbios de frecuencia suelen ir después de be: She is always on time. Otras posiciones pueden dar énfasis.',
+        'Com am, is e are, os advérbios de frequência ficam normalmente depois de be: She is always on time. Outras posições podem dar ênfase.',
+        'Con am, is e are, gli avverbi di frequenza seguono normalmente be: She is always on time. Altre posizioni possono dare enfasi.'
       ),
       examples: [
         {
@@ -93,7 +93,7 @@ export default buildRichLesson({
           ),
         },
         {
-          sentence: 'I am sometimes tired on Monday.',
+          sentence: 'I am sometimes tired on Mondays.',
           translation: line(
             'Now and then Monday feels tiring.',
             'По понедельникам я иногда устаю.',
@@ -105,7 +105,7 @@ export default buildRichLesson({
           ),
         },
         {
-          sentence: 'He is rarely busy on Sunday.',
+          sentence: 'He is rarely busy on Sundays.',
           translation: line(
             'He usually has free time on Sunday.',
             'По воскресеньям он редко бывает занят.',
@@ -119,16 +119,16 @@ export default buildRichLesson({
       ],
     },
     {
-      title: 'Longer expressions go at the end',
+      title: 'Longer expressions usually go at the end',
       pattern: 'every day · once a week · twice a month',
       explanation: line(
-        'Multi-word frequency phrases like every day, once a week and twice a month go at the end of the sentence.',
-        'Выражения из нескольких слов (every day, once a week, twice a month) ставятся в конце предложения.',
-        'Les expressions de plusieurs mots comme every day, once a week et twice a month se placent à la fin de la phrase.',
-        'Mehrteilige Ausdrücke wie every day, once a week und twice a month stehen am Satzende.',
-        'Las expresiones de varias palabras como every day, once a week y twice a month van al final de la frase.',
-        'Expressões com várias palavras como every day, once a week e twice a month ficam no fim da frase.',
-        'Le espressioni di più parole come every day, once a week e twice a month vanno alla fine della frase.'
+        'Frequency phrases such as every day, once a week and twice a month usually go at the end, but they can also introduce a sentence.',
+        'Выражения every day, once a week и twice a month обычно стоят в конце, но могут стоять и в начале предложения.',
+        'Les expressions every day, once a week et twice a month se placent généralement à la fin, mais peuvent aussi introduire la phrase.',
+        'Ausdrücke wie every day, once a week und twice a month stehen meist am Satzende, können aber auch am Anfang stehen.',
+        'Las expresiones every day, once a week y twice a month suelen ir al final, pero también pueden iniciar la frase.',
+        'Expressões como every day, once a week e twice a month ficam normalmente no fim, mas também podem iniciar a frase.',
+        'Espressioni come every day, once a week e twice a month stanno di solito alla fine, ma possono anche aprire la frase.'
       ),
       examples: [
         {
@@ -175,16 +175,16 @@ export default buildRichLesson({
     },
     {
       first: 'He is never late.',
-      second: 'He never is late.',
+      second: 'He is never be late.',
       wrong: 'second',
       note: line(
-        'Unlike other verbs, be comes BEFORE the frequency adverb: “He is never late.”',
-        'В отличие от других глаголов, be идёт ДО наречия частотности: «He is never late.»',
-        'Contrairement aux autres verbes, be se place AVANT l’adverbe : « He is never late. »',
-        'Anders als andere Verben steht be VOR dem Häufigkeitsadverb: „He is never late.“',
-        'A diferencia de otros verbos, be va ANTES del adverbio: «He is never late.»',
-        'Ao contrário de outros verbos, be vem ANTES do advérbio: «He is never late.»',
-        'A differenza degli altri verbi, be viene PRIMA dell’avverbio: «He is never late.»'
+        'In neutral word order, be comes before the frequency adverb: He is never late.',
+        'При нейтральном порядке слов be стоит перед наречием частотности: He is never late.',
+        'Dans l’ordre neutre, be précède l’adverbe de fréquence : He is never late.',
+        'In neutraler Wortstellung steht be vor dem Häufigkeitsadverb: He is never late.',
+        'En el orden neutro, be va antes del adverbio de frecuencia: He is never late.',
+        'Na ordem neutra, be vem antes do advérbio de frequência: He is never late.',
+        'Nell’ordine neutro, be precede l’avverbio di frequenza: He is never late.'
       ),
     },
     {
@@ -192,13 +192,13 @@ export default buildRichLesson({
       second: 'She doesn’t never drink coffee.',
       wrong: 'second',
       note: line(
-        'Never already makes the sentence negative — never combine it with don’t or doesn’t.',
-        'Слово never уже даёт отрицание — в английском его нельзя сочетать с don’t или doesn’t.',
-        'Never est déjà négatif : ne le combinez jamais avec don’t ou doesn’t.',
-        'Never verneint den Satz bereits — verbinde es nie mit don’t oder doesn’t.',
-        'Never ya niega la frase: nunca lo combines con don’t o doesn’t.',
-        'Never já torna a frase negativa — nunca o junte a don’t ou doesn’t.',
-        'Never è già negativo: non usarlo mai insieme a don’t o doesn’t.'
+        "In standard English, use never on its own to mean 'not at any time': She never drinks coffee.",
+        'В стандартном английском never употребляется без дополнительного отрицания в значении «никогда»: She never drinks coffee.',
+        'En anglais standard, never s’emploie seul au sens de « jamais » : She never drinks coffee.',
+        'Im Standardenglischen steht never allein im Sinne von „nie“: She never drinks coffee.',
+        'En inglés estándar, never expresa «nunca» sin otra negación: She never drinks coffee.',
+        'No inglês padrão, never exprime «nunca» sem outra negação: She never drinks coffee.',
+        'Nell’inglese standard, never esprime «mai» senza un’altra negazione: She never drinks coffee.'
       ),
     },
   ],
@@ -262,7 +262,7 @@ export default buildRichLesson({
     },
     {
       word: 'never',
-      example: 'I never drink coffee at night.',
+      example: 'I never drink coffee in the evening.',
       meaning: line('0% of the time', 'никогда', 'jamais', 'nie', 'nunca', 'nunca', 'mai'),
     },
     {
@@ -324,7 +324,7 @@ export default buildRichLesson({
       phrases: [
         'I always wake up early.',
         'She usually drinks hot tea.',
-        'We sometimes cook on Friday.',
+        'We sometimes cook on Fridays.',
         'He never watches TV.',
       ],
     },
@@ -342,13 +342,13 @@ export default buildRichLesson({
     {
       title: 'Coffee in the evening',
       context: line(
-        'A friend offers coffee late at night.',
-        'Друг предлагает кофе поздно вечером.',
-        'Un ami propose du café tard le soir.',
-        'Ein Freund bietet spät abends Kaffee an.',
-        'Un amigo ofrece café tarde por la noche.',
-        'Um amigo oferece café tarde à noite.',
-        'Un amico offre caffè a tarda sera.'
+        'A friend offers coffee in the evening.',
+        'Друг предлагает кофе вечером.',
+        'Un ami propose du café le soir.',
+        'Ein Freund bietet abends Kaffee an.',
+        'Un amigo ofrece café por la tarde.',
+        'Um amigo oferece café à noite.',
+        'Un amico offre un caffè la sera.'
       ),
       task: line(
         'Explain how often you drink coffee or tea.',
@@ -371,22 +371,22 @@ export default buildRichLesson({
           'Caffè? O tè?'
         ),
         line(
-          'Tea, please. I [never] drink coffee at night.',
+          'Tea, please. I [never] drink coffee in the evening.',
           'Чай, пожалуйста. Я никогда не пью кофе вечером.',
           'Du thé, merci. Je ne bois jamais de café le soir.',
           'Tee, bitte. Ich trinke abends nie Kaffee.',
-          'Té, por favor. Nunca tomo café por la noche.',
+          'Té, por favor. Nunca tomo café por la tarde.',
           'Chá, por favor. Nunca bebo café à noite.',
-          'Tè, per favore. Non bevo mai caffè di sera.'
+          'Tè, per favore. Non bevo mai caffè la sera.'
         ),
         line(
-          'I often drink coffee at night.',
+          'I often drink coffee in the evening.',
           'Я часто пью кофе вечером.',
           'Je bois souvent du café le soir.',
           'Ich trinke abends oft Kaffee.',
-          'A menudo tomo café por la noche.',
-          'Bebo café à noite muitas vezes.',
-          'Bevo spesso caffè di sera.'
+          'A menudo tomo café por la tarde.',
+          'Bebo café muitas vezes à noite.',
+          'Bevo spesso caffè la sera.'
         ),
         line(
           'Really? I usually drink it in the morning.',
@@ -693,17 +693,17 @@ export default buildRichLesson({
     },
     {
       prompt: 'Our teacher ___ on time.',
-      options: ['is always', 'always is', 'always'],
+      options: ['is always', 'are always', 'always'],
       answerIndex: 0,
       completed: 'Our teacher is always on time.',
       explanation: line(
-        'Frequency adverbs come after am, is and are: is always.',
-        'Наречия частотности ставятся после am, is и are: is always.',
-        'Les adverbes de fréquence se placent après am, is et are : is always.',
-        'Häufigkeitsadverbien stehen nach am, is und are: is always.',
-        'Los adverbios de frecuencia van después de am, is y are: is always.',
-        'Os advérbios de frequência ficam depois de am, is e are: is always.',
-        'Gli avverbi di frequenza vanno dopo am, is e are: is always.'
+        'In neutral word order, use is always. The singular teacher takes is.',
+        'При нейтральном порядке слов используется is always. Teacher в единственном числе требует is.',
+        'Dans l’ordre neutre, utilisez is always. Teacher au singulier prend is.',
+        'In neutraler Wortstellung heißt es is always. Das Singularsubjekt teacher verlangt is.',
+        'En el orden neutro, usa is always. Teacher en singular lleva is.',
+        'Na ordem neutra, use is always. Teacher no singular leva is.',
+        'Nell’ordine neutro si usa is always. Teacher al singolare richiede is.'
       ),
     },
     {
@@ -737,10 +737,10 @@ export default buildRichLesson({
       ),
     },
     {
-      prompt: 'I ___ late on Monday.',
-      options: ['never am', 'am never', 'don’t am never'],
+      prompt: 'I ___ late on Mondays.',
+      options: ['never be', 'am never', 'don’t am never'],
       answerIndex: 1,
-      completed: 'I am never late on Monday.',
+      completed: 'I am never late on Mondays.',
       explanation: line(
         'Put never right after am: “I am never late.”',
         'Ставьте never сразу после am: «I am never late.»',
@@ -752,10 +752,10 @@ export default buildRichLesson({
       ),
     },
     {
-      prompt: 'They ___ dinner at home on Sunday.',
+      prompt: 'They ___ dinner at home on Sundays.',
       options: ['cook often', 'often cook', 'are often cook'],
       answerIndex: 1,
-      completed: 'They often cook dinner at home on Sunday.',
+      completed: 'They often cook dinner at home on Sundays.',
       explanation: line(
         'Often goes before the main verb cook: “They often cook.”',
         'Often ставится перед основным глаголом cook: «They often cook.»',
@@ -802,14 +802,15 @@ export default buildRichLesson({
       ),
       tokens: ['She', 'is', 'always', 'on', 'time.'],
       sentence: 'She is always on time.',
+      acceptedSentences: ['She always is on time.'],
       explanation: line(
-        'With be, put always after is: “She is always on time.”',
-        'С глаголом be наречие always ставится после is: «She is always on time.»',
-        'Avec be, always se place après is : « She is always on time. »',
-        'Bei be steht always nach is: „She is always on time.“',
-        'Con be, always va después de is: «She is always on time.»',
-        'Com be, always fica depois de is: «She is always on time.»',
-        'Con be, always va dopo is: «She is always on time.»'
+        'With be, always normally follows is: She is always on time. She always is on time is possible with emphasis.',
+        'С be наречие always обычно ставится после is: She is always on time. При акценте возможен вариант She always is on time.',
+        'Avec be, always suit normalement is : She is always on time. Pour insister, on peut dire She always is on time.',
+        'Bei be steht always normalerweise nach is: She is always on time. Zur Betonung ist She always is on time möglich.',
+        'Con be, always suele ir después de is: She is always on time. Para dar énfasis se puede decir She always is on time.',
+        'Com be, always fica normalmente depois de is: She is always on time. Para dar ênfase pode dizer-se She always is on time.',
+        'Con be, always segue normalmente is: She is always on time. Per dare enfasi si può dire She always is on time.'
       ),
     },
     {
@@ -844,16 +845,17 @@ export default buildRichLesson({
         'Às vezes cozinhamos à sexta.',
         'Il venerdì a volte cuciniamo.'
       ),
-      tokens: ['We', 'sometimes', 'cook', 'on', 'Friday.'],
-      sentence: 'We sometimes cook on Friday.',
+      tokens: ['We', 'sometimes', 'cook', 'on', 'Fridays.'],
+      sentence: 'We sometimes cook on Fridays.',
+      acceptedSentences: ['Sometimes we cook on Fridays.', 'We cook sometimes on Fridays.'],
       explanation: line(
-        'Place sometimes before the main verb cook.',
-        'Ставьте sometimes перед основным глаголом cook.',
-        'Placez sometimes avant le verbe principal cook.',
-        'Setze sometimes vor das Hauptverb cook.',
-        'Coloca sometimes antes del verbo principal cook.',
-        'Coloque sometimes antes do verbo principal cook.',
-        'Metti sometimes prima del verbo principale cook.'
+        'Sometimes can go before cook, at the beginning, or after cook in this sentence.',
+        'В этом предложении sometimes может стоять перед cook, в начале или после cook.',
+        'Dans cette phrase, sometimes peut se placer avant cook, au début ou après cook.',
+        'In diesem Satz kann sometimes vor cook, am Anfang oder nach cook stehen.',
+        'En esta frase, sometimes puede ir antes de cook, al principio o después de cook.',
+        'Nesta frase, sometimes pode ficar antes de cook, no início ou depois de cook.',
+        'In questa frase sometimes può stare prima di cook, all’inizio o dopo cook.'
       ),
     },
     {
@@ -868,14 +870,15 @@ export default buildRichLesson({
       ),
       tokens: ['Sam', 'is', 'sometimes', 'late.'],
       sentence: 'Sam is sometimes late.',
+      acceptedSentences: ['Sometimes Sam is late.', 'Sam sometimes is late.'],
       explanation: line(
-        'Put sometimes after is: “Sam is sometimes late.”',
-        'Ставьте sometimes после is: «Sam is sometimes late.»',
-        'Placez sometimes après is : « Sam is sometimes late. »',
-        'Setze sometimes nach is: „Sam is sometimes late.“',
-        'Coloca sometimes después de is: «Sam is sometimes late.»',
-        'Coloque sometimes depois de is: «Sam is sometimes late.»',
-        'Metti sometimes dopo is: «Sam is sometimes late.»'
+        'Sometimes usually follows is, but it can also introduce the sentence.',
+        'Sometimes обычно стоит после is, но может стоять и в начале предложения.',
+        'Sometimes suit généralement is, mais peut aussi introduire la phrase.',
+        'Sometimes steht normalerweise nach is, kann aber auch am Satzanfang stehen.',
+        'Sometimes suele ir después de is, pero también puede iniciar la frase.',
+        'Sometimes fica normalmente depois de is, mas também pode iniciar a frase.',
+        'Sometimes segue normalmente is, ma può anche aprire la frase.'
       ),
     },
     {
@@ -906,8 +909,8 @@ export default buildRichLesson({
       mistake: 'I drink always coffee in the morning.',
       options: [
         'I always drink coffee in the morning.',
-        'Always I drink coffee in the morning.',
-        'I drink coffee always in the morning.',
+        'I always drinking coffee in the morning.',
+        'I drink coffee in always the morning.',
       ],
       answerIndex: 0,
       explanation: line(
@@ -921,17 +924,17 @@ export default buildRichLesson({
       ),
     },
     {
-      mistake: 'She never is tired.',
+      mistake: 'She is never be tired.',
       options: ['She is tired never.', 'She is never tired.', 'She doesn’t is never tired.'],
       answerIndex: 1,
       explanation: line(
-        'With be, the adverb comes after is: “She is never tired.”',
-        'С глаголом be наречие ставится после is: «She is never tired.»',
-        'Avec be, l’adverbe vient après is : « She is never tired. »',
-        'Bei be steht das Adverb nach is: „She is never tired.“',
-        'Con be, el adverbio va después de is: «She is never tired.»',
-        'Com be, o advérbio vem depois de is: «She is never tired.»',
-        'Con be, l’avverbio va dopo is: «She is never tired.»'
+        'Use is with she, followed by never in neutral word order: She is never tired.',
+        'С she используется is, затем never при нейтральном порядке слов: She is never tired.',
+        'Avec she, utilisez is, puis never dans l’ordre neutre : She is never tired.',
+        'Bei she steht is und in neutraler Wortstellung danach never: She is never tired.',
+        'Con she se usa is y después never en el orden neutro: She is never tired.',
+        'Com she, use is e depois never na ordem neutra: She is never tired.',
+        'Con she usa is e poi never nell’ordine neutro: She is never tired.'
       ),
     },
     {
@@ -953,39 +956,39 @@ export default buildRichLesson({
       ),
     },
     {
-      mistake: 'We cook once a week at home.',
+      mistake: 'We cook at home once week.',
       options: [
         'We cook at home once a week.',
-        'We once a week cook at home.',
-        'Once a week cook we at home.',
+        'We cook at home once week.',
+        'We cook at home a once week.',
       ],
       answerIndex: 0,
       explanation: line(
-        'Put once a week at the end of the sentence, after the place.',
-        'Выражение once a week ставьте в самом конце предложения, после указания места.',
-        'Placez once a week à la fin de la phrase, après le lieu.',
-        'Setze once a week ans Satzende, nach der Ortsangabe.',
-        'Coloca once a week al final de la frase, después del lugar.',
-        'Coloque once a week no fim da frase, depois do lugar.',
-        'Metti once a week alla fine della frase, dopo il luogo.'
+        'Use the article a in once a week. Here the natural order is place, then frequency.',
+        'В выражении once a week нужен артикль a. Здесь естественный порядок: место, затем частотность.',
+        'Utilisez l’article a dans once a week. Ici, l’ordre naturel est le lieu, puis la fréquence.',
+        'In once a week steht der Artikel a. Hier ist die natürliche Reihenfolge Ort, dann Häufigkeit.',
+        'Usa el artículo a en once a week. Aquí el orden natural es lugar y después frecuencia.',
+        'Use o artigo a em once a week. Aqui a ordem natural é lugar, depois frequência.',
+        'Usa l’articolo a in once a week. Qui l’ordine naturale è luogo, poi frequenza.'
       ),
     },
     {
-      mistake: 'Sam usually is hungry at seven.',
+      mistake: 'Sam usually hungry at seven.',
       options: [
-        'Sam is hungry usually at seven.',
+        'Sam is usually be hungry at seven.',
         'Sam usually hungry is at seven.',
         'Sam is usually hungry at seven.',
       ],
       answerIndex: 2,
       explanation: line(
-        'Put usually right after is: “Sam is usually hungry at seven.”',
-        'Ставьте usually сразу после is: «Sam is usually hungry at seven.»',
-        'Placez usually juste après is : « Sam is usually hungry at seven. »',
-        'Setze usually direkt nach is: „Sam is usually hungry at seven.“',
-        'Coloca usually justo después de is: «Sam is usually hungry at seven.»',
-        'Coloque usually logo depois de is: «Sam is usually hungry at seven.»',
-        'Metti usually subito dopo is: «Sam is usually hungry at seven.»'
+        'The sentence needs is after Sam. In neutral word order, put usually after is.',
+        'После Sam требуется is. При нейтральном порядке usually ставится после is.',
+        'Il faut is après Sam. Dans l’ordre neutre, placez usually après is.',
+        'Nach Sam braucht man is. In neutraler Wortstellung folgt usually auf is.',
+        'Después de Sam hace falta is. En el orden neutro, usually va después de is.',
+        'Depois de Sam é preciso is. Na ordem neutra, usually fica depois de is.',
+        'Dopo Sam serve is. Nell’ordine neutro, usually segue is.'
       ),
     },
     {

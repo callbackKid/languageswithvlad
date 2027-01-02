@@ -20,13 +20,13 @@ export default buildRichLesson({
       title: 'Yes / No questions: Do and Does',
       pattern: 'Do / Does + subject + base verb?',
       explanation: line(
-        'Start with Do (I, you, we, they) or Does (he, she, it), then the subject, then the base verb (no -s on the verb!).',
-        'Начинайте вопрос с Do (I, you, we, they) или Does (he, she, it), затем подлежащее и начальная форма глагола (без -s!).',
-        'Commencez par Do (I, you, we, they) ou Does (he, she, it), puis le sujet et la base verbale (sans -s !).',
-        'Beginne mit Do (I, you, we, they) oder Does (he, she, it), dann Subjekt und Grundform des Verbs (ohne -s!).',
-        'Empieza con Do (I, you, we, they) o Does (he, she, it), luego el sujeto y la forma base del verbo (¡sin -s!).',
-        'Comece com Do (I, you, we, they) ou Does (he, she, it), depois o sujeito e a forma base do verbo (sem -s!).',
-        'Inizia con Do (I, you, we, they) o Does (he, she, it), poi il soggetto e la forma base del verbo (senza -s!).'
+        'For yes/no questions with ordinary verbs, begin with Do (I, you, we, they) or Does (he, she, it), then the subject and base verb.',
+        'В общих вопросах со смысловыми глаголами сначала ставьте Do (I, you, we, they) или Does (he, she, it), затем подлежащее и начальную форму глагола.',
+        'Pour les questions fermées avec un verbe ordinaire, commencez par Do (I, you, we, they) ou Does (he, she, it), puis le sujet et la base verbale.',
+        'Bei Ja/Nein-Fragen mit gewöhnlichen Verben steht zuerst Do (I, you, we, they) oder Does (he, she, it), dann das Subjekt und die Grundform.',
+        'En las preguntas de sí/no con verbos ordinarios, empieza con Do (I, you, we, they) o Does (he, she, it), luego el sujeto y la forma base.',
+        'Nas perguntas de sim/não com verbos comuns, comece com Do (I, you, we, they) ou Does (he, she, it), depois o sujeito e a forma base.',
+        'Nelle domande sì/no con verbi comuni, inizia con Do (I, you, we, they) o Does (he, she, it), poi il soggetto e la forma base.'
       ),
       examples: [
         {
@@ -71,37 +71,37 @@ export default buildRichLesson({
       title: 'Short answers',
       pattern: 'Yes, I do. · No, she doesn’t.',
       explanation: line(
-        'In English, echo do/does in short answers instead of repeating the main verb: “Do you like tea?” — “Yes, I do.” / “No, I don’t.”',
-        'В кратких ответах повторяйте do/does вместо основного глагола: «Do you like tea?» — «Yes, I do.» / «No, I don’t.»',
-        'Dans les réponses courtes, reprenez do/does plutôt que le verbe principal : « Yes, I do. » / « No, she doesn’t. »',
-        'In Kurzantworten wiederholst du do/does statt des Hauptverbs: „Yes, I do.“ / „No, she doesn’t.“',
-        'En las respuestas cortas repite do/does en vez del verbo principal: «Yes, I do.» / «No, she doesn’t.»',
-        'Nas respostas curtas repita do/does em vez do verbo principal: «Yes, I do.» / «No, she doesn’t.»',
-        'Nelle risposte brevi ripeti do/does invece del verbo principale: «Yes, I do.» / «No, she doesn’t.»'
+        'Answer a do/does question with the matching pronoun and auxiliary: “Do you like tea?” — “Yes, I do.” / “No, I don’t.”',
+        'На вопрос с do/does отвечайте с соответствующим местоимением и вспомогательным глаголом: «Do you like tea?» — «Yes, I do.» / «No, I don’t.»',
+        'Répondez à une question avec do/does en utilisant le pronom et l’auxiliaire correspondants : « Do you like tea? » — « Yes, I do. » / « No, I don’t. »',
+        'Beantworte Fragen mit do/does mit dem passenden Pronomen und Hilfsverb: „Do you like tea?“ — „Yes, I do.“ / „No, I don’t.“',
+        'Responde a una pregunta con do/does con el pronombre y auxiliar correspondientes: «Do you like tea?» — «Yes, I do.» / «No, I don’t.»',
+        'Responda a perguntas com do/does usando o pronome e auxiliar correspondentes: «Do you like tea?» — «Yes, I do.» / «No, I don’t.»',
+        'Rispondi alle domande con do/does usando il pronome e l’ausiliare corrispondenti: «Do you like tea?» — «Yes, I do.» / «No, I don’t.»'
       ),
       examples: [
         {
           sentence: 'Yes, I do. / No, I don’t.',
           translation: line(
-            'Short reply for I/you/we/they.',
-            'Да. / Нет. (с I/you/we/they)',
-            'Oui. / Non. (avec I/you/we/they)',
-            'Ja. / Nein. (mit I/you/we/they)',
-            'Sí. / No. (con I/you/we/they)',
-            'Sim. / Não. (com I/you/we/they)',
-            'Sì. / No. (con I/you/we/they)'
+            'An example with the pronoun I. Use do or don’t with I, you, we and they.',
+            'Пример с местоимением I. С I, you, we и they используются do или don’t.',
+            'Exemple avec le pronom I. Utilisez do ou don’t avec I, you, we et they.',
+            'Beispiel mit dem Pronomen I. Verwende do oder don’t bei I, you, we und they.',
+            'Ejemplo con el pronombre I. Usa do o don’t con I, you, we y they.',
+            'Exemplo com o pronome I. Use do ou don’t com I, you, we e they.',
+            'Esempio con il pronome I. Usa do o don’t con I, you, we e they.'
           ),
         },
         {
           sentence: 'Yes, he does. / No, he doesn’t.',
           translation: line(
-            'Short reply for he/she/it.',
-            'Да. / Нет. (с he/she/it)',
-            'Oui. / Non. (avec he/she/it)',
-            'Ja. / Nein. (mit he/she/it)',
-            'Sí. / No. (con he/she/it)',
-            'Sim. / Não. (com he/she/it)',
-            'Sì. / No. (con he/she/it)'
+            'An example with the pronoun he. Use does or doesn’t with he, she and it.',
+            'Пример с местоимением he. С he, she и it используются does или doesn’t.',
+            'Exemple avec le pronom he. Utilisez does ou doesn’t avec he, she et it.',
+            'Beispiel mit dem Pronomen he. Verwende does oder doesn’t bei he, she und it.',
+            'Ejemplo con el pronombre he. Usa does o doesn’t con he, she e it.',
+            'Exemplo com o pronome he. Use does ou doesn’t com he, she e it.',
+            'Esempio con il pronome he. Usa does o doesn’t con he, she e it.'
           ),
         },
       ],
@@ -110,19 +110,19 @@ export default buildRichLesson({
       title: 'Wh-questions word order',
       pattern: 'Question word + do/does + subject + verb?',
       explanation: line(
-        'Put the question word first (What, Where, When, What time, How often, Why), then do/does + subject + base verb.',
-        'Сначала вопросительное слово (What, Where, When, What time, How often, Why), затем do/does + подлежащее + начальная форма глагола.',
-        'Placez le mot interrogatif en tête (What, Where, When, What time, How often, Why), suivi de do/does + sujet + base verbale.',
-        'Zuerst das Fragewort (What, Where, When, What time, How often, Why), dann do/does + Subjekt + Grundform.',
-        'Pon primero la palabra interrogativa (What, Where, When, What time, How often, Why), luego do/does + sujeto + forma base del verbo.',
-        'Coloque primeiro a palavra interrogativa (What, Where, When, What time, How often, Why), depois do/does + sujeito + forma base do verbo.',
-        'Metti prima la parola interrogativa (What, Where, When, What time, How often, Why), poi do/does + soggetto + forma base del verbo.'
+        'For these questions about an object, place, time, frequency or reason, put the question word first, then do/does + subject + base verb. Subject questions are different: Who lives here?',
+        'В этих вопросах о предмете, месте, времени, частотности или причине сначала ставьте вопросительное слово, затем do/does + подлежащее + начальная форма глагола. Вопросы к подлежащему строятся иначе: Who lives here?',
+        'Dans ces questions sur un objet, un lieu, un moment, une fréquence ou une raison, placez le mot interrogatif d’abord, puis do/does + sujet + base verbale. Les questions sur le sujet sont différentes : Who lives here?',
+        'Bei diesen Fragen nach Objekt, Ort, Zeit, Häufigkeit oder Grund steht zuerst das Fragewort, dann do/does + Subjekt + Grundform. Subjektfragen sind anders: Who lives here?',
+        'En estas preguntas sobre un objeto, lugar, tiempo, frecuencia o motivo, pon primero la palabra interrogativa, luego do/does + sujeto + forma base. Las preguntas sobre el sujeto son distintas: Who lives here?',
+        'Nestas perguntas sobre um objeto, lugar, tempo, frequência ou motivo, coloque primeiro a palavra interrogativa, depois do/does + sujeito + forma base. As perguntas sobre o sujeito são diferentes: Who lives here?',
+        'In queste domande su oggetto, luogo, tempo, frequenza o motivo, metti prima la parola interrogativa, poi do/does + soggetto + forma base. Le domande sul soggetto sono diverse: Who lives here?'
       ),
       examples: [
         {
           sentence: 'Where does your sister work?',
           translation: line(
-            'Ask about your sister’s job place.',
+            'Ask where your sister works.',
             'Где работает твоя сестра?',
             'Où travaille ta sœur ?',
             'Wo arbeitet deine Schwester?',
@@ -178,13 +178,13 @@ export default buildRichLesson({
       second: 'Where you live?',
       wrong: 'second',
       note: line(
-        'Present Simple questions always need the helper do or does before the subject.',
-        'В вопросах Present Simple перед подлежащим всегда нужен вспомогательный глагол do или does.',
-        'Les questions au Present Simple ont toujours besoin de l’auxiliaire do ou does avant le sujet.',
-        'Fragen im Present Simple brauchen vor dem Subjekt immer das Hilfsverb do oder does.',
-        'Las preguntas en Present Simple siempre necesitan el auxiliar do o does antes del sujeto.',
-        'As perguntas no Present Simple precisam sempre do auxiliar do ou does antes do sujeito.',
-        'Le domande al Present Simple hanno sempre bisogno dell’ausiliare do o does prima del soggetto.'
+        'Most Present Simple questions with ordinary verbs use do or does. With be (Are you ready?) or a subject question (Who lives here?), no do is needed.',
+        'В большинстве вопросов Present Simple со смысловыми глаголами используются do или does. С be (Are you ready?) и в вопросах к подлежащему (Who lives here?) они не нужны.',
+        'La plupart des questions au Present Simple avec un verbe ordinaire utilisent do ou does. Avec be (Are you ready?) ou une question portant sur le sujet (Who lives here?), do n’est pas nécessaire.',
+        'Die meisten Fragen im Present Simple mit normalen Verben brauchen do oder does. Bei be (Are you ready?) und Subjektfragen (Who lives here?) braucht man kein do.',
+        'La mayoría de las preguntas en Present Simple con verbos ordinarios usan do o does. Con be (Are you ready?) o preguntas sobre el sujeto (Who lives here?), no se necesita do.',
+        'A maioria das perguntas no Present Simple com verbos comuns usa do ou does. Com be (Are you ready?) e nas perguntas sobre o sujeito (Who lives here?), não é preciso do.',
+        'La maggior parte delle domande al Present Simple con verbi comuni usa do o does. Con be (Are you ready?) o domande sul soggetto (Who lives here?), do non serve.'
       ),
     },
     {
@@ -814,7 +814,7 @@ export default buildRichLesson({
     },
     {
       translation: line(
-        'Ask about her brother’s workplace (where / does / your brother / work).',
+        'Ask someone about their brother’s workplace (where / does / your brother / work).',
         'Где работает твой брат?',
         'Où travaille ton frère ?',
         'Wo arbeitet dein Bruder?',

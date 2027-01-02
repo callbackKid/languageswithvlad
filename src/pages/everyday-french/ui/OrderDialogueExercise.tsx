@@ -219,6 +219,11 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
       <h3 className={styles['dialogue-title']} lang={language}>
         {current.title}
       </h3>
+      {current.context && (
+        <p className="hint" lang={translationLanguage}>
+          {current.context[translationLanguage]}
+        </p>
+      )}
 
       <section aria-label={t('orderYourDialogue')} className={styles.block}>
         <p className={styles.label}>{t('orderYourDialogue')}</p>
@@ -242,6 +247,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
                     {index + 1}.
                   </span>
                   <span className={styles['line-text']} lang={language}>
+                    {language === 'en' && <strong>{line.who}: </strong>}
                     {line.text}
                     {verdict === true && (
                       <span className={styles.translation} lang={translationLanguage}>
@@ -298,6 +304,7 @@ const OrderDialogueExercise: FC<OrderDialogueExerciseProps> = ({
                   onClick={() => addLine(line)}
                   lang={language}
                 >
+                  {language === 'en' && <strong>{line.who}: </strong>}
                   {line.text}
                 </Button>
                 <Speak text={line.text} language={language} />

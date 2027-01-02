@@ -204,13 +204,13 @@ export default buildLesson(
     {
       title: 'Before the lesson',
       context: line(
-        'A friend notices Ana looks worried.',
-        'Друг замечает, что Ана волнуется.',
-        'Un ami remarque qu’Ana est inquiète.',
-        'Ein Freund merkt, dass Ana besorgt ist.',
-        'Un amigo nota que Ana está preocupada.',
-        'Um amigo nota que a Ana está preocupada.',
-        'Un amico nota che Ana è preoccupata.'
+        'A friend asks Ana how she feels before class.',
+        'Друг спрашивает Ану о её самочувствии перед уроком.',
+        'Un ami demande à Ana comment elle se sent avant le cours.',
+        'Ein Freund fragt Ana, wie es ihr vor dem Unterricht geht.',
+        'Un amigo le pregunta a Ana cómo se siente antes de clase.',
+        'Um amigo pergunta à Ana como se sente antes da aula.',
+        'Un amico chiede ad Ana come si sente prima della lezione.'
       ),
       task: line(
         'Ask a friend how they feel and offer reassurance.',
